@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971992;
-	b=AcoPEW3wFHG+dxpEeqImISn+3njROqvOpX/CKMkiHdeA1nPVUmL6qb0cI2sx2JV85DbV
-	 3pbhxb+bhPg77k7TUJcmyJULb396mYU4PPag9A79OwMG8tg3Rz85E4wn9McHH4tiyixrw
-	 NNJyQ9HSPso24qxPR1pjgfbqcl6wGZvAn+aWDODeyE2pMXTqPxHzlJztXahCzjG7s5AWP
-	 vmygOV/VYE/XhGjDgLMDRb/jmks1M6eJuPy+yaIBlDqIrw3HPD/OoCoMC4I6L54RMmnW0
-	 TKy2Pa1UeLVoDsIpSjMoFp7AaJW9MqpiiUSNk0yD/Qx4zXD+7+T6m34joD00xZPyi5Q==
+	t=1795971988;
+	b=B4ZWy0thYQWGMvgz5Rxf3lHiQpxs/qtLTH+DUCAPAVziveVayoreZYloiQheMzjG+wzE
+	 YhLijERdcsKsdTRTmLp5OXPdFRGuX8rrakHH1Sg3XpdA7yWlW9U7PECAvCbNdL8YN5gMj
+	 QtxeISxk+UE8GX184VQOdDCmmsPvVrMeKl7HUkBXgxvRyJa9/IdYDjfYaYvxKZwIY+Vin
+	 H3LSNBJjqyC5xUccH4a/psj3gHmCVcvx2oDboIOIx6y2WM7f/XhsNYYmXu3cEf7E652F0
+	 s5yEzZ/6Ex+8P+ah+wyyqzQ06tRhNDoJYmyKTnyt2LJlGyUGcXz5nNL2XsCzDHb/sJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NY078GDcERz5B3G0jIevfC1Pn+Ruk2BEWOvnYg+Nkpo=;
-	b=lkxWwgczEanY7wHbqW6gsqjz9HqjGqufmU0usScBMYuX9RbjC4OxNEqBVdkhaT/De4Ax
-	 Kq+ZuGQ8InLhK256nzoPcpLwWq7DaYrt+n6kCLyAVoM4X68vNgPqlg5klONF1bz2nqXzH
-	 kmMmfq4fh+nf7yG9txgCuiWh8TLo1JahpOI6tL2XBILm9/h0S9U+9P83I5+zXTK64L6CG
-	 sH+aLpqHkfSQiPigSU8gRdidhc3Mh/KCr3wj+yli7qJ674K6qzi/k8YTtcD9tRxX4bgAL
-	 oonZnSxpI+eq7ZFSmAwz1t+uGYdJDwq7Fx3mfShO4xK6PZd1IUe/Uzjn6HQLEJMcYOQ==
+	bh=31whhIcXWeimFSEcNr9+zBUfJ7V1vokRpyRrhAN65jc=;
+	b=0oPtcEUZPBcIGnxnAfJMKxPqfqofPGOyRotEDCQocE0KJNNQ9fuN3ACXoVyF29Ekv7LI
+	 jZKM5XLf7++jvm0Qqp5J6GkcYkt+qb5Z+am8XiNerGcQMQW8nroWFe1uGTwOPYEr2Cavp
+	 LlxYLAbtwa+PDjAxfxXbR/XUQCNLNw9OIVZNKevtDKvstEGekapbn9AwGiLpUgt96qLWt
+	 /pFt/Nx8WZkGl5lGQeHmpmJ7IxyWJBLReLEXEnneSKy8MkVveE/4lPORZJoUvRXhHEoZy
+	 rQx89z4c3NUn3Wpcfiroh//7X5DjExOi707kwjsdiOdR8pwA0GyxM3j/O3GauL0afyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9+GO58c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+Nr0h77;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 739F8606A327;
-	Sun, 29 Nov 2026 17:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56410606A32F;
+	Sun, 29 Nov 2026 17:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9+GO58c
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8AC511F0092B;
-	Sun, 29 Nov 2026 17:06:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+Nr0h77
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DABF51F008A0;
+	Sun, 29 Nov 2026 17:06:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795971992;
-	bh=NY078GDcERz5B3G0jIevfC1Pn+Ruk2BEWOvnYg+Nkpo=;
+	s=k20260515; t=1795971987;
+	bh=31whhIcXWeimFSEcNr9+zBUfJ7V1vokRpyRrhAN65jc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I9+GO58c1K6p1NOW8BHIsCWLEXp5mK2Qo7X/T4mROcEnqOIEVG4qZjLCOstbVzAb4
-	 Kvo5dRfpq18397Crc96rvdvc5jIO1zEaJwicTciXk4QMJhetYVebhDDDFkmSVZ+7ND
-	 E9El2KQr4Mrs3gDxvde7ywec95cy8vl1fy7lUE1Mq/ExKHXBHbSOQqiUNs0q0ph2B4
-	 cG5qHg2YH4t/LoguL5ccjSUvX29F7NgwlQ2IlmykrFJ67qT3HrwKkHHHOCRDyoAo/6
-	 1I2mZSdSurffbNsRHkhQ5t/tcLaCVLyFAvI8oBQN4QhWRObxZDopfQ2CxGZrSW5nTy
-	 Q4RjvSVSJbbhQ==
+	b=Y+Nr0h77ypmT23EFtSQBVihmhCiocx+ZoBZrsaiFmR8BAxUxjMoL7cupA7ffZ1nWN
+	 tU4tmpxw99U/szS09xlllg978rQKMIZXod1udTt4Kv8nRcyE4EfCwSfdXs4NMsKJZs
+	 4ilhuxLjcSwIdOXL7Rrq2G7pOz3ud3unhYoUj3m/IP0YphCZ4M7/8gicAEWnYgvKGz
+	 C2w3rKfa6YxMOcPmsJqH5rNdXNVF5G1pMJg+2JVYrawxM7eTxPdOn9/ZwDhJhTZgVb
+	 JqTlcXBz1z4Q/ih1+kUTuaHBYRctonNt8s3D1mi5RGEccHBSshzjSdZ4EoEURHeW3j
+	 cZ1+vLXMELPBA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -83,9 +83,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v7 10/14] nvme-keyring: Move the PSK key type into a separate module
-Date: Sun, 29 Nov 2026 19:05:39 +0200
-Message-ID: <20261129170543.2915157-11-jarkko@kernel.org>
+Subject: [PATCH v7 09/14] rxrpc: Move key types to their own module
+Date: Sun, 29 Nov 2026 19:05:38 +0200
+Message-ID: <20261129170543.2915157-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129170543.2915157-1-jarkko@kernel.org>
 References: <20261129170543.2915157-1-jarkko@kernel.org>
@@ -100,262 +100,1133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Once keys pin the kernel module of their key type, hosting the psk key
-type in the same module as the .nvme keyring creates a circular
-reference whenever a PSK key is linked into .nvme, preventing
-nvme-keyring.ko from unloading.
+Once keys pin the kernel module implementing their key type, hosting rxrpc
+and rxrpc_s keys inside the same module prevents unloading the transport
+module while keys remain in keyrings or cached connections.
 
-Split nvme_tls_psk_key_type into nvme-psk-key.ko, selected by
-CONFIG_NVME_KEYRING, and clear and flush the .nvme keyring on
-nvme-keyring module exit.
+Split the key types and their preparse logic into a separate rxrpc_keys.ko
+module that rxrpc.ko depends on, and flush key GC on rxrpc exit.
 
+By doing this, rxrpc.ko can be removed while the persistent keys pin only
+rxrpc_keys.ko.
+
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/nvme/common/Kconfig   |  9 ++++-
- drivers/nvme/common/Makefile  |  2 +
- drivers/nvme/common/keyring.c | 68 ++++----------------------------
- drivers/nvme/common/psk_key.c | 74 +++++++++++++++++++++++++++++++++++
- include/linux/nvme-keyring.h  |  4 ++
- 5 files changed, 95 insertions(+), 62 deletions(-)
- create mode 100644 drivers/nvme/common/psk_key.c
+ Documentation/networking/rxrpc.rst |   2 +-
+ net/Makefile                       |   2 +-
+ net/rxrpc/Kconfig                  |  20 +++
+ net/rxrpc/Makefile                 |   7 +-
+ net/rxrpc/af_rxrpc.c               |  21 +--
+ net/rxrpc/ar-internal.h            |  53 +++---
+ net/rxrpc/key.c                    | 129 +++++---------
+ net/rxrpc/rxgk.c                   |  66 --------
+ net/rxrpc/rxkad.c                  |  47 ------
+ net/rxrpc/security.c               | 185 ++++++++++++++++++++
+ net/rxrpc/server_key.c             | 260 +++++++++++++++++------------
+ 11 files changed, 437 insertions(+), 355 deletions(-)
 
-diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
-index f1639db65fd3..8ac6050ee53a 100644
---- a/drivers/nvme/common/Kconfig
-+++ b/drivers/nvme/common/Kconfig
-@@ -1,8 +1,13 @@
- # SPDX-License-Identifier: GPL-2.0-only
+diff --git a/Documentation/networking/rxrpc.rst b/Documentation/networking/rxrpc.rst
+index eca055a536aa..394190c40d6e 100644
+--- a/Documentation/networking/rxrpc.rst
++++ b/Documentation/networking/rxrpc.rst
+@@ -1165,5 +1165,5 @@ API Function Reference
+ .. kernel-doc:: net/rxrpc/recvmsg.c
+ .. kernel-doc:: net/rxrpc/rxgk.c
+ .. kernel-doc:: net/rxrpc/rxkad.c
++.. kernel-doc:: net/rxrpc/security.c
+ .. kernel-doc:: net/rxrpc/sendmsg.c
+-.. kernel-doc:: net/rxrpc/server_key.c
+diff --git a/net/Makefile b/net/Makefile
+index 69c16a7851b4..97b2bd2ace7b 100644
+--- a/net/Makefile
++++ b/net/Makefile
+@@ -30,7 +30,7 @@ obj-$(CONFIG_LAPB)		+= lapb/
+ obj-$(CONFIG_CAN)		+= can/
+ obj-$(CONFIG_BT)		+= bluetooth/
+ obj-$(CONFIG_SUNRPC)		+= sunrpc/
+-obj-$(CONFIG_AF_RXRPC)		+= rxrpc/
++obj-$(CONFIG_RXRPC_KEYS)	+= rxrpc/
+ obj-$(CONFIG_AF_KCM)		+= kcm/
+ obj-$(CONFIG_STREAM_PARSER)	+= strparser/
+ obj-$(CONFIG_ATM)		+= atm/
+diff --git a/net/rxrpc/Kconfig b/net/rxrpc/Kconfig
+index 2cebb666dc07..30135ae62bd6 100644
+--- a/net/rxrpc/Kconfig
++++ b/net/rxrpc/Kconfig
+@@ -3,6 +3,18 @@
+ # RxRPC session sockets
+ #
  
-+config NVME_PSK_KEY
-+	tristate
++config RXRPC_KEYS
++	tristate "RxRPC key types"
++	select CRYPTO
++	select CRYPTO_LIB_DES if RXKAD
 +	select KEYS
++	help
++	  Say Y or M here to include support for rxrpc and rxrpc_s key types
++	  independently of RxRPC session sockets.
 +
- config NVME_KEYRING
--       tristate
--       select KEYS
-+	tristate
-+	select KEYS
-+	select NVME_PSK_KEY
++	  To compile this as a module, choose M here: the module will be called
++	  rxrpc_keys.
++
+ config AF_RXRPC
+ 	tristate "RxRPC session sockets"
+ 	depends on INET
+@@ -10,6 +22,7 @@ config AF_RXRPC
+ 	select CRYPTO_LIB_DES if RXKAD
+ 	select KEYS
+ 	select NET_UDP_TUNNEL
++	select RXRPC_KEYS
+ 	help
+ 	  Say Y or M here to include support for RxRPC session sockets (just
+ 	  the transport part, not the presentation part: (un)marshalling is
+@@ -54,6 +67,9 @@ config AF_RXRPC_DEBUG
  
- config NVME_AUTH
- 	tristate
-diff --git a/drivers/nvme/common/Makefile b/drivers/nvme/common/Makefile
-index fd9d01a60946..a9d00212a104 100644
---- a/drivers/nvme/common/Makefile
-+++ b/drivers/nvme/common/Makefile
-@@ -3,9 +3,11 @@
- ccflags-y			+= -I$(src)
+ 	  See Documentation/networking/rxrpc.rst.
  
- obj-$(CONFIG_NVME_AUTH)		+= nvme-auth.o
-+obj-$(CONFIG_NVME_PSK_KEY)	+= nvme-psk-key.o
- obj-$(CONFIG_NVME_KEYRING)	+= nvme-keyring.o
++endif
++
++if RXRPC_KEYS
  
- nvme-auth-y			+= auth.o
-+nvme-psk-key-y			+= psk_key.o
- nvme-keyring-y			+= keyring.o
+ config RXKAD
+ 	bool "RxRPC Kerberos security"
+@@ -86,6 +102,10 @@ config RXGK
  
- obj-$(CONFIG_NVME_AUTH_KUNIT_TEST) += tests/auth_kunit.o
-diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-index 87cb51e1f5a7..62f9a1be11de 100644
---- a/drivers/nvme/common/keyring.c
-+++ b/drivers/nvme/common/keyring.c
-@@ -4,8 +4,8 @@
+ 	  See Documentation/networking/rxrpc.rst.
+ 
++endif
++
++if AF_RXRPC
++
+ config RXPERF
+ 	tristate "RxRPC test service"
+ 	help
+diff --git a/net/rxrpc/Makefile b/net/rxrpc/Makefile
+index f994f9f30a29..196e0ce085ba 100644
+--- a/net/rxrpc/Makefile
++++ b/net/rxrpc/Makefile
+@@ -3,6 +3,7 @@
+ # Makefile for Linux kernel RxRPC
+ #
+ 
++obj-$(CONFIG_RXRPC_KEYS) += rxrpc_keys.o
+ obj-$(CONFIG_AF_RXRPC) += rxrpc.o
+ 
+ rxrpc-y := \
+@@ -19,7 +20,6 @@ rxrpc-y := \
+ 	input_rack.o \
+ 	insecure.o \
+ 	io_thread.o \
+-	key.o \
+ 	local_event.o \
+ 	local_object.o \
+ 	misc.o \
+@@ -32,7 +32,6 @@ rxrpc-y := \
+ 	rtt.o \
+ 	security.o \
+ 	sendmsg.o \
+-	server_key.o \
+ 	skbuff.o \
+ 	txbuf.o \
+ 	utils.o
+@@ -45,5 +44,9 @@ rxrpc-$(CONFIG_RXGK) += \
+ 	rxgk_app.o \
+ 	rxgk_kdf.o
+ 
++rxrpc_keys-y := \
++	key.o \
++	server_key.o
++
+ obj-$(CONFIG_RXPERF) += rxperf.o
+ obj-$(CONFIG_KUNIT) += tests/
+diff --git a/net/rxrpc/af_rxrpc.c b/net/rxrpc/af_rxrpc.c
+index 9ab0f22c881e..af9aec7444c4 100644
+--- a/net/rxrpc/af_rxrpc.c
++++ b/net/rxrpc/af_rxrpc.c
+@@ -1077,18 +1077,6 @@ static int __init af_rxrpc_init(void)
+ 		goto error_sock;
+ 	}
+ 
+-	ret = register_key_type(&key_type_rxrpc);
+-	if (ret < 0) {
+-		pr_crit("Cannot register client key type\n");
+-		goto error_key_type;
+-	}
+-
+-	ret = register_key_type(&key_type_rxrpc_s);
+-	if (ret < 0) {
+-		pr_crit("Cannot register server key type\n");
+-		goto error_key_type_s;
+-	}
+-
+ 	ret = rxrpc_sysctl_init();
+ 	if (ret < 0) {
+ 		pr_crit("Cannot register sysctls\n");
+@@ -1098,10 +1086,6 @@ static int __init af_rxrpc_init(void)
+ 	return 0;
+ 
+ error_sysctls:
+-	unregister_key_type(&key_type_rxrpc_s);
+-error_key_type_s:
+-	unregister_key_type(&key_type_rxrpc);
+-error_key_type:
+ 	sock_unregister(PF_RXRPC);
+ error_sock:
+ 	proto_unregister(&rxrpc_proto);
+@@ -1124,8 +1108,6 @@ static void __exit af_rxrpc_exit(void)
+ {
+ 	_enter("");
+ 	rxrpc_sysctl_exit();
+-	unregister_key_type(&key_type_rxrpc_s);
+-	unregister_key_type(&key_type_rxrpc);
+ 	sock_unregister(PF_RXRPC);
+ 	proto_unregister(&rxrpc_proto);
+ 	unregister_pernet_device(&rxrpc_net_ops);
+@@ -1139,6 +1121,9 @@ static void __exit af_rxrpc_exit(void)
+ 	destroy_workqueue(rxrpc_workqueue);
+ 	rxrpc_exit_security();
+ 	kmem_cache_destroy(rxrpc_call_jar);
++	key_gc_flush(&key_type_keyring);
++	key_gc_flush(&key_type_rxrpc);
++	key_gc_flush(&key_type_rxrpc_s);
+ 	_leave("");
+ }
+ 
+diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
+index 865f05fe37ab..1bc5ab77b413 100644
+--- a/net/rxrpc/ar-internal.h
++++ b/net/rxrpc/ar-internal.h
+@@ -273,18 +273,6 @@ struct rxrpc_security {
+ 	/* Clean up a security service */
+ 	void (*exit)(void);
+ 
+-	/* Parse the information from a server key */
+-	int (*preparse_server_key)(struct key_preparsed_payload *);
+-
+-	/* Clean up the preparse buffer after parsing a server key */
+-	void (*free_preparse_server_key)(struct key_preparsed_payload *);
+-
+-	/* Destroy the payload of a server key */
+-	void (*destroy_server_key)(struct key *);
+-
+-	/* Describe a server key */
+-	void (*describe_server_key)(const struct key *, struct seq_file *);
+-
+ 	/* initialise a connection's security */
+ 	int (*init_connection_security)(struct rxrpc_connection *,
+ 					struct rxrpc_key_token *);
+@@ -1307,10 +1295,6 @@ extern const struct rxrpc_security rxrpc_no_security;
+  */
+ extern struct key_type key_type_rxrpc;
+ 
+-int rxrpc_request_key(struct rxrpc_sock *, sockptr_t , int);
+-int rxrpc_get_server_data_key(struct rxrpc_connection *, const void *, time64_t,
+-			      u32);
+-
+ /*
+  * local_event.c
+  */
+@@ -1492,6 +1476,11 @@ const struct rxrpc_security *rxrpc_get_incoming_security(struct rxrpc_sock *,
+ 							 struct sk_buff *);
+ struct key *rxrpc_look_up_server_security(struct rxrpc_connection *,
+ 					  struct sk_buff *, u32, u32);
++int rxrpc_request_key(struct rxrpc_sock *rx, sockptr_t optval, int optlen);
++int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
++			      const void *session_key, time64_t expiry,
++			      u32 kvno);
++int rxrpc_server_keyring(struct rxrpc_sock *rx, sockptr_t optval, int optlen);
+ 
+ /*
+  * sendmsg.c
+@@ -1505,8 +1494,6 @@ int rxrpc_do_sendmsg(struct rxrpc_sock *, struct msghdr *, size_t);
+  */
+ extern struct key_type key_type_rxrpc_s;
+ 
+-int rxrpc_server_keyring(struct rxrpc_sock *, sockptr_t, int);
+-
+ /*
+  * skbuff.c
+  */
+@@ -1618,7 +1605,13 @@ static inline unsigned int rxrpc_tx_in_flight(const struct rxrpc_call *call)
+ /*
+  * debug tracing
+  */
++#ifdef RXRPC_KEY_PROVIDER
++extern unsigned int rxrpc_keys_debug;
++#define RXRPC_DEBUG_MASK rxrpc_keys_debug
++#else
+ extern unsigned int rxrpc_debug;
++#define RXRPC_DEBUG_MASK rxrpc_debug
++#endif
+ 
+ #define dbgprintk(FMT,...) \
+ 	printk("[%-6.6s] "FMT"\n", current->comm ,##__VA_ARGS__)
+@@ -1638,22 +1631,22 @@ extern unsigned int rxrpc_debug;
+ #define RXRPC_DEBUG_KLEAVE	0x02
+ #define RXRPC_DEBUG_KDEBUG	0x04
+ 
+-#define _enter(FMT,...)					\
+-do {							\
+-	if (unlikely(rxrpc_debug & RXRPC_DEBUG_KENTER))	\
+-		kenter(FMT,##__VA_ARGS__);		\
++#define _enter(FMT, ...)					\
++do {								\
++	if (unlikely(RXRPC_DEBUG_MASK & RXRPC_DEBUG_KENTER))	\
++		kenter(FMT, ##__VA_ARGS__);			\
+ } while (0)
+ 
+-#define _leave(FMT,...)					\
+-do {							\
+-	if (unlikely(rxrpc_debug & RXRPC_DEBUG_KLEAVE))	\
+-		kleave(FMT,##__VA_ARGS__);		\
++#define _leave(FMT, ...)					\
++do {								\
++	if (unlikely(RXRPC_DEBUG_MASK & RXRPC_DEBUG_KLEAVE))	\
++		kleave(FMT, ##__VA_ARGS__);			\
+ } while (0)
+ 
+-#define _debug(FMT,...)					\
+-do {							\
+-	if (unlikely(rxrpc_debug & RXRPC_DEBUG_KDEBUG))	\
+-		kdebug(FMT,##__VA_ARGS__);		\
++#define _debug(FMT, ...)					\
++do {								\
++	if (unlikely(RXRPC_DEBUG_MASK & RXRPC_DEBUG_KDEBUG))	\
++		kdebug(FMT, ##__VA_ARGS__);			\
+ } while (0)
+ 
+ #else
+diff --git a/net/rxrpc/key.c b/net/rxrpc/key.c
+index 8fb30848011d..49a1ce28da95 100644
+--- a/net/rxrpc/key.c
++++ b/net/rxrpc/key.c
+@@ -9,6 +9,7 @@
   */
  
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++#define RXRPC_KEY_PROVIDER
+ 
  #include <linux/module.h>
--#include <linux/seq_file.h>
- #include <linux/key-type.h>
-+#include <linux/keyctl.h>
- #include <keys/user-type.h>
- #include <linux/nvme.h>
- #include <linux/nvme-tcp.h>
-@@ -42,53 +42,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
+ #include <linux/net.h>
+@@ -615,90 +616,6 @@ static void rxrpc_describe(const struct key *key, struct seq_file *m)
+ 	}
  }
- EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
  
--static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
+-/*
+- * grab the security key for a socket
+- */
+-int rxrpc_request_key(struct rxrpc_sock *rx, sockptr_t optval, int optlen)
 -{
--	seq_puts(m, key->description);
--	seq_printf(m, ": %u", key->datalen);
--}
+-	struct key *key;
+-	char *description;
 -
--static bool nvme_tls_psk_match(const struct key *key,
--			       const struct key_match_data *match_data)
--{
--	const char *match_id;
--	size_t match_len;
+-	_enter("");
 -
--	if (!key->description) {
--		pr_debug("%s: no key description\n", __func__);
--		return false;
+-	if (optlen <= 0 || optlen > PAGE_SIZE - 1 || rx->key)
+-		return -EINVAL;
+-
+-	description = memdup_sockptr_nul(optval, optlen);
+-	if (IS_ERR(description))
+-		return PTR_ERR(description);
+-
+-	key = request_key_net(&key_type_rxrpc, description, sock_net(&rx->sk), NULL);
+-	if (IS_ERR(key)) {
+-		kfree(description);
+-		_leave(" = %ld", PTR_ERR(key));
+-		return PTR_ERR(key);
 -	}
--	if (!match_data->raw_data) {
--		pr_debug("%s: no match data\n", __func__);
--		return false;
--	}
--	match_id = match_data->raw_data;
--	match_len = strlen(match_id);
--	pr_debug("%s: match '%s' '%s' len %zd\n",
--		 __func__, match_id, key->description, match_len);
--	return !memcmp(key->description, match_id, match_len);
--}
 -
--static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
--{
--	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
--	match_data->cmp = nvme_tls_psk_match;
+-	rx->key = key;
+-	kfree(description);
+-	_leave(" = 0 [key %x]", key->serial);
 -	return 0;
 -}
 -
--static struct key_type nvme_tls_psk_key_type = {
--	.name           = "psk",
--	.flags          = KEY_TYPE_NET_DOMAIN,
--	.preparse       = user_preparse,
--	.free_preparse  = user_free_preparse,
--	.match_preparse = nvme_tls_psk_match_preparse,
--	.instantiate    = generic_key_instantiate,
--	.revoke         = user_revoke,
--	.destroy        = user_destroy,
--	.describe       = nvme_tls_psk_describe,
--	.read           = user_read,
--};
+-/*
+- * generate a server data key
+- */
+-int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
+-			      const void *session_key,
+-			      time64_t expiry,
+-			      u32 kvno)
+-{
+-	const struct cred *cred = current_cred();
+-	struct key *key;
+-	int ret;
 -
- static struct key *nvme_tls_psk_lookup(struct key *keyring,
- 		const char *hostnqn, const char *subnqn,
- 		u8 hmac, u8 psk_ver, bool generated)
-@@ -255,30 +208,25 @@ EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
- 
- static int __init nvme_keyring_init(void)
- {
--	int err;
+-	struct {
+-		u32 kver;
+-		struct rxrpc_key_data_v1 v1;
+-	} data;
 -
- 	nvme_keyring = keyring_alloc(".nvme",
- 				     GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
- 				     current_cred(),
- 				     (KEY_POS_ALL & ~KEY_POS_SETATTR) |
- 				     (KEY_USR_ALL & ~KEY_USR_SETATTR),
- 				     KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
--	if (IS_ERR(nvme_keyring))
--		return PTR_ERR(nvme_keyring);
+-	_enter("");
 -
--	err = register_key_type(&nvme_tls_psk_key_type);
--	if (err) {
--		key_put(nvme_keyring);
--		return err;
+-	key = key_alloc(&key_type_rxrpc, "x",
+-			GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred, 0,
+-			KEY_ALLOC_NOT_IN_QUOTA, NULL);
+-	if (IS_ERR(key)) {
+-		_leave(" = -ENOMEM [alloc %ld]", PTR_ERR(key));
+-		return -ENOMEM;
 -	}
+-
+-	_debug("key %d", key_serial(key));
+-
+-	data.kver = 1;
+-	data.v1.security_index = RXRPC_SECURITY_RXKAD;
+-	data.v1.ticket_length = 0;
+-	data.v1.expiry = rxrpc_time64_to_u32(expiry);
+-	data.v1.kvno = 0;
+-
+-	memcpy(&data.v1.session_key, session_key, sizeof(data.v1.session_key));
+-
+-	ret = key_instantiate_and_link(key, &data, sizeof(data), NULL, NULL);
+-	if (ret < 0)
+-		goto error;
+-
+-	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
+-	smp_store_release(&conn->key, key);
+-	_leave(" = 0 [%d]", key_serial(key));
 -	return 0;
-+	return PTR_ERR_OR_ZERO(nvme_keyring);
+-
+-error:
+-	key_revoke(key);
+-	key_put(key);
+-	_leave(" = -ENOMEM [ins %d]", ret);
+-	return -ENOMEM;
+-}
+-EXPORT_SYMBOL(rxrpc_get_server_data_key);
+-
+ /**
+  * rxrpc_get_null_key - Generate a null RxRPC key
+  * @keyname: The name to give the key.
+@@ -894,3 +811,47 @@ static long rxrpc_read(const struct key *key,
+ 	_leave(" = %zu", size);
+ 	return size;
  }
- 
- static void __exit nvme_keyring_exit(void)
- {
--	unregister_key_type(&nvme_tls_psk_key_type);
++
++static int __init rxrpc_keys_init(void)
++{
 +	int ret;
 +
-+	ret = keyring_clear(nvme_keyring);
- 	key_revoke(nvme_keyring);
- 	key_put(nvme_keyring);
-+	if (ret)
-+		key_gc_flush(&key_type_keyring);
-+	key_gc_flush(&nvme_tls_psk_key_type);
- }
++	ret = register_key_type(&key_type_rxrpc);
++	if (ret < 0) {
++		pr_crit("Cannot register client key type\n");
++		goto error_key_type;
++	}
++
++	ret = register_key_type(&key_type_rxrpc_s);
++	if (ret < 0) {
++		pr_crit("Cannot register server key type\n");
++		goto error_key_type_s;
++	}
++
++	return 0;
++
++error_key_type_s:
++	unregister_key_type(&key_type_rxrpc);
++
++error_key_type:
++	return ret;
++}
++
++static void __exit rxrpc_keys_exit(void)
++{
++	unregister_key_type(&key_type_rxrpc_s);
++	unregister_key_type(&key_type_rxrpc);
++}
++
++module_init(rxrpc_keys_init);
++module_exit(rxrpc_keys_exit);
++
++#ifdef CONFIG_AF_RXRPC_DEBUG
++unsigned int rxrpc_keys_debug;
++module_param_named(debug, rxrpc_keys_debug, uint, 0644);
++MODULE_PARM_DESC(debug, "RxRPC keys debugging mask");
++#endif
++
++MODULE_DESCRIPTION("RxRPC key types");
++MODULE_AUTHOR("David Howells <dhowells@redhat.com>");
++MODULE_LICENSE("GPL");
+diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
+index ad0c883ab5d8..d5bbb50b0cbd 100644
+--- a/net/rxrpc/rxgk.c
++++ b/net/rxrpc/rxgk.c
+@@ -14,68 +14,6 @@
+ #include "ar-internal.h"
+ #include "rxgk_common.h"
  
- MODULE_LICENSE("GPL v2");
-diff --git a/drivers/nvme/common/psk_key.c b/drivers/nvme/common/psk_key.c
-new file mode 100644
-index 000000000000..355a53629069
---- /dev/null
-+++ b/drivers/nvme/common/psk_key.c
-@@ -0,0 +1,74 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
-+ */
-+
-+#include <linux/module.h>
-+#include <linux/seq_file.h>
+-/*
+- * Parse the information from a server key
+- */
+-static int rxgk_preparse_server_key(struct key_preparsed_payload *prep)
+-{
+-	const struct krb5_enctype *krb5;
+-	struct krb5_buffer *server_key = (void *)&prep->payload.data[2];
+-	unsigned int service, sec_class, kvno, enctype;
+-	int n = 0;
+-
+-	_enter("%zu", prep->datalen);
+-
+-	if (sscanf(prep->orig_description, "%u:%u:%u:%u%n",
+-		   &service, &sec_class, &kvno, &enctype, &n) != 4)
+-		return -EINVAL;
+-
+-	if (prep->orig_description[n])
+-		return -EINVAL;
+-
+-	krb5 = crypto_krb5_find_enctype(enctype);
+-	if (!krb5)
+-		return -ENOPKG;
+-
+-	prep->payload.data[0] = (struct krb5_enctype *)krb5;
+-
+-	if (prep->datalen != krb5->key_len)
+-		return -EKEYREJECTED;
+-
+-	server_key->len = prep->datalen;
+-	server_key->data = kmemdup(prep->data, prep->datalen, GFP_KERNEL);
+-	if (!server_key->data)
+-		return -ENOMEM;
+-
+-	_leave(" = 0");
+-	return 0;
+-}
+-
+-static void rxgk_free_server_key(union key_payload *payload)
+-{
+-	struct krb5_buffer *server_key = (void *)&payload->data[2];
+-
+-	kfree_sensitive(server_key->data);
+-}
+-
+-static void rxgk_free_preparse_server_key(struct key_preparsed_payload *prep)
+-{
+-	rxgk_free_server_key(&prep->payload);
+-}
+-
+-static void rxgk_destroy_server_key(struct key *key)
+-{
+-	rxgk_free_server_key(&key->payload);
+-}
+-
+-static void rxgk_describe_server_key(const struct key *key, struct seq_file *m)
+-{
+-	const struct krb5_enctype *krb5 = key->payload.data[0];
+-
+-	if (krb5)
+-		seq_printf(m, ": %s", krb5->name);
+-}
+-
+ /*
+  * Handle rekeying the connection when we see our limits overrun or when the
+  * far side decided to rekey.
+@@ -1336,10 +1274,6 @@ const struct rxrpc_security rxgk_yfs = {
+ 	.no_key_abort			= RXGK_NOTAUTH,
+ 	.init				= rxgk_init,
+ 	.exit				= rxgk_exit,
+-	.preparse_server_key		= rxgk_preparse_server_key,
+-	.free_preparse_server_key	= rxgk_free_preparse_server_key,
+-	.destroy_server_key		= rxgk_destroy_server_key,
+-	.describe_server_key		= rxgk_describe_server_key,
+ 	.init_connection_security	= rxgk_init_connection_security,
+ 	.alloc_txbuf			= rxgk_alloc_txbuf,
+ 	.secure_packet			= rxgk_secure_packet,
+diff --git a/net/rxrpc/rxkad.c b/net/rxrpc/rxkad.c
+index ca9f0e82cb9a..2936c6effae3 100644
+--- a/net/rxrpc/rxkad.c
++++ b/net/rxrpc/rxkad.c
+@@ -47,50 +47,6 @@ struct rxkad_level2_hdr {
+ static void rxkad_prime_packet_security(struct rxrpc_connection *conn,
+ 					const struct fcrypt_key *cipher);
+ 
+-/*
+- * Parse the information from a server key
+- *
+- * The data should be the 8-byte secret key.
+- */
+-static int rxkad_preparse_server_key(struct key_preparsed_payload *prep)
+-{
+-	struct des_ctx *des_key;
+-	int err;
+-
+-	if (prep->datalen != 8)
+-		return -EINVAL;
+-
+-	memcpy(&prep->payload.data[2], prep->data, 8);
+-
+-	des_key = kmalloc_obj(*des_key);
+-	if (!des_key) {
+-		_leave(" = -ENOMEM");
+-		return -ENOMEM;
+-	}
+-
+-	err = des_expand_key(des_key, prep->data, 8);
+-	if (err) {
+-		kfree_sensitive(des_key);
+-		_leave(" = %d", err);
+-		return err;
+-	}
+-
+-	prep->payload.data[0] = des_key;
+-	_leave(" = 0");
+-	return 0;
+-}
+-
+-static void rxkad_free_preparse_server_key(struct key_preparsed_payload *prep)
+-{
+-	kfree_sensitive(prep->payload.data[0]);
+-}
+-
+-static void rxkad_destroy_server_key(struct key *key)
+-{
+-	kfree_sensitive(key->payload.data[0]);
+-	key->payload.data[0] = NULL;
+-}
+-
+ /*
+  * initialise connection security
+  */
+@@ -1124,9 +1080,6 @@ const struct rxrpc_security rxkad = {
+ 	.no_key_abort			= RXKADUNKNOWNKEY,
+ 	.init				= rxkad_init,
+ 	.exit				= rxkad_exit,
+-	.preparse_server_key		= rxkad_preparse_server_key,
+-	.free_preparse_server_key	= rxkad_free_preparse_server_key,
+-	.destroy_server_key		= rxkad_destroy_server_key,
+ 	.init_connection_security	= rxkad_init_connection_security,
+ 	.alloc_txbuf			= rxkad_alloc_txbuf,
+ 	.secure_packet			= rxkad_secure_packet,
+diff --git a/net/rxrpc/security.c b/net/rxrpc/security.c
+index 2bfbf2b2bb37..288a954d20c4 100644
+--- a/net/rxrpc/security.c
++++ b/net/rxrpc/security.c
+@@ -10,6 +10,8 @@
+ #include <linux/skbuff.h>
+ #include <linux/udp.h>
+ #include <linux/crypto.h>
 +#include <linux/key-type.h>
-+#include <keys/user-type.h>
-+#include <linux/nvme-keyring.h>
++#include <linux/slab.h>
+ #include <net/sock.h>
+ #include <net/af_rxrpc.h>
+ #include <keys/rxrpc-type.h>
+@@ -208,3 +210,186 @@ struct key *rxrpc_look_up_server_security(struct rxrpc_connection *conn,
+ 	read_unlock(&conn->local->services_lock);
+ 	return key;
+ }
 +
-+static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
++/*
++ * grab the security key for a socket
++ */
++int rxrpc_request_key(struct rxrpc_sock *rx, sockptr_t optval, int optlen)
 +{
-+	seq_puts(m, key->description);
-+	seq_printf(m, ": %u", key->datalen);
-+}
++	struct key *key;
++	char *description;
 +
-+static bool nvme_tls_psk_match(const struct key *key,
-+			       const struct key_match_data *match_data)
-+{
-+	const char *match_id;
-+	size_t match_len;
++	_enter("");
 +
-+	if (!key->description) {
-+		pr_debug("%s: no key description\n", __func__);
-+		return false;
++	if (optlen <= 0 || optlen > PAGE_SIZE - 1 || rx->key)
++		return -EINVAL;
++
++	description = memdup_sockptr_nul(optval, optlen);
++	if (IS_ERR(description))
++		return PTR_ERR(description);
++
++	key = request_key_net(&key_type_rxrpc, description, sock_net(&rx->sk), NULL);
++	if (IS_ERR(key)) {
++		kfree(description);
++		_leave(" = %ld", PTR_ERR(key));
++		return PTR_ERR(key);
 +	}
-+	if (!match_data->raw_data) {
-+		pr_debug("%s: no match data\n", __func__);
-+		return false;
-+	}
-+	match_id = match_data->raw_data;
-+	match_len = strlen(match_id);
-+	pr_debug("%s: match '%s' '%s' len %zd\n",
-+		 __func__, match_id, key->description, match_len);
-+	return !memcmp(key->description, match_id, match_len);
-+}
 +
-+static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
-+{
-+	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
-+	match_data->cmp = nvme_tls_psk_match;
++	rx->key = key;
++	kfree(description);
++	_leave(" = 0 [key %x]", key->serial);
 +	return 0;
 +}
 +
-+struct key_type nvme_tls_psk_key_type = {
-+	.name           = "psk",
-+	.flags          = KEY_TYPE_NET_DOMAIN,
-+	.preparse       = user_preparse,
-+	.free_preparse  = user_free_preparse,
-+	.match_preparse = nvme_tls_psk_match_preparse,
-+	.instantiate    = generic_key_instantiate,
-+	.revoke         = user_revoke,
-+	.destroy        = user_destroy,
-+	.describe       = nvme_tls_psk_describe,
-+	.read           = user_read,
-+};
-+EXPORT_SYMBOL_GPL(nvme_tls_psk_key_type);
-+
-+static int __init nvme_psk_key_init(void)
++/*
++ * generate a server data key
++ */
++int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
++			      const void *session_key,
++			      time64_t expiry,
++			      u32 kvno)
 +{
-+	return register_key_type(&nvme_tls_psk_key_type);
++	const struct cred *cred = current_cred();
++	struct {
++		u32 kver;
++		struct rxrpc_key_data_v1 v1;
++	} data;
++	struct key *key;
++	int ret;
++
++	_enter("");
++
++	key = key_alloc(&key_type_rxrpc, "x",
++			GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred, 0,
++			KEY_ALLOC_NOT_IN_QUOTA, NULL);
++	if (IS_ERR(key)) {
++		_leave(" = -ENOMEM [alloc %ld]", PTR_ERR(key));
++		return -ENOMEM;
++	}
++
++	_debug("key %d", key_serial(key));
++
++	data.kver = 1;
++	data.v1.security_index = RXRPC_SECURITY_RXKAD;
++	data.v1.ticket_length = 0;
++	data.v1.expiry = rxrpc_time64_to_u32(expiry);
++	data.v1.kvno = 0;
++
++	memcpy(&data.v1.session_key, session_key, sizeof(data.v1.session_key));
++
++	ret = key_instantiate_and_link(key, &data, sizeof(data), NULL, NULL);
++	if (ret < 0)
++		goto error;
++
++	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
++	smp_store_release(&conn->key, key);
++	_leave(" = 0 [%d]", key_serial(key));
++	return 0;
++
++error:
++	key_revoke(key);
++	key_put(key);
++	_leave(" = -ENOMEM [ins %d]", ret);
++	return -ENOMEM;
++}
++EXPORT_SYMBOL(rxrpc_get_server_data_key);
++
++/*
++ * grab the security keyring for a server socket
++ */
++int rxrpc_server_keyring(struct rxrpc_sock *rx, sockptr_t optval, int optlen)
++{
++	struct key *key;
++	char *description;
++
++	_enter("");
++
++	if (rx->securities)
++		return -EINVAL;
++
++	if (optlen <= 0 || optlen > PAGE_SIZE - 1)
++		return -EINVAL;
++
++	description = memdup_sockptr_nul(optval, optlen);
++	if (IS_ERR(description))
++		return PTR_ERR(description);
++
++	key = request_key(&key_type_keyring, description, NULL);
++	if (IS_ERR(key)) {
++		kfree(description);
++		_leave(" = %ld", PTR_ERR(key));
++		return PTR_ERR(key);
++	}
++
++	rx->securities = key;
++	kfree(description);
++	_leave(" = 0 [key %x]", key->serial);
++	return 0;
 +}
 +
-+static void __exit nvme_psk_key_exit(void)
++/**
++ * rxrpc_sock_set_security_keyring - Set the security keyring for a kernel service
++ * @sk: The socket to set the keyring on
++ * @keyring: The keyring to set
++ *
++ * Set the server security keyring on an rxrpc socket.  This is used to provide
++ * the encryption keys for a kernel service.
++ *
++ * Return: %0 if successful and a negative error code otherwise.
++ */
++int rxrpc_sock_set_security_keyring(struct sock *sk, struct key *keyring)
 +{
-+	unregister_key_type(&nvme_tls_psk_key_type);
++	struct rxrpc_sock *rx = rxrpc_sk(sk);
++	int ret = 0;
++
++	lock_sock(sk);
++	if (rx->securities)
++		ret = -EINVAL;
++	else if (rx->sk.sk_state != RXRPC_UNBOUND)
++		ret = -EISCONN;
++	else
++		rx->securities = key_get(keyring);
++	release_sock(sk);
++	return ret;
++}
++EXPORT_SYMBOL(rxrpc_sock_set_security_keyring);
++
++/**
++ * rxrpc_sock_set_manage_response - Set the manage-response flag for a kernel service
++ * @sk: The socket to set the keyring on
++ * @set: True to set, false to clear the flag
++ *
++ * Set the flag on an rxrpc socket to say that the caller wants to manage the
++ * RESPONSE packet and the user-defined data it may contain.  Setting this
++ * means that recvmsg() will return messages with RXRPC_CHALLENGED in the
++ * control message buffer containing information about the challenge.
++ *
++ * The user should respond to the challenge by passing RXRPC_RESPOND or
++ * RXRPC_RESPOND_ABORT control messages with sendmsg() to the same call.
++ * Supplementary control messages, such as RXRPC_RESP_RXGK_APPDATA, may be
++ * included to indicate the parts the user wants to supply.
++ *
++ * The server will be passed the response data with a RXRPC_RESPONDED control
++ * message when it gets the first data from each call.
++ *
++ * Note that this is only honoured by security classes that need auxiliary data
++ * (e.g. RxGK).  Those that don't offer the facility (e.g. RxKAD) respond
++ * without consulting userspace.
++ *
++ * Return: The previous setting.
++ */
++int rxrpc_sock_set_manage_response(struct sock *sk, bool set)
++{
++	struct rxrpc_sock *rx = rxrpc_sk(sk);
++	int ret;
++
++	lock_sock(sk);
++	ret = !!test_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
++	if (set)
++		set_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
++	else
++		clear_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
++	release_sock(sk);
++	return ret;
++}
++EXPORT_SYMBOL(rxrpc_sock_set_manage_response);
+diff --git a/net/rxrpc/server_key.c b/net/rxrpc/server_key.c
+index 3efe104b1930..0be259dd0df0 100644
+--- a/net/rxrpc/server_key.c
++++ b/net/rxrpc/server_key.c
+@@ -9,6 +9,11 @@
+  */
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++#define RXRPC_KEY_PROVIDER
++
++#include <crypto/des.h>
++#include <crypto/krb5.h>
++#include <linux/fips.h>
+ 
+ #include <linux/module.h>
+ #include <linux/net.h>
+@@ -42,6 +47,7 @@ struct key_type key_type_rxrpc_s = {
+ 	.destroy	= rxrpc_destroy_s,
+ 	.describe	= rxrpc_describe_s,
+ };
++EXPORT_SYMBOL(key_type_rxrpc_s);
+ 
+ /*
+  * Vet the description for an RxRPC server key.
+@@ -60,156 +66,198 @@ static int rxrpc_vet_description_s(const char *desc)
+ 	return 0;
+ }
+ 
++#ifdef CONFIG_RXKAD
+ /*
+- * Preparse a server secret key.
++ * Parse the information from a server key
++ *
++ * The data should be the 8-byte secret key.
+  */
+-static int rxrpc_preparse_s(struct key_preparsed_payload *prep)
++static int rxkad_preparse_server_key(struct key_preparsed_payload *prep)
+ {
+-	const struct rxrpc_security *sec;
+-	unsigned int service, sec_class;
+-	int n;
++	struct des_ctx *des_key;
++	int err;
++
++	if (fips_enabled)
++		return -ENOPKG;
++
++	if (prep->datalen != 8)
++		return -EINVAL;
++
++	memcpy(&prep->payload.data[2], prep->data, 8);
++
++	des_key = kmalloc_obj(*des_key);
++	if (!des_key) {
++		_leave(" = -ENOMEM");
++		return -ENOMEM;
++	}
++
++	err = des_expand_key(des_key, prep->data, 8);
++	if (err) {
++		kfree_sensitive(des_key);
++		_leave(" = %d", err);
++		return err;
++	}
++
++	prep->payload.data[0] = des_key;
++	_leave(" = 0");
++	return 0;
 +}
 +
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Hannes Reinecke <hare@suse.de>");
-+MODULE_DESCRIPTION("NVMe TLS PSK key type");
-+module_init(nvme_psk_key_init);
-+module_exit(nvme_psk_key_exit);
-diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-index ab8971afa973..803cbaaf0b6d 100644
---- a/include/linux/nvme-keyring.h
-+++ b/include/linux/nvme-keyring.h
-@@ -8,6 +8,10 @@
- 
- #include <linux/key.h>
- 
-+#if IS_ENABLED(CONFIG_NVME_PSK_KEY)
-+extern struct key_type nvme_tls_psk_key_type;
++static void rxkad_free_preparse_server_key(struct key_preparsed_payload *prep)
++{
++	kfree_sensitive(prep->payload.data[0]);
++}
++
++static void rxkad_destroy_server_key(struct key *key)
++{
++	kfree_sensitive(key->payload.data[0]);
++	key->payload.data[0] = NULL;
++}
 +#endif
 +
- #if IS_ENABLED(CONFIG_NVME_KEYRING)
++#ifdef CONFIG_RXGK
++/*
++ * Parse the information from a server key
++ */
++static int rxgk_preparse_server_key(struct key_preparsed_payload *prep)
++{
++	const struct krb5_enctype *krb5;
++	struct krb5_buffer *server_key = (void *)&prep->payload.data[2];
++	unsigned int service, sec_class, kvno, enctype;
++	int n = 0;
  
- struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 	_enter("%zu", prep->datalen);
+ 
+-	if (!prep->orig_description)
++	if (sscanf(prep->orig_description, "%u:%u:%u:%u%n",
++		   &service, &sec_class, &kvno, &enctype, &n) != 4)
+ 		return -EINVAL;
+ 
+-	if (sscanf(prep->orig_description, "%u:%u%n", &service, &sec_class, &n) != 2)
++	if (prep->orig_description[n])
+ 		return -EINVAL;
+ 
+-	sec = rxrpc_security_lookup(sec_class);
+-	if (!sec)
++	krb5 = crypto_krb5_find_enctype(enctype);
++	if (!krb5)
+ 		return -ENOPKG;
+ 
+-	prep->payload.data[1] = (struct rxrpc_security *)sec;
++	prep->payload.data[0] = (struct krb5_enctype *)krb5;
+ 
+-	if (!sec->preparse_server_key)
+-		return -EINVAL;
++	if (prep->datalen != krb5->key_len)
++		return -EKEYREJECTED;
++
++	server_key->len = prep->datalen;
++	server_key->data = kmemdup(prep->data, prep->datalen, GFP_KERNEL);
++	if (!server_key->data)
++		return -ENOMEM;
+ 
+-	return sec->preparse_server_key(prep);
++	_leave(" = 0");
++	return 0;
+ }
+ 
+-static void rxrpc_free_preparse_s(struct key_preparsed_payload *prep)
++static void rxgk_free_server_key(union key_payload *payload)
+ {
+-	const struct rxrpc_security *sec = prep->payload.data[1];
++	struct krb5_buffer *server_key = (void *)&payload->data[2];
+ 
+-	if (sec && sec->free_preparse_server_key)
+-		sec->free_preparse_server_key(prep);
++	kfree_sensitive(server_key->data);
+ }
+ 
+-static void rxrpc_destroy_s(struct key *key)
++static void rxgk_free_preparse_server_key(struct key_preparsed_payload *prep)
+ {
+-	const struct rxrpc_security *sec = key->payload.data[1];
++	rxgk_free_server_key(&prep->payload);
++}
+ 
+-	if (sec && sec->destroy_server_key)
+-		sec->destroy_server_key(key);
++static void rxgk_destroy_server_key(struct key *key)
++{
++	rxgk_free_server_key(&key->payload);
+ }
+ 
+-static void rxrpc_describe_s(const struct key *key, struct seq_file *m)
++static void rxgk_describe_server_key(const struct key *key, struct seq_file *m)
+ {
+-	const struct rxrpc_security *sec = key->payload.data[1];
++	const struct krb5_enctype *krb5 = key->payload.data[0];
+ 
+-	seq_puts(m, key->description);
+-	if (sec && sec->describe_server_key)
+-		sec->describe_server_key(key, m);
++	if (krb5)
++		seq_printf(m, ": %s", krb5->name);
+ }
++#endif
+ 
+ /*
+- * grab the security keyring for a server socket
++ * Preparse a server secret key.
+  */
+-int rxrpc_server_keyring(struct rxrpc_sock *rx, sockptr_t optval, int optlen)
++static int rxrpc_preparse_s(struct key_preparsed_payload *prep)
+ {
+-	struct key *key;
+-	char *description;
++	unsigned int service, sec_class;
++	int n;
+ 
+-	_enter("");
++	_enter("%zu", prep->datalen);
+ 
+-	if (rx->securities)
++	if (!prep->orig_description)
+ 		return -EINVAL;
+ 
+-	if (optlen <= 0 || optlen > PAGE_SIZE - 1)
++	if (sscanf(prep->orig_description, "%u:%u%n", &service, &sec_class, &n) != 2)
+ 		return -EINVAL;
+ 
+-	description = memdup_sockptr_nul(optval, optlen);
+-	if (IS_ERR(description))
+-		return PTR_ERR(description);
++	prep->payload.data[1] = (void *)(uintptr_t)sec_class;
+ 
+-	key = request_key(&key_type_keyring, description, NULL);
+-	if (IS_ERR(key)) {
+-		kfree(description);
+-		_leave(" = %ld", PTR_ERR(key));
+-		return PTR_ERR(key);
++	switch (sec_class) {
++#ifdef CONFIG_RXKAD
++	case RXRPC_SECURITY_RXKAD:
++		return rxkad_preparse_server_key(prep);
++#endif
++#ifdef CONFIG_RXGK
++	case RXRPC_SECURITY_YFS_RXGK:
++		return rxgk_preparse_server_key(prep);
++#endif
++	default:
++		return -ENOPKG;
+ 	}
++}
+ 
+-	rx->securities = key;
+-	kfree(description);
+-	_leave(" = 0 [key %x]", key->serial);
+-	return 0;
++static void rxrpc_free_preparse_s(struct key_preparsed_payload *prep)
++{
++	switch ((uintptr_t)prep->payload.data[1]) {
++#ifdef CONFIG_RXKAD
++	case RXRPC_SECURITY_RXKAD:
++		rxkad_free_preparse_server_key(prep);
++		break;
++#endif
++#ifdef CONFIG_RXGK
++	case RXRPC_SECURITY_YFS_RXGK:
++		rxgk_free_preparse_server_key(prep);
++		break;
++#endif
++	default:
++		break;
++	}
+ }
+ 
+-/**
+- * rxrpc_sock_set_security_keyring - Set the security keyring for a kernel service
+- * @sk: The socket to set the keyring on
+- * @keyring: The keyring to set
+- *
+- * Set the server security keyring on an rxrpc socket.  This is used to provide
+- * the encryption keys for a kernel service.
+- *
+- * Return: %0 if successful and a negative error code otherwise.
+- */
+-int rxrpc_sock_set_security_keyring(struct sock *sk, struct key *keyring)
++static void rxrpc_destroy_s(struct key *key)
+ {
+-	struct rxrpc_sock *rx = rxrpc_sk(sk);
+-	int ret = 0;
+-
+-	lock_sock(sk);
+-	if (rx->securities)
+-		ret = -EINVAL;
+-	else if (rx->sk.sk_state != RXRPC_UNBOUND)
+-		ret = -EISCONN;
+-	else
+-		rx->securities = key_get(keyring);
+-	release_sock(sk);
+-	return ret;
++	switch ((uintptr_t)key->payload.data[1]) {
++#ifdef CONFIG_RXKAD
++	case RXRPC_SECURITY_RXKAD:
++		rxkad_destroy_server_key(key);
++		break;
++#endif
++#ifdef CONFIG_RXGK
++	case RXRPC_SECURITY_YFS_RXGK:
++		rxgk_destroy_server_key(key);
++		break;
++#endif
++	default:
++		break;
++	}
+ }
+-EXPORT_SYMBOL(rxrpc_sock_set_security_keyring);
+ 
+-/**
+- * rxrpc_sock_set_manage_response - Set the manage-response flag for a kernel service
+- * @sk: The socket to set the keyring on
+- * @set: True to set, false to clear the flag
+- *
+- * Set the flag on an rxrpc socket to say that the caller wants to manage the
+- * RESPONSE packet and the user-defined data it may contain.  Setting this
+- * means that recvmsg() will return messages with RXRPC_CHALLENGED in the
+- * control message buffer containing information about the challenge.
+- *
+- * The user should respond to the challenge by passing RXRPC_RESPOND or
+- * RXRPC_RESPOND_ABORT control messages with sendmsg() to the same call.
+- * Supplementary control messages, such as RXRPC_RESP_RXGK_APPDATA, may be
+- * included to indicate the parts the user wants to supply.
+- *
+- * The server will be passed the response data with a RXRPC_RESPONDED control
+- * message when it gets the first data from each call.
+- *
+- * Note that this is only honoured by security classes that need auxiliary data
+- * (e.g. RxGK).  Those that don't offer the facility (e.g. RxKAD) respond
+- * without consulting userspace.
+- *
+- * Return: The previous setting.
+- */
+-int rxrpc_sock_set_manage_response(struct sock *sk, bool set)
++static void rxrpc_describe_s(const struct key *key, struct seq_file *m)
+ {
+-	struct rxrpc_sock *rx = rxrpc_sk(sk);
+-	int ret;
+-
+-	lock_sock(sk);
+-	ret = !!test_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
+-	if (set)
+-		set_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
+-	else
+-		clear_bit(RXRPC_SOCK_MANAGE_RESPONSE, &rx->flags);
+-	release_sock(sk);
+-	return ret;
++	seq_puts(m, key->description);
++
++	switch ((uintptr_t)key->payload.data[1]) {
++#ifdef CONFIG_RXGK
++	case RXRPC_SECURITY_YFS_RXGK:
++		rxgk_describe_server_key(key, m);
++		break;
++#endif
++	default:
++		break;
++	}
+ }
+-EXPORT_SYMBOL(rxrpc_sock_set_manage_response);
 -- 
 2.47.3
 
