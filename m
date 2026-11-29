@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971979;
-	b=k2ZKHid1iFSCSOqfOQmzxeupUNVOhNBOE/3gEAyR0NdaVXtDfmLfci9oenc768QEnMIx
-	 fH+5WbjtkRAsNMQRcSwBPBy+bdh/cP3ieWs8wVCOwWs27SSZH+HJl/Fjx2gjKzPQtOl1Q
-	 GNkMOOVdaR5TDHMbh9j0VpouSPCkiCEv75p9t4DUhXFGduKM3BXPDfwD470Bh7Q7vVDfQ
-	 oPLSafjYXmtYfBHcPxdKWQuc+RKgKhb+5LelvRrp9uZNa0gS4TX8RvaemAj3Q8DKRSK5s
-	 82SSFLyErY1lx6STS+bfqcO3qDs4bDgcDaZU0ux1buE84FE6xWpVQ6aRz2scRqMvbBA==
+	t=1795971983;
+	b=V/kwbXR872olrLBJghhIznEpNg9VyEgAr916qa1dR39AdAHsueALMGhK2+POLJbIXDpr
+	 PzhiscuwZLZiI8MpoDTtyf8WqeJZxBr33ut1rwKfHW55qhNRNwP5R02kmhrvMHHMzAX8m
+	 ctSWh+luAgKQtx6oquANOGzU/SlLpf5+rntqUL/saLOPggKycLROelFurxdV30aFCnBNM
+	 ZWp6iQZ0DTlQWsNYh+TjbO+5NcaqlYgXn1XovGqyEjecHG/CF/xMConNr0glZyPwkdIo7
+	 j12qBrW7qpIP6YTyE6lxBgFnrp+U7/eqLTGAkiPFzSK83btzfJjSD7Nw7f86BZcT33w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BV54zJZO+Q5l4lbnvoplVnRsbkkqv9C8ydkX17QOF3c=;
-	b=Do0HU+4UMiR+SNIfE2XRjgaYI5R19pe1SWKKVnYf3zYUTaA7kOz5jaUwYRP13cRXYoLb
-	 Z4C88H6ayglhHJyCWlRnq9Ayfu7sacrVNdvh4XQBSew8WImMnWoDuueBwbkBQywgh/1Am
-	 wK4uiCSv8k2llRv8xvD4mXCF1v5xGzGDKaduYdSGCOwciSddzPWXORkMLxI36cf3IrzEU
-	 2vAppdGvJBpaIPV0NTBVk5aS6igHWAa+aY7c/+ns7tGZb5fwptpNrWiz1vgPvRjmmasVh
-	 Lwo4q2tAazv6LbsGAR5TL7S36+OH/xp/HmBmCUuZzBTZ4tUCG3H+EjdY4noHRD/OwoA==
+	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
+	b=JMIVVvMHlHMgV9eRZHl77MkxU53lbCmQcAhyXPSEtBPWQ/siUqOYUj9fbDqTmVhxR0oG
+	 wIrNAhRNeISp8HtJJUAFPy8hOUtqBHz5k0nOhsIx7CJ6Vo2iJ+s7bO1eFy9cz36iDVBSJ
+	 cxqdcovF0xodYmHGL1s28JVVrYlKUUtj+woULSQJK1uV7uHN5F5tjf7jGI12VYBRgVHp9
+	 X4a9umUvj3EFtWB3EYNTrWFpou/DZ2oXUw1s8i76InjBftMUTiP9aXFUtJERfNJFUF+4c
+	 E/VaN+XTNz9sKZBwXwExIdSefHOvq8IY3FGUeewN3jcmSOifVc+hqVlgjkgcRyZ8wYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HR6R/dIj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoDQFaL8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8BFD606A32F;
-	Sun, 29 Nov 2026 17:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CFF09606A327;
+	Sun, 29 Nov 2026 17:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR6R/dIj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A980B1F00939;
-	Sun, 29 Nov 2026 17:06:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoDQFaL8
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 859ED1F00926;
+	Sun, 29 Nov 2026 17:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795971979;
-	bh=BV54zJZO+Q5l4lbnvoplVnRsbkkqv9C8ydkX17QOF3c=;
+	s=k20260515; t=1795971983;
+	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HR6R/dIj2iR2mz5yQF3yGHruR+RTa4UgUyjrZiTx0BmvKpB03FumZymRXzhezEbUE
-	 JYDR+0TI0TCuw8AR5sGbU/63BSGE0iUEiQ8VQ+wiBO8Yi25DFYo3kxWcSPHBiPOHTx
-	 vb5xVdwDfUnrJ9VLxh1p+yrC18y75mNFRY7+22NJfSL2Z1V3FbXhCZ3QOJWX60i3RQ
-	 mIpckSx3GEerdQLWwfb1dUMf6jsIf8m4qlNltqrXPPM78Ue++y5HJq9n3QB2RWpqtm
-	 gt2ljUwd6kplIspb7vccDhJDZrYtHXFWa1zeQG7YvVsw0MpioHmMOYPhzsNRzu5D4Y
-	 tsjnChC5ylIiQ==
+	b=LoDQFaL8j5Hb5NJtpxcRPuS27BczU0t4z+lJMTcd2GVYU2vgMmdTWJrPdg+3qqDSA
+	 EzIHn/ki+S7zRFMUzoLjbL449qxzHIX+YUJq09kKY37UhjcaGevOQUhkxsCx1smTlc
+	 1DCfr8PUi9XGZChJAZBLl9iyybiOLGFiiTm1f5jIyHzkH+WMxE5g87lkyu/tHl+HkA
+	 AS7zWXUxOjwWuqVYSXzE3X9Sed+EHs7YzwspjxJjI6I+NGnSRlYbWexUEwIZTAx6ry
+	 caQP4xEDOjr3R1ZNZPhbUZWjT3N55Kn0Pkw1QhUMMTSA6unYkmpeHTyXRvV6rL+Pho
+	 2TSHsx6EqgLXg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -83,9 +83,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v7 07/14] s390/cert_store: Start tracking subsystem keys
-Date: Sun, 29 Nov 2026 19:05:36 +0200
-Message-ID: <20261129170543.2915157-8-jarkko@kernel.org>
+Subject: [PATCH v7 08/14] rxrpc: Release conn->key when init_connection_security() fails
+Date: Sun, 29 Nov 2026 19:05:37 +0200
+Message-ID: <20261129170543.2915157-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129170543.2915157-1-jarkko@kernel.org>
 References: <20261129170543.2915157-1-jarkko@kernel.org>
@@ -100,309 +100,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cert_store falls back to unregistering and re-registering
-key_type_cert_store_key to purge keys when keyring invalidation fails.
-Once unregister_key_type() stops reaping live keys via key_type_dead,
-that fallback can no longer clear extant certificates.
+Clear conn->key before calling key_put() when init_connection_security()
+fails, publish conn->key with smp_store_release(), and read its serial
+under rcu_read_lock() in rxrpc_connection_seq_show().
 
-Register key_type_cert_store_key once during init before creating sysfs
-attributes, and track subsystem-created keys explicitly so that the
-refresh operation unlinks and invalidates previous entries directly.
-
+Fixes: 17926a79320a ("[AF_RXRPC]: Provide secure RxRPC sockets for use by userspace and kernel both")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 175 ++++++++++++++--------------------
- 1 file changed, 69 insertions(+), 106 deletions(-)
+ net/rxrpc/conn_event.c | 7 ++++++-
+ net/rxrpc/key.c        | 3 ++-
+ net/rxrpc/proc.c       | 6 +++++-
+ net/rxrpc/rxgk.c       | 3 ++-
+ 4 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 6e518ff38322..45220bcc9cdc 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -17,6 +17,7 @@
- #include <linux/key.h>
- #include <linux/keyctl.h>
- #include <linux/kobject.h>
-+#include <linux/list.h>
- #include <linux/module.h>
- #include <linux/rwsem.h>
- #include <linux/seq_file.h>
-@@ -317,6 +318,18 @@ static int check_certificate_valid(const struct vce *vce)
- 	return check_certificate_hash(vce);
- }
+diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
+index 611c790bc6d0..096807f13354 100644
+--- a/net/rxrpc/conn_event.c
++++ b/net/rxrpc/conn_event.c
+@@ -298,8 +298,13 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
  
-+struct cert_store_key {
-+	struct list_head list;
-+	struct key *key;
-+};
+ 		ret = conn->security->init_connection_security(
+ 			conn, conn->key->payload.data[0]);
+-		if (ret < 0)
++		if (ret < 0) {
++			struct key *key = conn->key;
 +
-+static DEFINE_MUTEX(cs_refresh_lock);
-+/* Owned references, protected by cs_refresh_lock. */
-+static LIST_HEAD(cs_keys);
-+static struct key *active_cs_keyring;
-+static struct key *cs_keyring_parent;
-+
-+/* Return an owned reference to the user session keyring. */
- static struct key *get_user_session_keyring(void)
- {
- 	key_ref_t us_keyring_ref;
-@@ -326,139 +339,76 @@ static struct key *get_user_session_keyring(void)
- 	if (IS_ERR(us_keyring_ref)) {
- 		pr_dbf_msg("Couldn't get user session keyring: %ld",
- 			   PTR_ERR(us_keyring_ref));
--		return ERR_PTR(-ENOKEY);
-+		return ERR_CAST(us_keyring_ref);
- 	}
- 	return key_ref_to_ptr(us_keyring_ref);
- }
++			WRITE_ONCE(conn->key, NULL);
++			key_put(key);
+ 			return ret;
++		}
  
--/* Invalidate all keys from cert_store keyring. */
--static int invalidate_keyring_keys(struct key *keyring)
--{
--	unsigned long num_keys, key_index;
--	long keyring_payload_len, rc;
--	key_serial_t *key_array;
--	struct key *current_key;
--
--	scoped_guard(rwsem_read, &keyring->sem) {
--		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
--		if (keyring_payload_len <= 0)
--			return keyring_payload_len;
--
--		num_keys = keyring_payload_len / sizeof(key_serial_t);
--		key_array = kzalloc_objs(key_serial_t, num_keys);
--		if (!key_array)
--			return -ENOMEM;
--
--		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
--	}
--
--	if (rc != keyring_payload_len) {
--		pr_dbf_msg("Couldn't read keyring payload");
--		rc = rc < 0 ? rc : -EINVAL;
--		goto out;
--	}
--
--	rc = 0;
--	for (key_index = 0; key_index < num_keys; key_index++) {
--		current_key = key_lookup(key_array[key_index]);
--		if (IS_ERR(current_key))
--			continue;
--		pr_dbf_msg("Invalidating key %08x", current_key->serial);
--
--		rc = key_unlink(keyring, current_key);
--		if (rc)
--			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
--		key_invalidate(current_key);
--		key_put(current_key);
--		if (rc)
--			break;
--	}
--out:
--	kfree(key_array);
--	return rc;
--}
--
--static struct key *find_cs_keyring(void)
--{
--	struct key *us_keyring;
--	key_ref_t cs_keyring_ref;
--
--	us_keyring = get_user_session_keyring();
--	if (!IS_ERR(us_keyring)) {
--		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
--						&key_type_keyring,
--						CERT_STORE_KEYRING_NAME,
--						false);
--		key_put(us_keyring);
--		if (!IS_ERR(cs_keyring_ref))
--			return key_ref_to_ptr(cs_keyring_ref);
--	}
--	return NULL;
--}
--
- static void cleanup_cs_keys(void)
- {
--	struct key *cs_keyring, *us_keyring;
-+	struct cert_store_key *entry, *tmp;
-+	int rc;
+ 		spin_lock_irq(&conn->state_lock);
+ 		if (conn->state == RXRPC_CONN_SERVICE_CHALLENGING) {
+diff --git a/net/rxrpc/key.c b/net/rxrpc/key.c
+index cbd26da44951..8fb30848011d 100644
+--- a/net/rxrpc/key.c
++++ b/net/rxrpc/key.c
+@@ -686,7 +686,8 @@ int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
+ 	if (ret < 0)
+ 		goto error;
  
--	cs_keyring = find_cs_keyring();
--	if (!cs_keyring)
-+	if (!active_cs_keyring)
- 		return;
+-	conn->key = key;
++	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
++	smp_store_release(&conn->key, key);
+ 	_leave(" = 0 [%d]", key_serial(key));
+ 	return 0;
  
--	pr_dbf_msg("Found cert_store keyring. Purging...");
--	/*
--	 * Remove cert_store_key_type in case invalidation
--	 * of old cert_store keys failed (= severe error).
--	 */
--	if (invalidate_keyring_keys(cs_keyring))
--		unregister_key_type(&key_type_cert_store_key);
--
--	keyring_clear(cs_keyring);
--	key_invalidate(cs_keyring);
--	us_keyring = get_user_session_keyring();
--	if (!IS_ERR(us_keyring)) {
--		key_unlink(us_keyring, cs_keyring);
--		key_put(us_keyring);
-+	/* Invalidate even certificates unlinked or linked into other keyrings. */
-+	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
-+		key_invalidate(entry->key);
-+		key_put(entry->key);
-+		list_del(&entry->list);
-+		kfree(entry);
- 	}
--	key_put(cs_keyring);
-+
-+	rc = keyring_clear(active_cs_keyring);
-+	if (rc)
-+		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
-+	key_invalidate(active_cs_keyring);
-+	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
-+	if (rc)
-+		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
-+	key_put(active_cs_keyring);
-+	key_put(cs_keyring_parent);
-+	active_cs_keyring = NULL;
-+	cs_keyring_parent = NULL;
- }
+diff --git a/net/rxrpc/proc.c b/net/rxrpc/proc.c
+index e9a27fa7b25d..8c17514c0c57 100644
+--- a/net/rxrpc/proc.c
++++ b/net/rxrpc/proc.c
+@@ -146,6 +146,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 	struct rxrpc_connection *conn;
+ 	struct rxrpc_net *rxnet = rxrpc_net(seq_file_net(seq));
+ 	const char *state;
++	key_serial_t kserial;
+ 	char lbuff[RXRPC_PROC_ADDRBUF_SIZE], rbuff[RXRPC_PROC_ADDRBUF_SIZE];
  
-+/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
- static struct key *create_cs_keyring(void)
- {
- 	struct key_restriction *restriction;
--	struct key *cs_keyring, *us_keyring;
-+	struct key *cs_keyring, *parent;
+ 	if (v == &rxnet->conn_proc_list) {
+@@ -168,6 +169,9 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 	scnprintf(lbuff, sizeof(lbuff), "%pISpc", &conn->local->srx.transport);
+ 	scnprintf(rbuff, sizeof(rbuff), "%pISpc", &conn->peer->srx.transport);
+ print:
++	rcu_read_lock();
++	kserial = key_serial(READ_ONCE(conn->key));
++	rcu_read_unlock();
+ 	state = rxrpc_is_conn_aborted(conn) ?
+ 		rxrpc_call_completions[conn->completion] :
+ 		rxrpc_conn_states[conn->state];
+@@ -182,7 +186,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 		   refcount_read(&conn->ref),
+ 		   atomic_read(&conn->active),
+ 		   state,
+-		   key_serial(conn->key),
++		   kserial,
+ 		   conn->tx_serial,
+ 		   conn->hi_serial,
+ 		   conn->channels[0].call_id,
+diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
+index 77a67ace1d24..ad0c883ab5d8 100644
+--- a/net/rxrpc/rxgk.c
++++ b/net/rxrpc/rxgk.c
+@@ -1255,7 +1255,8 @@ static int rxgk_verify_response(struct rxrpc_connection *conn,
+ 	if (ret < 0)
+ 		goto out_gk;
  
- 	/* Cleanup previous cs_keyring and all associated keys if any. */
- 	cleanup_cs_keys();
--	us_keyring = get_user_session_keyring();
--	if (IS_ERR(us_keyring))
--		return NULL;
-+	parent = get_user_session_keyring();
-+	if (IS_ERR(parent))
-+		return parent;
-+
- 	restriction = kzalloc_obj(*restriction);
- 	if (!restriction) {
--		key_put(us_keyring);
--		return NULL;
-+		key_put(parent);
-+		return ERR_PTR(-ENOMEM);
- 	}
- 	/* Reject all links, the kernel bypasses the restriction. */
- 	restriction->check = restrict_link_reject;
-+
- 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
- 				   GLOBAL_ROOT_GID, current_cred(),
- 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
- 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
--				   restriction, us_keyring);
--	key_put(us_keyring);
-+				   restriction, parent);
- 	if (IS_ERR(cs_keyring)) {
- 		kfree(restriction);
- 		pr_dbf_msg("Can't allocate cert_store keyring");
--		return NULL;
-+		key_put(parent);
-+		return cs_keyring;
- 	}
- 
-+	active_cs_keyring = cs_keyring;
-+	cs_keyring_parent = parent;
- 	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
- 
--	/*
--	 * In case a previous clean-up ran into an
--	 * error and unregistered key type.
--	 */
--	register_key_type(&key_type_cert_store_key);
--
- 	return cs_keyring;
- }
- 
-@@ -496,6 +446,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
- static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 			       struct key *keyring)
- {
-+	struct cert_store_key *entry;
- 	key_ref_t newkey;
- 	char *desc;
- 	int rc;
-@@ -504,6 +455,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 	if (!desc)
- 		return -ENOMEM;
- 
-+	/* Reserve cleanup tracking before the key can be linked elsewhere. */
-+	entry = kmalloc_obj(*entry);
-+	if (!entry) {
-+		rc = -ENOMEM;
-+		goto out;
-+	}
-+
- 	newkey = key_create_or_update(
- 		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
- 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
-@@ -515,10 +473,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
- 	if (rc) {
- 		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
- 		rc = -ENOKEY;
-+		kfree(entry);
- 		goto out;
- 	}
- 
--	key_ref_put(newkey);
-+	entry->key = key_ref_to_ptr(newkey);
-+	list_add_tail(&entry->list, &cs_keys);
- out:
- 	kfree(desc);
- 	return rc;
-@@ -738,13 +698,13 @@ static int fill_cs_keyring(void)
- 	if (rc)
- 		goto cleanup_keys;
- 
--	rc = -ENOMEM;
- 	cs_keyring = create_cs_keyring();
--	if (!cs_keyring)
-+	if (IS_ERR(cs_keyring)) {
-+		rc = PTR_ERR(cs_keyring);
- 		goto cleanup_keys;
-+	}
- 
- 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
--	key_put(cs_keyring);
- 	if (rc)
- 		goto cleanup_keys;
- 
-@@ -757,7 +717,6 @@ static int fill_cs_keyring(void)
- 	return rc;
- }
- 
--static DEFINE_MUTEX(cs_refresh_lock);
- static int cs_status_val = -1;
- 
- static ssize_t cs_status_show(struct kobject *kobj,
-@@ -829,14 +788,18 @@ static int __init cert_store_init(void)
- 	if (!cert_store_kobj)
- 		goto cleanup_dbf;
- 
--	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-+	rc = register_key_type(&key_type_cert_store_key);
- 	if (rc)
- 		goto cleanup_kobj;
- 
--	register_key_type(&key_type_cert_store_key);
-+	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-+	if (rc)
-+		goto cleanup_key_type;
- 
- 	return rc;
- 
-+cleanup_key_type:
-+	unregister_key_type(&key_type_cert_store_key);
- cleanup_kobj:
- 	kobject_put(cert_store_kobj);
- cleanup_dbf:
+-	conn->key = key;
++	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
++	smp_store_release(&conn->key, key);
+ 	key = NULL;
+ 	ret = 0;
+ out_gk:
 -- 
 2.47.3
 
