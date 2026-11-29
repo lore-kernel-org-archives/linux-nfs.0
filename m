@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795914895;
-	b=zATCPM82CGC38ALQZOU4zQ1HLFGjHutCohJyuIS/ztyDB+OHLcs3uxGIljzkXhk9hwBQ
-	 E4zwNulgB6lo88ZDqqYMkZPCmyckzsrGntjK8fVXC0XASomAbu0tiCxegr33gOzY6wfk1
-	 214ggm0OrcaB0aNUelDFeQL4mx0SuE+koAsWGHxuZa4E7rK97sY9P+GHF6EWY0gKqk61u
-	 7OmZn1eTdUWwwi9iYhAyfDpKUtWl9vq9typyG+xXVkSMApIAaPV0QzqS5ecvLK4PS/Omj
-	 0lzEFCnvrAz29EC7d2hjBDpy9ntKJeFHJA5nx4xMIH5LD2JiFWLcsuXmicOGh18/jcg==
+	t=1795914929;
+	b=fDlDcAEdr0KfwS2oZuCQT8dlJhIUA53ms3Ck624fJP1D6NrgW8uJq/QyYynszEUdd17i
+	 8kn5HVZhvpEM+KrBiihNj6dh9MFBYyuNqo64Jk+i6PBBCqhL9AGtSSX0wd1U2qlx9u8ax
+	 MclR7wt1FhtxlLsxMlQt+eCkvdQwXGw35FvgeGuimeZLTCGANqcWlMOJqhC2k4Bf3jwiZ
+	 KntnXrFlDfcgpw0DUjfTKVnicaQE17TPRh2bKC1ohH/odIDh98QWPrgWt55a9gIUHED5t
+	 rVFvF1xXqjAJhb+r5wlupRiZrDRMB9aCiawpTxm0w3sRnhuRmJ98MRkcbJHOHxBSrsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914895;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nndlq7YxBVlw72Pn87TNncM6B9bMni+PXv2U8Oq9p/w=;
-	b=L45DU9fnF3lAsvn1VlZQ8cvCNf4wQcgn1sD40/GkL1PxjZA/8o8kmcj5J5bSGEZaU3HU
-	 KHvrVNo00D5k4O1JbMfea5B4TBFG3/Wdzl0+6xTAmBCVdne1PrmsSYXA60mU967aHeeWC
-	 /nebWw4QKo3ZS+Kg73S1qPsEsdia0Ka2trpFz8n0p4RQGBiAvqH+g0nGdJJjlVKaIE8lG
-	 uzsUfLAICfTYc0Hdu3an8WR15ikniaZl3C9X76IPHIUCPq3CztR91E2rdqcl9yN6SWbZ/
-	 K6/ZqZipHyfTi/4kmMjO8KisHY9/ei4p/1iZN+3GrGRY+WbqSNSs7xrgbc3IsgfEj0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795914929;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=hzogYRbMN9Uotco67FgnUGaVbICxju5QKdo4nPcuutw=;
+	b=1V7GEAPwpDULdhkR67kqswps7QmhmifeBHXhJV1jMB5F0dT9L9zGqamhF4CbwJCVh1CY
+	 /HVj8Dmlk8TvFgVMAI+Faib/n05SrFS6ON8ROHn0c1gnMDqvLgBpv1ZnuexotPuu8eeIu
+	 nMExPhRHBxiq9ThnTysGOabmeAcEDNoiXvx/jScvSlVOXqC2Ccp6L+IuhcTpnBPMS+jf7
+	 UQy+RDnMTODbaeNyrR+/r0gdlZSU2wdoKILd+H+yzAyg7j8hJyeQjRh5jJOV3BjqoEQHV
+	 +c1MIW5wCl+tg2/W2cCxPUc3PcSMf3uwv8Db2Z57Vj0R+xUoCszWtxN/3JN+/VG4PyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Xd2n+i3s;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jy/oWhoU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5FE606A31C
-	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 01:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5FE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF23606A31C;
+	Sun, 29 Nov 2026 01:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Xd2n+i3s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795914892; x=1796174092;
-	bh=Nndlq7YxBVlw72Pn87TNncM6B9bMni+PXv2U8Oq9p/w=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Xd2n+i3sBs8UhVi4IyrWRz2r8TVTYmYnqQ4YsI/N+U6365/hxAj6ogPFKlUrnqbEU
-	 ejrMerYSFnZs5v6kXhN8Rm8kMbhFmdx1aMUgUhaXGsQSmCVlRsgoTjE5MhRIsSiy/z
-	 Do5wDOb2t21e4qzN1L5YX8tmXPVJZ7FM6jCB/hHmI+7VijWF44fuhpiiLfCjFlgHDI
-	 lul5cN1LfiWWx7XeI7X2N41C8AIcfrN1rSDx47CefLvI943T0tZGtw2k3+iUh5h8ZU
-	 AbHyL94AYHNL5fd6gGZB9R+YDOYkQacvZ5qUR+wlxCuygpkUuuzE7X/TVnCdl9L0cz
-	 aPrf21WANLjYg==
-Date: Sun, 29 Nov 2026 01:14:47 +0000
-To: "linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>
-From: account65536@proton.me
-Subject: Why is exportfs separate from mountd?
-Message-ID: <mIJvmmMORe60AUjsi2-4qSMxablhdIERvKG9NAhv155q5e_ccwlTMQ0gXjTzZjRes1nFK9HhKSqcgVBGfM7da-v7O_EhgZ2upNCCuVF6stc=@proton.me>
-Feedback-ID: 153975737:user:proton
-X-Pm-Message-ID: 3b3779f235ef82b326f4ea7032f606beeed42b2f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy/oWhoU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21BE1F000C1;
+	Sun, 29 Nov 2026 01:15:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795914929;
+	bh=hzogYRbMN9Uotco67FgnUGaVbICxju5QKdo4nPcuutw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Jy/oWhoUaevUs98rGYxXesVquDOGyLWeyR+qv2XIgqOh1rndKR3/aSnNChRDZ/wBM
+	 FBo7wbpzrXAGgWDMpDFJbq7vtSguWrM1dktLkmv/14KqBZbVT/D1j4tZg933gxJ7Ei
+	 RTFVcsuXpFzBT98lGcC3+wHUBc7p6wiOqalUnnYU07OyaDb1iHd+M9mSczj0VIeyRt
+	 TM9UrLZH7itu+ILTIjVlN6Xy2BBB5q8luZhW8/WaY0KpdvASXt1X/56pgWtypRquTS
+	 6qeYPoXrZVoxsZKRfShXHvyIE7ur+uHLblIFDJUAHO5zLeItdFoc1PM8exHQkXnxGU
+	 Lq7ndLHKv34rg==
+Message-ID: <80c8d48380cf6e677f4414bd867546681d013d1d.camel@kernel.org>
+Subject: Re: [PATCH] NFS: clamp WRITE reply count to the requested count
+From: Trond Myklebust <trondmy@kernel.org>
+To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 28 Nov 2026 20:15:27 -0500
+In-Reply-To: <20261025180311.349348-1-teel4res@gmail.com>
+References: <20261025180311.349348-1-teel4res@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -60,9 +60,59 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Is there a technical reason mountd doesn't own the export table itself, rea=
-ding the config and reloading on command, with no exportfs/etab? Or is it m=
-ainly historical?
+On Sun, 2026-10-25 at 11:03 -0700, Cheng Yongkang wrote:
+> nfs_writeback_update_inode() uses the server's WRITE reply count for
+> the
+> size update before nfs_writeback_result() compares it with the
+> request.
+> That comparison only rejects a smaller count, so a server can return
+> a
+> count larger than the request, make nfs_writeback_check_extend() set
+> fattr->size beyond the requested extent, and grow the client inode's
+> i_size.
+>=20
+> Clamp the reply count to args.count before the size update.=C2=A0 This
+> keeps
+> the attribute barrier and completion accounting within the write the
+> client actually issued.
+>=20
+> The inflation was reproduced 3/3 times with a fake NFSv4.0 server
+> that
+> answered a 1-byte WRITE with count 0x40000000; with this clamp the
+> client keeps i_size at 1.=C2=A0 A reply with the requested count still
+> gives
+> i_size=3D1.
+>=20
+> Assisted-by: LLM
+> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+> ---
+> =C2=A0fs/nfs/write.c | 7 +++++++
+> =C2=A01 file changed, 7 insertions(+)
+>=20
+> diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+> index 623e7ef..0dbcaeb 100644
+> --- a/fs/nfs/write.c
+> +++ b/fs/nfs/write.c
+> @@ -1467,6 +1467,13 @@ void nfs_writeback_update_inode(struct
+> nfs_pgio_header *hdr)
+> =C2=A0=09struct nfs_fattr *fattr =3D &hdr->fattr;
+> =C2=A0=09struct inode *inode =3D hdr->inode;
+> =C2=A0
+> +=09/*
+> +=09 * A server may report more bytes than the request asked
+> for.=C2=A0 Do not
+> +=09 * let that count extend the inode size or the attribute
+> barrier.
+> +=09 */
+> +=09if (hdr->res.count > hdr->args.count)
+> +=09=09hdr->res.count =3D hdr->args.count;
+> +
+
+If your server reports that it wrote more bytes than than the client
+actually sent, then it is very, very broken. Do not use it!
+
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
