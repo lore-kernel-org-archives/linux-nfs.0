@@ -1,83 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989321;
-	b=hDxVCrS+2zm662cr6JdIWL9Mcx1lunPhSnKR316kpmT/6q1Rz4GPqlRl9oNF7t36JXya
-	 mULeRcsjeZ+x2n3LPzpz9M17AXmQu+3nH3hplQLyVEiupwqIVcNJ3bE0m0VAU5KP2l/P7
-	 hTNUOvR/iOlnI3ekX7olDVwK5cLDejk/qat4OHON8McsMMu4IkZkiQPx6g8Y84FMpWIve
-	 Z4UXHiAkWAa7qI63cUcntqGxGCIMxR8KR/1IOyuV1OX5TgGBTkJWAzUawWAnfMACeNhJY
-	 M/bCHXJSJmQOZRP0GMgDX19l5NAA2d+8ugswTTYNb3lJKuFwDdvlsL6k+bomnPsc7cQ==
+	t=1795989890;
+	b=rhYjLZE+XtV61v2ZaDmdLFm/PeiYsAfgBkhCEWtjiI9lKXIOBy7R1d6Yczqz8uM9FTZO
+	 RUfCZ1PENCRDxsCsq91ATSDK1Fgy2aSheME4c8vBjjJtBZ/Es8oD98lSgCX2Gfc5zqzg9
+	 4ftCw8pREgAvvRj0ponP5WlOFIFmjDmhXCrmM4efzHtOv/V0UOi3qsizlN5/6fOHky+uu
+	 fiufP1OPNn2N6CI3C0uJ8aAL1ghVORsO77xO5k8Uc0tag6Ns8c4ZB7s4TQbyEA3g+zReu
+	 nJ0V2pebm2GQNGXQkHA6bHF1fY//l+YbPI1cUulBCWSJkAs2OYaeo97ibKP/yZ1lrVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-	b=uFb7kCuBqALOaiBrIQUEHCPXEU2wsQvesgvJDyguQlJK1b8AiBqn9SEb/KGbl+Qod7mL
-	 jJmCFQYsKnXdXcFKL0rzWJQdTB6MKhf2CPaDMJg3ucd8g1rr7pKZtR+RKE1G9N3VMQfIH
-	 cuLbnJlXZC48d2H+SbbLUqAco+w/X8BFsltvtarv/85kS+MW/ZPj07eWKhl16tMH9zDPx
-	 9800JZPKsoW+hsBaOO+soXvawfvxmTqkgp8nelRwzGA0LNwQLC1TAwgOulIagasWaf3yK
-	 HKd5DGNRQwXPycYRhMhoPfzRQZhVGfLpGX+xJj5h9hU1044NjZq+QmufmD4B7Q2H3MA==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=AjaeJzRkbAl6H/AV+0KDVH4oAvc+VPpjx3jGy6j6Nsg=;
+	b=b4gScfjKAsSLNFbGpC3n2aNqFewbbUwDDrsWTKsTuu5WSM0MWqetQMdkTQrVWPfmBqbN
+	 WyPtNHeITfSany3cfC+ALuLWAljwOCFSz5YVbBumDCt383D+YDWBK73Lvard030B6UNxi
+	 Ki5x19AZH4dUNOjEWBYnsLVXtEWdQZuSvEPDKNoXCavoJoGzKRR2/dONc48IfkDG66gZ+
+	 ayykvIKcgf11qRYIg37pcXDMlaoCDlU0XxEf6FgJe17OitOtpi0uYJmeXIs5UGNgJh07c
+	 2mLozWRinn9cTXh0eWlAebrWj6E/3y/htjyjp/96R5/FgzK7qG0WZ/eLfOsv+r+t5Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CtF5TZa6;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A5E606A32D
-	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 21:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A5E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3B9606A31C
+	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 22:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3B9606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso4464451f8f.1
-        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 13:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CtF5TZa6
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-6b1afdf5196so3774932eaf.2
+        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 14:04:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795989319; x=1796594119; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-        b=WpWVcoY9o8B2czkCOM0sh6j3I09TTwvuAE5Zytz6HO8JhPW1vSXcU/rCtp+r6rpJ1t
-         8WlK+ctD3fpnNpKm0U5fnvRCNf2rz7e+fDLyuehTKJV2NLlF+CjN8KsnJxRYgZEIOxme
-         r2yih42BtlJrSuty3lykvk6V47ZyYIRV5LtK+qpsucxk/hM+0bOtvF6iJ98tt2GuzZuB
-         3ZHzNUJduTEYgV/yeSNXLvLxel/VN0dne/3rMMhUH85IFq23Zq4VLlbeUX0rHMapgils
-         vsRHRymy0ut5lFfVHdU0/3nxwFJme9HL+P9FEr3UcjYfnOd9QY8hILAAza+iHJB2GqUb
-         04cQ==
+        d=gmail.com; s=20260707; t=1795989888; x=1796594688; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=AjaeJzRkbAl6H/AV+0KDVH4oAvc+VPpjx3jGy6j6Nsg=;
+        b=CtF5TZa6S5pbv+QM8GK6ndkaW7cta2gUXFeH6wHO3hnfGGC8U6n6kfNKf4WBpLa5xC
+         xpPKGyKJAyOQszpgk8D09Vcn3weEB46VJX6UT0LSuDQF9cwDwzTMqPLcZKGQsUZgG9kh
+         DtM4u9IjbeqJjt02uh4zD6s8kIh4cXLyx3zV+Z/VV7dBHjNz/piQ7UuBFMwtJXf3BPj9
+         wgMjqLg6K+5Pe06X8JEl1clXAK5KBIxtv69mAM95dV20uOo+uAeMl98+n1/PxKRo/T+O
+         F2qp4KCvYsk+elVFZDc9SYtasb8jRQuPsoa4q4AsOAw56OdKguHqCBUlmXjN3ekY/iwi
+         929Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989319; x=1796594119;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-        b=2tw2bdMlpjvJ65Ik9U6I42OuPmgQLr8SIAsoulQqsyut9MXM+bfn5MSgloVEtxL4Sv
-         P+aq+WYCvWShXz7q0+RuNZexnK3wa1BsFGE9VoiEnCg9BET7uzOkLFn3YcH68yFn5V1/
-         1UcTN1BdwBB11KBG4R9zYuvykl+CFv6q1RFsiKY842o52IsItbtlXt2X9fTzpYr1alcI
-         /WhRwYVUGoYrlRzH1TZZZN7myPav6tYOoSMBKZe/FRwIZU0zJws1KpvXAJ4P+5jyqwac
-         ALz9Kwa72QmC7RXkQL1JDEi0IRZJALoeirwvY+bUBNHIYnBhf6eQQpcgcHSmoqm/tabk
-         cKbg==
-X-Forwarded-Encrypted: i=1; AL+hErEgN1vpGsSjTMQkeIJhHyomZwXPoA4VSg3pjNq5AUj3cvATY9UkiUbJiSvzydEhwSw43Rrrq0rSQgE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LqvtVcffW6eLhVU2AjbSmdlO9P4UnnPGUdKH6i8jkUHxo79Dh
-	37NzTqeDvJqUzfgcH3iIObEJ1IqA8xQI+SA+mn+lgjUy0CtdPAi3AfE3
-X-Gm-Gg: AZFdTZdCVm08o9dNVAI5bB/FYKId50Wra/Uv3va47Aa0eBupgjz9Er7XRFZsq0GZzBQ
-	u/HbgkHv4Rc7S3wrJdUvzv1ZaKshw9vVkEoi38Az5IrFfNdpsRCbtlPwx8HJNh2tnJDcQNqw2S5
-	RPftOS/NLuNaO5wrEDaX1+JWlUNyvHj70AWIRXyFv0USv0fv9iLvryUsWHq3lhpBv7R1WlyhvEQ
-	+yfc/NgQL7u/MgJ8zul6PUS64PBCdzlAcKu6Wa4LJO18J3v7nqa6JH2lNjLFg20BbKshcOulFWv
-	h3J9+AfilfLlMrarjU8LUcej92fh+1+QIGJs5S8f3HXcqe0Ix9TqMQbKSsO1kJw2YfrG1Hy3tk+
-	3cgRyu+OJkcHZFiyp8BNT5iiOxjQ6JxN6DExtQ5L8UqyaWG2Mnty1b97X0UiMdVTiMtI3caIePf
-	PEDp4QFbfv00gC33OtS2Hg7BvGlE0FUFKDKfCBaYUqry+eq6GPa11weZmgpnT6oyU8vYCZu4AV2
-	HKiubsBxTVvO+TnDKAajiEXOEoc7uFviEwp5b5A017Vg9RcisOq4ER5cS8AeKcXk00byPNFiOMb
-	0ud0mHPfRx3zSBujB7bVVJsMNw==
-X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr64462412f8f.40.1795989319461;
-        Sun, 29 Nov 2026 13:55:19 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d55sm60188730f8f.5.2026.11.29.13.55.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:55:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795989888; x=1796594688;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AjaeJzRkbAl6H/AV+0KDVH4oAvc+VPpjx3jGy6j6Nsg=;
+        b=OZV+cNPgv3/xlKaO7WnOIzFnBrXr3zQg4LEX3NWqseh6lTV0vJtGgA7pf3CmHnrJU3
+         lyKIuVg+W+YfYQfvYD3rw7zYoZZHItOhiEsMk8UvwG6jOoi+0FGTV8ShVaDsGiarWU/u
+         s2igeGprKZ/sNxpLbW6/Rs7ph+Bp56ujsmfJ/hm5ybGMCt9Pw5/ibWlm6QuG4TBGbBsc
+         8D0p05QNQUsgls95Ib//1UqyDyKnFgz1uVac141XJyw42DMxX4UGoPZZ8JsTuvOVyKfz
+         V+yPSYFJj/O00OwhETBaV2yFDl3JDx8H13Y/FjTh9RumiMu3eUsL0I0nAtLZ5VK3GZvu
+         txGw==
+X-Forwarded-Encrypted: i=1; AL+hErEhTIuW02Cf2lVx91NraFG3POYbZTbAi9Tr1Ac0QZSLC2c6DZo6pNg5CzK70VvTruRip62SwM3zhYg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9eF8ChOv0YquTbZS8XAYyvs45umHRqu2RK7QmIJIBj/z3q/NMX
+	JRz7t1zVOOwFW/UvpOsqDVIwG72raYhZ7v0llQQVSuinrfmp9etdK/OcuZuu
+X-Gm-Gg: AZFdTZcic81vPa2OGPNLBMBEOLRN4rLCfXp1z84vj7zYpt64vGeYt1owae1kaP/Mix0
+	1RdTYFcJr/MJKuij/2OcS5RTbrVbPLibeMykZnaDpeJ+KQd1+lJ9sqwZzsJAQgcrUq+hSgC6Tw5
+	IlGYgJE59l6kTQC6y6iLMFZHsXiWBnW65p2z2RuEBfz0R8HnXN/JAxJxnNtiWqMf75Np0pdVW9n
+	s9O21ih58zN1kWqf5MOFe+lUERTApHsFHOQbp7VQSvsjkPQXP5A6WCUa5lS4Ci9T4ef/C0hLxHE
+	rcTurDvETez/wpJtHisj4QF9Fd+ZZYQjoxYaWZLSlysLHhMk6JdKCPj5CuKYo+KVFQbxUcK5jbh
+	s2KeViFgU7UhvzAqsONhdbK7g08NCh1tl8BwUw1SpeDJ9UdoEhfHvlPIel5eLUr81CzdKySH3g5
+	ol8OwWnxcXNTQ6lHdjCzJhJoKDbRRNkQ+19CI67vhPyZufDnMSEPJSIX6AbWvNCQ0LSkrXABbT7
+	iybKu/funNFadTTLVCMNVWcL83Vh1AEzDKmUvGRTbrLLl3JXsqNc5EsE4n9s2GgRabBAI7vSq60
+	1Y47BaEn6PiWrqCfedVhp3HJLXu5AzWkBrqqCR4XnhdHrwGfE43fMFPjjwmW1MLTuPNgBHyIYPT
+	HvCDV1gq70a7eg+Ilps2eFU3OjNm89l4+QUqi+riDwhwPzJPrREJokpg1y2l+EpDfDo3SGkrCbo
+	WjAfDk5w7+3zsgpEgmRKv/DTtVpT2DXLMs1AE=
+X-Received: by 2002:a05:6820:a747:10b0:6b3:bb82:2736 with SMTP id 006d021491bc7-71b3942ed27mr18673079eaf.17.1795989888577;
+        Sun, 29 Nov 2026 14:04:48 -0800 (PST)
+Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b3806ef20sm21064317eaf.7.2026.11.29.14.04.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:04:47 -0800 (PST)
+Message-ID: <413396f84dc887a43ccd3a752cd78ad58b7c1670.camel@gmail.com>
+Subject: Re: [PATCH] NFSv4: fix bitmap length check in decode_bitmap()
+From: Trond Myklebust <trondmy@gmail.com>
+To: zhugl3@xiaopeng.com
+Cc: anna@kernel.org, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	liuwb@xiaopeng.com
+Date: Sun, 29 Nov 2026 17:04:46 -0500
+In-Reply-To: <20261012090834.920912-1-zhugl3@xiaopeng.com>
+References: <20261012090834.920912-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,167 +101,93 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 22:55:17 +0100
-Message-Id: <DN812U4PSXRJ.3CIKRGTNDHO15@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
- <DN7WI1DL7U19.G3OYMUYQGEL0@gmail.com>
- <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
+MIME-Version: 1.0
 
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-
-On Sun Nov 29, 2026 at 10:30 PM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 7:20=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
+On Mon, 12 Oct 2026 17:08:34 +0800, Guanglei Zhu <zhugl3@xiaopeng.com>
 wrote:
->>
->> On Sun Nov 29, 2026 at 11:11 AM CET, Amir Goldstein wrote:
->> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >
->> > "vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
->> >
->> > This is not the best description of this change.
->> >
->> > A better description would be
->> >
->> > "vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->> >
->> > Which is exactly the behavior change that I asked you to spell out.
->> > You spelled it out in the cover letter, but not here.
->>
->> Hmm ok yeah now I understand what you mean.
->> I should make the commit more about "let userspace know we have these
->> too" instead of just a "add missing flags".
->>
->> > The commit message should also mention FS_IOC_FSGETXATTR
->> > but for brevity the subject above is enough.
->>
->> what about this?
->>
->> "vfs: fileattr: advertise COMPR/ENCRYPT xflags on get"
->>
->> and the masks patch could become:
->>
->> "vfs: fileattr: add xflags masks to internal and user API"
->>
->
-> I see no reason to go there
->
-> "fs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->
-> is better because it names the actual syscall name.
+> Reject attrlen values larger than 3, the size of the bitmap array.
 
-Hmm ok.
+The wrap is real, but bitmap4 is a variable length array, and a
+well-formed bitmap with four or more words, for instance one with
+trailing zero words, is legal.  The current code accepts such a bitmap
+in
+CB_GETATTR and CB_RECALL_ANY, and ignores the words past bitmap[2].
 
-> fs: is more standard practice than vfs: in this code base.
+[ ... ]
 
-Ah, I did see a bunch of commits had only fs: but didn't think it was
-most of them, will change it.
+> + /* bitmap[] has only 3 words; also stops attrlen<<2 from wrapping
+*/
+> + if (unlikely(attrlen > 3))
+> + return htonl(NFS4ERR_BADXDR);
 
-> fs: add xflags masks to fileattr API
->
-> is just fine as a subject IMO.
->
->> > The commit message should also mention FS_IOC_FSGETXATTR
->> (And I'll add this to the description)
->>
->> >> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> >> _masks API upgrade for fs/ntfs ([1] and newer versions).
->> >>
->> >> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
->> >> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-writ=
-e
->> >> for some filesystems and read-only for others, to avoid breaking
->> >> existing filesystems.
->> >
->> > This sentence is very hard to understand, because it is missing some
->> > important information.
->> > The CASEFOLD flag (and now COMPR) is only read-write via the legacy
->> > SETFLAGS ioctl and read-only via the xflag apis.
->> > Also in your documentation patch, you list them as RO/RW which does no=
-t
->> > fully convey this meaning.
->> > Don't forget why you started this patch set - BTIME is also going to b=
-e RO
->> > on some fs and RW on others, but in a very different category than tho=
-se two.
->> >
->> >>
->> >> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
->> >> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
->> >> all filesystems.
->> >
->> > ... in all the uapi flavors.
->>
->> Hmm, yes, but I should mention both "uapi flavors" and "filesystems",
->> since casefold can be toggled only with SETFLAGS, but not on all
->> filesystems, while saying that ENCRYPT is read-only for all uapi
->> flavours doesn't mean that no filesystems supports setting it (well, in
->> this case that's true, but in general there could be a filesystem that
->> decides to expose a FS-specific ioctl to enable/disable
->> FS_XFLAG_ENCRYPT and that reports FS_XFLAG_ENCRYPT in fileattr_get).
->>
->> Anyway, I'll change the message to be more easily readable and mention
->> these cases.
->>
->
-> Just try to keep it minimal but also accurate.
->
-> The fact that ENCRYPT is settable via another API is very much
-> non interesting for this context, so just need to find a phrasing that
-> is not incorrect but also conveys the rules about when it is ok to
-> put a flag in the common mask.
+Doesn't this make both of those callbacks fail with NFS4ERR_BADXDR for
+such a bitmap?
 
-Yes, what I'll say there will probably also depend on the new comments
-for the constants in fileattr.h.
+Could the length be bounded without rejecting long bitmaps instead?
+xdr_stream_decode_uint32_array() checks the count against
+SIZE_MAX / sizeof(__be32) before it calls xdr_inline_decode(), and
+returns
+-EMSGSIZE for an array longer than the destination.  decode_bitmap4()
+in
+fs/nfs/nfs4xdr.c already treats that -EMSGSIZE as success.
 
-Thanks,
-koraynilay
+Anna is also reworking this function in "NFS: Modernize the callback
+decode_bitmap() function", and has said that her v2 will keep the
+current
+behaviour for long bitmaps, so the two changes would need to be
+reconciled.
 
-> Thanks,
-> Amir.
+[ ... ]
 
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
-Content-Type: application/pgp-signature; name="signature.asc"
+I've dropped this from my testing branch for now.
 
------BEGIN PGP SIGNATURE-----
+On Mon, Oct 12, 2026 05:08 AM, Guanglei Zhu <zhugl3@xiaopeng.com>
+wrote:
+> decode_bitmap() reads attrlen from the callback message and passes
+> attrlen << 2 to xdr_inline_decode() as the number of bytes to
+> consume.=C2=A0 The shift is done in 32-bit arithmetic, so an attrlen of
+> 0x40000000 wraps to zero, the bounds check in
+> __xdr_inline_decode() passes, and the subsequent reads of
+> bitmap[0..2] walk up to 12 bytes past the end of the received
+> buffer.
+>=20
+> Reject attrlen values larger than 3, the size of the bitmap array.
+>=20
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+> ---
+> Verified with an ASAN build of an exact user-space replica of
+> decode_bitmap() and __xdr_inline_decode(): attrlen=3D0x40000000 with
+> the message ending right after the attrlen word results in a
+> heap-buffer-overflow READ of size 4, 0 bytes after the allocation.
+>=20
+> =C2=A0fs/nfs/callback_xdr.c | 3 +++
+> =C2=A01 file changed, 3 insertions(+)
+>=20
+> diff --git a/fs/nfs/callback_xdr.c b/fs/nfs/callback_xdr.c
+> index 88e1af0fd..bea967e0c 100644
+> --- a/fs/nfs/callback_xdr.c
+> +++ b/fs/nfs/callback_xdr.c
+> @@ -109,6 +109,9 @@ static __be32 decode_bitmap(struct xdr_stream
+> *xdr, uint32_t *bitmap)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (unlikely(p =3D=3D NULL))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return htonl(NFS4=
+ERR_RESOURCE);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 attrlen =3D ntohl(*p);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* bitmap[] has only 3 words; also stops attr=
+len<<2 from
+> wrapping */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (unlikely(attrlen > 3))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return htonl(NFS4=
+ERR_BADXDR);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 p =3D xdr_inline_decode(xdr, attrlen << 2);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (unlikely(p =3D=3D NULL))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return htonl(NFS4=
+ERR_RESOURCE);
+> --=20
+> 2.43.0
+>=20
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawyfRQAKCRDmj22qf5IG
-XH5iAP46YExFZZcFyPb92rBl6Y72Y7Y14QPf3eqau18EqGwKdwD+IwLX24o/3OA+
-9x1El7f5H4f/LPi7X5Yi9aQxKb7deA8=
-=NChg
------END PGP SIGNATURE-----
-
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c--
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
