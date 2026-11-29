@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990205;
-	b=cXAho2r15QLXwBuxJs9vP3i1ApwTR9gGGoiYi7U2/SkTSe1Q0xMHJu1eNGInyajUKQaY
-	 9ltvx8Inhs2sxNdumADSbIZ752WkWG0dIRixRLmqYm4OVTr4bedXRwyZLSPDPuvzIzStm
-	 bUFP0gi3+bAZmctP8VilwTS8Bdewo5vQZVhYQXP/MV14jXPex5VD2E7MUnJ/Ik9UKXg7K
-	 E4C2ugG8TssGjAOzuKvN6zi5d2dwGBdTCAemfDER2hn7N7M5A+/zYVGmxM8e/C9YWPzfG
-	 Qz9rXAZicEfiPXy3ItINIuAaIjGLvEmbG9pOypf8qH/nmyp7BVkZD5IjX71HTyFKpRg==
+	t=1795990268;
+	b=A3CR+VhT2qWF98icgzAWObvPgA/Ja5CnVb8/I6KXOTXQiFX4IOnhyeFN3Eac+wlaLy0A
+	 LhQ8IFhcC/pjEXt3ydYXUvvhRGLSQx7Hti39ExKb8Ie4jZ8zN7dkU4jrZOWpb+cOZEIa9
+	 JiNXiTndDJopxrck053Hrfi6aIwc0cuXW+AhtW0wU7UwmTmZAZ5XGBgyeU1sHqA9lO+xJ
+	 IC+n2Ok8B6rLi8axXnNc7WvHDPAXAjqRBD5CVA44QLdKiWHV7dj+Q2vBtxwoKoa7hbY9p
+	 MIJwIRTUd6K0YdHIalzZNIMXnlqeE4ovKwl2QCwI1D2BOcd9+1gtfUsYMmeAy5XkNTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=44fu1taQo66BIfAKXUvuNIgiUAcQhkoNhzS38WjUHs8=;
-	b=vEdn1tslq/WjzFSZ/PN3jE7qaX9BPPOd1S51PiTzmV5/LH9wj2fCNJG/vj3a4qs0g5P7
-	 U9tdouWLbRaSnFokGC3tZ8WazPoTN/Iwof+iLqFRpFbvBJbBefGXq1G/4JoeRqKHa0sL7
-	 GjOug4aSmZ1Du650Ug04PjSqMcvEPuYNsDGrCUP1GG+fr5vq16LFOyFoAD5PPKyT420fN
-	 g+7WLJYgm9Amo6V2Zq+dQIq5ACysHxcBBrbYNr9o21ojA9et8/Ehlk4SEXAy5Ev/8dmQr
-	 LrjhWYieJ80ReIKhddrpXAGcnVjytoE1cReVOEbVCDj6hSdGFNRTJWEx1xYNWPNuPVQ==
+	bh=bZFjg6dE72oXC5ALV5vnSrvdg5mWzYnofmPGdf+YwXM=;
+	b=pmJLVEh577ur+bfHsauB9OV85M+M7AfprPMGjRDPDuJbBK9WcF0F7795DpvwCLTsMYMO
+	 qCkFWM2ZogV4kO3e+WTqSX3ZzZ/KPNhzUMcpTkTbMy/iHzLMhAQ5KR2Q/WypyWgO4M9If
+	 NFd/cBjBkqnx/+uYWTrH3j6E3FnpQIqoe8+PxdrWtiPx0U/6jqQwY44J6YKheelgqZ4Q4
+	 DxJdUsRBi1vyKabji4xw/BtGQoGbfezxv0XOdKuScAADnhat2dhT2JywPfG2RuB24TIWo
+	 407QW3vI0iyW98uXMRzBT+YxH9n42O51zvz6pN6hPjtEBpIdQrYum4N9jlQb6iLoJ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rmremste;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1SoFxoH;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0EE606A31C
-	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 22:10:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0EE606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913D0606A31C
+	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 22:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913D0606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rmremste
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-702fd86d674so6354128eaf.2
-        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 14:10:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1SoFxoH
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71aea92f666so6322888eaf.2
+        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 14:11:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795990204; x=1796595004; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795990266; x=1796595066; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=44fu1taQo66BIfAKXUvuNIgiUAcQhkoNhzS38WjUHs8=;
-        b=rmremste4qqYP8fpofZ3CyOFAw3sAGCAV+fzgaa7aN763NTp8DoxfNVOFFjOjC0ZPH
-         W3wz9TGWMhGqNJHekcm+RpFGFBBlANXmSHpWxOCn1CZFfmQzkXVvDcS8ZTe1Tpv4gzP+
-         zevjqRJgEosgk9t++aZw4z6Iv33a3SW9Mv3qIKstRG4jaWDk/2W5Nw5c38kubGuW4NMp
-         61ebX2rvXfZESITr//EJw5pWBbR4r3uZE6vJ4BY7MwyLngcJyrAh6h1sDYBGa+GUJiDd
-         543Yiv+XoKg5LKXOmOvPc2jvHj2Sd3S4bqpqIoFwiWIt77voY7hF/tKJsELU7EhqMGwP
-         myaA==
+        bh=bZFjg6dE72oXC5ALV5vnSrvdg5mWzYnofmPGdf+YwXM=;
+        b=P1SoFxoHbmVIbWKKuV2fUYon5Wu8lWOy3rTpWU+0VeAwAbxhr+P50RC2vhW2yx2QwW
+         AakjV/SU/NPwapjLOUYzqozWQASb6E9Id67obE1yU6P3oMaQ5jT/oB7dmwfI13FQETMF
+         NOAWt3EYh0wEKZ6eF2AjaJAPMzj3hbQuWT4TOTlV/EdYEpdhZfdmq37rr3VwKZruzoJB
+         C2TFZvZ9eS36bz3nB3Mo3449P8EoM6WAO6Q7+xT+pbC1MpIKYFHHQC3LlSiu7sG8QiC+
+         NqxXJAoUMXIQd7ZWsMfUKnVtkzq+uM8qCZVaF3sGSeK4IqOpsNb5Lf3RN7T0tOPy/lT0
+         RQ2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795990204; x=1796595004;
+        d=1e100.net; s=20260707; t=1795990266; x=1796595066;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=44fu1taQo66BIfAKXUvuNIgiUAcQhkoNhzS38WjUHs8=;
-        b=SRw3p0op6gpNs6eSB35CA9k0QsA9IIkpD0mb4RpVLPbkt+l2TgieEVIgWYCz7ZOtUY
-         DWXJ5uqrEQdEFpEdRXbKoHDDV1KXFOf6gC0y8ZbEDPjJz1PGn3pJmwN59WoPnvCdfgZC
-         Pml3/iEyC8GiY6vunmRW83vXJLavwLECpWyy8HL8AJSA+fSA2A0W6Cm5+onKNUZXXuZz
-         Z+CiHiPy+wO6MYGhwIhN1V2X+G4ZvgQ5IgCFqeA9zsyxgtC3xLioLrYwWBN59GdoZi3C
-         4AJYL+jwv/kus8+F8WE9wD7DV2SxdVmxW1xHo7m12URy66TUUBfMMVpmVrioLNRnlJA/
-         hJLw==
-X-Forwarded-Encrypted: i=1; AL+hErGNmQNFT0TFC4hWdX07q+JfqTGCiCI4OoAEYdGO6G3hNPQnfnulK2GdmKdjOU+2lzVYImyavkz0tmc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cejvdVtr+icQyolFRJhmcYYv0we4+r6HcGS7tVOuqiHMEvSvL
-	Amz8nleKonOqI0DdpfggfmpVMWjoTMYZ8LMDNJQlGoGXjBby10xbcvM=
-X-Gm-Gg: AZFdTZfaoAQSwElwM7RzTbe0xH1Z5fMlF/mPLr5uqc4Sp6y/J/bJ22OO0AeYuSCJvGA
-	zL5tpHXa70LN5hmy4FvqL+7ruCRF7NnZp+JkErKymmrm6OK0e5G/kOBMfT2uWmtukMexp4SqsY4
-	wSU+n883dVBTQBuBlScvi08OT3F0sW41B1yJ1OHFQhM/EVQf/0PJH8su65Jdl9cCZ8qDM9xWpvq
-	ePmckARNS9uyTvLpVv4dgMQT+ZTpzlYm2wKKrPIdkP61VRbDX50YUNX3jamfgq7V9mIlOmaJgmn
-	Awz0IYigSsIEYV8PkPPog5/dFm2M0BcF630AfQvD1tHISd/ney4xNw9Ufktz/OZwu2gGPgZaN7b
-	N/Gb84CQ+zZWihLvSxCxuW6gSgaK71IyudVzno08Ew3c7T3mDVejgi9YfwXUqeGGIkW1Vd31T6S
-	Px6qS4UvwTxDz7t/Hkv8cNa1/VQ9WucyK/0KYxnHa83HKH3MUabLe+Mnpg//KWPJUAVKc54WVdV
-	2oNbXbS8+6rAxfJ+ysNbH4uWn5ReUWJtK1DYXJq1e10wLzTT+PLxnmRWG500f5enbhnvEkVkuDV
-	oDQTr4ZyClqEr06E2Yw/QOEhm86MOUW9FVQJIm9L6qH4UWUs+px4Tx101iIBjxELi1lzbLsx7iv
-	yWGTipMiAKyP5oIMbPMXplsz+pLmicl/7055y7QbfgOoTtmw6WGx7ZF4tKGuCBKa5DTQupdfVrd
-	5pD4U/0lEg3bIhAjEtg2CFKyN70yQUHBxLfQ==
-X-Received: by 2002:a05:6820:1518:b0:71b:7b42:845d with SMTP id 006d021491bc7-71b7b428bfbmr12006365eaf.28.1795990204129;
-        Sun, 29 Nov 2026 14:10:04 -0800 (PST)
+        bh=bZFjg6dE72oXC5ALV5vnSrvdg5mWzYnofmPGdf+YwXM=;
+        b=CDFUFY7832T6NrBrxp3IeeDnUK63aRW30VV7WvhaNixedmkzTFNkHx/HXZtv7n294R
+         owmNimPlTAWljVL+KhJxpo5pYOhqRDwyCBRpQWncN5SoPQGhF5P/GJeJW2Hs58RvjYPW
+         0rUoJjNZ8YSLCq5nqu3gwt9pCoiMO2gIsoLVABmn/Lo3QbkB8YaC/x+I1KdVxiyePZJd
+         W3bIOA0RNk5U+1y//sG51j6nIPM7XjlGz9J1loQ17y7z6Kfw+Q0Qq2iM1ylrFuSNno6G
+         apX00hcabJM1zvW4isNUTpVLj7cOwucwUkBOgr58nTR5j8MJCJrK/tOTnZo8C682feFm
+         fXHg==
+X-Forwarded-Encrypted: i=1; AL+hErHwUnP9LxeEVLg7All9o8F8jiYPkvaYP7/FlcQ//a5P+o9A+B0v/e+E+IlmpU7gKmwT/zyAwmWXA/g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UxOP/bLzotvnKbCZfAoeEDDRSIdfvtsqEiCguIHQamcTCbK/p
+	eH7rH+qVpioH3uq3AM+lQwdWl4qptSysmYcURAoVKCHetPcXVGhZ0DA=
+X-Gm-Gg: AZFdTZc4tIS6Kl5DdgEKQjCh33iHC3K4uLAXudDQgz28gLKBbWUTuzqyHCMpmdnUDGH
+	7RnIXz3pWjOTg1IBvI80XFs3YkbyCwf/SAThd4HPyTs0gtM5OS9vGTgzA2EKbnu/06R5RqF/14R
+	3My5ACZyAF88XNSM0dxjXV2lnkq7vtVgmGr8YJN4gpTDxVIzSH0niQKxI4MSsiU9lOAyKMv5KX8
+	8UOZA4An8ZAEIuVV3gME0VDUxGVPM0YfVjediOQk50DzqYFwUbG14bUnod1B5IoCWUmtjVE04pb
+	88FnXl8RzA9dYHeF5SFd81tValuA+0tzlzeUQYqfGNJuzIyL/WKdjKNoJgMjPX1qtvB/YRlwiKe
+	J1ikWaf5z7OYtypb1b9MgaU4qX5z6WJfbpDDiS/kYR/gh9+Z7bLrpmhvy0sx8LP8fez8df0UhfV
+	EDF/PYgQDCVAPVsCw77QxgcuFL5XVZbgEchYWgxgClVE67ujcZiVGeZDbb+YzvwwyJ0WSY40pWQ
+	QSU9yL9e9JRgUvpw2H427eCIWMc3cl3TXMrrKiE3i/1FOPEXMVP9gVv1UADy1hT06jGJdLZLt3u
+	C5z0X/KG/mTA9YsZ+tchdjhl+NMnSN38chZkCh8aAr3INaIXZ1gn0l3zKYC74bmtvSiDVZUzjI5
+	1NpemtwNQHS/dcbtHNCZIY4A80CVOXvXga0YS6d81ldrEFgCrywsTRaaKcHhsdT69s14gPP3KwB
+	f2y8DTgLpXqIFJNbl9902NBEbAEJZDqzPgWg==
+X-Received: by 2002:a05:6820:16a5:b0:6e0:8fc2:84b2 with SMTP id 006d021491bc7-71b3944027amr24654506eaf.20.1795990266440;
+        Sun, 29 Nov 2026 14:11:06 -0800 (PST)
 Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bcf0794755sm26525180fac.10.2026.11.29.14.10.01
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5edc52aasm29213515fac.4.2026.11.29.14.11.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:10:02 -0800 (PST)
-Message-ID: <6573eab6a79414256d6c8227d57b744d1b1a03c5.camel@gmail.com>
-Subject: Re: [PATCH v3 09/12] NFSv4/flexfiles: drop NFS4_FF_MIRROR_STAT_AVAIL
+        Sun, 29 Nov 2026 14:11:05 -0800 (PST)
+Message-ID: <0b99226e16dea2d70010668a95c4a405bd5d2018.camel@gmail.com>
+Subject: Re: [PATCH v3 10/12] NFSv4/flexfiles: rotate LAYOUTSTATS reporting
+ across a mirror's stripes
 From: Trond Myklebust <trondmy@gmail.com>
 To: snitzer@kernel.org
 Cc: anna@kernel.org, snitzer@hammerspace.com, linux-nfs@vger.kernel.org, 
 	jonathan.flynn@hammerspace.com
-Date: Sun, 29 Nov 2026 17:10:00 -0500
-In-Reply-To: <20261106182105.78611-10-snitzer@kernel.org>
-References: <20261106182105.78611-10-snitzer@kernel.org>
+Date: Sun, 29 Nov 2026 17:11:04 -0500
+In-Reply-To: <20261106182105.78611-11-snitzer@kernel.org>
+References: <20261106182105.78611-11-snitzer@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
@@ -103,223 +104,156 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 06 Nov 2026 13:20:57 -0500, Mike Snitzer <snitzer@kernel.org>
+On Fri, 06 Nov 2026 13:20:58 -0500, Mike Snitzer <snitzer@kernel.org>
 wrote:
+> Both callers of ff_layout_mirror_prepare_stats() limit a report to
+four
+> ff_layoutupdate4 entries, and the scan of mirror->dss[] stops when
+the
+> limit is reached.  On a mirror with more than four busy stripes,
+every
+> report contains the same four stripes, and the others are reported
+only
+> at LAYOUTRETURN.
+
+This isn't a bug, but is "reported only at LAYOUTRETURN" accurate?=20
+Before this patch, ff_layout_prepare_layoutreturn() passes
+ARRAY_SIZE(ff_args->devinfo), which is FF_LAYOUTSTATS_MAXDEV (4), and
+the scan starts at stripe 0.  So LAYOUTRETURN also reported the same
+first four stripes, and the others were not reported at all.
+
+[ ... ]
+
+> Record where each mirror's scan stopped, and start the next scan
+there.
+> The index moves past each stripe that gets a slot, and idle stripes
+do
+> not use a slot.  So every busy stripe is reported within
+> ceil(busy_stripes / 4) report intervals.  The values and the encoding
+> do not change.
+
+Does this hold for a layout with more than one mirror?
+
+[ ... ]
+
 > diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c
 b/fs/nfs/flexfilelayout/flexfilelayout.c
-> index 45bb2b15b728b..4f27b1ea8b621 100644
+> index 4f27b1ea8b621..5c61d32a7cbde 100644
 > --- a/fs/nfs/flexfilelayout/flexfilelayout.c
 > +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-> @@ -812,7 +812,6 @@ nfs4_ff_layout_stat_io_start_read(struct inode
-*inode,
-> report =3D nfs4_ff_layoutstat_start_io(dss_info, &dss_info->read_stat,
-> requested, now);
-> spin_unlock(&dss_info->read_stat.lock);
-> - set_bit(NFS4_FF_MIRROR_STAT_AVAIL, &mirror->flags);
-> =20
-> if (report)
-> pnfs_report_layoutstat(inode, nfs_io_gfp_mask());
-
-[ ... ]
-
-> @@ -3150,13 +3147,26 @@ ff_layout_mirror_prepare_stats(struct
+> @@ -3136,14 +3136,21 @@ ff_layout_mirror_prepare_stats(struct
 pnfs_layout_hdr *lo,
-> mirror_ds =3D rcu_dereference(dss_info->mirror_ds);
-> if (IS_ERR_OR_NULL(mirror_ds))
-> continue;
-> - if (!test_and_clear_bit(NFS4_FF_MIRROR_STAT_AVAIL,
-> - &mirror->flags) &&
-> +
-> + spin_lock(&dss_info->read_stat.lock);
-> + read_count =3D dss_info->read_stat.io_stat.ops_completed;
-> + read_bytes =3D dss_info->read_stat.io_stat.bytes_completed;
-> + spin_unlock(&dss_info->read_stat.lock);
-> + spin_lock(&dss_info->write_stat.lock);
-> + write_count =3D dss_info->write_stat.io_stat.ops_completed;
-> + write_bytes =3D dss_info->write_stat.io_stat.bytes_completed;
-> + spin_unlock(&dss_info->write_stat.lock);
-> +
-> + /* Skip a stripe with no completions since its last report */
-> + ops =3D read_count + write_count;
-> + if (ops =3D=3D dss_info->last_reported_ops &&
-> type !=3D NFS4_FF_OP_LAYOUTRETURN)
-> continue;
-
-Can one mirror now take every slot in a LAYOUTSTATS report, so that the
-other mirrors of the layout are never reported?
-
-The walk still starts at the head of ff_layout->mirrors on every call:
-
-    list_for_each_entry(mirror, &ff_layout->mirrors, mirrors) {
-        for (dss_id =3D 0; dss_id < mirror->dss_count; ++dss_id) {
-            dss_info =3D &mirror->dss[dss_id];
-            if (i >=3D dev_limit)
-                break;
-
-dev_limit is PNFS_LAYOUTSTATS_MAXDEV (4) for LAYOUTSTATS.
-
-ff_layout_alloc_lseg() calls ff_layout_add_mirror() for
-mirror_array[0..n-1] in order, and ff_layout_add_mirror() uses
-list_add().  So the head of the list is the last mirror of the layout.
-
-Mirrored writes go to every mirror
-(ff_layout_pg_get_mirror_count_write()).
-Take a 2-mirror layout with 4 or more stripes under sustained writes.=20
-The head mirror then has at least 4 stripes with new completions in
-every interval.  It fills all 4 entries, and mirror_array[0] is never
-reported in LAYOUTSTATS.
-
-Before this patch, the per-mirror bit was cleared by the first usable
-stripe of each mirror.  Each mirror (up to 4) therefore got one entry
-per report.
-
-LAYOUTRETURN is unchanged here.  NFS4_FF_OP_LAYOUTRETURN already
-bypassed the bit, so it reported only the first 4 usable stripes from
-the head.
-
-Also, should a stripe that has only newly started I/O since its last
-report still be reported?
-
-Before this patch, the start paths set NFS4_FF_MIRROR_STAT_AVAIL, so a
-mirror with no completions in the interval was still reported.  That
-covers a stalled data server, whose reported ffil_ops_requested keeps
-growing while ffil_ops_completed stays flat.  Now only ops_completed is
-compared, so that mirror is skipped until something completes.
-
-The I/O that triggers a report also calls pnfs_report_layoutstat()
-before the RPC is sent.  If nothing has completed since the previous
-snapshot, ff_layout_prepare_layoutstats() returns -ENOENT and no report
-goes out.
-last_report_time has already moved forward, so the next attempt waits
-another full interval.  This can happen on a layout that has been idle
-for longer than the interval before its first I/O.
-
-RFC 8435 section 9.2.1 keeps the requested and completed counters
-separate:
-"There is no requirement that the client only report completed results
-that have matching requested results from the reported period."  Would
-it be better to compare the requested side too, for example
-ops_completed plus ops_in_flight?
 
 [ ... ]
 
-I've dropped 09/12 and 10/12 from my testing branch for now. 11/12
-still applies without them, but 12/12 does not, so I've held that one
-back too.
+> rcu_read_lock();
+> list_for_each_entry(mirror, &ff_layout->mirrors, mirrors) {
+> - for (dss_id =3D 0; dss_id < mirror->dss_count; ++dss_id) {
+> - dss_info =3D &mirror->dss[dss_id];
+> + if (i >=3D dev_limit)
+> + break;
+> + base =3D mirror->dss_report_index;
+> + for (scanned =3D 0; scanned < mirror->dss_count; ++scanned) {
+
+The rotation is per mirror, but the mirror walk still starts at the
+list head every time.  While the head mirror has 4 or more busy
+stripes, it fills the report.  The new check then stops the walk before
+it reaches the next mirror.
+
+The 2-mirror striped write case from patch 09 is unchanged by this
+patch.
+The head mirror's stripes rotate through the 4 entries, and the other
+mirror's stripes are never reported, so they are not reported within
+ceil(busy_stripes / 4) intervals.
+
+Would giving each mirror one entry before any mirror gets a second one,
+or starting the mirror walk at a different mirror on each call, cover
+this?
+
+[ ... ]
+
+I've dropped this from my testing branch for now, together with 09/12.
 
 On Fri, Nov 06, 2026 01:21 PM, Mike Snitzer <snitzer@kernel.org> wrote:
 > From: Mike Snitzer <snitzer@hammerspace.com>
 >=20
-> Each DS RPC sets NFS4_FF_MIRROR_STAT_AVAIL twice, at start and at
-> completion.=C2=A0 These are two atomic operations per RPC on a cacheline
-> that
-> all stripes of the mirror share.=C2=A0 The flag is read once per report
-> interval.
->=20
-> The flag also hides most stripes.=C2=A0 It is per mirror, but
-> ff_layout_mirror_prepare_stats() tests and clears it in the per-
-> stripe
-> loop.=C2=A0 The first stripe clears it, so a LAYOUTSTATS report contains
-> only
-> the lowest usable stripe of each mirror.
->=20
-> Remove the flag.=C2=A0 Record each stripe's completed ops when it is
-> reported, and skip a stripe whose count did not change.=C2=A0 A report
-> then
-> contains each stripe that completed I/O since its last report, up to
+> Both callers of ff_layout_mirror_prepare_stats() limit a report to
+> four
+> ff_layoutupdate4 entries, and the scan of mirror->dss[] stops when
 > the
-> dev_limit of the caller.=C2=A0 The reported values do not change.
-> LAYOUTRETURN still reports every stripe that fits.
+> limit is reached.=C2=A0 On a mirror with more than four busy stripes,
+> every
+> report contains the same four stripes, and the others are reported
+> only
+> at LAYOUTRETURN.
 >=20
-> The new last_reported_ops is in an existing hole in the read-mostly
-> part
-> of the stripe.=C2=A0 The I/O paths do not touch it, and the stripe stays
-> 320
-> bytes.=C2=A0 Both callers of ff_layout_mirror_prepare_stats() hold the
-> inode's i_lock, which serializes it.
+> Record where each mirror's scan stopped, and start the next scan
+> there.
+> The index moves past each stripe that gets a slot, and idle stripes
+> do
+> not use a slot.=C2=A0 So every busy stripe is reported within
+> ceil(busy_stripes / 4) report intervals.=C2=A0 The values and the encodin=
+g
+> do not change.
 >=20
-> NFS4_FF_MIRROR_STAT_AVAIL was the only flag in
-> nfs4_ff_layout_mirror::flags, so remove that field too.
+> The mirror loop gets the same dev_limit test as the stripe loop, so a
+> full report stops the scan.
 >=20
+> [jonathan.flynn: read dss_report_index once per mirror, before the
+> =C2=A0stripe loop.=C2=A0 Reading it again in the loop skipped stripes and=
+ could
+> =C2=A0report one stripe twice.]
+> Signed-off-by: Jonathan Flynn <jonathan.flynn@hammerspace.com>
 > Signed-off-by: Mike Snitzer <snitzer@hammerspace.com>
 > ---
-> =C2=A0fs/nfs/flexfilelayout/flexfilelayout.c | 38 ++++++++++++++---------=
--
-> --
-> =C2=A0fs/nfs/flexfilelayout/flexfilelayout.h |=C2=A0 5 ++--
-> =C2=A02 files changed, 22 insertions(+), 21 deletions(-)
+> =C2=A0fs/nfs/flexfilelayout/flexfilelayout.c | 15 ++++++++++++---
+> =C2=A0fs/nfs/flexfilelayout/flexfilelayout.h |=C2=A0 1 +
+> =C2=A02 files changed, 13 insertions(+), 3 deletions(-)
 >=20
 > diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c
 > b/fs/nfs/flexfilelayout/flexfilelayout.c
-> index 45bb2b15b728b..4f27b1ea8b621 100644
+> index 4f27b1ea8b621..5c61d32a7cbde 100644
 > --- a/fs/nfs/flexfilelayout/flexfilelayout.c
 > +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-> @@ -812,7 +812,6 @@ nfs4_ff_layout_stat_io_start_read(struct inode
-> *inode,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 report =3D nfs4_ff_layoutstat_start_io(dss_in=
-fo, &dss_info-
-> >read_stat,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0requested, now);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 spin_unlock(&dss_info->read_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0set_bit(NFS4_FF_MIRROR_STAT_AVAIL, &mirror->f=
-lags);
->=20
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (report)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 pnfs_report_layou=
-tstat(inode, nfs_io_gfp_mask());
-> @@ -832,7 +831,6 @@ nfs4_ff_layout_stat_io_end_read(struct rpc_task
-> *task,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 requested, completed,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ktime_get(), task->tk_start);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 spin_unlock(&dss_info->read_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0set_bit(NFS4_FF_MIRROR_STAT_AVAIL, &mirror->f=
-lags);
-> =C2=A0}
->=20
-> =C2=A0static void
-> @@ -848,7 +846,6 @@ nfs4_ff_layout_stat_io_start_write(struct inode
-> *inode,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 report =3D nfs4_ff_layoutstat_start_io(dss_in=
-fo, &dss_info-
-> >write_stat,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0requested, now);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 spin_unlock(&dss_info->write_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0set_bit(NFS4_FF_MIRROR_STAT_AVAIL, &mirror->f=
-lags);
->=20
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (report)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 pnfs_report_layou=
-tstat(inode, nfs_io_gfp_mask());
-> @@ -872,7 +869,6 @@ nfs4_ff_layout_stat_io_end_write(struct rpc_task
-> *task,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 requested, completed,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ktime_get(), task->tk_start);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 spin_unlock(&dss_info->write_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0set_bit(NFS4_FF_MIRROR_STAT_AVAIL, &mirror->f=
-lags);
-> =C2=A0}
->=20
-> =C2=A0static struct nfs4_ff_layout_ds *
-> @@ -3139,6 +3135,7 @@ ff_layout_mirror_prepare_stats(struct
+> @@ -3136,14 +3136,21 @@ ff_layout_mirror_prepare_stats(struct
 > pnfs_layout_hdr *lo,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layout_mirror *mirror;
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layout_ds_stripe *dss_info;
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layout_ds *mirror_ds;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0__u64 read_count, read_bytes, write_count, wr=
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 __u64 read_count, read_bytes, write_count, wr=
 ite_bytes, ops;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 int i =3D 0, dss_id;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0int i =3D 0, dss_id;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0u32 dss_id, scanned, base;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int i =3D 0;
 >=20
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 rcu_read_lock();
-> @@ -3150,13 +3147,26 @@ ff_layout_mirror_prepare_stats(struct
-> pnfs_layout_hdr *lo,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 list_for_each_entry(mirror, &ff_layout->mirro=
+rs, mirrors) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (dss_id =3D 0=
+; dss_id < mirror->dss_count;
+> ++dss_id) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0dss_info =3D &mirror->dss[dss_id];
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (i >=3D dev_li=
+mit)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0break;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0base =3D mirror->=
+dss_report_index;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (scanned =3D =
+0; scanned < mirror->dss_count;
+> ++scanned) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 if (i >=3D dev_limit)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0dss_id =3D base + scanned;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0if (dss_id >=3D mirror->dss_count)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dss_id -=3D mirror->dss_count;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0dss_info =3D &mirror->dss[dss_id];
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 mirror_ds =3D rcu_dereference(dss_info-
 > >mirror_ds);
@@ -327,55 +261,19 @@ ite_bytes, ops;
 =A0 =C2=A0 if (IS_ERR_OR_NULL(mirror_ds))
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0if
-> (!test_and_clear_bit(NFS4_FF_MIRROR_STAT_AVAIL,
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0&mirror->flags) &&
-> +
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_lock(&dss_info->read_stat.lock);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0read_count =3D dss_info-
-> >read_stat.io_stat.ops_completed;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0read_bytes =3D dss_info-
-> >read_stat.io_stat.bytes_completed;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_unlock(&dss_info->read_stat.lock);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_lock(&dss_info->write_stat.lock);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0write_count =3D dss_info-
-> >write_stat.io_stat.ops_completed;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0write_bytes =3D dss_info-
-> >write_stat.io_stat.bytes_completed;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_unlock(&dss_info->write_stat.lock);
-> +
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0/* Skip a stripe with no completions since
-> its last report */
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0ops =3D read_count + write_count;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0if (ops =3D=3D dss_info->last_reported_ops &&
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 type !=3D NFS4_FF_OP_LAYOUTRETURN)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;
-> +
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 /* mirror refcount put in cleanup_layoutstats
-> */
+> @@ -3167,6 +3174,8 @@ ff_layout_mirror_prepare_stats(struct
+> pnfs_layout_hdr *lo,
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 if (!refcount_inc_not_zero(&mirror->ref))
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 dss_info->last_reported_ops =3D ops;
 > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0dss_info->last_reported_ops =3D ops;
+=C2=A0 =C2=A0mirror->dss_report_index =3D
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dss_id + 1 < mirror->dss_count ?
+> dss_id + 1 : 0;
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 /* The pin holds a reference; it is exchanged
 > out only
@@ -384,99 +282,24 @@ ite_bytes, ops;
 > ff_layout_free_layoutstats().
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 =C2=A0*/
-> @@ -3166,18 +3176,10 @@ ff_layout_mirror_prepare_stats(struct
-> pnfs_layout_hdr *lo,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0NFS4_DEVICEID4_SIZE);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 devinfo->offset =3D 0;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 devinfo->length =3D NFS4_MAX_UINT64;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_lock(&dss_info->read_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->read_count =3D
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0dss_info-
-> >read_stat.io_stat.ops_completed;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->read_bytes =3D
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0dss_info-
-> >read_stat.io_stat.bytes_completed;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_unlock(&dss_info->read_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_lock(&dss_info->write_stat.lock);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->write_count =3D
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0dss_info-
-> >write_stat.io_stat.ops_completed;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->write_bytes =3D
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0dss_info-
-> >write_stat.io_stat.bytes_completed;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0spin_unlock(&dss_info->write_stat.lock);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->read_count =3D read_count;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->read_bytes =3D read_bytes;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->write_count =3D write_count;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0devinfo->write_bytes =3D write_bytes;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 devinfo->layout_type =3D LAYOUT_FLEX_FILES;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 devinfo->ld_private.ops =3D &layoutstat_ops;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 priv->dss_info =3D dss_info;
 > diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h
 > b/fs/nfs/flexfilelayout/flexfilelayout.h
-> index f8280fa991bb8..69dfdcfb9664d 100644
+> index 69dfdcfb9664d..a08b08f33ad84 100644
 > --- a/fs/nfs/flexfilelayout/flexfilelayout.h
 > +++ b/fs/nfs/flexfilelayout/flexfilelayout.h
-> @@ -95,6 +95,8 @@ struct nfs4_ff_layout_ds_stripe {
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs_file_localio=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0nfl;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Published once by the first I/O; see
-> nfs4_ff_layoutstat_set_start_time() */
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 atomic64_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 start_time;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Completed ops, both directions, as of this=
- stripe's last
-> report */
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0__u64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0last_reported_op=
-s;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layoutstat=C2=A0 =C2=A0 =C2=A0=
- =C2=A0read_stat;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layoutstat=C2=A0 =C2=A0 =C2=A0=
- =C2=A0write_stat;
-> =C2=A0};
-> @@ -105,12 +107,9 @@ struct nfs4_ff_layout_mirror {
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 u32=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dss_count;
+> @@ -108,6 +108,7 @@ struct nfs4_ff_layout_mirror {
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct nfs4_ff_layout_ds_stripe *dss;
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 refcount_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ref;
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0flags;
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 u32=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0report_interv=
 al;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0u32=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dss_report_in=
+dex;
 > =C2=A0};
 >=20
-> -#define NFS4_FF_MIRROR_STAT_AVAIL=C2=A0 =C2=A0 =C2=A0 (0)
-> -
 > =C2=A0struct nfs4_ff_layout_segment {
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct pnfs_layout_segment=C2=A0 =C2=A0 =C2=
-=A0 generic_hdr;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 u64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0stripe_unit;
 > --=20
 > 2.52.0
 >=20
