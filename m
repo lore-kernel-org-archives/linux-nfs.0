@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795914387;
-	b=D5NqLbdc+MTOJUQ0YR3FzMkD7xoEFWZyKyFdL/3LOculv/oiJYajTPBJnJfGKA3sCdC0
-	 7zzc9+Xk4COb9KnUU+gbWNfZItiGakSDde2cCKMNY8nifb3uzrqS4wPgaSzpaGm26y5Sg
-	 CfOzQr6Ul0uPlnaJdzcvfBRPl/uNtib6hPyWBkjldBbugObuYXICmarDcCSmzKVc6jUUl
-	 ppY8oMP8hFNrKppWf/9xh4v1hEVmBMLHbzaJDtLWg8dKU0g77uWbey6eOvYdF2zxUkHja
-	 Onh/923YB8fcIbS7OEDOpcgxdQRETM15NYMTRHpC2Iy4JpUyBzAj+ACJC8xxP+M1FPw==
+	t=1795914895;
+	b=zATCPM82CGC38ALQZOU4zQ1HLFGjHutCohJyuIS/ztyDB+OHLcs3uxGIljzkXhk9hwBQ
+	 E4zwNulgB6lo88ZDqqYMkZPCmyckzsrGntjK8fVXC0XASomAbu0tiCxegr33gOzY6wfk1
+	 214ggm0OrcaB0aNUelDFeQL4mx0SuE+koAsWGHxuZa4E7rK97sY9P+GHF6EWY0gKqk61u
+	 7OmZn1eTdUWwwi9iYhAyfDpKUtWl9vq9typyG+xXVkSMApIAaPV0QzqS5ecvLK4PS/Omj
+	 0lzEFCnvrAz29EC7d2hjBDpy9ntKJeFHJA5nx4xMIH5LD2JiFWLcsuXmicOGh18/jcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914387;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	b=uQqBHbRR2/68TVs38RvWzgV9fPutKwaQF6KWF6S5ZZkkWqK2fFZAULJql+7V2+Hsa9+S
-	 H7FNsF6K0dj2udP6gKWwXmt1eBuOiKlfYTMf2c9q57kcmCVM9FLfngiIiqq/AGPpROgM2
-	 Vwo7Qt6SGU3jFIESIcaf/OLyp8lGo1Yos8gk/XaN4cOqu3aRYz/5y3SGamOI3DhQEDyyY
-	 mQKXnoNu4Be9IUCKu1RDQd7IPcMCkeOiTTTD2DhQmm4x5wlAg8WuzdAPZDwYwmk6B6l6S
-	 KsMAQekmt0d8H3+Q7qICTq5xbvB/iHc1RoyqdjfcT4uRaYMd7rPxFL5keaHtbkw6vvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795914895;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nndlq7YxBVlw72Pn87TNncM6B9bMni+PXv2U8Oq9p/w=;
+	b=L45DU9fnF3lAsvn1VlZQ8cvCNf4wQcgn1sD40/GkL1PxjZA/8o8kmcj5J5bSGEZaU3HU
+	 KHvrVNo00D5k4O1JbMfea5B4TBFG3/Wdzl0+6xTAmBCVdne1PrmsSYXA60mU967aHeeWC
+	 /nebWw4QKo3ZS+Kg73S1qPsEsdia0Ka2trpFz8n0p4RQGBiAvqH+g0nGdJJjlVKaIE8lG
+	 uzsUfLAICfTYc0Hdu3an8WR15ikniaZl3C9X76IPHIUCPq3CztR91E2rdqcl9yN6SWbZ/
+	 K6/ZqZipHyfTi/4kmMjO8KisHY9/ei4p/1iZN+3GrGRY+WbqSNSs7xrgbc3IsgfEj0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Xd2n+i3s;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BA0606A31C;
-	Sun, 29 Nov 2026 01:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5FE606A31C
+	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 01:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5FE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893B51F000C1;
-	Sun, 29 Nov 2026 01:06:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795914387;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ooPGmxBnCplRhcnDLXZs5Co6nwmB9aC+b0U+w/J9TUInSuE34rbudeoiZkgp+hl0k
-	 lPs9bMJODiQDcoi7gjjofgAA6dZlUKpm8Hp+U+RIbOjbqUXh0kmsVYZin5xSdbswhJ
-	 72dViA7jRrddmhevdfvPa97x+Vswfq+xuBqdbIRsxbDn3xmY4CWDvn/f+t9fKbX0XS
-	 GMvK/0liZyu4OnFjmP2fEJE+cmeh6oTDcL7WS1JEYHSDDNjsdQBEimLbQToF+Ar6lJ
-	 eWe1BSNoTl9tGj4zFCHcNzR5anhZUILCLrPQoJtBo3B4xp8KaTNkLrKJEnnPqesf+m
-	 D50jwcioQ7AJA==
-Message-ID: <7efff03de5428b1f203e1d5d44aafcba547cfed9.camel@kernel.org>
-Subject: Re: [PATCH v2] NFS: defer access-cache entry and group_info free
- past RCU
-From: Trond Myklebust <trondmy@kernel.org>
-To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 20:06:25 -0500
-In-Reply-To: <20261026105230.1150218-1-teel4res@gmail.com>
-References: <20261026105230.1150218-1-teel4res@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Xd2n+i3s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795914892; x=1796174092;
+	bh=Nndlq7YxBVlw72Pn87TNncM6B9bMni+PXv2U8Oq9p/w=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Xd2n+i3sBs8UhVi4IyrWRz2r8TVTYmYnqQ4YsI/N+U6365/hxAj6ogPFKlUrnqbEU
+	 ejrMerYSFnZs5v6kXhN8Rm8kMbhFmdx1aMUgUhaXGsQSmCVlRsgoTjE5MhRIsSiy/z
+	 Do5wDOb2t21e4qzN1L5YX8tmXPVJZ7FM6jCB/hHmI+7VijWF44fuhpiiLfCjFlgHDI
+	 lul5cN1LfiWWx7XeI7X2N41C8AIcfrN1rSDx47CefLvI943T0tZGtw2k3+iUh5h8ZU
+	 AbHyL94AYHNL5fd6gGZB9R+YDOYkQacvZ5qUR+wlxCuygpkUuuzE7X/TVnCdl9L0cz
+	 aPrf21WANLjYg==
+Date: Sun, 29 Nov 2026 01:14:47 +0000
+To: "linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>
+From: account65536@proton.me
+Subject: Why is exportfs separate from mountd?
+Message-ID: <mIJvmmMORe60AUjsi2-4qSMxablhdIERvKG9NAhv155q5e_ccwlTMQ0gXjTzZjRes1nFK9HhKSqcgVBGfM7da-v7O_EhgZ2upNCCuVF6stc=@proton.me>
+Feedback-ID: 153975737:user:proton
+X-Pm-Message-ID: 3b3779f235ef82b326f4ea7032f606beeed42b2f
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -62,109 +60,9 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
-> nfs_access_free_entry() drops the group_info reference synchronously
-> while the nfs_access_entry itself is only freed after an RCU grace
-> period.=C2=A0 The lockless lookup path (nfs_access_get_cached_rcu() ->
-> access_cmp()) can still be walking group_info->ngroups/gid[] after
-> the
-> entry was replaced and unlinked, so put_group_info() can reach
-> groups_free() -> kvfree() under a reader and free the array it is
-> reading: a slab-use-after-free read.
->=20
-> put_group_info() may end in kvfree(), so it cannot run from a plain
-> RCU
-> callback.=C2=A0 Defer both the group_info reference drop and the entry
-> free
-> to process context after a grace period with queue_rcu_work() on
-> nfsiod_workqueue.=C2=A0 The entry accounting (nfs_access_nr_entries) and
-> all
-> call-site locking are unchanged; the work only drops the reference
-> and
-> frees the entry.
->=20
-> On a 7.3 KASAN kernel, the following workload triggers the report: a
-> userspace NFSv3 server plus eight readers doing faccessat() with 2048
-> supplementary gids, and serialized credential replacements that
-> detach
-> the previous killer's group_info reference.
->=20
-> =C2=A0BUG: KASAN: use-after-free in nfs_access_get_cached+0xb8f/0xf80
-> =C2=A0Read of size 4 at addr ... by task poc/9552
-> =C2=A0Call Trace:
-> =C2=A0 nfs_access_get_cached
-> =C2=A0 nfs_do_access
-> =C2=A0 nfs_permission
-> =C2=A0 inode_permission
-> =C2=A0 do_faccessat
-> =C2=A0Page last allocated by task ...:
-> =C2=A0 __kvmalloc_node_noprof
-> =C2=A0 __se_sys_setgroups
-> =C2=A0Page last freed by task ...:
-> =C2=A0 nfs_access_free_entry
-> =C2=A0 nfs_access_add_cache
-> =C2=A0 nfs_do_access
->=20
-> The trigger needs CAP_SETGID in the guest for the setgroups-based
-> credential churn; the faulty read path is the ordinary access(2) /
-> faccessat(2) path used by any NFS user.
->=20
-> Link:
-> https://lore.kernel.org/all/20261025180329.349613-1-teel4res@gmail.com/
-> Fixes: 6238aec83f3f ("NFS: don't store 'struct cred *' in struct
-> nfs_access_entry")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-> ---
-> v2: add Link, Fixes and stable tags, and remove local validation
-> details from the
-> commit message.
->=20
-> =C2=A0fs/nfs/dir.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 21 +++++++++++++++++----
-> =C2=A0include/linux/nfs_fs.h |=C2=A0 3 ++-
-> =C2=A02 files changed, 19 insertions(+), 5 deletions(-)
->=20
-> diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-> --- a/fs/nfs/dir.c
-> +++ b/fs/nfs/dir.c
-> @@ -2898,10 +2898,25 @@
-> =C2=A0module_param(nfs_access_max_cachesize, ulong, 0644);
-> =C2=A0MODULE_PARM_DESC(nfs_access_max_cachesize, "NFS access maximum tota=
-l
-> cache length");
->=20
-> -static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +static void nfs_access_free_entry_work(struct work_struct *work)
-> =C2=A0{
-> +=09struct nfs_access_entry *entry =3D
-> +=09=09container_of(to_rcu_work(work), struct
-> nfs_access_entry, rcu_work);
-> +
-> =C2=A0=09put_group_info(entry->group_info);
-> -=09kfree_rcu(entry, rcu_head);
-> +=09kfree(entry);
-> +}
-> +
-> +static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +{
-> +=09/*
-> +=09 * The entry can still be reached by RCU readers that
-> dereference
-> +=09 * its group_info in access_cmp().=C2=A0 Drop the group_info
-> reference
-> +=09 * only after a grace period, in process context because
-> +=09 * put_group_info() may end in kvfree().
-> +=09 */
-> +=09INIT_RCU_WORK(&entry->rcu_work, nfs_access_free_entry_work);
-> +=09queue_rcu_work(nfsiod_workqueue, &entry->rcu_work);
-
-Why is this a workqueue job and not just an RCU callback?
-
-
---=20
-Trond Myklebust
-Linux NFS client maintainer, Hammerspace
-trondmy@kernel.org, trond.myklebust@hammerspace.com
+Is there a technical reason mountd doesn't own the export table itself, rea=
+ding the config and reloading on command, with no exportfs/etab? Or is it m=
+ainly historical?
