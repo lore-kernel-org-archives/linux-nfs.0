@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911096;
-	b=a9P3Ts8TmA10qpyWfTI6Ll22/tI6BKs602IUZa/H56vkCsEoW/lb3Y6os+UaHyrK5DL3
-	 POLoIpttSay3ivSk27AJGyhy6kG214+YuotKge3/g2aCuzTgtBEQ1excN/3ttcQ1Tb9aD
-	 RmKajaUuVhvrEkHXqyV5rtEtXMulJ0QfiUcQgnZBi4h5fNO/bWZ3iCEmxB/86kxLWyAVu
-	 x/eLom45ijAYXAyg5iKJQgSu5gYsnJH1tpKfV94ZaECpN6/RwYZq/NpwG4n1+R2ca+A75
-	 z4FNvpxKvFVA5Va9UDIwDbOxb7plRIWNF8movSCDosYykhPmGjmBRi7WwCs7MdNCu2A==
+	t=1795913797;
+	b=1FC1cwloPu9Y5gnjiqszJz5OsrhyA2N3O4mrn24zex24TE3pJryj8F7Mz3Tq0i/YTQbi
+	 NVYi9fv3LoULy3kaJK56UxAPZPIVQB4o56NRolnbGUFgepdgVHNARqZlHqR9ecOafeeV3
+	 dK29dXAkPT9EjfQ5MfMVw1Y8F7CzajqPePcEiIGsOPXlE1b/XRNEo3wVbIG32FZRvQyfs
+	 Rkpou8xHtdtxp6/0fL9U4vLCGMrngOOelDNUqDpY+JwlBHTlsWQ/DqjqgBTOYMki8lVVA
+	 njte4YoBmYjOiJNU1Jmvvs9o58+lLKaAcefHDvBoOpJFLHe0O8v7tcYvBL6Ojjrca0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913797;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=/bzl0v6K9Fz6Aa9fekglWQxR7BT7DGNXmxRGJ7gJxnQ=;
-	b=kBsCxS8hkc0gu+p2JF4hoFQemLW06zgGDgpvnr35Yv1z16yJddBZLEGvX8/QFwYyVRR0
-	 IAgLl1o41xyMks0+G+fSKbr+B63HNihh4gDde2WD3kaDtW0q0jHdZMcePRSXwBcGMTwgB
-	 oQZtMaHYb6+hqduMLf7fbDxUGVhELqPgjCxJlBz1tU1bazaJfDW2Ww1sk4ygB+nCDYLzz
-	 bq/Esnf/HBcH8KtAy+KR+0kpB5mJRU31+Urv27YbESTGYGhj9dZPie74QicDDM9epzP48
-	 HacR0Bqxlv/xIfgZbBO6LcmHCBI0u1dXusthXirG1KsXWRMx2Jf+EzLt01xHr4oegWQ==
+	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
+	b=AIvJSywAmjfPst+bw6c3v7yK4kl5WDItarARPmQqIkt8z2KFGxH6A68fZLZThzyLruHr
+	 KLm4m7NA1tyu/pWTBZkFR6EjgbQocU0cKeiXeYEaaQLe8LqPatKguwmJ8xeukqYhV4Yz5
+	 +gXpfNRISafdQY6XH8M3wuU4E1wIZBA65LaXopGcu9epd8frdnw/4xwHykhIG+uS/Rch4
+	 9pfQGri3Y7beDxLEC3YXF1DCii3kILQoSIqCkoZ0VAL0jOzPu+Hzl2dDkAEfXU/P8SNYr
+	 C/JFujUBwT3i6b+IZm2aBdeXiZy5k4Zegq/I/upKRut2VOxhnj40Tb6gNCAtsn1ivmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9ex5UBl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n63D//Re";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31FD606A31C
-	for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 00:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06278606A31C;
+	Sun, 29 Nov 2026 00:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9ex5UBl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D17F1F00897;
-	Sun, 29 Nov 2026 00:11:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n63D//Re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325951F00896;
+	Sun, 29 Nov 2026 00:56:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795911096;
-	bh=/bzl0v6K9Fz6Aa9fekglWQxR7BT7DGNXmxRGJ7gJxnQ=;
+	s=k20260515; t=1795913796;
+	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h9ex5UBlTaJxm1jwAbb6BhMzQxeDeYpf8/9jWZvrXZbZp3pkVnWushC/9fMYKzN1F
-	 0mXCgd+CDVBVtrhjL5tVni1xKS7RZ4XSGGDlJFbfdbFiU+8ipOY7EhQUTpMXU5XlU4
-	 320dB3qG0X8Qz1LqnAcYG9raE6JNZTdsjY40AM6uCzCXvH37b9ocjIY5aV7EY3hE+k
-	 JJhGzYnSFVv8SFI3KCFblAc3rONkpJEvumww6l9bV+OrqjtTKpDK60XOuyyU3u/roo
-	 18OyoRLigbxnYJTIoYqW3GFckn5aJm+2uHBTagRBCgM1E2r1STUExd7Mgy7Fi5ME64
-	 nK0l1zuHsS76A==
-Message-ID: <f3147ee9c7cedc5ab9f43befac8057706e80f6b5.camel@kernel.org>
-Subject: Re: [PATCH v3 1/5] pNFS/flexfiles: use the MDS for locked-folio
- writeback without a layout
+	b=n63D//ReH6aPqwwVVdEP9dB2YMUxXoFttz6tTETTAseIvyJSeEcBaWiOa1JpoO5ox
+	 BXaUdy0sGLaiDKp0ALiObiycP9GxIM9LYz5o4vQBWavntQgG8cTgRaLq53yUvVFCZ/
+	 Z1JqpSR+16N4dYGDJ2ffwjRhUvN4udHwu9bmLl4kjUhSKUHR/fCAVc4qvLXERLs2/M
+	 xm+3A7AqExMlPr+qe1IMaVY3F7nY4akseReRhy2WFlvqAa76EKDG+b+5AIZM7KJnmO
+	 mnKAg8sc+2P3b5Lu/fHanv9DntGOH/vMM/opBg5zo+bW28cVbeoAwRKWyodHTG7cFK
+	 DLnAI/ASMU7UQ==
+Message-ID: <1ea6f3606dc3c3caaed3e013a1a51a4b2c78d909.camel@kernel.org>
+Subject: Re: [PATCH v2] NFS: keep in-flight slots when shrinking the session
+ slot table
 From: Trond Myklebust <trondmy@kernel.org>
-To: Benjamin Coddington <ben.coddington@hammerspace.com>, Anna Schumaker
-	 <anna@kernel.org>, Mike Snitzer <snitzer@kernel.org>
-Cc: linux-nfs@vger.kernel.org
-Date: Sat, 28 Nov 2026 19:11:35 -0500
-In-Reply-To: <81fea5dcd8feebcf1590effad8b96648b288bb11.1795122900.git.bcodding@hammerspace.com>
-References: <cover.1795122899.git.bcodding@hammerspace.com>
-	 <81fea5dcd8feebcf1590effad8b96648b288bb11.1795122900.git.bcodding@hammerspace.com>
+To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 19:56:35 -0500
+In-Reply-To: <20261026105215.1149970-1-teel4res@gmail.com>
+References: <20261026105215.1149970-1-teel4res@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
@@ -64,60 +63,35 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 2026-11-20 at 11:09 -0500, Benjamin Coddington wrote:
-> From: Benjamin Coddington <bcodding@hammerspace.com>
+On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
+> nfs4_reset_slot_table() shrinks the forechannel slot table to the new
+> session's max_reqs without checking whether any of the slots being
+> freed are still in use.=C2=A0 The session drain it follows only snapshots
+> highest_used_slotid once, while nfs4_setup_sequence() and
+> nfs41_assign_slot() deliberately let privileged RPCs (sa_privileged,
+> e.g. the DELEGRETURN sent while an inode is being evicted) allocate a
+> slot after that snapshot.=C2=A0 If such an RPC owns a slot with
+> slot_nr >=3D max_reqs, nfs4_shrink_slot_table() kfree()s it and the
+> reply path (decode_sequence(), nfs41_release_slot(),
+> nfs4_free_slot())
+> later dereferences the freed slot: a slab-use-after-free.
 >=20
-> nfs_writepage_locked() writes back one folio that its caller holds
-> locked, for nfs_wb_folio(), nfs_wb_folio_reclaim() and migration.=C2=A0
-> When
-> there is no layout segment and the file's layout header carries
-> FF_FLAGS_NO_IO_THRU_MDS, ff_layout_pg_get_mirror_count_write()
-> refuses
-> the write with -EAGAIN.=C2=A0 nfs_do_writepage() redirties the folio and
-> returns the -EAGAIN, and nfs_wb_folio() passes it to
-> nfs_updatepage(),
-> nfs_flush_incompatible(), nfs_read_folio() and nfs_launder_folio().=C2=A0
-> A
-> read(2) or write(2) on a blocking file then fails with EAGAIN, for
-> example when another open context has dirtied the same folio while a
-> layout is being recalled.
->=20
-> Resending from nfs_wb_folio(), as nfs_writepages() does, would hold
-> the
-> folio locked across the resends.=C2=A0 A bulk recall can't complete while
-> nfs_writepages() holds a layout segment, and nfs_writepages() would
-> be
-> waiting for that folio's lock.
->=20
-> FF_FLAGS_NO_IO_THRU_MDS is a hint (RFC 8435, section 5.1.2).=C2=A0 Mark
-> the
-> descriptor that nfs_writepage_locked() uses with a new pg_allow_mds
-> bit, and send its write through the MDS when there is no layout
-> segment.=C2=A0 When ff_layout_pg_init_write() can't use a data server,
-> send
-> such a write to the MDS too, instead of retrying with the folio
-> locked.
->=20
-> ff_layout_pg_init_write() switches a write to the MDS by resetting
-> the
-> descriptor and returning -EAGAIN, which nfs_wb_folio() also passes
-> up,
-> with or without the flag.=C2=A0 When nfs_wb_folio() gets -EAGAIN, wait fo=
-r
-> any part of the folio already under writeback, as its loop does, and
-> write the folio once more with a descriptor that goes straight to the
-> MDS.=C2=A0 nfs_wb_folio_reclaim() still returns the error, and
-> nfs_release_folio() keeps the folio.
+> Clamp the shrink target to highest_used_slotid + 1 when the table is
+> not empty, so only slots above the highest used slot are freed, and
+> stop resetting highest_used_slotid: the high-water mark is still
+> needed
+> to release those slots and to complete a later drain.=C2=A0 max_slotid is
+> still set to the server's new highest slotid, so new RPCs cannot use
+> the preserved slots above the new max_reqs.=C2=A0 A server advertising
+> max_reqs =3D=3D 0 arrives with server_highest_slotid =3D=3D NFS4_NO_SLOT;
+> make
+> that wrap explicit.
 >=20
 
-NACK. The spec is misleading, because it says "the client should not
-send I/O operations to the metadata server". That ought really to read
-as "the client SHOULD NOT send I/O operations to the metadata server".
+NACK. nfs4_reset_slot_table() is never called on a session table that
+is in use. It is called as part of the create_session workflow, and as
+part of the NFSv4.0 client initialisation.
 
-I.e. it should be using the IETF normative language.
-
-The point is that sending I/O though the MDS is likely to be
-detrimental to the overall functioning of the system, so don't do it!
 
 --=20
 Trond Myklebust
