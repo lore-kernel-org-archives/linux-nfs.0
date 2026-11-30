@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064532;
-	b=aiLJ/4VbgjlV6/xQYvViXoj95CJDJ6vZQ8xSGMLcsfe909ZdOgaM1rCiu8yePjWrmQfn
-	 a6xm0Yke53tGSKR+iaqtQrb92zQGiZw/Q5k68DMbyb83uvcs1G98CUykI/ijyC0TdwxQD
-	 1mPi+VRNwbhYayc76J+4A+zfNElApYJUXZ4KLMkVy9gJM2Dx43P0RjMLmjgmhZJMbBMc/
-	 A8Ul5dgXIf0MsZ/eIaxjRokgbiEqlKAZMwfxCpMQVGhw6CH8RG/+CJo6Nuxm4E5PQLLzT
-	 DvRe2dQYgMj+mvQcfRaEt4PcmVdFmNbQ7yVSevvTBnArtvSc0tlskP+k8bLgb3r1/9Q==
+	t=1796064541;
+	b=M1438cugY0qjUSNHZGhhu+AWHbUSedalZhT/puiyySlgevnRJOU4L9P9p7y1tcUk1YLE
+	 lHjFJaFGgLCP0H/QaCzNAAOeCfU6Ns7hCalYKghmbUUOHAKIkjyYICH+pvf/HjYNOLPgV
+	 1sOeRuD7X/ipSmYrgzbHH+Ty61DJvhspVJoAOfMjbIgV5weaKVjlx+ETTR6T+0DcV7FvP
+	 Cvn6js4x8uo8VQ8cUZasZrvM3fz9yUnh+8/gX2NPk4jlhcaqs2sJZ5ukQ2pzGMMit3EnE
+	 qh4Bzr/bGUddoAc5+XIodt0nMpeMGz0fJ3YMLrYNB1HOtqQMOv0AwUqsBvVDjV0BG+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064541;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=/BDgcP96/ohItKzAtcmFuszVujoMHOa18c/uBmwATAk=;
-	b=p+xHpXg6D/03n9PFOhffS+YDvg/Eua6sLvm/yAVb5bRIGn+ePqDNvhgLr0QLSOLsM4qa
-	 L/g2TKZ39GvQ5ZBF1Sc2ycsf6M11MDYYDvz7dKvIaapkBy2VDoDowPDiDutybsq/mdpQF
-	 0koMa3kqSY+RFxMTOTsQQa1OxSXDYcfCfdGgFrHb7BJ7CCwTtJwEaQr2osQPOKqx6GnRE
-	 Fjnp2A1Ssknsjlqb7HseGqyAgXhzCcZgEnZa4UWWS35ETFOx9Kg0pZQ/327gnNOgNjyZj
-	 +jDUI4QVZK1ubiFHRRAXic1nkSw8q31Z4xMJEKi4PVVce5TtxGUiHBJdfB+bASPh9QA==
+	bh=rmnWiNEBaavO94qY/CkLhgMDQSQfQgz2k1HmGOmrXV8=;
+	b=QPywGb9p3cAEZFS139fcJvGyBjqVGQGX5+l66nusTWhyLNKv+yethNji9NYY8HEp9u/z
+	 3ZyP2ZMobpaxHtTxXskHlh5jNqcDvfT2o3BlQh5yj1XkIbZuUeA20rIYE0xvT2OEHsfif
+	 Gm7gx3YMx8bYfqMJWIjgJ+mWrH/VKcpvXN4QQt/LQIxFJ3GlOh/3UJ9184BvLnA8lpKhO
+	 c3ZY9fetvjH4Yh37EzQ/TA9x8kE6HTo35irnfjkccuUUhIdhAVCWxNs4dZYQkCNrCVpkP
+	 oT73pH2XFLKZhVROmj0qUfr6P24K8xgLptNrs0lO32QPKyP1mDOha1sK7KTe5m4eqFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWccW1+R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d62L7yF8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775FD606A320
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 18:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C3D606A31C
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 18:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWccW1+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97BA11F000C1;
-	Mon, 30 Nov 2026 18:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d62L7yF8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FAAD1F00898;
+	Mon, 30 Nov 2026 18:48:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796064532;
-	bh=/BDgcP96/ohItKzAtcmFuszVujoMHOa18c/uBmwATAk=;
+	s=k20260515; t=1796064540;
+	bh=rmnWiNEBaavO94qY/CkLhgMDQSQfQgz2k1HmGOmrXV8=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=JWccW1+RGtuunvEZix2yrQZMtneAQJRwNO7Rtk67reLm001xu0lACH+mJHanFM2WK
-	 nnTzTXS1hD29GsSpsnZs+FrwQ88oIz71EFINp3lp/MbAl5ahI0obtH8nWjkKxM9Gc3
-	 PJnzmHL2SOAMQoNbKX3tUvSw0HU6ycotT6DeQSZNIgNjE0joCGITrBGLfbsUSIVFMP
-	 oHa+0YmdIpP+qE9Yr9ADC84naqAGOpKQhh57gvUix8Bel8VRQmVaS/+dtBNzB22zjo
-	 O3f5kADO4WrXeEGuh8aMsH9ZIXNX2ImULvJjTYuhmVsLsl+rBiWe7QNpMUdTrKH2Hf
-	 YPygFKCl5eN+A==
+	b=d62L7yF8gCg2DBVtGiABuw2XG08GEYufcMhB4eGMgDFaSGFZDhCbUYvSrs4F6Z8wZ
+	 HrLn/EeJdcy4Z8ET77oR8+YrTFXeCm5p70EdNDmxkbbzp19UoPW/j9MuJ1g1ta5rpS
+	 hcWNuBvdAs0/iiNHnD1qFSpGpenT73MnrwLdwSjeKA0NgJohPVUiDS2i+TCbCUXeTW
+	 KYvczwOTm10gwVvZT1haCCygz2JzTR4YyNge1Ro3t0rgw31LZdDQ7LLGaZyU9bmqM1
+	 ur4bwCsdyHqbEkJrtj+LZ5LOsAWHaq/Oxc8gyKK3ems1pirXnAIrNHgg9kiW7blCXC
+	 ZpZ51QZp1Sp7Q==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id C539AF40067;
-	Mon, 30 Nov 2026 13:48:49 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id E0503F40067;
+	Mon, 30 Nov 2026 13:48:58 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 13:48:49 -0500
-X-ME-Sender: <xms:EcUNa8eQu4az59pmRAMnIUp7wJA4-WRujxHGc88HXrirphUmuCUuuw>
-    <xme:EcUNa5BC8sbi15xiWZqFy_L9iBmayVc6lYyKaY60iYHZFQILHnP6GJb0PlaAozyhb
-    -Steh-7Jcsav9g4omMTCQGAU7_X5ceVg1xWr5PoPWzGsPDOHKn2gCs>
-X-ME-Proxy-Cause: dmFkZTFwwgmyjnYcr2Z0G8t44FX3EkFiRaX56WnEt+01rz4hUuOvDYh9naPPlw76SVtzL7
-    5hayYe8+EaG4wiiQd7Aw6B+doKps2AfzH/TzKJKY3VWKlmPxJ8bibjndMZha1ApT3lBdzz
-    epVtTGsiXDyi7bE65up+8kg2Z411sVFg37oP63gczma7PRG/vItrMO7NwEfBXzgg+wm8jb
-    ZEpOMvQOmI3enqXfW4xLaarM43jjELxqFVTCbD4NKPSuQ6CuGL3VrJmg8P+TBWZua5RQrw
-    7H2A9dRbWQ3an8TZuMWssFPk3+9bUrUlbOIG4gyrKM1WDeF/ylcqq8PM0skSK7W5FoDHNS
-    qahZvj+nf24oFW83E5xErDWMeVQfNT+T+iofW2hMy/1BNEOAY287LWA/ihv9Lwxkko73/B
-    RdZmnaqUjmt2TdBrRwRaApxh+aeWyh3PCoO8dzGESz0qp7MMgiI4ffdWs27eGBSw2DCYMj
-    Hbgt32XhtRrLHDofqiU4omAdCL5jEr8aDp/5UBLXbNt6jiGLTUT7vNQazgVto6SAGrp+GY
-    jeIJwXw94A6E5wRjKo/U0JKVc/QyZo/5bX8VFSxp4WtHINZHG2vDW8mpqDDUSz+8LV9IHa
-    Xf9BZjJatUzZDh8Zl0ScTIxoRVzIyj124wvQuQZKsJIifjU7N30goLEV1P2w
-X-ME-Proxy: <xmx:EcUNa5yrp_abfr2YyIPKsECNzOBKqv3bcDP4pnzJ-MWXT6QG8SOobg>
-    <xmx:EcUNazRXS5qV4p6ZDpy9Rl-PQ858UAMId7hcSRh0P1OPCgzT_LgiIw>
-    <xmx:EcUNa59nmwYzt37n8_qBT3GSr3QHX94sgiNM5i1uGrNQr7PW5DiuzQ>
-    <xmx:EcUNa5v2j7gf8ytKP7YdBsjS-KxXQ_w8s4wQ2OCYP3u3rc5cRgn9LA>
-    <xmx:EcUNa5OSgjCTXP9TH6zDbwv2X7xbeIMLE61jxmBbQrFcy-N7oduLKnWE>
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 13:48:58 -0500
+X-ME-Sender: <xms:GsUNa4Nb4QiOMwbR8u8CNjttx7YuDk2yjxX97hJMPZxyylYpc3701A>
+    <xme:GsUNa5x8fhKZxWJRKkOXvIEcR7pJWNnsG7fRuTYzlrPpLBJcgwdbsl0M_KmiQ9ZOL
+    I-58W-IrVNvppz07hftAz0fnryCxRGAa8J9Cvpg_UPnJZnuHD1Wi_Y>
+X-ME-Proxy-Cause: dmFkZTGm4TBi/LwYKQHzBMQ2d0pq2qzNaxxtNDVQ39FL3BwSAUDsJkY9wObemG/Gyv5xLL
+    b80nhKDXYC2o9sIAhfpVpryAAARUwF0cwaNwigpuwzQT5DMD745TOangk3yiHxuPtJ5MNL
+    Lk9TUs+aIMMygZjBSfgdclsmi/5UnZs3mjehXA9Ni7ic6Xx30FhARuGZx8rGoiVERHDqhY
+    REv1QnmMpYIfRVn/EvYM51/oIib5+/heMr1MrNt2rSq9L0fgfTpuSPRGTlRiUYOBE6JnvL
+    NvuL60RXLpX/BJC/xIgHGHz0pgY1FQ7jaaRjZ03lhHd0ha9wNGbXZUYwyNykMHGW/DbMWW
+    /1fzs7HKw84Du9ywUR0nhV+Cx9dgxz0U4rtBodk6NHpGP6vrl4AW1k9k/gxKgFCgf6xOgm
+    MqRytV5jFaUr3HlpWsBWd7hLywLygixWvHdXUIBECd0s99PpAbHzSRcE3b5sSQipvz1KUy
+    2a9oxxbWmsKanB2cwqiZC/7RioGiDr1CJFFEH8tZv36khmSir6doQwRtzEA+evTAx5shER
+    I29hXd/eXft7fhBJf2VG/MgHrKFBl6opUxkMKggVKneLhdi0IYJsOGZDPCc8nf51s5zqmQ
+    pIeCgRokt2wHQfDs70Ia1cvsHdSTBUFsAd6XW5ksr7EeCQ607HM9BaB4NuMQ
+X-ME-Proxy: <xmx:GsUNaxjr-0qZ2gs1oaZ_pj6C3I8zEuwc_FWCRC6jS5U4n-7c--4cXw>
+    <xmx:GsUNawDHg0Eu-NHXHrGJTGEqE2WWYWPDPbOcfldOTkLgMLrfQ5rQUQ>
+    <xmx:GsUNa3tJJOa-YB8t3zHpZRaEwb0NfPUcbQ7JEBfp9AHSwolKbjZjNw>
+    <xmx:GsUNa0fJk9_H7OOLpqcury793Zgx3WTEc7dncHcMWFaBW8sbrLALEg>
+    <xmx:GsUNa8_N-ZrHZVNNN3xodtThEVHdWMBDp8HJsX5Lx5MPA-g9BTWW6z26>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A80D1780075; Mon, 30 Nov 2026 13:48:49 -0500 (EST)
+	id CB9C5780070; Mon, 30 Nov 2026 13:48:58 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,64 +77,51 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ASRCCrbWnyT-
-Date: Mon, 30 Nov 2026 13:48:29 -0500
+X-ThreadId: AqUuLfOz5ztB
+Date: Mon, 30 Nov 2026 13:48:06 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: "Dominik Maier" <dmnk@google.com>
-Cc: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>, linux-nfs@vger.kernel.org,
- dmnk+artist@google.com
-Message-Id: <716ed146-ca0a-4eee-9230-6c2dfe2b3de9@slotpi15m67>
-In-Reply-To: <20261130160419.2644777-2-dmnk@google.com>
+To: "Dominik Maier" <dmnk@google.com>, "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, dmnk+artist@google.com
+Message-Id: <8b90fd3d-de71-4da0-951a-a571ee49317a@app.fastmail.com>
+In-Reply-To: <20261130160419.2644777-3-dmnk@google.com>
 References: <20261130160419.2644777-1-dmnk@google.com>
- <20261130160419.2644777-2-dmnk@google.com>
-Subject: Re: [PATCH v3 1/2] nfsd: return GDD4_UNAVAIL on nfserr_acces in
- nfsd4_get_dir_delegation()
+ <20261130160419.2644777-3-dmnk@google.com>
+Subject: Re: [PATCH v3 2/2] nfsd: require NFSD_MAY_EXEC when acquiring directory
+ delegations
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026, Dominik Maier wrote:
-> diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-> index 92a92b3e6da8..58d8faa67e31 100644
-> --- a/fs/nfsd/nfs4proc.c
-> +++ b/fs/nfsd/nfs4proc.c
-> @@ -2934,6 +2934,10 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
->  	__be32 status;
+
+On Mon, Nov 30, 2026, at 11:04 AM, Dominik Maier wrote:
+> Clients can obtain a directory delegation without search permission and
+> receive child filehandles in change notifications even when LOOKUP is
+> denied.
 >
->  	status = nfsd_file_acquire_dir(rqstp, &cstate->current_fh, &nf);
-> +	if (status == nfserr_acces) {
+> Opening a directory for delegation currently checks only read access and
+> applies the file-owner permission override to directories as well,
+> allowing delegations on mode 0744 directories for non-owners and mode
+> 0400 directories for the owner.
+>
+> Require search permission when acquiring a directory for delegation and
+> restrict the owner permission override to regular files, matching normal
+> file opens.
+>
+> Fixes: 544a0ee152f0 ("nfsd: allow filecache to hold S_IFDIR files")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Jeff Layton <jlayton@kernel.org>
+> Signed-off-by: Dominik Maier <dmnk@google.com>
 
-nfsd_file_acquire_dir() can fail here with nfserr_perm as well. When
-the open itself is refused, nfsd_file_do_acquire() passes the error
-from nfsd_open_verified() through nfserrno(). A fanotify FAN_OPEN_PERM
-listener that denies the open returns -EPERM by default, and an LSM
-file_open hook can return -EPERM as well. In both cases status is
-nfserr_perm. That status misses this check, so the COMPOUND still
-aborts before the GETATTR runs, and stat() fails as the commit
-message describes.
+This patch appears to make the kernel-doc for nfsd_file_acquire_dir() stale.
 
-Would it make sense to treat nfserr_perm the same way?
+The comment still describes a generic helper that opens a directory read-
+only. The function now also requires search permission, a rule specific to
+directory delegations: READDIR opens with NFSD_MAY_READ only. I suggest
+adding one sentence, for example:
 
-
-> +		gdd->gddrnf_status = GDD4_UNAVAIL;
-> +		return nfs_ok;
-> +	}
-
-Nit: this block duplicates the exit further down in
-nfsd4_get_dir_delegation():
-
-	dd = nfsd_get_dir_deleg(cstate, gdd, nf);
-	nfsd_file_put(nf);
-	if (IS_ERR(dd)) {
-		gdd->gddrnf_status = GDD4_UNAVAIL;
-		return nfs_ok;
-	}
-
-The comment that explains why NFSD replies NFS4_OK with GDD4_UNAVAIL
-instead of NFS4ERR_DIRDELEG_UNAVAIL (RFC 8881 Section 18.39.3) sits
-only above the second copy. Let's have both sites jump to a shared
-out_unavail label, with the RFC comment moved there.
+  "The caller must have read and search permission on the directory, because
+   a directory delegation exposes the names and filehandles of its entries."
 
 
 -- 
