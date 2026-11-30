@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080253;
-	b=rVLjEJrpQUZU+RsCDaztv3jQ4AeYrFC74LzPWST2K/8jr1I2YfRyzyExtBdOe7DKfV2a
-	 eEreRx+OYz0sdPBILtx2satybzcoqzBkEf+9Aa1iAcuNyMgXxNuL0mEGpuMF57vJ+jceR
-	 ZN/+Z+zB/mFx3HSFeGIBHCRfP9fd2vQIzNHNl2ABCWAUIBZTG75LnwemSwr+k8H9mzkmh
-	 2Ps755A3/gO5t+OffuvATlQWv2GTf2DY0/5ARPUfWGk1lKuiarhSGcoifYqdHZSFWgjVI
-	 Hfvp4dZ3RhASaoCMB4XYkwGaxHeB/yvxNPjuY5e2w6fREeJ8LzgRKOhZp8KZDNwklWg==
+	t=1796080257;
+	b=5VqaaUKLhxS/nGn6eKsoXceH+jpFsqX7Zyf3JRP3X+/ePBvGoTVdphOu78Nb5keSgiEy
+	 Td8+zSAq/3bqlDMhKKKk2d+whR6dQiOuuAxX+m3gw4owb+EPckHaxzHwl282SvbWBa7lI
+	 UjJR2/YTh2ppr/lh6pTvFgnQpnTFYBHFfsLQ56hQDdEeTCzLPoX5i2cPTNQ9fjK6RZ0BB
+	 j19wqa/omrXmmV+Dh1teGl33QfCZFT/AHyLRCu9v0c3c97JebrQMeobzyiMdDaO+tBgQl
+	 0dOtWYYwdX00zdMKy3LKtvDEco6+zJg8RHPl06CGQGSZoGZjfAroQ+7cBmicj2yaEpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080257;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=IeHD4cp86PA1ytXwQH8xDEZy08VIeGcyhGMcPsp72Zo=;
-	b=soZDKxCned6JNq9ACX/BiP4FXi5tnhq6wPK3sUlzFpBzcIt4k+l4wzw4u9EwBayfbYrj
-	 TaOYgPJOBTczag2vXrI1u9iaUdlW6mP+RBQOCP15VBgF1eBZB/PwXrQ9XqimQ2mYACG6N
-	 ymArPTEhyDG67PFWt0gP6RDAwslHJa9t7mlRXGuERrP64C6X7rvYr6wRhxY0ZHPP6LBdL
-	 1fI2yCQCb3x1EfocsN0OCsP55j4b38OvIbRPiWPKUV4TpGVOEaMQqgx0PWN8zxbNfaLXk
-	 5qhoe1StEydtq4Y0ILfC1RdZGj5ZqMnG2Sua6oZHc3R1pPlobGJStLaACVsu2nBtmaA==
+	bh=050Yo7WeflwQSNcoEXQJFT8lt35RJk2kYCsZXvr1+Kc=;
+	b=2PS12ukE5fYd+sRjHWS7OIJ0IgQFLNTcJnKCin5LVbKmwpvkpKY+VN1VkVWVwaqaw2yW
+	 a5RsQ/K1gxfj8h9DohQ+YP16+ke3CjcgqgH0kK0nYzJndEY3K40wjBBMfXtDmVCL6aqms
+	 0nwRtXYij7zlyh0qyw8Y0oLPmspGxPEvXEDNkHKZojUGQcTULKVevXPd7YWtSyV4PNIKN
+	 KCjn6EAnJDOYYSh4IJuQSwHt3ScLOu6Q/mcZhAzmPjMXjOaLEaBr79M9uNNDeQkCq1LF/
+	 eF26jkhN+qk28MiVhpe/wB1B0r3vcNsthgdWltHH0ftmeDmZufGBu8T8vq21BSso2nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ownmail.net;
 	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=AAqFBXqh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="g/Cks4Hx";
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=FvKUpdzJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v67BmK36;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FA0606A320
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 23:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31FA0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70365606A320
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 23:10:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70365606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=AAqFBXqh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g/Cks4Hx
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 63A3314008E0
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 18:10:52 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Mon, 30 Nov 2026 18:10:52 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=FvKUpdzJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v67BmK36
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id A8678EC513F
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 18:10:56 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 18:10:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796080252;
-	 x=1796166652; bh=IeHD4cp86PA1ytXwQH8xDEZy08VIeGcyhGMcPsp72Zo=; b=
-	AAqFBXqhi6b9wYiV954xBRNmXC27IJs0OOHynMCCngDxNhdWWddOxIJEdFEofM2X
-	whjem9LV9gee+8BdMK8SZvr/od6Y05691llWJpfGItAG+xi1WKVXJ4oHdDrnsDMg
-	tgDAKVM5z/D59pFx3YXLdKWMXbrSuqHWZCzjRg9AkeH5ust+GgRsxhlmI3WLJAQA
-	cNmMgrdkZWS82sXXKql1UpKIEUDd7KzmMyUEYidahxs8LxF/evZ2tu7GHIUneFGk
-	xLCuSCgt4SSZx8oKYBQ3j+ws4z4/Fsy3q2aFMF+Cfks95ohoTP5stoPSDHLDAZYL
-	C851imryKSG2YzCmAibZTw==
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796080256;
+	 x=1796166656; bh=050Yo7WeflwQSNcoEXQJFT8lt35RJk2kYCsZXvr1+Kc=; b=
+	FvKUpdzJYxHSjTuH3Vo2TobUvSqIX9nFYIrEzPerLRAI+T+ng2mDnFNd1lNKwPIY
+	Ggl3D6VMXyyyGvx/um+hGwZXN7BHmJbWwPNQPUOGUTHPHlpSjLXuf8uryvzNafnk
+	78zsyBBHk5PqajfkNETms9Sopc+zCG9Ah5PtgvBs197Ma70+vxExvgGPzpiyuWIj
+	VBfIhMvPeWMFtaELH5rJ3MkuwPR05/W5zs/WjT24QdyVi/3rL6BV4U9mNxQqeyiI
+	xuOK9gbJ6bpFXQMGoCLv8IXqvGBlPLC9XZCMIxUfuULqq6BAsdyf5uelRkWek5wl
+	KkWrqUYnzbMv4PUTcuZJRA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796080252; x=1796166652; bh=I
-	eHD4cp86PA1ytXwQH8xDEZy08VIeGcyhGMcPsp72Zo=; b=g/Cks4Hxbw6GsuYDJ
-	cAz3sn8ILUxv5e6h0fsq9n9Su6Smj5ypeaoFUUb6R8kXLnI5oANUnnANTKAFrKLQ
-	FVnF/6E7doKqMOJ5U59Xu322h6HID69kd7INmPYBl1EtPAs0rXJoAfJn0ZOD45Va
-	fEoBYBw1/uq2jYYeXCVRESE/rt11Ed5z8LJBBvmsw3vcHy2hh643v8aRxu3kENar
-	MoehNqFjvwCYVtZqvK6LijblmBMcwRY6IABoJ6h2O4RKEdPyjAXAgk8BjLZMkYWU
-	vBcCn2zjnGqWL6Ksd1+GiKk/euiNcKtYEAK9pUniJgFsQw5CNqPY8bz/Cndls4uf
-	mjfUA==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796080256; x=1796166656; bh=0
+	50Yo7WeflwQSNcoEXQJFT8lt35RJk2kYCsZXvr1+Kc=; b=v67BmK36FtrWydprF
+	AkIFJPyGwtqusY1+DMQUwiTq62ZrEUKf+YXH7+EWPD7zdw4uSuq9SU7j3XuUlYSZ
+	tB8a7GEQmO7cH83IZK65rfevVhtfXVp6m1oAyrq8vXKWQkFJQLzNCNEAjVQJx2nh
+	U1zS2jeDNvY7Mfc4sCQLtjYc6IKGEPeWw8Ba8Xzh5DLxDA3KGReHGil3yNHssSrS
+	D8spHakPSNs9D7q+jRgRe6gljL6XM2X7YTkvb103WQBVMBMmETv0FohKEpMVFGnu
+	vIBxnR5DLLt9fL3RNdO0wkKUK9RpNpwsp02UMQEYmn90A9e/eoaMW45fiSeNf0Ew
+	s414w==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796080252; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1796080256; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LW5mc0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Aq/37YPgO7bWudW7ohTxjsEu7wMog31q6u1Bldr8AwH18tL
-	HfZeyQjgq21tuz1G3+VBr2EH0gFoeCT/WE8bBprANyhWLQ9ZmSEFVwNF5zZ2SAIA
-	I6YuJYxaGERxRG4lIlD2gJrpOs0gKW6elnhS75wHAWm/E4Q95PEZr850ieb/ImTb
-	ACcSWYS5gPhhKYhHh7QXIe+XzMfJ8OpQAhiZTAgJDRd/I/uPVQab4scobmOjjjep
-	LmIvOOOBb1ueq4L7cIFYffQY4Woiv4awY+Ccgv0vCFTFiID8ch7U101PA4ezUfIt
-	Y9OnVJ5b72zsukp9uhZNo8x64P1E773BD2I7U3A==;
+	s=fm3:rsa-sha256:XR7NNrYm0voTcjw8IKG4rhWbEo9AIt7NjMB2k4Rqxpn3kKt
+	nQDBXiKJRxE9DWZU0tx/LhGzrarJirHf8/3Rk0fySlr1o+zovZIftNsjGokYgGLS
+	mKrmJ1m1bo0S38pDk7oFCt5WbPdueGrQljUBkZ37qdIhGubv/TgOggpWQUyHkNJK
+	i4NExHTGRwZ92B6QOpWgU1/JGKcTWWmcSlmCRME3i+Z/yqqb2TtEV2cv2FXmoR8O
+	XwKiSvDz/O8KcrDNNHFipDUNYmDId2T7Y3ehCXi+DLeB+fGv/4XswHa/LqMALRWB
+	FhAMp6Fy7fXjAEipjWQPfQMof4RPPOzW81Iie6Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,reply-to,subject,
 	to;
-Message-Instance: m=1; h=sha256:jk7GVQmp1yNc3/Ur9WdcHKR1BuNmirdsRo4PopwOXZU=:8tQSKtwNGTVYxACiV1RNlo12mWQwxtz4Uor5skjJExo=;
-X-ME-Sender: <xms:fAIOawgznqvc-67bKzxRlYyIhgsDjDrmdAuC1y-C1OJuEdetfQaJYg>
-    <xme:fAIOa_7QwUpWQc3Z3FWfD2LPPfFWTqCZAEr-q0SlY0doByjbkmIr29dZQd8M6txEh
-    emEab838fWiiCY7d2LzlkUtQBHvng51poQSjsvJ0sAJGBMWAg>
-X-ME-Received: <xmr:fAIOawbDhIeN3yoouMJBqdPhsUlSTIN0fWxRy33stHeRayZhbFf30cQosF6tdo2_fKhXRMp41U7QiRkX5OCX_dj8yg_iNCM>
-X-ME-Proxy-Cause: dmFkZTEdd53k9kM3xbrY1x/IP/EIoHWrYWi3epV7Zyi3mKjijYDzBexAU1nkcfrGCBAR0P
-    Mlxiwe+kCoahN2fHyJItcvZZ+9GBw5uMX94EkPdsXwexqtjJTyo0x8HU83Vl7Q0ElsD/Ka
-    0v5uTNf7SRbXEBCBA+7cV2NUokCXpcWinSQC4WggscQxjw81okhusEP9nUNMWem2OsZiY4
-    rQn0FopaYNUNPRCG1UOFeC/vhiafM7ti2aNzlegXeyCNLIyf7A7tF2jblG8E57F+DfSeuc
-    L5DLLZFgAu4fCLNxBcuKcRgMNpjV05PyjsKX01zu3FuBBi5K5ek4a8aDfyWZ4v10WKR/q/
-    /vYCG+3TDILSGjV5nQopbaYmdg+gRTGxMWd79vc1vZx+qf6FtJJPHZ1KfgW5MIJZXKII6M
-    dEgQAKSLM7WIkXoiKfT3my52mFqmYqneh0xMrnareZgsLLIPCV0QaAOo95RcU53gCLh0eg
-    5HBvFUw0AFvCOZDazBnyH30LC8nAaH636jp+ryVRgV5iyPjL+zPiv8DVwFhXeHc1xMh2Ut
-    UeUgL94GmuXB/kA1MjAIzYJhtpiSeX+eL1uQfEL1ipwWPCaoldwftL7EpBVOmIqSxS1t0F
-    ybfbz2r8cK1l5yQqmffsVZg3g9GNshIipUA2rqoQTef7Phmj6dt3xCX6UIsg
-X-ME-Proxy: <xmx:fAIOa86X531y5L3WHTgpVhbB39R7dk79lBT8PH7au6J9m_JPDQ5QBg>
-    <xmx:fAIOa7Bz_HhV5mVyNe7sK0Zwmeb8QcgsXrvhgTVen1fUs0l3p61jDA>
-    <xmx:fAIOa6e7qZ1Pf4gzNjR9_l6xnG_kWVjON6aMb_VDwQixI2leb2IBWQ>
-    <xmx:fAIOayI4CsZa6T8I_FgF4UpPsRNKi8JJsJfrYImg1WR-iOhNJBY0PA>
-    <xmx:fAIOa2xZKpEpHNvlUAiChyAnCzChuanB5aE4JibCjEMekGpKlUKRZBsO>
+Message-Instance: m=1; h=sha256:uF4Uy8KF0QPPpfs2jp+T8DNJxF7hvvBJ1yWI60/vyY4=:kGaB77M13QQCj/i1CcvR9RzPs9FzG+/KUiKMNVgYGn8=;
+X-ME-Sender: <xms:gAIOaxcJcSyUL14vOZkc6YCiLGyRlUd-3LZBCvjMGF_x97F85iPiMg>
+    <xme:gAIOa2FvrOj0IYjjhTlyW4aE2ErH_rFhcW1nUT5FP4LnVD86oQJTGLyC4-u5ANnnt
+    gmmS8f_oHMVpAi1cQNJh47ctHbLmpa7iHJaWjUSiPyFAH6v_uM>
+X-ME-Received: <xmr:gAIOay0l-2vwYRbG3uhJukMHUaRapsjashxktwFmdun0jyq-95YYc9vEfWQMxdH7U5Em3fBMr3am-7tnXvlgNuyyOdpBBc4>
+X-ME-Proxy-Cause: dmFkZTGC9mB7/hYurwt00/YZqL2h+nvL69RP0FcWHmFU1tF8KJFKYyigrW/tu9J2VNb1vu
+    oVop9cFMbxOBF8vU0oPnhXU0WnRFbgyokIJCk/5wus+wQwKAKnW2TvXeLNQgG5aGtbisjL
+    fEE5oqhWb79UMP64csWa7FMquiCIrQtjWettazTKB1dGvYQ3y05Y8Uxh0v0cqIe2PJINoj
+    KVpv5n8ESNxXT7oD9RVKSQsqd4OYF1ntWheNnuSqUylLIAo6fjMZTP3stTlJeGOa09wbiq
+    p5z1GrpFDIy1SMuhkMGK6WYp4KeAmPoub8cR3zmIiFJO0FxjUsWwx07eZqfnTnbE+lnjKQ
+    Mks9xYvs3b51/Jn5i3mQJorUmc70yh2lMbUtcyZ41N7mwVgyB1beS5B4W4NnzkMLMJLmoG
+    aHyZox6j1kSN6D3SnR13IVc4LINZSf91T61clB8crVdDc0jjJ7eNx4IQUBM+UgkCuqgyZV
+    pEDkIu29/AU7CHLgqx5M0EnotuaACYbhvR9J0No1XKQ+KdTozAeKECdwDAYVggrQeRhgjF
+    S+JvO37ADJsnO8jZVqfdTx6T3jsakGUnNgpjG6IR5rgmwsyb/LdYhlb7E42W0+t2oBbmEI
+    PXvuWLTaLKJsqdbv3USC53d9A8D7iERm4tq9ylm4EtVVYM1MR8zausgTK4Fw
+X-ME-Proxy: <xmx:gAIOa2lscm5ph7s8g__NR4vVFy2j_7Oifto0LPYdBpAVVYukMK_0IQ>
+    <xmx:gAIOa687AAjxoetBSJtSSgv2DM0wwk8QhWlGNVGQ9aBuVq4t2ZbWdQ>
+    <xmx:gAIOazr9CGmKc6OtfOPhJBi2XuGNtiYWOFLMqze3CnLhAN8ry9iIiQ>
+    <xmx:gAIOa7k1B-B88lpmfgegG70mmRhY2f1NwKqF66RDoz_U89yqNL7cmQ>
+    <xmx:gAIOaxxP6CwoixlTv-qFeHTFyIBAV35LZuVQJZNpw4FDn1sKFP7PCK3F>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 18:10:49 -0500 (EST)
+ 30 Nov 2026 18:10:54 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
 Cc: Jeff Layton <jlayton@kernel.org>,
 	Jonathan Flynn <jonathan.flynn@hammerspace.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v6 2/8] nfs: remove d_drop()/d_alloc_parallel() from nfs_atomic_open()
-Date: Tue,  1 Dec 2026 10:08:34 +1100
-Message-ID: <20261130231032.2078979-3-neilb@ownmail.net>
+Subject: [PATCH v6 3/8] nfs: use d_splice_alias() in nfs_link()
+Date: Tue,  1 Dec 2026 10:08:35 +1100
+Message-ID: <20261130231032.2078979-4-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
 In-Reply-To: <20261130231032.2078979-1-neilb@ownmail.net>
 References: <20261130231032.2078979-1-neilb@ownmail.net>
@@ -133,152 +133,69 @@ Content-Transfer-Encoding: 8bit
 
 From: NeilBrown <neil@brown.name>
 
-It is important that two non-create NFS "open"s of a negative dentry
-don't race.  They both have only a shared lock on i_rwsem and so could
-run concurrently, but they might both try to call d_splice_alias() at
-the same time which is confusing at best.
+When filename_linkat() calls filename_create() which ultimately
+calls ->lookup, the flags LOOKUP_CREATE|LOOKUP_EXCL are passed.
+nfs_lookup() treats this as an exclusive create (which it is) and
+skips the ->lookup, leaving the dentry unchanged.
 
-nfs_atomic_open() currently avoids this by discarding the negative
-dentry and creating a new one using d_alloc_parallel().  Only one thread
-can successfully get the d_in_lookup() dentry, the other will wait for
-the first to finish, and can use the result of that first lookup.
+Currently that means nfs_link() can get a hashed dentry (if the name was
+already in the cache) or an unhashed dentry (if it wasn't). As none of
+d_add(), d_instantiate(), d_splice_alias() could handle both of these,
+nfs_link() calls d_drop() and then d_add().
 
-A proposed locking change inverts the order between i_rwsem and
-d_alloc_parallel() so it will not be safe to call d_alloc_parallel()
-while holding i_rwsem - even shared.
+Recent changes to d_splice_alias() mean that it *can* work with either
+hashed or unhashed dentries.  Future changes to locking mean that it
+will be unsafe to d_drop() a dentry while an operation (in this case
+"link()") is still ongoing.
 
-This care should not be necessary.  The only case where it is currently
-needed is when O_CREAT was not requested, and a negative dentry exists
-in the dcache and was approved as valid by ->d_revalidate.
-lookup_fast_for_open() will find such a dentry so open_last_lookups()
-will bypass lookup_open() and no call to nfs_atomic_open() will be
-attempted.  Unless...
+So change to use d_splice_alias(), and not to d_drop() until an error is
+detected (as in that case was can't be sure what is actually on the server).
 
-If lookup_fast_for_open() does *not* find a dentry, but a concurrent
-thread starts a lookup immediately afterwards, the result of the lookup
-may be found in lookup_open() (by d_lookup() or d_alloc_parallel()).
-In this case and this case only a negative hashed dentry will be passed
-to ->atomic_open() while the parent lock is held shared.
+Also update the comment for nfs_is_exclusive_create() to note that
+link(), mkdir(), mknod(), symlink() all appear as exclusive creates.
+Those other than link() already used d_splice_alias() via
+nfs_add_or_obtain().
 
-It might be good for lookup_open() to detect this and handle it the same
-way that a result from lookup_fast_for_open() is handled.  However
-nfs_atomic_open() can achieve the same result without that help.
-
-nfs_atomic_open() cannot rely on O_CREAT to determine if
-nfs4_lookup_revalidate() was called with LOOKUP_CREATE or not as O_CREAT
-might be cleared if there are permission issues.  However it can rely on
-the "mode" argument which will be zero when O_CREAT was not requested
-(build_open_flags() and others ensure this).
-
-So if nfs_atomic_open() is called with a hashed negative dentry and with
-mode of zero, then it can be certain that nfs4_lookup_revalidate() was
-called without LOOKUP_CREATE so nfs_lookup_revalidate_negative() will
-have done a proper revalidation and the target is known not to exist.
-In that case it can safely return -ENOENT.
-
-The other possible cases are:
- - the dentry is in-lookup (it cannot be hashed-positive)
- - mode is non-zero, so O_CREAT was requested and exclusive lock was
-   taken on the parent.
-In both these cases nfs_atomic_open() has exclusive access to the
-dentry and creating a new in-lookup dentry is not needed.
-
-This means that the d_drop() and d_alloc_parallel() calls in
-nfs_atomic_open() are no longer needed to provide exclusion and can
-be removed.
-
-There is still a d_drop() which allowed d_splice_alias() to succeed.
-This will be removed in a future patch.
-
-nfs_atomic_open() already returns -ENOENT for a non-d_in_lookup() dentry
-in the O_DIRECTORY case.  In this case mode must be zero, so this can be
-combined with the new test to have a single place that checks d_in_lookup().
+Possibly nfs_is_exclusive_create() should return true even with NFSv2
+when the request isn't an open (not LOOKUP_OPEN).
 
 Signed-off-by: NeilBrown <neil@brown.name>
 ---
- fs/nfs/dir.c | 39 ++++++++-------------------------------
- 1 file changed, 8 insertions(+), 31 deletions(-)
+ fs/nfs/dir.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index 6938850d7a94..06708ee96b04 100644
+index 06708ee96b04..836be9e37341 100644
 --- a/fs/nfs/dir.c
 +++ b/fs/nfs/dir.c
-@@ -2129,7 +2129,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 	struct inode *inode;
- 	unsigned int lookup_flags = 0;
- 	unsigned long dir_verifier;
--	bool switched = false;
- 	int created = 0;
- 	int err;
+@@ -1572,6 +1572,9 @@ static int nfs_check_verifier(struct inode *dir, struct dentry *dentry,
+ /*
+  * Use intent information to check whether or not we're going to do
+  * an O_EXCL create using this path component.
++ * Note that link(), mkdir(), mknod(), symlink() all appear as
++ * exclusive creation.  Regular file creation could be distinguished
++ * with LOOKUP_OPEN.
+  */
+ static int nfs_is_exclusive_create(struct inode *dir, unsigned int flags)
+ {
+@@ -2702,14 +2705,15 @@ nfs_link(struct dentry *old_dentry, struct inode *dir, struct dentry *dentry)
+ 		old_dentry, dentry);
  
-@@ -2143,16 +2142,16 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 	if (err)
- 		return err;
- 
-+	if (mode == 0 && !d_in_lookup(dentry)) {
-+		/*
-+		 * Create was not requested, ->d_revalidated accepted
-+		 * this negative dentry, so no need to lookup or open.
-+		 */
-+		return -ENOENT;
-+	}
-+
- 	/* NFS only supports OPEN on regular files */
- 	if ((open_flags & O_DIRECTORY)) {
--		if (!d_in_lookup(dentry)) {
--			/*
--			 * Hashed negative dentry with O_DIRECTORY: dentry was
--			 * revalidated and is fine, no need to perform lookup
--			 * again
--			 */
--			return -ENOENT;
--		}
- 		lookup_flags = LOOKUP_OPEN|LOOKUP_DIRECTORY;
- 		goto no_open;
+ 	trace_nfs_link_enter(inode, dir, dentry);
+-	d_drop(dentry);
+ 	if (S_ISREG(inode->i_mode))
+ 		nfs_sync_inode(inode);
+ 	error = NFS_PROTO(dir)->link(inode, dir, &dentry->d_name);
+ 	if (error == 0) {
+ 		nfs_set_verifier(dentry, nfs_save_change_attribute(dir));
+ 		ihold(inode);
+-		d_add(dentry, inode);
++		d_splice_alias(inode, dentry);
++	} else {
++		d_drop(dentry);
  	}
-@@ -2174,17 +2173,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 		attr.ia_size = 0;
- 	}
- 
--	if (!(open_flags & O_CREAT) && !d_in_lookup(dentry)) {
--		d_drop(dentry);
--		switched = true;
--		dentry = d_alloc_parallel(dentry->d_parent,
--					  &dentry->d_name);
--		if (IS_ERR(dentry))
--			return PTR_ERR(dentry);
--		if (unlikely(!d_in_lookup(dentry)))
--			return finish_no_open(file, dentry);
--	}
--
- 	ctx = create_nfs_open_context(dentry, open_flags, file);
- 	err = PTR_ERR(ctx);
- 	if (IS_ERR(ctx))
-@@ -2235,10 +2223,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 	trace_nfs_atomic_open_exit(dir, ctx, open_flags, err);
- 	put_nfs_open_context(ctx);
- out:
--	if (unlikely(switched)) {
--		d_lookup_done(dentry);
--		dput(dentry);
--	}
- 	return err;
- 
- no_open:
-@@ -2261,13 +2245,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 			res = ERR_PTR(-EOPENSTALE);
- 		}
- 	}
--	if (switched) {
--		d_lookup_done(dentry);
--		if (!res)
--			res = dentry;
--		else
--			dput(dentry);
--	}
- 	return finish_no_open(file, res);
- }
- EXPORT_SYMBOL_GPL(nfs_atomic_open);
+ 	trace_nfs_link_exit(inode, dir, dentry, error);
+ 	return error;
 -- 
 2.50.0.107.gf914562f5916.dirty
 
