@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076068;
-	b=lmkNMLE4ZtjQds7ICJjZo9wKdC09AGxkPQ/JfoEaMdsjZYSrs0yHs+70TCZHYZrqjkPN
-	 QB5xQEpcjSVMwIY74E/cKtvqMY97nzURHnmz17QRb2YfPBULIhiwnSxqmAXpePkxAnU57
-	 FOGo5D+mqrqAAx/9TmytikoR2D7JNzuajz4UAbQdkTNn5aozTyPHWG2ydDwyyHIrZo0YW
-	 2Qil8gC1G0Czm/3ByU9JTowII7HiKj+sMrSUUGU1H4bhCs3mU/3n4IY7TRuIwLqyNbNl5
-	 Q4lnxyZS/8ZU1tLKiIx4Pbsr7oErSH6LC6ZQAQY4Rs0FFZE351PmU4UmI0K1ItegKuQ==
+	t=1796076069;
+	b=N8C46kSJEbC7caE9iH7jr2jKR5MfHT1MHBc/Q6braF9PRjYYOKzgGV0xw31nZXr/WGiD
+	 bTwSNL3LemsAdKw7++4G6C1p8PRbY++F7RsY6Vhaci7H1aRztA1SXCoF5WCmuR6lY/Atr
+	 0GXp+ukURVJSPoDEwYt750WES3HewO+G85pCYNeDnph+820fMw/Gm8hXZIuB76doawLuM
+	 o2b6pbEO1VqkzUGcHXfhmWv2VHbKWHdTc/tAOVUCtSf+yssEqV4vY4oSIfmCbttCtZ2uw
+	 aBCFBIIMeyp2vExbY3cWDaJYug2Nc3PZ4WOdvK3pHTQshJ9hiWFM74XyiUNfwqiIISw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076068;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pYlSGQcVPjiVwCVO/IeJesjvmKg9Ew1/8UX8WK+YAZE=;
-	b=DgvObny+/GgO8r/W3zwUB0goZ/w/fbkebGzgD4R5LxnU7QrGM8zIwicrJUBPUdaOVskX
-	 CPALUdQlL/UGOSRAAjraRXK+LtoohiK21ZBj7aFsUOuAd7slpw2bTfhuf2X3d/bZ+QQsW
-	 n/yTLLe8hWw1EoYaCW7gWRWhNxrHdCLG5o14jE0mrTtm7Fzl2xTOSIisDKuZafhRzWorY
-	 OmBFUla25DnGlZi3HlpJlZHd1ZUKIZJlK5USaRL/hvr5UKrAul7XB0/GzZ7150E6RKaYa
-	 G+hWm/veKne35c3o9M70MA/HB6Mnvfpns1W0GPEN4j0XPoTT1kl8d8MZ1KKqwFb3JYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076069;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=slGKMFfmfpmyfUTfDBTBbTYBDKH3eGJnKhkiq2Do2IE=;
+	b=LUqtJzXcV4Bu6OI8QTTuJr6RHE2eWoKBausz2CTnGset/MJWL7M/n408cXAoHebFO0Wc
+	 GtLC/lcDVGmuNqRGMpcVDtm0qcdqYTArdgch91tgzAGL1q79e7jwojdbQh/f1MxXX0ceX
+	 meW4/2zXCzo18VcbawOCcKJN198gHrJswTsv1GLxqg3pFJ9nplTi7r2Wt8YLVybmlVH1Q
+	 M/VP0oLlTmlYRQwYhLz441ZiVvwq8fjax6KLKFTp0WbNq1wkK3qBGZEHdFziC/F9zmIgK
+	 WiqbsVsGmijQKulLW49rN62TqEfx4p4B8g3hCcZadB4nvUlhAGlntwEHaLzQhkN8SXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIQZCah2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjjALg5Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12530606A31A
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E196606A31A
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIQZCah2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B701F000C1;
-	Mon, 30 Nov 2026 22:01:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjjALg5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25FFA1F0089A;
+	Mon, 30 Nov 2026 22:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796076067;
-	bh=pYlSGQcVPjiVwCVO/IeJesjvmKg9Ew1/8UX8WK+YAZE=;
-	h=From:Subject:Date:To:Cc;
-	b=gIQZCah2VwJi81rAb1Qdmj5RleeR8S8/NGRbW5pCwX1+HBcd1oNVtATDmMJ6LC9+6
-	 AsO6szuzn/kZBed18NY0/6XntlsJEyJILKM940Jdu0teiILZ/5Inh/ossqjTmnmqVk
-	 vxdcbQ54LTDbmjmbwczWHZilHAMkPx/X7iHleH9badIbubbaMOzoO6fb0UUHc8DJ1H
-	 RU+izIIq43rzG4ibb/TFYfc+i0OSl5aKGshW2AyS+Rw9HLDk6SJkpq78GVUQph229N
-	 AF+mGNer+u6d2y+da502zA7JMzT1pYyKkPEgCJ7pZkqHMJKvFYDOaa+aopMnAvo+pX
-	 72YM0ZlQbibvQ==
+	s=k20260515; t=1796076068;
+	bh=slGKMFfmfpmyfUTfDBTBbTYBDKH3eGJnKhkiq2Do2IE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=BjjALg5Y3BmNK5RFNy+nrpB2aIEd2hmBcRIo6lTk8AjXodwKNfcBszGslw0/3nmWH
+	 moqpgayZVGhi3Q5zLKqiG4qJjD0/w8y4zBX1h8DgJLvGGNE5mt0T6/WmvB+1uDqXgU
+	 19autq8jfCS1BCfP6Xphum20spCntv7LILenzoK/NUQqM4QsJosvgLHOEnAGpyw5jb
+	 WG8LDrtdamdRzT+ea+7+JrspyZcXB02sw6ZIE7hEldw1z1RqZeYI8hx2zwZrJorPN4
+	 WDyHgA8XZsgQhNXxNlCyKkz7HG35y+58eh1GFshY4AAx98WNMBKYAAp1t1g5vYzc5L
+	 XBAfd0K6lo3vw==
 From: Chuck Lever <cel@kernel.org>
-Subject: [PATCH 0/7] xdrgen: Discard pass-through lines
-Date: Mon, 30 Nov 2026 17:00:53 -0500
-Message-Id: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
+Date: Mon, 30 Nov 2026 17:00:54 -0500
+Subject: [PATCH 1/7] xdrgen: Emit a header guard that is a valid identifier
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,118 +54,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2sE0BQn+irjIY5pEJJaZtBRK/
- 91El+dyzzlAiDMJ3IcDmLYs+VMajJcBfLIlEubQGLTSt3GcFO6BIxVcrEhNvCJZM2lD3gSjoFk
- L05z3X/Hx/LOs7kW+9kx/OCuEjm3xqU+e3tcyS8BKUnOJcJ5f9/ejMpYAAAA=
-X-Change-ID: 20261130-xdrgen-passthru-ea8328ec8d80
+Message-Id: <20261130-xdrgen-passthru-v1-1-eb16e76fd3ee@kernel.org>
+References: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
+In-Reply-To: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
 To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
  Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4840; i=cel@kernel.org;
- h=from:subject:message-id; bh=pJYpHIWx1paXL6WNK3a5/PywEIY2QSYLjd9OXQw5JtE=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIbB7vDYYeGeJgUdUO0ZQPPAS8FTCdX4NDhG
- b0O1X6XV5uJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yGwAKCRAzarMzb2Z/
- l5ldD/46Zohp13jnTf1qHpS0EsWUXXI2WTbhlbD1/Um6CGUcAYhugx/5vqgSeGNC5FKxGfmbF3w
- wU/8dE0LPpsDfPuBWlyymF6qm7LNBi2gapIPaVY9w9s1SdD0+PDOsjqQE5Gj6qe7GbjJ8vU1eck
- wni7yDU0VlTnF4WdadP+AdwqTxyMxsKkQfN4vMgfcC+8uuR0BhTSWeXiozYUoulnChd3v+Ob1j8
- B/x8aoCwQSek8IlOsjA0mCg0Ok6/pNd9LIqwo6XstYKIvCIA6Puv2ktewOf1wmHLXmB6oMzAIXw
- wWRFxxUywrCLM2wC5vTGxWAUz4BZ2MRdIPOLcqK3ujDcLN8UTIxtHTx1TzZjVUiWUvdkOwjKdWz
- 4tuEokDK9pKerJyyrXu95dQdQtflMjqzirzXmkw0AkkGEfBdG0AJ3J9xQmcmyzTPpbTewio9UGy
- xyQXPOwp+JnrtQznGRl0XzXXKjMXWUTCEQMY9LOlwykgdlWBTQm24W+0hUwNuLVSEAP8WTNWZ1S
- M0tuaiG46f1FPOlY4k7Ic4uil0rie7dmWF+h9LjcZNzJqH+6hrixMFLd3yVVW/L6JBxijLxCbWd
- JdwX9cYepVGz734+Il/FoM6Jm/USLwix+Zs6gz4VW2jp3HbmHg5ImYeJP+6uqjHqpr1op9dC9HA
- 8wM2n0d4euXBKUA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2852; i=cel@kernel.org;
+ h=from:subject:message-id; bh=whnDv0qJ9KfocfD5AbC2R0eePHBu6E9+1N/fOByxnzQ=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIiMR9FmcSO+rw/0AeW58+xO7OZxv38N39DH
+ nA193C7oeKJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yIgAKCRAzarMzb2Z/
+ lw34D/90giWL7SjHnemARyCf8h3eUIC9EvzYMm6Kn1hErFulLbKWFt8JRNPDa3yTHrDRmYCFUNG
+ 5X/sDXmOmv0YDjVstO9nzWgiSf62jzC2u0//djTW6tGNnqBE04drncxhS2+eXx7RTEzqLeYKC30
+ pFSnG+l+Y2F/V4VGOkVw/paYAILG/yQ+KZ4zTs7fEb0NKw11ZPf3R6WaaJdHCrnQRyuMW6JGVya
+ kf1e+67BGd6IEFF9SHDtLolcMrrCylnzsshdK4aMFR497X4HzmZpvl4G9CBfvr2Q4+1j9VwQGBg
+ 5UrpIghVEuA3H1KXPjyFprnByfDstxDCME9M7A9MVr0YGq8P5ikC3Y/CQKJ1OfJep5D00fNwplv
+ u0xbtF3CtxP0lI7azDq/lxAg8BMdEYkeCSMdpUb+2pCfVcK9FFPDJopO4cBL4BUYQetWqytayOr
+ xGITY7cGR2JnivBl3GbVpgmBsrowY2LpKiU71kGroEyHNYG/zqFJwwn3/UjL04tLQAp7BT9M2Av
+ CDXxYvuFOdNgckzwBALaGrpRqtbYK0xcGEbgp/2IWmkjAQfhaFN74g8BwQ7uIQNcJD5ISWogqRx
+ UeXmPXj5DspMBzGlF5NfBw/c3y3/tP0NmhwgYPO5g5qjGBIV32Xnzb+/vI/hYCcP7u4mTn7O2Do
+ qs+3N6lsJLhkxww==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-The intent is to replace Documentation/sunrpc/xdr/nfs4_1.x over time
-with a file closer to what the RFC publishes.
+The guard macro in a generated header is the stem of the .x file
+name in upper case. A file name that contains a hyphen or a period,
+such as nfs4-1.x, produces "#ifndef _LINUX_XDRGEN_NFS4-1_DEF_H",
+which does not compile.
 
-The NFSv4.1 XDR in RFC 5662 has five % lines inside struct and enum
-bodies. xdrgen takes a % line only between definitions, so xdrgen
-cannot currently parse the RFC's XDR.
+Replace each character that cannot appear in a C identifier with an
+underscore.
 
-Commit 6bc85baba4b0 ("xdrgen: Implement pass-through lines in
-specifications") made xdrgen copy % text into the generated code, as
-rpcgen does. But the %-passthrough lines that appear in RFC 5662
-target only user space C output. The #include line is not valid
-outside of Unix user space, for example, and is certainly not valid
-if the desired output is Python or Rust. The use of %typedef in RFC
-5662 is also problematic for similar reasons.
-
-Thus there's no use in passing those lines through to xdrgen output.
-After this series is applied, xdrgen discards whatever appears on a
-%-passthrough line. A % line is no longer a production in xdrgen's
-grammar. The lexer ignores % lines as it ignores C comments, so the
-grammar's definitions now match RFC 4506 Section 6.3 except for
-program and pragma definitions.
-
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
-Chuck Lever (7):
-      xdrgen: Emit a header guard that is a valid identifier
-      xdrgen: Do not emit an empty enum of procedure numbers
-      xdrgen: Reject inline struct, enum and union types
-      xdrgen: Discard pass-through lines
-      xdrgen: Document that xdrgen discards % lines
-      xdrgen: Document where the grammar departs from RFC 4506
-      xdrgen: Correct the grammar file name in the README
+ tools/net/sunrpc/xdrgen/generators/__init__.py                       | 3 ++-
+ tools/net/sunrpc/xdrgen/generators/header_top.py                     | 2 ++
+ tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2 | 2 +-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
- fs/nfsd/nfs4xdr_gen.c                              |  13 ---
- include/linux/sunrpc/xdrgen/nfs4_1.h               |  13 ---
- tools/net/sunrpc/xdrgen/README                     |  50 ++++++++-
- tools/net/sunrpc/xdrgen/generators/__init__.py     |   3 +-
- tools/net/sunrpc/xdrgen/generators/header_top.py   |   2 +
- tools/net/sunrpc/xdrgen/generators/passthru.py     |  26 -----
- tools/net/sunrpc/xdrgen/generators/program.py      |   3 +
- tools/net/sunrpc/xdrgen/grammars/xdr.lark          |   4 +-
- tools/net/sunrpc/xdrgen/subcmds/definitions.py     |   5 +-
- tools/net/sunrpc/xdrgen/subcmds/source.py          |  21 +---
- .../templates/C/header_top/declaration/header.j2   |   2 +-
- .../xdrgen/templates/C/passthru/definition.j2      |   3 -
- .../sunrpc/xdrgen/templates/C/passthru/source.j2   |   3 -
- .../xdrgen/tests/inline-enum-discriminant.err      |   2 +
- .../sunrpc/xdrgen/tests/inline-enum-discriminant.x |   4 +
- .../net/sunrpc/xdrgen/tests/inline-enum-member.err |   2 +
- tools/net/sunrpc/xdrgen/tests/inline-enum-member.x |   3 +
- .../sunrpc/xdrgen/tests/inline-enum-procarg.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-enum-procarg.x  |   5 +
- .../sunrpc/xdrgen/tests/inline-enum-typedef.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-enum-typedef.x  |   1 +
- .../xdrgen/tests/inline-struct-discriminant.err    |   2 +
- .../xdrgen/tests/inline-struct-discriminant.x      |   4 +
- .../sunrpc/xdrgen/tests/inline-struct-member.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-struct-member.x |   3 +
- .../sunrpc/xdrgen/tests/inline-struct-procarg.err  |   2 +
- .../sunrpc/xdrgen/tests/inline-struct-procarg.x    |   5 +
- .../sunrpc/xdrgen/tests/inline-struct-typedef.err  |   2 +
- .../sunrpc/xdrgen/tests/inline-struct-typedef.x    |   1 +
- .../xdrgen/tests/inline-union-discriminant.err     |   2 +
- .../xdrgen/tests/inline-union-discriminant.x       |   4 +
- .../sunrpc/xdrgen/tests/inline-union-member.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-member.x  |   3 +
- .../sunrpc/xdrgen/tests/inline-union-procarg.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-procarg.x |   5 +
- .../sunrpc/xdrgen/tests/inline-union-typedef.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-typedef.x |   1 +
- .../sunrpc/xdrgen/tests/passthru.declarations.out  |  20 ++++
- .../sunrpc/xdrgen/tests/passthru.definitions.out   |  49 +++++++++
- .../sunrpc/xdrgen/tests/passthru.source-client.out | 109 +++++++++++++++++++
- .../sunrpc/xdrgen/tests/passthru.source-server.out | 119 +++++++++++++++++++++
- tools/net/sunrpc/xdrgen/tests/passthru.x           |  35 ++++++
- tools/net/sunrpc/xdrgen/tests/run-tests.sh         |  97 +++++++++++++++++
- .../net/sunrpc/xdrgen/tests/test.declarations.out  |  16 +++
- tools/net/sunrpc/xdrgen/tests/test.definitions.out |  47 ++++++++
- .../net/sunrpc/xdrgen/tests/test.source-client.out | 112 +++++++++++++++++++
- .../net/sunrpc/xdrgen/tests/test.source-server.out | 108 +++++++++++++++++++
- tools/net/sunrpc/xdrgen/xdr_ast.py                 |  43 ++------
- 48 files changed, 843 insertions(+), 123 deletions(-)
----
-base-commit: 36fd4049e3c2bb901118e11be63bf7a7922bea8c
-change-id: 20261130-xdrgen-passthru-ea8328ec8d80
+diff --git a/tools/net/sunrpc/xdrgen/generators/__init__.py b/tools/net/sunrpc/xdrgen/generators/__init__.py
+index 5c3a4a47ded8..2bef364e3f38 100644
+--- a/tools/net/sunrpc/xdrgen/generators/__init__.py
++++ b/tools/net/sunrpc/xdrgen/generators/__init__.py
+@@ -2,6 +2,7 @@
+ 
+ """Define a base code generator class"""
+ 
++import re
+ from pathlib import Path
+ from jinja2 import Environment, FileSystemLoader, Template
+ 
+@@ -52,7 +53,7 @@ def find_xdr_program_name(root: Specification) -> str:
+ 
+ def header_guard_infix(filename: str) -> str:
+     """Extract the header guard infix from the specification filename"""
+-    return Path(filename).stem.upper()
++    return re.sub(r"\W", "_", Path(filename).stem).upper()
+ 
+ 
+ def kernel_c_type(spec: _XdrTypeSpecifier) -> str:
+diff --git a/tools/net/sunrpc/xdrgen/generators/header_top.py b/tools/net/sunrpc/xdrgen/generators/header_top.py
+index c6bc21c71f19..a4b668412f86 100644
+--- a/tools/net/sunrpc/xdrgen/generators/header_top.py
++++ b/tools/net/sunrpc/xdrgen/generators/header_top.py
+@@ -5,6 +5,7 @@
+ 
+ import os.path
+ import time
++from pathlib import Path
+ 
+ from generators import Boilerplate, header_guard_infix
+ from generators import create_jinja2_environment, get_jinja2_template
+@@ -25,6 +26,7 @@ class XdrHeaderTopGenerator(Boilerplate):
+         print(
+             template.render(
+                 infix=header_guard_infix(filename),
++                header=Path(filename).stem.lower(),
+                 filename=filename,
+                 mtime=time.ctime(os.path.getmtime(filename)),
+             )
+diff --git a/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2 b/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
+index ebb4e1d32f85..5d442dbd6d3b 100644
+--- a/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
++++ b/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
+@@ -11,4 +11,4 @@
+ #include <linux/sunrpc/xdr.h>
+ #include <linux/sunrpc/xdrgen/_defs.h>
+ #include <linux/sunrpc/xdrgen/_builtins.h>
+-#include <linux/sunrpc/xdrgen/{{ infix.lower() }}.h>
++#include <linux/sunrpc/xdrgen/{{ header }}.h>
 
-Best regards,
---  
-Chuck Lever <cel@kernel.org>
+-- 
+2.56.0
 
