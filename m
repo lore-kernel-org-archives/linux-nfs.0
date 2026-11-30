@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076071;
-	b=rQSBwlvrytCBz+Ad1C9T5H4N3aPFeZcfQef20GzVaYWDnu71LZh22FTSkpFI9I6jPGDL
-	 N1Q0GDa69W7Ra5uee37qipZy9l8BagtIHJNmWI/1FyHXCxER41TGrQFjDVMhbu42fnsKF
-	 ikhBTGR8BzyYWoadlEJDLQNpjJ8HDRrdDzOWe3oVXJwGb7iz6GleCiUoyFC5FCYnw6zE4
-	 GMiddQSIkc112mTwbqtyOYm3azZ0zHMP1dnQxyw+OMLQWJSrPGg80UhXYK9re46ULcGFD
-	 lp4unOXM6HndM2RYJA3ktpxNqWCcKvXeqA6obTnPfW34vJ+SztCOwKlrwLD+e1GuKOw==
+	t=1796076072;
+	b=hPyFWHowqVMtbGydtsQYEgOhN7xpqy5BT6FoI4N+EoA0rOpgsnMqLNNeQRDE0u0J7ibt
+	 kjHHKdr6ad+67YLyiKRo0naCzdqfGsWgJug2ya0j/ER6oEEvlq38RkjblXnQk5gafFnzw
+	 CdfWUA/p8DswJzhorcpBUA4MI17jgzD5oqUvAqBLoUZggAolDpBGvcEhnRIlPWlsbKn33
+	 PE2c32/jTIBmzlRNSinCWTe7G/4XDu5Tvv6Z704dSn7vhIggcH2mhgXWF0q/dL3J714Vs
+	 h9q210w0f1jgLfzYofOOUrL7KZJjX12QOCG/3GKkRKz5Ti3zbqknWUxfzeuFVrnhGmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076072;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qDKd6ckWWc5E1nfQvWgGigkLYm3t7adL1srNZbpVo4k=;
-	b=fsdT9ebMhFksqEqIznKbTrSP1iMG0pWk2zo85lGrTxMQioYoba/k18tjzzC2PmLS9DBR
-	 2cFU/0EugVivE/X8HS2NkLJZenanzL/TfEsIkIq5xPkVdBerQZiVLLAae3NiC6Z1g/ynT
-	 v+DfiYxW/JpU9oHrSFE8RRFFUB/jaPokzDplkFoevhhislirZcJVSxG5QN0gB5GxtZO6R
-	 7E7BrtCBYl3WUE8p2KUsSgdTJnurZe6zAH6S4kDpLe+kv4rPeXcIHlrKPACuQbpPNsZkI
-	 ETc4Jx+Cep1CBGZzTGU5RNrU+Liv5r6v6GNi4WqhFNazxF3bPd61PW3kJYYZwSXY8Cg==
+	bh=+69cfAidrNZyqyO5GihNmQt/RRwvnDmNvXX5f2Fr0w8=;
+	b=vd/aNEeo/Hb2b1WpAC7xruy/X/uQdOXsIxByBM2eZ1H6byeKnW1pUAZ8hoH7lp8/KbkG
+	 R9H8dMEDE9KvW2E+IGY+85uaU9AqwKXvsMPid08uClR41IWN241sFskhRZazX/E4kO3tQ
+	 DovUpzLGJ5mcMwNl2Rdmh3yAd5ZtmmuIOiIiejsx/oHP81RepHjnHbt3fsOwM5OXQuu8j
+	 wMrLS28QHizL4jpJGtP61LSejgi/26JR3wQeym0be91h+4cha/KXd4YazE6v0T3UB4Ar/
+	 tEQvoFPh8FpogYP+JM3rgeJv97R0r2bGYg55c0u/bKNgqBWJ/81/3kPTD9K5P9xQs0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC2DJ2hp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+InxZQm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D9F606A31A
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B145B606A31A
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC2DJ2hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21551F00925;
-	Mon, 30 Nov 2026 22:01:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+InxZQm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE761F00896;
+	Mon, 30 Nov 2026 22:01:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796076071;
-	bh=qDKd6ckWWc5E1nfQvWgGigkLYm3t7adL1srNZbpVo4k=;
+	s=k20260515; t=1796076072;
+	bh=+69cfAidrNZyqyO5GihNmQt/RRwvnDmNvXX5f2Fr0w8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CC2DJ2hpmFcoEj+Bg46/6BC7Y5Xj9Te6hp9wmXriAzHyaKUieoBfDoEVoCPjWoJdA
-	 zkKESTTN8NGRCOSmDSJbm2BNa9vfqARNkMi0gWkEvCIGuaoNAednGeDY92c/tm8zVt
-	 /0fl9EieSyw3O0XKFhVtn3oSZRuLj3ba9XPVUu/mG96qA7CCXB3nfgpiz4lEJ2qz4V
-	 U/hMfAyRJwxP+2KyTQdQa/Aw/I4zZk++WbATg52VxOfAlZszUFvGkDDZkkT7/InmTX
-	 wXB1L8ydsnK2qZlIqYL5HUnUaPZQ9DoVA7XeuHNEzdMzzfdUhrbn58BAywJbBV0wBh
-	 wQw4kxPv3kOxA==
+	b=D+InxZQmNJqEK03HUmz+SQqLBlY3RQbzm3MCvGm3g/pszFuANJ1H+cJcnPResuoWV
+	 F/kmkYSyAxZAxeAIPsbNRtzoa1+2HpplR7tigiEvyILUC0yFzEsx6LXdEwnL2cvbDB
+	 qxdKajSB4bG78+GA+wKV+anvwtRZ56c4LZ9A/cG1JzXFlyiEz0xaTajoTK4jhfwvVQ
+	 4iQX3vH447na8JiezwG25aKe0Lyn2w32mx2l+i+wsxJEmw/+93UMMFesR3N6JBEElE
+	 1EKlgrAgTBdOnok6gtB5AEi0IKjqi7OWxO9cvpy53+K9IxTsH1e374EUlU5j6aG9IW
+	 W0EV22dD4YLvg==
 From: Chuck Lever <cel@kernel.org>
-Date: Mon, 30 Nov 2026 17:00:56 -0500
-Subject: [PATCH 3/7] xdrgen: Reject inline struct, enum and union types
+Date: Mon, 30 Nov 2026 17:00:57 -0500
+Subject: [PATCH 4/7] xdrgen: Discard pass-through lines
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-xdrgen-passthru-v1-3-eb16e76fd3ee@kernel.org>
+Message-Id: <20261130-xdrgen-passthru-v1-4-eb16e76fd3ee@kernel.org>
 References: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
 In-Reply-To: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
 To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -62,469 +62,381 @@ To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=23669; i=cel@kernel.org;
- h=from:subject:message-id; bh=KvH4fZkPbIta4vDfuIOU0tcqzAZKfvXJgQhq65OW8zE=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIiDsWIovLl8KVMnB/8cpCb70ilx5TQelLMX
- JE0DVRgybyJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yIgAKCRAzarMzb2Z/
- l1rwD/48e6xptzrCGsiYK5LQocJ6wNm0RVB3GSQl+JQgqYiMXTMMz2+uQiK6l8jUHS6eAlfWbn1
- yZE5/ShK3bgyVK9riOwonzZF8UG8LNi5U9HptxGAmPnOMKbMM4aBfGHGkBJPLKRnsJXBukIAZAb
- c1hJfxB0vxzprHCW/Pdhmw7eSE8P9sGEJkZgNyxGCtGXlfQtND47e8BUUzW/2aNIu3L+HHl6LbH
- qZuvk4KfzsLMveSsLAHLuyI8D2GtJRCjSg50200wZpKSTgqHgclbIWcFrE0z6OZR2EysVOR6Aah
- pLBpOeximIiUbt4/saiNIA+Juqoh0/hVa0/CcKEZLCJbWuVVVuRwX6vRzeHHJEjLhmfCmEPwOEo
- 2HczkSijCZC3Fpt690caopputsg+5Yrz6cl6e8TpVUm8TLXzMmwqQxB676KyrWeXRG8rFs0uhCw
- Qtb30zpMBrxN/82yAG/NHofpTgziAPz4rgVtzW3jJHwOBjAbVAufRqR9CmM861JzRrhO7dHlSuw
- P6Ey1Zt2jadXvJMXFJG/vUzE8paQ8YX6DwGbUNhobqMeW0+65bVYKKifmyp6txz1eUPJbOeSw0+
- GS5yzCfifyyhakZm4RPyKnsvD0FIIV34DuPHWh/dMJzGIbwoGxqRTdpZM4UMmxVCe2LD/8Hld6p
- jB2BATh4dmzJqoQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23048; i=cel@kernel.org;
+ h=from:subject:message-id; bh=OjZl7fCI0dSNfBtN+3NItw7WHztLcJY0SXPSn6bWqAU=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIi2F4PnTlL3BYlxwaIl1gJbKhpfW9UsPEcC
+ q9SihHuXhiJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yIgAKCRAzarMzb2Z/
+ l/ThD/9yjcy6OfkwEiWi9b/59RL7GHOxxo1IGiVW17Z7jY4S7bl+HrdPH+qyKqgfC5LXD8Wypkl
+ DBL5HJOkPOTJUMf5gU8p1JOBOOAxv3iRENuJ1ZHoVa5xIcYF1MC8hoUMfVqiS2jFa5w4FDFUdyV
+ wxwxa2+BrlZNrUldyYlnuhrg1zWPqj+cfSOgeUfZJZyXUWp56S/GcNcHgur5QSpgATpbRqmEzxI
+ w6TK1ww/Bhc6HCxBKdNXFltYwIGPOI3l6rFpTVMIAiHbKLVd82zVwUmWA2ZcEIOCIbbH27iJLCV
+ YDbzi0NFvHrQ31Y8KRAIJO51M8x1EUqxdTrck9fza2yBZPpWT3hTE6AB/I7LnC1hb0qJbgIg8P8
+ IfyMQbbH60aRNfdB5/g5UvId6wywa9zZP4bQFZa4TqIWUOFdJb4QbRdfCd7NmHSOC6Dx7P8gjvT
+ 1qYvtO3D7hCRQ4wQvEdMZsL6wwx7l4GdDtKcYpEmOnUbtSkT/m3fwOIEhq7qkHKMszjkW+7Bj1c
+ 8RcZ7w4JiMYo16QsEMxpz1YIY+rQuQgfIR31luHfIxJX2ZQNIMSo1I9+0ZUmv47ka6EDxTTvuxW
+ UhCCU44YGc0U1UswnBiGlW/+h8+K8Z2voDVQzTVRQhixlViVFuW0bMiDaccNKNKadObRz9WXxiH
+ g5NlPC6lp/hqGUw==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-xdrgen accepts a struct, enum or union body in place of a type name,
-but has no code to generate one. type_specifier discards the body and
-returns a built-in type named after the grammar rule. Most positions
-then fail with "Undefined type 'struct_type_spec'", but a procedure
-argument or result passes lint and reaches the generators with the
-rule name as a type name.
+RFC 5662 puts a % line inside struct layoutreturn_file4, inside enum
+nfs_opnum4 and inside enum nfs_cb_opnum4. xdrgen's grammar takes a
+pass-through line only between definitions, so xdrgen cannot parse
+the NFSv4.1 XDR as the RFC publishes it.
 
-Reject the form in type_specifier, which every position goes through,
-and raise a semantic error at the offending source location. No in-tree
-.x file uses an inline type.
+xdrgen copies the text of each % line into the generated C, as rpcgen
+does. The kernel has no use for that text. Every % line under
+Documentation/sunrpc/xdr is part of a comment. The % lines in RFC 5662
+and RFC 7863 that are not comments include <rpc/auth_sys.h>, a user
+space header. A % line is C source, so xdrgen could not emit one when
+generating another language.
 
-Add tests/run-tests.sh. It runs a negative case for each kind of
-inline type in each of four positions, plus the bad-*.x files, which
-had no runner. Any other .x file is a positive case compared against
-recorded .out files. The recorded output for test.x is a snapshot of
-current behavior, not reviewed output. run-tests.sh --update rewrites
-the .out files after a generator fix.
+Have the lexer ignore PASSTHRU tokens, as the lexer ignores C
+comments, and remove the code that emits them. After the change, a %
+line is legal wherever a comment is. Regenerate the NFSv4 files, which
+lose only the comments that the % lines in nfs4_1.x carried.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- .../xdrgen/tests/inline-enum-discriminant.err      |   2 +
- .../sunrpc/xdrgen/tests/inline-enum-discriminant.x |   4 +
- .../net/sunrpc/xdrgen/tests/inline-enum-member.err |   2 +
- tools/net/sunrpc/xdrgen/tests/inline-enum-member.x |   3 +
- .../sunrpc/xdrgen/tests/inline-enum-procarg.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-enum-procarg.x  |   5 +
- .../sunrpc/xdrgen/tests/inline-enum-typedef.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-enum-typedef.x  |   1 +
- .../xdrgen/tests/inline-struct-discriminant.err    |   2 +
- .../xdrgen/tests/inline-struct-discriminant.x      |   4 +
- .../sunrpc/xdrgen/tests/inline-struct-member.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-struct-member.x |   3 +
- .../sunrpc/xdrgen/tests/inline-struct-procarg.err  |   2 +
- .../sunrpc/xdrgen/tests/inline-struct-procarg.x    |   5 +
- .../sunrpc/xdrgen/tests/inline-struct-typedef.err  |   2 +
- .../sunrpc/xdrgen/tests/inline-struct-typedef.x    |   1 +
- .../xdrgen/tests/inline-union-discriminant.err     |   2 +
- .../xdrgen/tests/inline-union-discriminant.x       |   4 +
- .../sunrpc/xdrgen/tests/inline-union-member.err    |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-member.x  |   3 +
- .../sunrpc/xdrgen/tests/inline-union-procarg.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-procarg.x |   5 +
- .../sunrpc/xdrgen/tests/inline-union-typedef.err   |   2 +
- .../net/sunrpc/xdrgen/tests/inline-union-typedef.x |   1 +
- tools/net/sunrpc/xdrgen/tests/run-tests.sh         |  97 ++++++++++++++++++
- .../net/sunrpc/xdrgen/tests/test.declarations.out  |  16 +++
- tools/net/sunrpc/xdrgen/tests/test.definitions.out |  47 +++++++++
- .../net/sunrpc/xdrgen/tests/test.source-client.out | 112 +++++++++++++++++++++
- .../net/sunrpc/xdrgen/tests/test.source-server.out | 108 ++++++++++++++++++++
- tools/net/sunrpc/xdrgen/xdr_ast.py                 |   6 ++
- 30 files changed, 449 insertions(+)
+ fs/nfsd/nfs4xdr_gen.c                              |  13 ---
+ include/linux/sunrpc/xdrgen/nfs4_1.h               |  13 ---
+ tools/net/sunrpc/xdrgen/generators/passthru.py     |  26 -----
+ tools/net/sunrpc/xdrgen/grammars/xdr.lark          |   4 +-
+ tools/net/sunrpc/xdrgen/subcmds/definitions.py     |   5 +-
+ tools/net/sunrpc/xdrgen/subcmds/source.py          |  21 +---
+ .../xdrgen/templates/C/passthru/definition.j2      |   3 -
+ .../sunrpc/xdrgen/templates/C/passthru/source.j2   |   3 -
+ .../sunrpc/xdrgen/tests/passthru.declarations.out  |  20 ++++
+ .../sunrpc/xdrgen/tests/passthru.definitions.out   |  49 +++++++++
+ .../sunrpc/xdrgen/tests/passthru.source-client.out | 109 +++++++++++++++++++
+ .../sunrpc/xdrgen/tests/passthru.source-server.out | 119 +++++++++++++++++++++
+ tools/net/sunrpc/xdrgen/tests/passthru.x           |  35 ++++++
+ tools/net/sunrpc/xdrgen/xdr_ast.py                 |  37 -------
+ 14 files changed, 339 insertions(+), 118 deletions(-)
 
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.err b/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.err
+diff --git a/fs/nfsd/nfs4xdr_gen.c b/fs/nfsd/nfs4xdr_gen.c
+index d77835033a8c..258e861e8325 100644
+--- a/fs/nfsd/nfs4xdr_gen.c
++++ b/fs/nfsd/nfs4xdr_gen.c
+@@ -411,10 +411,6 @@ xdrgen_decode_fattr4_open_arguments(struct xdr_stream *xdr, fattr4_open_argument
+ 	return xdrgen_decode_open_arguments4(xdr, ptr);
+ }
+ 
+-/*
+- * Determine what OPEN supports.
+- */
+-
+ bool
+ xdrgen_decode_fattr4_time_deleg_access(struct xdr_stream *xdr, fattr4_time_deleg_access *ptr)
+ {
+@@ -427,11 +423,6 @@ xdrgen_decode_fattr4_time_deleg_modify(struct xdr_stream *xdr, fattr4_time_deleg
+ 	return xdrgen_decode_nfstime4(xdr, ptr);
+ }
+ 
+-/*
+- * New RECOMMENDED Attribute for
+- * delegation caching of times
+- */
+-
+ static bool __maybe_unused
+ xdrgen_decode_open_delegation_type4(struct xdr_stream *xdr, open_delegation_type4 *ptr)
+ {
+@@ -570,10 +561,6 @@ xdrgen_decode_fattr4_posix_access_acl(struct xdr_stream *xdr, fattr4_posix_acces
+ 	return true;
+ }
+ 
+-/*
+- * New for POSIX ACL extension
+- */
+-
+ static bool __maybe_unused
+ xdrgen_decode_notify_type4(struct xdr_stream *xdr, notify_type4 *ptr)
+ {
+diff --git a/include/linux/sunrpc/xdrgen/nfs4_1.h b/include/linux/sunrpc/xdrgen/nfs4_1.h
+index bd3289a1d66a..a374645a1865 100644
+--- a/include/linux/sunrpc/xdrgen/nfs4_1.h
++++ b/include/linux/sunrpc/xdrgen/nfs4_1.h
+@@ -248,10 +248,6 @@ typedef enum open_args_createmode4 open_args_createmode4;
+ 
+ typedef struct open_arguments4 fattr4_open_arguments;
+ 
+-/*
+- * Determine what OPEN supports.
+- */
+-
+ enum { FATTR4_OPEN_ARGUMENTS = 86 };
+ 
+ enum { OPEN4_RESULT_NO_OPEN_STATEID = 0x00000010 };
+@@ -260,11 +256,6 @@ typedef struct nfstime4 fattr4_time_deleg_access;
+ 
+ typedef struct nfstime4 fattr4_time_deleg_modify;
+ 
+-/*
+- * New RECOMMENDED Attribute for
+- * delegation caching of times
+- */
+-
+ enum { FATTR4_TIME_DELEG_ACCESS = 84 };
+ 
+ enum { FATTR4_TIME_DELEG_MODIFY = 85 };
+@@ -357,10 +348,6 @@ typedef struct {
+ 	struct posixace4 *element;
+ } fattr4_posix_access_acl;
+ 
+-/*
+- * New for POSIX ACL extension
+- */
+-
+ enum { FATTR4_ACL_TRUEFORM = 89 };
+ 
+ enum { FATTR4_ACL_TRUEFORM_SCOPE = 90 };
+diff --git a/tools/net/sunrpc/xdrgen/generators/passthru.py b/tools/net/sunrpc/xdrgen/generators/passthru.py
+deleted file mode 100644
+index cb17bd977f1e..000000000000
+--- a/tools/net/sunrpc/xdrgen/generators/passthru.py
++++ /dev/null
+@@ -1,26 +0,0 @@
+-#!/usr/bin/env python3
+-# ex: set filetype=python:
+-
+-"""Generate code for XDR pass-through lines"""
+-
+-from generators import SourceGenerator, create_jinja2_environment
+-from xdr_ast import _XdrPassthru
+-
+-
+-class XdrPassthruGenerator(SourceGenerator):
+-    """Generate source code for XDR pass-through content"""
+-
+-    def __init__(self, language: str, peer: str):
+-        """Initialize an instance of this class"""
+-        self.environment = create_jinja2_environment(language, "passthru")
+-        self.peer = peer
+-
+-    def emit_definition(self, node: _XdrPassthru) -> None:
+-        """Emit one pass-through line"""
+-        template = self.environment.get_template("definition.j2")
+-        print(template.render(content=node.content))
+-
+-    def emit_decoder(self, node: _XdrPassthru) -> None:
+-        """Emit one pass-through line"""
+-        template = self.environment.get_template("source.j2")
+-        print(template.render(content=node.content))
+diff --git a/tools/net/sunrpc/xdrgen/grammars/xdr.lark b/tools/net/sunrpc/xdrgen/grammars/xdr.lark
+index 64cd73df412c..ec5ba8beeb9e 100644
+--- a/tools/net/sunrpc/xdrgen/grammars/xdr.lark
++++ b/tools/net/sunrpc/xdrgen/grammars/xdr.lark
+@@ -78,9 +78,6 @@ definition              : constant_def
+                         | type_def
+                         | program_def
+                         | pragma_def
+-                        | passthru_def
+-
+-passthru_def            : PASSTHRU
+ 
+ //
+ // RPC program definitions not specified in RFC 4506
+@@ -121,6 +118,7 @@ hexadecimal_constant    : /0x([a-f]|[A-F]|[0-9])+/
+ octal_constant          : /0[0-7]+/
+ 
+ PASSTHRU                : /%.*/
++%ignore PASSTHRU
+ 
+ %import common.C_COMMENT
+ %ignore C_COMMENT
+diff --git a/tools/net/sunrpc/xdrgen/subcmds/definitions.py b/tools/net/sunrpc/xdrgen/subcmds/definitions.py
+index 77b666943a11..f5cc3ab21496 100644
+--- a/tools/net/sunrpc/xdrgen/subcmds/definitions.py
++++ b/tools/net/sunrpc/xdrgen/subcmds/definitions.py
+@@ -14,7 +14,6 @@ from generators.constant import XdrConstantGenerator
+ from generators.enum import XdrEnumGenerator
+ from generators.header_bottom import XdrHeaderBottomGenerator
+ from generators.header_top import XdrHeaderTopGenerator
+-from generators.passthru import XdrPassthruGenerator
+ from generators.pointer import XdrPointerGenerator
+ from generators.program import XdrProgramGenerator
+ from generators.typedef import XdrTypedefGenerator
+@@ -22,7 +21,7 @@ from generators.struct import XdrStructGenerator
+ from generators.union import XdrUnionGenerator
+ 
+ from xdr_ast import transform_parse_tree, Specification, XdrSemanticError
+-from xdr_ast import _RpcProgram, _XdrConstant, _XdrEnum, _XdrPassthru, _XdrPointer
++from xdr_ast import _RpcProgram, _XdrConstant, _XdrEnum, _XdrPointer
+ from xdr_ast import _XdrTypedef, _XdrStruct, _XdrUnion
+ from xdr_parse import xdr_parser, set_xdr_annotate
+ from xdr_parse import make_error_handler, XdrParseError
+@@ -48,8 +47,6 @@ def emit_header_definitions(root: Specification, language: str, peer: str) -> No
+             gen = XdrStructGenerator(language, peer)
+         elif isinstance(definition.value, _XdrUnion):
+             gen = XdrUnionGenerator(language, peer)
+-        elif isinstance(definition.value, _XdrPassthru):
+-            gen = XdrPassthruGenerator(language, peer)
+         else:
+             continue
+         gen.emit_definition(definition.value)
+diff --git a/tools/net/sunrpc/xdrgen/subcmds/source.py b/tools/net/sunrpc/xdrgen/subcmds/source.py
+index 16622cd343c9..296958910bf2 100644
+--- a/tools/net/sunrpc/xdrgen/subcmds/source.py
++++ b/tools/net/sunrpc/xdrgen/subcmds/source.py
+@@ -13,7 +13,6 @@ from lark.exceptions import VisitError
+ 
+ from generators.source_top import XdrSourceTopGenerator
+ from generators.enum import XdrEnumGenerator
+-from generators.passthru import XdrPassthruGenerator
+ from generators.pointer import XdrPointerGenerator
+ from generators.program import XdrProgramGenerator
+ from generators.typedef import XdrTypedefGenerator
+@@ -21,7 +20,7 @@ from generators.struct import XdrStructGenerator
+ from generators.union import XdrUnionGenerator
+ 
+ from xdr_ast import transform_parse_tree, _RpcProgram, Specification
+-from xdr_ast import _XdrAst, _XdrEnum, _XdrPassthru, _XdrPointer
++from xdr_ast import _XdrAst, _XdrEnum, _XdrPointer
+ from xdr_ast import _XdrStruct, _XdrTypedef, _XdrUnion, XdrSemanticError
+ 
+ from xdr_parse import xdr_parser, set_xdr_annotate, set_xdr_enum_validation
+@@ -76,14 +75,9 @@ def generate_server_source(filename: str, root: Specification, language: str) ->
+     gen.emit_source(filename, root)
+ 
+     for definition in root.definitions:
+-        if isinstance(definition.value, _XdrPassthru):
+-            passthru_gen = XdrPassthruGenerator(language, "server")
+-            passthru_gen.emit_decoder(definition.value)
+-        else:
+-            emit_source_decoder(definition.value, language, "server")
++        emit_source_decoder(definition.value, language, "server")
+     for definition in root.definitions:
+-        if not isinstance(definition.value, _XdrPassthru):
+-            emit_source_encoder(definition.value, language, "server")
++        emit_source_encoder(definition.value, language, "server")
+ 
+ 
+ def generate_client_source(filename: str, root: Specification, language: str) -> None:
+@@ -93,14 +87,9 @@ def generate_client_source(filename: str, root: Specification, language: str) ->
+     gen.emit_source(filename, root)
+ 
+     for definition in root.definitions:
+-        if isinstance(definition.value, _XdrPassthru):
+-            passthru_gen = XdrPassthruGenerator(language, "client")
+-            passthru_gen.emit_decoder(definition.value)
+-        else:
+-            emit_source_encoder(definition.value, language, "client")
++        emit_source_encoder(definition.value, language, "client")
+     for definition in root.definitions:
+-        if not isinstance(definition.value, _XdrPassthru):
+-            emit_source_decoder(definition.value, language, "client")
++        emit_source_decoder(definition.value, language, "client")
+ 
+     # cel: todo: client needs PROC macros
+ 
+diff --git a/tools/net/sunrpc/xdrgen/templates/C/passthru/definition.j2 b/tools/net/sunrpc/xdrgen/templates/C/passthru/definition.j2
+deleted file mode 100644
+index 900c7516a29c..000000000000
+--- a/tools/net/sunrpc/xdrgen/templates/C/passthru/definition.j2
++++ /dev/null
+@@ -1,3 +0,0 @@
+-{# SPDX-License-Identifier: GPL-2.0 #}
+-
+-{{ content }}
+diff --git a/tools/net/sunrpc/xdrgen/templates/C/passthru/source.j2 b/tools/net/sunrpc/xdrgen/templates/C/passthru/source.j2
+deleted file mode 100644
+index 900c7516a29c..000000000000
+--- a/tools/net/sunrpc/xdrgen/templates/C/passthru/source.j2
++++ /dev/null
+@@ -1,3 +0,0 @@
+-{# SPDX-License-Identifier: GPL-2.0 #}
+-
+-{{ content }}
+diff --git a/tools/net/sunrpc/xdrgen/tests/passthru.declarations.out b/tools/net/sunrpc/xdrgen/tests/passthru.declarations.out
 new file mode 100644
-index 000000000000..c52ac836b210
+index 000000000000..e74a9726c4ef
 --- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.err
-@@ -0,0 +1,2 @@
-+inline-enum-discriminant.x:1:21: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.x b/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.x
-new file mode 100644
-index 000000000000..0cb09de312c9
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-discriminant.x
-@@ -0,0 +1,4 @@
-+union outer switch (enum { A = 0 } d) {
-+case 0:
-+	int y;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-member.err b/tools/net/sunrpc/xdrgen/tests/inline-enum-member.err
-new file mode 100644
-index 000000000000..15b5a7cf42a5
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-member.err
-@@ -0,0 +1,2 @@
-+inline-enum-member.x:2:2: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-member.x b/tools/net/sunrpc/xdrgen/tests/inline-enum-member.x
-new file mode 100644
-index 000000000000..633e82c781db
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-member.x
-@@ -0,0 +1,3 @@
-+struct outer {
-+	enum { A = 0 } m;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.err b/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.err
-new file mode 100644
-index 000000000000..0d022e2d7ac3
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.err
-@@ -0,0 +1,2 @@
-+inline-enum-procarg.x:3:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.x b/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.x
-new file mode 100644
-index 000000000000..3967c94b9fa3
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-procarg.x
-@@ -0,0 +1,5 @@
-+program P {
-+	version V {
-+		int F(enum { A = 0 }) = 1;
-+	} = 1;
-+} = 100;
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.err b/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.err
-new file mode 100644
-index 000000000000..c38ef33ea1bc
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.err
-@@ -0,0 +1,2 @@
-+inline-enum-typedef.x:1:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.x b/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.x
-new file mode 100644
-index 000000000000..341a158fac33
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-enum-typedef.x
-@@ -0,0 +1 @@
-+typedef enum { A = 0 } inline_t;
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.err b/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.err
-new file mode 100644
-index 000000000000..dc29e680e2e4
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.err
-@@ -0,0 +1,2 @@
-+inline-struct-discriminant.x:1:21: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.x b/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.x
-new file mode 100644
-index 000000000000..555b1eb3cf8f
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-discriminant.x
-@@ -0,0 +1,4 @@
-+union outer switch (struct { int x; } d) {
-+case 0:
-+	int y;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-member.err b/tools/net/sunrpc/xdrgen/tests/inline-struct-member.err
-new file mode 100644
-index 000000000000..e8e1545cc97a
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-member.err
-@@ -0,0 +1,2 @@
-+inline-struct-member.x:2:2: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-member.x b/tools/net/sunrpc/xdrgen/tests/inline-struct-member.x
-new file mode 100644
-index 000000000000..1c584e35fc48
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-member.x
-@@ -0,0 +1,3 @@
-+struct outer {
-+	struct { int x; } m;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.err b/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.err
-new file mode 100644
-index 000000000000..9511cbe2fb4b
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.err
-@@ -0,0 +1,2 @@
-+inline-struct-procarg.x:3:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.x b/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.x
-new file mode 100644
-index 000000000000..aa6cb11ce884
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-procarg.x
-@@ -0,0 +1,5 @@
-+program P {
-+	version V {
-+		int F(struct { int x; }) = 1;
-+	} = 1;
-+} = 100;
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.err b/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.err
-new file mode 100644
-index 000000000000..e8a8f36f0c94
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.err
-@@ -0,0 +1,2 @@
-+inline-struct-typedef.x:1:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.x b/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.x
-new file mode 100644
-index 000000000000..8f6e37864643
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-struct-typedef.x
-@@ -0,0 +1 @@
-+typedef struct { int x; } inline_t;
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.err b/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.err
-new file mode 100644
-index 000000000000..3326aa1ad6a7
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.err
-@@ -0,0 +1,2 @@
-+inline-union-discriminant.x:1:21: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.x b/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.x
-new file mode 100644
-index 000000000000..58b28d8f3299
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-discriminant.x
-@@ -0,0 +1,4 @@
-+union outer switch (union switch (int e) { case 0: int x; } d) {
-+case 0:
-+	int y;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-member.err b/tools/net/sunrpc/xdrgen/tests/inline-union-member.err
-new file mode 100644
-index 000000000000..74cdb0061a55
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-member.err
-@@ -0,0 +1,2 @@
-+inline-union-member.x:2:2: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-member.x b/tools/net/sunrpc/xdrgen/tests/inline-union-member.x
-new file mode 100644
-index 000000000000..c2402639dcd0
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-member.x
-@@ -0,0 +1,3 @@
-+struct outer {
-+	union switch (int d) { case 0: int x; } m;
-+};
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.err b/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.err
-new file mode 100644
-index 000000000000..a7722c1503db
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.err
-@@ -0,0 +1,2 @@
-+inline-union-procarg.x:3:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.x b/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.x
-new file mode 100644
-index 000000000000..b3a2a0ae0fec
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-procarg.x
-@@ -0,0 +1,5 @@
-+program P {
-+	version V {
-+		int F(union switch (int d) { case 0: int x; }) = 1;
-+	} = 1;
-+} = 100;
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.err b/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.err
-new file mode 100644
-index 000000000000..53debfee4827
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.err
-@@ -0,0 +1,2 @@
-+inline-union-typedef.x:1:9: semantic error
-+inline struct, enum and union types are not supported; define a named type
-diff --git a/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.x b/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.x
-new file mode 100644
-index 000000000000..af872ecd415c
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/inline-union-typedef.x
-@@ -0,0 +1 @@
-+typedef union switch (int d) { case 0: int x; } inline_t;
-diff --git a/tools/net/sunrpc/xdrgen/tests/run-tests.sh b/tools/net/sunrpc/xdrgen/tests/run-tests.sh
-new file mode 100755
-index 000000000000..c128cf8a6798
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/run-tests.sh
-@@ -0,0 +1,97 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# NAME.x with a NAME.err file must fail, and the first two lines of its
-+# diagnostic must match NAME.err. A bad-*.x file must fail without a
-+# traceback. Any other NAME.x is a positive case: the output of each
-+# subcommand must match the recorded NAME.*.out file.
-+#
-+# --update rewrites the .out files from the current tool. Review the
-+# diff before committing it.
-+#
-+# The test.*.out files are a snapshot of unreviewed output, and parts
-+# of them do not compile. A generator fix can change them.
-+
-+set -u
-+export TZ=UTC
-+
-+here=$(cd "$(dirname "$0")" && pwd)
-+tool="$here/../xdrgen"
-+update=0
-+if [ "${1:-}" = "--update" ]; then
-+	update=1
-+fi
-+
-+work=$(mktemp -d) || exit 1
-+trap 'rm -rf "$work"' EXIT
-+
-+fails=0
-+x=""
-+name=""
-+
-+fail() {
-+	echo "FAIL: $x: $*"
-+	fails=$((fails + 1))
-+}
-+
-+compare() {
-+	local suffix=$1
-+	shift
-+
-+	if ! "$tool" "$@" > "$work/out" 2>&1; then
-+		fail "$* exited non-zero"
-+		head -n 20 "$work/out"
-+		return
-+	fi
-+	if [ $update -eq 1 ]; then
-+		cp "$work/out" "$here/$name.$suffix.out"
-+		return
-+	fi
-+	if ! cmp -s "$work/out" "$here/$name.$suffix.out"; then
-+		fail "$suffix output differs"
-+		diff -u "$here/$name.$suffix.out" "$work/out" | head -n 40
-+	fi
-+}
-+
-+cp "$here"/*.x "$work"/
-+# Generated files embed the .x modification time.
-+touch -d '2026-01-01T00:00:00Z' "$work"/*.x
-+cd "$work" || exit 1
-+
-+for x in *.x; do
-+	name=${x%.x}
-+
-+	case $name in
-+	bad-*)
-+		if "$tool" definitions "$x" > /dev/null 2> err; then
-+			fail "accepted a negative case"
-+		elif grep -q Traceback err; then
-+			fail "traceback"
-+		fi
-+		continue
-+		;;
-+	esac
-+
-+	if [ -f "$here/$name.err" ]; then
-+		if "$tool" definitions "$x" > /dev/null 2> err; then
-+			fail "accepted a negative case"
-+			continue
-+		fi
-+		head -n 2 err > actual
-+		if ! cmp -s actual "$here/$name.err"; then
-+			fail "diagnostic differs"
-+			diff -u "$here/$name.err" actual
-+		fi
-+		continue
-+	fi
-+
-+	compare definitions definitions "$x"
-+	compare declarations declarations "$x"
-+	compare source-server source --peer server "$x"
-+	compare source-client source --peer client "$x"
-+done
-+
-+if [ $fails -eq 0 ]; then
-+	echo "all xdrgen cases passed"
-+fi
-+exit $((fails > 0))
-diff --git a/tools/net/sunrpc/xdrgen/tests/test.declarations.out b/tools/net/sunrpc/xdrgen/tests/test.declarations.out
-new file mode 100644
-index 000000000000..55d2e3ce88c0
---- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/test.declarations.out
-@@ -0,0 +1,16 @@
++++ b/tools/net/sunrpc/xdrgen/tests/passthru.declarations.out
+@@ -0,0 +1,20 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/* Generated by xdrgen. Manual edits will be lost. */
-+/* XDR specification file: test.x */
++/* XDR specification file: passthru.x */
 +/* XDR specification modification time: Thu Jan  1 00:00:00 2026 */
 +
-+#ifndef _LINUX_XDRGEN_TEST_DECL_H
-+#define _LINUX_XDRGEN_TEST_DECL_H
++#ifndef _LINUX_XDRGEN_PASSTHRU_DECL_H
++#define _LINUX_XDRGEN_PASSTHRU_DECL_H
 +
 +#include <linux/types.h>
 +
 +#include <linux/sunrpc/xdr.h>
 +#include <linux/sunrpc/xdrgen/_defs.h>
 +#include <linux/sunrpc/xdrgen/_builtins.h>
-+#include <linux/sunrpc/xdrgen/test.h>
++#include <linux/sunrpc/xdrgen/passthru.h>
 +
-+#endif /* _LINUX_XDRGEN_TEST_DECL_H */
-diff --git a/tools/net/sunrpc/xdrgen/tests/test.definitions.out b/tools/net/sunrpc/xdrgen/tests/test.definitions.out
++bool pt_svc_decode_pt_args(struct svc_rqst *rqstp, struct xdr_stream *xdr);
++
++bool pt_svc_encode_pt_res(struct svc_rqst *rqstp, struct xdr_stream *xdr);
++
++#endif /* _LINUX_XDRGEN_PASSTHRU_DECL_H */
+diff --git a/tools/net/sunrpc/xdrgen/tests/passthru.definitions.out b/tools/net/sunrpc/xdrgen/tests/passthru.definitions.out
 new file mode 100644
-index 000000000000..7811320e8c6d
+index 000000000000..66720af2bd23
 --- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/test.definitions.out
-@@ -0,0 +1,47 @@
++++ b/tools/net/sunrpc/xdrgen/tests/passthru.definitions.out
+@@ -0,0 +1,49 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/* Generated by xdrgen. Manual edits will be lost. */
-+/* XDR specification file: test.x */
++/* XDR specification file: passthru.x */
 +/* XDR specification modification time: Thu Jan  1 00:00:00 2026 */
 +
-+#ifndef _LINUX_XDRGEN_TEST_DEF_H
-+#define _LINUX_XDRGEN_TEST_DEF_H
++#ifndef _LINUX_XDRGEN_PASSTHRU_DEF_H
++#define _LINUX_XDRGEN_PASSTHRU_DEF_H
 +
 +#include <linux/types.h>
 +#include <linux/sunrpc/xdrgen/_defs.h>
 +
-+enum { MAXUSERNAME = 32 };
++enum { PT_MAX = 8 };
 +
-+enum { MAXFILELEN = 65535 };
-+
-+enum { MAXNAMELEN = 255 };
-+
-+enum filekind {
-+	TEXT = 0,
-+	DATA = 1,
-+	EXEC = 2,
++enum pt_kind {
++	PT_FIRST = 1,
++	PT_SECOND = 2,
 +};
 +
-+typedef enum filekind filekind;
++typedef enum pt_kind pt_kind;
 +
-+struct filetype {
-+	filekind kind;
-+	union {
-+		char * creator;
-+		char * interpretor;
-+	} u;
-+};
-+
-+struct file {
-+	string filename;
-+	struct filetype type;
-+	string owner;
++struct pt_args {
++	u32 count;
 +	opaque data;
 +};
 +
-+#define NONE_filekind_sz                (XDR_int)
-+#define NONE_filetype_sz                \
-+	(NONE_filekind_sz + XDR_unsigned_int + XDR_QUADLEN(MAXNAMELEN))
-+#define NONE_file_sz                    \
-+	(XDR_unsigned_int + XDR_QUADLEN(MAXNAMELEN) + NONE_filetype_sz + XDR_unsigned_int + XDR_QUADLEN(MAXUSERNAME) + XDR_unsigned_int + XDR_QUADLEN(MAXFILELEN))
++struct pt_res {
++	pt_kind kind;
++	union {
++		unsigned_int value;
++	} u;
++};
 +
-+#endif /* _LINUX_XDRGEN_TEST_DEF_H */
-diff --git a/tools/net/sunrpc/xdrgen/tests/test.source-client.out b/tools/net/sunrpc/xdrgen/tests/test.source-client.out
++enum {
++	PT_OP = 1,
++};
++
++#ifndef PT_PROGRAM
++#define PT_PROGRAM (200000)
++#endif
++
++#define NONE_pt_kind_sz                 (XDR_int)
++#define NONE_pt_args_sz                 \
++	(XDR_unsigned_int + XDR_unsigned_int + XDR_QUADLEN(PT_MAX))
++#define NONE_pt_res_sz                  \
++	(NONE_pt_kind_sz + XDR_unsigned_int)
++#define NONE_MAX_ARGS_SZ                \
++	(NONE_pt_args_sz)
++
++#endif /* _LINUX_XDRGEN_PASSTHRU_DEF_H */
+diff --git a/tools/net/sunrpc/xdrgen/tests/passthru.source-client.out b/tools/net/sunrpc/xdrgen/tests/passthru.source-client.out
 new file mode 100644
-index 000000000000..d4c74b0f9be0
+index 000000000000..a8bcd234d0a7
 --- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/test.source-client.out
-@@ -0,0 +1,112 @@
++++ b/tools/net/sunrpc/xdrgen/tests/passthru.source-client.out
+@@ -0,0 +1,109 @@
 +// SPDX-License-Identifier: GPL-2.0
 +// Generated by xdrgen. Manual edits will be lost.
-+// XDR specification file: test.x
++// XDR specification file: passthru.x
 +// XDR specification modification time: Thu Jan  1 00:00:00 2026
 +
 +#include <linux/types.h>
@@ -536,23 +448,31 @@ index 000000000000..d4c74b0f9be0
 +#include <linux/sunrpc/clnt.h>
 +
 +static bool __maybe_unused
-+xdrgen_encode_filekind(struct xdr_stream *xdr, filekind value)
++xdrgen_encode_pt_kind(struct xdr_stream *xdr, pt_kind value)
 +{
 +	return xdr_stream_encode_u32(xdr, value) == XDR_UNIT;
 +}
 +
 +static bool __maybe_unused
-+xdrgen_encode_filetype(struct xdr_stream *xdr, const struct filetype *ptr)
++xdrgen_encode_pt_args(struct xdr_stream *xdr, const struct pt_args *value)
 +{
-+	if (!xdrgen_encode_filekind(xdr, ptr->kind))
++	if (!xdrgen_encode_unsigned_int(xdr, value->count))
++		return false;
++	if (value->data.len > PT_MAX)
++		return false;
++	if (xdr_stream_encode_opaque(xdr, value->data.data, value->data.len) < 0)
++		return false;
++	return true;
++}
++
++static bool __maybe_unused
++xdrgen_encode_pt_res(struct xdr_stream *xdr, const struct pt_res *ptr)
++{
++	if (!xdrgen_encode_pt_kind(xdr, ptr->kind))
 +		return false;
 +	switch (ptr->kind) {
-+	case DATA:
-+		if (!xdrgen_encode_string(xdr, ptr->u.creator, ))
-+			return false;
-+		break;
-+	case EXEC:
-+		if (!xdrgen_encode_string(xdr, ptr->u.interpretor, ))
++	case PT_FIRST:
++		if (!xdrgen_encode_unsigned_int(xdr, ptr->u.value))
 +			return false;
 +		break;
 +	default:
@@ -561,28 +481,16 @@ index 000000000000..d4c74b0f9be0
 +	return true;
 +}
 +
-+static bool __maybe_unused
-+xdrgen_encode_file(struct xdr_stream *xdr, const struct file *value)
++static void pt_xdr_enc_pt_args(struct rpc_rqst *req,
++		struct xdr_stream *xdr, const void *data)
 +{
-+	if (value->filename.len > MAXNAMELEN)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->filename.data, value->filename.len) < 0)
-+		return false;
-+	if (!xdrgen_encode_filetype(xdr, &value->type))
-+		return false;
-+	if (value->owner.len > MAXUSERNAME)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->owner.data, value->owner.len) < 0)
-+		return false;
-+	if (value->data.len > MAXFILELEN)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->data.data, value->data.len) < 0)
-+		return false;
-+	return true;
++	const struct pt_args *args = data;
++
++	xdrgen_encode_pt_args(xdr, args);
 +}
 +
 +static bool __maybe_unused
-+xdrgen_decode_filekind(struct xdr_stream *xdr, filekind *ptr)
++xdrgen_decode_pt_kind(struct xdr_stream *xdr, pt_kind *ptr)
 +{
 +	u32 val;
 +
@@ -590,9 +498,8 @@ index 000000000000..d4c74b0f9be0
 +		return false;
 +	/* Compiler may optimize to a range check for dense enums */
 +	switch (val) {
-+	case TEXT:
-+	case DATA:
-+	case EXEC:
++	case PT_FIRST:
++	case PT_SECOND:
 +		break;
 +	default:
 +		return false;
@@ -602,17 +509,23 @@ index 000000000000..d4c74b0f9be0
 +}
 +
 +static bool __maybe_unused
-+xdrgen_decode_filetype(struct xdr_stream *xdr, struct filetype *ptr)
++xdrgen_decode_pt_args(struct xdr_stream *xdr, struct pt_args *ptr)
 +{
-+	if (!xdrgen_decode_filekind(xdr, &ptr->kind))
++	if (!xdrgen_decode_unsigned_int(xdr, &ptr->count))
++		return false;
++	if (!xdrgen_decode_opaque(xdr, &ptr->data, PT_MAX))
++		return false;
++	return true;
++}
++
++static bool __maybe_unused
++xdrgen_decode_pt_res(struct xdr_stream *xdr, struct pt_res *ptr)
++{
++	if (!xdrgen_decode_pt_kind(xdr, &ptr->kind))
 +		return false;
 +	switch (ptr->kind) {
-+	case DATA:
-+		if (!xdrgen_decode_string(xdr, (struct string *)ptr->u.creator, ))
-+			return false;
-+		break;
-+	case EXEC:
-+		if (!xdrgen_decode_string(xdr, (struct string *)ptr->u.interpretor, ))
++	case PT_FIRST:
++		if (!xdrgen_decode_unsigned_int(xdr, &ptr->u.value))
 +			return false;
 +		break;
 +	default:
@@ -621,36 +534,32 @@ index 000000000000..d4c74b0f9be0
 +	return true;
 +}
 +
-+static bool __maybe_unused
-+xdrgen_decode_file(struct xdr_stream *xdr, struct file *ptr)
++static int pt_xdr_dec_pt_res(struct rpc_rqst *req,
++		struct xdr_stream *xdr, void *data)
 +{
-+	if (!xdrgen_decode_string(xdr, (string *)ptr, MAXNAMELEN))
-+		return false;
-+	if (!xdrgen_decode_filetype(xdr, &ptr->type))
-+		return false;
-+	if (!xdrgen_decode_string(xdr, (string *)ptr, MAXUSERNAME))
-+		return false;
-+	if (!xdrgen_decode_opaque(xdr, &ptr->data, MAXFILELEN))
-+		return false;
-+	return true;
++	struct pt_res *result = data;
++
++	if (!xdrgen_decode_pt_res(xdr, result))
++		return -EIO;
++	return 0;
 +}
-diff --git a/tools/net/sunrpc/xdrgen/tests/test.source-server.out b/tools/net/sunrpc/xdrgen/tests/test.source-server.out
+diff --git a/tools/net/sunrpc/xdrgen/tests/passthru.source-server.out b/tools/net/sunrpc/xdrgen/tests/passthru.source-server.out
 new file mode 100644
-index 000000000000..cb0329da6c7b
+index 000000000000..3462f05ba9ce
 --- /dev/null
-+++ b/tools/net/sunrpc/xdrgen/tests/test.source-server.out
-@@ -0,0 +1,108 @@
++++ b/tools/net/sunrpc/xdrgen/tests/passthru.source-server.out
+@@ -0,0 +1,119 @@
 +// SPDX-License-Identifier: GPL-2.0
 +// Generated by xdrgen. Manual edits will be lost.
-+// XDR specification file: test.x
++// XDR specification file: passthru.x
 +// XDR specification modification time: Thu Jan  1 00:00:00 2026
 +
 +#include <linux/sunrpc/svc.h>
 +
-+#include "noprogxdr_gen.h"
++#include "ptxdr_gen.h"
 +
 +static bool __maybe_unused
-+xdrgen_decode_filekind(struct xdr_stream *xdr, filekind *ptr)
++xdrgen_decode_pt_kind(struct xdr_stream *xdr, pt_kind *ptr)
 +{
 +	u32 val;
 +
@@ -658,9 +567,8 @@ index 000000000000..cb0329da6c7b
 +		return false;
 +	/* Compiler may optimize to a range check for dense enums */
 +	switch (val) {
-+	case TEXT:
-+	case DATA:
-+	case EXEC:
++	case PT_FIRST:
++	case PT_SECOND:
 +		break;
 +	default:
 +		return false;
@@ -670,17 +578,23 @@ index 000000000000..cb0329da6c7b
 +}
 +
 +static bool __maybe_unused
-+xdrgen_decode_filetype(struct xdr_stream *xdr, struct filetype *ptr)
++xdrgen_decode_pt_args(struct xdr_stream *xdr, struct pt_args *ptr)
 +{
-+	if (!xdrgen_decode_filekind(xdr, &ptr->kind))
++	if (!xdrgen_decode_unsigned_int(xdr, &ptr->count))
++		return false;
++	if (!xdrgen_decode_opaque(xdr, &ptr->data, PT_MAX))
++		return false;
++	return true;
++}
++
++static bool __maybe_unused
++xdrgen_decode_pt_res(struct xdr_stream *xdr, struct pt_res *ptr)
++{
++	if (!xdrgen_decode_pt_kind(xdr, &ptr->kind))
 +		return false;
 +	switch (ptr->kind) {
-+	case DATA:
-+		if (!xdrgen_decode_string(xdr, (struct string *)ptr->u.creator, ))
-+			return false;
-+		break;
-+	case EXEC:
-+		if (!xdrgen_decode_string(xdr, (struct string *)ptr->u.interpretor, ))
++	case PT_FIRST:
++		if (!xdrgen_decode_unsigned_int(xdr, &ptr->u.value))
 +			return false;
 +		break;
 +	default:
@@ -689,38 +603,48 @@ index 000000000000..cb0329da6c7b
 +	return true;
 +}
 +
-+static bool __maybe_unused
-+xdrgen_decode_file(struct xdr_stream *xdr, struct file *ptr)
++/**
++ * pt_svc_decode_pt_args - Decode a pt_args argument
++ * @rqstp: RPC transaction context
++ * @xdr: source XDR data stream
++ *
++ * Return values:
++ *   %true: procedure arguments decoded successfully
++ *   %false: decode failed
++ */
++bool pt_svc_decode_pt_args(struct svc_rqst *rqstp, struct xdr_stream *xdr)
 +{
-+	if (!xdrgen_decode_string(xdr, (string *)ptr, MAXNAMELEN))
-+		return false;
-+	if (!xdrgen_decode_filetype(xdr, &ptr->type))
-+		return false;
-+	if (!xdrgen_decode_string(xdr, (string *)ptr, MAXUSERNAME))
-+		return false;
-+	if (!xdrgen_decode_opaque(xdr, &ptr->data, MAXFILELEN))
-+		return false;
-+	return true;
++	struct pt_args *argp = rqstp->rq_argp;
++
++	return xdrgen_decode_pt_args(xdr, argp);
 +}
 +
 +static bool __maybe_unused
-+xdrgen_encode_filekind(struct xdr_stream *xdr, filekind value)
++xdrgen_encode_pt_kind(struct xdr_stream *xdr, pt_kind value)
 +{
 +	return xdr_stream_encode_u32(xdr, value) == XDR_UNIT;
 +}
 +
 +static bool __maybe_unused
-+xdrgen_encode_filetype(struct xdr_stream *xdr, const struct filetype *ptr)
++xdrgen_encode_pt_args(struct xdr_stream *xdr, const struct pt_args *value)
 +{
-+	if (!xdrgen_encode_filekind(xdr, ptr->kind))
++	if (!xdrgen_encode_unsigned_int(xdr, value->count))
++		return false;
++	if (value->data.len > PT_MAX)
++		return false;
++	if (xdr_stream_encode_opaque(xdr, value->data.data, value->data.len) < 0)
++		return false;
++	return true;
++}
++
++static bool __maybe_unused
++xdrgen_encode_pt_res(struct xdr_stream *xdr, const struct pt_res *ptr)
++{
++	if (!xdrgen_encode_pt_kind(xdr, ptr->kind))
 +		return false;
 +	switch (ptr->kind) {
-+	case DATA:
-+		if (!xdrgen_encode_string(xdr, ptr->u.creator, ))
-+			return false;
-+		break;
-+	case EXEC:
-+		if (!xdrgen_encode_string(xdr, ptr->u.interpretor, ))
++	case PT_FIRST:
++		if (!xdrgen_encode_unsigned_int(xdr, ptr->u.value))
 +			return false;
 +		break;
 +	default:
@@ -729,42 +653,128 @@ index 000000000000..cb0329da6c7b
 +	return true;
 +}
 +
-+static bool __maybe_unused
-+xdrgen_encode_file(struct xdr_stream *xdr, const struct file *value)
++/**
++ * pt_svc_encode_pt_res - Encode a pt_res result
++ * @rqstp: RPC transaction context
++ * @xdr: target XDR data stream
++ *
++ * Return values:
++ *   %true: procedure results encoded successfully
++ *   %false: encode failed
++ */
++bool pt_svc_encode_pt_res(struct svc_rqst *rqstp, struct xdr_stream *xdr)
 +{
-+	if (value->filename.len > MAXNAMELEN)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->filename.data, value->filename.len) < 0)
-+		return false;
-+	if (!xdrgen_encode_filetype(xdr, &value->type))
-+		return false;
-+	if (value->owner.len > MAXUSERNAME)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->owner.data, value->owner.len) < 0)
-+		return false;
-+	if (value->data.len > MAXFILELEN)
-+		return false;
-+	if (xdr_stream_encode_opaque(xdr, value->data.data, value->data.len) < 0)
-+		return false;
-+	return true;
++	struct pt_res *resp = rqstp->rq_resp;
++
++	return xdrgen_encode_pt_res(xdr, resp);
 +}
+diff --git a/tools/net/sunrpc/xdrgen/tests/passthru.x b/tools/net/sunrpc/xdrgen/tests/passthru.x
+new file mode 100644
+index 000000000000..e35c4ab76c3a
+--- /dev/null
++++ b/tools/net/sunrpc/xdrgen/tests/passthru.x
+@@ -0,0 +1,35 @@
++%#include <rpc/auth_sys.h>
++%typedef struct authsys_parms authsys_parms;
++
++%/*
++% * Between definitions
++% */
++const PT_MAX = 8;
++
++enum pt_kind {
++	PT_FIRST = 1,
++%	/* Inside an enum body */
++	PT_SECOND = 2
++};
++
++struct pt_args {
++%	/* Ahead of the first member */
++	unsigned int	count;
++%#define PT_INSIDE_A_STRUCT 1
++	opaque		data<PT_MAX>;
++};
++
++union pt_res switch (pt_kind kind) {
++case PT_FIRST:
++%	/* Inside a union arm */
++	unsigned int	value;
++default:
++	void;
++};
++
++program PT_PROGRAM {
++	version PT_V1 {
++%		/* Inside a version body */
++		pt_res PT_OP(pt_args) = 1;
++	} = 1;
++} = 200000;
 diff --git a/tools/net/sunrpc/xdrgen/xdr_ast.py b/tools/net/sunrpc/xdrgen/xdr_ast.py
-index a57b5f42da1f..643b64fba3f8 100644
+index 643b64fba3f8..0caa87d43a58 100644
 --- a/tools/net/sunrpc/xdrgen/xdr_ast.py
 +++ b/tools/net/sunrpc/xdrgen/xdr_ast.py
-@@ -624,6 +624,12 @@ class ParseToAst(Transformer):
-             return _XdrDefinedType(type_name=name)
+@@ -570,13 +570,6 @@ class _Pragma(_XdrAst):
+     """Empty class for pragma directives"""
  
-         name = children[0].data.value
-+        if name in ("enum_type_spec", "struct_type_spec", "union_type_spec"):
-+            raise XdrSemanticError(
-+                "inline struct, enum and union types are not supported; "
-+                "define a named type",
-+                children[0].meta,
-+            )
-         return _XdrBuiltInType(type_name=name)
  
-     def constant_def(self, children):
+-@dataclass
+-class _XdrPassthru(_XdrAst):
+-    """Passthrough line to emit verbatim in output"""
+-
+-    content: str
+-
+-
+ @dataclass
+ class Definition(_XdrAst, ast_utils.WithMeta):
+     """Corresponds to 'definition' in the grammar"""
+@@ -865,39 +858,10 @@ class ParseToAst(Transformer):
+                 raise NotImplementedError("Directive not supported")
+         return _Pragma()
+ 
+-    def passthru_def(self, children):
+-        """Instantiate one _XdrPassthru object"""
+-        token = children[0]
+-        content = token.value[1:]
+-        return _XdrPassthru(content)
+-
+ 
+ transformer = ast_utils.create_transformer(this_module, ParseToAst())
+ 
+ 
+-def _merge_consecutive_passthru(definitions: List[Definition]) -> List[Definition]:
+-    """Merge consecutive passthru definitions into single nodes"""
+-    result = []
+-    i = 0
+-    while i < len(definitions):
+-        if isinstance(definitions[i].value, _XdrPassthru):
+-            lines = [definitions[i].value.content]
+-            meta = definitions[i].meta
+-            j = i + 1
+-            while j < len(definitions) and isinstance(
+-                definitions[j].value, _XdrPassthru
+-            ):
+-                lines.append(definitions[j].value.content)
+-                j += 1
+-            merged = _XdrPassthru("\n".join(lines))
+-            result.append(Definition(meta, merged))
+-            i = j
+-        else:
+-            result.append(definitions[i])
+-            i += 1
+-    return result
+-
+-
+ def _meta_line(meta) -> int:
+     """Return the 1-based source line for a node's meta, or 0 if unknown"""
+     try:
+@@ -1473,7 +1437,6 @@ def _expand_procedure_types(root: "Specification") -> None:
+ def transform_parse_tree(parse_tree):
+     """Transform productions into an abstract syntax tree"""
+     ast = transformer.transform(parse_tree)
+-    ast.definitions = _merge_consecutive_passthru(ast.definitions)
+     check_duplicate_definitions(ast)
+     check_rpc_number_range(ast)
+     # The pages checks consult argument_types and result_types, so
 
 -- 
 2.56.0
