@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022319;
-	b=C/0hC8NlClGd8URFIsqYjAUAtC72hYSrdKbE0BBxY/N3Yhf8swk2iciSi7daJcxEm13O
-	 DP++ffF53f9MLi+ceOAideiVqd3O3e2LC4+rsF6JTKCzgOrNsCmau+PbPk4tSicTuzRFO
-	 6vaTvz5xS8DFh/zAQK0DiEkFbr2b4ybGEWDEWvwk0fmWCdkCHTpEZOXAxc/uwm1Rfl17n
-	 hQk4yP3JHjzlOrOqw0uJkjbiY/fw9+cykqany6ZM4YoZFU5v6knZk02fssWR3l/ERR9zp
-	 23b2DQm+C7A6ybK8pjlHJkbLnfYnx/1rrFRBodjTSCFzOCBrQdRbaauW6/dcLmPmO8g==
+	t=1796027641;
+	b=HBh4HHeU2Sm27jr9Tc86K11enJFJpqWTJKeYxQ9hEOPD1g73EL+baeL7Pgz6lXNoHhWg
+	 OkuicLB6EJVM8idq5MXpZROj2tPSsW7QSYKlvuuehrDk7gBLMOFO1CMN7A5vmwLwI1doF
+	 Xqeh81nJZK/MnLaKROfQklHnljJolh9Xx5mIJYw4a3ujvAL+YrPmmlp//xccUA53dVorD
+	 8aJgiLqepVgS0a5thw9QY2IaL/x/5WHBjB9ePnFpT/BvZ51O1fFLl1Rr7cPCVHNvWEmDp
+	 eSz4Op994ETdVJG0tAWzeOvB7ZYkAhl2oNLCENhtUhmvwqrwFaSLelavaFhVRUKg/yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Vu4HgyVMgeszvwh9Z0iXAIFhSig6tpIHUclrPYSojLA=;
-	b=fZ7rOs2AJgt5arEKG1o0UF1lV/ddDSJModvu05ILpdX01ZcrLZxgEeGjr1nj2OEDo2Yb
-	 wAOywx7PEnWD2iV0oJnHa9KoV7nD75Q0+Fu3tNIO6j/WnJrvXh+iXuW/fI8MvVZqDZHaC
-	 rLYBYDSXvuYMU/VZet/TOlUmVqg2+Mq6J2tqUlBclyzqZkXHMTt/yeAPYt1gFfJcTUcQa
-	 iAI11pxt5bFqLvskxmEf+fma61lCYsao8m8pOlUkVVz0q97hjNLJBOSBOKmPms443g+8n
-	 p324mfdaySg+GpamG+OYk7z5YFxCIIpQIewwg6CwPbLwQQLlQX6rQm26IT7a/YFhs+g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ftyhU7UmMMJXEEs7j1JP5M9rEj/yBjO4fw54RLuZjks=;
+	b=31L0xA/51Qy1WJt0vEX7h9iw4Zw4xBLJcxBmfKMCvTKi7BJ4DRRkAUbIiKuryNbbC4Df
+	 munZlmkb5/MjIIbmBnX2Dsv1MP3VT7Dak9gGc/P9XbUS1jJIK1sYeaT3ZAN9HKHF2W8/8
+	 itIq1O80QfFT3dGNiD75tttd1IUOcbEJwQsieucnk7UtJ2PW/L2nHeDcKRNzjNtw2AyOc
+	 T6VHR/JpJKUJe4vbX3pWM3Kguzeab/vG3NaMgAAfXC1mKVfpYAdE735ZlZwLoMNKdEnHQ
+	 lBCBZniHCm5goA8F4SJDXNHnazEn8ALNQBYglIqauotST7rI7INLnns4eYM7kc0aZRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7RYZduG;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AS+ylSgb;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDFE606A320
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 07:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BDFE606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10239606A320
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 08:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10239606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7RYZduG
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3ac9f49b984so5576455a91.1
-        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 23:05:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AS+ylSgb
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38644aedba1so17179521eec.0
+        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 00:34:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796022319; x=1796627119; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796027640; x=1796632440; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vu4HgyVMgeszvwh9Z0iXAIFhSig6tpIHUclrPYSojLA=;
-        b=y7RYZduGC3/Ig3Lhk4DF3MOwj8P50Gqxv6h+BVRYB/xlDHXD5VetlC6yBSUSRn7Bj3
-         3+aridDV0OHn5VZSl2lKBQsgPloKJAYkA0Z5fcOUhuEnpCucrw6mXlQK8NyL+Is+smb5
-         EpNzr0A7P4gRzVTWs6Ox9rj4CM2qZ/mS2BM61HQTv9FzmaTl1/41vw+tP95/AVHC0syq
-         MHbniWlq03vu+elLmOT438pJksg4CzXEgYJX3IZq6VRlq5UrDKTCa4t2HKNiPI7IcO+g
-         w3W4VfNA0XocHAaqSQZcMnojBi5UFNMgqxisArrdUt4IOOHChtQ5QU5y6iAgvjuQz46z
-         rDbA==
+        bh=ftyhU7UmMMJXEEs7j1JP5M9rEj/yBjO4fw54RLuZjks=;
+        b=AS+ylSgbHB5E5/J5svpa24X7EKuWJjGpzgIzYQBWfOnHeGBkVWjKMnKGrKq/w0YGrt
+         4jEjCi44zY7C/9ktwSFOoGT2vdnwHuCe4yr/+8Z9OjdTrIxrASOJ6gZ/LyVkyaQ6JUGL
+         VXr036PeXp0DND6AJnTxdVckLll8hSBRMDnuv6x1nM1YhLQuD6vMCm4lKJ/OZrKqexsS
+         8axjeEjXoo0e4EcAYSAtzUsGRilEREly1CdTAyRsAc9vIgtjkJVZnr3koMHSoYSAr4M+
+         gLWFbvTj7ZhgNMgjUyaRZMEmkFEO+aMt5eaqV+NIv+mpIK+BZO2D+lQNzHmhFLB1vcl5
+         gPeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022319; x=1796627119;
+        d=1e100.net; s=20260707; t=1796027640; x=1796632440;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vu4HgyVMgeszvwh9Z0iXAIFhSig6tpIHUclrPYSojLA=;
-        b=bGtVmZq+DFrwnmpgYtlG7aIrnaoELtz8t8wOOs+lmJiwOjbeFZTfSCQsrUFvi8MN54
-         nRQb+4ClLwGG+M8at3+FqWn98wq0wOz+su3j2VSLeWv59ZmT5fcARxBwbs56dUVMEQmI
-         9Jb885i9MtmooIz5DXkVxS7gWkGA7teKojbIUzfwXeslP8840OhhqJmifiZhjfcmnH2t
-         M46P44Dg9BSKTHYiDKcpbYqVnYXy35OW+Mm8oHwiNz2+MHGly3Zz9pbVuFRMztHLdDXP
-         E94P5Xl+9SY+2aLwF+epD21k45dJkZv0H8FEvXUyuwWjeR4ku12/mq9m3uzlMspcglj/
-         nKIw==
-X-Gm-Message-State: APuU4Z+Xo71YlGplxX/adRlTboVzyDba8IDNip55ZK65UuUUIMJzhKCL
-	OtzA4p0YATrUoU48jNt7aKGWVkOw8vtVUVPg67svnETOrPUqoen78Q9g
-X-Gm-Gg: AZFdTZd8JagPic20WFfUDED2DSCHXtNpN6tx8EC1PSR+oTHyTYVBRNHpXRotWTR0Wzk
-	OHsOwPoqighdETHlP5Z0s52md9IFDsHkIbEU95zktiLNXr0Rir69jW2xkjvxpKX46M/NPya+0Ln
-	I7J+h/318sb+yL0oCXXTNQXyxs7+5/0CQm6ynSu4E/HsG0puxqcCqEHNBj9SQm/2xmHMOM8t4fu
-	3Im9cvDwVhIQ7fpKe3N6A37PhtUxCJejLS8kqCtJqLj/HquXuag8vqOQIk8t50GJNNj0WXVG2sP
-	KQ2+jnJ0/9JcGzA9YUr/MmUy+N5P1sOG9wPwpUZ282549YqoCSsObmvuevMm6qJkfd9ASIDgmVP
-	jdGV6c8tAvkaymqUOfWiEAkkykynvVb6JqZliqukOsZfx0q7T4VtmD5NAFyS9wcoyPalS7xmOlD
-	H4pAqcx5DpANXCOaq1OmhK6lUjC/jPhy1VtXIvVLmkeAUSx4P6FcStXo9CLdGg+Tg+SeTB0+AdP
-	mnTonnUB7abYMuP79x1w3rFqfiITWzYD6eL4L3w5MnZdjauZh2Cr7LTPc6UY/zzK9w4y7jj86xn
-	vgm6xaDu5fO+NejK8/3ODEekPvi4BhYBrMoE9OVGkNZzbQ44/3UpcQ==
-X-Received: by 2002:a17:90b:4d0a:b0:3b3:b562:899c with SMTP id 98e67ed59e1d1-3b41c8dc9f1mr20758586a91.9.1796022318636;
-        Sun, 29 Nov 2026 23:05:18 -0800 (PST)
-Received: from localhost.localdomain ([112.158.7.247])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm50310443a91.7.2026.11.29.23.05.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 23:05:18 -0800 (PST)
-From: Jiwoong Wi <dwdnlzj@gmail.com>
+        bh=ftyhU7UmMMJXEEs7j1JP5M9rEj/yBjO4fw54RLuZjks=;
+        b=CMFhp5Ii4wuN0gaYUESTYRnlMMHpN3BCuOjuoRUf1fxOuHuvyl56EGvIkfu78xg8C2
+         hQJ+rnwLfQVaiZbI3uKLzLXzjHBxTISj3xjHnD8FQLZJ+WbZCxD0Zo2AANksYhEtZz5A
+         GKWqE51cCYYFUmgHQVnEd3uFe60W4NJxlXjPrXt9eZMlbeGuW96cE512t6Yc+y89IZSJ
+         tU5jpcg8+saB2Rhbg7SyJ7VL5oZQE82dz6DpJV3NDvlLswnMYFbrKHwccvzwb/lB2jDf
+         BDb/FoqDo24tM0Cy7KunYc6RqdMJlLWp7knW+myAjgXnaqbJTvZ4fsJzTcezh+tQQgfZ
+         aa5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFC6hiwqCFthAmLG7FctjmlLK2jPn1TMXyhlVThgFXjENReYgykBAAeJwaSBPMEWIUYQEvpShCR8/E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JT/IA7ZrgzuCCNOEWc6DzTzQgqFsNFIwZpn9ZPIZL1H6I/zjP
+	Y24vu9VfZQpBpq4GUjVgIQZNcoua6xwOGObPSXtwud75pWU1WJZcukl1
+X-Gm-Gg: AZFdTZf6vLPVMGm08twUn7nFdV4KfeLr0xPyVw18Smc9NnpZgQRs0I635h9pivJZt6O
+	qV5QV7Q4nqma8VvRgR8ulmrWTGoqrCag3yLw5CYAqdhb5Rb9zXmuK7tcEfApCtnog4o6UO5Zh/J
+	PXS0XuneMwXRJaCh9bk1a+IrwIWYxSi/+Yj2RFRemfo/IPrL11emxOFkN3IyrgFdYDuars5Qc2+
+	yqHN1cfJhmO1GczKg7XudZEFP6+Y7/5kogRbW6JYKD3V67VvQtybXWIJn9EAHbzz/GwWV/kADlD
+	/4xrY2J68hAdIj+ywLkejC19tiaHDJdIXvcvRpcL3tkcxkds3RJdzTiTZRe8LOkzle5XINw7GA3
+	kNaZvTHKtbnKML0BieLhNymn/dSDnrejYLumjuT9uLdEb85zLwvsMLIYHMeXmyTwjk0JHTj6Oq9
+	1YMhSHttMjh+KcHRaTHfztnt3jhg9Njs7c5VZwR0mYyZmKgpKaT6oxHdvU4df1a6hwwuLeKikHh
+	N8OkoDK9ry3Sbwlg1zaksWkMuR5Q+ZUcAnBGNTZLp2wu5rz8XsLx3yCQZujx6TqoXVF0Es9NXJj
+	cxecoJTYX7SJHg1QBBEbaUGyzicgqPgcwbSDYBmXgVlvgdmSTEIerQ6GCBljtSi+pZXkcFbVgBu
+	gIhwXYImB3y/4T4kFXXGTfsU=
+X-Received: by 2002:a05:693c:88d4:20b0:386:a8de:2bfc with SMTP id 5a478bee46e88-386a8de2f67mr24319926eec.6.1796027639640;
+        Mon, 30 Nov 2026 00:33:59 -0800 (PST)
+Received: from muumthf.tailc449de.ts.net ([115.23.248.7])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm95846130eec.15.2026.11.30.00.33.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:33:59 -0800 (PST)
+From: Hyunsol Mun <muumthf@gmail.com>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
 	Olga Kornievskaia <okorniev@redhat.com>,
 	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org,
-	bobtobabz@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] nfsd: reject LAYOUTGET on non-regular files
-Date: Mon, 30 Nov 2026 16:05:11 +0900
-Message-ID: <20261130070511.65684-1-dwdnlzj@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	Tom Talpey <tom@talpey.com>,
+	Dan Carpenter <dan.carpenter@linaro.org>,
+	linux-nfs@vger.kernel.org,
+	stable@vger.kernel.org,
+	bobtobabz@gmail.com
+Subject: [PATCH] SUNRPC: make XDR_QUADLEN() overflow-safe
+Date: Mon, 30 Nov 2026 17:33:39 +0900
+Message-ID: <20261130083340.226981-1-muumthf@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,54 +106,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LAYOUTGET expects the current filehandle to identify a file, but
-nfsd4_layoutget() passes a zero type to fh_verify(). An authenticated
-NFSv4.1 client can therefore request an RW block layout for a directory.
+XDR_QUADLEN() rounds a byte count up by adding three before dividing
+by four. On 32-bit systems, a length near UINT_MAX wraps the addition
+and can produce a zero word count. __xdr_inline_decode() then accepts
+the length without advancing the stream because its bounds checks
+operate on the wrapped result.
 
-With a nonzero minimum length, the block layout provider asks the
-filesystem to allocate the requested range. On XFS this can create
-noncontiguous directory data blocks. A later CREATE can then index beyond
-the leaf directory bests table and cause a two-byte heap out-of-bounds
-write.
+A malformed NFSv4 SETATTR request can supply UINT_MAX as the
+FATTR4_OWNER length. The zero word count bypasses the XDR bounds check,
+after which NFSD passes the original length to its name-to-ID mapper
+and attempts an oversized copy into a fixed-size stack buffer.
 
-Check the dentry type after fh_verify() so its security and access checks
-retain their existing order. Return NFS4ERR_WRONG_TYPE for non-regular
-files before any layout provider or filesystem callback is invoked.
+Dan Carpenter reported the XDR_QUADLEN() overflow in 2024. The proposed
+size_add() conversion was not usable because XDR_QUADLEN() is also
+required in integer constant expressions.
 
-Validation used an arm64 kernel with 64 KiB pages, Generic KASAN, and
-lockdep. The full kernel built with GCC 13.3 and CONFIG_WERROR=y; the
-changed object also built with W=1.
-The unpatched three-block directory layout trigger reproduced the
-out-of-bounds write twice. With this change, directory and symlink
-LAYOUTGET requests returned NFS4ERR_WRONG_TYPE, while a regular-file
-LAYOUTGET succeeded. The CREATE following the directory request and
-NFSv4.1 mount, write/readback, and unmount tests completed without a
-KASAN, Oops, or panic report.
+Use DIV_ROUND_UP_POW2(), which avoids the overflowing addition and
+remains a constant expression. The decoded word count for UINT_MAX is
+then 0x40000000, so the existing stream bounds check rejects the
+request.
 
-The patched behavior was confirmed on the nfsd-testing base shown below.
+On nfsd-testing 36fd4049e3c2, an unpatched i386 QEMU server returned
+NFS4ERR_NOFILEHANDLE for a normal-length control request. The UINT_MAX
+request reached do_name_to_id(), triggered a double fault, and panicked.
+With the patch, the control status was unchanged and the malformed
+request returned NFS4ERR_BADXDR without an Oops, warning, or panic.
 
-Fixes: 9cf514ccfacb ("nfsd: implement pNFS operations")
+The unpatched and patched i386 kernels and the patched x86-64 kernel
+built with GCC 13.3 and W=1. A patched x86-64 NFSv4.2 mount, write,
+fsync, readback, unlink, and unmount completed successfully.
+
+The vulnerability research and validation were conducted by members of
+the Tobabz team as part of the Best of the Best 15th program.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Dan Carpenter <dan.carpenter@linaro.org>
+Closes: https://lore.kernel.org/r/bbf929d6-18d2-4b7e-a660-a19460af0a3c@moroto.mountain
+Link: https://lore.kernel.org/oe-kbuild-all/202405100445.DwegLXyZ-lkp@intel.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
+Signed-off-by: Hyunsol Mun <muumthf@gmail.com>
 ---
- fs/nfsd/nfs4proc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ include/linux/sunrpc/xdr.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index bb149a3e9a..92a92b3e6d 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -3082,6 +3082,10 @@ nfsd4_layoutget(struct svc_rqst *rqstp,
- 	nfserr = fh_verify(rqstp, current_fh, 0, accmode);
- 	if (nfserr)
- 		goto out;
-+	if (!d_is_reg(current_fh->fh_dentry)) {
-+		nfserr = nfserr_wrong_type;
-+		goto out;
-+	}
+diff --git a/include/linux/sunrpc/xdr.h b/include/linux/sunrpc/xdr.h
+index 2b33fc64be..46151478ee 100644
+--- a/include/linux/sunrpc/xdr.h
++++ b/include/linux/sunrpc/xdr.h
+@@ -12,6 +12,7 @@
+ #define _SUNRPC_XDR_H_
  
- 	nfserr = nfserr_layoutunavailable;
- 	ops = nfsd4_layout_verify(current_fh->fh_export, lgp->lg_layout_type);
+ #include <linux/uio.h>
++#include <linux/math.h>
+ #include <asm/byteorder.h>
+ #include <linux/unaligned.h>
+ #include <linux/scatterlist.h>
+@@ -29,7 +30,7 @@ struct rpc_rqst;
+ /*
+  * Buffer adjustment
+  */
+-#define XDR_QUADLEN(l)		(((l) + 3) >> 2)
++#define XDR_QUADLEN(l)		DIV_ROUND_UP_POW2(l, XDR_UNIT)
+ 
+ /*
+  * Generic opaque `network object.'
 
 base-commit: 36fd4049e3c2bb901118e11be63bf7a7922bea8c
 -- 
