@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074351;
-	b=Y06jtZhhCMbaG7aqnxjqYAMG7A2wImkPGTOgvQ+9l8FNfshiXgu77Z2UA6+h6VRpoZZ3
-	 +Jl/hSItFxuZdrXYOxU171Gzxliu3fQDUhERA4iOgWVb/tpK+NPDzE92DSTf3TMgCjpDE
-	 gyKtEf7k0zkOcpKm/PU+OUM6R1ZHsb22B37JZGzUeZc/X2JjUR9tgCEx6zab4drxQ/9OU
-	 8igTM6hAV/g6wAzyj1AgowmrU5gA3Sw5skhL/ImlzaRh/wpELtcfwf3anMKI6ORYlQt+n
-	 8luKrq66mQI0Rl7QqaT+4p24fJ5p9/F/l4OZnSvO0Oj2fZoofTKjzTwLw8HEXK8zBNA==
+	t=1796074430;
+	b=GsLAW/YWf3PluDR934uUfaxukipCyQSEz5mDCPPH44SQuVRlRm1PmufwrFZ0niRZ3F9G
+	 jSW3XxFXHMrGNzlGR4K1TpYESmji0zLxUZP09s8SOVT5SSbY9U3K+MwCf+CtSvjNXmd8c
+	 GPtxBC8Dw2JBJ2pPfcYNGaNm1bRQ9MoYCuSP54cpwRscLri7exVoKQA371MHOQ2pJPkKt
+	 jrz0HCH2D+Mpn1Ui2qrnjFTdnM1wz+10IcY6jye0BbxzqO9EXAQM2cVzkJ8P2heiFq86R
+	 zEsDlaH7XwlSGpgS9KT82MsxUOYEXE8mL48WwxW7nJ/mwOIBfgc3qRysrb1Fkms7D5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074430;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:X-Mailer:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type;
-	bh=rBW0pPtZJbzb1ks13kZj2BKPUOxdqIyuMNQPIrhxgx8=;
-	b=iM0ef6RTa53VJjGXI5ejqkgVjADI9h99hkgxaCrY3JkMfczXutWzxVXUX/pANTMqCVkc
-	 Ogq2XJvhlFPUWsX8+SpHK4eOyJMbMwjcHA+2ieDYcc9aKDvxsXQ4DHVevYRVeXeKK4ILn
-	 rxR7wWWqf2rngWBk5vZBshdQzHKFOqku9lp9BCmfn+wMtG+nUqjKMECKPSK2V7zoT43Cl
-	 2OeARPo6WZtRPntWy0V/UsCAsjkLCxTSvjj/OROO8ccFHgo5LHdiSqybMVZO1atAYrLYU
-	 UJTeAkhfCvrboLkisnVdB4xsduNrG0iZ2Jt+/KcDDx4gvRVYvY2sXHo03HUuiMOsUaA==
+	bh=VOVt5vxkHO/vrrIl9lHgTqd7JOi9o8xdKi7EXzwIo64=;
+	b=ggbc97VmETO3OkcPf4Y5aeXHC0x+4JByMm9cUaktB7Q3o8A55NyRt9ts8vcUFIZwKwvX
+	 6D6Qoya631lGq8iuOhp7GzrOPPkrlqUlE/AOoJWaGaH6AndXRG88Gk56EVAv10mLu6uKA
+	 CFG+Q7NAbsQWUJtyRqFu3D8fsuEm+jjLt8+p4B9PUl1IzehyXlqpoVpv+YAZXv9+0CAu7
+	 rSHNc5x4KPF4TbLgmKxQGJDCTRGcJiKjurrcBf6p1Re9GtLHcyyNzaHvceFdYI8OyNcrP
+	 rGdCYLTB4aIMgtlkb7lHy7xaZr/cvcTaUiaDm8bdojSPXtBILNu3FfFWqQp78pTjpBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=OygrCDUZ;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=MsDollFO;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC4E606A31A
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 21:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC4E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB565606A320
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 21:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB565606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=OygrCDUZ
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so7204536b6e.0
-        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 13:32:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=MsDollFO
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4d3dc583029so1371908fac.0
+        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 13:33:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796074350; x=1796679150; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796074429; x=1796679229; darn=vger.kernel.org;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rBW0pPtZJbzb1ks13kZj2BKPUOxdqIyuMNQPIrhxgx8=;
-        b=OygrCDUZDjUJK2blC4JFRxALneo8nHOsiepw3dOd5rngUzLsQYtrJg8R8VaiLx6Pln
-         biOu/8Hc0gq+LuG4r9Fr86yLD2Uf/oTNxJClcQjlWcewjeflgAq4rXfa4mn+nZ8FahN9
-         JOFwrEtIfgyZwdmnm9G9JC8CZP8Gth710RlWZf95wEPzKBe30pMhuGlhjNcWWgKejDCi
-         54QbMxeSXzUpRBc3ieytyhRJsQxofG5t4YE7byP/EpVnAZ9Z6dZG68VZArIgYsI7/rN1
-         o/jmISTGAUNbvk8FtUCfUhVmcSCJZVp8l5WRZ3AryqewgGbL5Xd94Nli4slGRpqgQzpJ
-         Kvzw==
+        bh=VOVt5vxkHO/vrrIl9lHgTqd7JOi9o8xdKi7EXzwIo64=;
+        b=MsDollFOxHs78oy/xizn6FXOveOPHNSDgAZfljqQ8TEHyctgq+ZOfd9Dlo4+xejzRF
+         JzZn/xC2b+SkxDlURwdjeG7nX5Cv9Wbzdv38zjnUH094XHJG67y5Qz5AQFLMEswsQqNg
+         5+YnDFoPwERZwLDf7F5vffdD+Pd4RIYId4VJ/mXRpimyJBedyyKc9YTEMBaZhwJyhl2f
+         726XxEbDVjZXXP5ZuO1zR+0m1s8qt+RV7z30/q0/eA0P94YKhmuO0I8d9jRWFXCoY8ek
+         wEtmruAyefI7Hkfh934RrepmztpBpOPnf0slnDgWt5kxjiJ+6FypRwXy2tk3OHU8paNz
+         /vWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074350; x=1796679150;
+        d=1e100.net; s=20260707; t=1796074429; x=1796679229;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rBW0pPtZJbzb1ks13kZj2BKPUOxdqIyuMNQPIrhxgx8=;
-        b=M21lV1K6TdPrJdASeBrsWnNENQiTUNFJ2Iqqc+dD2pLykCZ1OW+6u00FzgE6bV6mPd
-         kgwEFwhYRGCbZqN/aJAo/CMVdqIktL6JEfTs2QOPzpHmjX0NNTK5H1JB8zshAij8t1w9
-         2+TpWlgykHEarSMnb1wI4mrAiroqR0egsW6IgmP/fQk7niEyR62Bex6MrOcBt47BH/ae
-         +EdpvWh3aOLN9TyzQp31ro7mueFxbsnDbSA+UZauUFgBgHyd2W9rCf713ll3sazZjo3n
-         WQBE4YTbH423zraTmMiWYcAYejsRjIH4HVPzoqelCDc+dY92daI+uPpcRWEdsbXDEqBO
-         Jq7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGkyLAwmDKVPjRcNpNE27/ceT8mFtad2QVwH3ySZv1zTJluzpn1qp0AagChuXi2UG8IiNLuX9YWfmM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fBOJ98xcJdGJPS69PB2Z6NsnNY2T1j5d50qaGFgC2wbD/laI4
-	/XNnsZExhOO10c5yJA0DP5UxXTdxWciioCWuO/errC9EytleuyaFV9aGeImqOZ6MQi0=
-X-Gm-Gg: AZFdTZe+1zGUZ2E7ox+PbOMRXguq/dKDpWZ2lTprnSbLuRc8MNDPcjgzNHfUzBByYap
-	xq8+G61MKyDpyTvmgb5WMJ1oWGXJe3SFoHFcpOdJQaSfDTzq81B9kXkHPWFngib9kE6Gs3Ti/uP
-	EiUYpdQP+AkeMEfjKTW67yNzR/giZRsNeHnsWVgweLgCvY0CpJBdgOXZ1fpTBhAEvDffx0pgKSv
-	fdOKcWHgDLmmCX6GFqTwRPco8P7d1d2B1QtXkeNKJryirpGCxWidISjqib9B4gZxczdjzU8hxZD
-	uHbmKASY+cKiZIglaQpnLpuYZAXjCUQIP01B5qNY8aluiEu7y4VKt0gdVwIfyT7W+hvslSHxnpL
-	jUj56Qmpwm10ZkUoXNIr7SZg8C5F0oz6GITcPh55SuNOIWaudAvXy7WrwtDQa5hkvqzhp6oJzlI
-	hd0NzstDR2fYyIb/Jb61LD8xX3ZJqvzkrtlmNZYoLkXNPIPXCwxKQbVgDtFY3tR5y+BT18SM595
-	1u2oYtWiZ/RSoYe4cKb+1N7lF1pQ4sHX4RU8eTHt4sHMFDQGEY7B+hijU/R6jz1dhNq+QaWUmNZ
-	ouhSsegftyG4O26LdcwWms4NFp2mim/zAzUC0v3NQhgUTw25
-X-Received: by 2002:a05:6808:2216:b0:57e:dbc0:270b with SMTP id 5614622812f47-57edbc02769mr907466b6e.59.1796074350321;
-        Mon, 30 Nov 2026 13:32:30 -0800 (PST)
+        bh=VOVt5vxkHO/vrrIl9lHgTqd7JOi9o8xdKi7EXzwIo64=;
+        b=FFsWsyZTauTbxgv1iaiaFC8WFlItuxbArkD/UyeyMnOBxd/L22LukK8g9kE1GGlr+J
+         THxc2Fvvt2IhNfxgIbyvJKs7TZnsFcbyTMk23IHJEcCVe1J3fl3IL6hqrkkfpBFnCtqu
+         8hDB/xoBMHjeRaeRiQ3y9mthJH/V6uuFJrjxe2rNL1pRZGnj8gg+hg9IruSaaRJYZ83L
+         BbIi3wVVqW3EMUzkiNRVeZfWYjTCNtTweTcnl40mwsce8vpuoy4FV7ZFiwphQYRZbUI1
+         hUu9MacuQp+kbTumw2fr/TlzwY0yrqnMiBH++0j0k7ahBXGNVkg0eZU7AwwKY7xTbA8C
+         UJPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYP8W7yHNDE9WUU0e26SHc9HsSNxFkKqRXJZdLqQi5I+SO5q9EflLeW6CFTdhA6ThhTR0QltZ70kc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8d9EO3FKw+prBTdau1XkRwfnXKs377aVZfBJNi8hXfmGlOaJd4
+	pzaN5KWRMEQ/BGqsSHo+1IqeLFg4EKPR0eFjIz/H0GfLas/34sdKO53KJscvKFS2hqbPC7D8Iww
+	G5f17
+X-Gm-Gg: AZFdTZfAc1uMFwSqKRfOSjhs4x34fWSqvq+SiqCYuabGubswA485j9whZ3c4WKfldL4
+	MU7bL4jztIdyvKNnFHWm4bDzTmzpm02D6876xjiw/sy+U0SxvlH+HXGGkApnZ6tLfD7NF9E7ijV
+	1BTBRZAX2/zpEozPUgckfuiFclPL0xKm6VOfXudpxBcM/kswOk0/2ZccbVEllUJPgOoJh3f4HaQ
+	G61w0ttMqJtvLU6IzrBg4JH2v4SWV777msU6ujahh/3lnSDkTeNZvar4ut6SvrcQlqlwJbipXYr
+	y613Yr7sM/9hiX2W0pBruRCFm5sNpkgApojrck88UDKwe9wnrYsAbZIxmNdlRbxuNbRcV/4z6Co
+	WHtlgWfBdUW1YZ5olU8mSM3Nmev2NTqR5ECp0kev4MPyXnij2QLifEiJOfvlUIIvMcRDyOoMIYT
+	yv5mshT2R80Y9o41S+N5BDB+YodTJlRWpUI7Dz7JlMGIA0q5uccbUe6jwJvmb4jeqhV1JV1s8oK
+	f4TD2fzy92x4V72r/fBra+4zY5/Lje4XSpxnlH2tChPAJABR68Yz7Y44qXqDbVU5VY6rTdFqN6F
+	q3LTCtkFtMG0kvkkXTVqY2ILU6hdczDR9v08TEkTpoc/W1o9
+X-Received: by 2002:a05:6870:e125:b0:4bf:8f2a:27c4 with SMTP id 586e51a60fabf-4cb1725c738mr15959533fac.47.1796074428610;
+        Mon, 30 Nov 2026 13:33:48 -0800 (PST)
 Received: from [192.168.254.51] ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31928e6dsm24788935b6e.2.2026.11.30.13.32.28
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61081159sm29784288fac.15.2026.11.30.13.33.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:32:29 -0800 (PST)
+        Mon, 30 Nov 2026 13:33:47 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 X-Google-Original-From: Benjamin Coddington <bcodding@hammerspace.com>
-To: Trond Myklebust <trondmy@gmail.com>, Trond Myklebust <trondmy@kernel.org>
-Cc: ben.coddington@hammerspace.com, anna@kernel.org, snitzer@kernel.org,
+To: Trond Myklebust <trondmy@kernel.org>
+Cc: Benjamin Coddington <ben.coddington@hammerspace.com>,
+ Anna Schumaker <anna@kernel.org>, Mike Snitzer <snitzer@kernel.org>,
  linux-nfs@vger.kernel.org
-Subject: Re: [PATCH v3 5/6] pNFS: answer a file recall with NFS4ERR_DELAY
- while I/O drains
-Date: Mon, 30 Nov 2026 16:32:25 -0500
+Subject: Re: [PATCH v3 6/6] pNFS/flexfiles: write through the MDS while a
+ recalled layout drains
+Date: Mon, 30 Nov 2026 16:33:44 -0500
 X-Mailer: MailMate (2.0r6272)
-Message-ID: <51BECE43-C268-4BA8-BF5E-38CDB4C7C491@hammerspace.com>
-In-Reply-To: <e25aec7d635a3e9f3a59ca0d97ba9aff6ee5cacc.camel@gmail.com>
-References: <9a4784a439d540b7ffdba1c201fce5f87e351b1e.1793627813.git.bcodding@hammerspace.com>
- <e25aec7d635a3e9f3a59ca0d97ba9aff6ee5cacc.camel@gmail.com>
+Message-ID: <CC46B6FC-61BD-49D1-821F-DD082ADE4745@hammerspace.com>
+In-Reply-To: <0447ba2305bb3857646a372f7bd10eb3b69e6837.camel@kernel.org>
+References: <cover.1793627813.git.bcodding@hammerspace.com>
+ <237de8be8f7a6bb082e381da0b83a192f1ba91e8.1793627813.git.bcodding@hammerspace.com>
+ <0447ba2305bb3857646a372f7bd10eb3b69e6837.camel@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -102,59 +105,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On 29 Nov 2026, at 17:08, Trond Myklebust wrote:
-> The cancellation is skipped whenever NFS_LAYOUT_BULK_RECALL is already
-> set.
-> That includes a flag left by an earlier bulk recall or CB_RECALL_ANY on
-> the same invalid layout, not only by an earlier file recall.
+On 28 Nov 2026, at 18:56, Trond Myklebust wrote:
+> NACK to this one...
+>
+> Killing metadata server performance just because you can't be bothered
+> to wait is unacceptable.
 
-Yes.  The bulk recall cancels I/O on every segment it finds in use, but a
-descriptor still holding pg_lseg can send more after that, and the file
-recall then leaves it alone.  I'll cancel on every recall with
-clora_changed set.
-
-> For a recall that covers only part of the file, or only one iomode, the
-> resend is answered NFS4ERR_NOMATCHING_LAYOUT once the matching segments
-> are freed. The flag stays set until the other segments are freed as
-> well, and LAYOUTGET for the whole file is blocked until then. This is
-> after the server has seen the recall complete, so "a LAYOUTGET the
-> server won't grant while the recall is outstanding" no longer applies
-> during that time.
-
-Yes, that's wrong for a partial recall.  I'll rework this so a file
-recall doesn't block LAYOUTGET past the point the server sees it
-complete.
-
-> Can this flag stay set for good on a file whose layouts carry
-> FF_FLAGS_NO_IO_THRU_MDS?
-
-Yes.  I reproduced the O_DIRECT case on v7.4-rc3 without this series,
-with an FSID recall of a valid layout.  The buffer was one page held
-with userfaultfd, then an mmap of the same file with its pages evicted,
-so the write stopped after its first wsize chunk with desc.pg_lseg held.
-The recall was answered NFS4ERR_DELAY, then NFS4ERR_NOMATCHING_LAYOUT on
-the resend a second later.  The writer stayed in:
-
-  ff_layout_pg_retry_wait
-  ff_layout_pg_init_read
-  nfs_readahead
-  filemap_fault
-  pin_user_pages_fast
-  nfs_direct_extract_pages
-  nfs_direct_write_schedule_iovec
-
-asking for a read layout once a second, until I killed it.  I haven't
-reproduced the writeback case.
-
-> Does the read-side wait, or a writeback descriptor holding pg_lseg
-> across folio_lock(), need to be dealt with before file recalls start
-> setting this flag?
-
-Yes, and 4/6 already widens it to invalid layouts, so it needs fixing
-for that too.  The two cases need different fixes: the O_DIRECT writer
-waits on its own pg_lseg, so it has to put it before faulting in the
-next chunk.  For writeback, the reader could wait for the layout with
-the folio unlocked.  I'll send those ahead of a new version of this
-patch.
+OK, I'll drop it.
 
 Ben
