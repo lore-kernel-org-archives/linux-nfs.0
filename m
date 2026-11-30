@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076069;
-	b=N8C46kSJEbC7caE9iH7jr2jKR5MfHT1MHBc/Q6braF9PRjYYOKzgGV0xw31nZXr/WGiD
-	 bTwSNL3LemsAdKw7++4G6C1p8PRbY++F7RsY6Vhaci7H1aRztA1SXCoF5WCmuR6lY/Atr
-	 0GXp+ukURVJSPoDEwYt750WES3HewO+G85pCYNeDnph+820fMw/Gm8hXZIuB76doawLuM
-	 o2b6pbEO1VqkzUGcHXfhmWv2VHbKWHdTc/tAOVUCtSf+yssEqV4vY4oSIfmCbttCtZ2uw
-	 aBCFBIIMeyp2vExbY3cWDaJYug2Nc3PZ4WOdvK3pHTQshJ9hiWFM74XyiUNfwqiIISw==
+	t=1796076070;
+	b=q4npKJQ3DGgV6/XBQoF6t/QnvQk+LuMf0kC7CBPuBqe7D1K+4t+Me0qC/gHqKrd/ZLot
+	 rv/LSFOJ3BVhogtBkaQLncKFx+66zfMfD3C2jitVnAo18W8Ayr8BIyWiByTv+WbHQf6J/
+	 bDmIN6uVjvp8PUl+HZrRCUL83V3xdJAj4lF2FfcSYxNE/JzgqT6xdWTY8/qUUofUY3IyN
+	 6SNYLkFbDS7KT9vOKYJAPRQ13dxeWKeDw1pmsD6Kg/+7gNrUfy1rF4yDmFjACGopXzk/p
+	 8NbZzxsx3tVgQRGUhBtMQhOEAJ0ruzxjFNhfeFgO0+KP3Sf+Dzh0+iNkrP+6SxhMLgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076070;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=slGKMFfmfpmyfUTfDBTBbTYBDKH3eGJnKhkiq2Do2IE=;
-	b=LUqtJzXcV4Bu6OI8QTTuJr6RHE2eWoKBausz2CTnGset/MJWL7M/n408cXAoHebFO0Wc
-	 GtLC/lcDVGmuNqRGMpcVDtm0qcdqYTArdgch91tgzAGL1q79e7jwojdbQh/f1MxXX0ceX
-	 meW4/2zXCzo18VcbawOCcKJN198gHrJswTsv1GLxqg3pFJ9nplTi7r2Wt8YLVybmlVH1Q
-	 M/VP0oLlTmlYRQwYhLz441ZiVvwq8fjax6KLKFTp0WbNq1wkK3qBGZEHdFziC/F9zmIgK
-	 WiqbsVsGmijQKulLW49rN62TqEfx4p4B8g3hCcZadB4nvUlhAGlntwEHaLzQhkN8SXQ==
+	bh=/vLqahRSSdWh7dC7UwFxSz7HaKd9C8K/fQM9+ZLIatY=;
+	b=oxkX8XUjIRLgdU0FgowQkdGXRFc3wmCSsLg9AFmhS98SejOkz32foWkneTvAaUPZBCEj
+	 CRAghBlIYcEqwmr5UO+LGpkETFY3ytm1E07rberI/72lDqP3C0nw+qOfCgpcCXpMDufLv
+	 451o59AbEfsRK38vl5VB3tTIVliZarDvlZFOYZiL7rwrSi+GD8zLfpJKuuc+fkoyB+FZ6
+	 IWu9kbjDOsAw79cL0EytA+aJGOpYK9GY8NmZcTx2daKqDCTqKPIRfX6Z5Mr/d7KUBJ6NC
+	 KB2mAJHgzY1kOIKHUPg2X8LOjmIV4up/ACYyLjR4mt98k+has7urqYwDKZ/Q2g7HUpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjjALg5Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAnpySM4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E196606A31A
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B564606A31A
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjjALg5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25FFA1F0089A;
-	Mon, 30 Nov 2026 22:01:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAnpySM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82FE31F00926;
+	Mon, 30 Nov 2026 22:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796076068;
-	bh=slGKMFfmfpmyfUTfDBTBbTYBDKH3eGJnKhkiq2Do2IE=;
+	s=k20260515; t=1796076070;
+	bh=/vLqahRSSdWh7dC7UwFxSz7HaKd9C8K/fQM9+ZLIatY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BjjALg5Y3BmNK5RFNy+nrpB2aIEd2hmBcRIo6lTk8AjXodwKNfcBszGslw0/3nmWH
-	 moqpgayZVGhi3Q5zLKqiG4qJjD0/w8y4zBX1h8DgJLvGGNE5mt0T6/WmvB+1uDqXgU
-	 19autq8jfCS1BCfP6Xphum20spCntv7LILenzoK/NUQqM4QsJosvgLHOEnAGpyw5jb
-	 WG8LDrtdamdRzT+ea+7+JrspyZcXB02sw6ZIE7hEldw1z1RqZeYI8hx2zwZrJorPN4
-	 WDyHgA8XZsgQhNXxNlCyKkz7HG35y+58eh1GFshY4AAx98WNMBKYAAp1t1g5vYzc5L
-	 XBAfd0K6lo3vw==
+	b=HAnpySM4o/cIzyzNy7ELk7HgfCbK+fKtGfvbrzNdPy2GJo+VpJ+GIGKVC4ypEghz+
+	 HKptoNeAjiM1LsosC8TwnazKcFUjuYFwd1QQ2cWC6XN+QECOTwyYOCIFMStpG3fWjs
+	 FSXUJB1pDKVSCIHYFBIK57g/izRZHbl6MLpSOMSI6gaxTG1d5/n/AB3HISzDK6mhfj
+	 5rDwuxijpEZ/ahBq3/yHVeJfVsPVE4O3DieSbvY1+/A5UbIjSI5UOVP7+aiO4W/BpH
+	 lo0cQMfQ1QaBjC88D0XUDKHqmiklXRlQfH8OFBMS60QwP6MmViy83a0/10GB4SbJMo
+	 qo8bsBftFdJFA==
 From: Chuck Lever <cel@kernel.org>
-Date: Mon, 30 Nov 2026 17:00:54 -0500
-Subject: [PATCH 1/7] xdrgen: Emit a header guard that is a valid identifier
+Date: Mon, 30 Nov 2026 17:00:55 -0500
+Subject: [PATCH 2/7] xdrgen: Do not emit an empty enum of procedure numbers
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-xdrgen-passthru-v1-1-eb16e76fd3ee@kernel.org>
+Message-Id: <20261130-xdrgen-passthru-v1-2-eb16e76fd3ee@kernel.org>
 References: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
 In-Reply-To: <20261130-xdrgen-passthru-v1-0-eb16e76fd3ee@kernel.org>
 To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -62,89 +62,49 @@ To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2852; i=cel@kernel.org;
- h=from:subject:message-id; bh=whnDv0qJ9KfocfD5AbC2R0eePHBu6E9+1N/fOByxnzQ=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIiMR9FmcSO+rw/0AeW58+xO7OZxv38N39DH
- nA193C7oeKJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yIgAKCRAzarMzb2Z/
- lw34D/90giWL7SjHnemARyCf8h3eUIC9EvzYMm6Kn1hErFulLbKWFt8JRNPDa3yTHrDRmYCFUNG
- 5X/sDXmOmv0YDjVstO9nzWgiSf62jzC2u0//djTW6tGNnqBE04drncxhS2+eXx7RTEzqLeYKC30
- pFSnG+l+Y2F/V4VGOkVw/paYAILG/yQ+KZ4zTs7fEb0NKw11ZPf3R6WaaJdHCrnQRyuMW6JGVya
- kf1e+67BGd6IEFF9SHDtLolcMrrCylnzsshdK4aMFR497X4HzmZpvl4G9CBfvr2Q4+1j9VwQGBg
- 5UrpIghVEuA3H1KXPjyFprnByfDstxDCME9M7A9MVr0YGq8P5ikC3Y/CQKJ1OfJep5D00fNwplv
- u0xbtF3CtxP0lI7azDq/lxAg8BMdEYkeCSMdpUb+2pCfVcK9FFPDJopO4cBL4BUYQetWqytayOr
- xGITY7cGR2JnivBl3GbVpgmBsrowY2LpKiU71kGroEyHNYG/zqFJwwn3/UjL04tLQAp7BT9M2Av
- CDXxYvuFOdNgckzwBALaGrpRqtbYK0xcGEbgp/2IWmkjAQfhaFN74g8BwQ7uIQNcJD5ISWogqRx
- UeXmPXj5DspMBzGlF5NfBw/c3y3/tP0NmhwgYPO5g5qjGBIV32Xnzb+/vI/hYCcP7u4mTn7O2Do
- qs+3N6lsJLhkxww==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1127; i=cel@kernel.org;
+ h=from:subject:message-id; bh=+ep36KOzu52U0SwUvfaDXtqOgwrFwxncvVND4VqtRJw=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrDfIi5CW61PvnEMXSY6tn6kWsVeNaJJZnfRJ8M
+ dY9djWHN1+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaw3yIgAKCRAzarMzb2Z/
+ l6haEACSeEzBIuvhUnv5VYU8iTv0kDHEA9Ql2Ts/Cn65Uen2Da4pktu6KYTUO/RJVyTmqyRuE98
+ iuirl1s5rjeEFbMiDjPIxWoeKEdp8xkXNJvSJBbqhUojRG8uMBGOV87oPDeBl84HLjzJOefxPXr
+ aso5vH2lbUrUt2s0MqGDNkl9expX8HTZeAmgQihE7D+h9LoQb3PMwgFk0jinoOi/uwUPRp8eyDx
+ Zl6bn5NDcW8drJbUC6MMfm8dVNj+VgMd8Sek8spVbJNP80LK9phNPYzW8rHnDUyq/TwOjronGxX
+ EkBlP1SzaTi6AqdxdAOAgfU4GM9tDZb+pti87tz27weyN9cCXOuPon5dgbf0SSfjA/fuhQp6Aqw
+ HJYIXD9QhJpkPFW+dSbDc6g3YFvT0NaeTFX+lpKYD7non/IlF5xZz0fjiCsI3h5pQ1tTybUH2j2
+ w70yzAAoI72ct6w+8GTEMadm9/6pYaF+axL2gjlelwn3z9pRz5RM29Dv+zDZ7aoHsd5ofxAZ37o
+ t8eNoNqCM2E6v7J2e7UZ7QefiJPZPhHLWiaKPbidVCUQR7XY06JctuIk300eSeUXtjZtC0yg2D8
+ HQdSSxA/AYf3iXV4dhT6CtS9cy/i9ejztyhJEEprbctbZv6FV/sJP2WY0ibboxsauepxHCHLJiY
+ fQxeyEwyR/xzreg==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-The guard macro in a generated header is the stem of the .x file
-name in upper case. A file name that contains a hyphen or a period,
-such as nfs4-1.x, produces "#ifndef _LINUX_XDRGEN_NFS4-1_DEF_H",
-which does not compile.
+emit_version_definitions() opens and closes the enum of procedure
+numbers for an RPC version even when pragma exclude directives name
+every procedure in that version. The result is "enum { };", which is
+not valid C.
 
-Replace each character that cannot appear in a C identifier with an
-underscore.
+Emit nothing for a version when all of its procedures are excluded.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- tools/net/sunrpc/xdrgen/generators/__init__.py                       | 3 ++-
- tools/net/sunrpc/xdrgen/generators/header_top.py                     | 2 ++
- tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2 | 2 +-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ tools/net/sunrpc/xdrgen/generators/program.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/tools/net/sunrpc/xdrgen/generators/__init__.py b/tools/net/sunrpc/xdrgen/generators/__init__.py
-index 5c3a4a47ded8..2bef364e3f38 100644
---- a/tools/net/sunrpc/xdrgen/generators/__init__.py
-+++ b/tools/net/sunrpc/xdrgen/generators/__init__.py
-@@ -2,6 +2,7 @@
+diff --git a/tools/net/sunrpc/xdrgen/generators/program.py b/tools/net/sunrpc/xdrgen/generators/program.py
+index 37f9655c83fe..511ff6a545f4 100644
+--- a/tools/net/sunrpc/xdrgen/generators/program.py
++++ b/tools/net/sunrpc/xdrgen/generators/program.py
+@@ -14,6 +14,9 @@ def emit_version_definitions(
+     environment: Environment, program: str, version: _RpcVersion
+ ) -> None:
+     """Emit procedure numbers for each RPC version's procedures"""
++    if all(procedure.name in excluded_apis for procedure in version.procedures):
++        return
++
+     template = environment.get_template("definition/open.j2")
+     print(template.render(program=program.upper()))
  
- """Define a base code generator class"""
- 
-+import re
- from pathlib import Path
- from jinja2 import Environment, FileSystemLoader, Template
- 
-@@ -52,7 +53,7 @@ def find_xdr_program_name(root: Specification) -> str:
- 
- def header_guard_infix(filename: str) -> str:
-     """Extract the header guard infix from the specification filename"""
--    return Path(filename).stem.upper()
-+    return re.sub(r"\W", "_", Path(filename).stem).upper()
- 
- 
- def kernel_c_type(spec: _XdrTypeSpecifier) -> str:
-diff --git a/tools/net/sunrpc/xdrgen/generators/header_top.py b/tools/net/sunrpc/xdrgen/generators/header_top.py
-index c6bc21c71f19..a4b668412f86 100644
---- a/tools/net/sunrpc/xdrgen/generators/header_top.py
-+++ b/tools/net/sunrpc/xdrgen/generators/header_top.py
-@@ -5,6 +5,7 @@
- 
- import os.path
- import time
-+from pathlib import Path
- 
- from generators import Boilerplate, header_guard_infix
- from generators import create_jinja2_environment, get_jinja2_template
-@@ -25,6 +26,7 @@ class XdrHeaderTopGenerator(Boilerplate):
-         print(
-             template.render(
-                 infix=header_guard_infix(filename),
-+                header=Path(filename).stem.lower(),
-                 filename=filename,
-                 mtime=time.ctime(os.path.getmtime(filename)),
-             )
-diff --git a/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2 b/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
-index ebb4e1d32f85..5d442dbd6d3b 100644
---- a/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
-+++ b/tools/net/sunrpc/xdrgen/templates/C/header_top/declaration/header.j2
-@@ -11,4 +11,4 @@
- #include <linux/sunrpc/xdr.h>
- #include <linux/sunrpc/xdrgen/_defs.h>
- #include <linux/sunrpc/xdrgen/_builtins.h>
--#include <linux/sunrpc/xdrgen/{{ infix.lower() }}.h>
-+#include <linux/sunrpc/xdrgen/{{ header }}.h>
 
 -- 
 2.56.0
