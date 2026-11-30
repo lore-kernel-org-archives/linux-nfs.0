@@ -1,83 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076154;
-	b=aHNeC7Mx+UfM9RnlDnbiry4TjnN7KikjVsFX7gX2Drqq+tAMbr6lCZP/7tkNONGSZY3K
-	 yDKV8OnLqO2wxwv7oXP2LQP29DMS952iwHJubuLUFW/O97su1c1zV9ibKRS/IyiyhL18C
-	 y4tx+/UJaio55BSyXPf4j8UYZDt4sRV56EuP5+/GWgauvW3Dol4E0fHpRE9Mg/JmJMzFh
-	 oNVbj5zVxulbUOQOMMgcHN+2VFSz3iv8LlzqyQYYqca4BQGfuiwcISloBqsI5kh/Kkw/A
-	 ZswXu9UAQYup6pYmEc8qBx6NfIMFxLhdZYUtlM4Aza5z2MdvvnvpX6IO4Ve4WpRH4Ig==
+	t=1796079033;
+	b=bY7NHqf7Czw0n1Mgzi7D6qH7Ph6g5v2oiEXOirEk1U2XvGdGZFr3DNcyJnCUrZRD11Un
+	 qUaeAxEVwFZtXwxp0eyiHnSDZVrnefm3ftxLQ7iLDTJneGRm6Sdeba20Qy0Ba4eW+AzHn
+	 HFJFnXRKmLtjq73df2hPYSKsX7oU1jjP/KToiVZDVV7hOV7DnsUMXxipKORC+zFoUx99V
+	 +eAtw6r/LapMTsrD2wP2QITIb0IAoaEouU4c1gKxH7Vo8L7qiApFMO3ExbKml8ecRHIA+
+	 9AR3DWSLLT7nhZ+PxG5CrazNmSCcZaBUthwpHJrRP/+xDzyRF8oFejLUABCCkzskU4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-	b=367fqMtO3HMrBDliFuIxlVzw+qPda/zQBVtTEBPVLKlCKY4hwWnebzGSoDnHLK7T/CRZ
-	 LQpR1qdgfKxYo7S8i5mWszV62AV4T/c5nRZMMrgXMT5fxveNU4JKLfO1Rnr3lVCbTxgnG
-	 30LVhnH4Ujr6gVyaTvNaNwRN2wmDypdgkUupE+vx1yIEZEZq92moLqeLS2W1y7Y619SZl
-	 lD0J76iKMF6TCS/a5Gd3E89cU+jmxDJWNcMbeF3yeANEpAbzWceeR2YOWddB7HiacF/Yq
-	 mXeWAmygUKNSsWTlYz0qDhHGrqidg6kC1EWz+/Oez1YcnfG20MIY4Q5xhzUEL4HiZDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
+	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
+	bh=DkIH9bYCIiHMXjvHHHIZTM1NjPMMd3gyIh+j5oVRsFk=;
+	b=WnrubgRYWkLJ7RUiV9XrKxXrzxt4FuAEPYxWESKeRuGc7E6o4fLi6h154MZ4BO4OT1Ee
+	 gUDZB0yBzR+UA5/GMuYvQEWkcmsv63BwCuJCKMczXSe6iRGP67k2d1fWa4QUXcAerI4wY
+	 +6ZGolvRR18fwTxY4OmI2kktu8V0x4a/roeZRtap2qSpKQNcyUBma6Fw3v3fqmE9J23+y
+	 /KkJjzSoi/IWMi3kNUaZbkR56lT8I91eAYn0rsigUxbNa1jUV8mfN/CFjqWcTEV+1m4AR
+	 Gg/YzkWYfJuEbqBxM6NtPkUTwnGr82wJxcu526nTUJajBi7CCHPH5x+wiUgSzksEtBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ownmail.net;
+	spf=pass smtp.mailfrom=ownmail.net;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b="lGxUX2/d";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U3epT9vc;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FC9606A32E
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29FC9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BCC606A31A
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 22:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BCC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7490061f8f.3
-        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 14:02:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076152; x=1796680952; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=WxYV+r5Akh1UgFcPEPH3AJe87Kk5EBKZZf0mZrZ54AxDyIAThcHOBGrRgI0DKPZFio
-         yLJ+pjt1VO36RsUInUXZqMa8CYlpYAqiSyJMWq3osb3VnCja1psi46QpfWVv1uB9tA3y
-         ZCb9HABhSY8cVbz/WZKMbk/H9OYjL/gMI8Dy0goV4yuGENep+Bnmr5TFDIssoFPWhKPn
-         b5HBuSqfNnRArg7DCV0CREtZtV8GXsA7726vPJujxyreGWpkoeZNItUgAToojkc6YI8y
-         HFZ6L7za97t8bozwQE/rxeCrYZBQRn1BJQS6jrA88Fw1Pck/StGHhWyiASKZ2hr7fBm/
-         TzEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076152; x=1796680952;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=SR3L+DOSVc8nfXEdNOQDxO2Nj4HYGCPtEbWn5k6Xxl8d2s5HBvW0UgjpGAKBYOrGhm
-         2FZDdyK8zCcYaJFxFpprokKKLFSZ4q1/QKLCNFXs+lI4E8tL+ms4YgxiG0IJK4PgMGoh
-         V2mZfXTslSVSMoTVGZGcLiccOa7pTHlqIMxqWNd9EMyfi8qaBs8fhYhv04u2gEGuiazJ
-         tVaoIxUeIiLjxbVP1mxevOr1ixzowykRE24vKIjEcbuE763pI989S7Ht6njaMqxuBcly
-         JXS4zF/S7s4btRukhbQYl3K4wdB0wlxI5lg7/PBEZjwSI6951Ts8EpidQQhVUqY2jhz2
-         hQSg==
-X-Forwarded-Encrypted: i=1; AL+hErGwU3VVlcUWuHoarhM+R7gVHl0qkziyDbYEkuxcdDWt685rDBszad7yzAa7b6r5tBfTaoplwq7K++w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m2w6rKbRWwFu5O3b3vdAi7dPQHOEeMQI0oZLqeB1T8Hg8W67P
-	pI9w3vI1+XVOaGZ8UXHvpXefe36uM/Hs9wcWWIZwBySfwCrxebhWgAFq
-X-Gm-Gg: AZFdTZd6p3eprHki9Wf2wsVkUoVNap4t66zHsJml64x2cQbD/oAg+hZm/uhtI1NmuC1
-	CdnB+v4WxEHfAarVgl05/XKqy1kzXcfvuXZOmBCL+UYi2GBsRGRgKR3ohPUyjcTRoiuRnHa9EsS
-	H7rBTRvETrlmfyqT7p8Wo3HED3LQO5JsNVQGc6He5S5eDkRHj24w7xLLKPbDD5SUrLkaZr0rsXp
-	6MMU8FiO5cBhkZdwh26ND9tiKSFbTDZp0IISCSDHNetWWObresIpMNxK6AVNdh4bxSBD1aXOKp+
-	FLDf/5fwpWS+3CuSCP5EeMFmWWDGSy3AfOfb7pO6m29AlFsuO0fm7Svna+uWUecgCwxLccSkOY+
-	Lc5NYOhtr34nrXEz1DNGAYvwb78EijpEY5YzqKgnLL82rf2fpg5UqnmDIyMQS46DW4iDgdQ7ley
-	CRCJDL4bhTAji4vKSJUdPNveyS/Hcq8i240PLX6pIHg3mrCOLM9hLh7OAPxRTggvFpYHVNuM87u
-	7DVX3IPy7lNs30z7kwQlF927jUmMZklNcf29OEFrYmJNTz4n8YY8ZW3i5RorNCDVdy1OzXAC7oK
-	12sYYvdLPWjhiO57veUg5g3vcA==
-X-Received: by 2002:adf:e189:0:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4b76a638a20mr45411239f8f.20.1796076152234;
-        Mon, 30 Nov 2026 14:02:32 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm67690706f8f.48.2026.11.30.14.02.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:02:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=lGxUX2/d;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U3epT9vc
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.phl.internal (Postfix) with ESMTP id AE29CEC5743
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 17:50:31 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Mon, 30 Nov 2026 17:50:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to; s=fm3; t=
+	1796079031; x=1796165431; bh=DkIH9bYCIiHMXjvHHHIZTM1NjPMMd3gyIh+
+	j5oVRsFk=; b=lGxUX2/d2pTY53Pfazb1/iuQoOzODWQa+eZb3VqrDWaDYRYIpk6
+	SJpKricswAmc03U6g/JGJq462q2eqP45XsKNOvGsGGeXYsBNyfadhxo/JwUzwaLB
+	RClcIOhHrUqDPrFaAu+ylIHGBcGZOfGiK6VOoCgyfjVBXPUdZZkV06lh+eFajJ9W
+	2JDZ80soIaYnzfBuFGZqZMalHYoUePNdBUe5PR8uGa1g0+xdlkWy8RWrJu3xp829
+	zcevoVPMqkvbY3/Q6vdbUR4AF47oJRnm03uv2e+UTWZ0aMvY9tnKx92ulz19cTMq
+	QwB5IxRHhugZSRDcjm8/5NQLPDnSdxOk+ng==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796079031; x=
+	1796165431; bh=DkIH9bYCIiHMXjvHHHIZTM1NjPMMd3gyIh+j5oVRsFk=; b=U
+	3epT9vcHaMSuB/3TgV84GML91jhuswFU6Z4QoO+DAq9XkSr/8s+ZUKKnWRg5fS87
+	8s9PGYcBkKFHeJdn6UCOCVwg1F8m001W/Pflg61uisHpAXTtXePAT9nG9OIW8srz
+	beEmbgEUOeDDtBx1aRFWa3/JDoIKzfN88mQHWJUFAxxfNAG8YyEPpIinoBmVt+mZ
+	3IGXOra96wHC758t30OVCwwBp1M4iV3w2/RAy3uGFWVXXHS5meaN/VZtjVWivjXL
+	EdO4ZGbJdqfwWulHs0DH2pJUrtTSFkS8dqb+kV2VLS1+IeeBqGS0rqiTsHtzr7XK
+	rdfyfAMUyeRAJh8VPMJ9g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ownmail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796079031; d=ownmail.net;
+	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
+	rt=PGxpbnV4LW5mc0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:hKu0z7C20/Gt+gpmiBYdLRGr6wOyodx7aOKLXZHPa+VgJ9n
+	eN/AkcrWISY7QB/pP71wrj46AQjeeDJQ3yv35fb6AnAh36J6FEMEyCWwVe6kNgM1
+	6N8LB+W5issazEHPBgJazPBXpbFvH6UG952DIjn8L9AmJ8uyWb62Utrx6waXGFtf
+	LXWvG10KpsTFVD3o/f5ixVTPX9k23LRru49V3Lf/o10uSLF57o4ZXX3xlIK+MmfP
+	YpPmMfsq97TDT331N/tm0b5R6dfE/pC1otXm+JXjk4yLnxkMXqMqlJ0Qx0sOzMJR
+	ShKQ8+5cdzYayQcEDo5QpJAQug+THqX19gqauXA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,reply-to,
+	subject,to;
+Message-Instance: m=1; h=sha256:4tipnhDgeDdIqpEYuenQvZESsm9wHSZGxY3+D7r8RyA=:6++oI25wZo4zaNph66jpcundWEN6YSsq+JxVMkxKeDs=;
+X-ME-Sender: <xms:t_0Na8bVv0DIP5K6ecBw7mXTUqw1odF3oQRnFghd0ru-4ZelSNoIHQ>
+    <xme:t_0Na-TPcs3w5_IjLJLxZjxlzhzZVz0wK2WNY1aEpS9qX7Ecg9hwN3AHqZAfieJsR
+    PNz5Z1WoZABAtYApqbSwlOurV98dhwzQ5gZHG44jm0EuJYQTcEK>
+X-ME-Received: <xmr:t_0Na_Tu66EhBNHmdTkQjFId7rxZsG-ZDMUhvqf9ZkRpx62WKp7RNe3PpSMWVVq_Im1hmaWwQU3fzXCKquTVWEY_Wq2FtBg>
+X-ME-Proxy-Cause: dmFkZTGFdHkyQflFGpmPFrHPOfw1yhDz3gZMCD7Skv2ETKeaR12vFTCzjur23/xswvEr0M
+    2HZT16vHLS2ywpFn633j8i3HE4Si44kXb9HhIRSiMumyz1ZmLcG0SqmCBAqQgN4W8OZrDV
+    pU8m5e3iAMM/9kIbm/K7u507nJJeNA3A3O6SQEZCIWoaLlilB3tzeLOB+vJxSBN6nvczN6
+    7vnHF/u5OUxhD6zKmxWUGrRkVlQCGiHVnHKP3AnQIiUFJz6mNsQT2e5SEOrl8YYIY3/EgO
+    NjMSNrArrZewc+kDrqXcFTzJnOWjRy6rjVXjoyg/DsopfCmnKsU87m6M2AE7erkU9mWii+
+    sm8Ootzxg64TuzHWgivrH6TO8BJjuFUpf/CWnCxN6SjBCJ5j2HgA2b/HIRxVpbOMSjQqKu
+    zKPo2lwSEhtyam2BQhjEsAKMrwUFWn1ejzRFyKYrh7LPTbkD3RZpyy7Zgqr1zVbWNuzXgQ
+    LMWN6pBBYEdi/vEeDSxKkHQzwDAi8OQZVI1jij4ZGhP1qh63S0he2RKjn/eB6wzIeRd0rJ
+    4yeANPI5FTgY806uMcffGMKKFv3sOLzPsyrM1l/n7vmRrH6p2RWnZ774CNFymUS6VNz+z0
+    HjQHJx5FPbQQC6HT3Em3kr23aXnxCNr+h9vLFEdipQOnJIiJyWdS9jNSJskw
+X-ME-Proxy: <xmx:t_0NayQgtVCWY2oEuMhuXg39c2r9rLQqGuxolhh6cBuQjFkllfPaGg>
+    <xmx:t_0Na07ERCZFOcpkwjDw5JcZOrxLDdog4oyhE4Mra7lQlYZrzIlTdQ>
+    <xmx:t_0Na-0CirP4iT8UTfzb-IEcBffmrEdAUsbZBemzjRq1Bsd9Gy7LCg>
+    <xmx:t_0Na_B0Gf-l9kXFKVQ3LT_MGCypNEMbT_8vj2swP6fXDTIBakvVcw>
+    <xmx:t_0Na9tHWBWr--xAV9PCvzQph78vUxkfRc_ipZ2RXn_c3ONZI6Y9TOoU>
+Feedback-ID: i9d664b8f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 17:50:29 -0500 (EST)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,102 +117,268 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 23:02:27 +0100
-Message-Id: <DN8VUVEJQ98V.76UKE5S7N78E@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Lauri Gates" <lauri.gates@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
- <20261130194435.61572-1-lauri.gates@gmail.com>
-In-Reply-To: <20261130194435.61572-1-lauri.gates@gmail.com>
+MIME-Version: 1.0
+From: NeilBrown <neilb@ownmail.net>
+To: "Trond Myklebust" <trondmy@gmail.com>
+Cc: anna@kernel.org, jlayton@kernel.org, jonathan.flynn@hammerspace.com,
+ linux-nfs@vger.kernel.org
+Subject: Re: [PATCH v5 1/8] nfs: fix open-blocking with d_fsdata
+In-reply-to: <b14739c1767a8d0643efdb46c49c0731695290ce.camel@gmail.com>
+References: <20261109005504.1804605-2-neilb@ownmail.net>
+  <b14739c1767a8d0643efdb46c49c0731695290ce.camel@gmail.com>
+Date: Tue, 01 Dec 2026 09:50:25 +1100
+Message-id: <179607902562.34864.3120471938333088598@noble.neil.brown.name>
+Reply-To: NeilBrown <neil@brown.name>
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Mon, 30 Nov 2026, Trond Myklebust wrote:
+> On Mon, 09 Nov 2026 11:52:30 +1100, NeilBrown <neilb@ownmail.net>
+> wrote:
+> > Fixes: 99bc9f2eb3f7 ("NFS: add barriers when testing for
+> NFS_FSDATA_BLOCKED")
+>=20
+> Is this the commit that opened the RCU-walk hole?  Before commit
+> 3c59366c207e ("NFS: don't unhash dentry during unlink/rename"),
+> nfs_unlink() unhashed the dentry under ->d_lock, and __d_drop() already
+> did the write_seqcount_invalidate() that this patch adds.  3c59366c207e
+> replaced the __d_drop() with NFS_FSDATA_BLOCKED, and 99bc9f2eb3f7 only
+> added the barriers.  Shouldn't this be
+>=20
+>   Fixes: 3c59366c207e ("NFS: don't unhash dentry during unlink/rename")
 
-On Mon Nov 30, 2026 at 8:44 PM CET, Lauri Gates wrote:
-> On Mon, Nov 30, 2026 at 07:43:54PM +0100, koraynilay wrote:
->> Hi, can you try with this diff and setting both get_only_masks and
->> has_masks to true in ocfs2's code?
->
-> Tested. With your diff, FS_IOC_SETFLAGS sets and clears all six ocfs2
-> flags again, so the may-share series can drop its VFS patch.
->
-> One case broke: on a reflinked ocfs2 file, file_setattr() with
-> AT_FILEATTR_MASKS now fails with EOPNOTSUPP, setting or clearing
-> NOATIME. fileattr_set_mask_to_rmw() fills the unrequested xflags from
-> old_ma->fsx_xflags, which then include the read-only may-share bit. That
-> bit is not in FS_XFLAG_RDONLY_MASK, so it reaches ocfs2_fileattr_set(),
-> where fileattr_has_fsx() rejects the request.
->
-> Could you fold something like this into v4?
->
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ static int fileattr_set_mask_to_rmw(struct file_kattr *fa,
->  	/* RMW filesystems expect to not have any globally read-only flag. */
->  	new_xflags &=3D ~FS_XFLAG_RDONLY_MASK;
-> +	/* Nor xflags FS_IOC_FSSETXATTR lacks, e.g. MAYSHARE. */
-> +	new_xflags &=3D FS_XFLAGS_MASK | FS_XFLAG_PROJID;
-> =20
->  	new_flags =3D xflags_to_flags(new_xflags);
->
-> PROJID stays because the code below reads it before stripping it.
+Agreed.
 
-Right, that can even be folded in the previous line when using the new
-FS_XFLAGS_FSXATTR_RW_MASK (or FS_XFLAGS_NOMASK_RW) by just clamping
-new_flags to that macro.
+>=20
+> [ ... ]
+>=20
+> > + /* This load must follow the load of ->d_seq matching
+> > + * block_revalidate() which writes ->d_fsdata before writing
+> > + * ->d_seq.
+> > + */
+> > + if (smp_load_acquire(&dentry->d_fsdata) =3D=3D NFS_FSDATA_BLOCKED)
+>=20
+> An acquire orders this load before the accesses that follow it, not
+> after the earlier ->d_seq load.  That ordering already comes from
+> __d_lookup_rcu(), whose raw_seqcount_begin() is itself an acquire for a
+> seqcount_spinlock_t, and from the read_seqcount_retry() in
+> lookup_fast().  What the acquire does here is pair with the
+> store_release_wake_up() in unblock_revalidate().  Could the comment say
+> that instead?
+>=20
+> [ ... ]
+>=20
+> > wait_var_event(&dentry->d_fsdata,
+> > - smp_load_acquire(&dentry->d_fsdata)
+> > - !=3D NFS_FSDATA_BLOCKED);
+> > + dentry->d_fsdata !=3D NFS_FSDATA_BLOCKED);
+>=20
+> The changelog says the acquire isn't needed here because "->d_lock
+> provides all needed sequencing".  That covers seeing
+> NFS_FSDATA_BLOCKED, but unblock_revalidate() doesn't take ->d_lock:
+>=20
+> static void unblock_revalidate(struct dentry *dentry)
+> {
+>  store_release_wake_up(&dentry->d_fsdata, NULL);
+> }
+>=20
+> When the condition is already true on the first check, wait_var_event()
+> returns without any barrier, so the release has nothing to pair with.
+> That is why the wait_var_event() kernel-doc asks for smp_load_acquire()
+> in the condition.
+>=20
+> On an NFSv3 mount with nocto, this looks possible:
+>=20
+> CPU1 (unlink)                        CPU2 (ref-walk open)
+> nfs_unlink()
+>   spin_lock(&dentry->d_lock)
+>   block_revalidate()
+>   spin_unlock(&dentry->d_lock)
+>                                      lookup_fast()
+>                                        __d_lookup()  /* d_count++ */
+>   nfs_safe_remove()
+>     nfs3_proc_remove()
+>       nfs_drop_nlink()  /* i_nlink =3D 0 */
+>   unblock_revalidate()
+>                                        nfs_lookup_revalidate()
+>                                          wait_var_event() sees NULL
+>                                          nfs_lookup_verify_inode()
+>=20
+> With nocto, nfs_lookup_verify_inode() decides on i_nlink alone. Without
+> the acquire, CPU2 can see NULL together with the directory verifier
+> from before the REMOVE and i_nlink =3D=3D 1, and keep the dentry, so the
+> open succeeds on a file the server has already removed, without a
+> sillyrename. With the acquire, seeing NULL means seeing i_nlink =3D=3D 0,
+> and the dentry is invalidated.
+>=20
+> Should the ref-walk branch keep smp_load_acquire()?
 
-We could actually also remove PROJID there, since the if below checks it
-against fa->fsx_xflags and not new_flags, but semantically it's not the
-best.
+Thanks a lot for the detailed explanation.
+My reason for removing the smp_load_acquire() were incoherent.
+With these changes the code looks more consistent
 
-> With that line added, all my checks pass on xfs, ocfs2, overlayfs
-> metacopy files and ext4. Tree: v7.4-rc1, v3 1-3, your diff (zero
-> rw_mask returning -EINVAL as in your tree), the may-share series
-> without its VFS patch; x86_64 under QEMU.
+	if (flags & LOOKUP_RCU) {
+		/* acquire barrier matches release in unblock_revalidate(). */
+		if (smp_load_acquire(&dentry->d_fsdata) =3D=3D NFS_FSDATA_BLOCKED)
+			return -ECHILD;
+	} else {
+		/* Wait for unlink to complete - see unblock_revalidate() */
+		wait_var_event(&dentry->d_fsdata,
+			       smp_load_acquire(&dentry->d_fsdata)
+			       !=3D NFS_FSDATA_BLOCKED);
+	}
+
+which is an extra encouragement.
 
 Thanks,
-koraynilay
-
->
-> Thanks,
-> Lauri
+NeilBrown
 
 
+>=20
+> [ ... ]
+>=20
+> On Sun, Nov 08, 2026 07:55 PM, NeilBrown <neilb@ownmail.net> wrote:
+> > From: NeilBrown <neil@brown.name>
+> >=20
+> > The logic described in block_revalidate() that ->d_lock must be taken
+> > in
+> > lookup_open() missed the fact that sometimes lookup_open() isn't
+> > called.
+> >=20
+> > If open_last_lookups() is called while still in RCU-walk and
+> > lookup_fast() finds a dentry, it does not take ->d_lock or increment
+> > d_count() before calling d_revalidate() - only afterwards.
+> >=20
+> > So on that path d_count() can be incremented and the file opened
+> > *after*
+> > nfs_unlink() has checked d_count() and set NFS_FSDATA_BLOCKED.=C2=A0 So an
+> > application could have the file open when it is unlinked on the
+> > server.
+> >=20
+> > To fix this we need block_revalidate() to ensure the RCU-walk path
+> > is blocked as well. This is easily done with
+> > =C2=A0 write_seqcount_invalidate(&dentry->d_seq);
+> > *after* setting ->d_fsdata.
+> >=20
+> > legitimize_path() will increment d_count() and then check d_seq.=C2=A0 The
+> > write_seqcount_invalidate() call will cause that check to fail if
+> > nfs_unlink() has already seen d_count() being only 1.=C2=A0 So the RCU-
+> > walk
+> > will fail with -ECHILD and it will be retried as a ref-walk.=C2=A0 This
+> > requires that in RCU-walk, ->d_fsdata is loaded *after*
+> > read_seqcount_begin() loaded ->d_seq, so smp_load_acquire() is needed
+> > in the LOOKUP_RCU branch of __nfs_lookup_revalidate().=C2=A0 It is not
+> > needed in the other branch and ->d_lock provides all needed
+> > sequencing.
+> >=20
+> > Co-developed-by: Jonathan Flynn <jonathan.flynn@hammerspace.com>
+> > Signed-off-by: Jonathan Flynn <jonathan.flynn@hammerspace.com>
+> > Fixes: 99bc9f2eb3f7 ("NFS: add barriers when testing for
+> > NFS_FSDATA_BLOCKED")
+> > Signed-off-by: NeilBrown <neil@brown.name>
+> > ---
+> > =C2=A0fs/nfs/dir.c | 33 +++++++++++++++++++++++++--------
+> > =C2=A01 file changed, 25 insertions(+), 8 deletions(-)
+> >=20
+> > diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+> > index 08a940e63152..cee2d1dbb84a 100644
+> > --- a/fs/nfs/dir.c
+> > +++ b/fs/nfs/dir.c
+> > @@ -1832,13 +1832,16 @@ static int
+> > =C2=A0__nfs_lookup_revalidate(struct dentry *dentry, unsigned int flags)
+> > =C2=A0{
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (flags & LOOKUP_RCU) {
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dentry->d_fsd=
+ata =3D=3D NFS_FSDATA_BLOCKED)
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* This load must=
+ follow the load of ->d_seq matching
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * block_revalida=
+te() which writes ->d_fsdata before
+> > writing
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * ->d_seq.
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (smp_load_acqu=
+ire(&dentry->d_fsdata) =3D=3D
+> > NFS_FSDATA_BLOCKED)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 return -ECHILD;
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 } else {
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Wait for unlin=
+k to complete - see
+> > unblock_revalidate() */
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 wait_var_event(&d=
+entry->d_fsdata,
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 smp_load_acquire(&dentry->d_fsdata)
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !=3D NFS_FSDATA_BLOCKED);
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dentry->d_fsdata !=3D
+> > NFS_FSDATA_BLOCKED);
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> > =C2=A0}
+> > @@ -1856,15 +1859,29 @@ static void block_revalidate(struct dentry
+> > *dentry)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* old devname - just in case */
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 kfree(dentry->d_fsdata);
+> >=20
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0dentry->d_fsdata =3D NFS_FSDATA_BLOCKED;
+> > +
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Any new reference that could lead to an op=
+en
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 * will take ->d_lock in lookup_open() -> d_l=
+ookup().
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Holding this lock ensures we cannot race w=
+ith
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 * __nfs_lookup_revalidate() and removes and =
+need
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0 * for further barriers.
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * will either:
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 *=C2=A0 - take ->d_lock in lookup_open() -> =
+d_lookup() or
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 *=C2=A0 - will check d_seq in legitimize_pat=
+h() or similar
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 *=C2=A0 =C2=A0 after taking the reference.
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 *
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Holding this lock and invalidating ->d_seq=
+ *after*
+> > recording
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * NFS_FSDATA_BLOCKED ensures we cannot race =
+with
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * __nfs_lookup_revalidate().
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * If __nfs_lookup_revalidate() doesn't see
+> > NFS_FSDATA_BLOCKED then:
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * In the ref-walk case - d_lookup() will hav=
+e incremented
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * d_count() before we check it.
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * In the RCU-walk case - ->d_seq must have b=
+een sampled
+> > before
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * we call write_seqcount_invalidate() below =
+(because it was
+> > sampled
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * before we set NFS_FSDATA_BLOCKED) so d_cou=
+nt() will have
+> > been
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * incremented or the d_seq check will fail in
+> > legitimize_path()
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * (or both).
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 lockdep_assert_held(&dentry->d_lock);
+> > +=C2=A0 =C2=A0 =C2=A0 =C2=A0write_seqcount_invalidate(&dentry->d_seq);
+> >=20
+> > -=C2=A0 =C2=A0 =C2=A0 =C2=A0dentry->d_fsdata =3D NFS_FSDATA_BLOCKED;
+> > =C2=A0}
+> >=20
+> > =C2=A0static void unblock_revalidate(struct dentry *dentry)
+> >=20
+> > base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> > --=20
+> > 2.50.0.107.gf914562f5916.dirty
+> >=20
+>=20
+> --=20
+> Trond Myklebust
+> Linux NFS client maintainer, Hammerspace
+> trondmy@kernel.org, trond.myklebust@hammerspace.com
+>=20
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3ycwAKCRDmj22qf5IG
-XCDwAQCawhmQb9wokKU2YhXgBRuRWN6CMAo6ZWyio553HzU5DgEA3127OOeNtVXi
-Vq461+7bbvacx+20C/0RHLM5icY06Ac=
-=2lYE
------END PGP SIGNATURE-----
-
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54--
