@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065103;
-	b=yTbmw0dfvE+dtK2heV7W63KzQCiBKZ7yK5PNdz8QHw0LGs0DedOqNnA5682ntUDkANy9
-	 IgrMQZlR+ZjVIqEVr+yy6/5NOcwc43e4S/cMwc8FOfqkP2vc6QYxxGqLtk+cC0qqs1kMz
-	 u2sWVrz2UOLQ6pMlArF/b/qiJbJaBS673F0c+eOlFv47l3Y2F0K502yIon+WpyG4qedWB
-	 XIMHHMOyzzV2TDvlBUsDh+dSFje3zlLp/c0tEqSpdUkaAj9ltJgI6ZzuHTWTPnMNNKbpm
-	 vtWzfAEeRRZDZdhXxRx3nW8/94CEKl3fv7JZXZwSFYpT1r2lTLUPDDIngrr6g/qQlKA==
+	t=1796065136;
+	b=B7umhTX0ucZFJGtTW5WSTv9nFWAyBCoVjnq37q2yGHD/AtxjW+mCvhLv7n6oMQ1FoS2I
+	 LkM1lBmi37c12g8hp/y/vnVmqoYWeVE66wR9BywCwJq1LVLDWJxTnNSC7BYxzLcbwWQML
+	 +9D6fvA4vj0+vlIRHKdN/yAqKHiXQumfvaovacw7Jy55wNs7sLq5wQH6cpfXXeWhKHqyt
+	 Kqi7g3/uRDhmyfS7EI26hgJlzWSy2WPCS4aX8yLZbNQUePkgyF3RfMG68vkCr488nliWo
+	 GvzdU2sG3/PFtcGwnox/whtv+XbENRZ7Y8HKQq/7UhdBymuV0BTy6YbuIhaBAnnTKLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=napvCsGBoYJ5gnyfQHhuMwOuWv+awOx/rKEZ7rp+7aw=;
-	b=pOtFWwlVEklsooqDqmaCmjKYKX49S4y5bmmb5L1BOJI/fBWMkRheTEQJT2OPlw+I7bti
-	 QCadNhOBvbBLUBKcfj2Q39l/p5BXWEhsZo6p+o6m032TniUzui2gs9HGlcoqTRWI7sVtB
-	 AlPu5J0ZWCpWBAzsPDSwfG8nBJz9UU6wg/glgjha01A0fCdOgU1DpRnEOCYvxZ0v8wVZI
-	 e8M2QkjEdqTiew3+Yxq5guYkM3Rf+l3DZnEvIfAZcOUkNl6J1zRcTQ5yw6QmHbr8kXEJ7
-	 fNMWZ9LczrrgRWWduCgIMvjnBWGH6Sggyqq8qUNf/Go0+TNFAHFWhhMCKFgPQWnzfiQ==
+	bh=3oWN+lzgZX8RJgnwfFT5k2ambEzh4bN0o5sU1lYLCiE=;
+	b=otwmvgmXVyWcgQudrsC/ttMsl2Aavoa6v/v0VdyTrTFmTFf3kbi/5gyAjlBjAFM+1VJz
+	 ZVLsZb3zFVIjqlvbZ8mKqVKZaTx+9UCtF5f9fGL8wJupt9109K5EjN3H/wDODk6A/W+EN
+	 Wi9RicH+G+dxp8qn0UeTUIr3cWGzaEP6HMGpaAd0ZQdwFoLsHah2QoOVZJz/zK4fL0QVF
+	 uKGs4hPr23gOu/u2Nuqd4Md2phshwL0QMF5eZdF7FAsHwvT7OECUYWbYnyhOLmLrXNhhu
+	 8cqp8UeN0zPfZ8xJgAV69TqqFWeWqXf9e4fQz6ise6EObFdNKEZvHJhqTE8MT1TXYhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLrSLKdm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Imwu9VUC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE461606A327;
-	Mon, 30 Nov 2026 18:58:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3407606A325;
+	Mon, 30 Nov 2026 18:58:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLrSLKdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AC841F00898;
-	Mon, 30 Nov 2026 18:58:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Imwu9VUC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DDAF1F00897;
+	Mon, 30 Nov 2026 18:58:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796065103;
-	bh=napvCsGBoYJ5gnyfQHhuMwOuWv+awOx/rKEZ7rp+7aw=;
+	s=k20260515; t=1796065135;
+	bh=3oWN+lzgZX8RJgnwfFT5k2ambEzh4bN0o5sU1lYLCiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oLrSLKdmgGzdbb4P2YmFBF516JihOTsL/+6VK1ATwVFV9K58ygrZ/r1ySA4iYyLBx
-	 auLAE3I50/CJj9e3Dd7s7C5xWNnY7EbG44cjwd0A4LjzhkKQmyhXv0nfdIim2qSNH2
-	 PMcEHhod/UF9/R2dU9mGAf4hHlCHnkS0YfkS3oBLMCsegTxAZ+t80FhDUeLD+N1B7j
-	 KTOnAg78+ZuuAt7MjHhJalGfEkUDOKiHDm9acNGBpTBEP+7Bq01b3rhfF5zjJuQM1i
-	 IcJejp8d0LdQwgPWUULAyPVLueqiuMezBUJx66QxvHHJNPi+XdQ0+XqxCEdAHOIL2g
-	 l4qAD8hDnmV5g==
+	b=Imwu9VUC9PA99prOI3uzCqTu+8gfj2POshenyfJHUQqjezMflpDIv2FYhKXO0wQ9r
+	 X+XEA/FPDAN3vsAddC5ZhqAoWQd/+q2hsojAvFd378G6m834BSAsNfy1zWnjACec7d
+	 L4ZfxkrmAckcUXTetKwcDahrwYOecm98bR/+iShub0dRLh2CHw4gkWjcL0eIu41Z3C
+	 Ryq/fOnE8JSFr9vCnI+Kzt+wIsxYikifmHgj4BsfcjwK1l54zyEQcbmOmxUMDiUnxC
+	 lRelWY1oOaygl9WkkvT9WBLwPtHrOGB2dzlErfHWVXR9LA3FDOWghg+/dExsiyHpnA
+	 Ao8RLVY2FdPPg==
 From: Chuck Lever <cel@kernel.org>
 To: Jeff Layton <jlayton@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	Piyus Kedia <piyus@iiitd.ac.in>
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Hyunsol Mun <muumthf@gmail.com>
 Cc: NeilBrown <neil@brown.name>,
 	Olga Kornievskaia <okorniev@redhat.com>,
 	Dai Ngo <Dai.Ngo@oracle.com>,
 	Tom Talpey <tom@talpey.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH v2 0/3] SUNRPC: do not touch a transport after publishing it
-Date: Mon, 30 Nov 2026 13:58:19 -0500
-Message-ID: <179606508972.2619945.10816531762242084101.b4-ty@b4>
+	linux-nfs@vger.kernel.org,
+	stable@vger.kernel.org,
+	bobtobabz@gmail.com,
+	Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH] SUNRPC: make XDR_QUADLEN() overflow-safe
+Date: Mon, 30 Nov 2026 13:58:51 -0500
+Message-ID: <179606512378.2626950.14565901368079658376.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261129175041.1907678-1-piyus@iiitd.ac.in>
-References: <20261129175041.1907678-1-piyus@iiitd.ac.in>
+In-Reply-To: <20261130083340.226981-1-muumthf@gmail.com>
+References: <20261130083340.226981-1-muumthf@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -68,24 +71,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sun, 29 Nov 2026 23:20:38 +0530, Piyus Kedia wrote:
-> Chuck, thanks for the review.  v1 was one patch; this is the three you
-> asked for.
+On Mon, 30 Nov 2026 17:33:39 +0900, Hyunsol Mun wrote:
+> XDR_QUADLEN() rounds a byte count up by adding three before dividing
+> by four. On 32-bit systems, a length near UINT_MAX wraps the addition
+> and can produce a zero word count. __xdr_inline_decode() then accepts
+> the length without advancing the stream because its bounds checks
+> operate on the wrapped result.
 > 
-> Patch 1 is the svc_addsock() fix from v1, with the Fixes: tag corrected
-> to b41b66d63c73, the paragraph about ed2849d3ecfa dropped, and the
-> comment cut to one line.
+> A malformed NFSv4 SETATTR request can supply UINT_MAX as the
+> FATTR4_OWNER length. The zero word count bypasses the XDR bounds check,
+> after which NFSD passes the original length to its name-to-ID mapper
+> and attempts an oversized copy into a fixed-size stack buffer.
 > 
 > [...]
 
 Applied to nfsd-testing, thanks!
 
-[1/3] SUNRPC: name a listener socket before publishing its transport
-      commit: 4531097ef00549077d1a01ce459977d8bd7d6b41
-[2/3] SUNRPC: read a new listener's port before publishing its transport
-      commit: 80d32f77aefeae97d767a39b14042f6907093666
-[3/3] SUNRPC: refuse a stream socket that is not listening
-      commit: 1fb2b0382642cb452f7b717e6faadaa1300fa20c
+[1/1] SUNRPC: make XDR_QUADLEN() overflow-safe
+      commit: f61d4acd903a15bff7302f4aaa056f4c43d74858
 
 --
 Chuck Lever
