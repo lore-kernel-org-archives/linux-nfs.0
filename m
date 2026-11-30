@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062482;
-	b=SNYHk+/cQ7FX0+F9BWdIjgUraYmHBgAcyOrbXeaF/+yG/7yOhkG1EXVhjT7cBYa0cHM7
-	 Z36Iq7n+occNVype/9hJaORRE+yHiXsu7kZ4omHbFmBwPdOHfTsKiudU7jCvHBdAHsXgu
-	 USMYN6HYpLRsvN+0SDd5MeHCPMRj2/q3Hal9MtydclGePX06dHEaGuM6lHYDalXN0PgrX
-	 8FR2oZyL2s0keNPFP01SjFxuxFvSuPRBcme9O1wv4uK1mtsmOaL51Nm5f/wicRuuWXl8Y
-	 GpOj5dYN+iR0tjxSkZtgVZ9g04DoIOSB+CeYN+giPOswQFnt4vAIVba0pKfiHNFdmAQ==
+	t=1796064241;
+	b=V/qDB+x1jArWHStRX+XJdC5YS4nQY+7rItPo3Ygv6J2qb+jSTG9zWTlHfH2jUjPE3TRB
+	 VTI3IrXvbuBLtWpDysTnNLk9xTzpgz++l+ZC6opiRBNL8VcSckbxa2IB+y2yGvjPsNUSm
+	 +LVj9WgFfaKwE+VLGqJcVCkcbMdFstk3MtUqT1zuHm1ycSIjstqST5H7KP/ufmuz0+0tO
+	 05+SvujWEixX73VJjLbhGRiD1XycoeSi9m34+mKuwTLQVxhoqhxI8rp3WJxNuhs5XHwMF
+	 LOTmZLK8IJ2U6xI5otiPdkrQ5liIh6JKjepzh9x98WeVX8oGzXMnZrNt6hXP52a4hqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062482;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=NG8TvweEkvOSdDgczIy4cIeH7ODN5gu+8bOfbEQpkX0=;
-	b=svtNI0CTNK8EmaXTxKGojyKqtjRvGn43D+f/V6nTD5TMUwq1VPzdfb81Yzr6NvjJyjPq
-	 NPve82qN3TvoIh3bGP0DzVzsibEV3cFDWs6cZMKzBoLkII7Mu+a3W+mggL4FHP/H4LXFh
-	 AyZ+th33v63EoxSekLIAXVK7Hk0I1lvJZ6RlvjkBGY9x3D3OVE3EZPYQTOqoL8Az79qLE
-	 jYfGsR8GylFhb2ZmTCvBx+x6+VADnyuKKY6CXlUwaPa4T147h8dlLuB137RrI8hYKvMMn
-	 X6lHy5Xw6Mnac1FyM/D5xt0W8Z5Tfpjp+F8N1A+qQ/JgA2mrWRHC7RkpTEu7TP6uLfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064241;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+	b=clsFqnZKUgSwf81rdpymy5LFs/sllZ5EF8Ypttf5dvqk7beccZqFsq5rlm8MDz0BrPnJ
+	 rxystyaoPy8bfQYj5X5s2xFwEw+ubDTYCZ4JGtn68/5+X1RPzTlBw/PR/i21ScfSwMRUl
+	 o+yYK5cVDu1cA7sQYVqYumdcePPC1qqhelcREMnWMK5m2bi/pf5N+oyyxuSYVc3M4KRq4
+	 vC1ykjPxoLWkxpY7XnzxIjR5xsTjHcplW5FKkAlraSFEQeHT8A8X05Tz6VGX5TSzEzCL1
+	 ky4gyMuzSWfhzMGnP00L7u+i0VLeztPxgqKx9uLUji1nqRms3tjLYKfOJsy4ncdooWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUtxCC4Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV343aQj;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB74606A31C;
-	Mon, 30 Nov 2026 18:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE56606A329
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 18:44:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE56606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUtxCC4Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5138F1F00898;
-	Mon, 30 Nov 2026 18:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062481;
-	bh=NG8TvweEkvOSdDgczIy4cIeH7ODN5gu+8bOfbEQpkX0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=dUtxCC4Z2kfMibNXjo7TSke8kbKqz/j+OCDn9C/qj117ig2kndpzJ9uTfPz9tsS0B
-	 18fvfRgWQ+arfYx9w5pUhAzUmjCJSgf6awA3nyoQevKSsejPGJECpXM0/++ExPiQhB
-	 q2iCiT12L5zl/aFEJy9SFAO5YPC40xqkm0G0JNzh+037ehqdYf1OpVCystTApmbdpt
-	 tx7Oilb9ey92NDC3nGDMw0o+SBdsLlY0POXLkDasMSQDdSQqBImR2vecOrdwAzniCC
-	 yCY25l2LR0MexsHcH+yCltvSA23LOCliy+rbi193UKGUJcvx4ASy6uUC0USvO2+bnK
-	 2Pg9KZtkeREWw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 927A3F40066;
-	Mon, 30 Nov 2026 13:14:40 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 13:14:40 -0500
-X-ME-Sender: <xms:EL0Naw3kHh_qeYfk-I3AS7gzavIP8CoWllH5udsuQaZqkuoXnE1kPQ>
-    <xme:EL0Na16blV6mXl8J9kDyfLx8rby20ic3xCu6cWLyxiVvMF5KVFFypluACA1pGjFtm
-    cyabm5JzQVVMT8Bnv2T-49OG3YbTk5PLmg1ONvkzbEnVrOFA0M3t1w>
-X-ME-Proxy-Cause: dmFkZTGXIxoMfgfRscDx5zSXV4wVioFPHHUYJnr0SZX48ocK6Noi+Iw3WfN9bQXhtBe3Hd
-    BUqZG57MeIwZFTTELfLWawMi3wQYmCHwM6Qs+xD8INJnpqeMDH+VZu5MiPbhlwp8X2FAuH
-    YhxJnig49KJ/b/F7nEffJmIbrW1WhHDV7Ja5VBMph8G9+aYoAaZWhPFcsMMaAGDQDM1rBn
-    4XEA2ehMnTTEputoLMJLMeuWyfUjw872XX+W9+8HTnumrwX7UTGFrEDhX30zCMfpt/YqDV
-    90xecCIWqGbdflkdwc9nVpB0IIf5yLzTq1wNLB4UPd2Za1Gq4r8fvsuYUEXbAScJifRbiY
-    N7oilZ8S9SHA274xpVXLyw56n1/eTrsA08B3YsfFcbzf7SV+BONcsZ7YXl3O8/JOq6YVk0
-    URrDR01TUlzlyBWjv08UOxpEdyJ9RFImJjeT+w9UBpsBsQ2Lg6E/BaU5+wHQm/yZAsU0OI
-    n0r8yKq84UmwxNoYMZZDAua3TYPSEadIeHsIHNQZESxoVLrWWRmPYRt1r0qcc+0OJzQrNg
-    fHeyguAdNyTFKtKMljDS/U1pSTYe0iXJFHNKRwE3qLVChmMbBH38+WGHqXpV5JsEMLgbeB
-    YQ7jckXFIVeUMtyZtXQ7z7sJUzlSwcc7VHbU7yfVDZMpJcv86UsyqRLy615A
-X-ME-Proxy: <xmx:EL0Na_836ZkIeY0fPwQz2xJLiku_azC_jB5iCjuUaUwQMfrH57hULg>
-    <xmx:EL0Na3hc4Y7lxuJbL9sPgH-eFWbfGrvcPOcjmd--K2mkenD2AYjDgQ>
-    <xmx:EL0Na4Zo-WWkUzW-JbNFE5NiNjOVNWE5DFTWd6CdQAo1lVin1Smzjw>
-    <xmx:EL0Na08iUEHd5y6O0_XpSQh-ZW-0iFSHF7J0s-_Fi3iFgtfAYv8C4A>
-    <xmx:EL0NayMsUDfvvrUtNDIcF1edrvfMvgyfjXT8IIJIZA5f1hW1uRY3zukc>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6D97C780070; Mon, 30 Nov 2026 13:14:40 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV343aQj
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so111919645e9.3
+        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 10:44:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796064239; x=1796669039; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+        b=mV343aQjFUX+OKuwVe1M8M0OORDNyzyEIWm9P8HYFdIMvmAhCJi6VPmFbcmBFbKrPk
+         4v0Thwm8iESyJ+LmxLtoPpgzdpf3BFZFyycnYKdkbFZ0DFLs6GaaLBwVZ43/4izi4/pw
+         5VBljsERlddAL+N0ZbhWIKRfNr0dGkZ7SNgnqWdxO+kh7X2jTuyYEwTisEZhZSiVM/gQ
+         KuFrCsRxfY2j1D3T9MeH9q3J8fxcnFZs8MJsEgbWD+x+jeXwMmWP3J+GPoHY1gqyf1Tz
+         JJt+csY+qbQ6ofS6TTak/TUFB7CjPzrIgbF+in/qF/Clp0pc2mvrOUFjdsIWvypDi4rW
+         DUXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064239; x=1796669039;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+        b=dlkDh3HFt13uu2TGMCT1+oHxP0HSByOd5PoHPI910c1AWevUYbfBvF+vnFy39VdYyK
+         vqyt0sg9FOGQcPRna6RzzWoACl9qfA3MGFeTLwQx81vKuBqqeEaZiOD4ZxG1dHDrI5WU
+         qWrkzyuWfirVFhG/eC4X2bQLfPEYJakbYs25IvvUJ3q8thYe5OfGfIfM3GaC/yuGC1RP
+         AiX7top2zXlBtef9oC+C5S/WsddEc2oRkZDknXTxOKXNdDCVGzXvw0fGsFZ4azWC2Xdh
+         +3wIed5VWVIvr1J/W6SOdIGxnN4CNfy/rloGp87sq1yljCEtT2dkkFzn3WXqQneWU1yM
+         TNyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHp7/e44t0nSKboL1zk9F1IbeEdl1sT9tQPqSezpp0/PbsrxMT4So+OP8auHYTUqc++ZldLUF7aubs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/15GntnG7Hz68P16YqEk3kyMPpJRVivt9ZqvdxA40E5YCrdg1R
+	3LgLFnV+EQk9cTx8w/UsDJt+fGe0VL2T58gv15piYrAHn9A/j18B2Bng
+X-Gm-Gg: AZFdTZfeu4Vz/uorBJwKTyBmemo0N4q8hDmNQqOVbIXLRSj6r6ARvvhBwS78+QQN747
+	zy58EoAextweV0JxIzdHdo2IMT5/FORz76HK+xkgkLbzwAj4HGS8POrxaGvfNVFBHZVF0Z0pCFS
+	f1om7YqZcjGWt4NcBYF36JClP+drzvWxtscz/zVwtNzmh3mOMAiEcoqTFnxvvZYk0HXI6rxc2Oe
+	HzKSFAfm6TD0LWlIcVir5ICxLQ8aqv0vdMUWYOlcOtymTrBsUfpP1QO3529lVpViIWV01NKVto5
+	tBvNSanLYyWSnjVqTg3ZLFqSkFnYN77DQFVedSSeI9447SCEPARKxNkSazzUMLUASOlAYiEeYd0
+	ZMdSrT05cFgDcq+cHvIyfV/vTnAN+AfbvQrqJOjPzzfMlm+8Ubug1/Kha2/OuoEOXI6CxhYGc/Z
+	duZ1m2l9ABTiUNvGX0Fc81MF9VxdwvrVsPF2jcDqUPQp/ERs8D116u5mTOM0Bf7W00bLpPqgfTj
+	j3Ye57dDkU0in0UfJ/E7xvMtlU3DLcg/L5mp1NXpIcEPBpuGqJOunDdZFyUCPl3SHI50hLbJvoH
+	GoYWAseLApkN+AuHIZ5UHcP/gg==
+X-Received: by 2002:a05:600c:4514:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bb888169d0mr749210255e9.20.1796064239290;
+        Mon, 30 Nov 2026 10:43:59 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm942731355e9.10.2026.11.30.10.43.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 10:43:58 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -76,170 +86,250 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AhEMZep2xdyZ
-Date: Mon, 30 Nov 2026 13:14:20 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <570eea50-ec04-4c3d-a834-0a052981b02e@slotpi15m67>
-In-Reply-To: <20261130134320.1412254-1-zihengw03@163.com>
-References: <20261130134320.1412254-1-zihengw03@163.com>
-Subject: Re: [PATCH v2] lockd: serialize server host->h_rpcclnt across rebind, async
- submit, and shutdown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 19:43:54 +0100
+Message-Id: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Lauri Gates" <lauri.gates@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-3-koray.fra@gmail.com>
+ <20261129131024.92875-1-lauri.gates@gmail.com>
+In-Reply-To: <20261129131024.92875-1-lauri.gates@gmail.com>
 
-> lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Sun Nov 29, 2026 at 2:10 PM CET, Lauri Gates wrote:
+> On Sun, Nov 29, 2026 at 03:42:30AM +0100, koraynilay wrote:
+>> +	if (fa->flags_valid) {
+>> +		/*
+>> +		 * Assume that if the filesystem supports masks it supports its
+>> +		 * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_rw_mask.
+>> +		 */
+>> +		changed =3D fa->flags ^ old_ma->flags;
+>> +		if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))
+>> +			return -EOPNOTSUPP;
 >
-> lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
-> the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
-> and clears host->h_rpcclnt without holding host->h_mutex, racing with
-> server-side callers:
-> - nlmsvc_grant_blocked() calls nlm_rebind_host() without h_mutex, passing
->   a freed or cleared h_rpcclnt to rpc_force_rebind().
-> - __nlm_async_call() drops h_mutex inside nlm_bind_host() before reading
->   clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
->   shutdown to free clnt or allowing a new async task to be queued after
->   rpc_shutdown_client() has already drained cl_tasks.
+> I would like to ask for a change here before v4: let FS_IOC_SETFLAGS
+> keep working for flags that the rw mask cannot express, instead of
+> failing with EOPNOTSUPP. A sketch and the reason follow; would you take
+> something like it?
 >
-> Add bool h_shutdown to struct nlm_host (initialized in nlm_alloc_host(),
-> set under h_mutex in nlm_shutdown_hosts_net() while detaching h_rpcclnt
-> before rpc_shutdown_client(), and cleared by nlm_reopen_hosts_net() in
-> lockd_up_net() before opening new sockets so any surviving cached host
-> can bind again after a service restart in the same netns). Factor out
-> nlm_bind_host_locked() so __nlm_async_call() pins the server host and
-> holds host->h_mutex across nlm_bind_host_locked() and the non-blocking
-> async rpc_run_task() call, guaranteeing rpc_shutdown_client() sees and
-> drains every submitted task. Also serialize nlm_rebind_host() in
-> nlmsvc_grant_blocked() with h_mutex.
+> I ran into this assumption while putting the may-share flag from the
+> FIEMAP thread [1] on top of v3, in a series I have not posted yet. The
+> flag is read-only, so it is reported through fa_xflags_ro_mask, which
+> the VFS fills only when the filesystem sets has_masks. My series
+> therefore sets has_masks for ocfs2 as well as xfs. On ocfs2 that broke
+> FS_IOC_SETFLAGS for six flags it accepts today. Five have no FS_XFLAG_*
+> counterpart: SECRM, UNRM and NOTAIL on files, DIRSYNC and TOPDIR on
+> directories. The sixth is COMPR, whose xflag from 3/5 is read-only, so
+> it can never be in fsx_xflags_rw_mask. Each set failed with EOPNOTSUPP
+> (QEMU, v7.4-rc1 plus v3 1-3 and my series); without my series all six
+> work.
 >
-> Found by LLM-assisted static analysis; the original rebind/shutdown race
-> was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
-> and v2 was compile-tested on x86_64.
+> ocfs2 is only the first case. Of the filesystems in v3 only ntfs sets
+> has_masks, but ext4 (DIRSYNC, TOPDIR, JOURNAL_DATA, EXTENTS) and btrfs
+> (DIRSYNC, NOCOW) have the same kind of flags, so neither could set it
+> without losing chattr for them. COMPR on btrfs is the case Amir asked to
+> footnote in 5/5 as "RW only via SETFLAGS": with masks, chattr +c would
+> fail the same way, and the footnote would no longer be true. With the
+> fallback below it stays true. FS_IOC_FSSETXATTR is not affected, since
+> it has never been able to set these flags.
 >
-> Fixes: 3b64739fb928 ("Lockd: shutdown NLM hosts in network namespace context")
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-
-> diff --git a/fs/lockd/host.c b/fs/lockd/host.c
-> index d572cb27533f..06a3734ad2ac 100644
-> --- a/fs/lockd/host.c
-> +++ b/fs/lockd/host.c
-> @@ -146,6 +146,7 @@ static struct nlm_host *nlm_alloc_host(struct nlm_lookup_host_info *ni,
->  	host->h_server     = ni->server;
->  	host->h_noresvport = ni->noresvport;
->  	host->h_inuse      = 0;
-> +	host->h_shutdown   = false;
-
-Can a server host created after nlm_shutdown_hosts_net() returns still
-bind a new client? lockd_down_net() shuts down the hosts before it
-closes the net's transports:
-
-fs/lockd/svc.c:lockd_down_net() {
-    ...
-		if (--ln->nlmsvc_users == 0) {
-			nlm_shutdown_hosts_net(net);
-			cancel_delayed_work_sync(&ln->grace_period_end);
-			locks_end_grace(&ln->lockd_manager);
-			svc_xprt_destroy_all(serv, net, true);
-		}
-    ...
-}
-
-nlm_shutdown_hosts_net() drops nlm_host_mutex before
-svc_xprt_destroy_all() runs. A request that arrives on a still-open
-transport in that window reaches nlmsvc_lookup_host(), which can
-allocate a new host here with h_shutdown false. That host can then
-create an h_rpcclnt and queue async replies after the shutdown walk has
-finished. No later step in lockd_down_net() shuts that rpc_clnt down.
-
-The window predates this patch. Still, the commit message promises that
-rpc_shutdown_client() drains every submitted task, and that promise
-holds only for hosts that exist when the walk runs.
-
-Might a flag in struct lockd_net work better than a per-host flag?
-nlm_shutdown_hosts_net() could set it before the walk, and
-nlm_bind_host_locked() could check it under h_mutex. Hosts created
-after the walk would then be covered too, and lockd_up_net() would
-clear one flag instead of walking nlm_server_hosts. Alternatively,
-could lockd_down_net() call svc_xprt_destroy_all() before
-nlm_shutdown_hosts_net()?
-
-
-> @@ -638,6 +651,23 @@ static void nlm_complain_hosts(struct net *net)
->  	}
->  }
+> The sketch, against v3 2/5: when an FS_IOC_SETFLAGS call changes a flag
+> that the rw mask cannot express, give the filesystem the full
+> read-modify-write request it got before masks. The check quoted above
+> can then never fire, so the sketch removes it:
 >
-> +void
-> +nlm_reopen_hosts_net(struct net *net)
-> +{
-> +	struct hlist_head *chain;
-> +	struct nlm_host *host;
-> +
-> +	mutex_lock(&nlm_host_mutex);
-> +	for_each_host(host, chain, nlm_server_hosts) {
-> +		if (net && host->net != net)
-> +			continue;
-
-The only caller, lockd_up_net(), always passes a non-NULL net. Maybe
-the "net &&" test isn't needed here?
-
-
-> diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
-> index 55958e490ee4..68d10d0aa48f 100644
-> --- a/fs/lockd/lockd.h
-> +++ b/fs/lockd/lockd.h
-> @@ -93,6 +93,7 @@ struct nlm_host {
->  				h_server     : 1, /* server side, not client side */
->  				h_noresvport : 1,
->  				h_inuse      : 1;
-> +	bool			h_shutdown;
-
-
-Nit: the neighboring fields carry a short comment and h_shutdown does
-not. A few lines further down, the h_mutex comment still reads "mutex
-for pmap binding". After this patch, h_mutex also protects h_rpcclnt
-and h_shutdown for server hosts. Could h_shutdown get a comment, and
-could the h_mutex comment be updated to match? If h_shutdown stays in
-struct nlm_host, could it also sit next to h_mutex, which protects it?
-
-
-> diff --git a/fs/lockd/svc.c b/fs/lockd/svc.c
-> index 8e1b1735acaf..c467b61de03b 100644
-> --- a/fs/lockd/svc.c
-> +++ b/fs/lockd/svc.c
-> @@ -231,13 +231,17 @@ static int lockd_up_net(struct svc_serv *serv, struct net *net,
->  	if (error)
->  		goto err_bind;
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ static int fileattr_set_rmw_to_mask(struct file_kattr *fa,
+>  	if (fa->flags_valid) {
+> -		/*
+> -		 * Assume that if the filesystem supports masks it supports its
+> -		 * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_rw_mask.
+> -		 */
+> -		changed =3D fa->flags ^ old_ma->flags;
+> -		if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))
+> -			return -EOPNOTSUPP;
+> -
+> -		changed =3D flags_to_xflags(changed);
+> +		changed =3D flags_to_xflags(fa->flags ^ old_ma->flags);
+>  	} else { /* if (fa->fsx_valid) */
+> @@ static int fileattr_set_convert(struct file_kattr *fa,
+> -	if (old_ma->has_masks)
+> +	/*
+> +	 * A masked request names only flags with an FS_XFLAG_* counterpart.
+> +	 * FS_IOC_SETFLAGS changing any other flag (e.g. FS_DIRSYNC_FL) gets
+> +	 * the full request below, which the filesystem handled before masks.
+> +	 */
+> +	if (old_ma->has_masks &&
+> +	    !(fa->flags_valid && ((fa->flags ^ old_ma->flags) &
+> +				  ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))))
+>  		return fileattr_set_rmw_to_mask(fa, old_ma);
 >
-> +	nlm_reopen_hosts_net(net);
-> +
->  	error = make_socks(serv, net, cred);
->  	if (error < 0)
-> -		goto err_bind;
-> +		goto err_socks;
->  	set_grace_period(net);
->  	dprintk("%s: per-net data created; net=%x\n", __func__, net->ns.inum);
->  	return 0;
->
-> +err_socks:
-> +	nlm_shutdown_hosts_net(net);
->  err_bind:
+> With it, all six ocfs2 flags set and clear again, and nothing else in my
+> xfs, ocfs2 and overlayfs checks changes. The cost is in the contract: a
+> filesystem that sets has_masks must still accept a full, unmasked
+> request from FS_IOC_SETFLAGS. Every ->fileattr_set() does today, because
+> has_masks on set is new in this series, but the documentation in 5/5
+> would need to say so. The other way I can see is to keep the masked
+> request and pass the unmapped FS_*_FL changes beside it, which needs a
+> second mask. That seems like more API than the case needs, so I would go
+> with the fallback.
 
-nlm_shutdown_hosts_net() does much more than undo
-nlm_reopen_hosts_net(). It expires every server host in the net, frees
-their lock resources, runs a GC pass, and calls nlm_complain_hosts(),
-which logs "couldn't shutdown host module" if any host is still
-referenced. Is that full teardown wanted on a make_socks() failure?
+Hi, can you try with this diff and setting both get_only_masks and
+has_masks to true in ocfs2's code?
 
-With a flag in struct lockd_net, this error path would only need to
-set the flag again.
+(to set only get_only_masks and leave has_masks as false, we'd need to
+also add || fa->get_only_masks in the clamping of vfs_fileattr_get and
+mask population in fileattr_to_file_attr, which I think wouldn't be as
+clean)
 
+Thanks,
+koraynilay
 
---
-Chuck Lever
+(WIP, it will be cleaned up for v4)
+
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 2b3fe36bbab9..a6f6d59eb649 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -185,7 +185,7 @@ static int file_attr_to_fileattr(const struct file_attr=
+ *fattr,
+ 	if (fattr->fa_xflags & ~mask)
+ 		return -EINVAL;
+=20
+-	if (fa->has_masks) {
++	if (fa->use_masks && fa->has_masks) {
+ 		u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
+=20
+ 		if (rw_user_mask & ~FS_FILE_ATTR_XFLAGS_MASK)
+@@ -301,6 +301,7 @@ static int fileattr_set_rmw_to_mask(struct file_kattr *=
+fa,
+ 	fa->fsx_xflags =3D new_xflags;
+ 	fa->fsx_xflags_rw_mask =3D new_rw_mask;
+ 	fa->has_masks =3D true;
++	fa->use_masks =3D true;
+=20
+ 	fa->fsx_valid =3D true;
+ 	fa->flags_valid =3D false;
+@@ -374,6 +375,7 @@ static int fileattr_set_mask_to_rmw(struct file_kattr *=
+fa,
+ 	fa->fsx_xflags =3D new_xflags;
+ 	fa->fsx_xflags_rw_mask =3D 0;
+ 	fa->has_masks =3D false;
++	fa->use_masks =3D false;
+=20
+ 	fa->fsx_valid =3D true;
+ 	fa->flags_valid =3D false;
+@@ -389,15 +391,17 @@ static int fileattr_set_mask_to_rmw(struct file_kattr=
+ *fa,
+ static int fileattr_set_convert(struct file_kattr *fa,
+ 				const struct file_kattr *old_ma)
+ {
++	bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_masks;
++
+ 	if (fa->has_masks) {
+-		if (!old_ma->has_masks)
++		if (!fs_has_masks)
+ 			return fileattr_set_mask_to_rmw(fa, old_ma);
+=20
+ 		/* Both have masks, pass the request through. */
+ 		return 0;
+ 	}
+=20
+-	if (old_ma->has_masks)
++	if (fs_has_masks)
+ 		return fileattr_set_rmw_to_mask(fa, old_ma);
+=20
+ 	fa->fsx_xflags_rw_mask =3D 0;
+@@ -543,6 +547,16 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, st=
+ruct dentry *dentry,
+ 	if (!inode_owner_or_capable(idmap, inode))
+ 		return -EPERM;
+=20
++	if (fa->use_masks && !fa->has_masks)
++		return -EINVAL;
++
++	/* This comes from an older call or caller wanted VER0 RMW semantics */
++	if (!fa->use_masks)
++		fa->has_masks =3D false;
++
++	// also try this, it should be the same as above but less readable
++	//fa->has_masks =3D fa->use_masks;
++
+ 	if (fa->has_masks && !fa->fsx_xflags_rw_mask)
+ 		return -EINVAL;
+=20
+@@ -754,8 +768,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __u=
+ser *, filename,
+ 			return error;
+ 	}
+=20
+-	if (at_flags & AT_FILEATTR_MASKS)
++	if (at_flags & AT_FILEATTR_MASKS) {
+ 		fa.has_masks =3D true;
++		fa.use_masks =3D true;
++	}
+=20
+ 	error =3D file_attr_to_fileattr(&fattr, &fa);
+ 	if (error)
+diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+index ad77febe8c76..59353a5240f6 100644
+--- a/include/linux/fileattr.h
++++ b/include/linux/fileattr.h
+@@ -64,7 +64,15 @@ struct file_kattr {
+ 	/* selectors: */
+ 	bool	flags_valid:1;
+ 	bool	fsx_valid:1;
+-	bool	has_masks:1;
++	bool	has_masks:1;	/* struct has valid masks */
++	bool	use_masks:1;	/* equivalent to AT_FILEATTR_MASKS but for
++				   in-kernel calls (set, only in) */
++	bool	get_only_masks:1;/* Transitional. Filesystem doesn't actually
++				    support masks yet, but wants to support
++				    read-only / get-only xflags like
++				    MAYSHAREEXTENT or BTIME */
++				/* Transitional: filesystem doesn't support rw_mask for set,
++				   but supports ro_mask on get */
+ };
+=20
+ int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __use=
+r *ufa);
+
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3D6gAKCRDmj22qf5IG
+XFcCAP9tNj/OAlzvR7+E7QrqwEB45c1yJshEBDCPXlVa1iXwJQEAhl6Iv+OSiR/I
+T2IKz79rU+jp9fG3+TtIIcl1bd799wQ=
+=tVsP
+-----END PGP SIGNATURE-----
+
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d--
