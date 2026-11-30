@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034954;
-	b=Ax95VcsyqObQj7RkVkY92JfwJZkHf5JHqj75peM+rVDryHMmlllNoc6eleDGWaQQLdso
-	 ZDNmWdCTJhHtiUqK8WpJF6PKMcIfJ23qTacwHt36bY2RXeZXSiuqJIpHKHxG7Nt7gCTG9
-	 ksl46UpUJ+zp9da0q9K376xv6Gs8XVolm0KdfeNCi0wEDlFXCRGF4mDvr0sBbySznjFDC
-	 8sdZhKO3xXNQAlbZCAG4zjYkFsEw61RvoXyfRz9SOXih7kGQ1XI1q5BPlVouNYIvLU+d5
-	 kY1nmQY8+ZsEX9jy/RldTCGUEFhuPjIpLxuxL2WXVr2DouG2+8R8yNEzfpMH954nPbA==
+	t=1796035880;
+	b=VQbVtSG/j+qOaovNbPi1pgYsDFktZJhcyggPW6LR89Z82M1a2uAdgCEH4t4L2XGImD8W
+	 6UQbIQtJtdkUHZFablof6sj4FOVxOv7/0lUe4wYuzU9IdcAukVE3W7ykKnEvapvvQFZ3b
+	 Lf4ueQTmb6SDf6VyU1ev8BRf/xKYnVqYy3vioV7zdgvxUiKrdTSybnvhTUG4+ReYupYHN
+	 wFxlDxzKPjbtmYndUdHu5s1bmZR4q+nvzLJwS7N6eNOvbQWV7S3oTjURyRc29PIcqKTCf
+	 lKiernftbN9jObixj5waCHKXUjenL+84T5fjfxhrDwuAABU8ldJ58v9rDy6Tx3b7JUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034954;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=G8TNC1McseLQe3PfmADJPLEE0HTCfkjFbV9W50W1Ehg=;
-	b=isQCtHOtuWAAprKa0dFbPRfGX8eIoIUr8F6WGb8t4VUBsJnOylofyBqkdlEN8RlXymh1
-	 6JlF+bZ+ZxeKeb+xMdHvdzxYnGrjXumAMHzXJbflksJ1HPMSpWQ60W6bCcWlVU4f342BK
-	 J9dHP4wPdYKMSs7+HNsX0zvDeGuXHJg+zUDKbuvI+egQdtQs5TryxoorWl1DonjXO5MS5
-	 hryHg70hgAajtetlsGN9AzDYdgT3sHmNvZQ7YJtisumvOHs4kyhXLc3SjSvxMCEtKjTfI
-	 ZY8fDqeEiaOemCwmpmLKar6/3f6nqSKgKo/j3U/Vl9Euxr1LBAREoBWNZtRwHVPgYZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
+	b=ELldeVZb/i/Lsf3NUZTamPcTGa6UvMpldXU/ufyIIgLU7I1RJoYU+GHD45qPTiicz+Da
+	 mQRGIs3X1aZciSRmmW9ATj1J4G41i7MxgYzCxPJtxLXmF+3WPRIaL5RyK7li7XuK8FlQA
+	 2ilnEwAadltZeb2ejVMqSr0my1nE8el0IbFWaB1iHuzHjZkeIIxObz+ygU03gNboBz1H1
+	 +d8EJ/NcuFyi5Xdsw88+C/7dHVts8cW8W1ERDlqtkpcx3cUIpBRgpTEpiMWv3+c3al82h
+	 CfhQT7WeUdS8TUEwjPRRekPY5ljXSxXBgj6RY/8unnZ7ka0JMacvg7gRRlfIHuAO3Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="oL/gaQiq";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDzImZ+t;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F33606A31C;
-	Mon, 30 Nov 2026 10:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F33606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B59606A320
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 10:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B59606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oL/gaQiq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=G8
-	TNC1McseLQe3PfmADJPLEE0HTCfkjFbV9W50W1Ehg=; b=oL/gaQiqly3wHMYty3
-	tXoyEznofSwQoA4drAH5jEPgfEb+p88Jg5yfDydvVDIyNBPM2X+IeK0OraJYjDlH
-	8ommMfY2zzaXgbnMOhhQuYU4gsS6SCzawUFfI/IFZIMJl7mWP4qFNH7Lb8T4YdD/
-	mP/fmMnLR94ZTwIjYGzIDYfN4=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3Z6NwUQ1r_qIJLg--.52178S2;
-	Mon, 30 Nov 2026 18:35:29 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDzImZ+t
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so11271918a12.2
+        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 02:51:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796035878; x=1796640678; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
+        b=tDzImZ+ta63jyXYsi3NwasyokG3rovieHzf9tp7dI1DJCWR0YxzP23T8gq4i/flgxb
+         ruE2Uby5zMcinops6uVA43KUYY8rbcv9RUM5Qkj+09ylT8Iq/D4R47Bm3TAS6vmztJtI
+         L4PZUwpMAuaw21PT9qq8IHgTcXwcUYSSE0IDNibuYqmhCMDSX+RMInCBuqjOskq6KOcn
+         ym38vYuad/QxGPCKLG01Acx+JwHeVHZwRziad3xJhtJ3EuyVTWvJsA6KBE/SKGpaG4Eu
+         SDnJtGTATHHDPAC/gvt4zEA++Mw2AOQF5X4FEuK1u09l+V2A0yOxa0tiVYh4JCYsQsXa
+         iMeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035878; x=1796640678;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
+        b=O35/MekTFUkLi2C2Vkl6IcV4NMSX8kiGxgn/FSsHAUMKWL0Gt7Z+EOAQsgVkUMmEB7
+         5/6tvUe0G0ovs3l2jK4fXtvm13ET0W/ma+Ey2jKA0s0af8cl5IuJSInrjvTkPCXiAUYs
+         BRkmr3ufE0LabsHST3qKd48qE/UT8To7dMRMMEGYzYRjKixfJh8jxukmZiYD1n2dkZEr
+         C0Fpg+8k/Wjwtftj0W0XfSvacfezVj1LHNw+B2DyWlHsn/jJpacmVh48bmjYpyaH09KM
+         bY4dfH1ejpSNF3VaNlhJ9S3LeMRWNxnI7rOIZTmqkzqLdf1tHCG9Jr6Nwq//+1DmovP7
+         NSZw==
+X-Gm-Message-State: APuU4Z8y+qxa5qMOLwrreRO5DUVvKXq4Mw8Pj6SukLuDHtTrZZ9+ZQmG
+	E7dS1j8xzwtQ2Aq4NHH6Og8KJs6XWfAeMSFmcPmC5R0qVBvO9AoVeZpX
+X-Gm-Gg: AZFdTZe2f/ioOAGMTrhjrduLHPl8skB6/VohavEScpG50cMg/QK6qNS07T9C3bzQ8Xu
+	ItuWvF3h7PWPKuPAPdKI7pzewXYO3DeqKxIyQOJuoWAfeAXAoYYtF4vJ8vVkatiYEOr7b7bdQLc
+	QmynShRuAReh3UuSspJPXfhWlw1+0AIPYHbuY5RqcbdNfpHROn8vUkhKWMN9kKBUK0ffkli4xtl
+	cPB58KtrkYAZgsrGobcCEYI5gFwVlOELFxYAfld30EYpe5K0RIzlebYOeEKgXwpf6tH8UOsfe1J
+	DqUBLaLhvK1p/a7SVFvLUO6yGcLEWrElnLBvHqF/dObm5K4PFlkhDPcJvQrXD/135ye3E/4fgpp
+	vpNlS7TFYI0kNs4ygPa9TlCy9vmdx4IM3BHfzV+gy75+Mz5R3zjJfXA1f2Mc3Snng18j8a6vLY6
+	Y+BSjOV67SY9+kG4/H8R1Sl/BQgpT/MN7K/3EiJk80uasackSKLqnrWq87/8hvCZF+M65xOjprk
+	hYAP4eNZZrstiNxockC4CjxmGgKwfRyQ+enVGh5dDdQmAcbOJJFMzr4jsj7R6lVC4jiulKnRSHU
+	DKBgm7YGnl8TEEkXXaiF5/sE+fHOeZiblJ6GA57sjiyS7sa6jKk9hnwGFveJRLy2mOVpY9ECuY8
+	gdgI32Uk=
+X-Received: by 2002:a05:6402:d09:b0:6bb:6df:1fc1 with SMTP id 4fb4d7f45d1cf-6bb06df246emr13460122a12.24.1796035877532;
+        Mon, 30 Nov 2026 02:51:17 -0800 (PST)
+Received: from docker-desktop (host-145-14-240-255.wtvk.pl. [145.14.240.255])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb07844211sm7921852a12.6.2026.11.30.02.51.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:51:17 -0800 (PST)
+From: Marcin Krystianc <marcin.krystianc@gmail.com>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>
-Cc: Olga Kornievskaia <okorniev@redhat.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] lockd: serialize host->h_rpcclnt across rebind, bind, and shutdown
-Date: Mon, 30 Nov 2026 18:35:27 +0800
-Message-ID: <20261130103527.1384262-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org,
+	Marcin Krystianc <marcin.krystianc@gmail.com>
+Subject: [PATCH] SUNRPC: resend a request whose reply asked for a retry
+Date: Mon, 30 Nov 2026 10:50:45 +0000
+Message-ID: <20261130105045.1952667-1-marcin.krystianc@gmail.com>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -63,206 +99,108 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Z6NwUQ1r_qIJLg--.52178S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3WFWkKFyDAw15Ww4xZFWrZrb_yoWxCrW8pr
-	9akrZxKrnYgr4UW3y7tF45ZF4fCw1kCw47Ga1kGw1a9F4fJr4aq3WqkFyjvF1rAr1xGFnY
-	gF15Ka1rur1UJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBUDJUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hGO3msNUXGg4wAA3q
 
-lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
-the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
-and clears host->h_rpcclnt without holding host->h_mutex, racing with
-nlmsvc_grant_blocked():
-- nlm_rebind_host() reads host->h_rpcclnt without h_mutex and passes a
-  freed or cleared pointer to rpc_force_rebind().
-- nlm_async_call() -> nlm_bind_host() drops h_mutex before dereferencing
-  clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
-  shutdown to free clnt or nlm_bind_host() to recreate a client on a
-  shutting-down host.
+[BUG]
+xfstests generic/761 fails over NFSv4 with sec=krb5i. write() on an
+O_DIRECT file returns EACCES.
 
-Export rpc_hold_client(), mark hosts h_shutdown and detach h_rpcclnt
-under h_mutex in nlm_shutdown_hosts_net() before rpc_shutdown_client(),
-return a held rpc_clnt reference from nlm_bind_host() (failing if
-h_shutdown), serialize nlm_rebind_host() in nlmsvc_grant_blocked() with
-h_mutex, and release the reference in nlm_bind_host() callers.
+The test changes the write buffer from a second thread while the write
+is in flight. With krb5i the client computes the RPCSEC_GSS integrity
+checksum over the live pages, so some WRITEs reach the server with a
+checksum that does not match the data.
 
-Found by LLM-assisted static analysis; the original rebind/shutdown race
-was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
-and the fix was compile-tested on x86_64.
+The client is expected to send the request again. It does not.
 
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+[CAUSE]
+When rpc_decode_header() gets a reply it treats as possibly garbled,
+it decrements tk_garb_retry and returns -EAGAIN. call_decode() then
+calls xprt_conditional_disconnect() when the client has cl_discrtry
+set, and moves the task to call_encode().
+
+call_encode() encodes only when rpc_task_need_encode() says so. For a
+task that was already sent with RPC_TASK_NO_RETRANS_TIMEOUT set, as
+every NFSv4 task is, that requires xprt_request_need_retransmit(),
+i.e. a connection that has already dropped.
+
+The disconnect is only queued on xprtiod, so call_encode() can run
+before it. The task then skips the encode and the transmit, goes on
+to call_decode() with rq_reply_bytes_recvd still set, and decodes the
+same rejected reply again. Two more passes use up tk_garb_retry and
+the RPC fails without the request being sent a second time.
+
+Until commit cc204d01262a ("SUNRPC: Dequeue the request from the
+receive queue while we're re-encoding"), the -EAGAIN case of
+call_decode() cleared rq_reply_bytes_recvd itself. That commit moved
+the clearing into rpc_xdr_encode(), which this path does not reach
+because rpc_task_need_encode() returns false. Since then the rejected
+reply is neither cleared nor replaced.
+
+[FIX]
+I have considered the following ideas to solve the problem:
+
+- Copy the payload before computing the krb5i checksum
+  The checksum then always matches what is sent, so the server does
+  not reject the WRITE. generic/761 passed 5 of 5 runs with such a
+  copy. But it costs a copy of every krb5i payload.
+
+- Clear rq_reply_bytes_recvd in call_decode() again and wait for the
+  disconnect
+  The request would also have to be put back on the receive queue so
+  that the task sleeps. And without cl_discrtry there is no disconnect
+  to wake it.
+  Not tested.
+
+- Treat a received reply as a reason to retransmit
+  This is the solution utilized by this patch.
+
+  rpc_task_need_encode() now also returns true when
+  xprt_request_data_received() says a reply has been received.
+  call_encode() runs with a received reply when rpc_decode_header()
+  rejected that reply. rpc_xdr_encode() clears rq_reply_bytes_recvd,
+  so this only changes the paths that come back to call_encode() after
+  a reply was received. xprt_request_data_received() loses its static
+  qualifier so that clnt.c can call it.
+
+  The request is encoded again at once, which for krb5i computes a new
+  checksum. It is still sent only after the reconnect: the pending
+  close holds the transport send lock, and xprt_request_transmit()
+  refuses to send while XPRT_CLOSE_WAIT is set.
+
+Fixes: cc204d01262a ("SUNRPC: Dequeue the request from the receive queue while we're re-encoding")
+Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
 ---
- fs/lockd/clntlock.c |  9 +++++++--
- fs/lockd/clntproc.c | 11 ++++++++---
- fs/lockd/host.c     | 24 +++++++++++++++++++-----
- fs/lockd/lockd.h    |  1 +
- fs/lockd/svclock.c  |  2 ++
- net/sunrpc/clnt.c   |  1 +
- 6 files changed, 38 insertions(+), 10 deletions(-)
-
-diff --git a/fs/lockd/clntlock.c b/fs/lockd/clntlock.c
-index f797cc99f..fa0070772 100644
---- a/fs/lockd/clntlock.c
-+++ b/fs/lockd/clntlock.c
-@@ -58,8 +58,13 @@ struct nlm_host *nlmclnt_init(const struct nlmclnt_initdata *nlm_init)
- 				   nlm_init->net, nlm_init->cred);
- 	if (host == NULL)
- 		goto out_nohost;
--	if (host->h_rpcclnt == NULL && nlm_bind_host(host) == NULL)
--		goto out_nobind;
-+	if (!host->h_rpcclnt) {
-+		struct rpc_clnt *clnt = nlm_bind_host(host);
-+
-+		if (!clnt)
-+			goto out_nobind;
-+		rpc_release_client(clnt);
-+	}
- 
- 	host->h_nlmclnt_ops = nlm_init->nlmclnt_ops;
- 	return host;
-diff --git a/fs/lockd/clntproc.c b/fs/lockd/clntproc.c
-index f8018bfe9..dcc89f8ee 100644
---- a/fs/lockd/clntproc.c
-+++ b/fs/lockd/clntproc.c
-@@ -288,7 +288,9 @@ nlmclnt_call(const struct cred *cred, struct nlm_rqst *req, u32 proc)
- 		msg.rpc_proc = &clnt->cl_procinfo[proc];
- 
- 		/* Perform the RPC call. If an error occurs, try again */
--		if ((status = rpc_call_sync(clnt, &msg, 0)) < 0) {
-+		status = rpc_call_sync(clnt, &msg, 0);
-+		rpc_release_client(clnt);
-+		if (status < 0) {
- 			dprintk("lockd: rpc_call returned error %d\n", -status);
- 			switch (status) {
- 			case -EPROTONOSUPPORT:
-@@ -344,6 +346,7 @@ static struct rpc_task *__nlm_async_call(struct nlm_rqst *req, u32 proc, struct
- {
- 	struct nlm_host	*host = req->a_host;
- 	struct rpc_clnt	*clnt;
-+	struct rpc_task	*task;
- 	struct rpc_task_setup task_setup_data = {
- 		.rpc_message = msg,
- 		.callback_ops = tk_ops,
-@@ -361,8 +364,10 @@ static struct rpc_task *__nlm_async_call(struct nlm_rqst *req, u32 proc, struct
- 	msg->rpc_proc = &clnt->cl_procinfo[proc];
- 	task_setup_data.rpc_client = clnt;
- 
--        /* bootstrap and kick off the async RPC call */
--	return rpc_run_task(&task_setup_data);
-+	/* bootstrap and kick off the async RPC call */
-+	task = rpc_run_task(&task_setup_data);
-+	rpc_release_client(clnt);
-+	return task;
- out_err:
- 	tk_ops->rpc_release(req);
- 	return ERR_PTR(-ENOLCK);
-diff --git a/fs/lockd/host.c b/fs/lockd/host.c
-index d572cb275..aebeabb04 100644
---- a/fs/lockd/host.c
-+++ b/fs/lockd/host.c
-@@ -146,6 +146,7 @@ static struct nlm_host *nlm_alloc_host(struct nlm_lookup_host_info *ni,
- 	host->h_server     = ni->server;
- 	host->h_noresvport = ni->noresvport;
- 	host->h_inuse      = 0;
-+	host->h_shutdown   = false;
- 	init_waitqueue_head(&host->h_gracewait);
- 	init_rwsem(&host->h_rwsem);
- 	host->h_state      = 0;
-@@ -386,7 +387,7 @@ struct nlm_host *nlmsvc_lookup_host(const struct svc_rqst *rqstp,
- 
- 	chain = &nlm_server_hosts[nlm_hash_address(ni.sap)];
- 	hlist_for_each_entry(host, chain, h_hash) {
--		if (host->net != net)
-+		if (host->net != net || host->h_shutdown)
- 			continue;
- 		if (!rpc_cmp_addr(nlm_addr(host), ni.sap))
- 			continue;
-@@ -463,6 +464,11 @@ nlm_bind_host(struct nlm_host *host)
- 	/* Lock host handle */
- 	mutex_lock(&host->h_mutex);
- 
-+	if (host->h_shutdown) {
-+		clnt = NULL;
-+		goto out_unlock;
-+	}
-+
- 	/* If we've already created an RPC client, check whether
- 	 * RPC rebind is required
- 	 */
-@@ -513,6 +519,9 @@ nlm_bind_host(struct nlm_host *host)
- 		}
- 	}
- 
-+	if (clnt)
-+		rpc_hold_client(clnt);
-+out_unlock:
- 	mutex_unlock(&host->h_mutex);
- 	return clnt;
- }
-@@ -650,13 +659,18 @@ nlm_shutdown_hosts_net(struct net *net)
- 	dprintk("lockd: nuking all hosts in net %x...\n",
- 		net ? net->ns.inum : 0);
- 	for_each_host(host, chain, nlm_server_hosts) {
-+		struct rpc_clnt *clnt;
-+
- 		if (net && host->net != net)
- 			continue;
- 		host->h_expires = jiffies - 1;
--		if (host->h_rpcclnt) {
--			rpc_shutdown_client(host->h_rpcclnt);
--			host->h_rpcclnt = NULL;
--		}
-+		mutex_lock(&host->h_mutex);
-+		host->h_shutdown = true;
-+		clnt = host->h_rpcclnt;
-+		host->h_rpcclnt = NULL;
-+		mutex_unlock(&host->h_mutex);
-+		if (clnt)
-+			rpc_shutdown_client(clnt);
- 		nlmsvc_free_host_resources(host);
- 	}
- 
-diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
-index 14cc952fe..ca2e03570 100644
---- a/fs/lockd/lockd.h
-+++ b/fs/lockd/lockd.h
-@@ -93,6 +93,7 @@ struct nlm_host {
- 				h_server     : 1, /* server side, not client side */
- 				h_noresvport : 1,
- 				h_inuse      : 1;
-+	bool			h_shutdown;
- 	wait_queue_head_t	h_gracewait;	/* wait while reclaiming */
- 	struct rw_semaphore	h_rwsem;	/* Reboot recovery lock */
- 	u32			h_state;	/* pseudo-state counter */
-diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
-index 495eacb32..1daa82179 100644
---- a/fs/lockd/svclock.c
-+++ b/fs/lockd/svclock.c
-@@ -835,7 +835,9 @@ nlmsvc_grant_blocked(struct nlm_block *block)
- 	 * Just retry the grant callback, possibly refreshing the RPC
- 	 * binding */
- 	if (block->b_granted) {
-+		mutex_lock(&block->b_host->h_mutex);
- 		nlm_rebind_host(block->b_host);
-+		mutex_unlock(&block->b_host->h_mutex);
- 		goto callback;
- 	}
- 
+diff --git a/include/linux/sunrpc/xprt.h b/include/linux/sunrpc/xprt.h
+--- a/include/linux/sunrpc/xprt.h
++++ b/include/linux/sunrpc/xprt.h
+@@ -397,6 +397,7 @@ int			xprt_request_enqueue_receive(struc
+ void			xprt_request_wait_receive(struct rpc_task *task);
+ void			xprt_request_dequeue_xprt(struct rpc_task *task);
+ bool			xprt_request_need_retransmit(struct rpc_task *task);
++bool			xprt_request_data_received(struct rpc_task *task);
+ void			xprt_transmit(struct rpc_task *task);
+ void			xprt_end_transmit(struct rpc_task *task);
+ int			xprt_adjust_timeout(struct rpc_rqst *req);
 diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 6cedc824c..5e9f2d484 100644
 --- a/net/sunrpc/clnt.c
 +++ b/net/sunrpc/clnt.c
-@@ -1048,6 +1048,7 @@ void rpc_hold_client(struct rpc_clnt *clnt)
- {
- 	refcount_inc(&clnt->cl_count);
+@@ -2020,6 +2020,8 @@ rpc_task_need_encode(struct rpc_task *ta
+ 	return test_bit(RPC_TASK_NEED_XMIT, &task->tk_runstate) == 0 &&
+ 		(!(task->tk_flags & RPC_TASK_SENT) ||
+ 		 !(task->tk_flags & RPC_TASK_NO_RETRANS_TIMEOUT) ||
++		 /* the reply was rejected, resend */
++		 xprt_request_data_received(task) ||
+ 		 xprt_request_need_retransmit(task));
  }
-+EXPORT_SYMBOL_GPL(rpc_hold_client);
  
- /**
-  * rpc_release_client - release a reference on an rpc_clnt
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+diff --git a/net/sunrpc/xprt.c b/net/sunrpc/xprt.c
+--- a/net/sunrpc/xprt.c
++++ b/net/sunrpc/xprt.c
+@@ -1129,7 +1129,7 @@ static void xprt_wait_on_pinned_rqst(str
+ 	wait_var_event(&req->rq_pin, !xprt_is_pinned_rqst(req));
+ }
+ 
+-static bool
++bool
+ xprt_request_data_received(struct rpc_task *task)
+ {
+ 	return !test_bit(RPC_TASK_NEED_RECV, &task->tk_runstate) &&
