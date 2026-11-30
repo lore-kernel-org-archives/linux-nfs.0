@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013233;
-	b=aYT9B5PXhOlR05ZSdlzoxigHIc47NRY9yWsEXjikv0vS3fZ10t9w1ui3izAArpbdM2Xe
-	 /P2fzg3239QTmeCke9NYDHZm41zUazHIVeeB0aD/72bww4wQoOq3/RCWekbQ0qQdL6O6e
-	 sc/waHAM9iIZMoMn+RSnCHwCyFo8CgJlHDNkhhCfcMKeKsKMi3mtbcbbiynepRKg6MGTW
-	 Mvo8SCrLDMi7Z5CGTfAfvJOm9lwET/C1ULq3DPNr4s1Q1I0wi+ON2ygKjYjI5X8EjbBLa
-	 FTWUoV9PW9pHNCfX4ct+gbsA9LS0vFQyxnswGPN5P9tLoxTjtxu2esZQ2oZDExsabuw==
+	t=1796014218;
+	b=lI1rydL4advqeSAPkJ5kgUx7nXgEuOETMiLWL6SixiTeYNQGNmMW148gckHWER0LcDD4
+	 2weceVLWNniNBnC/yzkU8XelCbrVGBWgmASZhS/fnjavoyoy/bnOd5r48KNx0gTI9c/Ta
+	 nxF9dEpXzK+K6ntCWHZVHkMUVDuVUbe2fa1vL9xfrfgzAs1C2xupowMEygA6OtrUt4tdp
+	 fsLJoIsQnpkVl3TA8zzCW30+JV4K1aK2aXGGPNBn/MCPDmVlaxrzYtIWlXCXbLf1wivXz
+	 pBRHhOMLVwJ4uvBSz5uRdRvyaaRVytfcYXCP94P1x1I9NLC7BdK7WhWZuwFG+pVndxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013233;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=KvpC+IQ5sEQgZ7IdE1D6ETtpWCji5IriyhwGp+3AYRQ=;
-	b=cfH8oM3ho8CHZU6XFU+bRIyastlUouzrti0Z0gvxyPfDFjfxM/wnrgqdgTZFXQRDEkKp
-	 F5cCLtvRWc81gL015smsoIcs/ehcTWhz4nlzqM4/gpvD9vlYNgpMnGUdyIM+jPBGrUPyy
-	 R1txCzaw9yl3tsopVjW/bz+BWxFhMVs2RLLC3QG3GWukOOt3WQ8tA5TKfa+UD3uLWd4Jg
-	 Dkqd+LWF48HqxAiygIg+5NCtpvBc9urExpsyen+yVsG08JRWyFNcpPuqvLEfXty2n90n1
-	 QpnZzbhOqvrOyXHvByyyURYe3HpGM/PhulYWpgzSb/+WcBxVcOVckdDCK/MFQbmx8uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hP+ispfblD1yX2booe938fkazxGuFejfDyWQHd4CBME=;
+	b=QdBaV5vUkSJqTxXefTg9W+VHTC8Kbbutp7NE6FCMOx6j4taOvzuN7VXJE5eiHX+TaVhu
+	 lIjNK4CRSi7gUOARPEwfiUSHZ7tlSzQh3VdFKQDSp6PKu6QBEaXHR/ngXJt+a9szKNAiE
+	 BMBzHMco5EESZYydNlgCKWWmhV2ee1zc1E7mCr3vHku7HwUslH9bkUQetFH43nZrYVR3P
+	 d3coQ6+pSvsKeXFlc+onyJ+2dq+XuFiyCW+ikVhRVgrHBatHdCIATDXV9yuMls5cZq5lk
+	 qt22zm1HzaG9hNUe8JjxM68o0AfXPNmhFnzIWYI/sFr11feoHfdYx0ILcEsdInOrIgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iME4c+ea;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B242606A690
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 04:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B242606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4db3db8687fso12691869b6e.0
-        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 20:33:46 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFC1606A325
+	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 04:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAFC1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iME4c+ea
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b589050416so3451940c88.0
+        for <linux-nfs@vger.kernel.org>; Sun, 29 Nov 2026 20:50:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796014217; x=1796619017; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hP+ispfblD1yX2booe938fkazxGuFejfDyWQHd4CBME=;
+        b=iME4c+eayH1KVjUIZnDUTXr5MEiLM54onBTm0OLZq++H3T0lVK4oNkFHhaxedVqYeD
+         1YP48ssCcQZ3RbpUoJS1fL/ra0srnTu4pKZxDAnJB/XfpLBAZCzoPWLlv90a2PuzFPL5
+         M0E2sL228iLDxPEwkbArZfFrs+b3HaJulYXtQYh6uld6pLuLbS3ih3Vr2K59qZe/WJJv
+         60Isn05sTDBkimlwxwRcr2VmoSXJq6xC5OlkaqRSjwiz7pPvr1rLV4d3tyLO8VqlAjet
+         iMvf59kkMjp0MxHYoo6l0V5cXwplbsMGAZKEiECOb0eKAQjz5td8VVZH5jc6K0PUpgxY
+         cXCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013226; x=1796618026;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1796014217; x=1796619017;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KvpC+IQ5sEQgZ7IdE1D6ETtpWCji5IriyhwGp+3AYRQ=;
-        b=Sp1isF+gaa6iNSlVpgPvuWSK1kbNvxTvoI2Ne/lS/zqyQiJR8TGzHA+u7b6ZnbYEYz
-         QJmHroPansJJXc5JYvVHceS7hnVDaKNrjX+b4z5ZsId2WKnepZyehNc1PSguXk7bSmAQ
-         aJKXCApmdLx4l3slBqZf7nYujq+8BY3Dl+eBokvTaCQHrfsoQYOQ/aPV6+lH9Xmjv8if
-         ERuSCY6ShGGOPhWWy3h7cUZ7ef7B7novgIhoNJrdqB4ybq8cqN3Z7kdf9j/tD24knhPL
-         UN2piUuo46PpYyFmvAOtyRmkBRfUe0Xe68rR8KA1hHugFXTvCpDnfqkQdwNoN6opgG8u
-         pP0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEm5UOXBb7HSw6OQWwIT25zi3+1Bu4y+6X5/tXPi5VbzVVMXPnJ0s4JBPfl5HEdTqgewV+qkq9l9kM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87KTcm9/NF4PfFAslA+onmrwl+SSLDiO0tw96ViEXRv/wgcwhv
-	EIH3lswnI2spKyZu9UjtRAfaGQhqSuB7NPgFoU0ZccGMbQLero5+6LRFnrBiqzf22khf/kaa7sE
-	1xw18pymwgcgha3ThqaGGsnGOT0k3Qm7604fynJt5xw7cLhQmuRBc2Mb5lSQ=
+        bh=hP+ispfblD1yX2booe938fkazxGuFejfDyWQHd4CBME=;
+        b=OGvbRYf3DkMTNP8xw1PbWBEVsWsWp3qH9OYRVJI8A3X/346d4Bx4iEQmect6J8ANns
+         VqvVANlL9QLfK5gDu+oWkSFM36YAffMacqeZtnmACKmmgb8f/XP+qaPVamfPfAJ3d9Py
+         Ax+aL4jL206VB3/xTE5OVszHvKG5Ztq37M8ww03dE5viYCXmp1o7yEFMhVNKS1TCgQPj
+         8BtjOffjOHgexI8VeA7wwwCtQoxIP7wu1l9CE+XcTeGcol0eOzsQm6ktQ0QzR9oHpK2Z
+         3kasmAWkouG99U1xTiIOpwjVlxYutXkEKC7q0m/1gORgA6y85HprCDREnZU8Qzc0ex6j
+         sxJQ==
+X-Gm-Message-State: APuU4Z94ri+JV8kGBW4SjTVd3k0QJ4f8fYZjBrM9ujLSexgokvauzeUM
+	VZ34EVYdogB3tyIQWJoiBsRj1b5kjFQFn4bJQ96i9Q4HiqsYpNwwGZXENHYzyg==
+X-Gm-Gg: AZFdTZeO5FvM4wbH47P0YWM8z7y+DgyIC2M8vmH862fKY6+Ehc193pStpAMkcRv5+1Z
+	A0Ul6AF0WBahSUg0Pi93N0FBo4xWv7D6cgxD/mcpU5mUaZybCnIQ4J2Mzxs2N8NqDFIMxkA20yS
+	Y+QRlJ4bqIe3k+PA7dQtJ9X28AxbKnlxxKtuUXbT4epTJ94LXnoDtEiEknJK4d9zFVo47RibOnb
+	583F4QLlrBO850YRvAXCTDcAJvRdA/dYUUi1gOahBim7JTUw2e2125ZuZNSXqAf4pS2E233nECA
+	R7bDO6da9n/vSY1QjWKWBJ7LV3K/39yRRdkT6ropfUlIngtVx7XfMmF5gwCdiAcfMehTxlE/xaC
+	zbuaizlZ/C/hz4agxn3ivfAY3yZVTYGtsPBskos4k1Zq7wyfUeEorHf/DPYfnLaAjT2awjy2ogX
+	NOP7hTSircMd+9o/SHXEcACUnlj8VVy5eSe0lxQYcYNCjDCCkQzYyXhMJEVq5F77EDFAfB25mXQ
+	YJuCgMR7KMFqyRO85nobgJvFV41uxoUJlgupgwDIzLQSFoo+B9ue7CcR2RMEoaqtfcBr+UCQ7YQ
+	Kta//luCLnUkYzNh0UuVmlPPmTsLfDVcGO/WSbLocFYEj5A7vMchY0iZoSmfwu3ZrtcIsQVBh51
+	XP2Chr5pF+y2jYA==
+X-Received: by 2002:a05:693c:2181:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-3856fd57eb1mr32678822eec.22.1796014217017;
+        Sun, 29 Nov 2026 20:50:17 -0800 (PST)
+Received: from youngkk-vm.localdomain (67.216.200.102.16clouds.com. [67.216.200.102])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm55485359eec.17.2026.11.29.20.50.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:50:16 -0800 (PST)
+From: Cheng Yongkang <teel4res@gmail.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] NFS: defer access-cache entry and group_info free past RCU
+Date: Sun, 29 Nov 2026 20:50:09 -0800
+Message-Id: <20261130045009.3414328-1-teel4res@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <7efff03de5428b1f203e1d5d44aafcba547cfed9.camel@kernel.org>
+References: <20261026105230.1150218-1-teel4res@gmail.com> <7efff03de5428b1f203e1d5d44aafcba547cfed9.camel@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -58,48 +100,23 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6711:b0:4f5:4eb5:1cd3 with SMTP id
- 5614622812f47-57a0cdde540mr32889174b6e.61.1796013226168; Sun, 29 Nov 2026
- 20:33:46 -0800 (PST)
-Date: Sun, 29 Nov 2026 20:33:46 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0cfcaa.3ba11d86.1c9c77.0009.GAE@google.com>
-Subject: [syzbot] Monthly nfs report (Nov 2026)
-From: syzbot <syzbot+list1b67bcfb5b820fc8b60c@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello nfs maintainers/developers,
+On Sat, 2026-11-28 at 20:06 -0500, Trond Myklebust wrote:
+>> +	INIT_RCU_WORK(&entry->rcu_work, nfs_access_free_entry_work);
+>> +	queue_rcu_work(nfsiod_workqueue, &entry->rcu_work);
+>
+> Why is this a workqueue job and not just an RCU callback?
 
-This is a 31-day syzbot report for the nfs subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/nfs
+There is no need for one.  I assumed put_group_info() could not run
+from an RCU callback because groups_free() uses kvfree(), but kvfree()
+may be called in interrupt context: vfree() hands the area to
+vfree_atomic() there.  put_cred_rcu() already drops a group_info
+reference from an RCU callback.
 
-During the period, 1 new issues were detected and 0 were fixed.
-In total, 13 issues are still open and 24 have already been fixed.
-There are also 12 low-priority issues.
+I'll send a v3 that frees the entry with call_rcu() and leaves struct
+nfs_access_entry unchanged.
 
-Some of the still happening issues:
-
-Ref Crashes Repro Title
-<1> 8       Yes   KASAN: slab-out-of-bounds Read in nfsd
-                  https://syzkaller.appspot.com/bug?extid=561b859d032c8bf2fb53
-<2> 128     No    INFO: task hung in nfsd_nl_unlock_filesystem_doit
-                  https://syzkaller.appspot.com/bug?extid=0093d3ab8d8eb2fdde82
-<3> 4       Yes   WARNING in svc_destroy
-                  https://syzkaller.appspot.com/bug?extid=8cbdf9aa6c281a4e6bbe
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
-
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
-
-You may send multiple commands in a single email message.
+Thanks,
+Cheng
