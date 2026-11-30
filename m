@@ -1,83 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047830;
-	b=gpr16Ra3vK+NQ13xrH2UGbmkzXGamR5pms7b21wsJowPwuptL6NWI9sxxDszx71KAApS
-	 86FZ4HCAVdYgdB+qmztROYaNQpPXMGO2yDYz+BkShkMBqA/VM88KpX1E651hkZJ1IIl+Q
-	 jpzPPTG1a8Wo4XZ7FUPn8yA0T3FYrgr+UyNW9uQNMmb05HpRfrF6S5KMsEgU5Lar9thxU
-	 9NtWoga4oRnwYriqYxOP4hAq82opwGLDkk1FGSUpT438BDOEyxSLFYje2wAkupydlEcbm
-	 4299FUFbob5hvl984+sGaEBMdMBv7WJpi4agE5YahADdNNa6J2ZGok99QVWW8fFuLLg==
+	t=1796048810;
+	b=f7tXziAm7Fyu86hqZLmZhkRYJgQ7Y6DafaJN71URWirIoEJ/ZhKYutf0aqKTNHMGEuuG
+	 Q7crpgZ7VqIlksN7ztcMqDbTvTDAkIg55psx11SWjYNKH+X90iWpQsBmKgtb2ez5DdwpO
+	 GBkYvwZmi52RTDry0YtSZj2cPpjivekNvLEHIFIPIOvHSfwywpIcX4RNH/o1bZNtJgGkA
+	 1K3otdPl2o5oDIWxAQmpPvcV/OyCYbg7mEBDVWVI1uzhCq0aOB3eCKRoA0SgUCG1tLX91
+	 aXw+Z8zLJT669ukNncrvfM8R4qn9sPSScZWfIcfVedJNeph9bneBVJx8+5rKcjy2fng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
-	b=AvE06SXKozfcIVjdG3GVuTFZmxGRUC1ifFD93Oan8y8l4Zt4U/Y7fKe4w3Iw+vU01y+e
-	 2/6RXfiYThKz/DJq705VSX9je/xDT6VXvhMRyHp+1gLR4bO3VY/HNYy+lIBy5DJ6URzHL
-	 3aareEbtjl/0opMZ/dnLS8TvbkpddB0D7GrAB9w+9Hivy2Ul1eFtH81AjBuPz0EkMj+us
-	 5UEK/Soc5VoS1qlDrslxQsWvbVVO2dplSBrWzsIlsFkaAkCQcgmxiiiK5a6gMOf+9zMXo
-	 ykP+QttK2HhmpKQuGLIuAVcP54Nl7ZScQL+lzMAplVf0kmCyLg6Dxq+E9HyhCj5+1Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048810;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
+	b=Ix/AhQPCTd/xHy2wQrkD1zHjm9qmx2fsMJfLMne776fzfBX1vxXfOGIDbSACo6Jjl3g9
+	 yH/6oGG92KQ2TbQ/uv166LLYTIwrN5qc0SOyqKgAK4NNgBxuLzfHQmPJMqlNmL2jqbQ+/
+	 bDtfMd3leHvZxL6EFhao39N3n2ftd9n2i+VBGsm4aHWDXEJKOx+bzKitLyerb70DYPbzv
+	 7cLxXyKVL57kWZPhubHls8HhIQihpEe3fieHGLrKWnxve0uqIfUxkJzh5sHBGtKgXKYIn
+	 db7Qoo9bvOqUsYEqnrUFObQXJSqgXYrDLY4E/TCNcFvySFkGShtqbRtHSOH0120vL2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayuPNHVi;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF6C606A680
-	for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 14:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF6C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D166606A33B;
+	Mon, 30 Nov 2026 14:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayuPNHVi
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so85804435e9.3
-        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 06:10:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047828; x=1796652628; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
-        b=ayuPNHViY77iGy+bbqG8xD/QsnQPEsdaYUb1FIu3tcK0uBNubSgW8mPLY0qQ6sPVle
-         jIwKsTq21T7uOsrt2D3tYqt+082tfelFVhA/eeEtb5PK4YhO/MZXpNXPdxMrFGzL2jze
-         OtrK1V366SY96wlcMfBwFNzcV0+rkk2AM3ThPpmAgSKlLMelqFiG6ETvcdjuIPUA4NEH
-         jQCwZgbGPRC6/YoOHtkatELJY+PMReFw6Y75TLDjgLvzRLZcb5DmtLV6t2eV4b6mQy73
-         CC+39lXUYgm/WSpojlBDDZd7+XZCafrWvlsyRH2W59jumwG978Rj6q7TAIdZFjz2ri2K
-         2b/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047828; x=1796652628;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
-        b=KDOAluYUcqGpvvxExiaf/FB2TZN1+GzyGt3OrXvjLmbWsGiQg5BCHy5zCrgQO3Hl3w
-         QQBA0whj0fzuqW1Eg4xw2AxoR9rCvqu3a/BSOgm9/8zr7iI8e65v8cek5SYQBVNaQNDt
-         E9wF/CcnVXS6LY81Q0sEes0kTxiwh8N59ipZ1W8PDqo6uEtY78/Vq/HsbvCYpULtqSaO
-         6Qs4X6MzUhbi2zlnqvOOFBIPPWiVdc6dxCBBMNuLd8KgWeW/ID51bgOvfzRIxaqTavav
-         ap0smkhMUJE8UgavX9rTiYZGHXvpFB//0xyHF/f4L8aPXnP24Q98rUm9g1W9U+9wQDAC
-         239Q==
-X-Forwarded-Encrypted: i=1; AL+hErHoKdF020tdKhD08SfNCeYK3w329OlSh5tVm75D0bMVllUjKXDB8jxARDSoyuKyaN2DvHL64vTSNKo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8T6B9lxIKzwfg5Yiuteo7Nzbgf/OcviFHod0imH1UQldZ7vg65
-	dGzNV4VpQ91KUSUXaJrYBH6YUpVpci5yfusRwozFd4r/H4HZJlsfQPad
-X-Gm-Gg: AZFdTZdSlCJLEiTVwVK6Yuv1Xqj+H2hb5bUjDfXhQ44554WefefK6oqqoKB/AcnmbCd
-	CQ3kGw0syuUN4dAZglAKxD5vWAtmNQy6hZTiuceyd0RUzv00LPAeoSyn90qUEqwumlJvc/cvsDp
-	9SjUK3h8NPgDSUEq1+TOJK8+cOyDMln9POADTg4a90kwMysFAWV/NtEl9Ri8SEC944OpVb1aYVQ
-	oIlBSOfxpG764imbk7+SBc6asX5PGcyua1XnhHiqDBfb8tgVoyqL/8hsFnIksGKOgAsUPY//rfj
-	uQI6yJwZKcYQfvJO/jNH9x8F41xRMjNduRsir7r0Dy85wNMELDyC6/2BgjrnmdeUGA9WMxyrT+a
-	mIyxQDncY9LevRAeh4BnP5Ha7p2PA+/o9K8AdRdEbwzS7oyCdFPC/xXo6qbAL1JGS4qC18dqgPF
-	R2Kk1xJoehr7PnN3zOselLARsrmsl3enbgOX7Xv1ZRblkhvvRYxaFQKhvbTehArpr9eYYcqY7Rv
-	THbrjX64NjEkBls6q/2XarVTY51oektRO5J4+CjzrR2qmdaG7NxXD17s5KxkpIrODEmCwymQjec
-	Ieop48Xh/KnvPhRDq3LM8OZQnQ==
-X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr640811685e9.12.1796047827717;
-        Mon, 30 Nov 2026 06:10:27 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm64856455f8f.42.2026.11.30.06.10.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 06:10:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A611F00935;
+	Mon, 30 Nov 2026 14:26:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048809;
+	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Suyn8M4x8mlxWuVijo8W5VCkQLlFSjQ7NHsdrMLRlhCQUkwiHuQVTvQvqbJigte6F
+	 kZvFJ2jXL83T5bv6Stot0hZ3tRc2dmGepJvpcLtyNj9scF+Co46LICZoUcURrGro/0
+	 goWAG3A/uJxYyjkV+olmRNVxka4G35mor0dKHWmJmy0FMZHO/g5H8DeqWvBDItPW62
+	 DD3dYMUMUVMr9Um+u79w+hIPQzShLrO9NP1NmDJgw67n2jmti1e/Q5lsSyP8Th5n7Y
+	 7bRpfb90U96YgUaaYWBx+byJhf1BccxUOKADXKNuXpYYfBQkME3FxNmLiqWkhx/teF
+	 VjDWaRub6wEdg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 97E66F4006A;
+	Mon, 30 Nov 2026 09:26:48 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 09:26:48 -0500
+X-ME-Sender: <xms:qIcNa39l3hMFNwXC8Dg8CPiFKMtfM1B4XDW4miMbL2wpbfARkC786g>
+    <xme:qIcNa-gkhNNrU3-9AMG_pr9Ic7cO1lfO-IsoDmJzmH0ewmuJLugMKGHMCptFGqRf-
+    jrDl-lizgU0BeF01YhhSt6ut0PoC6HXVo2a4qSFczZDcO6Jb2Lk-TQ>
+X-ME-Proxy-Cause: dmFkZTGxT7kkqYthLkLkqCOlN8nGgseUKUVIRunAzneeDtHavffvYvcpHfX+Af9HOjfA0G
+    BC9u9UJxfIesG14fholFCQ2tN2aqu8wfIRqPspXkJTCbaydDM0uRNknm+GeUMhqzZ7K5C7
+    +oSRkEHJ/B7aR+LmE8NYIZU2H2PMGi+HrhKh9M9Ll2zUMKPcsBYC4sL6yAqiUMXRf+ybBc
+    A8DwPXDU/w3yhXKL8OL8xEDM8bdI5io84LEr01KgaBHDyOrnK239NQH4lcPy45qiiG2C0m
+    drqc/vY/LH1mx8/MnyG0RWCN0vltuzIb28svo5deqmZny9muARAPFzDpk93apcnmPJ27dh
+    ywdrIIyCO+BfRMKyr2H+ceOn85jr0MEdrM7qL4G5PXpV/oWfDs3TeaOM9eTOlcezaArFB+
+    TKPVwprCP6QUZUkbLfgS9JwtXzFEmnusKR5PNBv9AOuxgHXBVfob4f8MWE4ljaqCNZkWgY
+    LJpHSalK98lak0hCWihZ+HJi8Rwghrdjr/hVYIvPC+RQ32nrUFvez5dwhAkvq0lg2T23Wj
+    c5kwL+cXDuLFJLPUdv7OEXkUdjmeI3Gv1ZK4YOYXoOhvIr2KxL8wjgdZk4Alflug+027XB
+    nmmFm5e7eaOMTETMGxzTTZaHC9XlHB6y1A2qOp5PzUQyzrA9hkDy4HFa+pvg
+X-ME-Proxy: <xmx:qIcNa5fgW1HimZOk_gbkVOmV_pqyULzE0jV-47MS7BPtZzp80NKbwA>
+    <xmx:qIcNazNI0g1-L8NIYZuMd_ERgGfuzN5XpDwDqCMBq7Q5WdiLJvDCQw>
+    <xmx:qIcNa0vgLRtmSxirTENIgT6DY66t7CNGY7ii9IjMTi0TdY2XvM6zUA>
+    <xmx:qIcNa0DC48szFU5eCiSC7oTl90gABWnFbC31eBus-8ZHomzog2n9Sg>
+    <xmx:qIcNazYKnYoYtkXK1UzL8FxNA9pQp0Z6ofPc8DmtMZt1mzIbj2PJgQlA>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6E220780070; Mon, 30 Nov 2026 09:26:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,111 +76,67 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 15:10:22 +0100
-Message-Id: <DN8LTF94TLFK.1NGER7L964334@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
- Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
- "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
- <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
- <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Andrey Albershteyn" <aalbersh@redhat.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-6-koray.fra@gmail.com>
- <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-In-Reply-To: <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+MIME-Version: 1.0
+X-ThreadId: AfM44J6VQxTB
+Date: Mon, 30 Nov 2026 09:26:27 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Tim Menninger" <tmenninger@everpuredata.com>,
+ "Anna Schumaker" <anna@kernel.org>, "Trond Myklebust" <trondmy@kernel.org>
+Cc: ebadger@everpuredata.com, jcurley@everpuredata.com,
+ linux-nfs@vger.kernel.org, slingappa@everpuredata.com, stable@vger.kernel.org
+Message-Id: <9e2b9534-cac0-4d3e-9e86-fb1be03d2ce8@app.fastmail.com>
+In-Reply-To: <20261123190823.1680365-1-tmenninger@everpuredata.com>
+References: <20261123190823.1680365-1-tmenninger@everpuredata.com>
+Subject: Re: [PATCH v2] xprtrdma: Retire the connection generation when a connect
+ attempt fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
---40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Mon Nov 30, 2026 at 2:33 PM CET, Andrey Albershteyn wrote:
-> On 2026-11-29 03:42:33, koraynilay wrote:
->> Add documentation for the fileattr API.
->>=20
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  Documentation/filesystems/fileattr.rst | 530 +++++++++++++++++++++++++
->>  Documentation/filesystems/index.rst    |   1 +
->>  Documentation/filesystems/vfs.rst      |  19 +-
->>  include/uapi/linux/fs.h                |  28 +-
->>  4 files changed, 568 insertions(+), 10 deletions(-)
->>  create mode 100644 Documentation/filesystems/fileattr.rst
->>=20
->> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/file=
-systems/fileattr.rst
->> new file mode 100644
->> index 000000000000..9e3515dc4517
->> --- /dev/null
->> +++ b/Documentation/filesystems/fileattr.rst
->> @@ -0,0 +1,530 @@
->> +.. SPDX-License-Identifier: GPL-2.0
->> +
->> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> +Fileattr API
->> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> +
->> +Overview
->> +=3D=3D=3D=3D=3D=3D=3D=3D
->> +
->> +The fileattr API provides a modern way (instead of the older
->> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query an=
-d modify inode
->> +flags (like immutable and append-only).
+
+On Mon, Nov 23, 2026, at 2:08 PM, Tim Menninger wrote:
+> When a connect attempt fails, xprt_rdma_connect_worker() wakes the tasks
+> waiting on the transport with the connect error. For errors such as
+> -ECONNREFUSED, call_connect_status() can then call
+> xprt_conditional_disconnect() with the task's rq_connect_cookie, which
+> was copied from xprt->connect_cookie when the task started waiting for
+> the connection.
 >
-> Note, there're man-pages for file_getattr()/file_setattr() merged
-> for a next release [1] and [2]. The `struct file_attr` man page is
-> already merged in 6.20 [3].
+> The failure path tears down the endpoint through
+> rpcrdma_xprt_disconnect() without advancing connect_cookie, so that
+> cookie still matches and the conditional disconnect requests an
+> autoclose. If another task has already started the next connect attempt,
+> that attempt holds XPRT_LOCKED and the close request sets XPRT_CLOSE_WAIT.
+> When the attempt succeeds and releases the lock, the pending autoclose
+> tears down the newly established connection.
+>
+> This was observed on 7.4-rc3 after restarting the NFS service on a pNFS
+> data server reached over RDMA. Connect attempts made while the server
+> was not yet listening were rejected, and the first connections that then
+> succeeded were closed within a millisecond of being established.
+>
+> Advance connect_cookie once per connect attempt, whether it succeeds or
+> fails, before waking its waiters, so that their conditional disconnects
+> no longer match.
+>
+> Also wake pending tasks before releasing the connect lock. Otherwise, a
+> task can capture the updated cookie and join the pending queue for the
+> next attempt before the previous attempt's error is delivered.
+>
+> Fixes: f99fa50880f5 ("SUNRPC/xprtrdma: Fix reconnection locking")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Chuck Lever <cel@kernel.org>
+> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+> ---
+> Changes in v2:
+> - Advance connect_cookie in one place, just after
+>   xprt_clear_connecting(), for every connect attempt (Chuck)
+> - Add a comment explaining why pending tasks are woken before the
+>   connect lock is released (Chuck)
+> - Update the commit message to match
 
-Ah yes thanks, I was indeed modifying those files to add the masks.
-(But I'll probably finish those after having the actual code and doc
-finished)
+Reviewed-by: Chuck Lever <cel@kernel.org>
 
-> I think it worth referencing these and maybe focus this doc more on
-> internals?
 
-Yes, I'll update the doc to reference these.
-Should I keep the doc with only stuff that isn't/won't be in the
-manpages or have *some* things duplicated?
-
-Thanks,
-koraynilay
-
-> 1: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
-=3Df73700438c6cdbe80a28619dbc3f41708e339247
-> 2: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
-=3De5a0a8c70331002298f070920e18ee0ffbcdad32
-> 3: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
-=3D8afa46e2ada9331c44d91026f1214b8ad4c1cfaf
-
---40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw2DzgAKCRDmj22qf5IG
-XPkKAQCcjdasfVEIB4YKnWlcoM315VQODERaJHEjPQkkB8ZEnQD/XtOjeyiq/+XB
-6HfbsLKfJybMfcGcOb0wAQEWdqTx+QE=
-=98qi
------END PGP SIGNATURE-----
-
---40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34--
+-- 
+Chuck Lever
