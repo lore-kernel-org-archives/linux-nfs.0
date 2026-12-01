@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796134740;
-	b=vrMJWZKc6/1oviuXxrX/n2ek+E15Pt2hZP1pPAeaG32tQnm8TRvDEqslDSt1l5s8bNle
-	 AtYxoI5HKDbWqhy6w8FNN0ui823vorXq/ib71GARiIH0LKIpNOVcROzoL3RAgA1Zy0koh
-	 KWQkKuForx4CSPc8RCRSfG4Arycdtlg1JM+iORhA/sjNaH2uUEMf5AbDNCwSf1D1o5saJ
-	 FKSBRfqkSMtUyyPa4rlPvhhsDeTz+hnT9aL1K4SYW8M1SrW9YNFa+UU2vKHq6pGztjEZu
-	 6o6c1bywHQqRGhUqPn3v/qu9S7DkUz+8pyPYHyEHI+5QJUjALWeSrvRkr2o47KJz67g==
+	t=1796134741;
+	b=XrHX//4VJUWK59KAraJNZJIU/7v9YxNalZ6r4SGF+F0Z3oRLRNy8rJeZzdUgupXZfZL/
+	 ZPXYqjlPPM6gbUYbp/+gLss1TanuH8aoFEvpeZgRU+NGNDuqx1SQOvtuwxWiTXFw6AMm2
+	 HYQTzhHpwtuMCG9e+V2lw/f8Lcs4SVajGQjKEFvaonuHCmQVuQqkWr4rHo1u2MppZYiEH
+	 n5x0PGiFDkw5+qP4vN9IuMQhE4c/ZgH9pJI5PVQDPtrrhdxf8fpsvDP+oRjzqPwBtFSuJ
+	 FPwedNJxCePLNR10aAUqWWhisPOgrLuNIC42F6Yxa27Bkr9hMtgfPx7EeF98ghfDdpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134741;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=msYZUDn6Q0+3Os2nRmbz1ES53+etbLja0OQxdFiBny0=;
-	b=0NRqzCHnC9bzCYJjnChYfwKwsA+51O8cwr5+sP1sZbO80LqUetvdzljKMoUcs6uTiGBR
-	 kd5jd9jEs6puIJtzuSCM0jq7mrIEzUwlM+CdcEkBBWLbCnKbkJit5HB1Ay8m7TytgQrUU
-	 6XO0FuxzY1coS7+MtzIHpJ1UAxQ1Wy2hgsqBeZ+Z6jJVIJexRWOSY2L8oV6VLL95I3WCl
-	 8066lzV2hul+C/TfsuW5WeuygfGBV6VPHcjRuhlo8vB1MpyJFR1HJHvVYSFavwfU04Xj3
-	 xJJwyJ+GlzrkJc3/B46hqQK2AbC0qYOjUeOK5OIZWxcNGOGEP9KrEgcZFN8NtXcTMlQ==
+	bh=ao5MStPg+wrujzXFFSsOKq7rcYedDs7Qc1clc0oChlc=;
+	b=Yf1xnO+0xyjIns5uPU7p+aLdCgQ/qBfAfhYkrxFHB2tVz6pXXvcfLfST7iaJzDTTFpNx
+	 W6opKC02vVkGYu2PI+TuRtYfjAS1gljfOGMsiEWvwlzY3z2z/F855qtGTAOqcsQk3adQr
+	 qMF82yM8JhS3ysow0ESxDdgzy+8tQ3yufu15z7VcHruejekzmvpQxwdEdgV668hFEkQFL
+	 IZu5csvbDFVyXBwV+3XZJuLZ8l2F5EVuA0BI4mmf3hou3Y/wF1Zrm5EaoeY5WbaUk2aYP
+	 qGlCt3eieLfMlg87I/BLMLillvxUSnsazl80+xZaaUr4x1yvgJ+U3tzVwCOiJscVz5A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWuLy70S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0tlgXGP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCD9606A325
-	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E974606A322
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWuLy70S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0tlgXGP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796134739;
-	b=0WMk/jKMicVEjNAmX4m6r3ycwIc2Ak+dQX6E2fUpTmc84yLYOuzjMxoE2TW9TtzsJat/
-	 zOhxtZt3lb8Z5BYtCVjjke+azovfVQT8mgnhDrrNgsOzr9tvqJnhfHkhsIvRSlkSXjb5H
-	 3akqJKhip3UsdERSckDLMLqH+0F/QL+BpirvgAeTAz4EX31fDX+7lZGsNTc8erYX6zD84
-	 jO0BU5dgSroDxJTjSmL5kOsJPH3iZHyl4n6jYRiFo3bbnkUDMfmw3I+UhsXzxyG/DoQrW
-	 VHhltRrgto9dl/lR++EwIKtE09AOuBCWnRnKGEhEgu9rQJs2jBsUQYa50/XM+X+14sQ==
+	t=1796134740;
+	b=ARnJQK4AU6fmKbVevMehQqfEuWFlc1dVohr0VralFoiJ1JJBesFr5Ck13K5HQZtAU1jd
+	 QcFGSpqreq77C0ZZsdU2TtIkZEfpmgHmmE3kJwKm5lMgoa5klh+kKHfIQkZLXrXQAHVSj
+	 S9ZBT11TJE5sGYDgOvQ5L34P00F+OOtS4yj+kkKnSxrnrLJYDG7v9lWWKSsmvOEpHIkvS
+	 s4pss6K79wn/ta1N6sdE7/n0xq1d9fVaHZNBsgNdaBPJUybYV/m7kfB7GkmdLg7M2fL9W
+	 8EwIS7g1PpGQDf/D1pDwVMKxEzhS6t1tKHDCkOkSly0dL+3I1fV4BexiRrV6RnG+O0Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796134739;
+	c=relaxed/relaxed; t=1796134740;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=msYZUDn6Q0+3Os2nRmbz1ES53+etbLja0OQxdFiBny0=;
-	b=eBS40+lk+/h5j/MdqpbbYUsIoSyWkbtOXWowHsabCTdJOwmridf0HGkpJLaktlfqg8YH
-	 r3+ISRyqRhBmfI9h9CJvrd4aockfQJTM04EAcL4JI3JMnoskMbDud3XQfVRImk0fjBjfF
-	 Y0pMJx84CPBL/8YkSMTudc2sl9IjV56IP/jNir1e75caqkGAVLBq2YhtQ8idOiyakEuIE
-	 AARqddXbzWZUgzLHYEMPw4r/HOJL4mL4jciiY15ghuwX/PjxDq/QJHPtjhUmeeH6KD9fd
-	 I1UqVcPfED28MEltWD01bM/518tTx+yFitZQo3y7MdH1qWsi1IiyyYaCnTON1As3A0Q==
+	bh=ao5MStPg+wrujzXFFSsOKq7rcYedDs7Qc1clc0oChlc=;
+	b=xYDpSmqGwGaDdcND9fUFAlSm2fTNsHT14j37atuqKBsyaYH6sYgEXDREjalSgN1MubG0
+	 xOmXHOmoFSlgddI8RvW+hnob5oYoatx5uZ6j50jGCCH1f3Ksm52+9kEUnCr02686ZNGaK
+	 6vmdjWcqCfSJyzBkjwHWcFvrce/yWoE64K7lfQMEmhGZHla4gGb3npOnqs+oHZVGmUq2P
+	 4hETOCZzJrh/3ZTeBaWMaMuYbMHZ5oPPETh2CVAIXjwbl9XpFlco54Nt1QEy21es0sdVd
+	 UGKgs+3DnP8iXPeDxet2nlEpovLv3FnIW32dX/glKt7h8YCU++ndcIb0y3CKFJq6s2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04DD91F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 740D91F0089A;
 	Tue,  1 Dec 2026 14:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134739;
-	bh=msYZUDn6Q0+3Os2nRmbz1ES53+etbLja0OQxdFiBny0=;
+	s=k20260515; t=1796134740;
+	bh=ao5MStPg+wrujzXFFSsOKq7rcYedDs7Qc1clc0oChlc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hWuLy70ST34o3uPJxqAs4zsl0H2Mo7v+t7QtTWnYQs1lWhP5rCjAaKcyVcJHCNfZk
-	 FrVvRZMK2pKCHscFIVgGTRPXy3Qo2H7mWELx6Vy0qMWCvPYDw/gWJPZY/7T+URnnI7
-	 COdDRJKUUpk7GGnwSpBdsWr14s1Gioe1krYvy9PwWGAJtAstX3kNesT0mKSGYfzrnM
-	 BBWm+WNyz3O7q+n5fALbnU5gA3SsKotrnai+G210TXhDu8E9QvOzPiv41bNo6X79lm
-	 3LnmKuIBPnkSQJJwDblrRvizld53YyhJPaUcYv3ffBO6gtKh6ZUuDZd4sCYXIzsJon
-	 vYut7OOPTgcJA==
+	b=O0tlgXGP1G5X/gEB8bfg2mjBJx+jEF8JzxvUxxuZLxUpaGF/DEa5yoctQUZ5Xq7Kk
+	 VnMG66GPUFPlej0KepupOmqpCoxonLzKN4g0MAyApqm7R4UlwlWxSKgqDbrwLaCt+N
+	 alfTikymKKgyTPmR3N4BwIF8CcoaCqc6RHCKTIaBIrm734nA0Tpt3EuBl6mGlTDhlO
+	 ZfCXdGsY9BHNpo9yUjopKGCYApmFc8kKDAxOdDc8YNFj3zbLk4eoQ3XoMpAEScA5Ql
+	 NclT7S+DSZqTv8zC61E3kPg4/mZi052HDN9F0YTDSjs27RiGQS4zlaRqUD3X4vXAY/
+	 PGd8evNejHfog==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7EFFE4EDDB;
+	by lkml.kernel.org (Postfix) with ESMTP id EB13F4EE2D;
 	Tue,  1 Dec 2026 14:18:48 +0000 (UTC)
 From: Christoph Engelbert via B4 Relay <devnull+me.noctarius.com@kernel.org>
-Date: Tue, 01 Dec 2026 15:18:35 +0100
-Subject: [PATCH 1/4] NFSv4.1: encode loca_reclaim in LAYOUTCOMMIT
+Date: Tue, 01 Dec 2026 15:18:38 +0100
+Subject: [PATCH 4/4] pnfs/blocklayout: reclaim uncommitted extents after a
+ server restart
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-1-d2b7dff70c94@noctarius.com>
+Message-Id: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-4-d2b7dff70c94@noctarius.com>
 References: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-0-d2b7dff70c94@noctarius.com>
 In-Reply-To: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-0-d2b7dff70c94@noctarius.com>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
@@ -92,21 +93,21 @@ Cc: linux-nfs@vger.kernel.org,
  Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
  Christoph Engelbert <me@noctarius.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2869; i=me@noctarius.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12228; i=me@noctarius.com;
  h=from:subject:message-id;
- bh=Reuxf4sQDMEK6YHebHPMX2JM+s7YT06G6a0B7V8g6KE=;
- b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrDtdCEfLxu+2QYj6lLLEXqfZpfGA6rUugY2mjz
- u07kYpK4LGJAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaw7XQhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgzn3wA/8Cm0Si+SNcZlXMpXyA+UxvxI71lLvt+r
- 7FK41d0CTbP9y/aTEjG88Z8x2TvwBhFygcZwG5/N4S+nYMwIZ/pS1rq9F1jLd58YAkB41FHQ8Km
- j+lOW0Ev4Z1VxrONhA6Z4r/0ovifx5lb3te8bX+EE7RMnBHW9EFuTTVCakb942qsT1nZfxX2jW0
- Ye4A7Pr+1eJ7JH/fNZYXysOA10DJp5tnrbWlxiP3JGc6IDrlXJj5rRWoQWgoWSpX+mhOjbLmOys
- Y7SNGP8T7m2g88rP0MPcb3UDkm9H2Ib1HfUGsvP2HN38/2ppYIua89EUjHCrxpfFokxnfZrTtzy
- X5quCTHnR8hzWHKSNyqvYqUz4Sb5D16LDE7l3lQ/IxDiT1YUPmsm/oQpLcp9EJupPRfAmWxmaO+
- Ki33bKkft9M+8uJQlouFimM01d5CPZjYiOHfDe9NhDUe28DYxm0oh1/qz2IAC4kRW+rU9wd1hI5
- FLRqd8HHP5gIXO2EgDew4Cm7uBoWoA2pSv1L1aIKlGUHbuzqj83pmZHH8ylUAy3QYzDOuZsEMl6
- on7Cy0dCNvVbWq7gJMnB+Og0rWzhI7Wm4kHaUMyexqX8fDkX91Yok4Zg4pFNgkRSRQVo/k/xJY9
- 1U5HNF+7uuSRCljUUX0QkY/Zea1/GMZzEXj6j6xgekS6cZWwj38I=
+ bh=RDgRskEO/64LFh/AGAsO6zW/a+s8/yD6I+LK8Fu9gE8=;
+ b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrDtdG5NGwSshgK+/0QhJZ8qrR7DQqCJoM9Udni
+ Y4dhkV1hcuJAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaw7XRhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgzm/hBAAh3vCHgQyNKyzgMm/WAwCUmFmCeG3YP7
+ uXmRj9WgO0nYMELjmpOQgBkACA0ERVxMtoA4Ogk6K266QRmWaAHH/pIT58umI4wdP9aa79lcelv
+ 1tcDMwC5IiaThrcLvlf1cmCWGrPymYQA5f1Mo8pZU21R5mCFi+sPqTFrGlo2bkY16TYtXW81wB4
+ ClPCRmZxILUyBqpobDdnBwC4k30e0SA0kmU0/wzwFCzKrPuK0036rw85jq91jYaZGdbpZ9MRyKt
+ b4OvBD3OmLkvuCxOB2tCNEgwMXG1t7ciQWLV09GRWELaPB2vZBpq/uLCuL6L9txPACkcOET9Yjw
+ lK9U9fzKSI9l2MRW/DPWN8naWnmh7gQzNV5qdJqHf35B4+F+UvEA2bx9rwIQv9V2qxPXSmlYhsD
+ +AHbMpl2FAAzRW5Kp5MJAIeoFbWtFpQRLgr2uqCPBLvVZCNDyz+kpwHVw0mWSOmtliTuWS3O75m
+ xAwcd/ZsG0tQ0gdXSiJ7Qw2jUoUz6xTt+1X9MVUQcZKhvLcyXp0UgyK3HeX4XdA4wks+m/dKr1w
+ jRkSgihsJ/SALjJwen6KkJ9/OblwOD5K0h+HO243mqNyya80miUQubl2tqtOyFbEqT5MuCvRBRi
+ HmkoKs7jAEPvxnESvZho0nn0V4OkiomId4AdENHvF0mIaqs8cwhA=
 X-Developer-Key: i=me@noctarius.com; a=openpgp;
  fpr=BBAF0847D9D88173B6B9818B585B9C1348DD8339
 X-Endpoint-Received: by B4 Relay for me@noctarius.com/default with
@@ -117,79 +118,325 @@ Content-Transfer-Encoding: 7bit
 
 From: Christoph Engelbert <me@noctarius.com>
 
-LAYOUTCOMMIT carries a reclaim flag for committing, during a server's
-grace period, a layout that was granted before the server restarted
-(RFC 8881, section 18.42.3). The client has always encoded it as
-false.
+Implement prepare_layoutcommit_reclaim for the block and SCSI layouts.
+It encodes the extents written and not yet committed, as an ordinary
+commit does, and also those still tagged EXTENT_COMMITTING: a commit
+sent before the restart has not been acknowledged by the restarted
+server either, and may be waiting for the recovery the reclaim runs in.
+A successful reclaim marks both kinds committed, so that commit finds
+nothing left to mark when it completes.
 
-Add a reclaim field to the arguments, encode it, and send a reclaiming
-LAYOUTCOMMIT on a privileged slot, since it is sent by the state
-manager while recovery is in progress. Its completion leaves the status
-alone instead of ignoring or retrying errors, so that the state manager
-can tell a refused reclaim from one that has to be sent again.
+A failed reclaim puts its extents back without recording a writeback
+error. The state manager sends the reclaim again after an error that
+leaves the server unasked, and records the error itself when the server
+refuses it. Reporting every failure, as ext_tree_mark_committed() does
+for an ordinary commit, would fail fsync() and close() for data that
+the next pass of recovery commits.
 
-Nothing sets the field yet.
+The new size is the end of every write the server has not
+acknowledged. bl_lwb cannot give it, since a commit takes it when it is
+sent, so keep the end of those writes in bl_lwb_pending as well, and
+forget it once a commit succeeds with nothing left uncommitted.
 
 Signed-off-by: Christoph Engelbert <me@noctarius.com>
 ---
- fs/nfs/nfs4proc.c       | 10 +++++++++-
- fs/nfs/nfs4xdr.c        |  2 +-
- include/linux/nfs_xdr.h |  1 +
- 3 files changed, 11 insertions(+), 2 deletions(-)
+ fs/nfs/blocklayout/blocklayout.c |   8 +++
+ fs/nfs/blocklayout/blocklayout.h |   8 +++
+ fs/nfs/blocklayout/extent_tree.c | 118 ++++++++++++++++++++++++++++++---------
+ 3 files changed, 108 insertions(+), 26 deletions(-)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 13f4e2570b73..bea74c922655 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -10078,6 +10078,13 @@ nfs4_layoutcommit_done(struct rpc_task *task, void *calldata)
- 	if (!nfs41_sequence_done(task, &data->res.seq_res))
- 		return;
+diff --git a/fs/nfs/blocklayout/blocklayout.c b/fs/nfs/blocklayout/blocklayout.c
+index 86039e04d4fc..f90e2ac950d9 100644
+--- a/fs/nfs/blocklayout/blocklayout.c
++++ b/fs/nfs/blocklayout/blocklayout.c
+@@ -779,6 +779,12 @@ bl_prepare_layoutcommit(struct nfs4_layoutcommit_args *arg)
+ 	return ext_tree_prepare_commit(arg);
+ }
  
-+	/*
-+	 * A reclaim is sent by the state manager during recovery, which
-+	 * decides what its outcome means for the data it covers.
-+	 */
-+	if (data->args.reclaim)
-+		return;
++static int
++bl_prepare_layoutcommit_reclaim(struct nfs4_layoutcommit_args *arg)
++{
++	return ext_tree_prepare_commit_reclaim(arg);
++}
 +
- 	switch (task->tk_status) { /* Just ignore these failures */
- 	case -NFS4ERR_DELEG_REVOKED: /* layout was recalled */
- 	case -NFS4ERR_BADIOMODE:     /* no IOMODE_RW layout for range */
-@@ -10180,7 +10187,8 @@ nfs4_proc_layoutcommit(struct nfs4_layoutcommit_data *data, bool sync)
- 		task_setup_data.workqueue = nfsiod_workqueue;
- 	}
- 	nfs4_init_sequence(NFS_SERVER(data->args.inode)->nfs_client,
--			   &data->args.seq_args, &data->res.seq_res, 1, 0);
-+			   &data->args.seq_args, &data->res.seq_res, 1,
-+			   data->args.reclaim);
- 	task = rpc_run_task(&task_setup_data);
- 	if (IS_ERR(task))
- 		return PTR_ERR(task);
-diff --git a/fs/nfs/nfs4xdr.c b/fs/nfs/nfs4xdr.c
-index c0971af20154..d4fa5c5e8207 100644
---- a/fs/nfs/nfs4xdr.c
-+++ b/fs/nfs/nfs4xdr.c
-@@ -2097,7 +2097,7 @@ encode_layoutcommit(struct xdr_stream *xdr,
- 	/* Only whole file layouts */
- 	p = xdr_encode_hyper(p, 0); /* offset */
- 	p = xdr_encode_hyper(p, args->lastbytewritten + 1);	/* length */
--	*p = cpu_to_be32(0); /* reclaim */
-+	*p = cpu_to_be32(args->reclaim);
- 	encode_nfs4_stateid(xdr, &args->stateid);
- 	if (args->lastbytewritten != U64_MAX) {
- 		p = reserve_space(xdr, 20);
-diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
-index c0e29b4dfa62..0b98ca4d6ef6 100644
---- a/include/linux/nfs_xdr.h
-+++ b/include/linux/nfs_xdr.h
-@@ -315,6 +315,7 @@ struct nfs4_layoutcommit_args {
- 	struct page *layoutupdate_page;
- 	struct page **layoutupdate_pages;
- 	__be32 *start_p;
-+	bool reclaim;
+ static void
+ bl_cleanup_layoutcommit(struct nfs4_layoutcommit_data *lcdata)
+ {
+@@ -978,6 +984,7 @@ static struct pnfs_layoutdriver_type blocklayout_type = {
+ 	.free_lseg			= bl_free_lseg,
+ 	.return_range			= bl_return_range,
+ 	.prepare_layoutcommit		= bl_prepare_layoutcommit,
++	.prepare_layoutcommit_reclaim	= bl_prepare_layoutcommit_reclaim,
+ 	.cleanup_layoutcommit		= bl_cleanup_layoutcommit,
+ 	.set_layoutdriver		= bl_set_layoutdriver,
+ 	.alloc_deviceid_node		= bl_alloc_deviceid_node,
+@@ -1044,6 +1051,7 @@ static struct pnfs_layoutdriver_type scsilayout_type = {
+ 	.free_lseg			= bl_free_lseg,
+ 	.return_range			= bl_return_range,
+ 	.prepare_layoutcommit		= bl_prepare_layoutcommit,
++	.prepare_layoutcommit_reclaim	= bl_prepare_layoutcommit_reclaim,
+ 	.cleanup_layoutcommit		= bl_cleanup_layoutcommit,
+ 	.set_layoutdriver		= bl_set_layoutdriver,
+ 	.alloc_deviceid_node		= bl_alloc_deviceid_node,
+diff --git a/fs/nfs/blocklayout/blocklayout.h b/fs/nfs/blocklayout/blocklayout.h
+index 8a0b4e0d7cd3..fd82b4f700aa 100644
+--- a/fs/nfs/blocklayout/blocklayout.h
++++ b/fs/nfs/blocklayout/blocklayout.h
+@@ -147,6 +147,13 @@ struct pnfs_block_layout {
+ 	spinlock_t		bl_ext_lock;   /* Protects list manipulation */
+ 	bool			bl_scsi_layout;
+ 	u64			bl_lwb;
++	/*
++	 * The end of the writes the server has not acknowledged yet: bl_lwb
++	 * is handed to a LAYOUTCOMMIT when it is sent, this only once one
++	 * succeeds with nothing left uncommitted. A reclaim after a server
++	 * restart sends it as the new size.
++	 */
++	u64			bl_lwb_pending;
  };
  
- struct nfs4_layoutcommit_res {
+ static inline struct pnfs_block_layout *
+@@ -188,6 +195,7 @@ int ext_tree_mark_written(struct pnfs_block_layout *bl, sector_t start,
+ bool ext_tree_lookup(struct pnfs_block_layout *bl, sector_t isect,
+ 		struct pnfs_block_extent *ret, bool rw);
+ int ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg);
++int ext_tree_prepare_commit_reclaim(struct nfs4_layoutcommit_args *arg);
+ void ext_tree_mark_committed(struct nfs4_layoutcommit_args *arg, int status);
+ 
+ /* rpc_pipefs.c */
+diff --git a/fs/nfs/blocklayout/extent_tree.c b/fs/nfs/blocklayout/extent_tree.c
+index aa657be6cf98..88f3b1df1154 100644
+--- a/fs/nfs/blocklayout/extent_tree.c
++++ b/fs/nfs/blocklayout/extent_tree.c
+@@ -500,6 +500,8 @@ ext_tree_mark_written(struct pnfs_block_layout *bl, sector_t start,
+ out:
+ 	if (bl->bl_lwb < lwb)
+ 		bl->bl_lwb = lwb;
++	if (bl->bl_lwb_pending < lwb)
++		bl->bl_lwb_pending = lwb;
+ 	spin_unlock(&bl->bl_ext_lock);
+ 
+ 	__ext_put_deviceids(&tmp);
+@@ -529,6 +531,29 @@ static void ext_tree_free_commitdata(struct nfs4_layoutcommit_args *arg,
+ 	}
+ }
+ 
++/*
++ * Whether a commit carries the extent: one written and not yet committed,
++ * and for a reclaim after a server restart also one whose commit was in
++ * flight, which the restarted server has not acknowledged either.
++ */
++static bool ext_tree_uncommitted(struct pnfs_block_extent *be, bool reclaim)
++{
++	if (be->be_state != PNFS_BLOCK_INVALID_DATA)
++		return false;
++	return be->be_tag == EXTENT_WRITTEN ||
++	       (reclaim && be->be_tag == EXTENT_COMMITTING);
++}
++
++/* The last byte a commit reports as written. Caller holds bl_ext_lock. */
++static u64 ext_tree_lastbyte(struct pnfs_block_layout *bl, bool reclaim)
++{
++	u64 lwb = reclaim ? bl->bl_lwb_pending : bl->bl_lwb;
++
++	if (!reclaim)
++		bl->bl_lwb = 0;
++	return lwb ? lwb - 1 : U64_MAX;
++}
++
+ static __be32 *encode_block_extent(struct pnfs_block_extent *be, __be32 *p)
+ {
+ 	p = xdr_encode_opaque_fixed(p, be->be_device->deviceid.data,
+@@ -553,6 +578,7 @@ static __be32 *encode_scsi_range(struct pnfs_block_extent *be, __be32 *p)
+  * @buffer_size: size of the output buffer
+  * @count: output pointer to the number of encoded extents
+  * @lastbyte: output pointer to the last written byte
++ * @reclaim: encode for a reclaim after a server restart
+  *
+  * Return values:
+  *   %0: Success, all required extents encoded, outputs are valid
+@@ -560,14 +586,14 @@ static __be32 *encode_scsi_range(struct pnfs_block_extent *be, __be32 *p)
+  */
+ static int
+ ext_tree_try_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+-		size_t buffer_size, size_t *count, __u64 *lastbyte)
++		size_t buffer_size, size_t *count, __u64 *lastbyte,
++		bool reclaim)
+ {
+ 	struct pnfs_block_extent *be;
+ 
+ 	spin_lock(&bl->bl_ext_lock);
+ 	for (be = ext_tree_first(&bl->bl_ext_rw); be; be = ext_tree_next(be)) {
+-		if (be->be_state != PNFS_BLOCK_INVALID_DATA ||
+-		    be->be_tag != EXTENT_WRITTEN)
++		if (!ext_tree_uncommitted(be, reclaim))
+ 			continue;
+ 
+ 		(*count)++;
+@@ -577,8 +603,7 @@ ext_tree_try_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+ 		}
+ 	}
+ 	for (be = ext_tree_first(&bl->bl_ext_rw); be; be = ext_tree_next(be)) {
+-		if (be->be_state != PNFS_BLOCK_INVALID_DATA ||
+-		    be->be_tag != EXTENT_WRITTEN)
++		if (!ext_tree_uncommitted(be, reclaim))
+ 			continue;
+ 
+ 		if (bl->bl_scsi_layout)
+@@ -587,8 +612,7 @@ ext_tree_try_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+ 			p = encode_block_extent(be, p);
+ 		be->be_tag = EXTENT_COMMITTING;
+ 	}
+-	*lastbyte = (bl->bl_lwb != 0) ? bl->bl_lwb - 1 : U64_MAX;
+-	bl->bl_lwb = 0;
++	*lastbyte = ext_tree_lastbyte(bl, reclaim);
+ 	spin_unlock(&bl->bl_ext_lock);
+ 
+ 	return 0;
+@@ -601,6 +625,7 @@ ext_tree_try_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+  * @buffer_size: size of the output buffer
+  * @count: output pointer to the number of encoded extents
+  * @lastbyte: output pointer to the last written byte
++ * @reclaim: encode for a reclaim after a server restart
+  *
+  * Return values:
+  *   %0: Success, all required extents encoded, outputs are valid
+@@ -608,15 +633,15 @@ ext_tree_try_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+  */
+ static int
+ ext_tree_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+-		size_t buffer_size, size_t *count, __u64 *lastbyte)
++		size_t buffer_size, size_t *count, __u64 *lastbyte,
++		bool reclaim)
+ {
+ 	struct pnfs_block_extent *be, *be_prev;
+ 	int ret = 0;
+ 
+ 	spin_lock(&bl->bl_ext_lock);
+ 	for (be = ext_tree_first(&bl->bl_ext_rw); be; be = ext_tree_next(be)) {
+-		if (be->be_state != PNFS_BLOCK_INVALID_DATA ||
+-		    be->be_tag != EXTENT_WRITTEN)
++		if (!ext_tree_uncommitted(be, reclaim))
+ 			continue;
+ 
+ 		(*count)++;
+@@ -634,8 +659,7 @@ ext_tree_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+ 		be_prev = be;
+ 	}
+ 	if (!ret) {
+-		*lastbyte = (bl->bl_lwb != 0) ? bl->bl_lwb - 1 : U64_MAX;
+-		bl->bl_lwb = 0;
++		*lastbyte = ext_tree_lastbyte(bl, reclaim);
+ 	} else {
+ 		*lastbyte = be_prev->be_f_offset + be_prev->be_length;
+ 		*lastbyte <<= SECTOR_SHIFT;
+@@ -646,17 +670,8 @@ ext_tree_encode_commit(struct pnfs_block_layout *bl, __be32 *p,
+ 	return ret;
+ }
+ 
+-/**
+- * ext_tree_prepare_commit - encode extents that need to be committed
+- * @arg: layout commit data
+- *
+- * Return values:
+- *   %0: Success, all required extents are encoded
+- *   %-ENOSPC: Some extents are encoded, but not all, due to RPC size limit
+- *   %-ENOMEM: Out of memory, extents not encoded
+- */
+-int
+-ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg)
++static int
++__ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg, bool reclaim)
+ {
+ 	struct pnfs_block_layout *bl = BLK_LO2EXT(NFS_I(arg->inode)->layout);
+ 	size_t count = 0, buffer_size = PAGE_SIZE;
+@@ -670,7 +685,11 @@ ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg)
+ 	arg->layoutupdate_pages = &arg->layoutupdate_page;
+ 
+ 	ret = ext_tree_try_encode_commit(bl, start_p + 1, buffer_size,
+-			&count, &arg->lastbytewritten);
++			&count, &arg->lastbytewritten, reclaim);
++	if (reclaim && !ret && !count) {
++		ext_tree_free_commitdata(arg, buffer_size);
++		return -ENODATA;
++	}
+ 	if (unlikely(ret)) {
+ 		ext_tree_free_commitdata(arg, buffer_size);
+ 
+@@ -691,7 +710,7 @@ ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg)
+ 		}
+ 
+ 		ret = ext_tree_encode_commit(bl, start_p + 1, buffer_size,
+-				&count, &arg->lastbytewritten);
++				&count, &arg->lastbytewritten, reclaim);
+ 	}
+ 
+ 	*start_p = cpu_to_be32(count);
+@@ -715,6 +734,42 @@ ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg)
+ 	return ret;
+ }
+ 
++/**
++ * ext_tree_prepare_commit - encode extents that need to be committed
++ * @arg: layout commit data
++ *
++ * Return values:
++ *   %0: Success, all required extents are encoded
++ *   %-ENOSPC: Some extents are encoded, but not all, due to RPC size limit
++ *   %-ENOMEM: Out of memory, extents not encoded
++ */
++int
++ext_tree_prepare_commit(struct nfs4_layoutcommit_args *arg)
++{
++	return __ext_tree_prepare_commit(arg, false);
++}
++
++/**
++ * ext_tree_prepare_commit_reclaim - encode extents for a reclaim
++ * @arg: layout commit data
++ *
++ * As ext_tree_prepare_commit(), for a LAYOUTCOMMIT with loca_reclaim set
++ * after a server restart. It also encodes the extents of a commit that was
++ * in flight, and reports the end of every write the server has not
++ * acknowledged as the last byte written.
++ *
++ * Return values:
++ *   %0: Success, all required extents are encoded
++ *   %-ENODATA: Nothing to reclaim, nothing encoded
++ *   %-ENOSPC: Some extents are encoded, but not all, due to RPC size limit
++ *   %-ENOMEM: Out of memory, extents not encoded
++ */
++int
++ext_tree_prepare_commit_reclaim(struct nfs4_layoutcommit_args *arg)
++{
++	return __ext_tree_prepare_commit(arg, true);
++}
++
+ void
+ ext_tree_mark_committed(struct nfs4_layoutcommit_args *arg, int status)
+ {
+@@ -750,9 +805,20 @@ ext_tree_mark_committed(struct nfs4_layoutcommit_args *arg, int status)
+ 		be = ext_try_to_merge_left(root, be);
+ 		be = ext_try_to_merge_right(root, be);
+ 	}
++	if (!status) {
++		for (be = ext_tree_first(root); be; be = ext_tree_next(be))
++			if (ext_tree_uncommitted(be, true))
++				break;
++		if (!be)
++			bl->bl_lwb_pending = 0;
++	}
+ 	spin_unlock(&bl->bl_ext_lock);
+ 
+-	if (uncommitted) {
++	/*
++	 * A failed reclaim is sent again by the state manager, which records
++	 * the error itself when the server refuses it.
++	 */
++	if (uncommitted && !arg->reclaim) {
+ 		filemap_set_wb_err(arg->inode->i_mapping, -EIO);
+ 		errseq_set(&arg->inode->i_sb->s_wb_err, -EIO);
+ 	}
 
 -- 
 Git-157)
