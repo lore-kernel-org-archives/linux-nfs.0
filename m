@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163728;
-	b=rS5+BIQGQGSIpcCqyGdJrYG36NVkPCTQXf1JQpkDY8AOFfLQo7rocCAO2S3fi19/X1fp
-	 yKGlHSZbwKILurt75llG1RANLVNiqXW63/JJWLQR9P8drhGspb9pDYdAxK2j87rgqmIzf
-	 MJv0Z9pdGhLucSpMsczQ9LEeE2IYKao8No7zVVCSPW4t+R5y2wniRj+esTIm79BU3rt1w
-	 nZOB20A1RWUaeAh5MI9uTjY3kPT/dgWpF99VsMAJHa9j2ZL1NhkQcLulZ+q9Od2nL6d01
-	 tpBZliD9gIAGbXItXp0FGPbXV/BAKlaq7RmHPLpM24+nAHRjLqBsNkOPtMkQGC6I7LA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163728;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
-	b=ziPzu1kF6qyqIVcHxf/u/v/I7Dkt+bjTOlqU4DbdG6JolVH9bw+zmm5Gg5aQVgoTxUcu
-	 wtFn9GHCdrF23fFjRwcUYAV7Pri0j5OuMyTtZRY+xX8jxzpdzBECpgYSXMVt4P+OdSgTL
-	 5ppp3cf8G7YPHsEOI0WnOY4n6+RYAxGlMRcLdd1qQMt+YZI3/u7YhWrSo2Qps/bJrlw/E
-	 eeFKpoFoCR9qwINN9fLOJ7MxFBQw6b6Cmy1P4jPkGzDzb4rtNUkWP+KFejR8FBzENNvUS
-	 nGRR853our4fa1J8W3JzKC9p7eMbUbS7c54zQL61kyG8uwqjUtG+FUAyxFaR7VwrvzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796164713;
+	b=X5NIaFe6tF9dzeZPK85ztL7kddK0uyunQvj3jFe1kFEw9nzghaVPVXj4dlt8fbZsF6x9
+	 HEW/b3QQ0cRs9mTpJ8R5GAOkeKuRHStagK8myIIXQicRLa4/N4+Y3HtGD7dSzqRW1qBuL
+	 QeQFw57x1K2yfFIyO3Gxotm8Q0DpR8Vx4A9CUNpqPKwQo6fMDp166ldhAx/NZokyFm6JO
+	 WE8oB3AGaVajXUjLmZlgVRvEUK2hjemjueaWr94SkYYti1tyWerqT6WcHYO6HkHbDlBVu
+	 cNh9Lb4KSylMZxXnAVUIHGyzVO+sAqVSgidrXkUzmj6sQUCkFtaudM2Y+Cd11FWBRsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yts1S/0BnVXEE4BMtWxtjtlmZOow/2xj0u9ypbGkBhQ=;
+	b=WJ70Ly1pq5uGW/HvczfwsxWHhDdKALq5UPtnf9fetR/ipoJs5EvcW52i8z5imA30gaMw
+	 /XeqMHc/syi1Irx4them7aVZ5i1EfizckgSELjcVE/tAILpqlriwozxXMim4eoSLlFHr0
+	 FR5AuTmkiumlVCyG5UCBqZSGFts5JqEXkzSr+MTrCLyWp5FvECkVM9mA0Z+KVxfepXsVb
+	 Hy4gSY3/BeylVbGY6SkD6Pi3V/dr6XLv++riAGgH0Vbdf6zysMQLSHdMK4fDJ2ny0sEjS
+	 EjO+TV8OYmg0psmF9kr8tIg+TlNOwx3ANcakK2V2R9dEwf3y5dcxPB7wXeNAu5zSiRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+1T6Dgu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B21606A31A;
-	Tue,  1 Dec 2026 22:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2117606A31A
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 22:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2117606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61381F00897;
-	Tue,  1 Dec 2026 22:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163728;
-	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ohGJX6vDpSlDhOT/Oup0MksviSdqS1lKfD08y1OSt44V/x83xvs+w99jqF7I/JrVD
-	 9CXeIqGOICmc0t3pKy21goFVBcbMLGx4xvmjl2Qdkg6P17SvXMNf7mFZpq/Dqn1IL1
-	 pA5V7hfokJ6LpCQYdzIgH52ViK3G6/DzD1zK7aHypeKi+BqpnoNcjk8D1oya88F7oR
-	 TdmbLzl3XltkxtiJmivvqXx+Rtp4eCAcbALqtoTxrvTqd531/TYzdOw3uixwUAIEJc
-	 MG/fPDiENzHHEP9+ntoYl7IGMyc8ARTCgAXnBL07MRX1y8iDasBoe+pLcv4A1hhx02
-	 WryqidaxZO+jg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id EB3A0F40068;
-	Tue,  1 Dec 2026 17:22:06 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 17:22:06 -0500
-X-ME-Sender: <xms:jkgPa-QHUmlgol_Rdkppik-NRqkof0j4YsgH3lHwkVLDJ2mYedJCEA>
-    <xme:jkgPa-kHw2S5x64M6X33-XUKvhhZl4Bw99Oj03jXhW1EychZGaJp3R7lFXqVX7LSB
-    brzoqzumg4xKZjqfpFeMK1Q1vXJ5ESwgq2fVsLz9k2TEYWWWxgbjg7Y>
-X-ME-Proxy-Cause: dmFkZTE9I+tVAjppTNqtbhsAvDf4sZ7mZ2kxH1pTjncU1OVZqkEBqySSwMPGk5ILZyaYw6
-    RVlbbhCt+srbiok9PDcLibSuXGkubtGymQcMzP1NWoVHcanuyPt0vPg8talqYYSU8n09Ev
-    z8MNGyLhVKEf2M7W/PfJfsUoGx57S3pm+fzo6PhpphoeSe00mjVkUHa+RPFv0Wu8jX1xrQ
-    UhAaLGQLlwEU7uXLw7MiqPv5KbGZtlPpbZj+MRvD6o8pzWf8UQvKFfI5SWhCnIQDx5+Cmb
-    088QdNQlxRLLuIlQZQ/XyBcGmYi5xhrzXX+0xh/y9Htxq8iJ8R5rAINqa3DtKhYUjn1knH
-    gFNFcgOVKWpvKVF9JX50urFqu0dHInhFRj/N7/URO/VCjdIX9MX8TfNBcmLX2f9jqrWcKZ
-    ohzfZl4uY4M2fyacT3jVsoDfvF2h5IwCYh+NfnhHs26gC9LbPSeqVcXPcO27GYiS4OcNpq
-    n+wKwwWV1LZ9CWNgVRkbUwJ8Mz1dssO0f1RY1CZw2yP2ZNyixsJF98e4hU097sm/+9YtP1
-    atQApqUEtIC2V4a1zeJeYj6HaaVDJ1SmNNtZOG5dnPDxTHAND9W4xLTaYnXQJsj7wJF+eB
-    xCzDPjW8hM5dyfeZqZKdXltaag3Nz9TSXyMq6sYEsFn0/dqHCR00iJhlIwRg
-X-ME-Proxy: <xmx:jkgPa83pzXSu9hoxGWdvB59WPlEGImI9EhBMyz4poAbPYVhFka475g>
-    <xmx:jkgPa_1V36enRfGxvA2okbx4TpwZ5GPvW2Qo39MSUViD1yZqnHHAHw>
-    <xmx:jkgPazkKNBeoa-iZZlTAn8TUmxsKwZoJ_Ckpt0_0jzBYcGFSIQbkDg>
-    <xmx:jkgPa4Mn_t653VnlgeYzBo0mQdwzrG6DmwtElk6qhdhLJyz34J7eLw>
-    <xmx:jkgPay5EMexe-ZTEE1_GistZKIAXj8SmFutM4LQRV8eG0zdlp5nI2zFa>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C572E780070; Tue,  1 Dec 2026 17:22:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+1T6Dgu
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b502b9b702so148611617b3.3
+        for <linux-nfs@vger.kernel.org>; Tue, 01 Dec 2026 14:38:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796164712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MfYy6tCkaOPqid5FNoAOdbrrBa0AsF7UThqNZlRRtOK7x6PuxOGmj4TkPBCG3TVIE2
+         Ix5tcV07IFoQmuoBVreIwRmKty6LuYL3RYHccJKTaqFDDk2qu8mmFZZ/MO2dS87qDcMq
+         HbaZlWExu+Na25GUuLHKsjq7WGa5xjFpdORRD90n8v4FUsasOlJOw+89biX2m4/2mvVh
+         rka53o3TpemsWDmp7tPfOUx0xYt2N4Ms1NAlxkntwkBEAG/04jHGqwzeURwbg3yivGId
+         HN5KKsJ4B3ElsHh4KQJmWqa2maPrPPOA2zzcEVzjWEy3i0V2hlljOiBhYTlFTVG5em5A
+         5CUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yts1S/0BnVXEE4BMtWxtjtlmZOow/2xj0u9ypbGkBhQ=;
+        fh=q4Roc4PuFnd3fis3AL2MDPX2+m6Z2IoAaLhCx/vApy4=;
+        b=RyR+ODEuFSW/Cpo+z4TlFq22d+GFJ/hOYAv+97JuRQ8zE4qRLwwQ1gaAFk9AQdhTng
+         8SeXbAsfMGaAUfNCTpfXBURl/HNypOiaHIcNLd487WZ2phIr62UUl88UZCm3Js6Iuxe8
+         9Tx94U5Gh8z/TcpVwo5geUZvNLf5eMLW+EyC8Iaz5vSNWYF4tkWpzlhpbrf1EdRmWDxN
+         o/Cj+nuowXRkZkUzPLwBNiYStuafQFym6CyT0bAbPfc/CJQb4qZU20C+adJ7R+QZFgk+
+         oDM5VXlCYWk5aK3i9fdZEW7LrR1RhOSk5Jlczi9pdLfcHg1f0fVIBeK9tlzgZ31cPteX
+         MCEg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796164712; x=1796769512; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yts1S/0BnVXEE4BMtWxtjtlmZOow/2xj0u9ypbGkBhQ=;
+        b=N+1T6DgutCrl+FH+zTKWn0QKxmv7+bwujEer88o9XlHqmXut6PJhYOJ0F7vnQJtIbx
+         jejUnR5xATfm6J0cp3av8Gcrd9++gLrg+B0AczZtizz8csT9kna5E698i5NIzhzYXqcx
+         vfFaXQxYXF4zv688lotr5uswxAV9eFGOEYJfl9NN2f6EXMBWJs66rn1XJA91c1xLfs7m
+         88Q7spzim5wT8C2yq8ASX62EgoDHO8BSSVQMGtgI/yA7u4kMaRlXgKaoLohlqzOaCrrX
+         BVOKeuWwZv1KCvUeKNRmZtWfItCkrHX6ELnzzdiVhdkICkXWHWq1sdpwHlmmqr2xnAch
+         Pofw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796164712; x=1796769512;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yts1S/0BnVXEE4BMtWxtjtlmZOow/2xj0u9ypbGkBhQ=;
+        b=hzMrapVLWB/bJTOkexMfe9tr2F6ukdGuPb9iIZIgYT49PekX2ttBeiXp4QVqunqnqy
+         g0mEqpaEtSVYWDPLvU3PahF5Sha5D5vOFFsRZKYgwJdWVy2fl+zeDZ25MazKS4Rf0RBK
+         CEUN/V7fvCg0OyGVXukQzIh7LThmF+LH5LOLG8oTBPrpwTWe3+9o6TTXsJJ3U7BqwWW8
+         tSE2gpWcu6M1RlkWoGoVK3ZTlBKK6u6AOZQnLvCANZ7mxbHoRZ/NKeW2P8L6VHvENzo8
+         gyQuCqRBb/r3cO996u8krYuPjmylCr96vf4bo7mioW6+beyuW+6q/vhnI5FBPpg6vpN4
+         XMew==
+X-Forwarded-Encrypted: i=1; AL+hErEEuYTM/C9OgL60IytraQYkUkePp5UyTk88DjFMDS0FX6Eksi+wohwGxJZGuAsKf4i0I4YzDMMJKto=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Xf7YsZI5Ze1iycTbYAr4IFGTiZXnBovKusHQKk1Z8s3+uJvAh
+	Kt4BbThAdUJyQGhtdiHFJiIbcHYfLhSqnm1M6ICkFM3oIBUXt2rWGRwAy1iCriAkqLpLlpP1AFx
+	u0fxO7oSxktXTKWT1xXozreL4Swpvyhm1JUSQ
+X-Gm-Gg: AZFdTZfUXy1n0yvmZ/ms6+pu+zNRQHrW6D06fvqbNkMhJMDcWTC6pW3SqhqQFei78Zt
+	5zvXCMuA9ud6pRzDoGTgmQa+XFJd9bZsf9p2uxR+9x4BaEJstdAntE9PnLVfe0jahpGS7YTMquX
+	awQe6cScUW1sBxvTv2KvwmFL78trrBpniRaXIMmDLX/QvjgpK4H2yHLOIoP4MRC/VJuaelRFFlE
+	3bVzHg7TaLjz0hcu1DHllwOxaFPzmIZL8B6/JIIRY6/zd5GTIY5vwPt/WXAzbW/Koq2ozhZtrVq
+	hoWFg0GmPIH15wI0ieh3w+unnmnaajik9XUzWutfJRGNT4duI3Q4lVDF1zVCxv3+hmSUrumRn8Q
+	EYmmEcygoehNiH/4FL6Md18mxylGSrvWtcQbGBQHuvIzaQxgk0fG+bEOT
+X-Received: by 2002:a53:ac8f:0:b0:67d:bf69:c3ee with SMTP id
+ 956f58d0204a3-67df42cf88dmr13705370d50.11.1796164711566; Tue, 01 Dec 2026
+ 14:38:31 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,58 +104,147 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_umGGPHPaig
-Date: Tue, 01 Dec 2026 17:21:46 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: lixiasong1@huawei.com
-Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
- okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
- anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, tmenninger@everpuredata.com, ammrat13@gmail.com,
- leon@kernel.org
-Message-Id: <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
-In-Reply-To: <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <CANkg2rNRVyYLYLaVnCz75nYvC0DAKrphNazX1Asacf8MuBnxAg@mail.gmail.com>
+ <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com> <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
+In-Reply-To: <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
+From: Rida Shamasneh <ridahani@gmail.com>
+Date: Wed, 2 Dec 2026 00:38:02 +0200
+X-Gm-Features: Aa3M54oCYASG_0Z21Ce4gTCBnretxDglHNReJo_F9R3Vv0e9EdxdEFg7ZJ3hgKY
+Message-ID: <CANkg2rMdsNvRnccvEQLAcMw6udvLOggpumNWXdL4MSRKwn4xTQ@mail.gmail.com>
+Subject: Re: RFC: RPC-over-RDMA client transport for pynfs (testserver.py --rdma)
+To: Chuck Lever <cel@kernel.org>
+Cc: Calum Mackay <calum.mackay@cdmnet.org>, Jeff Layton <jlayton@kernel.org>, 
+	linux-nfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 29 Nov 2026 17:13:03 -0500, Trond Myklebust wrote:
-> I've kept 1/3 and 2/3 in my testing branch, but dropped this one for
-> now.
+Thanks for the update, and thanks to Calum for the sign-off.
 
-With 3/3 dropped, the failed-connect underflow Tim reported on v7.4-rc3
-is unfixed. An NFS/RDMA client here on v7.4-rc5 (RoCE, mlx5) hit the
-same bug at boot as a KASAN use-after-free:
+My plan has two steps:
 
- BUG: KASAN: slab-use-after-free in rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
- Write of size 4 at addr ff1100026d5e3400 by task kworker/u50:0/90
- Workqueue: events_dfl_long xprt_rdma_connect_worker [rpcrdma]
- Call Trace:
-  rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
-  rpcrdma_xprt_disconnect+0xf14/0x13a0 [rpcrdma]
-  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
+1. First, a patch series for the happy path: the RPC-over-RDMA client
+transport (RFC 8166) with its tests and README documentation. It needs
+only librdmacm and libibverbs, loaded on first use, so TCP users are
+unaffected.
+2. Then, a follow-up series that makes the RDMA parameters
+configurable and adds hooks for custom and negative tests (malformed
+chunk lists, odd credits, inline-size boundaries). That is the
+scaffolding for your svcrdma work.
 
- Freed by task 90 on cpu 11 at 146.297216s:
-  rpcrdma_ep_put+0x1c2/0x220 [rpcrdma]
-  rpcrdma_xprt_disconnect+0x1c1/0x13a0 [rpcrdma]
-  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
+On testing: I developed and tested it with soft-RoCE (rxe) and with
+SoftiWARP (siw) against the Linux kernel NFS server over RDMA. I have
+not been able to try it on real RDMA NICs, and I'd welcome anyone with
+that hardware running it, since NIC behavior can differ from
+soft-RoCE.
 
-The underflow is new in v7.4. Since ba88a28b47a7 ("RDMA/core: Force
-disconnect if DREP and DREQ fail"), rdma_disconnect() queues a
-DISCONNECTED event through cma_force_disconnect() when an ID in
-RDMA_CM_CONNECT cannot send a DREQ or a DREP. A connect that fails
-before ESTABLISHED leaves the ID in RDMA_CM_CONNECT. When
-rpcrdma_xprt_disconnect() calls rdma_disconnect() on that ID, the
-forced event reaches the DISCONNECTED arm, which drops a reference
-ESTABLISHED never took. Tim's trace shows the same DISCONNECTED event
-without a prior ESTABLISHED.
+If you have particular svcrdma corner cases in mind, tell me and I'll
+design the hooks around them. Please let me know when the release is
+out and which branch you'd like the patches against.
 
-Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
-ESTABLISHED? The description of ba88a28b47a7 covers only the
-connected case.
 
--- 
-Chuck Lever
+On Tue, Dec 1, 2026 at 4:49=E2=80=AFPM Chuck Lever <cel@kernel.org> wrote:
+>
+>
+>
+> On Tue, Nov 24, 2026, at 10:43 AM, Chuck Lever wrote:
+> > [ Corrected Calum's email address ]
+> >
+> > On Mon, Nov 23, 2026, at 4:08 PM, Rida Shamasneh wrote:
+> >> Hi Calum,
+> >>
+> >> (Resending in plain text: my first copy was rejected by the list for
+> >> having an HTML part.)
+> >>
+> >> I've added an RPC-over-RDMA (RFC 8166) client transport to pynfs, so t=
+he
+> >> NFSv4.1/4.2 tests can be run against a server over RDMA:
+> >>
+> >>     ./testserver.py --rdma SERVER[:PORT]/PATH <tests>
+> >>
+> >> Before I clean it up for submission, I'd like to know whether you woul=
+d
+> >> be interested in having this upstream, and how you would like it split=
+.
+> >>
+> >> WHY
+> >> pynfs can only exercise a server over TCP today, so the RDMA transport
+> >> code of a server (svcrdma in nfsd, for one) gets none of the
+> >> protocol-level coverage the tests give it over TCP. This runs the same
+> >> tests over RDMA, including chunks, the backchannel (RFC 8167) and the
+> >> connection setup (RFC 8797).
+> >>
+> >> WHERE
+> >> https://github.com/RidaShamasneh/pynfs/tree/add_rdma
+> >> 17 commits on top of master, about 3,000 lines added: ~1,200 for the
+> >> transport (rpc/rdma.py, rpc/rdma_verbs.py), ~1,350 of unit tests
+> >> (nfs4.1/rdmatests), ~150 of README (nfs4.1/README, "RPC over RDMA"),
+> >> and the rest glue in nfs4client.py, nfs4lib.py, rpc.py, testserver.py
+> >> and environment.py.
+> >>
+> >> WHAT IT DOES
+> >> - Pure Python and no new dependency: it talks to librdmacm and
+> >>   libibverbs through ctypes, loaded when the first RDMA connection is
+> >>   made. TCP behaviour is unchanged (apart from the logging fix below).
+> >> - The inline size is negotiated with the RFC 8797 private data (4 KB
+> >>   with nfsd, 1 KB otherwise).
+> >> - Read, Write and Reply chunks. The Reply chunk is sized per call from
+> >>   the session's maximum response size and a bound on the COMPOUND's
+> >>   reply. READ data goes in a Write chunk. The data of a big WRITE is
+> >>   sent from the caller's own memory with a Read chunk at its position,
+> >>   so nothing of it is copied in Python.
+> >> - The backchannel works over the same connection, with separate forwar=
+d
+> >>   and backward credits.
+> >> - A lost connection fails the waiting calls at once, instead of leavin=
+g
+> >>   them to pynfs's 300 s timeout.
+> >>
+> >> TESTING
+> >> Against a Linux nfsd 5.15 over soft-RoCE (rxe), the pass/fail results
+> >> over RDMA are identical to TCP, test for test, as NFSv4.2 sessions
+> >> (testserver.py's default minorversion) and, for the 179-test subset, a=
+s
+> >> NFSv4.1 sessions too. That subset is what I used as a regression
+> >> (exchange_id, create_session, sequence, open, rename, file, dir and
+> >> others). The remaining groups (copy, xattr, deleg, pnfs, flex and
+> >> others) and courteous/callback were run as NFSv4.2 and also match TCP.
+> >> The failures are ones nfsd also has over TCP. The reboot group has not
+> >> been run over RDMA. The transport has 80 unit tests of its own (from
+> >> nfs4.1: python3 -m unittest discover -s rdmatests -t .); about half of
+> >> them need no server.
+> >>
+> >> NOT COVERED / LIMITATIONS
+> >> - Only tried against nfsd 5.15 over soft-RoCE: no iWARP, real hardware=
+,
+> >>   other servers or RPCSEC_GSS.
+> >> - Client side only, and NFSv4.1/4.2 only (nfs4.0, nfs3client, the prox=
+y
+> >>   and the data server are not wired).
+> >> - No reconnect: a lost connection stays lost.
+> >> - Some of it is nfsd-specific (5.15 wants the Reply chunk to cover the
+> >>   whole reply even with a Write chunk, and mishandles a Write list wit=
+h
+> >>   more than one chunk). It is documented in the README.
+> >
+> > Fwiw, I'm interested in seeing pynfs get RDMA capabilities. Or, as the
+> > kids say these days: +1
+>
+> I've spoken with Calum about this privately, and he has signed off on
+> moving RPC/RDMA forward if we can. We still have a backlog of a few
+> previously-posted patches which need to be put into a fresh pynfs
+> release first.
+>
+> I'm working on improvements to svcrdma (the kernel SunRPC implementation
+> of RPC/RDMA). It will be great to have scaffolding to build corner case
+> testing onto.
+>
+>
+> --
+> Chuck Lever
+
+
+
+--
+--
+Thanks,
+Rida Shamasneh
