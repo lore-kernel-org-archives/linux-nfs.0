@@ -1,73 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136543;
-	b=D/K3xGMJKNMszej51GrUqvKYgWDNhKtRhkFNOMcqYG56cnOO+rPM1TLRzkJzyOz55j8H
-	 ettuXeWQs8sXBfJzpU4fiq4rEI0Llb0i196eNRdlrTOsTMDOEG+9xu5e9Rsk2w2CP9T+8
-	 1dgpf5DpR0ITTmLv8JJx1A5ml8EmRizC05k9hEuthFATNWqNk7WTpuxiPp9ra1tWxzbyC
-	 biakMywSI+Y7P1aTPD3amItxgT9StjIx7SKthObHZFh6kj37a8dw4Dyn/p6Yo0vj9rm+z
-	 S1GxcIp0eoOfNdgzzpjdSQi1JgWdaO69HSZ1yQHZBoKIf4OFnM+JB4b0Xvc1R6DNolg==
+	t=1796136582;
+	b=iSCO2rEgPS6cRiYs5pCbHHFmeN4QW+wEFWTHHyZN7kwxASeVwwcoIUw+TCp4jpeO8Qrb
+	 kpZHCTJFhSkoWN56miw3Sa5NSKfUfHghzKkqSfe1SlHRgXMHoHpZQz2QlCKIX1Zth+jCZ
+	 MTSBhBbfX17PNmOc34YBSVbVwfOcQbKSbuchBnWb+Kt4sLbqGxq/dy/H0KoP9NdpaBcFF
+	 cMrpSDoAw1LWrcPmEetofwMAegXBjGQ7fe2l+af4lr9x1hHJQDqRaBWFfLBL1ECzpPPrz
+	 9QcxuWUMHRBFi6jqQ/oBdNg45he1T+eRZgALhLX29Req46DowSZ0PYftujL8Lu+pwuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136543;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=2hGrzEMLBdmV9mqkft1FFd8/I+j8Nqm+HudsWTTdD9Y=;
-	b=PjPK5G905F6O69g6bAbAquB21r3YYJz3Q0FKMCefVVMP5ow1fXT0uD9JjGsdzrwKj9Ow
-	 qAB21ea3QZr/DNgzcjibcTk2k/tUa06Tp8IJm5DfwVJ6u4FBXRcUrKU8LNeC6HxBT/hVT
-	 7ip7y3Dnpn/oYrMtjXDftSjdJnTo+qgLg28l4XKzUCaaSk6lmByJDwhsGJtpaC2HNaCeH
-	 BqzEjYln490lliOaCKsIAzFmo+hsZU46FRaWasoXXpJS3CfWg1QwVIvzFtMY2MeRKZZP6
-	 6pvwHvQDhnw+qb1+NwnzV6r1FfbRy30YHDZYWeDv7ip1CvXYMcQ7ST+XG2N8C0/IrlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136582;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=pZIOAjPi8gPgJb4GivfKJFFW5PUr2N+hHwZx8Wwj3CU=;
+	b=gjsrTXc+Vn3LMd4jiplZcSq7wzOxHs9bPueSJlUt/9uKQaaHwqqTx65C/KXzZQw1u813
+	 bd3W3BlauMmRJmyJUISjk1SRzdb/wuOZRA6UqG33d8mkQAYpOM+40yoMPSprFVMb+kOEB
+	 c8kAyrNujIYPo9DvIJyl60CwJSX5dKg1hSLssutLhGjpfOrwYSjt5EXZ+KcyCxODEmndo
+	 8L8o3gf8unoSAWhF3AU+QDbMB5YkZm2y4T3EiDoXL4stSJBgHXfDczleEZc93muoBjPjG
+	 6HO7knmPEb925aNZO/8J0hyEkkUEUYww0JJpaZxunTo3O5QVlDgDEqXDDsC0Tw5vwuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaS8QIQ1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OmYVLwcy;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E255B606A31A
-	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7440606A31A
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7440606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaS8QIQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C821F00925;
-	Tue,  1 Dec 2026 14:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136542;
-	bh=2hGrzEMLBdmV9mqkft1FFd8/I+j8Nqm+HudsWTTdD9Y=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=eaS8QIQ18l+4a/L8A8AOOiHSEWcz2zDXhIoMnHgyAcqgzy2aLtJNMShA4rD31DOWy
-	 EqIxbftn+lG/gcfua0Bh9qRIEEt0x18CoLWDUbmkT2uInPzAkIJ8zv0UxTWU1Oe/Sp
-	 PcaD96i+21tlT2lOMBKNHrFOJgrfXjg5rCmhzZB84QXHCcR0NM/OmB7jaOvLUV9pYj
-	 Ojew31LSVlZ9OoFxe+GXX2TWoBXlUrWF++jIwLuDpG9iWeRT0K42qyJ7LCBHEJCS6P
-	 Jpq7MJmZseG4mgZfQ+74ywZRxFZCTcLlbKa68Aw+mJN1lv/rEJ2ymsXjBhl4Nf2a9G
-	 LEHOhyiwF7Z4w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 2F4C5F4006D;
-	Tue,  1 Dec 2026 09:49:01 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 09:49:01 -0500
-X-ME-Sender: <xms:Xd4OaxsKwPeB4vHylMEFKzikx1moRWUGNtHtc3yri4Xoi_oQ8hHKzw>
-    <xme:Xd4Oa1RjS5zA9MagX6aNRAB72Qm_zyXdadUppi09oRAywGPAuRH5X178NYIv00n4Q
-    Xfjg2dW0oVQYruE0iL5Ck9ayJsB4smvt62Y4ZZPkyuF9heZrwk0Io4->
-X-ME-Proxy-Cause: dmFkZTFiLtkHGG+1JxJb7wM+y3iDUhWtapjXowiy5U4zexdgGhwU6ECvEu2+dtsjnqTMD3
-    NjOTfH7MlEBlFlp/4vSnGUth2wJ/6VsjK96PvQVNtMb/HhqOuJ7YlTXZJRcgup3kbMKM+O
-    4B+K/FG1+VVUyJFgAKZZ/x1TFFNjcQIzVZW5QT+Hg4KP+HeWc5B38AUVdMdCZ9PIhxoC6K
-    XmuTG5bpx6gjBV8mAZfdvbJqTFGLm0cu8DpEf2/Vjrr3cDiNmQAmW0twjx5IlOATI0/YTy
-    dgnL5bAVla7mys5wAZNZw0EBe16t4CVV0Nue5XztH0XFdzzPl4rQK+8Dc7mamq8Kl4UDRY
-    sBEV+pDu/Sq9ArJ9LwJPPRwJvxV0rQPj0XINoKhqniTuFp14vhr+se/ql1PUiX86hLQuCF
-    KV4Z+SJu1m58KBE8iuwlyqOm3i61I3XYgUwlnY+EzocQCPYBb2srRoh16SDubJ/RN1xEea
-    3hJPyG0EJoIKqVBjS/W4wr9s5XwsOSHif1JapSHjIIB1D1ORWcvXDHZSPuANvrUOo3Yj7S
-    oLO+iEqyuQ6kbvc5cVEozFPYMDb06kc4Or1cfnsjt770wMdol4PF+grb9JrA2K8OsRva+Q
-    6GCsmTIOaEBX+YV3a8YRyBFkv0MkHqJzIhcSDGfmpuHCiSFoZ2vbsyzGQUAA
-X-ME-Proxy: <xmx:Xd4Oa5XVFf72g9oIeG63_aQ8rciSgM8gNkmTBZPUrgTLYckJ-JKgwg>
-    <xmx:Xd4Oa3bcq8HLs0lGadCbh8T2gxSKC15F0XvEaJ7MLLwEDOo2vn-FjQ>
-    <xmx:Xd4Oa_0XSBzWnZVVMs7T_XIYI-1dK3fFmZ1_knIJKCMKkNVoQxpPyQ>
-    <xmx:Xd4Oa5jSEaLjXbPvw3tm042UYL_wZNteUm21pl6Yq3AR4vsfPHTz2A>
-    <xmx:Xd4OazZO1oBqwb6Nxzj0GXu2dZik3z7csQ6s7lPdMcXHiwZAKqzoqBKZ>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 14807780070; Tue,  1 Dec 2026 09:49:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OmYVLwcy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796136581;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pZIOAjPi8gPgJb4GivfKJFFW5PUr2N+hHwZx8Wwj3CU=;
+	b=OmYVLwcySb2WBoxJx5nr3dKzorQj++q4vVjd7hT1rWZ1viZD5ANZR/m4zz74GgZhrmRi1e
+	mZAOXGcV9YTUYrY3s7t1T+xnHy3t4o929k7gE6BD5UgvmlGA5fV9YtHk9L4dKnHu6GgwTv
+	9wixZsf0CSCoVZEmu5+8tkrRMEZkDJQ=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-484-3aHfUlczPUyLX1GOIZge8w-1; Tue,
+ 1 Dec 2026 14:49:37 +0000
+X-MC-Unique: 3aHfUlczPUyLX1GOIZge8w-1
+X-Mimecast-MFC-AGG-ID: 3aHfUlczPUyLX1GOIZge8w_1796136576
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B13FE19344B7;
+	Tue,  1 Dec 2026 14:49:36 +0000 (UTC)
+Received: from smayhew-thinkpadp1gen4i.remote.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 66C191803AFE;
+	Tue,  1 Dec 2026 14:49:36 +0000 (UTC)
+Received: from smayhew-thinkpadp1gen4i.redhat.corp (localhost [IPv6:::1])
+	by smayhew-thinkpadp1gen4i.remote.csb (Postfix) with ESMTP id 0A3095D1DBBF;
+	Tue, 01 Dec 2026 09:49:31 -0500 (EST)
+From: Scott Mayhew <smayhew@redhat.com>
+To: steved@redhat.com
+Cc: jlayton@kernel.org,
+	linux-nfs@vger.kernel.org
+Subject: [nfs-utils PATCH 3/6] Revert "sm-notify: fix multihomed address rotation and first-attempt address choice"
+Date: Tue,  1 Dec 2026 09:49:27 -0500
+Message-ID: <20261201144930.369297-4-smayhew@redhat.com>
+In-Reply-To: <20261201144930.369297-1-smayhew@redhat.com>
+References: <20261201144930.369297-1-smayhew@redhat.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,106 +81,316 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AkK9xiJcrb7R
-Date: Tue, 01 Dec 2026 09:48:39 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Rida Shamasneh" <ridahani@gmail.com>,
- "Calum Mackay" <calum.mackay@cdmnet.org>, "Jeff Layton" <jlayton@kernel.org>
-Cc: linux-nfs@vger.kernel.org
-Message-Id: <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
-In-Reply-To: <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com>
-References: 
- <CANkg2rNRVyYLYLaVnCz75nYvC0DAKrphNazX1Asacf8MuBnxAg@mail.gmail.com>
- <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com>
-Subject: Re: RFC: RPC-over-RDMA client transport for pynfs (testserver.py --rdma)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
+This reverts commit 62ece1e9f935bf8d96d00d3bd0d35b02a4ed82ce.
 
+Commit 62ece1e9f935bf8d96d00d3bd0d35b02a4ed82ce included unrelated
+changes from the v1 posting of "mountd: fetch root filehandles over
+netlink" posted by Jeff Layton on 10/20/26.  Revert it so the patches
+can be committed properly.
 
-On Tue, Nov 24, 2026, at 10:43 AM, Chuck Lever wrote:
-> [ Corrected Calum's email address ]
->
-> On Mon, Nov 23, 2026, at 4:08 PM, Rida Shamasneh wrote:
->> Hi Calum,
->>
->> (Resending in plain text: my first copy was rejected by the list for
->> having an HTML part.)
->>
->> I've added an RPC-over-RDMA (RFC 8166) client transport to pynfs, so the
->> NFSv4.1/4.2 tests can be run against a server over RDMA:
->>
->>     ./testserver.py --rdma SERVER[:PORT]/PATH <tests>
->>
->> Before I clean it up for submission, I'd like to know whether you would
->> be interested in having this upstream, and how you would like it split.
->>
->> WHY
->> pynfs can only exercise a server over TCP today, so the RDMA transport
->> code of a server (svcrdma in nfsd, for one) gets none of the
->> protocol-level coverage the tests give it over TCP. This runs the same
->> tests over RDMA, including chunks, the backchannel (RFC 8167) and the
->> connection setup (RFC 8797).
->>
->> WHERE
->> https://github.com/RidaShamasneh/pynfs/tree/add_rdma
->> 17 commits on top of master, about 3,000 lines added: ~1,200 for the
->> transport (rpc/rdma.py, rpc/rdma_verbs.py), ~1,350 of unit tests
->> (nfs4.1/rdmatests), ~150 of README (nfs4.1/README, "RPC over RDMA"),
->> and the rest glue in nfs4client.py, nfs4lib.py, rpc.py, testserver.py
->> and environment.py.
->>
->> WHAT IT DOES
->> - Pure Python and no new dependency: it talks to librdmacm and
->>   libibverbs through ctypes, loaded when the first RDMA connection is
->>   made. TCP behaviour is unchanged (apart from the logging fix below).
->> - The inline size is negotiated with the RFC 8797 private data (4 KB
->>   with nfsd, 1 KB otherwise).
->> - Read, Write and Reply chunks. The Reply chunk is sized per call from
->>   the session's maximum response size and a bound on the COMPOUND's
->>   reply. READ data goes in a Write chunk. The data of a big WRITE is
->>   sent from the caller's own memory with a Read chunk at its position,
->>   so nothing of it is copied in Python.
->> - The backchannel works over the same connection, with separate forward
->>   and backward credits.
->> - A lost connection fails the waiting calls at once, instead of leaving
->>   them to pynfs's 300 s timeout.
->>
->> TESTING
->> Against a Linux nfsd 5.15 over soft-RoCE (rxe), the pass/fail results
->> over RDMA are identical to TCP, test for test, as NFSv4.2 sessions
->> (testserver.py's default minorversion) and, for the 179-test subset, as
->> NFSv4.1 sessions too. That subset is what I used as a regression
->> (exchange_id, create_session, sequence, open, rename, file, dir and
->> others). The remaining groups (copy, xattr, deleg, pnfs, flex and
->> others) and courteous/callback were run as NFSv4.2 and also match TCP.
->> The failures are ones nfsd also has over TCP. The reboot group has not
->> been run over RDMA. The transport has 80 unit tests of its own (from
->> nfs4.1: python3 -m unittest discover -s rdmatests -t .); about half of
->> them need no server.
->>
->> NOT COVERED / LIMITATIONS
->> - Only tried against nfsd 5.15 over soft-RoCE: no iWARP, real hardware,
->>   other servers or RPCSEC_GSS.
->> - Client side only, and NFSv4.1/4.2 only (nfs4.0, nfs3client, the proxy
->>   and the data server are not wired).
->> - No reconnect: a lost connection stays lost.
->> - Some of it is nfsd-specific (5.15 wants the Reply chunk to cover the
->>   whole reply even with a Write chunk, and mishandles a Write list with
->>   more than one chunk). It is documented in the README.
->
-> Fwiw, I'm interested in seeing pynfs get RDMA capabilities. Or, as the
-> kids say these days: +1
+Note that the value used to check for the latest netlink features has
+moved on since this commit was committed, so the configure.ac change is
+not included in the revert.
 
-I've spoken with Calum about this privately, and he has signed off on
-moving RPC/RDMA forward if we can. We still have a backlog of a few
-previously-posted patches which need to be put into a fresh pynfs
-release first.
+Signed-off-by: Scott Mayhew <smayhew@redhat.com>
+---
+ support/export/cache.c          | 168 +++-----------------------------
+ support/include/lockd_netlink.h |   1 -
+ support/include/nfsd_netlink.h  |  15 +--
+ utils/statd/sm-notify.c         |   8 +-
+ 4 files changed, 21 insertions(+), 171 deletions(-)
 
-I'm working on improvements to svcrdma (the kernel SunRPC implementation
-of RPC/RDMA). It will be great to have scaffolding to build corner case
-testing onto.
-
-
+diff --git a/support/export/cache.c b/support/export/cache.c
+index cc327452..65a59b2a 100644
+--- a/support/export/cache.c
++++ b/support/export/cache.c
+@@ -4292,135 +4292,30 @@ int cache_export(nfs_export *exp, char *path)
+ 	return cache_export_ent(buf, sizeof(buf), domain, &exp->m_export, path);
+ }
+ 
+-struct filehandle_get_data {
+-	struct nfs_fh_len	*fh;
+-	int			got_reply;
+-	int			kern_err;
+-	int			done;
+-};
+-
+-static int filehandle_get_valid_cb(struct nl_msg *msg, void *arg)
+-{
+-	struct filehandle_get_data *data = arg;
+-	struct genlmsghdr *gnlh = nlmsg_data(nlmsg_hdr(msg));
+-	struct nlattr *tb[NFSD_A_FILEHANDLE_MAX + 1];
+-	int len;
+-
+-	if (nla_parse(tb, NFSD_A_FILEHANDLE_MAX,
+-		      genlmsg_attrdata(gnlh, 0),
+-		      genlmsg_attrlen(gnlh, 0), NULL) < 0 ||
+-	    !tb[NFSD_A_FILEHANDLE_HANDLE]) {
+-		data->kern_err = -EBADMSG;
+-		return NL_SKIP;
+-	}
+-
+-	len = nla_len(tb[NFSD_A_FILEHANDLE_HANDLE]);
+-	if (len <= 0 || len > NFS3_FHSIZE) {
+-		data->kern_err = -EBADMSG;
+-		return NL_SKIP;
+-	}
+-
+-	memset(data->fh->fh_handle, 0, sizeof(data->fh->fh_handle));
+-	memcpy(data->fh->fh_handle,
+-	       nla_data(tb[NFSD_A_FILEHANDLE_HANDLE]), len);
+-	data->fh->fh_size = len;
+-	data->got_reply = 1;
+-	return NL_SKIP;
+-}
+-
+-static int filehandle_get_ack_cb(struct nl_msg *UNUSED(msg), void *arg)
+-{
+-	struct filehandle_get_data *data = arg;
+-
+-	data->done = 1;
+-	return NL_STOP;
+-}
+-
+-static int filehandle_get_error_cb(struct sockaddr_nl *UNUSED(nla),
+-				   struct nlmsgerr *nlerr, void *arg)
+-{
+-	struct filehandle_get_data *data = arg;
+-
+-	data->kern_err = nlerr->error;
+-	data->done = 1;
+-	return NL_STOP;
+-}
+-
+-/*
+- * Fetch an export's root filehandle over netlink.
++/**
++ * cache_get_filehandle - given an nfs_export, get its root filehandle
++ * @exp: target nfs_export
++ * @len: length of requested file handle
++ * @p: NUL-terminated C string containing export path
+  *
+- * Returns 0 with @fh filled in, -EOPNOTSUPP when the running kernel
+- * does not implement FILEHANDLE_GET, or another negative errno.
+- */
+-static int nl_cache_filehandle(char *domain, char *path, int len,
+-			       struct nfs_fh_len *fh)
+-{
+-	struct filehandle_get_data data = { .fh = fh };
+-	struct nl_msg *msg;
+-	struct nl_cb *cb;
+-	int ret;
+-
+-	msg = cache_nl_new_msg(nfsd_nl_family, NFSD_CMD_FILEHANDLE_GET, 0);
+-	if (!msg)
+-		return -ENOMEM;
+-
+-	if (nla_put_string(msg, NFSD_A_FILEHANDLE_DOMAIN, domain) < 0 ||
+-	    nla_put_string(msg, NFSD_A_FILEHANDLE_PATH, path) < 0 ||
+-	    nla_put_u32(msg, NFSD_A_FILEHANDLE_MAXSIZE, len) < 0) {
+-		nlmsg_free(msg);
+-		return -ENOMEM;
+-	}
+-
+-	cb = nl_cb_alloc(NL_CB_DEFAULT);
+-	if (!cb) {
+-		nlmsg_free(msg);
+-		return -ENOMEM;
+-	}
+-
+-	nl_cb_set(cb, NL_CB_VALID, NL_CB_CUSTOM, filehandle_get_valid_cb, &data);
+-	nl_cb_set(cb, NL_CB_ACK, NL_CB_CUSTOM, filehandle_get_ack_cb, &data);
+-	nl_cb_err(cb, NL_CB_CUSTOM, filehandle_get_error_cb, &data);
+-
+-	ret = nl_send_auto(nfsd_nl_cmd_sock, msg);
+-	nlmsg_free(msg);
+-	if (ret < 0) {
+-		nl_cb_put(cb);
+-		return ret;
+-	}
+-
+-	while (!data.done) {
+-		ret = nl_recvmsgs(nfsd_nl_cmd_sock, cb);
+-		if (ret < 0)
+-			break;
+-	}
+-	nl_cb_put(cb);
+-
+-	if (data.kern_err)
+-		return data.kern_err;
+-	if (!data.got_reply)
+-		return ret < 0 ? ret : -EIO;
+-	return 0;
+-}
+-
+-/*
+- * Fetch an export's root filehandle via /proc, for kernels that predate
+- * FILEHANDLE_GET.
++ * Returns pointer to NFS file handle of root directory of export
+  *
+- * {
+- *   echo $domain $path $length
++ * { 
++ *   echo $domain $path $length 
+  *   read filehandle <&0
+  * } <> /proc/fs/nfsd/filehandle
+  */
+-static int proc_cache_filehandle(nfs_export *exp, int len, char *p,
+-				 struct nfs_fh_len *fh)
++struct nfs_fh_len *
++cache_get_filehandle(nfs_export *exp, int len, char *p)
+ {
++	static struct nfs_fh_len fh;
+ 	char buf[RPC_CHAN_BUF_SIZE], *bp;
+ 	int blen, f;
+ 
+ 	f = open("/proc/fs/nfsd/filehandle", O_RDWR);
+ 	if (f < 0) {
+ 		f = open("/proc/fs/nfs/filehandle", O_RDWR);
+-		if (f < 0) return -1;
++		if (f < 0) return NULL;
+ 	}
+ 
+ 	bp = buf, blen = sizeof(buf);
+@@ -4430,49 +4325,18 @@ static int proc_cache_filehandle(nfs_export *exp, int len, char *p,
+ 	qword_addeol(&bp, &blen);
+ 	if (blen <= 0 || cache_write(f, buf, bp - buf) != bp - buf) {
+ 		close(f);
+-		return -1;
++		return NULL;
+ 	}
+ 	bp = buf;
+ 	blen = cache_read(f, buf, sizeof(buf));
+ 	close(f);
+ 
+ 	if (blen <= 0 || buf[blen-1] != '\n')
+-		return -1;
++		return NULL;
+ 	buf[blen-1] = 0;
+ 
+-	memset(fh->fh_handle, 0, sizeof(fh->fh_handle));
+-	fh->fh_size = qword_get(&bp, (char *)fh->fh_handle, NFS3_FHSIZE);
+-	return 0;
+-}
+-
+-/**
+- * cache_get_filehandle - given an nfs_export, get its root filehandle
+- * @exp: target nfs_export
+- * @len: length of requested file handle
+- * @p: NUL-terminated C string containing export path
+- *
+- * Returns pointer to NFS file handle of root directory of export
+- *
+- * The handle is fetched over netlink whenever the command socket is up
+- * and the kernel implements FILEHANDLE_GET, and via /proc otherwise.
+- */
+-struct nfs_fh_len *
+-cache_get_filehandle(nfs_export *exp, int len, char *p)
+-{
+-	static struct nfs_fh_len fh;
+-	int err;
+-
+-	if (nfsd_nl_cmd_sock) {
+-		err = nl_cache_filehandle(exp->m_client->m_hostname, p,
+-					  len, &fh);
+-		if (!err)
+-			return &fh;
+-		if (err != -EOPNOTSUPP)
+-			return NULL;
+-	}
+-
+-	if (proc_cache_filehandle(exp, len, p, &fh) < 0)
+-		return NULL;
++	memset(fh.fh_handle, 0, sizeof(fh.fh_handle));
++	fh.fh_size = qword_get(&bp, (char *)fh.fh_handle, NFS3_FHSIZE);
+ 	return &fh;
+ }
+ 
+diff --git a/support/include/lockd_netlink.h b/support/include/lockd_netlink.h
+index 2d766a0f..21c65aec 100644
+--- a/support/include/lockd_netlink.h
++++ b/support/include/lockd_netlink.h
+@@ -2,7 +2,6 @@
+ /* Do not edit directly, auto-generated from: */
+ /*	Documentation/netlink/specs/lockd.yaml */
+ /* YNL-GEN uapi header */
+-/* To regenerate run: tools/net/ynl/ynl-regen.sh */
+ 
+ #ifndef _UAPI_LINUX_LOCKD_NETLINK_H
+ #define _UAPI_LINUX_LOCKD_NETLINK_H
+diff --git a/support/include/nfsd_netlink.h b/support/include/nfsd_netlink.h
+index f67efa23..942a1c6b 100644
+--- a/support/include/nfsd_netlink.h
++++ b/support/include/nfsd_netlink.h
+@@ -51,9 +51,7 @@ enum nfsd_xprtsec_mode {
+ };
+ 
+ /*
+- * Constraints that apply to an rpcbind registration. no-udp means the kernel
+- * would not have registered this program and version over UDP, so the caller
+- * must skip the udp and udp6 netids for it.
++ * Constraints that apply to an rpcbind registration.
+  */
+ enum nfsd_rpcbind_flags {
+ 	NFSD_RPCBIND_FLAGS_NO_UDP = 1,
+@@ -292,16 +290,6 @@ enum {
+ 	NFSD_A_SERVER_STATS_MAX = (__NFSD_A_SERVER_STATS_MAX - 1)
+ };
+ 
+-enum {
+-	NFSD_A_FILEHANDLE_DOMAIN = 1,
+-	NFSD_A_FILEHANDLE_PATH,
+-	NFSD_A_FILEHANDLE_MAXSIZE,
+-	NFSD_A_FILEHANDLE_HANDLE,
+-
+-	__NFSD_A_FILEHANDLE_MAX,
+-	NFSD_A_FILEHANDLE_MAX = (__NFSD_A_FILEHANDLE_MAX - 1)
+-};
+-
+ enum {
+ 	NFSD_CMD_RPC_STATUS_GET = 1,
+ 	NFSD_CMD_THREADS_SET,
+@@ -322,7 +310,6 @@ enum {
+ 	NFSD_CMD_UNLOCK_FILESYSTEM,
+ 	NFSD_CMD_UNLOCK_EXPORT,
+ 	NFSD_CMD_SERVER_STATS_GET,
+-	NFSD_CMD_FILEHANDLE_GET,
+ 
+ 	__NFSD_CMD_MAX,
+ 	NFSD_CMD_MAX = (__NFSD_CMD_MAX - 1)
+diff --git a/utils/statd/sm-notify.c b/utils/statd/sm-notify.c
+index affaea28..ed82b8f2 100644
+--- a/utils/statd/sm-notify.c
++++ b/utils/statd/sm-notify.c
+@@ -235,7 +235,7 @@ smn_alloc_host(const char *hostname, const char *mon_name,
+ 
+ 	host->last_used = timestamp;
+ 	host->timeout = NSM_TIMEOUT;
+-	host->retries = 0;
++	host->retries = 100;		/* force address retry */
+ 
+ 	return host;
+ 
+@@ -722,13 +722,13 @@ notify_host(int sock, struct nsm_host *host)
+ 		/* don't rotate if there is only one addrinfo */
+ 		if (host->ai->ai_next != NULL) {
+ 			struct addrinfo *first = host->ai;
+-			struct addrinfo **next;
++			struct addrinfo **next = &host->ai;
+ 
+ 			/* remove the first entry from the list */
+ 			host->ai = first->ai_next;
+ 			first->ai_next = NULL;
+-			/* find the end of the (new) list */
+-			next = &host->ai;
++			/* find the end of the list */
++			next = &first->ai_next;
+ 			while ( *next )
+ 				next = & (*next)->ai_next;
+ 			/* put first entry at end */
 -- 
-Chuck Lever
+2.56.1
+
