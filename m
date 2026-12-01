@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796134735;
-	b=n5GR2lrDxmabB/eLXKy2oCmtYL+makiKdW/SPkYlDNfpcvkNiIpT4VAdcdx50chsxzQs
-	 aXZzmSxd2WoftaDzNrDTRsU4S9QWnBiOKTsKxjAxIEC58TBAOzeJfi348hhvrb+fsXDo+
-	 JFRCSUMB/gjJ9SXmf2rEJInfhKFp1d4UD5LmrZ8AKuakAcQtfFb1+P3BheONadloC5uJ3
-	 quKLes/9C47g2Huj43vcgg/3q20weiragyL279GK6Jl/Xy7MxlKHGm2nzFJ9a9XiyLohj
-	 GtZvyAZA04Sr5e5k/loEt8ScXXEvlo7UU3e7VA5guAQOEg4M5g3wWRZrZmOvQ/1ovGg==
+	t=1796134738;
+	b=4/B4Ub4+V/jbSeILMUVUbfjgl/7KqfegJSFCes46K2XVzOg3Gh9+L9AAPxckgM0ojheJ
+	 BCE+HGRPPw8PYnR//zVHfUVzu531u+F5IL/eo5evZrdZxeHKfpjYIhC+gDc0vr4z3yPDq
+	 27VK0y6buoFX+jvo85oVcFRJJCPxC06o+a3eKD9sTjOdPAXFYu47MoxugSSKfYC1E/33u
+	 XtCL34a0YFwrhlkVfE92pSgYH1MlHzTJSa8DyloJZ6bNiEROUYZ7c03CF34DMYj7IXjME
+	 xe1TkVcSZzPuRYjzj7jpr8HU3Fpo/c7SUqI0utOvopVIvb/SlyMKXIy1KDh3/wG+sfw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134735;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=vhEsBxyaFAz0WRI7Lf89g0FhFrCfheQMrWKaxjIE6zw=;
-	b=bED6ZTOPdJ2VzH+xg3JZEEm6i5FXfatExi+CcE0Oq57DfTg6sIwJkSc7c5BkBrm9ysID
-	 V4RpzL6zEPbihH5bHxjqFTL6qRKe/eyF3VkJA1PH8bKQzRp/UOvnD6uQY3+3ZyYrr7ggE
-	 f8tH2DUa1gP1/Jd2sBNUC16ZG0ZqzJd3RqFu5h1eKwMcKOpbu42Nnp3D2Gto4uZZcSwie
-	 y4soz0PsB9FP/+0BCwqCSLtuwL++f4kEUd2enUTcSc100Q2iWcEIWZQXYDohG6drG8Dcy
-	 HNSQxhpPgLQtyC3toPCq54mjQa5kjQ2L4x6P+k+yNQUkRl5d9sd9k7d0uX+vb5OeMNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134738;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FuTXk1XppFyzfgf3tZzS5GtSXuSPUdY/ESLcPeafZwI=;
+	b=zdcSwDgzLkhWEePxIVKhXwYlJlz/iyxRpfa7Xe005Bj8czSic/2pri7VEwhJyO/pkeXh
+	 LtncjZxkFur/q2hbJs3a3xuRY6aOBMFXw7xw+SkV8rOJaSXt3nF2WZlCDChRMvvY1Z7JJ
+	 euHo9/c4zhQYCixLHpVDhsyhuhAdVFr5b0BAVSWJ9PNfUyWD1qg3l/w8nnoDn7F6IdhOc
+	 rKCFNv1Nv02vgcCxKidGAqf3uLuo/QGFDm0Rz+wuoAYOEbuSb42cyawYPj1fQD18UmQoi
+	 5lFDSKRAThiMG6qOLodOy2OE0qvHK1DvRlBfU8zFiNomVigdbIzT2OSFE7xIJNzEmFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8RasHik;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbiUsiGy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C7E606A334
-	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B056606A31A
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 14:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8RasHik
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbiUsiGy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796134735;
-	b=eR+QEICMFrGBgVlqhex00yGyT4Nm1ISIdYfFoTEhNHATp5dvEQjeT4cWSXgrG4Z42CO1
-	 xLfY5fkcugji1Bg/EaFAHnM80o9KawHG7/8llAmWusvok/2LNq41+yPL9xtlZapvtgngW
-	 u8urbJS30dFVpd6+dm2na+A4kvNdbRvhMnW/AAnaYjkn1yavX+3/YjZ3/bHA9swIx/+TY
-	 ZX8uAizQcLbAzAZfBLaOyUWyrXYivAVhPfuNfKuvB719FEGXuAMhLIMptlznXjgEND4ax
-	 HrmtY4NqYq7bpym1QOEVY7ZSneFtmMvRcmqVO8pZEmktmgYwskBS4fHj0BhfFpyUgTg==
+	t=1796134738;
+	b=Mx5oBKRkYIuHVQrSvvEJgdOVOBETsWQLC0m+PJagRscl57v+HEG5yhV3MMlJrvZHaTel
+	 7YMQJ1MUt3CcsNgYNjDwSZNV/vj3JZmm18i62DCSgO0geQPR+Vu1WjFm367e/+hCKkVIk
+	 SMm8fjjRl5G4B0tzAX2QjyHbQIEiIXauIudkT9nAIqszhjRrgPzJr46fStBhIRIPWpExW
+	 LSQoG46MIzGcNj6kYm3VUo/iTPTdGu1pZEVHS51xRx6VYnE7HWGuQ1wE3jdu4ViVfb8F7
+	 qbozh2FrtmGq5z+rsoyI8n1PzL4FMxmC4UqoylCAK+dNXttkTqNRwfgIegOFIaRRsRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796134735;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vhEsBxyaFAz0WRI7Lf89g0FhFrCfheQMrWKaxjIE6zw=;
-	b=qCbMVDWUL3DJe8BD0HDGj6sc8NT/nl+VB0YSZzInbyyMCpkKfuqI4TyXzenhz/amsRrx
-	 6KUjGdznGe/cHKtGPUon4cCAA14jtgloF+QJCwwmG79XwJTlfxgYRvpIt9d//TlJncwMB
-	 IjEbyB7thkOU6sn8exs6AEWxS6xGObUMPevKP6QypnZ60NhjsTVHBnbzBFTfvrCXbjuBa
-	 4v24Pg51uw27pXiVXbNyKobFrRp+5HCpFhX3WS/gkUQ1F03uGQWpjed0tTUGk/TIcUa4W
-	 ByOhE4fDvrS0NJbc2mYnxDLlSedunxEnoRXn07VLO7LSZGxTJc5keBOcvi/iMoZZC7A==
+	c=relaxed/relaxed; t=1796134738;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FuTXk1XppFyzfgf3tZzS5GtSXuSPUdY/ESLcPeafZwI=;
+	b=o3E3dyKSyf6oDkMEyTl1SGQBdWzfHBNusQxZGqTcE8e1LeVCzj96hUXikDSSNF/j9lG0
+	 8jPveUz20Opak9afQCtDGCig5mPi2fV9hlCnXjK/cfzOyNamZ9P9ACQJVMFPKk6Ej7P40
+	 FRVPAN1x0CwXDNbPIYqxAwgf8AWNzKEg+Epwj8Q+cXozEHjJYotivXXuZL0SIO9iN4O7I
+	 MQdzUXrXYPpgapRoDqiSZPnWV+EzAy2QeJB9ofppqlvyZSJBLQITjp+iI9U4Ma0ezLxR0
+	 yxp+rSLYd+29W+F0RI0sRxj8mXVroESzUEn3Xb3S8jOr73yAXnLHPEBeLKvg15ahjDA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E1ED51F00893;
-	Tue,  1 Dec 2026 14:18:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A1AB1F00898;
+	Tue,  1 Dec 2026 14:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134735;
-	bh=vhEsBxyaFAz0WRI7Lf89g0FhFrCfheQMrWKaxjIE6zw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=M8RasHikOY/YS3UwMMSRjCkATSTu0jPYiy8uDNSamFB6oPumZ56chxDo6skEiOhpb
-	 A7M8gtES4oPWqSpgfwjTsXwd/TCBJ+fmedpzleGHFe1UoDcCWaAWvtYEXJFN2FUSY5
-	 fOR6vbZ41pnTKka7hkZe89cCQ9O2NNXrTmuKYtw1dCsO6Ctdcvvb5GiVUc/sBj3qcw
-	 ojvTcPvvk/2IniwIqN/LynmE5T8xGJsON75onvNGm7aPXTflsh5MS00EGW6Tz1nyA6
-	 HH6wD4EL8zSxq9VxAk5EKuMU2Bfp3pxKDO7FVktsLETMRiWRBqVeGjWrxLnR0zq64Y
-	 qiJ8JLH+cE59g==
+	s=k20260515; t=1796134738;
+	bh=FuTXk1XppFyzfgf3tZzS5GtSXuSPUdY/ESLcPeafZwI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RbiUsiGy9M+/cOkSTDYTpBohLjPcNBLMnE1rTXcity4MCSi/C5DGiwRwOuvmfTYe1
+	 lgDL/FNnNyC5GzmDfTUGEtGkLEAEuWbVkvAEJTFDYAwP0gkw8qyUqFtEuT9jn/6nMs
+	 APTK8VG4G8nVpwoamKw+daN4+WX3uc2hgvA6ZqQr8416BMcEs6xgYl/4/JqHf9/qFa
+	 xfCc4tcqeYngpNqj6DHpGMDsF3edFxdWx23ZMGg/XKWa8EWl7KBUrkXNZcOqpmwG7z
+	 QIO86qHmMbE9sdzTq7Snjkt3apl+1HAzHySgQhb6EPjbYjoHPiYl5mZy7RkgxVweE4
+	 Mewg3NF5fy6Ew==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D4BB4EE1E;
+	by lkml.kernel.org (Postfix) with ESMTP id A288B4EE25;
 	Tue,  1 Dec 2026 14:18:48 +0000 (UTC)
 From: Christoph Engelbert via B4 Relay <devnull+me.noctarius.com@kernel.org>
-Subject: [PATCH 0/4] pNFS: reclaim uncommitted layout writes after a server
- restart
-Date: Tue, 01 Dec 2026 15:18:34 +0100
-Message-Id: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-0-d2b7dff70c94@noctarius.com>
+Date: Tue, 01 Dec 2026 15:18:36 +0100
+Subject: [PATCH 2/4] NFSv4.1: retry a LAYOUTCOMMIT refused with
+ NFS4ERR_GRACE
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -85,132 +84,74 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNQQrCMBBFr1Jm7UATxIVXERdJOqkjTVIyU1FK7
- 26iy8fjv7+DUGUSuA47VHqxcMkNzGmA8HB5JuSpMdjRXowdDa45Ci7uUzYNJSVWrBQWxwm7UBL
- lPKOns5v6JpKH1lorRX7/fm73P8vmnxS0x+E4vo+Seh2JAAAA
-X-Change-ID: 20261201-pnfs-layoutcommit-reclaim-nfs-testing-be4ad2026feb
+Message-Id: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-2-d2b7dff70c94@noctarius.com>
+References: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-0-d2b7dff70c94@noctarius.com>
+In-Reply-To: <20261201-pnfs-layoutcommit-reclaim-nfs-testing-v1-0-d2b7dff70c94@noctarius.com>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
 Cc: linux-nfs@vger.kernel.org, 
  Benjamin Coddington <bcodding@hammerspace.com>, 
  Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
  Christoph Engelbert <me@noctarius.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4826; i=me@noctarius.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1533; i=me@noctarius.com;
  h=from:subject:message-id;
- bh=JxTiFBVbIqxmA3fAfyJ96TNI9ybC06NewaNi0iHIIRo=;
- b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrDtdAbMlY64JB9wvdPkVeyeJI+tHr/8eRb1mTj
- lBYSuff2g+JAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaw7XQBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgznjCA//eS4yr/iPKIr7oneKpV5zm04d4+pHUNO
- oFsNJuG0dBoYIv22gkpZ6FzjQr8icJ+oI7BoNPfYxXLRuP6Ni9irhgUdY3vz0WRt2sVrmaMfEGu
- 2/YZsysABxI7+DNjKAZnC3y/MEdWpUShXuzSZY4UNCDRD8L89Yv6nWgplxZktVxtBs7fiP0SCOI
- kDH4KfyVOzGQG/gyFU6gOFp84lvEEK0gKYZXqzqchm1QeAcW02eWRPFvNva/KFbsJFf8j5rvAX6
- OjNVpmOFSxOqlbM7S352qhBrfnqP2Zbafk8I2LrIR4r7iBDlTPvS3/ZkZkwlhJOKwpcQznAMVAZ
- TqizFWDy/iro3YJ06CoMz4y3UVOcI6DoOlsyOwmXflPBryP8F3GNcV/BjWesUbY2aS4zjDocPe2
- fIb/ehs/VYodxIoyumEC6BCgmqYKpRr5wVjRY95XeW70BZ52hMk75NpBfnqp77NxmXD436CmKzd
- 7VpT9lQlP/PrLOUqMwu3KQkUdkgjtI/TRRLVqp0Ubig7r97MrzlbRVthSnbrq6Kz24aybm9B2ve
- GQz1MLreS+YpVp32DpLgxBze0yQbIWSDsQzbabzUxvWN+Nxdgzk+a1iPX2v/9eXuuUTsmygDWDr
- h2sw76L5O2FQMDhfvHo0Io/JVzTT/HzdKFPMPnjaAJH3BRxkUwRs=
+ bh=/qVVfOVL3ByXXC1JsA3pGC/8blspNree0d/rkG4DBx4=;
+ b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrDtdDqsequfSm20wUxcAaxltNye/KLWkv6pgdr
+ VfgtNVbCa2JAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaw7XQxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgzmfNA/+OaudvRrRbLOwijGQqmlQlwUegrW/VTp
+ EhPLj7qE/hstT7upE6XwUGVW25oixywzZfcYw57vqFdT+0Cb8KQGiOYd0ebXHDgFY80nU3R4GnU
+ L/DFE0Layd06S/Lea4FnYm2Q/Zn4iRbK5dLwTfWsMcidAnwK+yUiMTz0s4Ce0QYTILeAMLLg7ME
+ KkK8nM7MAGD1m2OmJXXsY5K2sS4Iq00DkgZbZ7TzjAmIc1KvohPTeTGL6i2YX5QjsnrN4OQaiwZ
+ jpze+dXdWvPqgs9+TNJnWYNLGxl7J2z+rIThGDl8g24ZWZWemYoY+22HAHB0/0lJrb1R8bK5Vgy
+ aUFyjK+MP+nyyjKMFgMnsX7nMWl1ITC5udBRxrqy0GRLQEml1id2LB+TGNYSH1jiP4zQAKPDiCA
+ ShQwgNcoCIVZp+ZCX93/JIyRulFW8VsOuAkw7omGfmfWbNAC+kJSL6Mutod7+acgussiQoIHEWs
+ G1M5u/bahaL43mn63IP6JjOtE6ZpB9xtmyb3lGIA5yOzkMdZy2x6bma8RDqedLs6iPC2alpHGHA
+ SJRbamh4rgVngkPFBqY1ZtQEtb4KNe49MnoXBGIiFW5ZEVDUt5BhlhFH0qmWy9uwV40dA6diGnP
+ VUrxwBQDDW0M3XeV3hiHiEawqLt19JGdXtsdu1JsEFw8zf84pEjQ=
 X-Developer-Key: i=me@noctarius.com; a=openpgp;
  fpr=BBAF0847D9D88173B6B9818B585B9C1348DD8339
 X-Endpoint-Received: by B4 Relay for me@noctarius.com/default with
  auth_id=1712
 X-Original-From: Christoph Engelbert <me@noctarius.com>
 Reply-To: me@noctarius.com
+Content-Transfer-Encoding: 7bit
 
-A block or SCSI layout client writes file data straight to the storage
-device, into extents the metadata server allocated as unwritten. The
-server learns that the extents now hold data only from LAYOUTCOMMIT.
-If the server restarts between the writes and the commit, the client
-never tells it: the data is on the device, but every other client
-reads those blocks as zeros. The writer reads its own page cache and
-sees nothing wrong. Its close() returned 0 until Benjamin Coddington's
-commit below. Now it fails with EIO, but the data is still lost.
+From: Christoph Engelbert <me@noctarius.com>
 
-RFC 8881, section 12.7.4 gives the recovery: a LAYOUTCOMMIT with
-loca_reclaim set, sent during the server's grace period. nfsd accepts
-one. The Linux client never sends it:
+A server in its grace period refuses a LAYOUTCOMMIT that does not set
+loca_reclaim with NFS4ERR_GRACE. nfs4_layoutcommit_done() ignores that
+error, so the commit is never sent again. Commit f770d34f7112
+("pnfs/blocklayout: report data lost to a failed LAYOUTCOMMIT") made the
+block layout put the extents back and record -EIO, so fsync() and
+close() now fail for data that a commit after the grace period would
+have recorded. Before that commit, they returned 0 while the server
+still had the blocks as unwritten.
 
- - encode_layoutcommit() hardcodes loca_reclaim to false.
- - nfs4_layoutcommit_done() ignores NFS4ERR_GRACE, so a commit refused
-   during grace is never sent again.
- - pnfs_layout_handle_reboot() returns and invalidates the layouts,
-   and the layout driver's record of the uncommitted extents goes with
-   them.
+NFS4ERR_GRACE asks the client to try again later, so take the generic
+error path, which delays and retries the commit as it does for
+NFS4ERR_DELAY. A commit of a layout granted before the restart is sent
+as a reclaim by the state manager before the grace period ends.
 
-We hit this on a block-layout export served from XFS. Writes made under
-a layout in the minutes before a metadata server restart read back as
-zeros on a second client (about 25 MiB per file, 12,909 blocks). fio on
-the writer reported success.
-
-Patch 1 encodes the flag and sends a reclaiming commit on a privileged
-slot. Patch 2 retries a commit refused with NFS4ERR_GRACE. Patch 3 adds
-a prepare_layoutcommit_reclaim layout driver operation and sends the
-reclaim from pnfs_layout_handle_reboot(), before each layout is
-returned or invalidated. A refused reclaim is recorded as a writeback
-error, so fsync() and close() report it. Patch 4 implements the
-operation for the block and SCSI layouts. It includes extents whose
-ordinary commit was still in flight at the restart.
-
-The series is based on Trond's testing branch, because it builds on
-Benjamin Coddington's "pnfs/blocklayout: report data lost to a failed
-LAYOUTCOMMIT" there. With that commit, a commit refused with
-NFS4ERR_GRACE fails fsync() with EIO instead of returning 0; patch 2
-turns it into a retry. Patch 4 keeps a failed reclaim from recording
-that error, since recovery sends the reclaim again.
-
-Tested on arm64 under QEMU, on the testing branch and on v7.3-rc7, with
-two VMs: nfsd exporting XFS with pnfs on an nvmet NVMe/TCP namespace
-(SCSI layouts), and a client that writes 64 MiB with O_DIRECT, keeps
-the file open without fsync(), and closes it after nfsd restarts:
-
- - Client connected through the restart: without the series the file
-   is lost (size 0, all zeros). With it, the LAYOUTCOMMIT with
-   loca_reclaim set is accepted before RECLAIM_COMPLETE, and the file
-   is intact in every run, on both bases.
- - Client cut off until grace is over: the data cannot be saved. On
-   the testing branch, fsync() or close() fails with EIO, with or
-   without the series. On v7.3-rc7 both return 0, with or without the
-   series. That report comes from Benjamin's commit, not from this
-   series, so a backport of the series should carry it too.
-
-The reproducer builds both kernels and a Debian root file system in
-Docker and runs the VMs with QEMU (KVM, HVF, or TCG):
-
-  https://gist.github.com/noctarius/bd6055d0c0bb2c9e7d630076ddc59806
-
-Not tested: the block layout (blkmapd), an ordinary LAYOUTCOMMIT in
-flight at the restart, and a server that refuses a reclaim sent during
-grace (patch 3's EIO path; a client that misses grace never sends one).
-
-The series was written with the help of an LLM-based coding assistant.
-It was used to trace the client's recovery and LAYOUTCOMMIT paths
-against RFC 8881, to draft the changes and changelogs, and to run
-checkpatch. I reviewed the changes and the analysis behind them.
-
+Fixes: e59d27e05a64 ("NFSv4.1: Fix layoutcommit error handling")
 Signed-off-by: Christoph Engelbert <me@noctarius.com>
 ---
-Christoph Engelbert (4):
-      NFSv4.1: encode loca_reclaim in LAYOUTCOMMIT
-      NFSv4.1: retry a LAYOUTCOMMIT refused with NFS4ERR_GRACE
-      pNFS: reclaim uncommitted layout writes after a server restart
-      pnfs/blocklayout: reclaim uncommitted extents after a server restart
+ fs/nfs/nfs4proc.c | 1 -
+ 1 file changed, 1 deletion(-)
 
- fs/nfs/blocklayout/blocklayout.c |   8 +++
- fs/nfs/blocklayout/blocklayout.h |   8 +++
- fs/nfs/blocklayout/extent_tree.c | 118 +++++++++++++++++++++++++++--------
- fs/nfs/nfs4proc.c                |  11 +++-
- fs/nfs/nfs4xdr.c                 |   2 +-
- fs/nfs/pnfs.c                    | 130 ++++++++++++++++++++++++++++++++++++++-
- fs/nfs/pnfs.h                    |   8 +++
- include/linux/nfs_xdr.h          |   1 +
- 8 files changed, 254 insertions(+), 32 deletions(-)
----
-base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
-change-id: 20261201-pnfs-layoutcommit-reclaim-nfs-testing-be4ad2026feb
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index bea74c922655..ea7bf329771e 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -10089,7 +10089,6 @@ nfs4_layoutcommit_done(struct rpc_task *task, void *calldata)
+ 	case -NFS4ERR_DELEG_REVOKED: /* layout was recalled */
+ 	case -NFS4ERR_BADIOMODE:     /* no IOMODE_RW layout for range */
+ 	case -NFS4ERR_BADLAYOUT:     /* no layout */
+-	case -NFS4ERR_GRACE:	    /* loca_recalim always false */
+ 		task->tk_status = 0;
+ 		break;
+ 	case -NFS4ERR_OLD_STATEID: {
 
-Best regards,
---  
-Christoph Engelbert <me@noctarius.com>
+-- 
+Git-157)
 
 
