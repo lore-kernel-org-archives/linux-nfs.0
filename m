@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124124;
-	b=MvaRFiIA/NRrsgTi2TiKiLQdv+3eWok0RhHrTF1WthBlKZYD4yhyRy6+cQ/Xn+E40l/A
-	 R95bsDiYfkmx1b0rbufZwnkwST2CkJi+BfyyEKUSE51nuR/n9YdFcixGvVPVsOMfVUKpy
-	 YA0BFjP2CQga3D3azZjv+a/WxM0b4yBjwPu+62ikhr5eStiZJX/phk++ZTDC8f9j1cdrK
-	 /uSjFnevWRrIJw7cdaf3ijqYd+seBwVGUh11jlLWDDVfk1np8mU4NeKDrr8lfxuZWHBU1
-	 ixyFw77xLL+OgaH886JgLzL8m/1PyKSPB8QqDz2iWmlm9cC6jFZFh/TqPPS19oxU6rQ==
+	t=1796124125;
+	b=hbJuOFxvgaaAgYPfmq4gbKfe+XmnOPWjEYIPznm+QVLw0DGpPF+2QBwaFTsF9xieTThR
+	 remt7SiMR7uUlzsZAKDd3qUexq5WDKvk8UMAFMjh3sfKyr9MpVxTByUM7b/g1ftoW0lGE
+	 nXwbi0B/LRRZeC7dtVBwGf31v4u4ZDBXdmF4pqRqbTha6zWglmXaj8vJ/cAaqxrNupa08
+	 TdWGLzGCOQfACrm2oY8KxlPaMR31tuDvIi07nmhJ0E/1OIV123z48LkB3WsVK6sOwzNxV
+	 GcZSkHuU2+yobw1DXXhqqJ0xZOGjabRjASADQWsp95Rp6dK4LEG4u1zV84DlO3THhWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nFOi4zwW3bfVYVdXZoXjRSngjxlUbfQ5Itz8e16Cpmw=;
-	b=RS2LprtoQzqJq3rw1Oppu5yQbgPZpv0QEOEdg7QsWBp0xatR5bLixvxWsBSR4HEErC2J
-	 RkDZ129dzWCQ30W3JZAQimv5CCepJUoAGulhdEfoPHtCU1koRVnKRq9Uo/ulGGXSCYffH
-	 WRP14yrMUDCzydHCuh12VwB1NDjLCgfSN0EhRU1dFXtgBDc+yGGmp3td1ulkEAsCo+5Oa
-	 unhPJ2oiH28ocktnFrwvX6SlEz816q4COW3O2lmXGDvnEcEWJvWRo6Y+Em1/H2U4C3aPo
-	 Jp3zyroddu5QpIlkiTRDN5k89lnyqw/9tEsSpo3ZMhDKc7OBqCw97ONoHUWTXIlzHsw==
+	bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
+	b=XmdL/D3SOvB6kRlQ4TaRYLe2/yiqHaRdf+C2yOcvKC3mOpkhNHMUoLji5B1JqMhoPQKO
+	 NGxwn17ciu7hc7W/an4+NUrxj9ZbyFuBvJpUCMvjIvGfbkmsWfaPl/C5R/s4SLQMj7S2/
+	 TT4wgVb8e7ubD4XU48gUcHVXo9p2TyEtEZsna+KYu39E4NngqGB07ZQbSc6bA+Fgjw1dB
+	 AuVxObA95lyVi46DdFc398m/mn0aTPKmH1LausvTQLvbQE1njCWNEEHk9LqE+dSJNnpoX
+	 ru0z9qtaYX+Nx/H1iILMY1FcnJ6EptLwU6bTJdsNC2ERr91gApl3NCiZ+/uOylN/fug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lists.scylladb.com;
 	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=DjH2ijpA;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=WosHa7Bi;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED91606A33A
-	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 11:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED91606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C11606A32D
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 11:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C11606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=DjH2ijpA
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7860609f8f.3
-        for <linux-nfs@vger.kernel.org>; Tue, 01 Dec 2026 03:22:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=WosHa7Bi
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso844378f8f.1
+        for <linux-nfs@vger.kernel.org>; Tue, 01 Dec 2026 03:22:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796124123; x=1796728923; darn=vger.kernel.org;
+        d=lists.scylladb.com; s=google; t=1796124124; x=1796728924; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nFOi4zwW3bfVYVdXZoXjRSngjxlUbfQ5Itz8e16Cpmw=;
-        b=DjH2ijpAsBQJ4704pSLT4z64o+yUXTEh846tLgvVRKhvbAhEKPLtUsyoHmOkSvrX03
-         qNnQVeEd36stpwti8DSsHF2tHybLVRef5og68RG/lRzugmOMa38nE3nlO5OlsqhahfCo
-         70sYJfs9wfclKdq46See8ICJfUhuFCcjyOpP85rYl0yIbHWAyDcbOZ9w2E/23LqnbX/D
-         b34MCyKAznCyu7vuI9uJ+nyCUHnZf7HKiG4KXaC294yRfIFKCB7VYlMYm85bqu6uB83q
-         MhECnqmSvNI2v9AsI7MQMQXz3/sG1j7W7xpsOkbJZNYgMedJiAQBvEu797tcA4JEePsB
-         620Q==
+        bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
+        b=WosHa7BinVATOrB75f4VYFbeBOjw137qlhO6WugEbbFclKUjxedELPqq8qhxV1s3au
+         V01Y8LFdIVA/WkO0Cp+5Ev8ySzQxcE/WDI24U5Mg04253kPDrxV6BBEDWIwtVZSCk92+
+         DD9ZTwDC2kYqePnGK4VV8phQSau08PNbkbh9clT0E942BalaP9MGGDO9JM3CRkSOYZoG
+         WlaAC/DVOurY3hThnW5O5/8wem5CYHDtan33hsZEKWbFtkoHf7WlMCiqtNdfvSBZNgt9
+         apN6G8Pqo3axUKQKfM6NIc8WiPtMuAKzESAFRD75XNkCSs9tJGmNLY4P17ODW6MHJedK
+         e0yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124123; x=1796728923;
+        d=1e100.net; s=20260707; t=1796124124; x=1796728924;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nFOi4zwW3bfVYVdXZoXjRSngjxlUbfQ5Itz8e16Cpmw=;
-        b=uu9ocr2iuS1TBCtLvA2T0Zxi495F7fa5ggQfwCoCR3uF/n/KhNtm8QvLG8E/qmRcdv
-         zjhYzwTImNyLsLmN4dVea3d0VQKWa9vTkuUp4mazrjZi746hpdFcm/jm8Jv5OrWWP+VJ
-         MtDeQbX9vnZuiUUmsGfVLasNtk2BEM3tz81E2yvBxcSucEuCSF2Ngj9VhpqrV9imeZfi
-         lHiEqi2vZpsjTnr87ymbjfce6t110wPTAQjF2FDc6uHj6XzSy6/yMZUyb43lh/2VgMAs
-         bxvTvhq4eMII8q9NRcERt2CyN+At4n4wba4lX3iVYZvcI2OT7AWlf5/0XNrIGqklGPGR
-         +52A==
-X-Gm-Message-State: APuU4Z+c84C1RvPu76S7pV5v8tIZktNS2t374YX98lfWd0pQ5iF759aP
-	fGp2cXVYdoYaUeNFyHqvee1BLQTMOHJUyQxi7EYoW+1rDp2FHNyLxg3UKlunFmoS7CIuUJfTOVM
-	t6+6K
-X-Gm-Gg: AZFdTZdebYw0hl3DJdL+YGJQIiK166UNT8q/fKbmLyF07+eiM64i2lrqVWHCeM43Ica
-	X3e2X3mTLkWitRJ2yybk9sH2F6b5AbfSIYjQ4o+nI8qtDvsJemg/FqnIQm9h6f7iLtTd137CHGV
-	gwg49NMUwRPo2ZfJHF6zGAIJYmdcWEAIaA0b4tsJE1tKXCAWimedGgGndCiMwQ8E9W/BPDKjuPk
-	jiUAKGk9oDcgW3sewFm4iLE2P2BM8diJRIUAlyQ41ysQ9Fv74PKcuB2wZnpk9Mwc86JRXQffKxZ
-	CxZmTQlzGvKejoq9xPqU9NxVusaIbphICWov2aB3tpF0qGxPfPrv2P3CtIAHN7liurDUXywGESz
-	fxiGpUxbnUVl3JIV+4e0pULYO1u3hKzZDZs0OCd10Qfo+5g06rdRxbN49WJmZo8nNmb5aB4T/eJ
-	HQAmnVmm7E2ymjtFNhVRl2cq3OM8Iqf1Kg+GJAUHXB7UIqs8XGS9zsChvwIZjt4+rtxixT0N0in
-	cE3fM+ZZ8KD/Dvx4RPDkhxvMfFLkc+53oK6rh0wnDjW6pJePb9NitoyXTzoP/c5RHWkc6xXRx5p
-	NbkN2CyM2CGYZnL9X0B9U1tQ6Kxru/WEr1R36rBH8MgqFULqMwd/lifOnQ==
-X-Received: by 2002:a05:6000:178f:b0:4a3:d77e:4659 with SMTP id ffacd0b85a97d-4ac37756993mr70569192f8f.6.1796124122600;
-        Tue, 01 Dec 2026 03:22:02 -0800 (PST)
+        bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
+        b=0jAEDV0BNPiZ0MCchFKGUJZ+kwZ4V+xwnnd4h8lCXWaaG0odR7iFZ8VlFqJ+gTlFKQ
+         rT1j+XZ5oyOtwOnYLSl5ImnIvuX1zZapDsTrqwSNv/hCnAu8mEJGpI4P2/xgfP2DHinj
+         pZIEsq4gK63mse/YLZ9l8xZC3m/mHTG3nsAasi21UXRFkUE3i8TWoMI7mAZORqiU4Wbw
+         oyv2HLYzMTmZNYcDS3iV4KZkVgyZxZkKYmfmtkE8NzgVeRUuR4TZS/RadX+gFq4PcMgs
+         fyrsSxGUZGp8+BYgltkCo/qFfc6FaP12KooPVNCx7hWgausWLq/tdFRJNcA5hD+Z2rmX
+         ZGvA==
+X-Gm-Message-State: APuU4Z/0+FsN6/0KBbMZohIQ0jcQEjL08OqbDIzP7S4jHSr5yXNKxoa+
+	f5nldOKC7SKCjtC4QEnVZzS4TSAH2BsRYif13wJvyN/BU2nngYoify6RgtxmMtiUj2hClCnZ31p
+	Sta+Y
+X-Gm-Gg: AZFdTZeNYmlK/NIOEsYVHCdKR5dOagX42uFE56IBWJzkkJYwvX79NXIpMBFkUabQFxf
+	Eb+8jJlknNZP7njxozL7ENqBIdWc0Peh53oUmVg6jI0qAAtL7aqnctglrC27rxGDuwmCD7xVtXu
+	K9IaqhvmCJe8/7Y0VFbJUGl8+OiwbxRjnOQeXzqstBdZROZarZmLtCUfwl3jbiLQ+NUtOviNTcn
+	PlT549cugkKYPBaVCtJoF3zMrDvtuWiAkMuZK7dXvpgc3q9uJftyO2AY3Xuq2WxNT4DHk1H4HLU
+	K6ELv7OYA16Qm1fElp3Bb7suULZx/sRe2xjXAfsELYAw4XObenfgHRT8xvxHC+PLxa6fy/fdFHf
+	ENAUFQfWnyQD09Dxwzo54z8YrEqW1E/lPrJzb+Kd9EI/poGWvpMNVgJu49lq6HOZMH/std1WcVa
+	JMThMmHZAQkJgYJ6nHscv59P0/JIeSdAViBPDMD3DxYib9rmK5+faT36k35MTp8ZoQglmoMj42X
+	hjv4Q2VQZ4nbbvATvYu1iYwY6oBv/4Oh8zNM8F/0adc7eQBijuDl9VwTe8w/QvkGA03xyZAX+vq
+	5P7oyJsM2UZGXKkxijLEdge81yDTiJHpCazejE7lXsgNdBw5jQQBq+dqzA==
+X-Received: by 2002:a05:6000:2303:b0:4c6:5d10:b9d7 with SMTP id ffacd0b85a97d-4c65d10bdf3mr12541010f8f.53.1796124123796;
+        Tue, 01 Dec 2026 03:22:03 -0800 (PST)
 Received: from avi.scylladb.com ([2a09:bac6:3ac2:1137::1b7:18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm67625054f8f.36.2026.12.01.03.22.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm67625054f8f.36.2026.12.01.03.22.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:22:02 -0800 (PST)
+        Tue, 01 Dec 2026 03:22:03 -0800 (PST)
 From: Avi Kivity <avi@lists.scylladb.com>
 To: linux-nfs@vger.kernel.org,
 	io-uring@vger.kernel.org
 Cc: Avi Kivity <avi@scylladb.com>
-Subject: [PATCH v2 5/6] nfs: advertise FMODE_NOWAIT on writable files
-Date: Tue,  1 Dec 2026 12:37:18 +0200
-Message-ID: <20261201103843.2855815-6-avi@lists.scylladb.com>
+Subject: [PATCH v2 6/6] nfs: set FOP_DIO_PARALLEL_WRITE
+Date: Tue,  1 Dec 2026 12:37:19 +0200
+Message-ID: <20261201103843.2855815-7-avi@lists.scylladb.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201103843.2855815-1-avi@lists.scylladb.com>
 References: <20261201103843.2855815-1-avi@lists.scylladb.com>
@@ -101,164 +101,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Avi Kivity <avi@scylladb.com>
 
-FMODE_NOWAIT was only set on read-only files, and only by
-nfs_file_open() - nfs4_file_open() never set it at all, so on NFSv4
-mounts even read-only files did not get it.  io_uring gates
-REQ_F_SUPPORT_NOWAIT on this flag, so every read and write on an
-O_DIRECT NFS file was punted to an io-wq worker before the request ever
-reached NFS.
-
-Now that nfs_file_direct_write() honours IOCB_NOWAIT, set the flag
-regardless of the access mode from all three open paths:
-nfs_file_open(), nfs4_file_open(), and nfs_atomic_open().  The last one
-matters because on NFSv4 a file opened with O_CREAT goes through
-->atomic_open() and never reaches nfs4_file_open(); without it every
-newly created file would still lack the flag.  The buffered write path
-returns -EAGAIN instead of warning; move that check below the O_DIRECT
-dispatch so direct writes are not caught by it.
-
-pNFS is excluded.  pnfs_update_layout() is reached from ->pg_init() in
-the submission loop and blocks - on NFS_LAYOUT_DRAIN, on a pending
-layoutreturn, and on the LAYOUTGET RPC itself - so claiming NOWAIT there
-would only move the stall into the io_uring submitter.  Making that path
-non-blocking needs a nowait flag plumbed through pnfs_update_layout() and
-the layout drivers, which is left for later.
+NFS direct writes take inode->i_rwsem shared, via nfs_start_io_direct(),
+so they already run in parallel against a single inode.  Without
+FOP_DIO_PARALLEL_WRITE io_uring hashes any O_DIRECT write it has to punt
+onto a per-inode work queue, needlessly serialising them.
 
 Assisted-by: Claude:claude-opus-5
-Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Avi Kivity <avi@scylladb.com>
 ---
- fs/nfs/dir.c      |  4 ++++
- fs/nfs/file.c     | 24 ++++++++++++++++--------
- fs/nfs/nfs4file.c |  3 +++
- fs/nfs/pnfs.h     |  5 +++++
- 4 files changed, 28 insertions(+), 8 deletions(-)
+ fs/nfs/file.c     | 2 +-
+ fs/nfs/nfs4file.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index 49437037f948d..a3089cbdc1cf2 100644
---- a/fs/nfs/dir.c
-+++ b/fs/nfs/dir.c
-@@ -42,10 +42,11 @@
- 
- #include "delegation.h"
- #include "iostat.h"
- #include "internal.h"
- #include "fscache.h"
-+#include "pnfs.h"
- 
- #include "nfstrace.h"
- 
- /* #define NFS_DEBUG_VERBOSE 1 */
- 
-@@ -2209,10 +2210,13 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,
- 			break;
- 		}
- 		goto out;
- 	}
- 	file->f_mode |= FMODE_CAN_ODIRECT;
-+	/* See the FMODE_NOWAIT comment in nfs_file_open() */
-+	if (!pnfs_enabled_sb(NFS_SERVER(dir)))
-+		file->f_mode |= FMODE_NOWAIT;
- 	if (test_bit(NFS_CONTEXT_O_DIRECT, &ctx->flags)) {
- 		file->f_flags |= O_DIRECT;
- 		open_flags |= O_DIRECT;
- 	}
- 
 diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-index 38f830a6467c9..8e119b55577d9 100644
+index 8e119b55577d9..0259c3a07f72b 100644
 --- a/fs/nfs/file.c
 +++ b/fs/nfs/file.c
-@@ -71,12 +71,22 @@ nfs_file_open(struct inode *inode, struct file *filp)
- 		return res;
- 
- 	res = nfs_open(inode, filp);
- 	if (res == 0) {
- 		filp->f_mode |= FMODE_CAN_ODIRECT;
--		/* flag NOWAIT on read-only files only */
--		if (!(filp->f_mode & FMODE_WRITE))
-+		/*
-+		 * Both nfs_file_read() and nfs_file_write() honour IOCB_NOWAIT:
-+		 * the O_DIRECT paths make a genuine non-blocking attempt, and
-+		 * the buffered paths report -EAGAIN.  Without FMODE_NOWAIT
-+		 * io_uring punts every request on a writable file to an io-wq
-+		 * worker before it ever reaches us.
-+		 *
-+		 * pNFS is excluded: issuing an I/O for which no layout segment
-+		 * is cached requires a synchronous LAYOUTGET, and there is no
-+		 * way to ask for that without blocking yet.
-+		 */
-+		if (!pnfs_enabled_sb(NFS_SERVER(inode)))
- 			filp->f_mode |= FMODE_NOWAIT;
- 	}
- 	return res;
- }
- 
-@@ -743,23 +753,21 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
- 	errseq_t since;
- 	int error;
- 
- 	trace_nfs_file_write(iocb, from);
- 
--	/*
--	 * FMODE_NOWAIT is not set for writable files
--	 */
--	if (WARN_ON_ONCE(iocb->ki_flags & IOCB_NOWAIT))
--		return -EAGAIN;
--
- 	result = nfs_key_timeout_notify(file, inode);
- 	if (result)
- 		return result;
- 
- 	if (iocb->ki_flags & IOCB_DIRECT)
- 		return nfs_file_direct_write(iocb, from, false);
- 
-+	/* NOWAIT is only supported on direct writes */
-+	if (iocb->ki_flags & IOCB_NOWAIT)
-+		return -EAGAIN;
-+
- 	dprintk("NFS: write(%pD2, %zu@%Ld)\n",
- 		file, iov_iter_count(from), (long long) iocb->ki_pos);
- 
- 	if (IS_SWAPFILE(inode))
- 		goto out_swapfile;
+@@ -1015,8 +1015,8 @@ const struct file_operations nfs_file_operations = {
+ 	.lock		= nfs_lock,
+ 	.flock		= nfs_flock,
+ 	.splice_read	= nfs_file_splice_read,
+ 	.splice_write	= iter_file_splice_write,
+ 	.check_flags	= nfs_check_flags,
+-	.fop_flags	= FOP_DONTCACHE,
++	.fop_flags	= FOP_DONTCACHE | FOP_DIO_PARALLEL_WRITE,
+ };
+ EXPORT_SYMBOL_GPL(nfs_file_operations);
 diff --git a/fs/nfs/nfs4file.c b/fs/nfs/nfs4file.c
-index 9a434f5dda8d3..1cbb4160377c3 100644
+index 1cbb4160377c3..bdb8012f3d2e9 100644
 --- a/fs/nfs/nfs4file.c
 +++ b/fs/nfs/nfs4file.c
-@@ -89,10 +89,13 @@ nfs4_file_open(struct inode *inode, struct file *filp)
- 
- 	nfs_file_set_open_context(filp, ctx);
- 	nfs_fscache_open_file(inode, filp);
- 	err = 0;
- 	filp->f_mode |= FMODE_CAN_ODIRECT;
-+	/* See the FMODE_NOWAIT comment in nfs_file_open() */
-+	if (!pnfs_enabled_sb(NFS_SERVER(inode)))
-+		filp->f_mode |= FMODE_NOWAIT;
- 	if (test_bit(NFS_CONTEXT_O_DIRECT, &ctx->flags))
- 		filp->f_flags |= O_DIRECT;
- 
- out_put_ctx:
- 	put_nfs_open_context(ctx);
-diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
-index ce98fe5264acd..13b4ee7c6febb 100644
---- a/fs/nfs/pnfs.h
-+++ b/fs/nfs/pnfs.h
-@@ -908,10 +908,15 @@ static inline void set_pnfs_layoutdriver(struct nfs_server *s,
- 
- static inline void unset_pnfs_layoutdriver(struct nfs_server *s)
- {
- }
- 
-+static inline int pnfs_enabled_sb(struct nfs_server *nfss)
-+{
-+	return 0;
-+}
-+
- static inline int
- pnfs_commit_list(struct inode *inode, struct list_head *mds_pages, int how,
- 		 struct nfs_commit_info *cinfo)
- {
- 	return PNFS_NOT_ATTEMPTED;
+@@ -459,7 +459,7 @@ const struct file_operations nfs4_file_operations = {
+ 	.fallocate	= nfs42_fallocate,
+ 	.remap_file_range = nfs42_remap_file_range,
+ #else
+ 	.llseek		= nfs_file_llseek,
+ #endif
+-	.fop_flags	= FOP_DONTCACHE,
++	.fop_flags	= FOP_DONTCACHE | FOP_DIO_PARALLEL_WRITE,
+ };
 -- 
 2.56.1
 
