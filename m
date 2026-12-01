@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151829;
-	b=lD3vAdJiCvUAuaDAZ9H+Q+lIPMKrjsN5g0nmWKsYwWE0jy//TmCtTIYpxlWr5JizOhmk
-	 ipprsMxZkdjO4uZI9GkJYgS1ZIAAt65MYePacTtfLiPx63EXWSrBuuaKdeWB+5/lCLIjG
-	 S4aax5/FEtab1G2FEDHiqmahQPXjP55PyV01xoKaAZ3e7l+y95Cl2o8sHHZaNTUGCp/PR
-	 XQeALMNthBRn/DAmiwxDKrmNe+gOPv067T0FIcEprbM+9f8XlhwWlnmsb17lYEi7wWFfi
-	 z16ymOGKb89SMT2bkrWg2oT1pH0mvupY0CoC/NcxeeuMuX+EblDRuM1F7ctf7KCa9OQ==
+	t=1796154458;
+	b=YK5g0Nnp+7YsSqBHJU3TFl016NUDgrDUx+5iAdVk4zJ+eHexcvyjST0wJ5YLuLCZ0s65
+	 0quGLXYauZjVYlcgkJ9ZOrYUh9FPSH+iXb4VRFKYm7qqQ2jO/npmj68H0dGEvt+8zlUcs
+	 tJJ+kCfTeVMthjrqenH2A9sNuH293Ilid8nyvSi5RnXYnog+gGsBkS0g0eNZOeYiaxCgV
+	 6TappXvb4Ib+s8OF22n+k7hStoXTkr06V1C463R5po5azdCHBzyee9zFMNL5DolYukU8x
+	 fK7uNqzwdw+bOnOV4cSu1RlJ7O7ogEkpz8Bw2bV2afZQV5FjUqylrX+lpby2vOkja+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151829;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
-	b=nuYngVSJpNUYDSJzrHYupJmVQo/ncuZtjlQRzmHerNCVchGixm39JPfFsh5lJ/39Leak
-	 mubN5ZHYN9tPX8pl8FfwaXoXdzcvLkaJS9CvrbSORcmd+SG80F6qH9JOEQD8CIcswLzUA
-	 Q0767ViOEc+zgWYrihTnWQFnFqOXD9/Jh5tzO7HyKhK4UrvJNZQLhRARwFx3xRUUxsktJ
-	 v8Taq+Av1bND4bujuqTjQdoTrtxeI0VSYzwQiqtDjqK55oMnCVxwYMHWy/XL7YSM9Um4o
-	 71HX52ZMs1KSOr/8CWPGnf3tb13BS7881NA6wylHIs8rpsBS7uC52A63WFqIAENIfYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154458;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Scanned-By;
+	bh=VDiICyCPoE2oSnAwZDCKub9FYdZaqCciBPQWhy4G8qE=;
+	b=RZW0AZ2gyeByOpVVj7E/m0J8hK8aUnWtUAiPE6LVr96NJjeH4J7f14uuKZ5yYSaWOA5h
+	 kmjQYR8vAmjM+uVQEHy+9LScNgcDYZ/sN382pSnqwykoqe+ciH5pDA8mz4wt9UtTeHsO5
+	 u5VRq0owQJgFdqgRIKP2HgfugkJrDuK6E/z4nbjNQvwh0g3JIqdZtJJrWWPSn/bTr+Zwr
+	 xoEZ534jEu0Gk2b719G/rPGT++ayVfRn6R3xwJd7N47H7rwWNGLgc+pDfCBRdZWnJTye4
+	 T0CPfKyhKLmqS2R3sHPgrwKgbM3k9PPTPY74GMGeXhVoIZFzTU01dcuHnvZUuQPaCZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VYlqXgPc;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537A9606A320;
-	Tue,  1 Dec 2026 19:03:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A677606A339
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 19:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A677606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9391F00898;
-	Tue,  1 Dec 2026 19:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151829;
-	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eSvP4cSOsSHLgn1eK3qNHxQWREMfYsVUSC5/o3PWJFDwhOJYkjPb71ctkYWUXFw7G
-	 9tCHkW3DsX8jVtUrTKT8z3uYsCnve4/J0L/rhHdlG3CHI186CtXNCAuFSZv5IXhhKk
-	 IqRdE44BDvhYjma+LxRcx8Wa8mw6gYgDM63pwt1rfGsOlZaHvG8yY6Ng3XHe8npjOz
-	 v1ah6OTKIND9Nh/GVnV8cFbXEqVt/LcKXj+YZPbP1Lf4TcazPNoVgxPwbXlTlTnMhF
-	 F67A4vTgI5mpP1HomQMmMjSTggpSCLtMm4Y7TJK7IbcGzhg7ESRCgGkd69qdltUfYr
-	 ra9PrO00zowQQ==
-From: Leon Romanovsky <leon@kernel.org>
-To: bernard.metzler@linux.dev, jgg@ziepe.ca, 
- Cygnus Qiu <eritque-arcus@ikuyo.dev>
-Cc: cel@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
-References: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
-Subject: Re: [PATCH v2] RDMA/siw: don't complete a fenced READ twice on
- flush
-Message-Id: <179615182438.440683.3345569447219906363.b4-ty@b4>
-Date: Tue, 01 Dec 2026 21:03:44 +0200
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VYlqXgPc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796154457;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VDiICyCPoE2oSnAwZDCKub9FYdZaqCciBPQWhy4G8qE=;
+	b=VYlqXgPcOWNwACeWj0RvPTeCwSLZrdck3Nlt8ck7cMMMo5R8n42zH9HJ2AIHv6eWddGp44
+	oBPBhLYmiyo/Yso+dNoisH7+4NLZ2yZIHkbXhn+hoOAS0gKPbbWqycXbJhhqHv0Ke9ixFL
+	G1LquZeK4yUBmLVs+FzaA2tr2UyJV2E=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-436-2_0GTPvoOrO9LX9YSGaoVg-1; Tue,
+ 1 Dec 2026 19:47:35 +0000
+X-MC-Unique: 2_0GTPvoOrO9LX9YSGaoVg-1
+X-Mimecast-MFC-AGG-ID: 2_0GTPvoOrO9LX9YSGaoVg_1796154454
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5E1461933F88;
+	Tue,  1 Dec 2026 19:47:34 +0000 (UTC)
+Received: from smayhew-thinkpadp1gen4i.remote.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 326C218011D8;
+	Tue,  1 Dec 2026 19:47:34 +0000 (UTC)
+Received: by smayhew-thinkpadp1gen4i.remote.csb (Postfix, from userid 13752)
+	id 99ABA5D27D82; Tue, 01 Dec 2026 14:47:33 -0500 (EST)
+Date: Tue, 1 Dec 2026 14:47:33 -0500
+From: Scott Mayhew <smayhew@redhat.com>
+To: =?iso-8859-1?Q?Aur=E9lien?= Couderc <aurelien.couderc2002@gmail.com>
+Cc: Linux NFS Mailing List <linux-nfs@vger.kernel.org>
+Subject: Re: Which Debian version has working krb5p support in NFS server?
+Message-ID: <aw8kVe9Y9VHeD_-R@smayhew-thinkpadp1gen4i.remote.csb>
+References: <CA+1jF5pNXvipBz8Hh3LWn=H07JJGEJPVH_hWZYCE8GhB96kvgg@mail.gmail.com>
+ <6bf939ae-c29e-475c-9261-0cddfc31805a@app.fastmail.com>
+ <CA+1jF5roNowGUBSAS-v7uC2GzZTgrLzXD_h_HLVuKOsb1qMu_A@mail.gmail.com>
+ <7c0d12cb-4483-4a67-a8a5-5ae75c9f1e32@app.fastmail.com>
+ <CA+1jF5rXRcOV+8iY4q0YpZY3cET3C=syTX8Jd1Sq8ygu3VTfdQ@mail.gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -60,27 +83,126 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CA+1jF5rXRcOV+8iY4q0YpZY3cET3C=syTX8Jd1Sq8ygu3VTfdQ@mail.gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
+On Sat, 28 Nov 2026, Aur=C3=A9lien Couderc wrote:
 
-On Thu, 26 Nov 2026 19:53:04 -0500, Cygnus Qiu wrote:
-> siw_sq_flush() completes a QUEUED READ in the TX slot, assuming the READ
-> is not in the ORQ yet. That holds only while a full ORQ fences it.
-> siw_check_tx_fence() copies a fenced READ into the ORQ when a Read
-> Response frees a slot, and siw_activate_tx_from_sq() copies a READ into
-> a free slot. In both cases the READ stays QUEUED until the TX path sends
-> it, and a flush in that window completes it twice.
-> 
-> [...]
+> On Tue, Nov 24, 2026 at 3:37=E2=80=AFPM Chuck Lever <cel@kernel.org> wrot=
+e:
+> >
+> >
+> > On Tue, Nov 24, 2026, at 3:04 AM, Aur=C3=A9lien Couderc wrote:
+> > > On Mon, Nov 23, 2026 at 3:28=E2=80=AFPM Chuck Lever <cel@kernel.org> =
+wrote:
+> > >> On Mon, Nov 23, 2026, at 5:03 AM, Aur=C3=A9lien Couderc wrote:
+> > >> > Which Debian version has working krb5p support in NFS server? We t=
+ried
+> > >> > to start a test campaign with krb5p, but that project stalled in
+> > >> > September because neither Debian 12 or Debian 13 seem to have work=
+ing
+> > >> > krb5p support.
+> > >>
+> > >> Have you reported this to Debian?
+> > >
+> > > Funny thing is, the Debian people suggested asking in
+> > > linux-nfs@vger.kernel.org, to get a list of known "safe" kernel
+> > > versions and "known" broken kernel versions.
+> >
+> > Nothing you've said so far indicates whether the problem is in the
+> > kernel or in user space (nfs-utils, libkrb5, or a configuration
+> > issue).
+> >
+> > krb5p is working on my Fedora systems just fine. Please pursue
+> > this more aggressively with Debian to rule out a distribution-
+> > specific problem. You can tell them that we aren't aware of
+> > open kernel issues with krb5p.
+>=20
+> Let me rephrase the question into two questions:
+> - Is there a list of kernel versions where krb5p works
+> - Is there a list of specific kernel version ranges where krb5p is
+> known to be broken?
 
-Applied, thanks!
+I don't have a debian 12 vm handy, but krb5p works fine for me on
+debian 13 and 14.
 
-[1/1] RDMA/siw: don't complete a fenced READ twice on flush
-      https://git.kernel.org/rdma/rdma/c/1710f2bc990a31
+// trixie
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+root@trixie:~/cthon04# uname -r
+6.12.118+deb13-amd64
+
+// trixie client, trixie server
+
+root@trixie:~/cthon04# mount -o v4.2,sec=3Dkrb5p trixie.smayhew.test:/expor=
+t /mnt/t
+root@trixie:~/cthon04# grep krb5p /proc/mounts
+trixie.smayhew.test:/export /mnt/t nfs4 rw,relatime,vers=3D4.2,rsize=3D5242=
+88,wsize=3D524288,namlen=3D255,hard,proto=3Dtcp,timeo=3D600,retrans=3D2,sec=
+=3Dkrb5p,clientaddr=3D192.168.122.157,local_lock=3Dnone,addr=3D192.168.122.=
+157 0 0
+root@trixie:~/cthon04# umount /mnt/t
+root@trixie:~/cthon04# ./server -a -o v4.2,sec=3Dkrb5p -p /export trixie.sm=
+ayhew.test &>cthon.out
+root@trixie:~/cthon04# echo $?
+0
+
+// trixie client, forky server
+
+root@trixie:~/cthon04# mount -o v4.2,sec=3Dkrb5p forky.smayhew.test:/export=
+ /mnt/t
+root@trixie:~/cthon04# grep krb5p /proc/mounts
+forky.smayhew.test:/export /mnt/t nfs4 rw,relatime,vers=3D4.2,rsize=3D52428=
+8,wsize=3D524288,namlen=3D255,hard,proto=3Dtcp,timeo=3D600,retrans=3D2,sec=
+=3Dkrb5p,clientaddr=3D192.168.122.157,local_lock=3Dnone,addr=3D192.168.122.=
+114 0 0
+root@trixie:~/cthon04# umount /mnt/t
+root@trixie:~/cthon04# ./server -a -o v4.2,sec=3Dkrb5p -p /export forky.sma=
+yhew.test &>cthon.out
+root@trixie:~/cthon04# echo $?
+0
+
+// forky
+
+root@forky:~/cthon04# uname -r
+7.3.6+deb14-amd64
+
+// forky client, forky server
+
+root@forky:~/cthon04# mount -o v4.2,sec=3Dkrb5p forky.smayhew.test:/export =
+/mnt/t
+root@forky:~/cthon04# grep krb5p /proc/mounts
+forky.smayhew.test:/export /mnt/t nfs4 rw,relatime,vers=3D4.2,rsize=3D52428=
+8,wsize=3D524288,namlen=3D255,hard,fatal_neterrors=3Dnone,proto=3Dtcp,timeo=
+=3D600,retrans=3D2,sec=3Dkrb5p,clientaddr=3D192.168.122.114,local_lock=3Dno=
+ne,addr=3D192.168.122.114 0 0
+root@forky:~/cthon04# umount /mnt/t
+root@forky:~/cthon04# ./server -a -o v4.2,sec=3Dkrb5p -p /export forky.smay=
+hew.test &>cthon.out
+root@forky:~/cthon04# echo $?
+0
+
+// forky client, trixie server
+
+root@forky:~/cthon04# mount -o v4.2,sec=3Dkrb5p trixie.smayhew.test:/export=
+ /mnt/t
+root@forky:~/cthon04# grep krb5p /proc/mounts
+trixie.smayhew.test:/export /mnt/t nfs4 rw,relatime,vers=3D4.2,rsize=3D5242=
+88,wsize=3D524288,namlen=3D255,hard,fatal_neterrors=3Dnone,proto=3Dtcp,time=
+o=3D600,retrans=3D2,sec=3Dkrb5p,clientaddr=3D192.168.122.114,local_lock=3Dn=
+one,addr=3D192.168.122.157 0 0
+root@forky:~/cthon04# umount /mnt/t
+root@forky:~/cthon04# ./server -a -o v4.2,sec=3Dkrb5p -p /export trixie.sma=
+yhew.test &>cthon.out
+root@forky:~/cthon04# echo $?
+0
+
+>=20
+> Aur=C3=A9lien
+> --=20
+> Aur=C3=A9lien Couderc <aurelien.couderc2002@gmail.com>
+> Big Data/Data mining expert, chess enthusiast
+>=20
 
