@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111757;
-	b=Rvvy+HHbgn5qadLjcL2Lg280kMvXGbvWz58R0ThuiAJTNWf8r5Yq3CZK/ucA4MvJE+y9
-	 eO/B2NcgxtKXjeYWec4sCA2oSuifprex9cIeG6En4+waq9B0dKJ4L+Peyc1r3Gn4TC60t
-	 M5/eqaqpgZo12j9KSZvhYZ3BMb/M7wrt3jXze6JEK3h/RXJtuSJNAl1mWfXdPrkOonXaY
-	 yAWpYaTUVoLSgBeRNxBxyBrZra2Xhasi/cDyxtn6bmLo92uRaP1v+oFmf2NZsXkOvwlcS
-	 MC+C3IylA56Nn7aZLNfXo1svEIS1uIl3RtLzKSsYwAgTvO1wsXSXE8G4o1aRzjl7aMw==
+	t=1796112488;
+	b=HLk3tgXwX/O1+TkZ239KU75acuYT6TeKZJnlXjr+KwnIQYTVrg7B+DMds4Ot5Wl7JDEC
+	 FtWP1YHyP0XSFFUve2orDbWpoa3B8wd/v8RIVb+4qCf7G5Hk0g43oLXL2EzOaihX7cELY
+	 Xmqa9fwtUYbSzmwJQ1h6UiYmPcNo1bCaOeLZUAEhQxjIaDZmsS+obE5ZHVNlRopQ5WaE7
+	 YlDJqsxMt2OfCyPNm92A1Unzv2mKDHd4MfW+e4TbGJo1vAk73YjFYWSWJEjCsUZl6CUbK
+	 umm6xMIFW9rp6mPoCAMxZVSwWvoaWXKGWAFTQxCRYF7eVLdJJ7PjVMqxXZck0OGb4fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
-	b=YsQ7tnDa3BIoEFivBB3qKZQuXPwgWgOC6dzhzUpUoyBQLIZ9IXGXxcq9851QGGLiKRgP
-	 wdMZL/2q6VKYe8JUWYGjXrj2HABbXAV443Gu0tl6UmNCCj61aOV2B/QmzZHE/wgYVImTA
-	 07vdA/x7QOkoTipcFZoiJU2tPOEK+NuHXrq5u0JuUwtA9wqiWPueX/xlIx/F6CAeohMkA
-	 2S106cXo4DXOFdfXbi1G/UsE3W6T6TAXsCb9fAg88CJziHxoGPYCvHGE9ZYGi2q9BxXDK
-	 1F24e8u6V9ihdOhMgFLdl/8O7IMsZcaobwVpDs1jT30j0KRlWclPR26g7Egjou3uEoQ==
+	bh=mzrCCS2hC8JYeipd5oU5ai9VNT88Y3tzjoSXclxahA4=;
+	b=5KGPpybIMDKMd5Tf95Mv3luBlSJCpT+/j/XPobv7tDb75XKKBF2ahwwYzjE5ZF0EAyyV
+	 TTva07HgSKLQb1tC7slib03FkoRs/vRQdJ1q7kkBYtHk6zDaD7tPnmwJrBBeIzbhwPeAP
+	 yfa03qnSml54gJXGr7oQAw2TYPb0274vRpy+3rhtPDTRTj27L1ybWHfzEU+In+NAOkWM/
+	 QRvgsbFgKlO7199NXQnAOHaZ10hyzxNAmWroOT/XnLUv0W79NumxPROSgb9tfD6Zoqj8n
+	 QBxHmwcDKQqsTzEKn/D7o3rMJVgaGaHvxodnggRTe7OLr+HKGyno5ol6GnC5wF8e7aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alKp2rCF;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaC7MF29;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CA0606A320
-	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 07:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CA0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16887606A31A
+	for <linux-nfs@vger.kernel.org>; Tue,  1 Dec 2026 08:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16887606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alKp2rCF
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f05bc71e01so48318975ad.0
-        for <linux-nfs@vger.kernel.org>; Mon, 30 Nov 2026 23:55:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaC7MF29
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15dd124bbe7so19437495c88.1
+        for <linux-nfs@vger.kernel.org>; Tue, 01 Dec 2026 00:08:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796111756; x=1796716556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
-        b=alKp2rCFC7hdDXKcZYb7WoTYC9ONly6mODLd3hjqunvH+dadFdQ716f0E5SneteOQU
-         qeP/8n+ZOWCJOn3v6pIVyIaente6xwTOX4jSY/rrfBbkvvGHr6y03/VQw1HhbAuKmB0Z
-         /lSFY6ZloesYmNJ+5gGBKtapy2WgQMekQZJ+r7A6vJHoRcgUnDjMk1f1urEM4ale7BuV
-         ui1PdiNqFHiMTJYLKMxyIT3eOzdoLgMkgHC2mnOuweyYI1OostTsXXv+b98T4JbDl1gV
-         Q9AhluqEmmwkd0RFLBwBUB8n9/2DNQg0ot9wXUm7bNY4tOADFaRzbcXAheDs9/pyJPZ7
-         AOwA==
+        d=gmail.com; s=20260707; t=1796112487; x=1796717287; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mzrCCS2hC8JYeipd5oU5ai9VNT88Y3tzjoSXclxahA4=;
+        b=vaC7MF29n4XMOpKPhLWVeR31Xai3ZdsdxHRfU35/8k4mG7F1yoxndG7gbo31LJy4pG
+         LYQZXmr59tHWbgw3M0O9BmuJEYskcswPR6O3xpHwmZTqDOt3mPGwkB5gxelIZ19KaZR8
+         Jwx8BBTgyvsfPYEp9C/KlBzv0112QMXhZEbQpNRPDgGiK6XEIWaPJqSMw7GjTYV/gkLd
+         s4XXFBbu46xMGMQX0XALbMX080XKZfprWKc351y/zR280qav0DLgdVVEtq1R4OIXd00I
+         gFj7QVdCzK+HD9R9qBmm4+5T0Jz1I0zaF3S0gkNsuV5sLB+NUJ2HKliLHeGoXFYMkGgW
+         PuMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796111756; x=1796716556;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
-        b=b3GK/R7fwag5KJ0SMavp6m4SRrEavok0i29FPeJ/B9oSjvQ8i/7LBYEGP/EyxZTRKz
-         hbeQg54fJP41JnUMPflCfEMi6vZXIYY9j4GH2B9DzPNwqiLai76WE6/HmlYpEj7hX033
-         FliabprbRkuzcSFo39/5J6HelA57GhDIp31myqVhRQRwhQ7k5RrKu81kw5HASbKs5xA5
-         C7DT9q6w48/7SUJLKTC0n+bwogpgaYOTfPkzaOP2t3lPsOCt365yh/s7bScBd7/+aAE9
-         SYRamWxRLg87O0ZgLbm3AYqBnlItGbunDeJ13obc/TWzY0CofMJWcwYulG7BrMLyFyvY
-         Tabw==
-X-Gm-Message-State: APuU4Z/57Mr/F8N9/VTyZXH7NgdZBcykvcNe/5nf8g7DjWKIupvIE42E
-	JZDNa7UN165mF/Urqbu1rYw7N7hhmFpF9iBhi9YFEwLQMtbT203an/AN
-X-Gm-Gg: AZFdTZd69xOBIfX/ke0gNWK41r2cmSqUinpQhWuhkJbVkNlM6lJ24yOiHy7iWFBDi9P
-	UsnTrraNypxbk3Wm7o5G9klopBePF5+v+few9k5jwDYcngCyvpqNd1/3MF0SzdcSwWjw1z98ZE/
-	Y0Mb/YWdpF/Jqk7bsp6/9+d/v3K01pPAGiP/FUTlwBLzottlws0avKWjICRvV/rQtiacGzFMyxD
-	R/DAqRfOsafJSPikZgN+o1VNvt+jYHDK13PPdEVXNDS2UuoTjRJI1+pPSv+ji5Toqk6cxgMdpk5
-	P4J1eA7vJ0otxZqsdVhCADCErxQwkN1UarczZvWfFHot1yYfv33uQTPQ5GewEP1gVpSc7reAgBf
-	CDbZlEESBU6D1f1HLVnErE6sBAumKfestqUy5hxH2XsuU7hcAjhaKThqzNglDTTb0l6sGX0ijcT
-	97oZTcitmlih4mfWoYkVqrVs/HmeDVC7jZsQeDOIyMlrLehoFEINPRSaC57r0EbgCiwawLWpgpM
-	wmhHsnp/2bvzSALjgNlfZpwoqGVB5UH7/8nrOB7ayUIaPe42EM2P0ynxIoa+hfWYNfdyWrHK+Ss
-	i02zLtFzxnFyts+7+94I/1S0V/4N
-X-Received: by 2002:a17:902:f609:b0:2e9:cd03:b432 with SMTP id d9443c01a7336-2f03f1feec7mr340537095ad.60.1796111756472;
-        Mon, 30 Nov 2026 23:55:56 -0800 (PST)
-Received: from Mac ([123.215.20.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm142228235ad.69.2026.11.30.23.55.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:55:56 -0800 (PST)
-From: Jiwoong Wi <dwdnlzj@gmail.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org,
-	stable@vger.kernel.org,
-	bobtobabz@gmail.com,
-	Jiwoong Wi <dwdnlzj@gmail.com>
-Subject: [PATCH v2 2/2] nfsd: reject LAYOUTCOMMIT on non-regular files
-Date: Tue,  1 Dec 2026 16:55:02 +0900
-Message-ID: <20261201075502.22214-2-dwdnlzj@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201075502.22214-1-dwdnlzj@gmail.com>
-References: <20261130070511.65684-1-dwdnlzj@gmail.com>
- <20261201075502.22214-1-dwdnlzj@gmail.com>
+        d=1e100.net; s=20260707; t=1796112487; x=1796717287;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mzrCCS2hC8JYeipd5oU5ai9VNT88Y3tzjoSXclxahA4=;
+        b=D9e5/t1rW4JQTB90GwOAqv9X+GMmOue4jD46TmOHGhwVqj+EnC/pcD9qEdSOhwgfBO
+         jmnaSiWkR8+uSLE4kMqOHAMgptsEoMtMe53NDRGwm0W2ygy5MwDwbbWEpML1JBTQl8hS
+         VAN3eJcSoQT8uvYigDZBGfyt31D151IE9bv5xkBk0XANNKRurjYqfaDApqCaAb5Dgh2S
+         r85oeRfeVgZCr2DmeC592pYwR4nHQBls0aXgjXU82oobQnSuGgNYNNULILEy+gMQUPC3
+         eFnltCIgxDBWTEHXqm/dXes+uz5M9OXEjes30JeELkzjpYOhnObzD1NsxXmBnNup33US
+         ltYA==
+X-Forwarded-Encrypted: i=1; AL+hErF+O2d7V6fK+RHLesGXWDZ4SzRebsbHH9Xj7NGUmRayO0vO/ZsHDLyt11rhCLxyxntO7MSfRoNtv5s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8krJx7Upq+OK9tQI8GeJ4z0A/QF0y4GpSUQMsHS6tQQopLtzJD
+	KOw9vXfslgrM00jGE28wPxnnuafrFyNF3hTo4+B/AXyXvX7awev0HNdQ
+X-Gm-Gg: AZFdTZerUQJzagLbEKQrhOp8EcnvJlQjGzgp6KtB3aeZ6BiQobh4YnQStHUVrOkh4/3
+	1h7jYPWcpUXLvNsJTkeBzbQhB3ksu083sIPd4I1ji0D3J2PHeP6yrEb4Ez09oUx31WA8aIcCZ/r
+	lXeiUS8TGw2+KBmb2GcZFaVVDXuYh1u1k0Qge+j7SX4tP1diz4S3iZr5vFPC/Q2uaOldK+5ueV/
+	2np3VP016N0C6400rWgZolrNe6KtaFhlqoi0Np3VbK3F5dkOZGtAARKF+5A6USQtIb4agGg7l3/
+	Og+/luW/xNDc7mwx5hKLxP3wW3nhw0C2ZSF08QjY/xBnFaRMvMeglWa7lsdmkEEUAI76aqNMX0T
+	0szcFOKu4B4lMxFL3vWQ5qFfaDnkous4A85KrCsHBf0KYDrh5a8piK9lKRRXwyOaYN0NUR/o2df
+	SUtOY6xG76c6MQuSAONjguA7AAZEiqvbOT5T5+uyXybHnP5kK1ATmt/CX0UQrq9ENqB3DtUHjKb
+	vCRIhTV7X63IkDQmEvNv7YK+jW/0YUm2uaQaiNZ0uqEKorYmv4gY9/1KQbiZTkZq3dgMDS7ArUK
+	RrAhtuJA2AyxoLsBIw3yV5hX2fm7uxtp2fggMQ==
+X-Received: by 2002:a05:7301:4606:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-3856f54aecbmr36437775eec.27.1796112487119;
+        Tue, 01 Dec 2026 00:08:07 -0800 (PST)
+Received: from user.. ([2405:201:c052:b08b:4893:b36e:5630:db93])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm39159008eec.4.2026.12.01.00.08.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:08:06 -0800 (PST)
+From: pavankumaryalagada@gmail.com
+To: trondmy@kernel.org
+Cc: anna@kernel.org,
+	linux-nfs@vger.kernel.org,
+	rostedt@goodmis.org,
+	julianbraha@gmail.com,
+	outreachy@lists.linux.dev,
+	Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>,
+	Steven Rostedt <rostedt@goomis.org>
+Subject: [PATCH v5] nfs: Only define atomic open tracepoints when NFSv4 is enabled
+Date: Tue,  1 Dec 2026 13:37:57 +0530
+Message-ID: <20261201080757.16552-1-pavankumaryalagada@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -106,60 +101,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfsd4_layoutcommit() passes type 0 to fh_verify(). An NFSv4.1 client
-with a session and a writable directory filehandle on a pNFS-enabled
-export can send a reclaim LAYOUTCOMMIT during the server's grace period.
-The reclaim path skips layout stateid preprocessing, so a fabricated
-stateid and no prior layout or directory delegation still reach the
-layout provider. This is not a valid protocol reclaim.
+From: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
 
-For XFS block and SCSI layouts, an empty extent list and a last-write
-offset in a mapped directory metadata block can inflate i_disk_size
-beyond the 32 GiB directory data section. A leaf directory can reach
-about 32 GiB, and a node directory can reach about 64 GiB. The bad size
-survives remount; later growth of a leaf directory can trigger XFS
-corruption detection and filesystem shutdown.
+Tracepoint definitions consume kernel memory even when they are not
+used. When tracepoints are only used in code compiled under a specific
+configuration, their definitions should also be guarded by the same
+configuration to avoid wasting memory.
 
-Check d_is_reg() after fh_verify() and before invoking the layout
-provider. Return NFS4ERR_INVAL for non-regular files, an error permitted
-for LAYOUTCOMMIT.
+The nfs_atomic_open_enter and nfs_atomic_open_exit tracepoints are
+only used in nfs_atomic_open(), which is compiled only when
+CONFIG_NFS_V4 is enabled. Guard their definitions with
+the same config to avoid unused tracepoints and reduce memory usage
+by approximately 8 KiB.
 
-An arm64 QEMU server with Generic KASAN reproduced the directory size
-change from 4096 to 34359742464 bytes. A clean remount retained the bad
-size, and xfs_repair -n marked the root directory inode's size bad. A
-subsequent CREATE workload triggered XFS shutdown. A node directory's
-size also changed from 139264 to 68719480832 bytes. No KASAN report was
-observed in these runs.
-
-With this change on nfsd-testing 3c6328ce3297, the same LAYOUTCOMMIT
-returned NFS4ERR_INVAL, the directory size stayed at 4096 bytes, and
-48 subsequent CREATE/REMOVE pairs completed without a KASAN or Oops
-report.
-
-Fixes: 9cf514ccfacb ("nfsd: implement pNFS operations")
-Fixes: e0963ce53b00 ("NFSD: Allow layoutcommit during grace period")
-Link: https://lore.kernel.org/r/dded948f-dfdb-4919-aae1-bf84147bcd72@slotpi15m67/
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
+Fixes: 6e0d0be715fe ("NFS: Add event tracing for generic NFS lookups")
+Signed-off-by: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+Reviewed-by: Steven Rostedt <rostedt@goomis.org>
 ---
- fs/nfsd/nfs4proc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+v5:
+- Add Reviewed-by tag from Steven Rostedt.
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 92a92b3e6d..6c5656e148 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -3161,6 +3161,10 @@ nfsd4_layoutcommit(struct svc_rqst *rqstp,
- 			   NFSD_MAY_WRITE | NFSD_MAY_OWNER_OVERRIDE);
- 	if (nfserr)
- 		goto out;
-+	if (!d_is_reg(current_fh->fh_dentry)) {
-+		nfserr = nfserr_inval;
-+		goto out;
-+	}
+v4:
+- Clarify the commit message as suggested by Steven.
+
+v3:
+- Clarify why unused tracepoint definitions waste memory and include
+  the measured memory reduction.
+
+v2:
+- Explain why the tracepoint definitions should be guarded.
+
+v1: https://lore.kernel.org/outreachy/E78430D8-5F7C-47FD-ADE7-6AA995F88A53@inria.fr/T/#t
+---
+ fs/nfs/nfstrace.h | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
+index a32c76df72db..0cd73f2d6a0f 100644
+--- a/fs/nfs/nfstrace.h
++++ b/fs/nfs/nfstrace.h
+@@ -514,6 +514,7 @@ DEFINE_NFS_LOOKUP_EVENT(nfs_readdir_lookup);
+ DEFINE_NFS_LOOKUP_EVENT(nfs_readdir_lookup_revalidate_failed);
+ DEFINE_NFS_LOOKUP_EVENT_DONE(nfs_readdir_lookup_revalidate);
  
- 	nfserr = nfserr_layoutunavailable;
- 	ops = nfsd4_layout_verify(current_fh->fh_export, lcp->lc_layout_type);
++#if IS_ENABLED(CONFIG_NFS_V4)
+ TRACE_EVENT(nfs_atomic_open_enter,
+ 		TP_PROTO(
+ 			const struct inode *dir,
+@@ -590,6 +591,7 @@ TRACE_EVENT(nfs_atomic_open_exit,
+ 			__get_str(name)
+ 		)
+ );
++#endif /* CONFIG_NFS_V4 */
+ 
+ TRACE_EVENT(nfs_create_enter,
+ 		TP_PROTO(
 -- 
-2.50.1 (Apple Git-155)
+2.43.0
 
