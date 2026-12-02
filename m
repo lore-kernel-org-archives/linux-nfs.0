@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211994;
-	b=R1WB3QSTUi7nWKcQqpp8K+lj3ggWL/shcUb5atLpD/7D26xUn1tjCi09HCDy9do22ivJ
-	 diNGMzSvsfTyujv0LNMNQp+aikFsqwuxNO3AYCjK57vSfHhS+bRgDAG+7wm0eLg49kutp
-	 8zHdMqd+yXyXqIb/IxVx6f1A1Jb25m3JmzpRad69AUFrecz5Y7+HBFcED7dUJIyMPCsDn
-	 DtEEe3LcUaS1y4yh7wPpgipAsU8ISj9SQshF3lkWq4g0PAFnXEttRryiERHIzCKVZJEWG
-	 AV+uM9LMWG3GtpbrCGC+7p0qFAJ6MqOwf9tJNTXqYuyS+FhFRbPAhhoT5jpGB75kqnw==
+	t=1796212159;
+	b=SxW3gYrtDBjLNJaxw/WWyUB7nLFzBySK+YlTFfo55RuOQwP/QdI5S9tsCZasUXve8OsE
+	 Ow1s6Y8FsI6/D7RD3N3HztyVIfmRMq6V/SNXMZOMy/nVbQAK1WT9HeaNVt5oTkgUvmQs1
+	 dBMcjcHmytGfTZdfxXqG1bxfLEb0j6hCtrGJy10vIVjiJ11I+3dzt02btS505rfdC+YJ3
+	 ZQRnkp9FEowouS9//e2ibYGwYUTQxwNecPq7TvUQEQM9zlN4AY+HekxcdnV+Dnr8jk93+
+	 zOhhoYe/pd7lW0RwKTy//xC0EXTI3eO41D00RSdMfvjNsIHPUkpX3CwG82VYgWmIexg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212159;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=kS932NK1KRkmbwV0LiVlJ93732d0PpePOhpeDHT/kiE=;
-	b=jyY4wRbca+WWkg7jm0G0nf2qaU1i3TpsfkF6P9Iubj6pSQqf/DmzP0szX/aSOPFwidO8
-	 YwyuYpxVrgQ7JJ/OqceYjqO43FVCFKFg5E+JJMjGk4DLeri5xgY5rsPBF938Pc07B9V/d
-	 rxSZO+XpqMArBLjOlCwzlypjfdzBqFz8aHq9WynCPf6c+4JtOiHrdP5JTWaWs/0eOOipM
-	 1GPAxNgL3rGZTjLsEcT9UdMLgu8dWjNBqjS162/KcFDl8W1XmRt8RmpEd1InD4dFa7CdA
-	 fWCmBt26BDGsemPl5WuZOYQDDHWUtmH/kcondnpAyYCLdV2P/Xp73TRrSbV4VdYGPlQ==
+	bh=45R6RD5wNLU22HCX85zftKALVhsEn20gg141KYw6yds=;
+	b=hwrpxPorlYCSNfbVLjRfa6NdzeKKJg1QcXHZWvg+4JXaCFUtav2LcvowOyX+95JjOwvO
+	 1j7rNa6SOgkfm68iRNo5Kfnppe8+f9yU1AY4DCeD3JBMx9FgaU7n+7yVN1IwEXVtNJcDm
+	 L1sSfnepLakhJd/6nOYCAa8MYlzI5QDDRLPAc83MyT35VeGLNowiT/m1DsqhAD0R5ZPmy
+	 nrG/qwo8yMDvflviGkGYbQA1heaxXIrS6Rle+I+zUmM13UMEFExtacD2/Nvlude4Dmqqd
+	 ZyK9RQLdirIttegZ0MKdDkRUqc3F3lU9+JnoQuDzz+2uuyPZO7V7k96gSSPEEr9iakw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxdUNudX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICy4Xm27;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FBE606A31A
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 11:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EC2606A327;
+	Wed,  2 Dec 2026 11:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxdUNudX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6481F00896;
-	Wed,  2 Dec 2026 11:46:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICy4Xm27
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4D61F00897;
+	Wed,  2 Dec 2026 11:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211994;
-	bh=kS932NK1KRkmbwV0LiVlJ93732d0PpePOhpeDHT/kiE=;
+	s=k20260515; t=1796212158;
+	bh=45R6RD5wNLU22HCX85zftKALVhsEn20gg141KYw6yds=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lxdUNudXWaLAqHWkrNu4nGW8TtjGN553IDnEYkOF8qvO88dazz5s2GG/NiZz8gzAf
-	 jDAADvc6SarKuMkyt05BTMlqz96FESYnNPok0awOySIpbomqL7NRxywX51BqFqHfvE
-	 uYKHls0DVE856CFc9j0mZDkhzCVgeZvne8RC1OmAq8xWQ2fcUD/5RT1iJU2o3iCMKD
-	 HVLMWzUvaH8xw/C2pIWPNl/TR86FQpvTlKILsUoteTqT1yZ8IRfJEaxqW0Ad0AJD4C
-	 XUTgFhLLLfWXW++3z86SnArXdyRAadJKKcxUWNSAgSD0hP4ZxtEvnvAhAUdBEyFuvP
-	 rVYhMsibvIcug==
-Message-ID: <4d9d1e51286d028de34259a54e33dd7fec3b59f0.camel@kernel.org>
-Subject: Re: [PATCH] NFS: reject invalid decoded NFSACLs
+	b=ICy4Xm277OaVCUnqKmAfZF+eoCqGUXThypZYqrpyHAfJNApz67gfWBSwQdsl9gdnb
+	 ixxTyK/oSbdNVMps3vsww2TiZ4tfLBCl63vZqD413lp7jCUGzc1qTl4/QV3YVgkpyw
+	 8/3h1RThrwCjVLQjaUI9KBkysoQZfHr2RoOqi9G4DOHNwUQbt+qECxXpPFqJ4mEonD
+	 hz3WcgjfdphI4d5MDwtrD2xz+dknDJ4LawcN6g/mZUL5hkGgNzdqPojuE4PrMy9sig
+	 Ub9vmePVNw/70ubeSnWFcLpaL0plPPV/EouZJ3JtQ2MUo3286LLnPYy50orG/WAlZb
+	 +7JV8RHO2stuA==
+Message-ID: <994d8c080ad4f455b2a5c66aaf44962ebfd589ed.camel@kernel.org>
+Subject: Re: [PATCH] SUNRPC: make XDR_QUADLEN() overflow-safe
 From: Jeff Layton <jlayton@kernel.org>
-To: Yeonsu Jung <victorr0618@gmail.com>, Chuck Lever <cel@kernel.org>, Trond
+To: Hyunsol Mun <muumthf@gmail.com>, Chuck Lever <cel@kernel.org>, Trond
  Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
 Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
- linux-nfs@vger.kernel.org, 	bobtobabz@gmail.com
-Date: Wed, 02 Dec 2026 06:46:31 -0500
-In-Reply-To: <20261201043238.562-1-victorr0618@gmail.com>
-References: <20261201043238.562-1-victorr0618@gmail.com>
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Dan Carpenter
+ <dan.carpenter@linaro.org>, 	linux-nfs@vger.kernel.org,
+ stable@vger.kernel.org, bobtobabz@gmail.com
+Date: Wed, 02 Dec 2026 06:49:16 -0500
+In-Reply-To: <20261130083340.226981-1-muumthf@gmail.com>
+References: <20261130083340.226981-1-muumthf@gmail.com>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -138,106 +139,73 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-01 at 13:32 +0900, Yeonsu Jung wrote:
-> posix_acl_from_nfsacl() sorts decoded NFSACL entries and removes the
-> extra mask entry used by Solaris, but it does not validate the resulting
-> POSIX ACL. A malicious NFS server can therefore return an ACL that ends
-> in ACL_GROUP and lacks the required ACL_MASK and ACL_OTHER entries.
+On Mon, 2026-11-30 at 17:33 +0900, Hyunsol Mun wrote:
+> XDR_QUADLEN() rounds a byte count up by adding three before dividing
+> by four. On 32-bit systems, a length near UINT_MAX wraps the addition
+> and can produce a zero word count. __xdr_inline_decode() then accepts
+> the length without advancing the stream because its bounds checks
+> operate on the wrapped result.
 >=20
-> If that NFS mount is re-exported, NFSD can pass the invalid ACL to
-> _posix_to_nfsv4_one(). Its group walk assumes that posix_acl_valid() has
-> already succeeded, so it can read beyond the ACL and emit more than the
-> 2 * a_count ACEs allocated by nfsd4_get_nfs4_acl(), causing a heap
-> out-of-bounds write.
+> A malformed NFSv4 SETATTR request can supply UINT_MAX as the
+> FATTR4_OWNER length. The zero word count bypasses the XDR bounds check,
+> after which NFSD passes the original length to its name-to-ID mapper
+> and attempts an oversized copy into a fixed-size stack buffer.
 >=20
-> Validate the ACL after sorting and applying the Solaris compatibility
-> fix. Have the NFSD request decoders record validation failures as
-> semantic errors so that invalid SETACL requests continue to receive the
-> protocol's INVAL response instead of RPC GARBAGE_ARGS.
+> Dan Carpenter reported the XDR_QUADLEN() overflow in 2024. The proposed
+> size_add() conversion was not usable because XDR_QUADLEN() is also
+> required in integer constant expressions.
 >=20
-> Validated on the nfsd-testing base shown below with an x86-64 kernel
-> built by GCC 13.3 with W=3D1, CONFIG_WERROR=3Dy, Generic KASAN, and lockd=
-ep. A
-> validation-only fixture on the unpatched kernel supplied a three-entry
-> GROUP-tail ACL with extra backing entries. The NFSv4 ACL converter
-> emitted eight ACEs into a six-ACE allocation, and KASAN reported a
-> slab-out-of-bounds write.
+> Use DIV_ROUND_UP_POW2(), which avoids the overflowing addition and
+> remains a constant expression. The decoded word count for UINT_MAX is
+> then 0x40000000, so the existing stream bounds check rejects the
+> request.
 >=20
-> On the patched kernel, the malformed ACL returned -EINVAL, while a
-> valid Solaris ACL normalized successfully. In two-VM re-export tests,
-> both Solaris and extended named-group ACLs produced successful downstream
-> NFSv4.1 GETACL responses; 64 malformed ACL replies were rejected in
-> each run. Normal NFSv4.1 mount, read/write, and unmount tests passed.
-> No KASAN, lockdep, Oops, or panic report occurred in the patched runs.
+> On nfsd-testing 36fd4049e3c2, an unpatched i386 QEMU server returned
+> NFS4ERR_NOFILEHANDLE for a normal-length control request. The UINT_MAX
+> request reached do_name_to_id(), triggered a double fault, and panicked.
+> With the patch, the control status was unchanged and the malformed
+> request returned NFS4ERR_BADXDR without an Oops, warning, or panic.
+>=20
+> The unpatched and patched i386 kernels and the patched x86-64 kernel
+> built with GCC 13.3 and W=3D1. A patched x86-64 NFSv4.2 mount, write,
+> fsync, readback, unlink, and unmount completed successfully.
 >=20
 > The vulnerability research and validation were conducted by members of
 > the Tobabz team as part of the Best of the Best 15th program.
 >=20
-> Fixes: b7fa0554cf1b ("[PATCH] NFS: Add support for NFSv3 ACLs")
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Reported-by: Dan Carpenter <dan.carpenter@linaro.org>
+> Closes: https://lore.kernel.org/r/bbf929d6-18d2-4b7e-a660-a19460af0a3c@mo=
+roto.mountain
+> Link: https://lore.kernel.org/oe-kbuild-all/202405100445.DwegLXyZ-lkp@int=
+el.com/
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yeonsu Jung <victorr0618@gmail.com>
+> Signed-off-by: Hyunsol Mun <muumthf@gmail.com>
 > ---
->  fs/nfs_common/nfsacl.c | 5 +++--
->  fs/nfsd/nfs2acl.c      | 4 +++-
->  fs/nfsd/nfs3acl.c      | 4 +++-
->  3 files changed, 9 insertions(+), 4 deletions(-)
+>  include/linux/sunrpc/xdr.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/fs/nfs_common/nfsacl.c b/fs/nfs_common/nfsacl.c
-> index cb43fa203a..25f450a9ef 100644
-> --- a/fs/nfs_common/nfsacl.c
-> +++ b/fs/nfs_common/nfsacl.c
-> @@ -224,7 +224,8 @@ cmp_acl_entry(const void *x, const void *y)
->   * Sorts the entries into POSIX 1003.1e draft 17 order and removes the
->   * bogus ACL_MASK entry Solaris adds to a minimal ACL.
->   *
-> - * Return: 0.  Always succeeds; a NULL @acl is a no-op.
-> + * Return: 0 if @acl is valid, otherwise a negative error code. A NULL @=
-acl
-> + * is a no-op.
+> diff --git a/include/linux/sunrpc/xdr.h b/include/linux/sunrpc/xdr.h
+> index 2b33fc64be..46151478ee 100644
+> --- a/include/linux/sunrpc/xdr.h
+> +++ b/include/linux/sunrpc/xdr.h
+> @@ -12,6 +12,7 @@
+>  #define _SUNRPC_XDR_H_
+> =20
+>  #include <linux/uio.h>
+> +#include <linux/math.h>
+>  #include <asm/byteorder.h>
+>  #include <linux/unaligned.h>
+>  #include <linux/scatterlist.h>
+> @@ -29,7 +30,7 @@ struct rpc_rqst;
+>  /*
+>   * Buffer adjustment
 >   */
->  int
->  posix_acl_from_nfsacl(struct posix_acl *acl)
-> @@ -260,7 +261,7 @@ posix_acl_from_nfsacl(struct posix_acl *acl)
->  				      sizeof(struct posix_acl_entry));
->  		acl->a_count =3D 3;
->  	}
-> -	return 0;
-> +	return posix_acl_valid(&init_user_ns, acl);
->  }
->  EXPORT_SYMBOL_GPL(posix_acl_from_nfsacl);
-> =20
-> diff --git a/fs/nfsd/nfs2acl.c b/fs/nfsd/nfs2acl.c
-> index ed41fc6dbc..b9a5b5a94b 100644
-> --- a/fs/nfsd/nfs2acl.c
-> +++ b/fs/nfsd/nfs2acl.c
-> @@ -695,7 +695,9 @@ bool nfs_acl2_secattr_decode_end(struct xdrgen_aggreg=
-ate_cursor *c, bool ok)
->  	 */
->  	if (!ok || argp->invalid)
->  		return true;
-> -	return posix_acl_from_nfsacl(acl) =3D=3D 0;
-> +	if (posix_acl_from_nfsacl(acl))
-> +		argp->invalid =3D true;
-> +	return true;
->  }
+> -#define XDR_QUADLEN(l)		(((l) + 3) >> 2)
+> +#define XDR_QUADLEN(l)		DIV_ROUND_UP_POW2(l, XDR_UNIT)
 > =20
 >  /*
-> diff --git a/fs/nfsd/nfs3acl.c b/fs/nfsd/nfs3acl.c
-> index 50e5aee8b4..066397db9c 100644
-> --- a/fs/nfsd/nfs3acl.c
-> +++ b/fs/nfsd/nfs3acl.c
-> @@ -570,7 +570,9 @@ bool nfs_acl3_secattr_decode_end(struct xdrgen_aggreg=
-ate_cursor *c, bool ok)
->  	 */
->  	if (!ok || argp->invalid)
->  		return true;
-> -	return posix_acl_from_nfsacl(acl) =3D=3D 0;
-> +	if (posix_acl_from_nfsacl(acl))
-> +		argp->invalid =3D true;
-> +	return true;
->  }
-> =20
->  /*
+>   * Generic opaque `network object.'
 >=20
 > base-commit: 36fd4049e3c2bb901118e11be63bf7a7922bea8c
 
