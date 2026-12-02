@@ -1,88 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199375;
-	b=yHeipgAYFAzpJ/qo1ssoa2Wmk0yLqznfyRqSl/k9pPm8ohshcy8n5Y13wiZRV1hoKe6o
-	 Rr0/DTJvo8JXVAeX81tobW7b8k5J5QMuGvdgJJCz5VDBiWE/1YofeZUz8x/GdLrO+3rm7
-	 dfAaxYB0YfuYBJDN+WJmjCoHtF04zXWNtDtmdkdHjH5mgDUvNFGZYcGx1Na+ZZiOdVOtL
-	 Q62/2afiV+fhHWRX01U0K/AOye2cSui++RDOcqI/2O0DMobk9tsD+6E3KDTAlcuuXlrRc
-	 6xpYSiAbcGdPATWDUW6+Jz5vIPifwvLFZEqB6RGBV39YzDO92dn9f66OQTcrR9I5KrA==
+	t=1796200250;
+	b=TeRKja/TQnwWStheXdQuzuTnHOEMQmDVBOca5ESwpPLHbYB/yor8YkGU7eYAdHZFIPzC
+	 AwP4lMlcgINPHidRS/vy5dmtnUXkWFzD6b9VvBkjjQ47hbaj0kRcQFdR3V7StDbPwMaH7
+	 f1vUpqAT+5TGHIltjFRVKD5t9u14sjWpAtwnYKcTvJXTvZDWDYQq988DrhMnx2KHraufu
+	 coPwcc2DUiwGbcvPwpTrQ3GbLHRf2r9aUGGdLDKQr+C+WYlAwkiIAqUiGkJyUH8eNKjey
+	 26cUYVHq6UxoeteK7ZuahD1Tj02QcQFbNRL0UEmER42XdZc1MN+EWLzcJVNCfmo/c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199375;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-	b=eTCcY+xV17LgXBQ4BLGxu1zRe2S6hu2QyC5VXJiTN8TF9M3WdpD0F4e02Flv1hGkULOB
-	 lXI0WPzfVBeviQYBcHbMNd1zwZPYL92DFu6V16K20YSG4EIofFf1W8RTIAPuJYn17cJ4f
-	 nGiSS5Ozn6CdoV5/v4MQmWQFtiB1LkQbPbr7eQIy5xivoRgLUx3fkqNEf1iiB1DnRS7YA
-	 rFSqN5NZfl+VvXzQw9uLXxAm+yfyR44ZVqPHSIz4c/8cg+ra617CAP/7OSaN1xQ4WNmky
-	 LmC95WdFzj7XgXJiWphmS23SGN+dtUzp1tcSaghU54AcNTAAObziEPink5iE93FUfiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200250;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	b=zMaMLXV0bb0DHf870FuJbcUChTp3IXpEHaTL+EzILQS53jNm4HLRhCkraOSxaKesMeZb
+	 XwT64+1CgyCbs4h7QM0qJ2PiQCGRFdlCRf2UshHZxiLl0mIJtyzCmhG5ZZBbW0JEV7+5f
+	 yl6Rfi+k2t8EZPWl2OO2JmwYfCfIHS1nfhRy6YmJ/IdJ8EMGjV+Szyn1zEhFBZb1MGGzy
+	 TFMMT0iuXJF3ktpv/6vRuLNBfglQ4coeAIaMVVQGNbfk+2g0h3xrl3AzmMANLJaTiHBl7
+	 ymcyuRDYC7ZFYwn0ZeBRt2pTAiKyYOtC3fhwqNWPl8DzkSAM9t1xgqwC7QbJVrN53ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otgv2kta;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1EE606A32D
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 08:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1EE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4443606A322;
+	Wed,  2 Dec 2026 08:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otgv2kta
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b59dfe466bso6194588c88.1
-        for <linux-nfs@vger.kernel.org>; Wed, 02 Dec 2026 00:16:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199374; x=1796804174; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-        b=otgv2ktabUWR/xnF5U6vJjDK/OkCNEwzWTXh0x4g9wcG2wgms+fRk0hMaMBzezP6Uk
-         F4w+t0xqWohVonhKjJzXLCt3GKD7Ws75yKfxAVAwYou6BWus3dSiXtRwj+BN6SnEQ6wt
-         jkD9sYn9HdHIBoEBvl/fgvyEiGbW4nhpeLjKuevzck9ZmsAHMHPkMZIuNIp0P99bIfjn
-         Ws3ePgW0JuVoCMxIghlqoiITz6ny+ow+TyvAlPVHRuLH0356J23FdFtYrYdp9odDKSL8
-         b//TwPtJaDS95TNM5fNp1iuEZ/KtxY573/sVw6h/NwOyO6khzFr3uHhbPtUU2QspGfVe
-         SV8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199374; x=1796804174;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-        b=R5SMgxig60NiLEqZ5KcLfNrkDwgzMTYpmFYidNqJ8vbskCaEH1ophnGx+DaFs+xMPc
-         lQJXH+YhmuhyrOgXVw6ETWV+BujPOBUxpaNzh2xWnFBO/eUYebuisNZSDuBzJycg9l0b
-         8sv4d32hwBgGmR+HiLQgDhGLdX9TKPG7DT6sNTCXOZRpMi0Zmf/D6gui4Lm/heFfrqCi
-         DuDWXGOmXFisoXF5W/3enWEzqf1wqkXurBD0B6DASH8RkPf1hzpMgfAU61YVY1FN9ttZ
-         du+TPI8Bc4EtvyX5CJo74OLaPWbodgEyN7YieoAsKmtsCjNe0fn57n4JcEk25eqTF5Yv
-         97Sg==
-X-Forwarded-Encrypted: i=1; AL+hErF6FNE3ImKn/KWFy6hA5fJMNH9xlVPWXFBJ+Xl1pH41a4HA3zuItfi97Z8vSuPUS1zWSQ1rXyEirVw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mcpVXruWZQ8GcSCWXBE4yhS+P1fduWcY8E0Ik6thmLU7y8fm2
-	9NmZXDPYG1SFu9Bf2zKSaiIr2IfihdbBrHC9GvJXLHpsxll3GLoij2y2
-X-Gm-Gg: AZFdTZfBT1hUmLEe14kQ0XnKD8ZMhE5WahKxgUL75HQxkU+aeNbUG7J1LLuFvXldSF7
-	x4x59Umq6GVJ3Rt9wzEiCRauKOKzk7E57VlNBBUo56zwtaF6GLhwHGwMXp6c4F0FOXXrNnobcFe
-	f5ULDEu+cd34ZUdQX51cM7rdcrjTeiz7tr3wYAzfd1q7YKqCLoICOSnl5cydTj3mjBbW1PcwDYu
-	URHQiLyoxFkhZFmTVvCe7+kx2UjibBprJNs7iCvhynuC74uVKEDbHQPrgDOTfObpsBTmyTUqBNz
-	st035qn4jINzaiXywCDmHsiYmiqLKKO6HIQUsCxloau01A/93uCTdDybdMcf2qkqXUBBj4JCE3Q
-	jvigJPhBbJ90Qlf6IJrxWhy40qrlzQTtoUf0+6/aXYPjEPSV/MYnJo2qAEtu8170DKUI8+RKA+J
-	FgJQMcUt5rJXVdXvamU7XvcRQGTkYIzo4omaxPZaFbqFgBRVXOq/RC+XbddIn0F+bZN2Wh7YHCm
-	qv3lD3yljDwprNKq+PfH9sz2Zqf91rZmlWJ61E82QWjZpZTL/1noSVBDb6N1Me2CoiEw7TzIu6i
-	itIMNSyulBuGpLQlSrhCWziVPwVKfP9r41N/G9cCJC2eYhMAFW3UFldzh3vjY1wC6Rrfk85DH2E
-	q8rYc1aCOvPQfdLMCCHPl7OgLXmC3nrCkk/4mlk79TsMvigXiKg==
-X-Received: by 2002:a05:7022:299:20b0:1b5:7c7b:c1f3 with SMTP id a92af1059eb24-1b57c7bc2a9mr27367729c88.15.1796199373515;
-        Wed, 02 Dec 2026 00:16:13 -0800 (PST)
-Received: from ?IPV6:2600:1702:7bd1:29f:8000::1? ([2600:1702:7bd1:29f:8000::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm123760430eec.14.2026.12.02.00.16.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:16:13 -0800 (PST)
-Message-ID: <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
-Date: Wed, 2 Dec 2026 00:16:11 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C2B1F00893;
+	Wed,  2 Dec 2026 08:30:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200250;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=W8f37uJTyxw5BY2lI8U/SECWMxpRAi6ZuIc3VRfSs+otm50dEt41O7hYlChtj6bUW
+	 zozPAKKXht6gJQ7XT9wWprSME08hXNeVDUD963rPS6+0kp0OknhPP3JTh46FH6U1UY
+	 UUi9YsJ0B1os0tjycbBivTlRpH9t21yzs9ow9nCsSd/5QAcGW+iSWvF/Wta0RlM8jF
+	 EQ6H1bGR5mg0B21uJXJCBPpPsGeYKLe4HR8U+Qv4xPrpoYeYKHNrs1awNdeSbuKc1y
+	 tNyR6K2IYxl81YuEeAmNup6AasSMDfeLDrP3yZb4tM9GA7zJ7DerNl9lWO2Fb2erhz
+	 nO9/eMVZgQSzA==
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, 
+ Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
+ Mike Marshall <hubcap@omnibond.com>, 
+ Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, 
+ Dave Kleikamp <shaggy@kernel.org>, jfs-discussion@lists.sourceforge.net, 
+ Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+ linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, 
+ fuse-devel@lists.linux.dev, linux-block@vger.kernel.org, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+ Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+References: <20261123085601.21199-1-jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-Id: <20261202-korallen-unabsehbar-helft-97c2e9bd4c9c@brauner>
+Date: Wed, 02 Dec 2026 09:30:42 +0100
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -92,45 +68,62 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-Content-Language: en-US
-To: Chuck Lever <cel@kernel.org>, lixiasong1@huawei.com
-Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
- okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
- anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, tmenninger@everpuredata.com, leon@kernel.org,
- metze@samba.org, linux-cifs@vger.kernel.org, samba-technical@lists.samba.org
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
- <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
-From: Ammar Ratnani <ammrat13@gmail.com>
-In-Reply-To: <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
-> ESTABLISHED? The description of ba88a28b47a7 covers only the
-> connected case.
+On Mon, 23 Nov 2026 10:00:35 +0100, Jan Kara wrote:
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
+> 
+> [...]
 
-I can say what was going through my head when I wrote the code in Commit
-ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
-assumed that anyone calling rdma_disconnect() on a connected RDMA ID
-would be prepared for the disconnect to actually happen, and thus would
-be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
-checking that the current state is RDMA_CM_CONNECT would be a sufficient
-guard. I did not consider IDs that never reported ESTABLISHED, to answer
-your question, Chuck.
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
-I'd also like to point out that the reason ba88a28b47a7 exists is
-because smbdirect_socket_destroy_sync() waited for the event, and would
-hang if it never came. I see that the wait was removed in Commit
-4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
-in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
-ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
-then the event could get dropped?
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
---
-Thank you,
-- Ammar Ratnani
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.writeback
+
+[01/13] bdev: Drop pointless loop from blkdev_flush_mapping()
+        https://git.kernel.org/vfs/vfs/c/ad65f26a4d9d
+[02/13] xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
+        https://git.kernel.org/vfs/vfs/c/7fd3a7d32e05
+[03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
+        https://git.kernel.org/vfs/vfs/c/966cc230ee14
+[04/13] fs: Provide inode_is_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/f0a63a136559
+[05/13] jfs: Use inode_is_dirty() in jfs_fsync()
+        https://git.kernel.org/vfs/vfs/c/8a9e30dfe67f
+[06/13] gfs2: Avoid racy dirtiness check in gfs2_fsync()
+        https://git.kernel.org/vfs/vfs/c/f39090624122
+[07/13] fuse: Use inode_is_dirty() check in fuse_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/a28313a320a9
+[08/13] fs: Provide inode_or_folios_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/a97fc22490cb
+[09/13] gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
+        https://git.kernel.org/vfs/vfs/c/bf75fbb61590
+[10/13] afs: Use inode_or_folios_dirty() in afs_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/d7119953e3ad
+[11/13] nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
+        https://git.kernel.org/vfs/vfs/c/2033323e6063
+[12/13] fscrypt: Use inode_or_folios_dirty() instead of explicit state check
+        https://git.kernel.org/vfs/vfs/c/42d96db8d6da
+[13/13] fs: Use inode_or_folios_dirty() in __inode_lru_list_add()
+        https://git.kernel.org/vfs/vfs/c/ed23fd396ee9
+
