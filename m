@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201399;
-	b=vXBnCNSFm5fmSM45+sRoc31UH4i4XEgkfOS34svvR2V/+WuDdPHErWgwXprBYNmYILkq
-	 voh9WWj4/ZZSyOehuOtrkbWZA6bFUzQGekdkR84lz/xkfi82VMNBOxpyLz7Nkh82Zqb7d
-	 MNwWh0PsDES6fsT4xKckoGCkVuS9SNVUYETzlIj7UH9b3QBVQz6wZvySBJVDrydq/OTV1
-	 xo3vjK6W6HLn7dSg8w/A/AdsKOaFhDOQjf1Nlx9Tjh2NiG4MfwMGOqdpH/j6uLLu0KGb/
-	 oQ5vCBO9sTbbUrLXi1vAeVG4sJ5REcglixd++o166hKDxGWOR7c7KZciVJMgqmo5SpA==
+	t=1796202426;
+	b=F+tMEnQVXPq/bIV+0vd1W5LNRPcOKCaEwLxNOP0wyyEsvgcZ2EMmbmfsPtVGB6PJYN5S
+	 02s5N+aeS9jVi+yVDWTRI0C6qMtOohHQiblHYqgv6pciExxHpxPrs9D79gYky6EfRSE7z
+	 d/qqjVF/P5cLMo+jzECKmperEmXyfYlofEw8093uuyqAexEPlcloR3wKIvRVNN7FTfmof
+	 qjLs1FB9AOF4UN1enNDbShmD3ha0etVh0qCYhdAJJsavAjPboregu8ZdD42jFKkC6l8PP
+	 dwNHC2KVEHPQGd1AHkzehcWp+p7VUPTey8SzbxJdwq1unmwtBnOQ5MRkRVR53mTIV/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	b=IUE/evuomZ9CxvFeAjv1/BC+mfO0Gjbr+Qog2fvlhd+p+oo1xuvB8RBG0yAA8knrZ6Us
-	 8hNKIT4Q06AYbkqBBrwF81nLmtj34c5s7/uEWYRXADtE9avWblFjKLsRhBEJzZHl2bfls
-	 /aV8jA06QnEPpYQc6RL42WxQh8lHQhGwAetdz4INbUcaTyA2ukUmemsjQWlRwhFiNqfuT
-	 a2W6gtL2rc2RsoWFt8gQ/KBayKd3gn7g/unhKlOdqTqCGIyMOz9+mjAjAYvMppBbfytVY
-	 +HiRHGkcdLKTPaqwaScSRjOtMPlUbjD3W/e7CldgUsCtscVOtERvhYNZz4WUJWlNf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202426;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=q00eFyDTm+xu4uvU0aXPj/BFIH/SgG9yds1IXLurjXE=;
+	b=rpp0/o9qcBP+r622Gl608B9c/fhi0p+ZKBNaiwkClDeCr/Y2kfBajVFXcVDBdARsdoGY
+	 o56TLbW0IwTBuVW9sFJ8nY+gfzTqbXbEwP1xpUnFbtJHcGYLtl88hkVYWhhP1x5uIQH67
+	 +6pdbGUwCDrVpnX8gKjDPQ/o6Z0IdwnYAf8rUn3M9X1sY4JqNw3RqkzGjBqjVvJbegAcr
+	 hIPdXTN5dxcGUA+j5exlCnCclsw0eviC/T31W4qHFrxEUGiH8dJLDDdPEgNPPQI3SjWYv
+	 ZxteQpjOQsK/1uog/He7oMu23PFknC66cBPQ5NOV5Yo6eBgMQh0b3XHiHECUVf4pHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfdsy75c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FA0606A682;
-	Wed,  2 Dec 2026 08:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E2F606A31A;
+	Wed,  2 Dec 2026 09:07:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478871F00893;
-	Wed,  2 Dec 2026 08:49:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfdsy75c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C99A1F0089B;
+	Wed,  2 Dec 2026 09:07:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201398;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UjURNkRBL3TmATX6HSEy2pg9OSXPPdUKtu7jRlPz6nZgO2z3MIcmRSzQUEqQ6/RNF
-	 BqDGJZCUt13NvOa6naTkkSnjiTYsMCcPx2qsz/ZStx5dlExvEPw5Bjz78wg1A8Ti9p
-	 wT4/Hq849WvzGPiNG3lnLft731dBv30Ev7IeRVXy3zyciznv2FTQiTqWTy6IxZOrRT
-	 iIlWrw1WK597P+VmhGnO3ZkDGVvo/EXvTDHBaJoK6+MzJbWny8wMYKMW27LaydSxYI
-	 gCR8rDaHeQ9FVH6fPnMkGe7a2pWnAIkgOiSTX+jygR9tCyyJTT0nFl8czVo+oA+kPq
-	 ySfKD3uISXt0Q==
-Date: Wed, 2 Dec 2026 09:49:50 +0100
+	s=k20260515; t=1796202425;
+	bh=q00eFyDTm+xu4uvU0aXPj/BFIH/SgG9yds1IXLurjXE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=nfdsy75c64Zy0tBYPKO7MtoP46B17PXxvoWO9Uo/I6IT9r8Qph3ujFNdRH2OHJ6l/
+	 wm7rxcJYGvb0VLHwCMraYeANdoPSKDM6k4SsDI9AMZvxGW61sC1IwbBaLyq+Khhyx0
+	 6qSuSr0jzuLUeDerYIZPppVcdIwTFrCqwMvE7T4PwKcM7wLhs24n+cWj9YYjBcy+v0
+	 UQSQyCrviSdgB6Xr4A3T1pVhNzxutkWQTAmjAq42sIyksx6ik6vqA6/R3s2IjdbGSO
+	 +ehlUU8ua7TBt3M8ZLTT99Nx5VJ6K6MbBIfCfq3ckFP/w4lbrx6VJa3mEKVzYSYNc5
+	 8V+4L2HTqSqVQ==
 From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
-	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
-	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-ID: <20261202-hinab-zeitbegrenzung-magie-9f013deca023@brauner>
-References: <20261123085601.21199-1-jack@suse.cz>
- <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Amir Goldstein <amir73il@gmail.com>, linux-fsdevel@vger.kernel.org, 
+ linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129014104.57284-1-ndokutovich@gmail.com>
+References: <20261129014104.57284-1-ndokutovich@gmail.com>
+Subject: Re: [PATCH] exportfs: name open_by_handle_at(2) in the kernel-doc
+Message-Id: <20261202-pinsel-rohling-leber-f98ac8db295a@brauner>
+Date: Wed, 02 Dec 2026 10:07:01 +0100
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -64,12 +59,31 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On Tue, Dec 01, 2026 at 03:21:44PM +0100, Jan Kara wrote:
-> Can you please pick up this series? Only drop patch 13/13 because that does
-> more harm than good but otherwise this looks ready to go... Thanks!
+On Sun, 29 Nov 2026 04:41:04 +0300, Nikolai Dokutovich wrote:
+> The comment on struct export_operations mentions open_by_handle(2), but
+> the system call is open_by_handle_at(2).  The same comment block already
+> uses the right name for @permission and @open, and so does the commit
+> that introduced this line (a39162f77f49).
 
-Done.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] exportfs: name open_by_handle_at(2) in the kernel-doc
+      https://git.kernel.org/vfs/vfs/c/cf81e84891af
+
