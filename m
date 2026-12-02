@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796186149;
-	b=XP/xQ4buId/siJ9aPcKWXHQwakUtmOQtODxf+kSiqnoRBfionMHXB9qTHZrm1wNtXEtA
-	 1YcKHjbPAx/VEdPNKstF3he62fl67Cfb3i1fFe9z+ErWbmadNq3xlUuFag6RacSXfy0Ej
-	 pdx3R0BKUkjEQkiXVHxiYG8IJaFwNRQUGa31P6f6QqSsjovOcXpC5LS5hc/E0M4QIyqsD
-	 ehStw0iTx/S8etU2GTw3g2uTbkMuanHjjCzzlfDV+IDBjBOMnF6zJK29O7U/ghxgQzKsY
-	 XKY5RngSy2A4dLUZkWgqlBRNYpr6onvUo5XIOVbgLky7AswQnGKq+35Wyi6pL8p+/Fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186149;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=5S0th+SuYaiQlQPpXYthG9woG4znXJYUE4RKgYa/kP0=;
-	b=oniaWt+/tVQx+VS8VrzwuTZaLWayCwtfLLc9Fd6TsutUeGbDvt6NDP9r/qgqaciyfbyL
-	 dUPPi/wy2jWP3rD+mLPbvyuMqazJxUY/0lQKHo98ZQ5WFyqAlppjy2yyK3q1LxlDHHie2
-	 4vicHFys3mxlncGVASHI/N0CedKkUBpgeDbyjJFe7Dwgp3IA8HJLuiMIOoQ6+713eNFW+
-	 EY7jChe0/CcgHKZvhO8qPS4MyeeZhMuyPCgrDoD6EwHOy5Tgdpo5FyNh88j1v2etnnIIJ
-	 2TSuRx5lD6PH4ILfvRzcw/PgXPWIhJgtlYYctwYSH4aJKGht4QOcsQvNWY7YTcCc3vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=VcjAX2JF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
-Received: from sender5-op-o16.zoho.com (sender5-op-o16.zoho.com [165.173.182.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796199083;
+	b=2y4KoN0N4XIOXadRMD+R7vG4lSk5sZpn55Okbkzfa6byTQFfZkEFRj3P/hs0Mk9tD7pW
+	 iV8V2E0ONaoNiNbMVrO9916gaxixDIKQL67uCkfm2OZrza2MyYN/WmcCdBVm3PpMw54WC
+	 YxMonOPXkoqoN9OsUS8q/6KIl/tUVSUVZj40zCIr8PUp8d7JoIKOuORznQhGTkBJ5eg/r
+	 un2orTgOS5fgivR4Xd56vZFzUPbIIgBnqtfpnZOQtqWrJ+A4lGGBaNo35sHwwduRfa7kd
+	 qsUtmrUXv/dUmBo+7/5xTATePWxcejDy4jK+XoH80n9rVEQIAbmF5vmUV74gL6Od1cQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199083;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ELPKdY361ikwuCw19WrLzuxqwSB9A09Wwlq/cT9OvD4=;
+	b=laxSiKAVGFmystp+exRfm4n451rdmycNvf9+RIV/JAwo+bnjoSQsYhPxBDv1Sg1/az9+
+	 3gyxadoqehrKaXMGrR86plm9DbwQYSlgAcpW06zcApYjs8/1dQvJ2uAV5LR4rABvQSmxi
+	 4h8OIeHeMQyj5Et0mLcyz12JrkFwOpwYkcSpUgIe9wR17a4nKz0qzOORbqpLMjnlKFxsO
+	 D13qNZLdzHg7XwNBNm/jXuPiDKsmcZVbF8uKENlH5LlM9MyIQagj3GE2JdSpUUsxb6ApB
+	 9F6IKC611slWbKLtcS6J07KeraBw5VsuGgRalOnZLaPNPsf9njBbfRLw+4hePbCYvzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRGsowyC;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C023606A31A
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 04:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C023606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7289E606A31A
+	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 08:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7289E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=VcjAX2JF
-ARC-Seal: i=1; a=rsa-sha256; t=1796186142; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bZe5+au3F62l3ihVAa6hwWSZ/xR/cSc2Zh2a9wM2Qxiqf7COL6W7CvxWpXitF7qbmS9DqROcxGj/WyATktDG1tiL7O8MeGglOKhrfiSUSaGy0H32Wylsv0yLUkLb63XMFm+E6euIJN/EyXM4LMaUHohbZ5gtjJEWQmtXaLzt3B8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796186142; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5S0th+SuYaiQlQPpXYthG9woG4znXJYUE4RKgYa/kP0=; 
-	b=k912LuStd48wV+woYh0PiQnUS8Z/urxJzIH2X40qw2YJ/izkAbzMJNUNWmiLhXpc/7M6YiJNHzUbA0wla54gGxPvihiMGUULqvcrJz7EmAIac56EnJHow8SOuYWX6zo9FOf5p8QMYMdLiXKTW95OXEQ9u2SR9HNmgskZ820T4dw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=VcjAX2JFR/6aNB//ykv+Gqagk2nYNO4M9dplkOlqUyirdZEKuoCi4IOkZSfmlxsIpFERGI3/1+A1qJWhn2Y1EDorpn1rrv6xizDz3zYqZHejH5cKSxRzltO/0g9nhDxN1R+PL4G0MQwJpMaqM2felVmrdituQMwqdVFUa43Zv3E=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=5S0th+SuYaiQlQPpXYthG9woG4znXJYUE4RKgYa/kP0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796186140081881.4146102779108;
-	Tue, 1 Dec 2026 20:35:40 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Nurullah Morshed <nurullah@morshed.eu>
-Cc: linux-nfs@vger.kernel.org
-Subject: Re: [BUG] NFS: fsc reads return zeroed file tails after short READ replies
-Date: Tue,  1 Dec 2026 20:35:36 -0800
-Message-ID: <20261202043536.29575-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <YQBP288MB016467ACB8048B62A153F00CBB642@YQBP288MB0164.CANP288.PROD.OUTLOOK.COM>
-References: <YQBP288MB016467ACB8048B62A153F00CBB642@YQBP288MB0164.CANP288.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRGsowyC
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-15dd124bbe7so2561267c88.1
+        for <linux-nfs@vger.kernel.org>; Wed, 02 Dec 2026 00:11:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796199082; x=1796803882; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ELPKdY361ikwuCw19WrLzuxqwSB9A09Wwlq/cT9OvD4=;
+        b=DRGsowyCclUAfP5esaZwFP1rUiOUGwIFKEGtHkwyPbPOh4/i56s1Q8Yi+5/24gAvyS
+         +KiHBI+8dYKvY53FGKeCf8eiNr0uKLpEzR0XATfv3yDV9EXaplKOWpsno/cc/3UmXszo
+         aQieWUqvf7rVGIa2bOH45MIeCm2u22jL07zsujZCM33EBclHtK1TOfs0i8w15pdF5PXu
+         l5xNo8nJFfA9OKa+Z1SmZommWEM4gmMtUVZc7a+cQobRbxRah3uS+39i+cpxIeMyXIcI
+         LSlysJkuMSNVpKixb4spCUxKV2QImlWrn1iJV0grDRvPI25lpAJGMr3K0yfJwQqIiQWK
+         WuSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199082; x=1796803882;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ELPKdY361ikwuCw19WrLzuxqwSB9A09Wwlq/cT9OvD4=;
+        b=Ckk+fEsHKkwxktAB6Gzt6sSGgbMH0NwhhO4ex+fxELfskIB++a4YJVOaioJQ3mKuW9
+         WyzTXFaJ+AaRLEWxEMLq1icdp78ffnKEjhFHDeury82oprZq7x3XAdHU7lvRNaD11Xuz
+         oxyjYlMtvPgwodT2/gFDLfIKLFZUXiUb+UQa9q2XeJkTz4sV1CXGQA7kY2x/TqOSwdFk
+         L+cHLAYklx0V4MVs/PPBE8uQDprfrVstglfhtex3axUvR9i8rGp27U57GO6i6VYtxc0m
+         +9ralA816qvjEwoZ4azqztuCiVb09Qa/P5XkMZvc510ONFNffuPrWjTccmVBJZ24Ky+t
+         6ryg==
+X-Forwarded-Encrypted: i=1; AL+hErFAAyHwf1B77dwO++JoemEekgKQMXgPs1q1CZ9zY7vokHZ57Wcp5bNRo40WeNrepyraRqVJmc3i/q4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rcYW8zn75+oSjW8YD+m7X8wSL+MCGzOsgy+qNRdQ7twfDRxET
+	weDE3+MRMckRT5DW3msD/UjQpR8y9po7LFnu4pa/R6CYZH/7GS4yWM0a
+X-Gm-Gg: AZFdTZfdb9MhBReVzVPgVl5Iz0Xlm6Wcv25IGz8tpclO9xF0sFtJi6oV2lFzHAWbSGf
+	J8QNDBoHEf6jRYQ9IHhC3xHqdDCrXzPfj+r1s3u6LgaealhH54pw6CAvepCWlKTp9Eh93C0BgQZ
+	lBpYSt5T+l4vPlETpg87IzicfHeTyfp+QS8lgqY5bUVjZ/FKIBoY/ULvxPtwQt8lXGsiakv99AH
+	h1SwEpAU/tkrrLRg9Ytk+TF9QSMmZuQ47oiZgr0Y3B8Vrnf0yj63haw5NXSURiBc21l7IujyY1a
+	Jyafm3w76zKQDye2nt5WvrtDfQRDc+xTqQOHnO/7PEUBTDO7mubbSWT+xfzychnZ1WMQaQMuFeD
+	lz9mK2rAv1NkkJnc8GOAO68QCknYKXjPOo064YrK3lTF5Vv4IpGVmCne+OXKyP8P7G8w3uKCQLL
+	jwtQAN1lLWdUuhsRGfXCdalxpoikaFZL1ATRqrUj2oaRV0CIsyBkAdVmQUdNWeNGwwTkZI4g63h
+	svJeFlVrEkOnyjLePxb+xcjL/m9G0YDMHuXaVJcdaMsA2oDT5fc0BnQEw6IYQ8S3duHEynlAksT
+	j9179WfBo7arEBP9CN2JKakBwusXb0a1suxXXYgIvy5Ijh6yYoBW
+X-Received: by 2002:a05:701a:c972:b0:195:c6c2:c6b with SMTP id a92af1059eb24-1b556916d9amr38885702c88.35.1796199082331;
+        Wed, 02 Dec 2026 00:11:22 -0800 (PST)
+Received: from localhost.localdomain ([123.215.20.15])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm91202051c88.12.2026.12.02.00.11.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 00:11:21 -0800 (PST)
+From: Jiwoong Wi <dwdnlzj@gmail.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	bobtobabz@gmail.com,
+	Jiwoong Wi <dwdnlzj@gmail.com>
+Subject: [PATCH] SUNRPC: preserve the XDR encode limit after truncation
+Date: Wed,  2 Dec 2026 17:10:44 +0900
+Message-ID: <20261202081044.97354-1-dwdnlzj@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -66,14 +103,74 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Hi Nurullah
+xdr_restrict_buflen() limits a session reply to its negotiated cached
+response size. When xdr_truncate_encode() moves the encoder back into
+the reply pages, it resets xdr->end to the end of the physical page.
+A following xdr_reserve_space() can then extend the reply beyond
+buf->buflen without taking the path that checks that limit.
 
-I sent a patch for this:
-https://lore.kernel.org/r/20261202042857.29113-1-laveeshb@laveeshbansal.com
+An NFSv4.1 COMPOUND can leave READ data in the reply pages, truncate a
+partial READDIR entry, and then encode a LOCKT denial containing a large
+lock owner. The denied result does not pass the successful-result size
+check. nfsd4_store_cache_entry() consequently copies the overlong reply
+into a slot sized for the negotiated cache limit.
 
-Please feel free to test it on your setup.
+An instrumented unpatched 7.4-rc4 kernel measured a 3,012-byte cache
+copy starting 77 bytes into a 2,048-byte slot, crossing the allocation
+by 1,041 bytes.
+A separate uninstrumented run faulted while handling the request.
 
-Thanks
-Laveesh
+Reapply buf->buflen after truncating into a page.
+
+On nfsd-testing 86df59b69d8f, an x86-64 kernel was built with GCC 13.3,
+CONFIG_WERROR=y, Generic KASAN, and lockdep. The existing SunRPC XDR KUnit
+tests passed. The reproducer returned NFS4ERR_REP_TOO_BIG_TO_CACHE in
+a 2,036-byte reply for a 2,048-byte cache limit, and replay matched.
+A shorter READ control still returned NFS4ERR_DENIED with the full
+1,024-byte lock owner, and its replay matched. No KASAN, Oops, or panic
+was observed.
+
+The vulnerability research and validation were conducted by members of
+the Tobabz team as part of the Best of the Best 15th program.
+
+Fixes: 3e19ce762b53 ("rpc: xdr_truncate_encode")
+Fixes: 47ee52986472 ("nfsd4: adjust buflen to session channel limit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
+---
+ net/sunrpc/xdr.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/net/sunrpc/xdr.c b/net/sunrpc/xdr.c
+index 3b66a09629..557b87bd9a 100644
+--- a/net/sunrpc/xdr.c
++++ b/net/sunrpc/xdr.c
+@@ -1381,10 +1381,9 @@ EXPORT_SYMBOL_GPL(xdr_reserve_space_vec);
+  * and xdr->p points at offset len from the start of the buffer, and
+  * head, tail, and page lengths are adjusted to correspond.
+  *
+- * If this means moving xdr->p to a different buffer, we assume that
+- * the end pointer should be set to the end of the current page,
+- * except in the case of the head buffer when we assume the head
+- * buffer's current length represents the end of the available buffer.
++ * If this means moving xdr->p to a page, the end pointer is bounded by
++ * both the end of that page and buf->buflen. In the head buffer, the
++ * head buffer's current length is the end of the available buffer.
+  *
+  * This is *not* safe to use on a buffer that already has inlined page
+  * cache pages (as in a zero-copy server read reply), except for the
+@@ -1427,6 +1426,8 @@ void xdr_truncate_encode(struct xdr_stream *xdr, size_t len)
+ 		xdr->p = page_address(*xdr->page_ptr);
+ 		xdr->end = (void *)xdr->p + PAGE_SIZE;
+ 		xdr->p = (void *)xdr->p + (new % PAGE_SIZE);
++		/* Preserve any restriction on the encoded reply length. */
++		xdr_restrict_buflen(xdr, buf->buflen);
+ 		WARN_ON_ONCE(xdr->iov);
+ 		return;
+ 	}
+
+base-commit: 86df59b69d8fbacb9ba5aae22291d472f02b15a0
+-- 
+2.50.1 (Apple Git-155)
+
