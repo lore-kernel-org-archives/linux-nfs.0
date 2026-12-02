@@ -1,62 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229670;
-	b=rL1ROD9T+juJqvBoqZSZwQawfkjNzeNlrdy41As2DRWqmsylRIbhP1iztNtZoqlTLNx9
-	 RsKFSdN2FvE4u/OnEZbLpVQHz75vlZoCncv+Rkpei8cMnp8lw9DVY/2+FrcC/mgQaE/cg
-	 MoEF8RTEVP2xLOcMaqxs9xkhcHggMSWKYIeLpetGYVbjlhtsmmXnID2fWZePZCB1PNwRu
-	 5foUZI4IhGM/DVdozDMktV7CvpIErJqbow29MwQzxJDyjnUW37q7apqaRJ5tm3UnE7QvI
-	 LVNQ59rEkf/6HPN4k4xYeXfL+OA/EiiL0iG2mrXoDuhJpF8vEGTdwnvCKU++ByPvsHg==
+	t=1796239552;
+	b=th5e4eJC1RtCuFoAuf1OwuN5dnwHfDfJQX06iQkHlWWzyi3Bi6oZoyELUY+6A/tFLCns
+	 8mXQqlEmoeu5eQGmkMKnu4+t60QKsntrKUp69nMLybg4XS9KcRovB5phWSx8mBt5dczKL
+	 lAanPe3m2e/Y/DV5GO/5t2/AtQUbUdyZtgceHUNIBoEqemcSc3aSyVStZQu6rYD98ynbF
+	 qWQ9z5smX0b/dXPflI0IgGYVn8xXWGYkbgR9X1X0kovekgTzxOBXTl1vwhRa786pAq+DL
+	 VYfJK/v4IpSVrCE/PdOMp7jrYTIAHTYMj5u5dVoLOP7zp4LELYflpBXnGRDiNQvepZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229670;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WXZhWAhVrbt93P8efVQtFMOEWNWfFD4hENCyuPwWGkc=;
-	b=JTJYQVfiaKVXaakhn55bVkFxfypuNDoa7rapN7LR50vQILIkFrnC8ou9+KzEyn1VwhCc
-	 qJ4mjqAmcmsCsNoCP4kWqbUURLiUJ3sLeA/dO0nzwM8qstdQIQ551UKgD7mDRz0Tg8DyC
-	 V9R9vUW1/6ID++41Mv0o8I3CgXcvjjBacaNdcOnEAvbFJr1025S7nDjNtU+UlJMxhKMDB
-	 w9P1Fp0J3HLR4KaBYH+y9ClHfGUweSYLJe3udVL+EGT8zugz1TdiwEWuASHQ9XjWF/0xz
-	 hxvNL07aTw6l6RuAW0f4KjRYBPW3Nq9espgBGh6ug0uRMowgD2OdZw1mAj16prRs7NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239552;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=P6lPkD5BWIMIxsPDF8gUsVZ70bRUGY6YWMLJ3L+2ZoY=;
+	b=n5dr5fXHkv3tpMv0bo8TZEatCBMfatc4TMcJ1JY8v5bNzWtKBiG23Y2nptZ3BDEaZPP+
+	 zHfZn6o8qAtSoJmSR2Sof8YLTFPKfN9pQ5RUYciGQbtPonNR8qhHJhL75pAKF+oP7VguZ
+	 0zyAi9bVo2ngfTysMwWq8BCQlAPVFx1T4ZNSkZZC64IdoaMV/AARdj2CtRzN2CNn0Gfev
+	 xqoMRHgMpJY9Pn3pFvtor9wUw2OnDbg5ZNRpzFvJhTaUMQd8J6Ih1JjEFDqJTRYRisbac
+	 CD26ZB5Lr0K3wY4myUZp15gN3yJ+bX/9V9x6hARxFqhZtls+CSGIe769muszxt7xE6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnwnjYc6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qk6LU40F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE79606A31A
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 16:41:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75177606A322
+	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 19:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnwnjYc6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544A61F000C1;
-	Wed,  2 Dec 2026 16:41:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qk6LU40F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888321F000C1;
+	Wed,  2 Dec 2026 19:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229670;
-	bh=WXZhWAhVrbt93P8efVQtFMOEWNWfFD4hENCyuPwWGkc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RnwnjYc6lC1HBiOS1RHdMxfSNIt/2VtN0zRfi4/e6MvKPjOYoMr9XZGwdz9Uj6oqV
-	 mHOOtn8EJBEX/nsSMWX4JInYIIq8WTix1uJPUns+cyKugW9z8qZT7qR2RB6QPtWdKw
-	 vMZynQJeLGhWPEqp68v3JSZqAZiIDKoMs9LAK1EYLeUmt74VxNJifusivS4Fuoc4Mz
-	 /ssqLCxuUZ8H2ON5Q7fRR2IP1mhka2BpMT40sIwb+IY/xH7bg2Bu+jxif56suJ9z4Z
-	 zRwLQIivDfeZ290/ewoaHHjRSzasoCAToSfdhOFtJbQGtrltPWY5jd0HNkyQwh7aCU
-	 5nV6+EThjpZjw==
-From: Chuck Lever <cel@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Jiwoong Wi <dwdnlzj@gmail.com>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	bobtobabz@gmail.com
-Subject: Re: [PATCH] SUNRPC: preserve the XDR encode limit after truncation
-Date: Wed,  2 Dec 2026 11:41:05 -0500
-Message-ID: <179622965743.229549.4930253067647346417.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202081044.97354-1-dwdnlzj@gmail.com>
-References: <20261202081044.97354-1-dwdnlzj@gmail.com>
+	s=k20260515; t=1796239552;
+	bh=P6lPkD5BWIMIxsPDF8gUsVZ70bRUGY6YWMLJ3L+2ZoY=;
+	h=From:Subject:Date:To:Cc;
+	b=Qk6LU40FkFHWZE9/BgY92bijRavA7wFAQokiFjVuzB/Cl5kgSKuux6/bui1CB7QVP
+	 4XZ9b7CV7m1EgxvJ+lk6m0sBTt5gQPL2CjQsq5xXxpULKr+804LElBT2iSSQqYDvoz
+	 M45flpqI/1y6AazULgwZJ8sP4+AHsdsXkGRdgxTeQaDOLUwbE2uRHMizpDxzbo+Ves
+	 VMPv5UifCxStPkCtsNiRAohxg4r8dhVb5avEGiXrz0kL4RiGTCB0L2x9Q2/we3x+YI
+	 15k8aCr/7EmZnuxpmwdMD9O3hvnTdnbeQXavfFuapo4n7mUVg/DIe6U7zyBOnKrgmB
+	 E1dDznBqW2IsA==
+From: Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH 0/5] nfsd: more fixes for delegated timestamp issues
+Date: Wed, 02 Dec 2026 14:25:37 -0500
+Message-Id: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -67,28 +54,62 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2LwQqAIBAFfyX2nFAejPqV6GD6soWocCMC6d9bu
+ gwMwxQSZIbQUBXKuFn42FXauqKw+j3BcFQn21jXKkzEhnSJWfiBmOCtdw5d7O1M+pwZf9BlnN7
+ 3A1CoVWZfAAAA
+X-Change-ID: 20261202-delegts-fixes-ca2a66e7d92b
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1203; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=eExVaunS2r9gKHJimv7se2bzvr3MbUODruKxG64uu0s=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC+yfYguC9lsX6W/cwBKwiyrj2o7ZYZDHCR/
+ JcYfaqEvBiJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvgAKCRAADmhBGVaC
+ Fe+SD/0dhxTqeIsQ8mwrhbJYOvWEWjXR62DnE6wrSocVehWBFWZDXbfT7y4yQKv5KBpM+k9eKZp
+ NjBBVPtXZ0kbfeqf6aZNYw6Sqlw7gMiZ3dwTzL6bBgDs1pg04ogRDanK3HXH7n594uPymgg4BHy
+ luKQ7BBk0nn/vqdpiWiemlNq9OxW2HM9d3E8+31ocS6dE/VG69IsJy9KLIU+NTWtuTzF9YD1seP
+ MLQooKVi1WqV2Z6+3jhUdpdsLshfXfFAqoxyWVXCc7SxuDEaNVr1MD6GfkzH3UHQNwce+sTV9lf
+ CKTBqhvjdWZ5ZUY9BCkT1Z3fcJRgK2pvC2UhH4YAj3+bw4VUb9hCskf70AO/dXhMtcuXzvBcEkU
+ Dpy2RywWpij+TLU71S05MGw8yjBgYloquETPdCBxa+uQf4qotW+Hswc6Z1Z4As/+YMtDGayhGOg
+ bdzwT1WNrfKhSPDyMeaqH+/w/KjWkWUzDzR8G7IFfsL9FdjJ7+cTI7YM/b8lY8u2GsvR5LknNLP
+ ZBS3WyiAqIjJrsZR+4Etz+IPwByb2yejZ+XNCsFUJbpJqZ3VasHgJaNE2ic615MHYaZoSIN3PdX
+ GfDFQRUstwOiFRodgqTlvBvN6ACv/jleg/Bp7b5O6LeWzZfxT9OfKgCgQgmcvu2bvSMPsBldORm
+ AfUYSrkZc+hUDUg==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-On Wed, 02 Dec 2026 17:10:44 +0900, Jiwoong Wi wrote:
-> xdr_restrict_buflen() limits a session reply to its negotiated cached
-> response size. When xdr_truncate_encode() moves the encoder back into
-> the reply pages, it resets xdr->end to the end of the physical page.
-> A following xdr_reserve_space() can then extend the reply beyond
-> buf->buflen without taking the path that checks that limit.
-> 
-> An NFSv4.1 COMPOUND can leave READ data in the reply pages, truncate a
-> partial READDIR entry, and then encode a LOCKT denial containing a large
-> lock owner. The denied result does not pass the successful-result size
-> check. nfsd4_store_cache_entry() consequently copies the overlong reply
-> into a slot sized for the negotiated cache limit.
-> 
-> [...]
+This fixes some problems with delegated timestamps that cause some pynfs
+tests to fail (in particular DELEG27 and the new, as-yet unmerged
+DELEG30 and DELEG31 tests).
 
-Applied to nfsd-testing, thanks!
+I'm still looking at a rework of the delegated timestamp handling to
+not use FMODE_NOCMTIME, but for now I thought it best to fix up the
+known bugs as best we can first.
 
-[1/1] SUNRPC: preserve the XDR encode limit after truncation
-      commit: d959ea53b61708e58c2e19d6aaa00649b96780af
+It would be nice to see this in v7.6.
 
---
-Chuck Lever
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+Jeff Layton (5):
+      nfsd: skip the owner check when CB_GETATTR applies delegated times
+      nfsd: report vetted delegated times in GETATTR replies
+      nfsd: don't reapply unchanged CB_GETATTR times
+      nfsd: check for unchanged CB_GETATTR times under the shared inode_lock
+      nfsd: apply delegated times from CB_GETATTR when change and size match
+
+ fs/nfsd/nfs4proc.c  |   8 ++++
+ fs/nfsd/nfs4state.c | 119 +++++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/nfsd/nfs4xdr.c   |   6 ---
+ fs/nfsd/state.h     |   3 ++
+ 4 files changed, 124 insertions(+), 12 deletions(-)
+---
+base-commit: b2daead2d7c04ad2dd2fc0ad06a130925bb18fcb
+change-id: 20261202-delegts-fixes-ca2a66e7d92b
+
+Best regards,
+-- 
+Jeff Layton <jlayton@kernel.org>
 
