@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239552;
-	b=sDln5mKp+adYP2GJ6p/jCfW7kT54yzGcs0r0cO49X+2mfCgB7IqceqFiIn/F81/4Etjv
-	 pM5W6fXpgKAeYBb+fl6hWKlmAIEsR9IRlo1UDUD5SdvLKVVrjdZIew0onI13Y/eybxFaU
-	 ZKT+w8EVW0/JbBlhteq71Vi78KhJNSW2yH6Fax3uRLcljc3gSINJcIxNlFbWyum//xb5u
-	 /gtMTryBVmt2pjaSw5syevy64B3DBpT3T6nM1eGS6mWt9m16S85WFpMZ6Gm6RXpG47+MU
-	 efc+u058/NfzzmqQHg2ote1UqEtV4y8UZKwdAlQ1JWUW+Dbvh2IScnjlULMw0QltpeQ==
+	t=1796239553;
+	b=dC64X+kCc+LA9WyE6yICQEWqZEpoF1cOZh2i9nOqHJhIf+efFLron3YKxliIZvGMGvaq
+	 30+xK09iKRlzpH2EMqJykL7YXsb3HRgzLTxzHBAmlNysdnOqyJcqEHHA/uQMjbZrGdbak
+	 yK/UFTIVl3LxabuXnQM6LM5Amkr+LDJwfc40O4yufaMKd/cxE0rXsuHG7v6pCli445or+
+	 47FuVW1zJ7m4s0Abre9i8eg8bnRSbviPl4FL/khi/ldv6QVlcZk5xK01HEc6DLtJb6XLn
+	 c3T8oZX1aqTgFw7p7kNZa/boTaPhcixed1QA01XG9w9yQXNBA7NyaAP0YxsQzgemTUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239553;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ce9HjS3vqjq/aVUTuFl0CGzD27t4U5nUUPXjsbSrJk8=;
-	b=cXe2o2je2/bFc7s7qSkSn5BXBonflOWLb37AgOsPtPDzBgrZnfcuK1mdTEwKRR2Nk7+a
-	 QReEPEZcf1fIJj0uNmo6ADD7nBgiMtW7NliAxUyTxAPdvqnJU+L0uY4N2Vik2FFqUmq0x
-	 l6tyvNxvgHIVF2U5NgxbKgpm6HJRkMuk1DSzAZHRjCMc9fHIw/ZSED3QBpMvHHbtSO9ve
-	 XyiKt6vTKEj50ULexy49RK+ZJKmp1GYAiAOjYfXUVcnKcavFMZ9+vK6cPQR9X+2/cCUDo
-	 yQF6UXsYbdAF+eS2FPMdLyHb8zpX6xQ7CMXpVCeB4MATg/5jmqc1AsoRDM0i0zcQYIQ==
+	bh=ridP9HUXEZRIOf/xNr79tXLPJ6RMgSbtyGVi2APkMiM=;
+	b=CFp20/ba3lP1jwgNRcDkyZoI7DK7H7TZH7wriaU5TIiWrNObOZW2w9yk+T62qddGi14S
+	 WGExH7yLAYkusSXyb/gT7zF5TONIHdkPoXA08f4jGOu9fasyiUuJv+zMiob8mCVz2o2Fm
+	 npP4lY8hlxrRrIoZYdf5no+aThun7feT8LWOkay6PmlpjHHNGriqKm4yn6+zkC6XTDOY0
+	 Rex6SMP7Nk8mNu6K01GoRx9U2fR2b3PNEGynm51jKdn5Tixz1AW9OWe7EM2M2Gkj4B7n4
+	 i3/4NqkTUxHeafGS36VB+NkWnFd3zUkJYQZQxQUAMZ3y79twSPB6CcZNhA4b/gncWCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgDIwsB+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brwAD1+n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA697606A333
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 19:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC97E606A32D
+	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 19:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgDIwsB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4142E1F00893;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brwAD1+n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED44E1F008A0;
 	Wed,  2 Dec 2026 19:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239552;
-	bh=ce9HjS3vqjq/aVUTuFl0CGzD27t4U5nUUPXjsbSrJk8=;
+	s=k20260515; t=1796239553;
+	bh=ridP9HUXEZRIOf/xNr79tXLPJ6RMgSbtyGVi2APkMiM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hgDIwsB+Fuoncz+tDwUDvxlfo36MfIjYDGJWTZqe1H+wqafNVvkN6bmj+bwstervd
-	 MHau6G32cja2ekoSmhtjzkVTlzCXgNhRKKyG2SDdimaFWtDBzAEMEM3fpwau09idAx
-	 GbXeKNDsxTHY3YYgiMWyRRj+NDrW0FHBKLra9CvmJm9yACzxcyS1+HYsc15IbIspOF
-	 cRoDAaMVz7MKXSsnBdpD9esES3YIi+ZEeAsd3xO86OOs0rD2HFSBCDOwDxiSXP0QPa
-	 OCh0vwqhFe7L3F2Vy+dLG24oItvwNsAMc5XGtQwaafC1RawPsM5L225I37Uv80x5nc
-	 eTeSCAXo2E3JA==
+	b=brwAD1+ntVgn7Qe53w99OA/pBDCCnXW5oRR+xvqwYAR1bMSy5aQwo7QGPBdgJNlE9
+	 ZCDEAuK89dz+xLTD5I9pzGzDM5NFWDzMmzNUelMTD30aq+jwS2EPCQ45r8IbWlvZ6m
+	 DHeA0+SG8OfQIQNgMLYMcmwax2gbfOGpa5MdqaMBVp6vk42nxgcmX9fl+HB7B5zEqf
+	 TLXqqVsgk+h+M+b6KCBKIdECGESsM+ALNtUuSwMHv3tOzkf+nxOY1my5e6I5ycDMdM
+	 QlcbbAeNbxwjpEXoL5znTMPvwqYL/0i6wreblY/2JIqtb6HlAuICqNzCp47E80KhRF
+	 Uh1Z+dDD8oFOg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Wed, 02 Dec 2026 14:25:38 -0500
-Subject: [PATCH 1/5] nfsd: skip the owner check when CB_GETATTR applies
- delegated times
+Date: Wed, 02 Dec 2026 14:25:39 -0500
+Subject: [PATCH 2/5] nfsd: report vetted delegated times in GETATTR replies
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-delegts-fixes-v1-1-e3b237925b24@kernel.org>
+Message-Id: <20261202-delegts-fixes-v1-2-e3b237925b24@kernel.org>
 References: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
 In-Reply-To: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -63,55 +62,62 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1220; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=YVJb1HBiCJRznfrypsbqn11XYCS80QqEZIOGuKa7UBE=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC+YgDj1iqGD7b1dEUAQHIYn+dCanjv1F6jw
- lwQXUxP34CJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvgAKCRAADmhBGVaC
- FenxD/95Qg4EJ8EXOQ99OCEZCTQlSKm4TOMoF1oqUK5KnXsvKM/LDNdSyAQj2w6VNqijRw8Fd8D
- hKh7Z+Iz9+Mm8Frc9NPJlV0qI3Z/QnqWDtaqBryjEaR1m5O0NXPvZAmjUnX61gPQJO5sFpK6NYm
- Nxl/UPsO+Af0u+EdApgpNdyNwBkjg/UyomtaD0wN7tbFjKgbr/yTsnSzrUhKuzJGsRetY+FBwN0
- A0gzrRs22BqmdgWXxNb+or/HA/vYTj5oyoYlUyVqGBq/dL0IJaPteYGHiY6BYOedJC4Z5mooP1o
- iuQj6CUj70rx+9c9YIXYVCvxpPjuO5JT+3DZ3Vi9OGyM7DMvEpnpRqa940Wh5azSw/Dt5akMimL
- nh6Vee3CS0er3yH/eb6qrv9R5HN14mcjFguXTSn8YQs2X/IRDCU2R01+7kjAqNnFnY4KORN2OqQ
- jLPWC3vsPueaMfnIVWRSznza5qgJWd7Bv31pYZhwyXxiXmZAX/Q0N43CquzpK1QQ4anijgh7pNd
- NAk+bEgU32Ea2FXyQ6CjiolOFw8y0yKN19OOPMGuxCNNUiLglEeAUQw8kDcFHi9Kmwr7BHBdEDL
- tt9GXrkERErWIIGYkhqwSWKqpxbHlL18KeJqRa/49zWgPFT0lZYk7G3PdPQiu2g5a93ZJSgIgy2
- ZVhVmirMYdgwrcw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1526; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=NFMmmTMGhVbroVRrtG9k5Jv+Ef8/PSzzU7AtSzwBFiM=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC+fefFL6EoizYUpx0J3Xd7T6HNel4ac+fBp
+ X4WX7vi//uJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvgAKCRAADmhBGVaC
+ Fc8sD/93Qq+tPvdp4vLE+TtUAtmVO8lQfm0gOycpC0AUFcRieGqBp5/FOAud/UpxXHh33z6dwIH
+ 8wCrrazniDR8hfieHd5n/y70qCBT9/AvIGhnOu+h1pBeJTYFNSXWxCvIrHtxzCCdTbWZRGXQd6b
+ LP/2Vt/GKkAPLRN/N5I4ZVKxtQo3DRyWnpDPuuuueb0I4tDYgV87+slGx0lLxjbYpm3fO2k7uN+
+ NQ+1hZXQ3qXKptxntBY5JiZTZ5dznlgt80Tl9RRc/69jDiw0UzvzyEW5ZaBCblfGzmGJfzph7aT
+ 3iVC5z4py5hUNM5yU4FyeLx5OMdW9KmdaPhbYBYSusJoW63o0HkKYE1eyHdJPtA77lKztIuiYVQ
+ jgRY9fT6BqmDkwRL+RObNgJ/X7MzyyWnj+zYPEzmWYsyddfzpwYxtvcbEAj7t8dnTieEPLO4UsH
+ 7uvXhEQAtp8okznDjDQuJRfVlcb8545m8KjfyPsR30CoabTK2y/y62TmKeYVcbkIP1UVG7TkcuJ
+ 0kTGZwIlS6R5Syg6UrSn1C4LYaqSQg69RWHAO6cQmQgfX+ZPJGu4EBK24Kp1w/VqudMNYu1eOJr
+ HoOR45XIGW5bKEDT+AsqOHoEbM/KU5LcQMKs86RlK01lTG+KxCidHC2n3RDG7FhdBmlHp/93gEn
+ wFwp5vFhkRU4TCQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-cb_getattr_update_times() runs under the credentials of the client
-whose GETATTR triggered the CB_GETATTR. Setting explicit times
-(ATTR_[AM]TIME_SET) requires that caller to own the file, so a GETATTR
-from a non-owner fails with NFS4ERR_PERM when the holder reports newer
-times.
+When a CB_GETATTR reply shows the file modified, nfsd4_encode_fattr4()
+reports the raw time_deleg_access and time_deleg_modify from the reply.
+cb_getattr_update_times() has already vetted them per RFC 9754 section
+5 and written the result to the inode, so the reply can disagree with
+the inode:
 
-The times come from the delegation holder, so set ATTR_FORCE, as
-nfsd4_deleg_set_times() does.
+- a time older than at grant, which the server ignores, is reported
+- a time in the future is reported unclamped
+- if the delegation was returned before the update, the finalized
+  times are skipped but the raw ones are still reported
+
+vfs_getattr() runs after the update and returns the inode's times.
+Drop the override.
 
 Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4state.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/nfsd/nfs4xdr.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 6ddb35f5ae5a..40a598bc5b51 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -10704,6 +10704,12 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 			if (nfsd4_vet_deleg_time(&attrs.ia_ctime, &dp->dl_ctime, &now))
- 				attrs.ia_valid |= ATTR_CTIME_SET;
+diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
+index 80760fd407aa..0e69588d7535 100644
+--- a/fs/nfsd/nfs4xdr.c
++++ b/fs/nfsd/nfs4xdr.c
+@@ -4109,14 +4109,8 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
+ 		if (ncf->ncf_file_modified) {
+ 			++ncf->ncf_initial_cinfo;
+ 			args.stat.size = ncf->ncf_cur_fsize;
+-			if (!timespec64_is_epoch(&ncf->ncf_cb_mtime))
+-				args.stat.mtime = ncf->ncf_cb_mtime;
  		}
-+		/*
-+		 * The times are the holder's. The GETATTR caller whose
-+		 * credentials this runs under need not own the file.
-+		 */
-+		if (attrs.ia_valid)
-+			attrs.ia_valid |= ATTR_FORCE;
+ 		args.change_attr = ncf->ncf_initial_cinfo;
+-
+-		if (!timespec64_is_epoch(&ncf->ncf_cb_atime))
+-			args.stat.atime = ncf->ncf_cb_atime;
+-
+ 		nfsd4_put_leased_deleg(dp);
  	} else {
- 		attrs.ia_valid |= ATTR_MTIME | ATTR_CTIME;
- 	}
+ 		args.change_attr = nfsd4_change_attribute(&args.stat);
 
 -- 
 2.56.1
