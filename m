@@ -1,49 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239555;
-	b=EDPhjF3D49YQb/9/T4BdDKsaW816bfcYmS+vamRXaA96xjc/r1ignQa6G1pKMJrCUzB9
-	 3Hp07NH1nTGUPoaZqNjw+OWGejKD5XlnHgFcq7ho8adU2ytltSz96CUGfeC1jXDlf7ph1
-	 bNxzPXAC/k7wL3VP92IAJHUiThHFsNvRe6d7Z5OY8YI5kuW3jBvQk6ZXbxOnfR6jw1uP/
-	 HGJzz4Gv6qUnMx/u0hQqNxDQKSA1uD3HMeJPrP+vELjmSXREjlL9iZpaliSsV+yD0JHwl
-	 wMHiiOmkHAOom/QoH8ywo1l0pzFa9uZJem66pqGPkfr+9SlQ6rre18Xmw7q3TfbGFHQ==
+	t=1796240834;
+	b=b7td2cymQAWKIpgDVRdBEYuKWtTrDO2kumb+M1SItNy5rucY2BS6hZm/aSswNmmN4Ap1
+	 j8/0BUKhoytw1ze4RT1e7B4SNMRoOJQX4LigfXT08INDeko1rgiskpv+q1i1vTplNOZqg
+	 tIC0vpeu59iz84yeA082UTvFbxF39ncqpS2XPr0K9iHOGtAXRb+UDoklTbmIElcEUijL0
+	 m1e/6hiZLP/U+Ql0NGQGEnKFBMZTFLx/qcYYAMFLau9uCC3F5g7niB5hdLz8QYZGV8VzK
+	 h/f8VZsqb63Gw0fPFMkDUZtckSRY2NfV1WDMpWSoFm+n6IJCJoEybZNGmiLFf/t+5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239555;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1ANxuZ5cCBfr4mV+eUgCvj/jehnW24dQ32MTQFKGEak=;
-	b=3FdhVSWuuOnTBE74riUeONls5iVmP4iWKy89xs+PgqWk66onuJxpvUizAwV6fRn3EMOx
-	 t37dSlCiCjNE/DbSSZmzKeerYJMLuBo2/uB3aEi/tDuuG2QABNRTPw7tFKB2gVHSid4TR
-	 TTVtV4rddViwdKdEr6f++Gr3jUAzSjpSFJoB3bUUYcXLsrBHyeirYbuzUNt+aX/tA/Rya
-	 6bfeg45bJkF86IvX3T38akj10FHMSz+WYNRgpkU0KdM5+czEMGm4wUwv9l5IE76BbHpRQ
-	 tm+521kshZR3BryDv7moa8uMhWiFt6jolQwhKPpMmFUyTaHyTPww5FoYlHWaMvImwqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240834;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=hSjwd8WPZB6Cy9KBCeb12vhTbWbKTH4rrYh39Afr2sI=;
+	b=NBcOgOgBJJjeq5V+SRBNWkTlCHmfUnYPqIk/sqi98AuHSB6C70aj+VzILzuye+CPfHp5
+	 MMUM2omaqJRXQmkZdb1Cr8qwpOkKsxQJItie90lXQXIcllRj+YYLWHGJ+/IH/DWpoaNee
+	 hvCkClQCWl4FkE9qSZCeVQ1UiNQOqZy3jHTLAayg4KKg+A760dFoGDkPTJ3P+iZwNK3Ny
+	 liXhTewHnyT9QWQO1ROs/UvDSz8GXnetOnQRiY5EktiHqS/skj49IDfUf9ff6XOTAL/0F
+	 LlajoxS2X9jD43ZLM2pBkJpXqTX/YrvLyblurW1y2BrYuRDTWB36RozR+44Lz7g5rdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhz+pp01;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M97O8cYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD3F606A322
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 19:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14821606A322;
+	Wed,  2 Dec 2026 19:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhz+pp01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154D01F0089C;
-	Wed,  2 Dec 2026 19:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M97O8cYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72EB11F0089F;
+	Wed,  2 Dec 2026 19:47:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239555;
-	bh=1ANxuZ5cCBfr4mV+eUgCvj/jehnW24dQ32MTQFKGEak=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jhz+pp01lEWp3dwkaH84TjJHk8ci+Dz8W4o0rsY9HJnSeJ6gCRLqxSQbHij9ZqF09
-	 JGxff25AkfIxvHAG5FBAZkFvMzJ/n3taXuK3Jx/bUwkbRMvhNTO3N8gclluQ1GcKah
-	 swOtfZAyJoDleDPmfybw1UR8CeFlqxnz96vjPjcJFJrCvVIPA+AF1YMYtRVGZgpHLV
-	 +cYKZ1MrmYfT3HtHBdVZuskdh54kbuoEf7j7K66A4bnt0DtBMKSNfk9BTIIEDQMj1V
-	 GCDCKtNiW6Rj6Yja6ggCowx6QpFuKBEHjl/FTsKszubOW0/Z00ADLsCvBihsFq1a4K
-	 O4QTo6Gd2l1JQ==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Wed, 02 Dec 2026 14:25:42 -0500
-Subject: [PATCH 5/5] nfsd: apply delegated times from CB_GETATTR when
- change and size match
+	s=k20260515; t=1796240833;
+	bh=hSjwd8WPZB6Cy9KBCeb12vhTbWbKTH4rrYh39Afr2sI=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=M97O8cYDks5Wijqtr/vuiKoVwGfBXAhnYXLuV/KZOODZweQ4H1qvdDdoSERBofZdf
+	 uXDVzxMtkkDCvu7/YgBrFK2hF75+guC8WIyzLNZuyz0VO4uNQ8l0mJulZYRXoWE95R
+	 wcvSbTQuB/FLQ3RPDP9LZlOE01j2rh422a7qeuJ2VfelEk7IlIXHOt8EAFgOHq9yJy
+	 m0SKk/W8TzS3BSrebvlVARUP9zx0DYRMl+ZKvggU+TG1F6rMPC69BbwGUn6MG5No+d
+	 2xmh4Vd0HH3yCgKFmDFSwC6o5YkpQWt/cVDRM0sf5Z6v38Aohn5I684fuc9UwECQv0
+	 7lyoeKcfQVuEA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id BF0FDF40068;
+	Wed,  2 Dec 2026 14:47:12 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 14:47:12 -0500
+X-ME-Sender: <xms:wHUQa4d-ANLpHYJK26MrhHv3RX_O54FUAZnHbAxcnUrl8htsEwcBPw>
+    <xme:wHUQa1D95W0QpIwM6eXCkoJZ0F443oHxjFab1nPIIAZ_PpRACs4Nw_V7w7ICbKLnt
+    3W4SU-Z_IPAYPMB2CtOpbycdGIQVC6tglyUdnEsj6j5pTtHcVV4DmzR>
+X-ME-Proxy-Cause: dmFkZTGRxj4Lv7tk69dJAOekPhDcsWVaFBDNkLI3HAGsGlyMEzSK88sYhLoJohaktSKdtx
+    POhCOb8vqMzRTGVwyZF4h7aWAbH8nQk10makuriZNEC+kJJargUn89j37S+AMJTRRzbNeb
+    QEDZNwayh3mBT124qqnpmPDkMNPKBZtYaUH3/SNtU5Ne7tYWuTtkpsVwxK1jaIO2T1KgaG
+    aVqEixmbMrMBJ4351Y8M1vFrJcqSv2Jf4V1uamzXStcx8sevPxwr9fYRhu8HCt1g4rlRpU
+    AFvYRDF+cgA9RS9YTbu9w/+SmhSX1OO8hBUEbrymoz8/qTTZZ7D8RyAErrF2Y5nlIIi3b4
+    3sDw6qCwRA69CSlM647sNiwAP3IBSKeT/UInXRaFwFgzdzJLNA4oxvja4uwmPrUFEiVIGf
+    TojqL2NZpUPgc+M/vQsWG/ERAVWk3g2evj/1AW+9Pnv3p+EIHHUMEgP3jbI7WK6+meaxGL
+    SaOpCxmaXDUpES3ErN72OXRB1E/Bz+5RZfcwitQBTX0x3IdrlQuYBcqGtLasucrp9RLgcH
+    HGz1/nV1k+bI2RSw3nznwNrwCfeYggq3/GnbKCiz7jMeABH9QX+KQ++dgdw8AN8dcCCOCf
+    nNO1azcdmdY5fdvmPfTtBaweaX2flbdjPdy5qE+tS0v294XMXcNGXc7wv3XQ
+X-ME-Proxy: <xmx:wHUQa0Avl4_K6kh4SdjYaoFx4-7gioA8DdSILsLcmhzL9_P3nbbH4g>
+    <xmx:wHUQa2ofZBEbXVAdJ1tVv3wW_gvQx33n79PYy76lHyqaGqgFDplRUg>
+    <xmx:wHUQa_ilZavJjUTEAwNgcY9mYl6bo2Jto52TWW5s7x7hyqDKjfMqeg>
+    <xmx:wHUQazA7M8Hr9IYhJIJfQx4o4-JyErsTdOiQSkwafvKgkrr-sAgS9A>
+    <xmx:wHUQa0FhJ-jPsepM1A6b30HSQ6AuDr5LU9t1dhDYCevSuFc0TI6OlD3H>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id A4B32780070; Wed,  2 Dec 2026 14:47:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -53,127 +77,89 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AAoF7yJtL20o
+Date: Wed, 02 Dec 2026 14:46:02 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Fredrik Tolf" <fredrik@dolda2000.com>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <4d7ef5ff-5e24-4f9e-b904-16e5cc3251a2@app.fastmail.com>
+In-Reply-To: <a09eb43b-3078-d6e8-1529-8aee1eb302b0@dolda2000.com>
+References: <20261123005648.29562-1-fredrik@dolda2000.com>
+ <9f8f700f-a10f-4aff-a385-4300c8164f1b@app.fastmail.com>
+ <a09eb43b-3078-d6e8-1529-8aee1eb302b0@dolda2000.com>
+Subject: Re: [PATCH] SUNRPC: Make svcauth_gss sequence-number window size tunable
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-delegts-fixes-v1-5-e3b237925b24@kernel.org>
-References: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
-In-Reply-To: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4121; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=p63oOcGha/xVCAFD7IUfMsefsvjk0kcJS9nq1JYgFog=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC/fXI8nQsMEjGxPZb/U2F92sBJ/RiqjwoxI
- nBufogoiUGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvwAKCRAADmhBGVaC
- FQvZD/9IZtcoo4nCzpAEM1Yd2m8e+KlauKZOCU1ygXyDoFZze/aBjk8IohFaBdcGC5MAgBHPR/r
- qSDnQ0Z4i23UvtGMmfBcYtdPj+OLbAB8Xau6wJk+fwmjAp19sE1tDdsNXvfJI2dWuJymLWZDqcw
- NCVBvq010EYe/eKixVEK6P6LnE/lWdACt1ism/CLBzzG7J7ZbEDfPYavBBhtfNZ8gtSaqBQPUfD
- 6fU3NrekTUPA0Qhol4y5U2GVrvM2Oc1KKWRaOoaZ3H2d0bXWtLwJU/7QM2uKu/18LgcHwp8O2ZT
- 07wPhX6vkj4Nj0/GtXBP8WUrLfGOV5f6qkLSrTEfGLYhHvSHRTvkEDxSyGAvkDAglGWxMbKsRY4
- iZO27zDh2t5N4vxyPddjJQUFNbMv4uA3bC3dncwR5iQv1iyrp3BtdHZOXv7YiTCJZnW+PBI/Mhv
- 3BDM9tjSAwlgsduMd9h9xgPrxq3K2rEXubqBbcxsjxRRBkuyMoNt0KcY0la260kgjbbL6htA0Bb
- Xn/ohN4YgFjsIP4bkbwi3DnC7hGbeIJSeTc/q0kkb9zm0J2Y8wCnB4lVMtfJKULFZvL4xlPEcUp
- gOlIT97UGKPOLrhcTa+kWi50N2GbC+G0XxeZi/QE4c9kimhtCiUPgH3ZfGqG/6jXi3YdJRJyzpT
- planvuCRz9fbSPg==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-nfsd4_deleg_getattr_conflict() applies time_deleg_access and
-time_deleg_modify from a CB_GETATTR reply only when the reply's change
-or size differs from the server's. RFC 9754 section 5 makes the holder
-of a timestamp delegation the authority for atime and mtime, with no
-such condition.
 
-FMODE_NOCMTIME keeps the holder's WRITEs from moving mtime or the
-change attribute. After a flushed WRITE, change and size match, the
-holder's times are dropped, and other clients see new data with the
-mtime from grant time. pynfs DELEG27, DELEG30 and DELEG31 fail this
-way.
 
-- For timestamp delegations, always vet and apply the CB_GETATTR times.
-- Return the delegation to the caller even when nothing looks modified.
-  Applying the times can bump i_version, so the reply must take change
-  from ncf_initial_cinfo, not the inode.
-- Mark the file modified when a newer mtime is applied, so change
-  advances along with it.
+On Mon, Nov 23, 2026, at 11:26 AM, Fredrik Tolf wrote:
+> On Mon, 23 Nov 2026, Chuck Lever wrote:
+>> I don't think this is a SunRPC scheduling problem. Rather it's that the
+>> crypto handling sometimes takes a while (and I don't know why that is)
+>> and that delays one RPC just enough to trigger the sequence number
+>> window check.
+>
+> I think that it is. I reckon that, since nfsd handles requests 
+> concurrently, there are no particular ordering guarantees on the sequence 
+> number checks. While it's true that the particularly long time that the 
+> MIC verification can take seems to be the actual cause of the issue in 
+> these cases, I don't think making that go away would be an actual 
+> root-cause fix.
+>
+> As I mentioned, I considered other heuristic solutions -- one of them was 
+> to effectively hold a lock during the MIC+seqnum check, or other 
+> mechanisms that would compensate for the time the MIC verification might 
+> take, but in the end I didn't consider them technically correct either. 
+> Again, since the request processing is concurrent, I reckon that, while 
+> much more unlikely, there could be other scheduling issues (ECC/MCE 
+> hickups, interrupt storms, &c&c) that could delay a particular nfsd thread 
+> from even reaching svcauth_gss_verify_header before the window has already 
+> excluded it by the work of other, faster-working threads. A *lot* less 
+> likely, yes, but still hard to consider technically correct and fixing 
+> the root cause, no?
+>
+> As I said, in a UDP context, I imagine this wouldn't be a problem, since 
+> the failing packet would just be considered lost and retransmitted, but 
+> that's not how things happen over TCP. Unless a TCP connection can also be 
+> made to just consider such requests lost and having them retransmitted 
+> later instead of closing the channel, I imagine the only real root-cause 
+> fix is to serialize the GSS verifier checks, so that they happen in TCP 
+> stream order, and that seems quite difficult to do given the asynchronous 
+> nature of the sunrpc servicing implementation, which is why it comes back 
+> to a scheduling problem.
+>
+> Again, since I considered that problem quite difficult to solve, that's 
+> why I suggested this solution in the interim, just because I'm sitting 
+> with disconnection storms on my home network that sometimes makes it very 
+> difficult to get anything done. ;)
+>
+> At least that's how I analyzed it, but I'm really not familiar with the 
+> NFS/sunrpc code; I'm normally just an ordinary home user of it. Thoughts?
 
-dl_[amc]time stay at their grant values. The holder's SETATTR of the
-same times at return then still passes vetting and sets dl_setattr, so
-DELEGRETURN doesn't restamp over times other clients have seen. Repeated
-replies now reach cb_getattr_update_times() on every GETATTR, but the
-previous two patches already skip times with nothing to apply without
-taking freeze protection or the exclusive inode_lock.
+I've made some time to investigate the issue again. The crypto functions
+are not the source of the extra latency, agreed. Dequeuing incoming messages
+from the transport endpoint happens in received order, but the nfsd threads
+that pick up that work can run in any order. (What confused me about your
+original suggestion was "sunrpc" and "scheduling" in the same sentence: here,
+it's the kernel's scheduler that chooses which nfsd thread to awaken).
 
-The file is marked modified only when a newer mtime is actually written:
-by a CB_GETATTR, or by the holder's own SETATTR of time_deleg_modify.
-Without the latter, a reply repeating that SETATTR's mtime applies
-nothing, and other clients would see the new mtime under the grant-time
-change attribute where they used to see the inode's.
+The behavior is the same for all security flavors and transports, but only
+GSS is impacted because it's the only flavor with an ordering constraint.
 
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
- fs/nfsd/nfs4proc.c  |  8 ++++++++
- fs/nfsd/nfs4state.c | 16 ++++++++++++++--
- 2 files changed, 22 insertions(+), 2 deletions(-)
+There are some things that make this much worse: an underpowered NFS server,
+CONFIG_PREEMPT_DYNAMIC in full mode on the server, or a client sharing the
+same GSS context across multiple connections.
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 2b83c6a4e289..33858c9035c8 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1409,6 +1409,14 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	iattr.ia_valid |= ATTR_FORCE;
- 	inode_lock(inode);
- 	host_err = notify_change(&nop_mnt_idmap, fhp->fh_dentry, &iattr, NULL);
-+	/*
-+	 * Other clients' GETATTRs report ncf_initial_cinfo rather than the
-+	 * inode's change attribute, and a CB_GETATTR reply repeating this
-+	 * mtime applies nothing. As in cb_getattr_update_times(), a newer
-+	 * delegated mtime marks the file modified, so change moves with it.
-+	 */
-+	if (!host_err && deleg_mtime)
-+		dp->dl_cb_fattr.ncf_file_modified = true;
- 	inode_unlock(inode);
- 	if (host_err)
- 		return nfserrno(host_err);
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index f8817e60b0a2..0bb5e135210b 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -10834,8 +10834,14 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 	ret = notify_change(&nop_mnt_idmap, dentry, &attrs, NULL);
- 	if (!ret && (valid & ATTR_ATIME_SET))
- 		dp->dl_cb_atime = cb_atime;
--	if (!ret && (valid & ATTR_MTIME_SET))
-+	if (!ret && (valid & ATTR_MTIME_SET)) {
- 		dp->dl_cb_mtime = cb_mtime;
-+		/*
-+		 * FMODE_NOCMTIME keeps the holder's WRITEs from moving the
-+		 * change attribute. A newer delegated mtime shows them.
-+		 */
-+		ncf->ncf_file_modified = true;
-+	}
- out_unlock:
- 	inode_unlock(inode);
- 	file_end_write(nf->nf_file);
-@@ -10928,7 +10934,13 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
- 		else if (i_size_read(inode) != ncf->ncf_cb_fsize)
- 			ncf->ncf_file_modified = true;
- 	}
--	if (ncf->ncf_file_modified) {
-+	/*
-+	 * The holder of a timestamp delegation is the authority for atime
-+	 * and mtime (RFC 9754, section 5), even if change and size match.
-+	 * Applying them can bump i_version, so the reply must take its
-+	 * change attribute from ncf_initial_cinfo.
-+	 */
-+	if (ncf->ncf_file_modified || deleg_attrs_deleg(dp->dl_type)) {
- 		int err;
- 
- 		/*
+It appears to impact sec=krb5 as well as krb5i and krb5p, so using Kerberos
+authentication-only over TLS is going to suffer from the same issue.
+
+I'm looking at various solutions, but none of them appear to close the gap
+entirely. But I'm still researching. Some scenarios we could try is skipping
+the GSS sequence number window check when TLS or NFSv4.1 sessions are in use,
+since inserting replays in either scenario would be detectable. But that
+leaves NFSv3...
+
 
 -- 
-2.56.1
-
+Chuck Lever
