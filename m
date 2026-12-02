@@ -1,73 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224352;
-	b=P04pAQr5KoXZkwfjEeZ2A1qXxwmkcPx+N/t67xjVGIW+Z2VyLf6FCwXMCyy2tHOkQiw2
-	 t6iN2AZ4Skoqq8mKgFVykKGIdyaHUCucjaqM6W6ii4Iu/35ZJH+zXYgKe4rltDabOlX14
-	 wmksSb3W/GWyn6+eGCQZHej/WXH3coD0ulBvIaspWam2DcFcCgcWSs3pgZCqFZSOodAWp
-	 2pfowoOdBudPEhv6IoCFHJbRNQ1kuaPUvxMjCtckDXmGcovdRmFq9711MD4kTYfFHKlf1
-	 7B5dxhckX1LXdO3d8aVGhahiSDZoNBlSpB4l3Gs4QxqX2Y+5Ah8Kv66yWJfFfCo7QZw==
+	t=1796226087;
+	b=OyzAUQ5aL01LhEMbba92maJRYUjxD8uLsGlxUJq3R7bNla2a+e7gzui/lHPSKC+iiCXK
+	 6m/bzonPLlvlr5zfFKCUnuTDHqNRWhZ/8wqQtySzKiUUPPg5x7KU+a+NF+fndszCO6BeP
+	 mSj+ECxycfCuDVVOrUytbIaVqCm5jKtuZZccBmnQBbpiLG/LozINUk65gDffraPdI2E61
+	 17lMPbh5E3NI3BNc0njF8GW7RU5/fqm3Xzgk5O/AZHkpavb5t62xmyDhQOiLLXNpXkl5r
+	 BViHoiYtI14UAS8Z9BgvTOD6nJ/dVL4AvAqW7gMIheDHoPdEaShOcm8J2KSeG/8DZnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224352;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=5/2fqq1maSEToR3ylMY39+iBiM4aLUvThsL4OVvtgps=;
-	b=mSAuiV8rICLe/mymb0AhvAQFQiAgaegWnQgmhTdJKIM2Up8cp6PKUQry48TDHLYoForK
-	 extDjhoFrc4Y6Jr5Xb0ggGL0ApJ6OZIIv05Qh0kOEjlIltWkxjARwifg1YGooYeT8N2dN
-	 TpqUhipdfaWB5HgPNA9AF6ohl69IgGuEzUrxbQh5ahH1Sb/a890wwQKfQOqaHI1db/w/9
-	 l312Q4X5l8GvG/0BHmbsE6YxRtBS5P1vtqjlcgFxC5/+KYrJBBa05kWnBjPMZYMBwuwqD
-	 SKAUsCMv2RNRm0KT7LLniWgFOVkyKh42zWVRB4vlc8xcxiL5zenr1Kv5wpjw5UGe2XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226087;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IUdpEfrl3t0WsLC9NsNEN6sZG9UDvvhqO1ZgzlwtQv4=;
+	b=Evo/xmLqRvS7pBvfbty/fCuppC2UPK9Jor9wl7MZs2f25jHpOfRTH1FHkn3rhJM0AU6i
+	 iPKhfZvYN7ksE3zCTu0rIjI15RDx1+ZTAdrWsIhiFqKocb0SF7zq6YgcRD20v3EUvRFUP
+	 PbSXxT/qquX2fZ9IcNsKVpUdnjO5mP9Rya9/BvElVaL2tmxY1KNVBnCVJKJflvpyQczGY
+	 U9tctkbz7PUEEGsymaRCyG6vKPAHXAeUQhXIKdR2ZgKP0Gm/JTR87sOKPiOWMR4sbmaCK
+	 EKeJJ6IeagS91gZNbSTISovCab3KiVqxxoB+CXoNR3lzUtJmcxF7BiAClGgTPv6Uebg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d2L/BacR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxxTGwIb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC2A606A329;
-	Wed,  2 Dec 2026 15:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589D9606A33A;
+	Wed,  2 Dec 2026 15:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2L/BacR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164861F00896;
-	Wed,  2 Dec 2026 15:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxxTGwIb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6261F00896;
+	Wed,  2 Dec 2026 15:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224351;
-	bh=5/2fqq1maSEToR3ylMY39+iBiM4aLUvThsL4OVvtgps=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=d2L/BacRua4ZEDc8Ze3sgNkOFoIf0fQmK2Lyc/I3eLBwwk+73QQgc9f0/e++YhQXu
-	 vyFtJWJ6/yghyW+yVtoOku9qQH/JsRAelTS/PyUbxesYUIOM6EpYQW1w14f2ldH90n
-	 AfiX2HmDFxMpwRrN/4AtwGv8q4cBSSf/fVU3ZRxKzhrQ2bfoyl2KPpP+uY3gcnRLWT
-	 Cz5r2tZNdpa4rftePbLrVY5yKyZe3l54UHOVpC8gzTOaQaybkuFXK5Jdr69/TNtH9j
-	 A1C4YIvtlSaNpT5mHz+ubJCsIFb36IkLRXAKiBljASeUcJmGQQYaguvvnj+zgUfOZh
-	 3TzJgUNIQQOYQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 35DABF40066;
-	Wed,  2 Dec 2026 10:12:30 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 10:12:30 -0500
-X-ME-Sender: <xms:XjUQawC8URS1UTvvrAvdP1a6GtG0NWctXTigQ4m8I28ZY2_swjKADg>
-    <xme:XjUQa9XfQ0EDIlvieaMtbZ3PZFNp2FhXz2knx5ASRmpsxDyMHmQPAFOlkSvGLRdX5
-    Wc-osicGm9JVFgrEiBXPyrx6wSeJqLHRqR1S6FN9pKgmH2IUO57glnQ>
-X-ME-Proxy-Cause: dmFkZTEVO4XEDZFSYKxYiQCW/41oLYRswHscm3KwG1ZDMj/C/0hpQPWrxJd95zYnPkUirK
-    1WghAeHx34r5qJkfeRnhROa80kPZzNmPgKHhCZhf4QtWj0R0jSx0kr8NBdQ9hBfA5nyHE/
-    7wcd4VXcUm5pyV2byy+YLvjzVaYUgzsf79hk8QN6oN7sxRevVFud0fo9MbTDXbuZTMJgve
-    PS6wKJ710akaUZz0EXIw1R7ZavyUliKG4P90Z/I1z5EoeA+ZGxQeWJoiz77/x0pGcwhhNf
-    /TiAlocBqMT3um825bR+hr0kIhxaL7tOx8rfzDgUBzrjxQpWCAbe9Xy8RcjCI9r1Lw6WDP
-    w/E9mxrbiA1o3Jdt0LqMvSO1nt4wtSXB5EmZ+RmXMvRPTtcSaWBFtUsVPD5jEzfu98lAki
-    BNlMcZPgn8LB2COt0ELvzr0+lEeB+HAVG2NYyR9XkwGrqyN3RqRkrJe2F1tv5HAebmjijC
-    Icby0s9gWeQSV+mvXLU3KI1c1y6NLRQkWm+yI5KvU0TavjGM+zjHJ89610UXnKcmGtTX0S
-    VhsJLO9rVwZeAgGREz/fG3msWQ50bB78bCOnXOnlbTwqfDZ0afSoE5UNLib6Wh6Fp7o2ad
-    kdibOZu9QfU1V1IFp3V65d54q3hMH/Lnc6DUkiFNzr0LP7Htq1WuiAyysEAQ
-X-ME-Proxy: <xmx:XjUQawoWaKh1ULvHyE5dzlOWxJ2JAe7vyP2qBvV2dhA8yUj1t2dh2g>
-    <xmx:XjUQayfJh_LlkSaVZQCLbNF_EfbZvANOZSYaE1iv3VLT2MEYCaZGAA>
-    <xmx:XjUQawnpzkwxYIumUtm7uzAIy4-nogtKrrQDNrYsNt5nb5CvKdyy5A>
-    <xmx:XjUQaxaMcW4hpMhMcCB35mvCUozv-3hQh1Pyk2vraf5CjTLCp9kfHA>
-    <xmx:XjUQa97_Bom_rEDX4aoakUM1UmEeKZ2nIuCruMuDJoor2CXRfUrKT4s9>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 05103780070; Wed,  2 Dec 2026 10:12:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796226086;
+	bh=IUdpEfrl3t0WsLC9NsNEN6sZG9UDvvhqO1ZgzlwtQv4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HxxTGwIbjGWGydjj1DIWxqaX/wffs2tbwVJf5FmULhLAsy43tnglrGZP5ekcfa4wL
+	 vk6YOgki8bstRedLVOOj378jsKwDUH50UwrymmhZPqzVzpLX9R8ai0L5Ea/2lyhs5R
+	 LPyfVgN3YjNZnRWs8riZALiNLz4UR+lwIisDa1uyAFbezHB/YCqBmdycqVQXLSlPXw
+	 qY2AuxZ7QPX9eiLfG6rwOPuQQ3iUwIed44EXEVNnnRWKq60kKOuzEU3I7o6zcn4yMK
+	 L36Sst9/+ToQofcZz2AMxpuRH1w4b+xuVYIHhTv/gyAk4Q18X0nZdRW7KeeNhSRFug
+	 haLRZND+OXsog==
+From: Chuck Lever <cel@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Jiwoong Wi <dwdnlzj@gmail.com>
+Cc: linux-nfs@vger.kernel.org,
+	stable@vger.kernel.org,
+	bobtobabz@gmail.com
+Subject: Re: [PATCH v3 1/2] nfsd: reject LAYOUTGET on non-regular files
+Date: Wed,  2 Dec 2026 10:41:22 -0500
+Message-ID: <179622607711.129425.16694950599443908503.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201163315.15426-1-dwdnlzj@gmail.com>
+References: <20261201163315.15426-1-dwdnlzj@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,108 +65,26 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AOvPYhUi3_WN
-Date: Wed, 02 Dec 2026 10:12:09 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <25a33878-e383-4117-8c74-75218ab57e67@slotpi15m67>
-In-Reply-To: <20261201030024.1523501-1-zihengw03@163.com>
-References: <20261201030024.1523501-1-zihengw03@163.com>
-Subject: Re: [PATCH v3] lockd: serialize server host->h_rpcclnt across rebind, async
- submit, and shutdown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-> diff --git a/fs/lockd/host.c b/fs/lockd/host.c
-> index d572cb27533f..911b3fb57b8b 100644
-> --- a/fs/lockd/host.c
-> +++ b/fs/lockd/host.c
-> @@ -381,6 +381,9 @@ struct nlm_host *nlmsvc_lookup_host(const struct svc_rqst *rqstp,
->
->  	mutex_lock(&nlm_host_mutex);
->
-> +	if (READ_ONCE(ln->nlmsvc_shutdown))
-> +		goto out;
-> +
+On Wed, 02 Dec 2026 01:33:14 +0900, Jiwoong Wi wrote:
+> LAYOUTGET expects the current filehandle to identify a regular file, but
+> nfsd4_layoutget() passes a zero type to fh_verify(). A client can obtain
+> a directory delegation via GET_DIR_DELEGATION and use its stateid with
+> the matching directory filehandle. This passes the filehandle match in
+> nfsd4_preprocess_layout_stateid(), allowing an RW block layout for the
+> directory.
+> 
+> [...]
 
-Nit: the kernel-doc comment above nlmsvc_lookup_host() still describes it
-as returning a matching host or creating a new one. Could that comment
-mention the NULL returns? Something like:
+Applied to nfsd-testing, thanks!
 
- * Returns NULL if lockd is shutting down in this network namespace,
- * or if a new nlm_host cannot be allocated.
+[1/2] nfsd: reject LAYOUTGET on non-regular files
+      commit: 982c4fd3da55a0164fdb97f4f70ad90af6077a25
+[2/2] nfsd: reject LAYOUTCOMMIT on non-regular files
+      commit: b2daead2d7c04ad2dd2fc0ad06a130925bb18fcb
 
-
-> @@ -453,15 +456,21 @@ void nlmsvc_release_host(struct nlm_host *host)
->   * Create the NLM RPC client for an NLM peer
->   */
->  struct rpc_clnt *
-> -nlm_bind_host(struct nlm_host *host)
-> +nlm_bind_host_locked(struct nlm_host *host)
->  {
->  	struct rpc_clnt	*clnt;
->
-> +	lockdep_assert_held(&host->h_mutex);
-> +
->  	dprintk("lockd: nlm_bind_host %s (%s)\n",
->  			host->h_name, host->h_addrbuf);
->
-> -	/* Lock host handle */
-> -	mutex_lock(&host->h_mutex);
-> +	if (host->h_server) {
-> +		struct lockd_net *ln = net_generic(host->net, lockd_net_id);
-> +
-> +		if (READ_ONCE(ln->nlmsvc_shutdown))
-> +			return NULL;
-> +	}
-
-After the split, the "Create the NLM RPC client" comment sits on
-nlm_bind_host_locked(), and the nlm_bind_host() wrapper has no comment at
-all. Neither one records that the caller holds h_mutex across a bind that
-can sleep in rpc_create(), or that a server host gets NULL once
-nlm_shutdown_hosts_net() has started on its net. Can both functions get a
-comment that covers the h_mutex requirement and the new NULL return?
-
-nlm_rebind_host() picks up a similar unstated rule. For a server host it
-now runs only under h_mutex, while the client-side callers still call it
-without the lock. Would a Context: line in its kernel-doc, or a
-lockdep_assert_held() conditioned on host->h_server, capture the rule?
-
-
-> diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
-> index 0a6540409ef8..5421e00d2b32 100644
-> --- a/fs/lockd/svclock.c
-> +++ b/fs/lockd/svclock.c
-> @@ -835,7 +835,9 @@ nlmsvc_grant_blocked(struct nlm_block *block)
->  	 * Just retry the grant callback, possibly refreshing the RPC
->  	 * binding */
->  	if (block->b_granted) {
-> +		mutex_lock(&block->b_host->h_mutex);
->  		nlm_rebind_host(block->b_host);
-> +		mutex_unlock(&block->b_host->h_mutex);
->  		goto callback;
->  	}
-
-Is this rebind still needed? The callback label leads to
-
-  nlm_async_call()
-    -> __nlm_async_call()
-      -> nlm_bind_host_locked()
-
-and nlm_bind_host_locked() calls nlm_rebind_host() under the same h_mutex
-whenever h_rpcclnt is set. h_nextrebind turns whichever call runs second
-into a no-op. Dropping the explicit call and its lock and unlock would
-leave nlm_bind_host_locked() as the one place a server host rebinds. The
-"possibly refreshing the RPC binding" comment could then point at the
-bind path instead.
-
-Please send a v4 with these nits addressed. Thanks!
-
--- 
+--
 Chuck Lever
+
