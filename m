@@ -1,20 +1,20 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229216;
-	b=0gcPEPx7Eqzfz0PDIjep5vwzeTFKr7wr9WJ9ikI4EeFuir499Hz48jvAHx8XmhZJ+KzI
-	 LtetUK0rA7gCKc+rVIC9zs+msmQDlHxZQgLmT35qYFnXwG9o8TAiRp3i+sGvAspOLC4/0
-	 8UZqTFdrq8/vCjJ6oaxWEtRtf88qGBhV47ztn6Z/W58gi4OtZXmm5xHoj6ZXKN8Sq5NDU
-	 NAVxR4sMNHTlhyoxLDBKO1zr9Y5eV6hkforihsbRHQuHY6oZVWpLIsT8gSmscRv/uMhHH
-	 jLZK7kKkrtTXLaxvw8+8mPIkRguMRMPr+lmSRxAFEZb7njEQUq2vRjvdqIaxZ6YNwVw==
+	t=1796229218;
+	b=vrdQ34Uv4oCeGOIWZ9MevWKRsilZIiSL8ov6Q7Z88fwr9exCCgh77rmfOFcjfn/5TWL/
+	 LetMMfTHBGHBiNqLbxnFKgVo6s5qnfleRrkUaBKmA6wsOXw1bq/2XY+yl+gkhQu/kwg4S
+	 CvGVuNMzTciHmgyCxYEAJmB5m6iOo5nC8kju9idQQFzPGwhgoCbw9euVghTICpU7mW0nm
+	 It8zlaPEy1ZDfjqkcW9SVibKjjAbTIIYF6mhTaD8x4Jmlo4M5K9JepuT/LhfeuoAkNd0M
+	 kPPnz+ejfcuzSpF6y/zXA/orZwycnwMl5W62kdDKsMK+EipbSXWgDGz5zYfNZ1FY/7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229218;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -27,52 +27,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=r58kzetZ2zILKJ2hjumgnSPgwdv55ERyIfeRffSYlIk=;
-	b=k92cYg+nTaqOn7FOIZI0pxvDAXWdDiHSOYDZ4TVEMUVx4bo2e2OSwbbjiGZoXObQ0l2D
-	 ojm/mo17CYJFJ5oXVMOkUkcqYzxKcoq4HjttwCiypFKAbjhepKQmAAIYa57FOY6gIfHTB
-	 hnIZAbvdHuC74KyHURwWTYXHYK8XhMslLJpVhRkmSgzv7qMJdES1bpZmKTczykD/3iIRO
-	 B1yaHb0ZtKAGvDES69eKUGgiFzxSDHxbVU9MAS5v1794idto3iDAqab+p8r8b0jTOLMYP
-	 xNWFvEYl4e6duCwQR2Xsr4SZJvGDxfEPT7Rbr47gcfXacR9cTVTV/XPuurQ69A0XVbg==
+	bh=h5ffQKqkr6+foJERdlkmREuPUqf3AmLB5dSbHRIZUmQ=;
+	b=NePx2wjrfm775ryfGA8jgLSjJ0t168K3ngJJY11dwJ0luF2NYZIDD51iSvrhDwwBPrCs
+	 uJWytix46JYl9wBss72VXXNOjBz6aOhv3tKVG6lPDJq0EU3z02+eyERoHd7v91eeqMDST
+	 AUof4ctqxUXI3X59SHuvXND9cH4G6iXKckuuyQubGT64PmEvv2oxesHuE+CFsgLm+9yOv
+	 gH2ei8jgW4a0NTi0IXfS5HrH9R+d//nmFMzxiWxC1I23Z3wnNXvcufuu69GJm1VS8fEZA
+	 QWgnFmvGn7ibh/btpgd5TY/ZTsGLlcaCx9Q7Od3WqDiEGOtoZNnqlnot5cOY5zbUlWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=windriver.com;
 	spf=pass smtp.mailfrom=windriver.com;
-	dkim=pass header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=O3k88AGB;
+	dkim=pass header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=Z1vohn9I;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
 Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B54606A31A
-	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 16:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B54606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB7F606A31A
+	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 16:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB7F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=windriver.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=windriver.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=O3k88AGB
+	dkim=pass (2048-bit key) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=Z1vohn9I
 Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERIHt858677;
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERIHs858677;
 	Wed, 2 Dec 2026 08:33:33 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	PPS06212021; bh=r58kzetZ2zILKJ2hjumgnSPgwdv55ERyIfeRffSYlIk=; b=
-	O3k88AGBwvHgWKftpiT5Wf0VU5VirSq8AnWf47fRyV+Htsl9BAJuCrA7Pi8JizHy
-	fBgiw2m/eL2m0aMnn/wrbOmPDWKkanozdlToofFqWjsJh6OKcZjgZSNRIRCwAgts
-	osBPLUhIEzMgmfB5DjaXKMtoMKk3KakpClGMXVmC2inn105lywdwCzjfaclDPTqP
-	a7OsfjXCFUblLoFk3M5neuW7+W9ZBMVypSL4vobb5C/8P2aXmRgSH8y3IuFv2vCn
-	B5CLWZ3rNOjDrU6kp29atIa/XlEj6i2gpd4/P7eGChTg1tqUuVWmqiMfMN1lkVLi
-	K78J5QDUZX4QQxz5pZ0/wQ==
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=h5ffQKqkr
+	6+foJERdlkmREuPUqf3AmLB5dSbHRIZUmQ=; b=Z1vohn9IhgHeQI+g6x2X10oo6
+	BIti3fg79wYs7c5/EkkJ1eRGyHzn84XKFbSxtmUvyCyaWEGEcz+3CaV8EqESNAXN
+	cYSxkDjg2IUaNwEB6ujIiJk2DNVEQJLKb9glN5yVs+tUt9m9L35X16W/fBGgDQ3P
+	RIDlMlnmmZveglAn40H++tFnLjt0ugaMSSzM2JOz7HzAou7q/XZemMNcRsqjPqny
+	YHqJ247wE+MOS0QOZY99icXVUbB9Ww8s2AQ2gWLzE1N+hobOYTNMaf6XbPcnafGX
+	9mzN8vXMocLHWtY5fo8BE8zTGYLBEeLS79DYEbOQbkAaoY1Mu5w6Gb/xyKXHA==
 Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020083.outbound.protection.outlook.com [52.101.193.83])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u457amh-2
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u457amh-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:33:33 -0800 (PST)
+	Wed, 02 Dec 2026 08:33:32 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aSoUE9qf9p+lvd08bA4peRXgvsKaJmZq02gPXKyooaQsTqFJNkgdotxoTq1xLd240jiQZ3m52JWCnw8jZe3E/BHWGsfp0oLf00FgXPjsDki/N8dQog7ALvJZiO6lg+PQe0mJV/iya4THsU6YKyItHZIt0lD1cf9FDIAMHfPyqLnB91Nb9w8LYFfcMQDXNbCTKTXg9wxzcQZCiDwh2diN0ijh7tPuiNgCLR1myVJyCtIqBV2Fv7LgNKTU7outZz4nFMQ5I2Ixa+NeMa/LnJtso6np6Va5c9KHsN77LIaDxciC/U0KV3DXWofqbm6ac8SS2nylfiYaGzoe0IoS6MChOg==
+ b=iZOgcQkqHCz3b6C60a/x/WaqpfO9fVEWSXm3K4HyPEPZDip+8IetOEGDi+1gZLbqJ9KmBKyM9qe11aV0FIokZtxp4pbM6bGxOroY43gqJWYqsIFaUXZm8fe9yiA6NlPT8bcR4JTIMxOLJcjwhHTke0XnQBVZK3Zjl+vfrej4JxLggXi1rA9i9mfu4SzgKQ99ElqNdUyFNRgOy4LJWRiD0jj5ZtUqqgnK9+qKbq4fG1/yiCDud1R+scjHbzksjqacoslF2lgK9+MZZPosL9SKxEG5ms84a9NVPZh12qq1Ua3CnDXvUrdyejJe/IeR7QuDh0Af+kDMPch5+sWL4g27qw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r58kzetZ2zILKJ2hjumgnSPgwdv55ERyIfeRffSYlIk=;
- b=IbMYw8uC0K4o0E9XIp1TIjg2zrw3A6idc9lDdDhmNw9vmhAc7/FAbJjTfC3dWTlx+Z3Gx9sGPSjBmiIQItCdO/tmI7WdkuxvOzjnXoS3BuLhGP48dBu5EYu+zhjThtBx4I0lb/iYuHOO8p45EJBTSlqpBc0BShwKC9H7nJ5cttrsVfZ23BQobwFz2paxVs+65Psex1dJzddgnVnNJ7xQraJA5DPWZg464I7k3jfxXpeJlPJALNuYDicuC7gWRVvMBNPBnrSj+3FGutMXoQwYM6i+7LwFAwTqcquhO2yeWdKKNI6BnU8bFiWm9i00o2E7k1+MhbkysitTu7VW3s9rOg==
+ bh=h5ffQKqkr6+foJERdlkmREuPUqf3AmLB5dSbHRIZUmQ=;
+ b=gPDT5As1wX7DhhdSSCOtNV5eMzFryigNkpfRBIEtzGD2hLDtpn8NfY4CaypmvJKfc+iTuZETUFYZnMzRRQeAGjig1NDz6nvSCXp9z+XRKHnIwJs7I5meVOTsUkFYhnZd2yILzOh10nLUCSegIlGB1WaettgMG8bEPEUS5rAjAycDFOdXSiEjlSy5PiAnzHYvkROjR0yqpDSu3W8kkRJNJKR6pXScidPJHz/HVPeVvfEtE+G3FioW+60YiMBwLYShb2pwqA8fWAhFqdO9a+/2KPMRWg3r3MvLCWQUM1G4Z+IvhjKmo+x6CdqjELQ6Iio5UDC1r4DGPjmOLXXvTaJv0Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
@@ -82,21 +81,19 @@ Received: from SJ2PR11MB7546.namprd11.prod.outlook.com (2603:10b6:a03:4cc::8)
  by SA2PR11MB5067.namprd11.prod.outlook.com (2603:10b6:806:111::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:33:25 +0000
+ 2026 16:33:18 +0000
 Received: from SJ2PR11MB7546.namprd11.prod.outlook.com
  ([fe80::ca9b:dcf:8881:bced]) by SJ2PR11MB7546.namprd11.prod.outlook.com
  ([fe80::ca9b:dcf:8881:bced%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 16:33:25 +0000
+ 16:33:18 +0000
 From: "Ionut Nechita (Wind River)" <ionut.nechita@windriver.com>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
 Cc: linux-nfs@vger.kernel.org, Bogdan Codres <Bogdan.Codres@windriver.com>,
         Ionut Nechita <ionut.nechita@windriver.com>, ionut_n2001@yahoo.com
-Subject: [PATCH RFC 1/1] NFSv4.0: Fix a state manager deadlock with OPEN_CONFIRM
-Date: Wed,  2 Dec 2026 18:32:51 +0200
-Message-ID: <20261202163251.24019-2-ionut.nechita@windriver.com>
+Subject: [PATCH RFC 0/1] NFSv4.0: Fix a state manager deadlock with OPEN_CONFIRM
+Date: Wed,  2 Dec 2026 18:32:50 +0200
+Message-ID: <20261202163251.24019-1-ionut.nechita@windriver.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202163251.24019-1-ionut.nechita@windriver.com>
-References: <20261202163251.24019-1-ionut.nechita@windriver.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: VI1PR01CA0044.eurprd01.prod.exchangelabs.com
@@ -113,79 +110,79 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ2PR11MB7546:EE_|SA2PR11MB5067:EE_
-X-MS-Office365-Filtering-Correlation-Id: ddd4c69a-79cf-4430-03d9-08df5091fc4d
+X-MS-Office365-Filtering-Correlation-Id: 44cb7c8b-6281-4743-64e3-08df5091f834
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|52116014|1800799024|23010399003|376014|5023799004|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|38350700014;
+	BCL:0;ARA:13230040|366016|52116014|1800799024|23010399003|376014|11063799006|6133799003|261009223027099003|18002099003|10067099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|38350700014;
 X-Microsoft-Antispam-Message-Info:
-	y8pI15hs8v+4HvjcvLWsiUjPyHXez3TNU8KS1ouT31wACYFHaxzerp2xUM+dcra0O/lhebMI+FpE152EVPp/9p21IYwUGCdbVtzU/UqY2IERu8BsKeg7QKYPrxU1310ZIASkSHnk2uJ7MTb6v1ffdONF75fju5PH0JLwzKpSVemqjC9geDB6krajWPEFFSctznicBVeF+ehPVt9bWF1eGp5eR0nemClIfjbr3Y9mzR05N/k45tRxIMBzZeBR5bLFDaczGVOc+ak6Lc9GnvlX21FDQQ5EUK1iZ2WBgq3oEf7a6b3jXve9UToaAjM62ffb1SfzlPeEuOiddLcXA+py62WCs8TbYzcBbp8rVtt2hCZwHdCjptLn4jUKxReAewCbrrmHvrgM5DJ5ZeRnKNUv0rR3zA6HO3arqM1VB0g9dndtaAa24/FluCGpk6J52otKQ0jenSEEGeNIIqpdvF5gtlCr2QqMG0kQxnJuWhF4MmGSK7PmHaL2Oaz3d9U2Ga/Tz+YfzvUQvD+Lf5UIGGomGfKOJIMzvfJos7NBGpiv0mFmA5/oz5Wd4mdml8a2QD1AFz15Mf0ez1bU1Q8Ofju2s+7JhID7334K0Nc0xsusX3tjTPzichEsJnZWSbFqiD/A/A79ekBmwFEIqML5YSmjaJKBB8sFXBrzdmlocWYEi/ln942+9Q7TvPdC2fWdpGbR85CUmHYen6WI+tOSYp3CgNrxp+zk3Rrl5bYHEue0lwo=
+	7kApNt9b/pZBq8PIfCckX0xsW1T+CpmBJHfjISdEoE5RMFDePYJQ7HFjGzON1dCV4T0431IJvGX14IHbyS0qn64lEmAbH6DxKHYFVABc62JLpDR01jhk9LKmKC9mhn5SWvIvEGkDA3O3zoYUKkvcjuy13UtJB0RsD/cnZeUCBn/5DMuYISXPXluscgY00SRD40fTpnMZE9/LvBZmjlDTRHnidR0Tn+tElMHQB4Zmghf0I9L5o6wA8w7tKKQdWG9aG+1CsrU1R14ZZkRj0x+hVVHUaWySN54Sw5Tp2w/aHHf14fgJPbdTYWK/5GO6O72rwK+zcNJ9XeFRUlSTMi/gwT/gjS7Uz5bYWx+GE3TsfaPEZWc3/azriM5xke6LqgxkBH87AQ1a08oofc9iRUh5J3mwgfS6A+uxkQ4lGhL9bOq2rIJ7mAfKrA8gOidkD/Ed0CIhAdUnpWP4HD+2HCy6ciKhNakiUhbBao+IfJEoKo+YWxKXbOh2mZkmjuEzRs06mZeC04Bdud6oxgbWKSbEw1X8JWqTsf5PRv8mBt92rx3xHk31P0UcYtRAk1XtOlnJpThMJDpTgXDZ3/LUSWz56k3nokL3CIrqqvCfuugpapEOP85im7jXTRB65fm3UThzUVDjUzCZrD/RRLJEdk4I66nuWSr+24d8HPo/+rgOCEH7apZiuVG3LqiQa63IrASwl0hWm7aLjhYd7WqPJto2RpWYAUHqxUbeeOz9qXOEzZE=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB7546.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(52116014)(1800799024)(23010399003)(376014)(5023799004)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(38350700014);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB7546.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(52116014)(1800799024)(23010399003)(376014)(11063799006)(6133799003)(261009223027099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(38350700014);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Opg67MyjBHylbmMNM+Xgg2zN0CXjpuvnw8TAVtU7VMBdgMPSiTrCqTWHy4Y0?=
- =?us-ascii?Q?c5qZ0VRYvMezIDrtK6Kp//xGgyWjCiC8ng0EjOrrTFhgNsVapd9L1bWPK4T8?=
- =?us-ascii?Q?009KR/VBCC07hq4Uco3psPm/wTGmoT3cDtghJO3DY40R7gxchqJK4nPw7H6n?=
- =?us-ascii?Q?qe+7JLi0qydVGoW8VuOWZM2+nIPOuFdoYiPzq6CTWBBvejXL7WtlNnGrUEWR?=
- =?us-ascii?Q?QV1iKOYPvY58KXzGZ46E2QlrZ0CV6G3dUu+j9pUp2DRXOwBZQDTQVzBWyEa4?=
- =?us-ascii?Q?0gYJYv7yW5To2PSbqqYKHBBdc0Lir6JBBT3XtCjNnDFGH5QO4b2uvL1610Ko?=
- =?us-ascii?Q?4Gxsl/hy/P59ANW3UOQGdj2pjAt/lFUW7eDY3UAeCePV9YCPX8B1mHW0Q7ze?=
- =?us-ascii?Q?rlAFzAlukP5wDFazOWIMIMGWMya2iZAf80iBIt4E92XpSiE4wP2NhSxGOCuD?=
- =?us-ascii?Q?yLp7d05zENL5J7iRsE1SkK2wKJaL2QqCOx3Pan0vpXeVfs8CX3znADCsgE4k?=
- =?us-ascii?Q?72Tj2l9GVpdEgEdnfg+xaz10Cz7MCmPDF2KgH6b0YMb/42Kbi8DKJkqnKtOU?=
- =?us-ascii?Q?rDkjSj3umKdB+PyOE3uCN5tZ2iOWpPtDNZP2NLsfpR3ZwQBR8JCiTG9Cn8Nw?=
- =?us-ascii?Q?eK4sxqEh6JG1AmdIR12J6K6Z0Ek37Ibr7YksBu65ms//zjWA28ox61aon+s/?=
- =?us-ascii?Q?mACPr+anwtDZb35DvLeK/mpKH89UV0sO61kJDgG680/KNtYh4bVrsTItpUOw?=
- =?us-ascii?Q?iQgN7DtZmOEEZkTPvv4vxZurpL7u9yGdPkNsYa0DdCG3prd4dovXBI2sqN3F?=
- =?us-ascii?Q?R1z/87qZgLE2nAwKEeEqOIEEkrYgast86OBq16Pqv1P/u1cklZ03tPKjV/CZ?=
- =?us-ascii?Q?+nPbZN0tLftmtD+wFsGpqz6KgFky11xcFId8UQIh/sFKqZAvetqIfFPpXHr+?=
- =?us-ascii?Q?d3F3lqhZzi6S58M6GJG1IUeVgnAAbCw2T3/1vSWBzA3SpzXLbSqF1JfcMx10?=
- =?us-ascii?Q?InDzgGvX9Pr37if7Drv9jCZzO7ir65UEMjNex2tLamEbgNdcL2wEm+zeNoxs?=
- =?us-ascii?Q?HWH/7eCQQ/at1w+Co3MN/0AD0BnPatpXj5U/WtVHkU4+2m8JX83mbZTY6DIp?=
- =?us-ascii?Q?V9jSRO0stku9FhsBHNZxDzz/li47lZEi817Lg7xDIvrpUpm+s4eBYNfbTtTP?=
- =?us-ascii?Q?cdv0Gko+x81xJYIjPGBNPYUGORv4hlXObENk+F85fh4u7gMtEhLGpOyBUJZG?=
- =?us-ascii?Q?dHu6rLvZSPezgfDuE6RX3dp3wHU2cfeHr/959nXRmlhgWi4h8mKJawoRFnoH?=
- =?us-ascii?Q?Mj8f+LxakO3A6VOjBHQ/3TuvuKsqrP0mUOiPvGxtZeScynDxTQ7XgclPzlMS?=
- =?us-ascii?Q?Z1+EwQ+pVz9fRzL4eFmy6AeEuJjVazY/If1a/yUCmHiCLI+U9imuz0Lib+T7?=
- =?us-ascii?Q?JetNBs41ueaT54f0nIA6ImWB6OqfOLFw/enRwCM/CPCcFgA1S8xCBbUVqywi?=
- =?us-ascii?Q?f4zGqnKgC7w9d1Q6Pluu0DYt35vy1x6QWNilaxhHV5NGKRpKlrZ3ngxQJ52P?=
- =?us-ascii?Q?0LJCiNELPqXdRwK2BH23XGe90PXZgxljQtYjZp2+TMqwqFqs1S/lAZBmGydn?=
- =?us-ascii?Q?pxgxnUXybHYam14aXty71S+OFgt7uL3/4JkuPwQMpJSVNJo+UMNBt0pNqacf?=
- =?us-ascii?Q?ByQtCO87+7K12sblpkKmp8YinUPoiTMIM5jL5/L/GuRzdIp5vhr4/sCfhDrs?=
- =?us-ascii?Q?6ZZtcfvaCC0utio2h7OaSxetXuHg58Y=3D?=
+	=?us-ascii?Q?x83GnTl2tWiDPQA0R93jo2n58w7C0On1tlZ8PM74a1aoMSZPf4AKmZtAtkSj?=
+ =?us-ascii?Q?BBKd+f544QcXRH177JbSUHpnFe7qC5B/RHE7Dse3XqLtyzx/pi4glyHnmTi9?=
+ =?us-ascii?Q?M3uKm8TlIv1xTEQlgAmLD6Y7OBduSkQ9gdh3vlJyqXvLsSgaKvlnfNuyjds+?=
+ =?us-ascii?Q?xH+PTcrV+xiZSryqAjBayEnRhLZvlbPSq4hdzeibB8cgNPQKqa4o6Vc9vuwr?=
+ =?us-ascii?Q?O3vbGNhjyKiJtVdrRevwmGCHuCPQ7iwPHp9RlKZNXko7LUA2Af1WZzg+So7c?=
+ =?us-ascii?Q?Iys5uQVNKvbrulbJ4KnsJQ54r2QnLqAnr/CT/XI2kxoaogpWtn0wdH9XTXMr?=
+ =?us-ascii?Q?V2WSFMehNd4Yux1DbBOznDbrodqtUdqANoEtYfWkwndVDTITXBnV6CtuQYpF?=
+ =?us-ascii?Q?rc/mN73xMUsbNmDwTzEJ54TRsS6XPRcTRLvT7OYNmNMQiRPXaZhTSqtBhBKc?=
+ =?us-ascii?Q?vmCRaIsCwqZrzPyQH1Y1TyH6+5F24mxL8YCSIRVvPyKAy3lrhJOG+6cfsmEc?=
+ =?us-ascii?Q?sEPHX1CcJrWjKOZg9XVlnCKXqT0xR+VFwLKwz+tS+RRKdaK1YKf6Ydk7y2ke?=
+ =?us-ascii?Q?vryldnZPu4Qmnl1perBO/e5zBB1B57fmd4glr46XVUtf/r8SFXin+woR4fqm?=
+ =?us-ascii?Q?Unmw3w72UwLUv+PXRuhm8UZ9JYkg1CDg7rnxoJI1DHJ0TvLAgcU2IUrjlGIC?=
+ =?us-ascii?Q?Hg34xfUiWuEllPljJMIFzfJ5JJU3jviTREwrbl/d7+3+Gfd8H836mPpUmOeR?=
+ =?us-ascii?Q?nDIiVhxnGwMVYKMIFFurM0leWNMOjR20IlEv5OzmZcaSPtdroSs5lqpqGo76?=
+ =?us-ascii?Q?tHT0Al0pL7QManV8ooM5T+NBiULU353arGt7Km9WjISeAp2duOwUjFLn0fjN?=
+ =?us-ascii?Q?0PP1yjNnJpA4W6KbGWUGKOf/ijPGWK4RcJGcs6AABidlkQPuyqifq2aaBbCb?=
+ =?us-ascii?Q?fm99ykMMCPb2Zmss4fRVd6xE5Bgwznz0+U9T68izvx6yXekgm63xf6CnJH+B?=
+ =?us-ascii?Q?tS/uKe7bcN54pwCVlYUcqB3v/dC07qmjCi/sp8YLSPFmuWElrIod0HTrJ0Av?=
+ =?us-ascii?Q?NBRbfJ2sivdG1zC1WOGvnVbXPQlkIR9E7UD0wWTdvp6FusgHKAtUw3+IQ4pV?=
+ =?us-ascii?Q?Y1kjg8uyDHcjy4m5sEVVypNlxTwtjlkJGibQMBB8lSLPSEu0M5GGZDZP2G/9?=
+ =?us-ascii?Q?wHns/uCOaxVvsyUkXmaQCmS4tGE9o+aVD/p1J4l0d/9m0EBf7lyw/5avZ2eY?=
+ =?us-ascii?Q?RRSPr8zpl3SiFY5lqWMn2eOgeOGykPsaPgLI7IbDP31uOJmovcamRsZ0sxx0?=
+ =?us-ascii?Q?qr9pIpU6a92wZCzX3LJJCruAynNIvil58FGW5xuWBziU2D1EMGm0yIHfPXS/?=
+ =?us-ascii?Q?1V4hBxtdB9Mz4wwufI710buHyRd5gAUtuY1eubJVe4pBPt+8rVC0tJewV5f5?=
+ =?us-ascii?Q?yDlkTKY39nBpC8DvXbWtXHN/2cKaq5RivHiOhfwpXmkJWSFTv4AnBFeuN8Is?=
+ =?us-ascii?Q?0Ne0rijAK8ojv7KhzbDWFR/wLrOSQOhDzs7GrVECKp7q/e4crYMny1ucdgCo?=
+ =?us-ascii?Q?bxJ642Y+lIYh/ydR31u19S/Lg2yl3rFuSS86XLXsJvKdjXjWwKS4Z4uE1581?=
+ =?us-ascii?Q?nwKyqeksrfQ3fRdP5gAC8t4RBbGk8XFp8Jnm5Mff7awPnFEV+Xpde+GwQYwT?=
+ =?us-ascii?Q?Nmckx3PPc/rWkBIyUpw8K+yzf8c3G65o/PrSLKP2vEtcExdUCP3k3rwa9KjD?=
+ =?us-ascii?Q?ZBotMvwg3l37i0Go2RlZgCN76dXulu4=3D?=
 X-Exchange-RoutingPolicyChecked:
-	iHqlbuH2g6E7sSUx0jXXpbjs6G681ZM43NBw9wGF7pvVEuYqc9sBNhbnlwnfz8m2jJiW7THwj6NvmwTVaYP82cNM58xCC6R0izoL6mHcvrMHcdAyujDGnFe5O3yzEWru7nv15SvFCshQykBemaOoRaA/XGZDKYJ+p0MCjl5UGMDk8U7+/Nv7Jo+Zwgu7Msokp4BipagZ2JhiTZFvuZU6mXqZKXeX/julDvIctaBiU7D8++/8Ra/RuRgtMrq35qIVjYbrDiZfPezkwu1jbEpAtmn6MpBL07WU5+9dg0X0qI8bwPHnZkdpam6RCr+Wrl4PfmTnsvt7PjIKYKIT/MU/pw==
+	LfPcR/pPdLy6eBEVbvSbNA8SJ5mewEiT72ZaY+a1TdhZYUb+AinG1HDgPxm4zYDMkRE2esjCoXDx6l4W7Z+U2976TCvyxPdLHCknKS7TDkii/29E4oEEPUg9FYyjDLDK1zpUYKqhVNr40ib0UuJlWlvBywF31sKSyC4YMtOJzayrr6P/v4pPXEYmLmuF/zOQ3ZNlJmI4mUOhcxqOQJxCJcWfOLgZFiMD3EuKUaTA0SdpHeEYfKq914Mq35DNu2JhT+pcDKAvnJTo8fX2ImPhxL4cCZ0hjf7kkHEi6c74XGJhuYWXc8uCc8G5OxczrXmU4r1rhExtwRWZgU/P/CnFIQ==
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ddd4c69a-79cf-4430-03d9-08df5091fc4d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44cb7c8b-6281-4743-64e3-08df5091f834
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB7546.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:33:24.8841
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:33:17.9880
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MQBoX6AS8AnSTr3bJ1aSKi3IV2VUDw6QnefjBSYJKVzKqUMndZ1V9bAxVC4jsZdpPnDMKGW2Cso0waw6hd5RmABV/py/ky+CXIHFgNEH4LM=
+X-MS-Exchange-CrossTenant-UserPrincipalName: z75gt/zJVshZGuDnoPtEoAI7yuUYsjOLBAwwd1LTCEtwnN79KnN5T1zjpCx/lH0z0Na73atlXgDF1amPda/helmFUA03MlfQt/XSYMKfm8c=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB5067
-X-Proofpoint-GUID: Rc7v-DUJoZ8Aj2AH50cdxls5wgrKROUf
-X-Proofpoint-ORIG-GUID: Rc7v-DUJoZ8Aj2AH50cdxls5wgrKROUf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfXwgYQOBMgpgLc
- D4qg5YYs4EJcO4cgQ9/dYyORY9/sLMGV9oLWD13WaJGFbAu+wv+ghVmjjXK2wsy39SB4OzrqFz6
- l71fQND3tuzPwQ1CX1xhMqtHVrY/wlL8smV4R8rPTGI7KPath80K
-X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b10485d cx=c_pps
+X-Proofpoint-GUID: C1Ug--E1QX1fgmVaOjWvdBopTF_Cmb1D
+X-Proofpoint-ORIG-GUID: C1Ug--E1QX1fgmVaOjWvdBopTF_Cmb1D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfX2MOvK9GCYfcM
+ 8JLmh4j/NeCrVayAUoyk4T389SFi5HMVNPCB6T7Z2pEnyjFT9qTgvl8wgGBgCAwQ1+lZzvOgXUz
+ 8tjCC5BqBDT/M8DPRYLdHqqM6J/5dAi+CjJW3Ty0I32H5grQ4Cho
+X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b10485c cx=c_pps
  a=Z408G3IxvFbrXbiWnw16Dg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=t7CeM3EgAAAA:8
- a=VwQbUJbxAAAA:8 a=a2rqgEzcXf9gRqQkyuAA:9 a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfXzy+CO46csbfU
- kDWuWT5ghpHe/wv8Rp/Pd2r+SA2GNVWSAo5PHpyiDS4cWZJPAq+/FoJfvYYcM1nL0NIutAbCF0e
- rbY3Mk47j2QXzzVxCFfe2WIyW1aaHOVilTXMaUfyeZ9TpzQj6+qLw4mBmrVFyQQ/SYGLiRxUXJI
- OaQWDZIyE2t6P42wfQpXUg8q3ipZTqLFWMj0kKyXE8/kH0Ik+2k03Ol23lLjJNU79Ny4b0YTGGI
- 8gLlpy51rTrC2BT76Xy8lt7A5vYXYLmjL3m5hn85qrcBxdsez5AZtgvN7TlyWIgaCnlfOa+QGVs
- GyY/1fAr8816Zd3pMSGISiZR4lCJhQq8+AcpsfJceMjy9NtDqo1zXZLZKRHHGI5w1WhCv84NFgf
- FU2Wr3GaSlV2eLs2h4OT7VZgg9zFuWtuf/6FCskLx1dRJezro2CEVyJ2+/+2sqKWdKWdA+BdVCY
- /YZhbnhEfCuI9liMjWA==
+ a=kaIprhFLHL0iA2b2o10A:9 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfX4gU68ysmLH1l
+ 9yh/0YtrLiBRGG3cc0pBqsNApF+/KshfD7Wi0goM5f2hlX7MVd+Eps/w7lnJCfT0mldRdj1G0vb
+ 5hvHKOHPcxMSMjOpx2GmnGFrmFHnz2A+Bj6+W/+wY4TIqOfs6CHR3mDs9dKPW4kMBV4uBNiEI+T
+ 4wkT5iPrziOwfNgzei8/fROJ/84hZiqsRs9M5IG9Yerid61JVdT4XGWxXMAnY60HFHQLNr4MY3/
+ Q9+hLBrmclSxx560yKMrKoI1wtpkHkpvswTMQluit6uXLgDhK2/TokBehr33Wlv2Vr6WQiikyqx
+ GtIwjCFm7uYzLRwa4P4LHUXRXOhtk5Pmxo1d7Y+HO93Ev7bazmgdVM0w165IfCA03+IqMkMgIU2
+ csbsfBumR2BaFm8DBdhXpedQeG8C0uNijciqeb7l1i/MDpmDAt852yRu+W0GxhIk2WYAthOLulr
+ 76jDlUbWPyfRp4mzdeQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
@@ -197,92 +194,91 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
 
 From: Ionut Nechita <ionut.nechita@windriver.com>
 
-An OPEN keeps the open-owner seqid at the head of so_seqid.list until
-_nfs4_opendata_to_nfs4_state() releases it. When the server answers
-with OPEN4_RESULT_CONFIRM, _nfs4_proc_open() sends the OPEN_CONFIRM
-inside that window, with the same nfs_seqid (c_arg.seqid ==
-o_arg.seqid).
+This RFC fixes a deadlock in the NFSv4.0 client between the state
+manager and an OPEN_CONFIRM that is waiting for a slot. When it
+happens, every RPC of the nfs_client stops and every mount of that
+server hangs. In practice only a reboot recovered the nodes.
 
-The OPEN_CONFIRM is not privileged for a normal open. If the state
-manager has drained the slot table in the meantime (nfs4_do_reclaim()
-calls nfs4_begin_drain_session()), nfs4_setup_sequence() puts the
-OPEN_CONFIRM to sleep on slot_tbl_waitq while it still holds the
-seqid. nfs4_open_prepare(), nfs4_close_prepare(), nfs4_lock_prepare()
-and nfs4_locku_prepare() release their seqid in that case;
-nfs4_open_confirm_prepare() does not.
+We hit it repeatedly on NFSv4.0 mounts of a NetApp ONTAP server: 17
+episodes of NFS4ERR_BAD_SEQID errors in 22 days on four nodes, 16 of
+them ended in a hang. The deadlock itself is proven for two of them:
+one by a vmcore, one by a packet capture and the kernel stacks taken
+during the hang. The other hangs show the same hung-task reports, but
+there is no data that shows their cause.
 
-The recovery OPEN of the state manager is privileged and does not need
-to wait for a slot, but nfs4_open_prepare() first calls
-nfs_wait_on_sequence() on the same open-owner and sleeps behind the
-OPEN_CONFIRM. The recovery OPEN is never sent, nfs4_run_open_task()
-never returns, the state manager never reaches
-nfs4_end_drain_session(), and the OPEN_CONFIRM never gets a slot.
-Every other RPC of the nfs_client, on every mount of that server,
-waits on the drained slot table, and nfs4_wait_clnt_recover() callers
-wait for NFS4CLNT_MANAGER_RUNNING to clear. In practice only a reboot
-recovers the node. The waiters sleep in TASK_KILLABLE, so the hung
-task detector reports only the writeback waiters behind them.
+How it starts (server side, from a packet capture and the client's
+nfs4_xdr_status tracepoint):
 
-This was seen with NFSv4.0 mounts of a NetApp ONTAP server that started
-to set OPEN4_RESULT_CONFIRM after a long series of NFS4ERR_BAD_SEQID
-replies (each of which makes the client use a new open-owner name). A
-vmcore of a hung client shows:
+  An OPEN_DOWNGRADE got NFS4ERR_DELAY. The client advanced the
+  open-owner seqid, as RFC 7530 section 9.1.7 requires (DELAY is not
+  in the list of errors that leave the seqid unchanged), and the retry
+  got NFS4ERR_BAD_SEQID. The server evidently did not consume the
+  seqid on DELAY. From then on every CLOSE of a file opened under the
+  old owner fails with BAD_SEQID, and each failure makes
+  nfs4_reset_state_owner() switch to a new open-owner name: about
+  1,000 owners on one mount in 15 minutes. I/O keeps flowing during
+  this phase. After about 17,000 owner names on the four mounts the
+  server started to set OPEN4_RESULT_CONFIRM on every OPEN of a new
+  owner (it never did before), and 3 seconds later the client stopped.
 
-  nfs_client.cl_state  MANAGER_RUNNING | RECLAIM_NOGRACE
-  slot_tbl_state       NFS4_SLOT_TBL_DRAINING, highest_used_slotid
-                       NFS4_NO_SLOT (nothing in flight)
-  slot_tbl_waitq       39 tasks, one of them nfs4_open_confirm_ops
-                       (o_res.rflags 6, sa_privileged 0)
-  so_seqid.list        OPEN_CONFIRM, CLOSE, CLOSE, recovery OPEN
-  state manager        rpc_wait_bit_killable <- nfs4_run_open_task <-
-                       nfs4_open_recover_helper <- nfs4_open_recover <-
-                       nfs4_do_open_expired <- nfs40_open_expired <-
-                       nfs4_do_reclaim <- nfs4_run_state_manager
-  opener               rpc_wait_bit_killable <- _nfs4_proc_open_confirm
-                       <- nfs4_do_open <- nfs4_atomic_open
+Why the client stops (from the vmcore, details in the patch):
 
-Always send OPEN_CONFIRM as a privileged request. The OPEN it belongs
-to has already passed the drain barrier, and the requests queued
-behind it on so_seqid.list keep their order, so the server still sees
-the OPEN, its OPEN_CONFIRM and only then the next request of that
-open-owner.
+  The OPEN_CONFIRM holds the open-owner seqid and sleeps on the slot
+  table that the state manager drained for NOGRACE recovery. The
+  recovery OPEN of the state manager waits for that seqid in
+  nfs_wait_on_sequence(), so it is never sent and the manager never
+  ends the drain. The other prepare functions (open, close, lock,
+  locku) release the seqid when they have to sleep for a slot;
+  OPEN_CONFIRM does not. All waiters are TASK_KILLABLE, so hung_task
+  only reports the writeback waiters behind them.
 
-Releasing the seqid while the OPEN_CONFIRM sleeps, as
-nfs4_open_prepare() does, is not done here: another OPEN of the same
-open-owner could then reach the server before the OPEN_CONFIRM and,
-per RFC 7530 section 16.18.5, cancel the unconfirmed state of the
-first one.
+  The drain covers the whole nfs_client, so per-mount actions do not
+  help. "umount -f" on other mounts of the same server only moved
+  their tasks from the writeback wait to the next RPC (a GETATTR),
+  which waited on the same drained slot table.
 
-Fixes: be05c860d79b ("NFS: Add nfs4_sequence calls for OPEN_CONFIRM")
-Reported-by: Bogdan Codres <Bogdan.Codres@windriver.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
----
-RFC, compile-tested only. See the cover letter for the background, the
-test status and the open questions.
+The server behaviour is a separate problem; we have no server-side
+logs for it yet. But a misbehaving server should cost the client a
+recovery, not a reboot, and the deadlock only needs an OPEN_CONFIRM in
+flight when the state manager starts draining, which any v4.0 server
+that uses OPEN_CONFIRM can produce.
+
+The patch makes OPEN_CONFIRM always privileged. I chose this over
+releasing the seqid while it sleeps, because that would let another
+OPEN of the still unconfirmed owner overtake the OPEN_CONFIRM (RFC 7530
+section 16.18.5).
+
+Testing: compile-tested only (next-20261202, x86_64, W=1). The analysis
+was done on a 6.12.57 client; the code involved is unchanged since
+then. I do not have a reproducer yet. It would need a v4.0 server that
+returns OPEN4_RESULT_CONFIRM while the client runs state recovery, for
+example nfsd changed to always ask for confirmation, plus an injected
+BAD_SEQID or a forced lease expiry. Suggestions for an easier way are
+welcome.
+
+Questions:
+
+1. Is a privileged OPEN_CONFIRM acceptable during the other drains
+   (nfs4_establish_lease(), nfs4_try_migration(), expired delegations)?
+   be05c860d79b added the slot sequence to OPEN_CONFIRM so that it is
+   not sent while the transport is plugged. The recovery OPENs are
+   already privileged in the same situation. Should it be privileged
+   only during state recovery instead?
+
+2. If the OPEN reply carries no valid attributes, _nfs4_proc_open()
+   calls nfs4_proc_getattr() while it still holds the seqid, and that
+   GETATTR can hang on a drained slot table the same way. It is rare
+   for CLAIM_NULL opens. Worth a separate fix?
+
+
+Ionut Nechita (1):
+  NFSv4.0: Fix a state manager deadlock with OPEN_CONFIRM
 
  fs/nfs/nfs4proc.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 6759fa61b..fdae6b8c7 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -2465,8 +2465,13 @@ static int _nfs4_proc_open_confirm(struct nfs4_opendata *data)
- 	};
- 	int status;
- 
-+	/*
-+	 * OPEN_CONFIRM holds the open-owner seqid. It must be able to get a
-+	 * slot while the state manager drains the slot table, otherwise it
-+	 * deadlocks with the recovery OPEN that waits for that seqid.
-+	 */
- 	nfs4_init_sequence(server->nfs_client, &data->c_arg.seq_args,
--			   &data->c_res.seq_res, 1, data->is_recover);
-+			   &data->c_res.seq_res, 1, 1);
- 	kref_get(&data->kref);
- 	data->rpc_done = false;
- 	data->rpc_status = 0;
+
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
 -- 
 2.55.0
 
