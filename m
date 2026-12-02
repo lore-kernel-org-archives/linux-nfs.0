@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796239555;
-	b=W8EbDeIHsrd+dux4uMALihvvGud5Ib9eckovR/7NZQQBod1s0WrB4mXuD84hZfGZqtHY
-	 cpb5fpV9n9PEv71kUBBwBDif6kZEYEOlgH20RlWS5UJTKVwQdr35EChEVtgWhULaVOac+
-	 fGktyH2rhOunAAualVJJQ8El5bIKvyl9bXbPM11kZeoeY18JH5lcENxWelbvwzqkYL3xQ
-	 U25pGByx9iIwNuW0reiJvnleJlQ5E4Fuf7kK5wqrTHlUHkL+y3YGmM3/eEcnfxYMktGDh
-	 pvKAwt4Uk5vyyJTaHclcMzwF7YHSMGUyJq7TUtMfYv8Vqx6ZbL+tLwdKAlvgtcdMd8Q==
+	b=EDPhjF3D49YQb/9/T4BdDKsaW816bfcYmS+vamRXaA96xjc/r1ignQa6G1pKMJrCUzB9
+	 3Hp07NH1nTGUPoaZqNjw+OWGejKD5XlnHgFcq7ho8adU2ytltSz96CUGfeC1jXDlf7ph1
+	 bNxzPXAC/k7wL3VP92IAJHUiThHFsNvRe6d7Z5OY8YI5kuW3jBvQk6ZXbxOnfR6jw1uP/
+	 HGJzz4Gv6qUnMx/u0hQqNxDQKSA1uD3HMeJPrP+vELjmSXREjlL9iZpaliSsV+yD0JHwl
+	 wMHiiOmkHAOom/QoH8ywo1l0pzFa9uZJem66pqGPkfr+9SlQ6rre18Xmw7q3TfbGFHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796239555;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aDzP9KuO1tY1q36/ZxF6nzo3NR61ItZfZnkrk2TVI+U=;
-	b=Z/OB55frTWoBGn6RM+n6RVluQoFkWg2dnUjLoED0+Fw5jesXyk6ojkNXxH34fQr4Ewgi
-	 fxZjGHEguTfITd26lKvcuxyYoExRYNt11vkyZeEt7oRSW9xiTIwoWUgkOfEiOTV/Uiq2h
-	 IC4kc9YT8xGoInoQhblF23xV0PwnAGAyCPrU6B293/z5ZgxpSgYlZg3FFwI8gB5DHnuVj
-	 T3zB5Yd9FXfow9vLJ3dZZBrXsT3voQrGV6nuLYwU5++b9sqZRR/P5FSSgarA/5l/v329P
-	 RPuyTLm/aLECy/gTrfQHjmgFolgLentrhyijwutmF+/QFs44sAwd8LLcFWo4FDCxtqQ==
+	bh=1ANxuZ5cCBfr4mV+eUgCvj/jehnW24dQ32MTQFKGEak=;
+	b=3FdhVSWuuOnTBE74riUeONls5iVmP4iWKy89xs+PgqWk66onuJxpvUizAwV6fRn3EMOx
+	 t37dSlCiCjNE/DbSSZmzKeerYJMLuBo2/uB3aEi/tDuuG2QABNRTPw7tFKB2gVHSid4TR
+	 TTVtV4rddViwdKdEr6f++Gr3jUAzSjpSFJoB3bUUYcXLsrBHyeirYbuzUNt+aX/tA/Rya
+	 6bfeg45bJkF86IvX3T38akj10FHMSz+WYNRgpkU0KdM5+czEMGm4wUwv9l5IE76BbHpRQ
+	 tm+521kshZR3BryDv7moa8uMhWiFt6jolQwhKPpMmFUyTaHyTPww5FoYlHWaMvImwqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOoyfvkZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhz+pp01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43264606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD3F606A322
 	for <linux-nfs@vger.kernel.org>; Wed,  2 Dec 2026 19:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOoyfvkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1FF1F0089F;
-	Wed,  2 Dec 2026 19:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhz+pp01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154D01F0089C;
+	Wed,  2 Dec 2026 19:25:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239554;
-	bh=aDzP9KuO1tY1q36/ZxF6nzo3NR61ItZfZnkrk2TVI+U=;
+	s=k20260515; t=1796239555;
+	bh=1ANxuZ5cCBfr4mV+eUgCvj/jehnW24dQ32MTQFKGEak=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YOoyfvkZdsPcEbUW6a4HdjCPbTx0Uxu661sb77I5JhdiW0ISLrbYRZlor+tAO2Wyw
-	 dX3DwxIMwdpJkNajmaO8lYxMHaBeWARJon0r/FlTYQq80fkCvTYJxTFhgczy/adYFG
-	 8PJG0otnsFnfuEenl+ek04w6HkrKDy2S9bjxdvTdVV3dhBfG/PCTuOivmwkyOgSe7D
-	 T/qF38hT8lrMUep0w7tReCGj4VJ1ROxXU3sIPzMjtSojdSowD1lVYvKJG2LKkbpNuo
-	 T5p5FDs8JhAY890FSJ4vs0muTtC93aYcO72Xfa6MOk0++xWb+xjre73hc9cndKMACt
-	 eShmqJNxJxeTg==
+	b=jhz+pp01lEWp3dwkaH84TjJHk8ci+Dz8W4o0rsY9HJnSeJ6gCRLqxSQbHij9ZqF09
+	 JGxff25AkfIxvHAG5FBAZkFvMzJ/n3taXuK3Jx/bUwkbRMvhNTO3N8gclluQ1GcKah
+	 swOtfZAyJoDleDPmfybw1UR8CeFlqxnz96vjPjcJFJrCvVIPA+AF1YMYtRVGZgpHLV
+	 +cYKZ1MrmYfT3HtHBdVZuskdh54kbuoEf7j7K66A4bnt0DtBMKSNfk9BTIIEDQMj1V
+	 GCDCKtNiW6Rj6Yja6ggCowx6QpFuKBEHjl/FTsKszubOW0/Z00ADLsCvBihsFq1a4K
+	 O4QTo6Gd2l1JQ==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Wed, 02 Dec 2026 14:25:41 -0500
-Subject: [PATCH 4/5] nfsd: check for unchanged CB_GETATTR times under the
- shared inode_lock
+Date: Wed, 02 Dec 2026 14:25:42 -0500
+Subject: [PATCH 5/5] nfsd: apply delegated times from CB_GETATTR when
+ change and size match
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-delegts-fixes-v1-4-e3b237925b24@kernel.org>
+Message-Id: <20261202-delegts-fixes-v1-5-e3b237925b24@kernel.org>
 References: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
 In-Reply-To: <20261202-delegts-fixes-v1-0-e3b237925b24@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -63,79 +63,116 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2341; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=Nd8paDjrEw5SRYgN6v61WW7rQsq7JpL0CVIFwDZV5qs=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC/P3gPkJUkQAsuSEXxHrf+UQa372+dzc+gF
- VCK/LHOo9uJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvwAKCRAADmhBGVaC
- FdKFEADR8VaxHecJeQlGw5EF9bJ/Ohic1NJu1O/kAmdZ4zk7Hk5Kx2FK3TxytAKsm0w2ow9bjG4
- JNpSu2cK8jEv8eLQDESvv/D5PycN+X754g7Z40NcxCDtv+G/1zxbOCOk3URSCoE5hsLetBcrquA
- Jxve0GPvWtiV/7ljtylNf9SLgyPPVnMPzQIuS3GsZejPY3vZkc0bUDh5udeHoEAt9YKa7sm1ju9
- r1O6+O8I/62FfqERmJKPq2CUSpKGh8kFAZQfPIajsc7puR16Muchm9wv767nIMaJC7uoo8vkO5E
- /c5+n5Lgvqr0s9mzsq9b8OxCzm0dv7tzxhjUehPuusP0Dtu+0kifNAcEVfWPU8CduKnlMmChr1g
- YbvD14gs108N7s9XkOQoLHy7C/Hebv4m3hbIi9g3xqY+XGJEIk4dAe2jele6iiAWVQpsS4LlvZt
- bjL6N5Kk7nBTz1J6mTco+d+x2nEukpJZFVapdy4FQMxRp/wzegPHBtVgHtTSYC0E7u62zus4tTv
- m+OFdMc68UM3ibuWT6kCbxR3eQNCCfiU6Bu/L6R0hFm8GZjZe4r50UTPU8HE0bzgO5DPwJGRkQL
- 59qi/uBsdic6qEKN2jODOzYsMZs2Pcb6VZ9KHVNVx0VCdLNMwVGAv2GzEfShrJDGNXjfWKs5ZEJ
- t98RGj9ebXkRK2w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4121; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=p63oOcGha/xVCAFD7IUfMsefsvjk0kcJS9nq1JYgFog=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEHC/fXI8nQsMEjGxPZb/U2F92sBJ/RiqjwoxI
+ nBufogoiUGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxBwvwAKCRAADmhBGVaC
+ FQvZD/9IZtcoo4nCzpAEM1Yd2m8e+KlauKZOCU1ygXyDoFZze/aBjk8IohFaBdcGC5MAgBHPR/r
+ qSDnQ0Z4i23UvtGMmfBcYtdPj+OLbAB8Xau6wJk+fwmjAp19sE1tDdsNXvfJI2dWuJymLWZDqcw
+ NCVBvq010EYe/eKixVEK6P6LnE/lWdACt1ism/CLBzzG7J7ZbEDfPYavBBhtfNZ8gtSaqBQPUfD
+ 6fU3NrekTUPA0Qhol4y5U2GVrvM2Oc1KKWRaOoaZ3H2d0bXWtLwJU/7QM2uKu/18LgcHwp8O2ZT
+ 07wPhX6vkj4Nj0/GtXBP8WUrLfGOV5f6qkLSrTEfGLYhHvSHRTvkEDxSyGAvkDAglGWxMbKsRY4
+ iZO27zDh2t5N4vxyPddjJQUFNbMv4uA3bC3dncwR5iQv1iyrp3BtdHZOXv7YiTCJZnW+PBI/Mhv
+ 3BDM9tjSAwlgsduMd9h9xgPrxq3K2rEXubqBbcxsjxRRBkuyMoNt0KcY0la260kgjbbL6htA0Bb
+ Xn/ohN4YgFjsIP4bkbwi3DnC7hGbeIJSeTc/q0kkb9zm0J2Y8wCnB4lVMtfJKULFZvL4xlPEcUp
+ gOlIT97UGKPOLrhcTa+kWi50N2GbC+G0XxeZi/QE4c9kimhtCiUPgH3ZfGqG/6jXi3YdJRJyzpT
+ planvuCRz9fbSPg==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-cb_getattr_update_times() takes freeze protection and the exclusive
-inode_lock before finding that a repeated reply has nothing to apply.
-Such a GETATTR then waits behind I/O for the exclusive lock, or fails
-with NFS4ERR_DELAY while the filesystem is frozen.
+nfsd4_deleg_getattr_conflict() applies time_deleg_access and
+time_deleg_modify from a CB_GETATTR reply only when the reply's change
+or size differs from the server's. RFC 9754 section 5 makes the holder
+of a timestamp delegation the authority for atime and mtime, with no
+such condition.
 
-Check for unchanged times under the shared inode_lock first. Take freeze
-protection and the exclusive inode_lock only when a time is left to
-apply, and check again under them.
+FMODE_NOCMTIME keeps the holder's WRITEs from moving mtime or the
+change attribute. After a flushed WRITE, change and size match, the
+holder's times are dropped, and other clients see new data with the
+mtime from grant time. pynfs DELEG27, DELEG30 and DELEG31 fail this
+way.
 
+- For timestamp delegations, always vet and apply the CB_GETATTR times.
+- Return the delegation to the caller even when nothing looks modified.
+  Applying the times can bump i_version, so the reply must take change
+  from ncf_initial_cinfo, not the inode.
+- Mark the file modified when a newer mtime is applied, so change
+  advances along with it.
+
+dl_[amc]time stay at their grant values. The holder's SETATTR of the
+same times at return then still passes vetting and sets dl_setattr, so
+DELEGRETURN doesn't restamp over times other clients have seen. Repeated
+replies now reach cb_getattr_update_times() on every GETATTR, but the
+previous two patches already skip times with nothing to apply without
+taking freeze protection or the exclusive inode_lock.
+
+The file is marked modified only when a newer mtime is actually written:
+by a CB_GETATTR, or by the holder's own SETATTR of time_deleg_modify.
+Without the latter, a reply repeating that SETATTR's mtime applies
+nothing, and other clients would see the new mtime under the grant-time
+change attribute where they used to see the inode's.
+
+Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4state.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ fs/nfsd/nfs4proc.c  |  8 ++++++++
+ fs/nfsd/nfs4state.c | 16 ++++++++++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 2b83c6a4e289..33858c9035c8 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1409,6 +1409,14 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
+ 	iattr.ia_valid |= ATTR_FORCE;
+ 	inode_lock(inode);
+ 	host_err = notify_change(&nop_mnt_idmap, fhp->fh_dentry, &iattr, NULL);
++	/*
++	 * Other clients' GETATTRs report ncf_initial_cinfo rather than the
++	 * inode's change attribute, and a CB_GETATTR reply repeating this
++	 * mtime applies nothing. As in cb_getattr_update_times(), a newer
++	 * delegated mtime marks the file modified, so change moves with it.
++	 */
++	if (!host_err && deleg_mtime)
++		dp->dl_cb_fattr.ncf_file_modified = true;
+ 	inode_unlock(inode);
+ 	if (host_err)
+ 		return nfserrno(host_err);
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 6de15d7fb09c..f8817e60b0a2 100644
+index f8817e60b0a2..0bb5e135210b 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -10705,7 +10705,7 @@ static bool cb_getattr_time_unchanged(struct inode *inode,
- /*
-  * Return @attrs->ia_valid without the vetted CB_GETATTR times that
-  * cb_getattr_time_unchanged() drops. ctime moves only with a delegated
-- * mtime. Caller holds inode_lock.
-+ * mtime. Caller holds inode_lock, shared or exclusive.
-  */
- static unsigned int cb_getattr_drop_unchanged(struct inode *inode,
- 					      const struct nfs4_delegation *dp,
-@@ -10774,6 +10774,20 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 	if (!attrs.ia_valid)
- 		return 0;
- 
-+	/*
-+	 * A reply that repeats times the inode already holds still passes
-+	 * vetting. Check for that under the shared lock first, so that it
-+	 * waits for neither freeze protection nor the exclusive lock.
-+	 */
-+	if (deleg_attrs_deleg(dp->dl_type)) {
-+		inode_lock_shared(inode);
-+		valid = cb_getattr_drop_unchanged(inode, dp, &attrs, &cb_atime,
-+						  &cb_mtime, &now);
-+		inode_unlock_shared(inode);
-+		if (!(valid & (ATTR_ATIME | ATTR_MTIME)))
-+			return 0;
+@@ -10834,8 +10834,14 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
+ 	ret = notify_change(&nop_mnt_idmap, dentry, &attrs, NULL);
+ 	if (!ret && (valid & ATTR_ATIME_SET))
+ 		dp->dl_cb_atime = cb_atime;
+-	if (!ret && (valid & ATTR_MTIME_SET))
++	if (!ret && (valid & ATTR_MTIME_SET)) {
+ 		dp->dl_cb_mtime = cb_mtime;
++		/*
++		 * FMODE_NOCMTIME keeps the holder's WRITEs from moving the
++		 * change attribute. A newer delegated mtime shows them.
++		 */
++		ncf->ncf_file_modified = true;
 +	}
-+
- 	/*
- 	 * The reference on @dp doesn't keep the delegation's file open.
- 	 * A racing DELEGRETURN or revocation can put fi_deleg_file, so
-@@ -10806,6 +10820,7 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 	if (!hashed)
- 		goto out_unlock;
+ out_unlock:
+ 	inode_unlock(inode);
+ 	file_end_write(nf->nf_file);
+@@ -10928,7 +10934,13 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		else if (i_size_read(inode) != ncf->ncf_cb_fsize)
+ 			ncf->ncf_file_modified = true;
+ 	}
+-	if (ncf->ncf_file_modified) {
++	/*
++	 * The holder of a timestamp delegation is the authority for atime
++	 * and mtime (RFC 9754, section 5), even if change and size match.
++	 * Applying them can bump i_version, so the reply must take its
++	 * change attribute from ncf_initial_cinfo.
++	 */
++	if (ncf->ncf_file_modified || deleg_attrs_deleg(dp->dl_type)) {
+ 		int err;
  
-+	/* The inode's times can have moved since the shared check */
- 	if (deleg_attrs_deleg(dp->dl_type)) {
- 		attrs.ia_valid = cb_getattr_drop_unchanged(inode, dp, &attrs,
- 							   &cb_atime, &cb_mtime,
+ 		/*
 
 -- 
 2.56.1
