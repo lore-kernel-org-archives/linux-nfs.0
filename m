@@ -1,88 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215114;
-	b=KkMW5yacIjoNlR7x0OJqmq0FkjB0PqQkXYiECAjP3r77fkNMZlvugfe+YwNSRKDcr13C
-	 lIPyWoT9wF3WMBr0eSeO2Yk+Ed8udTr7KPZAzTExFNGNTjP+1N9m77pA8HxUUDV7NQeAZ
-	 bi2uVz3nxC8TgPnvEaiQtlFuniObPozSwt2uxTtTkga0HZr/ddzXpTCB5/31Ohwsr9wnt
-	 OKhwzdGUL0A28D6xolNSx0Ku6OuokO4RfaIlH+zDsmLoY51YqxUkWRByDnBRqIecUBcaL
-	 1HE3ket+yULZEzfLOv09Nxn3L7yPxuR9raEo4UGAfUSq9MOZFEyNb9nufiQEdPjZbPg==
+	t=1796215109;
+	b=s2FtRpV5iFj2a6XzF4FQ7TJQgxol/DhNpOFYbEsyHOlvms7WgC6PsucpFrfjDCH3G66H
+	 JRm8dyRrNGhuaRBQbqCZkYl85jkK1DP1+F5cq4uVRAKEmgjlAe7kEDGJZmbYL/UXIUEMY
+	 BtIX0WLVdrSW68JQ2/iPQF0QXaifz6U1192GNzU937cW6E8CXWI92f6kjY91ZSE9aODzA
+	 t/ePC2QDiYR8OT8XCIiwxjIGdmXbjVodTKoYlDt9o+Cv1skR27ktPjGiSjCw5HZ1XRsuS
+	 76x5x/SNlC48mTO6HQMaxKo6O0tRR8iAQ4D08TNRjZzATVvhZn+kZatfZMNnnJrcFDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215109;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y63qq7Mhk93XzN532dJAkMDDlA4rtlQL6He5xBUT+pU=;
-	b=EFt0mQwYnQK1Hbzx9E301w+3/JMrjPoav+FecyTGS03WzWWJYbYWx0Uyt0VXHwToAWj+
-	 va65tBFoaDbt0Y2up8R+jaDXGhgrISLquLtpcJwkEtYx54bl2fZkWFtHpc2ucHZqnj5F6
-	 bQ7sWaJD820Lf2+odvFOpaBN+19k5Cd9iTB7ndT/kN18T4wh7bwDrVRdodfquxiZ9zrix
-	 vdLxujqh7Ox98+MQGLMHlnKipOJeg9BcfkCpj4uX2ByYvV+4KOnIB1SDkGlxu38Hd5cVd
-	 unFmN8Pics71LjKXF6lrGkvLHQsgJQh2nJHJ0d4MMFdVdlOitA699JTAzkUH5rHTYEA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=;
+	b=GBEoC9RVz9Kr3TccD0zb3rfHaKGcI1807GlOxXWKyZwvMnVcW1H7GHewGRGMOHgcbK9E
+	 EexDMZr9/vI2QjLPZUcEqbMYNcQu1iKZCR16LEqaUL+phqhdhGUuH4sgM/aNyDMTHMs+U
+	 O5G0f0qAkFblaCIa/F6Qy6MX0Bv14H7QDd/+IbnR6eaPOGhy5ZXEd2MCbzkLuOtgn8IfB
+	 RFj6AMOBrUfnEVUbGHy54LeUkHTI5TAfaDiQlxtep7+egMhvq0zSSL8YkYVu+z3TM2P4P
+	 S7Dg0H9MZcosnbyhG9XRBiyqTsVC6mx5rCjn1k07sasZQT9bxOa6UzyDmNWfPD+sj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ZYvLX7X3;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="xCSFZ/iZ";
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84903606A33A;
-	Wed,  2 Dec 2026 12:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84903606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DDD606A682;
+	Wed,  2 Dec 2026 12:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DDD606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ZYvLX7X3
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xCSFZ/iZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=y63qq7Mhk93XzN532dJAkMDDlA4rtlQL6He5xBUT+pU=; b=ZYvLX7X3bYrZ7mkNH4Np6fiFDE
-	6xGyRlYEf+DGFhHGr9ZTvQej7O92lk+BPUc+uSh5s1RTI7Is00quaCwm+WOA+rwPLFh5wxV250so4
-	E+O7vQk2HQH8lR3BSbA9Ah/BMtAYxpQhBYTNmdFbrYTcZQj02n/ZCBa83NUSeFoqMj/89987IGNER
-	1pAJU6Zz+zj0J4I7Ghtj+EWCczmseLFg5LfEgNwk9ugFWbzQi3msID35WbmL4cZd9foxi4WJIhRJz
-	cjQe13qc32sUz8p1SKwsne/gJ8PHdh8DbCSJWpW3nGLF1Abg46T+KbmXFbqjsCZPH1Ce4A3leRfKa
-	XlTgrvQdjiGON37gFbd6hRLzeDsyMCxlcrsYXexgi2h6jB77D517SSTWNQhwLi18Fy+Yf040mauEM
-	FY7xs6Yx8+f4jukbA73iDZjV3xJMWib9g7umsApsCptJ5SkQ2xs5fmx9A8IlG2ewHGuXJy5jRn191
-	3wPt8DLyuck7V1sz5R+xRUsI;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=; b=xCSFZ/iZuzS1T+wbSPyCKVT1Z4
+	hh0Cs8H7ZfyMmfjjpXlEzocjCO2CzmrLF1gyu6furm6RkaYnL6qvamWovzUMuXTseWKOF44NyOAz1
+	nWVaMPn29G8y2qvziQI45KHQ/7ppEykHHRMMVi8fZGRwoSq7ZvHXt/lFkskpJMA845w6YGH4ozuvC
+	/ahmt/wnDDYhmkNPi1nC24EnSnwNJj1XECxN8pLOCWnWCHA5PImRCGPYd6e0cHd9Kmy+EsEkIaDUx
+	Hx0oi8xFINeQlGgChkWTqFO9udTPvnniB4YMCqMkaRPucQWLwV4iVe18C8EsJi5bRdZqFr8ZDieSO
+	9gijPbzAAXWmWUng0/xV0P8utfIFWm2iDWbDQ33HG9CJZGJQQ3qWXYYmVm+WDp7kbmQ2NdCcGytNw
+	6uwNSaMpJWvLIOr0UBi/l235SOxyqHlbDEA5QaSUUm+95FEoSej4r/cRu0txv//uBD9PCJKctrjhi
+	0uL+i62gSISY7xWp6VGK5BD0;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xYjbR-00000000fhI-1PtN;
-	Wed, 02 Dec 2026 12:38:29 +0000
+	id 1xYjbK-00000000fgt-0Dyi;
+	Wed, 02 Dec 2026 12:38:22 +0000
 From: Stefan Metzmacher <metze@samba.org>
-To: linux-rdma@vger.kernel.org
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
 Cc: metze@samba.org,
-	stable@vger.kernel.org,
+	Ammar Ratnani <ammrat13@gmail.com>,
+	Chuck Lever <cel@kernel.org>,
 	Bernard Metzler <bernard.metzler@linux.dev>,
-	Leon Romanovsky <leon@kernel.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
 	Yunseong Kim <yunseong.kim@est.tech>,
 	Yunseong Kim <yunseong.kim@ericsson.com>,
 	Jacob Moroni <jmoroni@google.com>,
 	Bart Van Assche <bvanassche@acm.org>,
-	Ammar Ratnani <ammrat13@gmail.com>,
-	Chuck Lever <cel@kernel.org>,
-	Li Xiasong <lixiasong1@huawei.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Trond Myklebust <trondmy@gmail.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
 	Anna Schumaker <anna@kernel.org>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
 	Jeff Layton <jlayton@kernel.org>,
+	Li Xiasong <lixiasong1@huawei.com>,
 	NeilBrown <neil@brown.name>,
 	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
 	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@gmail.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Wei Yongjun <weiyongjun1@huawei.com>,
 	Yue Haibing <yuehaibing@huawei.com>,
 	Zhang Changzhong <zhangchangzhong@huawei.com>,
-	Wei Yongjun <weiyongjun1@huawei.com>,
-	Tim Menninger <tmenninger@everpuredata.com>,
-	linux-nfs@vger.kernel.org,
 	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] RDMA/cm: cancel the outstanding REQ or REP in ib_send_cm_rej()
-Date: Wed,  2 Dec 2026 13:38:11 +0100
-Message-ID: <9e2e036743b7c6ea4c982b53fd9b2d878351c42a.1796215022.git.metze@samba.org>
+	linux-nfs@vger.kernel.org
+Subject: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
+Date: Wed,  2 Dec 2026 13:38:10 +0100
+Message-ID: <cover.1796215022.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796215022.git.metze@samba.org>
-References: <cover.1796215022.git.metze@samba.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -94,106 +91,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ib_send_cm_rej() is allowed in IB_CM_REQ_SENT and IB_CM_MRA_REQ_RCVD,
-but it only moves the cm_id to IB_CM_IDLE and sends the REJ, while our
-REQ stays outstanding. It is retried and its send buffer keeps a
-reference on the cm_id until all retries timed out, so a following
-ib_destroy_cm_id(), which finds IB_CM_IDLE and doesn't cancel anything,
-waits that long in cm_destroy_id(), about 76 seconds with the rdma_cm
-defaults. The peer also keeps getting the REQ after the REJ.
+Hi,
 
-This is needed for the following patch "RDMA/cma: reject a pending
-IB/RoCE connect in rdma_disconnect()", which aborts a connect without
-an answer from the peer, when the rdma_cm_id is destroyed afterwards:
+if rdma_disconnect() is called while an active IB/RoCE connect is still
+waiting for the REP, ib_send_cm_dreq() and ib_send_cm_drep() fail, as
+the connection is not established. Since commit ba88a28b47a7
+("RDMA/core: Force disconnect if DREP and DREQ fail") the caller then
+gets RDMA_CM_EVENT_DISCONNECTED for a connection that was never
+established, while the REQ is still pending in ib_cm. RDMA_CM_CONNECT
+covers both a pending and an established connection, so the rdma_cm
+state doesn't distinguish them.
 
-  cm_destroy_id+0x23b/0x630 [ib_cm]
-  ib_destroy_cm_id+0x10/0x20 [ib_cm]
-  _destroy_id+0xd8/0x390 [rdma_cm]
-  destroy_id_handler_unlock+0x56/0xb0 [rdma_cm]
-  rdma_destroy_id+0x21/0x30 [rdma_cm]
-  smbdirect_socket_destroy_sync+0x48f/0x9c0 [smbdirect]
+  - The first patch lets ib_send_cm_rej() cancel our outstanding REQ
+    (or REP), otherwise a following rdma_destroy_id() waits about 76
+    seconds until all retries of the REQ timed out.
 
-cm_destroy_id() already cancelled the outstanding REQ (and our REP in
-IB_CM_REP_SENT and IB_CM_MRA_REP_RCVD) before calling
-cm_send_rej_locked(), so move that into cm_send_rej_locked() for all
-callers.
+  - The second patch adds ib_cm_reject_pending_connect(), which
+    rejects a pending active connect and returns the former state,
+    with the check and the REJ done atomically, so the caller knows
+    whether a REP arrived in between.
 
-Fixes: a977049dacde ("[PATCH] IB: Add the kernel CM implementation")
-Cc: stable@vger.kernel.org
-Cc: Bernard Metzler <bernard.metzler@linux.dev>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Yunseong Kim <yunseong.kim@est.tech>
-Cc: Yunseong Kim <yunseong.kim@ericsson.com>
-Cc: Jacob Moroni <jmoroni@google.com>
-Cc: Bart Van Assche <bvanassche@acm.org>
-Cc: Ammar Ratnani <ammrat13@gmail.com>
-Cc: Chuck Lever <cel@kernel.org>
-Cc: Li Xiasong <lixiasong1@huawei.com>
-Cc: Trond Myklebust <trondmy@kernel.org>
-Cc: Trond Myklebust <trondmy@gmail.com>
-Cc: Anna Schumaker <anna@kernel.org>
-Cc: Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>
-Cc: Olga Kornievskaia <okorniev@redhat.com>
-Cc: Dai Ngo <Dai.Ngo@oracle.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Yue Haibing <yuehaibing@huawei.com>
-Cc: Zhang Changzhong <zhangchangzhong@huawei.com>
-Cc: Wei Yongjun <weiyongjun1@huawei.com>
-Cc: Tim Menninger <tmenninger@everpuredata.com>
-Cc: linux-rdma@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org
-Cc: linux-cifs@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- drivers/infiniband/core/cm.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+  - The third patch uses it in rdma_disconnect(): a connect still
+    waiting for the REP is rejected and reported as
+    RDMA_CM_EVENT_CONNECT_ERROR with -ECONNABORTED. If the REP is already being processed, only the REJ
+    is sent, as the REP upcall reports the failed connect itself.
+    Without a QP (rdma_ucm), the caller keeps getting
+    RDMA_CM_EVENT_DISCONNECTED as before. If ib_cm is already idle, a
+    pending REJECTED or UNREACHABLE event reports the failed connect,
+    so no second event is forced. An established connection still
+    gets the forced RDMA_CM_EVENT_DISCONNECTED.
 
-diff --git a/drivers/infiniband/core/cm.c b/drivers/infiniband/core/cm.c
-index 5347b7519a8d..d16fc71ed5e6 100644
---- a/drivers/infiniband/core/cm.c
-+++ b/drivers/infiniband/core/cm.c
-@@ -1095,7 +1095,6 @@ static void cm_destroy_id(struct ib_cm_id *cm_id, int err)
- 		break;
- 	case IB_CM_REQ_SENT:
- 	case IB_CM_MRA_REQ_RCVD:
--		ib_cancel_mad(cm_id_priv->msg);
- 		cm_send_rej_locked(cm_id_priv, IB_CM_REJ_TIMEOUT,
- 				   &cm_id_priv->id.device->node_guid,
- 				   sizeof(cm_id_priv->id.device->node_guid),
-@@ -1113,7 +1112,6 @@ static void cm_destroy_id(struct ib_cm_id *cm_id, int err)
- 		break;
- 	case IB_CM_REP_SENT:
- 	case IB_CM_MRA_REP_RCVD:
--		ib_cancel_mad(cm_id_priv->msg);
- 		cm_send_rej_locked(cm_id_priv, IB_CM_REJ_CONSUMER_DEFINED, NULL,
- 				   0, NULL, 0);
- 		goto retest;
-@@ -2965,6 +2963,13 @@ static int cm_send_rej_locked(struct cm_id_private *cm_id_priv,
- 	switch (state) {
- 	case IB_CM_REQ_SENT:
- 	case IB_CM_MRA_REQ_RCVD:
-+		/*
-+		 * Our REQ is still outstanding, it would otherwise be
-+		 * retried and keep a reference on the cm_id until all
-+		 * retries timed out.
-+		 */
-+		ib_cancel_mad(cm_id_priv->msg);
-+		fallthrough;
- 	case IB_CM_REQ_RCVD:
- 	case IB_CM_MRA_REQ_SENT:
- 	case IB_CM_REP_RCVD:
-@@ -2979,6 +2984,8 @@ static int cm_send_rej_locked(struct cm_id_private *cm_id_priv,
- 		break;
- 	case IB_CM_REP_SENT:
- 	case IB_CM_MRA_REP_RCVD:
-+		/* the same for our outstanding REP */
-+		ib_cancel_mad(cm_id_priv->msg);
- 		cm_enter_timewait(cm_id_priv);
- 		msg = cm_alloc_msg(cm_id_priv);
- 		if (IS_ERR(msg))
+This came up in the discussion about ba88a28b47a7 with Ammar and Chuck:
+https://lore.kernel.org/linux-nfs/f491838c-f364-41a3-b886-ec75d281bf03@gmail.com/
+A larger series lets rdma_disconnect() abort a connection setup for
+iWarp as well, on top of these two patches, I'll post it later.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: two hosts with rxe, Intel E810 (irdma) and ConnectX (mlx5) in
+RoCEv2 mode: SMB over RDMA (cifs.ko/ksmbd.ko) connects against a
+listener that never answers, aborted after about 5 seconds and by
+killing the mounting processes, without waiting for the REQ retries,
+and a user space rdma_cm test that aborts pending connects with
+rdma_disconnect() or by destroying the QP or the rdma_cm_id first.
+The established case (address removed or link down while connected)
+works as before.
+
+Base: linux-rdma/for-next (a8671ee9bde1).
+
+Stefan Metzmacher (3):
+  RDMA/cm: cancel the outstanding REQ or REP in ib_send_cm_rej()
+  RDMA/cm: add ib_cm_reject_pending_connect()
+  RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
+
+ drivers/infiniband/core/cm.c        |  45 +++++++++++-
+ drivers/infiniband/core/cma.c       | 110 ++++++++++++++++++++++++++++
+ drivers/infiniband/core/cma_trace.h |   1 +
+ include/rdma/ib_cm.h                |  17 +++++
+ 4 files changed, 171 insertions(+), 2 deletions(-)
+
 -- 
 2.43.0
 
