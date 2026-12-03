@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306237;
-	b=wu/7ucefZdnZ/tmTp7CyDKAMoJPx6RL7Gc4Whx6VnvnXyYb/aCjqp0fAaVRXiXINqvok
-	 YgVCtDhyiQdXsqszwFiDAvPBOOazmWRilaeriMnyoCJCXYmK5oP1RqSwW+edsujmMfSVH
-	 fraMewsnzIRTZOjU2O1A53zaL6xckSNexAHwmMsZO4nO50H2ftXEh4m5abR6N2sUTZ8HH
-	 wiD+s9xTAiCwO+hg9fOHV9v9gg+keUT/mmBiUMwEjyPw0+b0NIpb2tPofAnEzdfLYFjPB
-	 kdY2cKf4Vlxocl4ods6hfI67UsDkPiXxTqSyL6OmQvbeq542JaSOC7IO3yIJDJ9ktqA==
+	t=1796306238;
+	b=cEvEF2D3ULg6D6/jWXhSyl9aGQVdGVzlrLv7v/XMr0q+lXxz36wiN0E7rGX1Ixqw6TvI
+	 unEFHIbV/kjNi7LEtsgL3VVLEZWl3gjwLFVLvgUVafafmAhSbKsgngHEe+KunbcvzNFFQ
+	 gS1bYTJ++MJiTKBdjqccftjDM33Uahk4VDgBFjXMr1PPTQb1XuT42gk9d3Ftq++jmclB1
+	 spk97qYy6rvMWL3UWWlbFO3K857pS/CiWXVO6MNmeQvrb1Ge0B7CPK53Yw4VVcYT03iAR
+	 yLf6dnXJ7R09gb7VpBFzJa91Lwzw9tMg2Htxlpgd9uN9pDYV6Otd+b35FpYcxTWhzRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
-	b=oatBuxlbCBdO9DQOMuALv4qkRCaXFSGyYKrd+/TAWXxpfozBD7NRoug1aprHPK2nuCbt
-	 qYAmmCP5fJAbkC2fz6qfErH/sWO8sVLn3+pQMD8vlkyyyNDX9Q+zV/nV2ZNUJ37DcOX0/
-	 9W5W78QzUqcNzrqSTZrlhFZlci+FnthI/ti5ekEqiYtc1w88xp2MtdqhBHg4+oKQLgYge
-	 Tb7xUTPSsXWTPovZ7zV/O7k1GcCi+z5k8+cXMGjgD7F/n2AWtzAPTEYfGr97sInmvrp/g
-	 qJ16j0tnXPRJtYXsEErxTUgEmxy1nfcPGFTUCEVZC0AIsh6UHBc8xejbOvLvieQ7Amw==
+	bh=8aGb2Zhvdx2W/fEJ4uad0z1v86zJ8X+lijvMJVBmGXg=;
+	b=KWcp0RQOY4hBxkgfMgPq9+5uIAhgUktBgaCK/PuzlNCB/n15Iy9I/22p69vzjCPYTuIY
+	 dtBosyApX/NYHz/9sumLzEB+qJw06L2BYruzwwTrlC3v2RBgMrctei+yEUkADaWCGbN2i
+	 kbvPUW+63i6epMBVe5cSfHRbamhdOGmjs4Rmg7OzJjYz+r/ryTIcgKaM2FLI4v3cqB+w0
+	 IzFTLemZYWoO2k4JZoqoxgercZ8ES48Qm3CwmmUsjTHR8K6VgcvqZSOrlqZ2kkuodaa89
+	 tRxOcyhThxH9Z2E9V8WkIXxykeke19g566m4wXwf2oln+v0bmtTdxqRhDI0HCqfveLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=Hqyo4jv9;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b="gJzZf/+v";
+	arc=none smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1332606A32C
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 13:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1332606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9E8606A335
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 13:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9E8606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=Hqyo4jv9
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-57e47de950fso5381100b6e.0
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 05:57:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=gJzZf/+v
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-57f16997391so74326b6e.1
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 05:57:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796306236; x=1796911036; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796306237; x=1796911037; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
-        b=Hqyo4jv9TvVZTeExRP/Vg6OGXQe+4zjEvUWx1Xd2sA1Zam9C0udb7M7AQFrL1h1BXp
-         X4n/5y4TbdEmHt4WbAKeXpMFN2mL9hOVIp66nMbeaOJi8bjPyYWvOx35tTtc5bL6QxWm
-         7ejRwlsgcRphlKXQ+3KFfs/IVpt6SPSdC1BmeYNy1w+nFCWiMSAgNkQXXhT9BLutXUCH
-         G5zpRNa9/GjM879rpbmBGs9IVhhsj1bbS4gUfjBuXp8j7ROn3+xQd8uOFDf4Oddm8hNl
-         B40g/7Qmlyj1JrI+2LhMo4wd5u4vaBDzUxpiAOPA7doPCVqIexJAHex3avb92RNlETa+
-         rixg==
+        bh=8aGb2Zhvdx2W/fEJ4uad0z1v86zJ8X+lijvMJVBmGXg=;
+        b=gJzZf/+vwUSfXoxSFhl86FFcss+XgIY4H0yV/Sy5J7vvMBjmJV/W1rsYslcH8IlEE3
+         FJB+ngG1gs1SxR/B1+x4IPeKIfkjKOzF2r2DZkoGTrkzpbYcccdbwWCXPb6i2Vn+ah2n
+         jEZjo3a4BFLEbe0Vr/K/3uWVR8caJaRJCStXLaT+ruUKaLc9Zs3y/CqnEbdi2T/sq6NY
+         7SKZHo4IHlIq3X+OveTaF+abNfwFgGDQvvsCHVWLOxe5uJ2PdwNYUKOUcWNyGjc198G0
+         fDt99M5BzQ5l0rezVM1iyACrd+WyXJP9SL9O6y+pjLtFU/FGh3Y5Iv86EuExFw27qrSK
+         qhiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306236; x=1796911036;
+        d=1e100.net; s=20260707; t=1796306237; x=1796911037;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
-        b=2w+GX11ly6ir+RJxk1Lj+UR6S8HX8NlmzvpjQpC1wrc5w9Ihr2Tv9/f+D0bkY+8w26
-         GVwHCnnFAkEKpFVP1rTetGZBLjMXP4Lcr1/uDcDhfSPpOUNXtfwpDe+n41COicBjRr//
-         P+AIKKl0IRMrXgt0qnAzVhHHAwQ12u+Vqh1XpQLXjoVRZsV5/SFgt9c9vIoRlrKttMQ4
-         PlWt3A8y/KcKuKi6eHnP+/e3/BmCZBW4JS0LJqEMEbQ54DdZk35SWp4w07AMqxpVqnFU
-         jj++ms11qPH9eqT/rq7LKhUZyyoT3WkflneJI1wJ+r11PcDFXZno/kEbZttlQf+XcQzH
-         Er4A==
-X-Forwarded-Encrypted: i=1; AL+hErETfj2NF1Kv2yohHh4v4ascz8AtQ/U/hCrarvt7nfSvumXSs90dTkWASHoYWh4HON91tFhaFS2Nddk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/OUYBMVDufjW6OMiP1mu0qxEgC9tHWfmDnQfaQ2YM74bg+LQC
-	asuO2f/fGHhE0SMnV3EnTtk2fFkAsH9EhavWh6ARMM0KPgbXqoYR4v1MoAem56vQaMZCB8u0agd
-	ALB4Q
-X-Gm-Gg: AZFdTZdizQjvSCpGR2/AHHgPats5onjX6IguxKUWrO40C3WwfNa3t6ARC/vYMQaSUOx
-	q8jBxZmwQUBYn9wILvbQZsMik4tY264RyenKmnzfP74vmT4c+/bV/bE9xuOpLd9rZtxmkyJklfx
-	YpbtlLJaKbQN8ylCl8e0Jksw/TSo1oC7KAKm19HFk8vF2loOu8D01HHrAkyG+PONyxI3CQ978/5
-	/ZONKZTrGfsKoeuJBC7xoAshoe1Z2zOc3mSTV0lwWpaQ5TrMq8XYndzDJRysKAk+fPhw6sz88uC
-	VzZDQQARONg18+PtelDp4f78lsclvuzIKxt9R+tYk/1pL6B9Ljm9VSI15QQkWiQewXXJGFlU2Ne
-	294d29cdkX955RLfFyrMCdWniwEPeNtA/Pnh9k5VAcArFQYz0HfsqLDPQZiibcTCJ+U0lTEP4q1
-	Np5kDFBT56uEePp6ixDHIKNOWzcSXoWJOhCB31ZyrYsHvrd+iueeFou1Bg6W3QCYq98IOAaHkR/
-	lSPUcO0Z5/i3A4Wu0nBqDl8cWXkpBaCfx8HJxfpM+X67PutYm5WgOLdUaQ58YJVtpMaUxMlCFyx
-	uGAUsnaHv+GrCicMv3PGtD9Td9yWNWbQXbG+fWT9t6iaQJHXKygPawdDsXmmBoJb8/FqrGog
-X-Received: by 2002:a05:6808:4fe1:b0:4fb:bfc2:1a64 with SMTP id 5614622812f47-57a0b44cd17mr50566856b6e.31.1796306235542;
-        Thu, 03 Dec 2026 05:57:15 -0800 (PST)
+        bh=8aGb2Zhvdx2W/fEJ4uad0z1v86zJ8X+lijvMJVBmGXg=;
+        b=OPOaqoqxnSwxy0Gag7B6foXfNeivQp9b1rUJzPypwLinmrJu3fGjLQwM5ATCmmmfqd
+         cMpcxDPnNWSEEDI2DRThCf/cQMj2d1mb9fKZIkMeShQXbtKHfYqdLaTM6oKy4GgfSYeR
+         ZVV+i7E61FT6mynjvII3ESSlHsJW/Msn27WQVrXhn3pEuOWvyUe9ggX/9+LCHVxps1Wv
+         QLJxgb2n4gCbly+fES4RvTWtM24Jv9Uos/vUymRSZbuajC4fFoMQRZ/rMRbvm4UUUnM+
+         ZfF5NTmvyxqcCGfgqrHppX7TlWRDlDAIX4XUamBEaw7lmpnz6NYlh4xPzh80cIoUdEKu
+         eZCg==
+X-Forwarded-Encrypted: i=1; AL+hErFRhRsBCMtwxBWuQNtrW4smfJDStjJ02HeY1i/D0Fyevvncl45oovOdBJ6mmKkYuIz6v628zK5iors=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BnM4H4JB2ot51dSMuS8PtsqsWkPyPEDqTdQxl2ry4bJPEKtPu
+	OxVWzeE8Z/gjTbNsQSrN8eomzx4N070wvR8rtVTf4z7tO80kzc5FS3cdEMTBuZNqbt/XZx5U7Mk
+	kD4vx
+X-Gm-Gg: AZFdTZc33ew6XjQEQPcFiNsf9mZ6drkDqjAsAGMGVNYYa2+ujMgKOX6hStRaDeZunqq
+	TQlR/hj2XInEbw8+zcF7lufVDR/SPAc2gs2t0xcASlsizXcbcNmbtAvSFbG6Dq5h5zsl2jAYTVw
+	xZFUa6+MAKlnr2AW05L3giNxdba6ZcsbrMm6dxcju0gY1xh5nvdLzSXdIMREC+/bUeInd/OzMXq
+	WPEcszyJ9TWkolm9BiKs0QISg6YuuapLr2pStHcFSO+660aFOsUVSzdh1uf/Qna5Bh20SBx3fo6
+	ZiTFDSUmwGBqkkOZBjjnK6UHsH51vC9qCzb2LGkQnugmy0uO8BxQ5tYQIa+nMLbCrt8zyjMfAoH
+	iPvRTQHLD2L/bUlDa/18ERBX4rZlRLrcb5Bqj+6Fz/qLNQl9N24buSg/++yqcQLolf4C/DCpKMA
+	6Cpz3P1ON/IHu3Zb3VdxjHU2kBV5iftAoZ+DBLjMvUFRuoJHfRRPL8BaRhmZbl0vtBwZWu7w/Gt
+	radZAVBTaqBV34hXaaX0fFCeGtcGcPUZEJrskFyGRR4kY4P6Grf3AXiQ1zq0FIeBhoHFdkzPzHv
+	T5jOneHVF/fAbh/0HqnMs556IKuusDl9h5vCoKn+NuaA4yM4wa9luUR6PP1DaVi5bl0U5GfO
+X-Received: by 2002:a05:6809:349:10b0:57e:cf09:f756 with SMTP id 5614622812f47-57ecf09f811mr8973136b6e.27.1796306236640;
+        Thu, 03 Dec 2026 05:57:16 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30973955b6e.11.2026.12.03.05.57.14
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30973955b6e.11.2026.12.03.05.57.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:57:15 -0800 (PST)
+        Thu, 03 Dec 2026 05:57:16 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v4 07/11] pNFS: add a layout segment hold that doesn't keep the layout in use
-Date: Thu,  3 Dec 2026 08:57:02 -0500
-Message-ID: <f69e7ab5124c14f9294cc74c085946cb300763a0.1796306148.git.bcodding@hammerspace.com>
+Subject: [PATCH v4 08/11] pNFS: don't keep a layout in use from an idle pageio descriptor
+Date: Thu,  3 Dec 2026 08:57:03 -0500
+Message-ID: <98ecd9b180478b27ea74afb1e43f8c54201dce19.1796306148.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796306148.git.bcodding@hammerspace.com>
 References: <cover.1796306148.git.bcodding@hammerspace.com>
@@ -104,114 +104,347 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-A reference on a layout segment keeps the segment on its layout, so a
-recall or a return of the layout waits for every reference holder.
+A pageio descriptor keeps a reference on its layout segment from pg_init
+until pg_cleanup, or until the next pg_init finds the segment invalid.  In
+between it may have no I/O on the wire and be blocked: on a folio lock in
+writeback, or in a page fault on the user buffer of an O_DIRECT write.  A
+recall of the layout can't complete until the descriptor lets go, and what
+the descriptor waits for may itself be waiting for a new layout.
 
-Add a second count, pls_hold, for holders that need the segment to stay
-allocated but have no I/O in flight on it.  The references share one hold,
-and the layout driver frees the segment when the last hold is released.
-A hold also takes a reference on the layout header, which the segment
-points to.
+Make the descriptor hold its segment instead.  When it sends I/O,
+pnfs_generic_pg_readpages() and pnfs_generic_pg_writepages() take the
+reference that the I/O keeps until it completes.
 
-Nothing takes a hold yet.
+If the segment has been invalidated since pg_init, the requests are
+coalesced again, so that pg_init gets another segment and they are sent in
+the same pass.  Mirrored and O_DIRECT writes are handed to reschedule_io
+instead, as they are when the flexfiles driver refuses to send them on an
+invalid segment: pg_init replaces the segment for every mirror, and an
+O_DIRECT request that pg_init refuses isn't sent again.
+
+pnfs_pgio_update_layout() replaces the open-coded calls to
+pnfs_update_layout() that set pg_lseg.  The files layout driver keeps its
+own wrapper, which now returns a held segment.
 
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/pnfs.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++++---
- fs/nfs/pnfs.h |  3 +++
- 2 files changed, 52 insertions(+), 3 deletions(-)
+ fs/nfs/filelayout/filelayout.c         |   2 +-
+ fs/nfs/flexfilelayout/flexfilelayout.c |  33 ++----
+ fs/nfs/pnfs.c                          | 139 ++++++++++++++++++++-----
+ fs/nfs/pnfs.h                          |   5 +
+ 4 files changed, 126 insertions(+), 53 deletions(-)
 
+diff --git a/fs/nfs/filelayout/filelayout.c b/fs/nfs/filelayout/filelayout.c
+index 53808e42546a..4b466c57d75d 100644
+--- a/fs/nfs/filelayout/filelayout.c
++++ b/fs/nfs/filelayout/filelayout.c
+@@ -863,7 +863,7 @@ fl_pnfs_update_layout(struct inode *ino,
+ 		lseg = NULL;
+ 	}
+ out:
+-	return lseg;
++	return pnfs_lseg_ref_to_hold(lseg);
+ }
+ 
+ static void
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 309f50b29ccd..0c5004ec1c3b 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -1004,15 +1004,10 @@ ff_layout_pg_get_read(struct nfs_pageio_descriptor *pgio,
+ 		      struct nfs_page *req,
+ 		      bool strict_iomode)
+ {
+-	pnfs_put_lseg(pgio->pg_lseg);
+-	pgio->pg_lseg =
+-		pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
+-				   req_offset(req), req->wb_bytes, IOMODE_READ,
+-				   strict_iomode, nfs_io_gfp_mask());
+-	if (IS_ERR(pgio->pg_lseg)) {
+-		pgio->pg_error = PTR_ERR(pgio->pg_lseg);
+-		pgio->pg_lseg = NULL;
+-	}
++	pnfs_lseg_release(pgio->pg_lseg);
++	pgio->pg_lseg = NULL;
++	pnfs_pgio_update_layout(pgio, req, req->wb_bytes, IOMODE_READ,
++				strict_iomode);
+ }
+ 
+ static bool
+@@ -1179,15 +1174,9 @@ ff_layout_pg_init_write(struct nfs_pageio_descriptor *pgio,
+ retry:
+ 	pnfs_generic_pg_check_layout(pgio, req);
+ 	if (!pgio->pg_lseg) {
+-		pgio->pg_lseg =
+-			pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
+-					   req_offset(req), req->wb_bytes,
+-					   IOMODE_RW, false, nfs_io_gfp_mask());
+-		if (IS_ERR(pgio->pg_lseg)) {
+-			pgio->pg_error = PTR_ERR(pgio->pg_lseg);
+-			pgio->pg_lseg = NULL;
++		if (pnfs_pgio_update_layout(pgio, req, req->wb_bytes,
++					    IOMODE_RW, false))
+ 			return;
+-		}
+ 	}
+ 	/* If no lseg, fall back to write through mds */
+ 	if (pgio->pg_lseg == NULL)
+@@ -1251,15 +1240,9 @@ ff_layout_pg_get_mirror_count_write(struct nfs_pageio_descriptor *pgio,
+ 	bool no_fallback;
+ 
+ 	if (!pgio->pg_lseg) {
+-		pgio->pg_lseg =
+-			pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
+-					   req_offset(req), req->wb_bytes,
+-					   IOMODE_RW, false, nfs_io_gfp_mask());
+-		if (IS_ERR(pgio->pg_lseg)) {
+-			pgio->pg_error = PTR_ERR(pgio->pg_lseg);
+-			pgio->pg_lseg = NULL;
++		if (pnfs_pgio_update_layout(pgio, req, req->wb_bytes,
++					    IOMODE_RW, false))
+ 			goto out;
+-		}
+ 	}
+ 	if (pgio->pg_lseg)
+ 		return FF_LAYOUT_MIRROR_COUNT(pgio->pg_lseg);
 diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index d2ff78acbed9..58ba779a8711 100644
+index 58ba779a8711..3c01acca147a 100644
 --- a/fs/nfs/pnfs.c
 +++ b/fs/nfs/pnfs.c
-@@ -595,19 +595,65 @@ pnfs_init_lseg(struct pnfs_layout_hdr *lo, struct pnfs_layout_segment *lseg,
- 	INIT_LIST_HEAD(&lseg->pls_lc_list);
- 	INIT_LIST_HEAD(&lseg->pls_commits);
- 	refcount_set(&lseg->pls_refcount, 1);
-+	refcount_set(&lseg->pls_hold, 1);
- 	set_bit(NFS_LSEG_VALID, &lseg->pls_flags);
- 	lseg->pls_layout = lo;
- 	lseg->pls_range = *range;
- 	lseg->pls_seq = be32_to_cpu(stateid->seqid);
+@@ -655,6 +655,45 @@ void pnfs_lseg_release(struct pnfs_layout_segment *lseg)
+ }
+ EXPORT_SYMBOL_GPL(pnfs_lseg_release);
+ 
++/**
++ * pnfs_lseg_ref_to_hold - trade a reference on a layout segment for a hold
++ * @lseg: result of pnfs_update_layout()
++ *
++ * Return: @lseg, to be released with pnfs_lseg_release() unless it is NULL
++ * or an error.
++ */
++struct pnfs_layout_segment *
++pnfs_lseg_ref_to_hold(struct pnfs_layout_segment *lseg)
++{
++	if (!IS_ERR_OR_NULL(lseg)) {
++		pnfs_lseg_hold(lseg);
++		pnfs_put_lseg(lseg);
++	}
++	return lseg;
++}
++EXPORT_SYMBOL_GPL(pnfs_lseg_ref_to_hold);
++
++/*
++ * Take a reference on a held segment to do I/O with, unless the segment
++ * has been invalidated.  mark_lseg_invalid() runs under the i_lock, so a
++ * recall either finds this reference or keeps it from being taken.
++ */
++static struct pnfs_layout_segment *
++pnfs_lseg_get_io(struct pnfs_layout_segment *lseg)
++{
++	struct pnfs_layout_segment *ret = NULL;
++	struct inode *inode;
++
++	if (!lseg)
++		return NULL;
++	inode = lseg->pls_layout->plh_inode;
++	spin_lock(&inode->i_lock);
++	if (pnfs_is_valid_lseg(lseg))
++		ret = pnfs_get_lseg(lseg);
++	spin_unlock(&inode->i_lock);
++	return ret;
++}
++
+ static void
+ pnfs_layout_remove_lseg(struct pnfs_layout_hdr *lo,
+ 		struct pnfs_layout_segment *lseg)
+@@ -3320,11 +3359,33 @@ pnfs_generic_pg_check_layout(struct nfs_pageio_descriptor *pgio,
+ 	    (test_bit(NFS_LSEG_VALID, &pgio->pg_lseg->pls_flags) &&
+ 	    pnfs_lseg_request_intersecting(pgio->pg_lseg, req)))
+ 		return;
+-	pnfs_put_lseg(pgio->pg_lseg);
++	pnfs_lseg_release(pgio->pg_lseg);
+ 	pgio->pg_lseg = NULL;
+ }
+ EXPORT_SYMBOL_GPL(pnfs_generic_pg_check_layout);
+ 
++/*
++ * The descriptor holds the segment it gets.  Returns zero, with pg_lseg NULL
++ * if there is no segment to use, or the error it set pg_error to.
++ */
++int pnfs_pgio_update_layout(struct nfs_pageio_descriptor *pgio,
++			    struct nfs_page *req, u64 count,
++			    enum pnfs_iomode iomode, bool strict_iomode)
++{
++	struct pnfs_layout_segment *lseg;
++
++	lseg = pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
++				  req_offset(req), count, iomode,
++				  strict_iomode, nfs_io_gfp_mask());
++	if (IS_ERR(lseg)) {
++		pgio->pg_error = PTR_ERR(lseg);
++		return pgio->pg_error;
++	}
++	pgio->pg_lseg = pnfs_lseg_ref_to_hold(lseg);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(pnfs_pgio_update_layout);
++
+ void
+ pnfs_generic_pg_init_read(struct nfs_pageio_descriptor *pgio, struct nfs_page *req)
+ {
+@@ -3338,16 +3399,9 @@ pnfs_generic_pg_init_read(struct nfs_pageio_descriptor *pgio, struct nfs_page *r
+ 			rd_size = nfs_dreq_bytes_left(pgio->pg_dreq,
+ 						      req_offset(req));
+ 
+-		pgio->pg_lseg =
+-			pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
+-					   req_offset(req), rd_size,
+-					   IOMODE_READ, false,
+-					   nfs_io_gfp_mask());
+-		if (IS_ERR(pgio->pg_lseg)) {
+-			pgio->pg_error = PTR_ERR(pgio->pg_lseg);
+-			pgio->pg_lseg = NULL;
++		if (pnfs_pgio_update_layout(pgio, req, rd_size, IOMODE_READ,
++					    false))
+ 			return;
+-		}
+ 	}
+ 	/* If no lseg, fall back to read through mds */
+ 	if (pgio->pg_lseg == NULL)
+@@ -3361,17 +3415,9 @@ pnfs_generic_pg_init_write(struct nfs_pageio_descriptor *pgio,
+ 			   struct nfs_page *req, u64 wb_size)
+ {
+ 	pnfs_generic_pg_check_layout(pgio, req);
+-	if (pgio->pg_lseg == NULL) {
+-		pgio->pg_lseg =
+-			pnfs_update_layout(pgio->pg_inode, nfs_req_openctx(req),
+-					   req_offset(req), wb_size, IOMODE_RW,
+-					   false, nfs_io_gfp_mask());
+-		if (IS_ERR(pgio->pg_lseg)) {
+-			pgio->pg_error = PTR_ERR(pgio->pg_lseg);
+-			pgio->pg_lseg = NULL;
+-			return;
+-		}
+-	}
++	if (!pgio->pg_lseg &&
++	    pnfs_pgio_update_layout(pgio, req, wb_size, IOMODE_RW, false))
++		return;
+ 	/* If no lseg, fall back to write through mds */
+ 	if (pgio->pg_lseg == NULL)
+ 		nfs_pageio_reset_write_mds(pgio);
+@@ -3382,7 +3428,7 @@ void
+ pnfs_generic_pg_cleanup(struct nfs_pageio_descriptor *desc)
+ {
+ 	if (desc->pg_lseg) {
+-		pnfs_put_lseg(desc->pg_lseg);
++		pnfs_lseg_release(desc->pg_lseg);
+ 		desc->pg_lseg = NULL;
+ 	}
+ }
+@@ -3535,6 +3581,26 @@ pnfs_do_write(struct nfs_pageio_descriptor *desc,
+ 	}
  }
  
 +/*
-+ * pls_refcount keeps a segment on its layout, where a recall or a return
-+ * has to wait for it.  pls_hold only keeps the memory: the pls_refcount
-+ * references share one hold between them.
++ * The segment was invalidated after pg_init.  Coalescing again sends the
++ * requests in this pass, but it runs pg_init, which replaces the segment for
++ * every mirror, and an O_DIRECT request that pg_init refuses isn't sent again.
 + */
- static void pnfs_free_lseg(struct pnfs_layout_segment *lseg)
++static bool pnfs_pgio_recoalesce_write(struct nfs_pageio_descriptor *desc)
++{
++	if (!desc->pg_lseg || desc->pg_mirror_count != 1 || desc->pg_dreq)
++		return false;
++	nfs_pgio_current_mirror(desc)->pg_recoalesce = 1;
++	return true;
++}
++
++static void pnfs_write_reschedule(struct nfs_pgio_header *hdr)
++{
++	if (!test_and_set_bit(NFS_IOHDR_REDO, &hdr->flags))
++		hdr->completion_ops->reschedule_io(hdr);
++	hdr->completion_ops->completion(hdr);
++}
++
+ static void pnfs_writehdr_free(struct nfs_pgio_header *hdr)
  {
--	if (lseg != NULL) {
--		struct inode *inode = lseg->pls_layout->plh_inode;
--		NFS_SERVER(inode)->pnfs_curr_ld->free_lseg(lseg);
-+	struct inode *inode;
-+
-+	if (!lseg || !refcount_dec_and_test(&lseg->pls_hold))
-+		return;
-+	inode = lseg->pls_layout->plh_inode;
-+	NFS_SERVER(inode)->pnfs_curr_ld->free_lseg(lseg);
-+}
-+
-+/**
-+ * pnfs_lseg_hold - keep a layout segment allocated without keeping it in use
-+ * @lseg: segment the caller has a reference to or holds
-+ *
-+ * A held segment and its layout header stay allocated, but the hold doesn't
-+ * delay a recall or a return of the layout.
-+ *
-+ * Return: @lseg
-+ */
-+struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg)
-+{
-+	if (lseg) {
-+		refcount_inc(&lseg->pls_hold);
-+		pnfs_get_layout_hdr(lseg->pls_layout);
- 	}
-+	return lseg;
-+}
-+EXPORT_SYMBOL_GPL(pnfs_lseg_hold);
-+
-+/**
-+ * pnfs_lseg_release - release a hold on a layout segment
-+ * @lseg: held segment, or NULL
-+ *
-+ * Frees the segment if this was the last hold and it has no references.
-+ * Takes the inode's i_lock, and can send a LAYOUTRETURN asynchronously.
-+ */
-+void pnfs_lseg_release(struct pnfs_layout_segment *lseg)
-+{
-+	struct pnfs_layout_hdr *lo;
-+
-+	if (!lseg)
-+		return;
-+	lo = lseg->pls_layout;
-+	pnfs_free_lseg(lseg);
-+	pnfs_put_layout_hdr(lo);
- }
-+EXPORT_SYMBOL_GPL(pnfs_lseg_release);
+ 	pnfs_put_ds_dev(hdr->ds_dev);
+@@ -3545,22 +3611,30 @@ static void pnfs_writehdr_free(struct nfs_pgio_header *hdr)
+ int
+ pnfs_generic_pg_writepages(struct nfs_pageio_descriptor *desc)
+ {
++	struct pnfs_layout_segment *lseg;
+ 	struct nfs_pgio_header *hdr;
+ 	int ret;
  
- static void
- pnfs_layout_remove_lseg(struct pnfs_layout_hdr *lo,
++	lseg = pnfs_lseg_get_io(desc->pg_lseg);
++	if (!lseg && pnfs_pgio_recoalesce_write(desc))
++		return 0;
+ 	hdr = nfs_pgio_header_alloc(desc->pg_rw_ops);
+ 	if (!hdr) {
++		pnfs_put_lseg(lseg);
+ 		desc->pg_error = -ENOMEM;
+ 		return desc->pg_error;
+ 	}
+ 	nfs_pgheader_init(desc, hdr, pnfs_writehdr_free);
+ 
+-	hdr->lseg = pnfs_get_lseg(desc->pg_lseg);
++	hdr->lseg = lseg;
+ 	ret = nfs_generic_pgio(desc, hdr);
+-	if (!ret)
++	if (ret)
++		return ret;
++	if (hdr->lseg)
+ 		pnfs_do_write(desc, hdr, desc->pg_ioflags);
+-
+-	return ret;
++	else
++		pnfs_write_reschedule(hdr);
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(pnfs_generic_pg_writepages);
+ 
+@@ -3691,16 +3765,27 @@ static void pnfs_readhdr_free(struct nfs_pgio_header *hdr)
+ int
+ pnfs_generic_pg_readpages(struct nfs_pageio_descriptor *desc)
+ {
++	struct pnfs_layout_segment *lseg;
+ 	struct nfs_pgio_header *hdr;
+ 	int ret;
+ 
++	if (WARN_ON_ONCE(!desc->pg_lseg)) {
++		desc->pg_error = -EIO;
++		return desc->pg_error;
++	}
++	lseg = pnfs_lseg_get_io(desc->pg_lseg);
++	if (!lseg) {
++		nfs_pgio_current_mirror(desc)->pg_recoalesce = 1;
++		return 0;
++	}
+ 	hdr = nfs_pgio_header_alloc(desc->pg_rw_ops);
+ 	if (!hdr) {
++		pnfs_put_lseg(lseg);
+ 		desc->pg_error = -ENOMEM;
+ 		return desc->pg_error;
+ 	}
+ 	nfs_pgheader_init(desc, hdr, pnfs_readhdr_free);
+-	hdr->lseg = pnfs_get_lseg(desc->pg_lseg);
++	hdr->lseg = lseg;
+ 	ret = nfs_generic_pgio(desc, hdr);
+ 	if (!ret)
+ 		pnfs_do_read(desc, hdr);
 diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
-index bbe56b682dc0..2b8e77f0437b 100644
+index 2b8e77f0437b..e05f37bdb916 100644
 --- a/fs/nfs/pnfs.h
 +++ b/fs/nfs/pnfs.h
-@@ -77,6 +77,7 @@ struct pnfs_layout_segment {
- 	struct list_head pls_commits;
- 	struct pnfs_layout_range pls_range;
- 	refcount_t pls_refcount;
-+	refcount_t pls_hold;
- 	u32 pls_seq;
- 	unsigned long pls_flags;
- 	struct pnfs_layout_hdr *pls_layout;
-@@ -286,6 +287,8 @@ extern int nfs4_proc_layoutreturn(struct nfs4_layoutreturn *lrp,
- /* pnfs.c */
- void pnfs_get_layout_hdr(struct pnfs_layout_hdr *lo);
+@@ -289,6 +289,11 @@ void pnfs_get_layout_hdr(struct pnfs_layout_hdr *lo);
  void pnfs_put_lseg(struct pnfs_layout_segment *lseg);
-+struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg);
-+void pnfs_lseg_release(struct pnfs_layout_segment *lseg);
+ struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg);
+ void pnfs_lseg_release(struct pnfs_layout_segment *lseg);
++struct pnfs_layout_segment *
++pnfs_lseg_ref_to_hold(struct pnfs_layout_segment *lseg);
++int pnfs_pgio_update_layout(struct nfs_pageio_descriptor *pgio,
++			    struct nfs_page *req, u64 count,
++			    enum pnfs_iomode iomode, bool strict_iomode);
  
  void set_pnfs_layoutdriver(struct nfs_server *, const struct nfs_fh *, struct nfs_fsinfo *);
  void unset_pnfs_layoutdriver(struct nfs_server *);
