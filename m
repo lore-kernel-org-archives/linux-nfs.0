@@ -1,48 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310958;
-	b=rug+AQPEfFH+EYwqE0Xy3T7vvuVn0UPXLrkfHN4v8tIxkyxbC+W63idK2khESy91MOPd
-	 Co+ggXld3G19oisMhRJqVAE05i8vBGB63terSeU60gHvoQFJfCjShsiZ9OLICdYvmV2mu
-	 CCtmOtluM03JKTLsEXpBw7Oqbas8w5ufdTCOQf5pLvKKY9QDLjJ0GuPPHOcQ/pquiVbpq
-	 T6Aj0ZU5Vw6uSbyDYPNhv8yLmmopwNRz2UmTiXaCV+GmGsqEepkl/c0ZLOpicamctqvVP
-	 ZNbKXwQINhZ1d4wk2SaLbUjCVJ0k89yBsLeqk2S09IwzwfHTNyZx0Xn94B+DIUDsqdQ==
+	t=1796311003;
+	b=ZQNAy3jRlsGZQvznDDaRRFBDVyGpqfGjarVt/gUtQi81a9Uo9CEi3o5PskQCGEqL4tC3
+	 HcMXQfVAzmxOAi7oKs9s75C6s9qWCFwypwXH1sRiO2U5XWOZ21PFlgEGic46ZJ6f07zqu
+	 DOnS0OLPfRS4W1d3MKNehpX29OXKEnstSSqgPC3rNZNvRq5TSWPyTDdtYq54DYfSNFJOA
+	 odV4tb08E8VpulZwrgoDNrd+LDMex5beaTPM0ICd6fLUGw8GT2qtfXhxtIVp6iKEwVMdQ
+	 KIgPZYXRAjLj75PE0HYGPDc6/pY4wIrrvDjVn52nlUYbSLsQ//JDM9DW37qsymNzmPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310958;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NdIw1z631bjOhuHlUjE6CJoZB7EZWpEg/PO5bgb0y1U=;
-	b=UQkCaPj8sP72PctBdbmgYAQfxUPUgqMFqtC8qYHU1uWLTce6/YSV4/KeVRpYd+0ETQXP
-	 IKkblHahOwYSd3pqaCqisvos12fuIwkcf3cBMqb09Vw06FxVlxRYxPBFb3sXZwhP9gw44
-	 eXUeT5jggjJjEaNshOfsizvAE11kaAXzZ6yf4j5uEmzy5rqjfU/XmMgxQPlq32h3fMFSq
-	 5AnfrILn7K4n0TZ116piv4OJcicJhYE143FNKjir1gzScLZWSY00O/EpYi8XqUgusOA+L
-	 /CBlFdbyPATFhm8B8MDssJQScspHKEPCk3VdXZJmqjUFfT/oM1pg6enRWAji5WHpPwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311003;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DBvbDUac4WpOpzAwdzl6GKWZNSuyY9PXEyinjI3TgK0=;
+	b=JP3UxiF32X04KWIBtlZqn7NcovZhmNQoTgkNAiw1ZABbIKaulTLxEyFVht/hi4ken1D5
+	 eRTgaMczwLNBQdMxLTKnPiNZ21OjKbIlc12uIpMnLG8tY5YCmPA2Uz0AaWN0IzhdzxR4o
+	 hymAiXJp3aTtY81M7CqUPqh6d9CZ67XG3c3HyHurafCJAN7h3eWhBHasFv8NWD9Sz9zYQ
+	 1/FALGZqSjdXjOnRqbzItDqePgGUjgEbWHr7HWoCanqvSFuZODFHznRBmxUtNi6luOpq2
+	 QJqf184rz+IsxPFau6Lz87xEkCvS1aomJ41R76agIFl8WnjYcfJBZtlUggS+/yZZMZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l37vzHGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkZ3zOjS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1759606A330
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 15:15:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10188606A32F
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 15:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l37vzHGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501BD1F00924;
-	Thu,  3 Dec 2026 15:15:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkZ3zOjS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654DF1F000C1
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 15:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310958;
-	bh=NdIw1z631bjOhuHlUjE6CJoZB7EZWpEg/PO5bgb0y1U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=l37vzHGP+zQmgUVfjKLhIyi+lhhuzYznzNVy0M3O2t8GCme1gGF/Eb0oqwsXf0FRD
-	 DvCHeDBh0BEQQDjB7vgjgIQy9I3LyUAOOrBQf4jQX3PMvskuqvWdmhlc3wmi/flQKI
-	 MHh3PRY49IgWgCdLSS2Nq9eY0lvhe38Rem+QOsuJbj89DfK+i4TgQT44P8/NK2I3WB
-	 k50XoV8pYt+YcCZf5s+/aLFZ9t2atVIbogGf2yzZdNLWj926I96pZzmbdXEwDxXagw
-	 ZfvHFVPQeF+r0zvVIRrgaD/hZMAa5/3lb5T4X77R+iK4HtmVfa6xOT/CyoJnTBL1KS
-	 tkSsWNBbfX96Q==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 03 Dec 2026 10:15:45 -0500
-Subject: [PATCH 2/2] server41tests: add standalone CB_NOTIFY_LOCK tests
+	s=k20260515; t=1796311002;
+	bh=DBvbDUac4WpOpzAwdzl6GKWZNSuyY9PXEyinjI3TgK0=;
+	h=From:To:Subject:Date;
+	b=XkZ3zOjSbJDV3nouRiwqe1YsZQ5rr9U9onhTYqmSQpS9UgyaphYKZqIEFK0xyjU56
+	 pcGgmvk9Q8bkY99g/88Mlhi7oU9qXKZbGDI1nLsvqZlXUxoHVSFwaU2+x2PiR4tLXL
+	 bpXQz9lAwEYex0DgTWs3TmrkzJlm4GGwOIrliGjGpxRXzYEA7y+auNcozEynDuz6uE
+	 RNFJydxD6IQNG4evKpAodnK9eIAGkK2k8Z6FDHh1UVjK7FhbUDbCQ2cW0akgQ4UEnU
+	 Tl1dvAEX1K4IPsfd+4jA2fpXvtGx/o2OQ4zYJCvECNDW9b4+twq5NeLACZSzjrC+w+
+	 2K8Bt1yCHDJ7A==
+From: Chuck Lever <cel@kernel.org>
+To: <linux-nfs@vger.kernel.org>
+Subject: [PATCH pynfs] server41tests: Test READ and WRITE alongside machine-credential cleanup
+Date: Thu,  3 Dec 2026 10:16:41 -0500
+Message-ID: <20261203151641.406497-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -52,170 +54,288 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-cb_notify_lock-v1-2-9f18fbacc50f@kernel.org>
-References: <20261203-cb_notify_lock-v1-0-9f18fbacc50f@kernel.org>
-In-Reply-To: <20261203-cb_notify_lock-v1-0-9f18fbacc50f@kernel.org>
-To: Chuck Lever <cel@kernel.org>, Calum Mackay <calum.mackay@oracle.com>
-Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6044; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=be1oC45+tN6sYxMPCgs+WeJAzh3Lm040YK0YxRNILLU=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEYesr/yMNKsKuDKMg9e18CPYDMMfdbvgZAZRt
- sWPK0DLebSJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxGHrAAKCRAADmhBGVaC
- Fe+lEAC4Wm5ksl+zMyvlhZdrcrSRK9wDs8V8eSwO7pNX0KEEFldvTlnfI0UrLCwtIPbyKxPoxQM
- TWvqrC901edoW1bn+a3XrJIVV6OF5sUUYV1fRW56ot2sU+hfnWO0pQ4Orc8PwShxwa7pXN+uGXN
- MoTC5Vp/ZATC49FF5ADR9x+QtBOggTJUulCUQZrgfXp82ln3tAfDPIXBeS+42tQreGvn/9Y9sv9
- xglb5zdyxAX7LRICfbl3374jCn2qZg7dblu1C8f9r9klUhNJchS5sb2O9Sx8z5euXnPMJi3pK2N
- /Jd1ghfiXWNhzFA2fjUSbOJZEtYBNhHBq+4iDU14V8R6PsyHKIeC7UXyH1sZL6RIZ0oYnOWaoBJ
- tixMn2LX8gs51H9S3PZiM+/20y2ni+eBqlVNZ02ZO4V9IamlfrQ1VLDtXWcYUHPs1VuiqFdnmPk
- DoQjPXJZgdEs0/cQDaB77VjeX6N7fIbHJH0pjUFDBY3ODoQS/0XfS17XIQ8Daz1u1LZhWGr8tf0
- ml+Ynh8qM4qCo1XqyPZpP4ziRQ3tb3gpNJOAza2Q3h1lHvP4Tr1Xf2HBPnI5+NRyoHYbfaDC8Ah
- QH3f876aN5f9advgobjEvNmM5ngNVwEUulwYcsHRqbMXiRdm8mzYfAEXiG2MduHaAuGOnEd4FFg
- vi4V+yu1+BNDV0w==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Transfer-Encoding: 8bit
 
-CALLBACK1 is the only test that expects a CB_NOTIFY_LOCK, and it
-reaches that check only after idling for two lease periods and
-expiring a client through the serverhelper. Without a serverhelper,
-CALLBACK1 fails at the expiry check first, so an unattended run cannot
-catch a server that never sends the callback. NFSD in Linux v6.7
-through v6.12 is such a server: on filesystems without their own
-->lock, NFSD clears FL_SLEEP from every blocking LOCK.
+RFC 8881 Section 18.35.3 lets a client ID that uses SP4_MACH_CRED send
+only the operations in spo_must_allow with the machine credential. A
+server that looks only for one spo_must_allow operation in a COMPOUND
+lets a READ or WRITE in the same COMPOUND bypass the export's sec=
+list. No test covers that case.
 
-Add CALLBACK2, which checks that a WRITEW_LT denied by another
-client's lock gets a CB_NOTIFY_LOCK after the holder's LOCKU, and
-CALLBACK3, which checks that a denied WRITE_LT does not. CALLBACK3
-catches the NFSD bug fixed by kernel commit 246a90a5109b ("nfsd: fix
-FL_SLEEP being set unconditionally for all LOCK types"). Both tests
-report UNSUPPORTED when OPEN does not set OPEN4_RESULT_MAY_NOTIFY_LOCK.
+Add MACHCRED1 through MACHCRED8. Each opens a file with krb5p on an
+export that permits only krb5p. With the krb5i machine credential, each
+then sends PUTFH, a READ or WRITE, and a CLOSE, OPEN_DOWNGRADE, LOCKU,
+or DELEGRETURN, and expects NFS4ERR_WRONGSEC. PUTFH followed by the
+spo_must_allow operation alone has to succeed. MACHCRED7 and MACHCRED8
+report UNSUPPORTED when the server does not grant a delegation. Add a --krb5pdir
+option to name the directory. The tests report UNSUPPORTED without
+--krb5pdir or --security=krb5i.
 
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- nfs4.1/server41tests/st_callback.py | 110 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+ nfs4.1/server41tests/__init__.py     |   1 +
+ nfs4.1/server41tests/st_mach_cred.py | 210 +++++++++++++++++++++++++++
+ nfs4.1/testserver.py                 |  11 ++
+ 3 files changed, 222 insertions(+)
+ create mode 100644 nfs4.1/server41tests/st_mach_cred.py
 
-diff --git a/nfs4.1/server41tests/st_callback.py b/nfs4.1/server41tests/st_callback.py
-index cdfc74a5775b..32d496a5efd3 100644
---- a/nfs4.1/server41tests/st_callback.py
-+++ b/nfs4.1/server41tests/st_callback.py
-@@ -133,3 +133,113 @@ def testCbNotifyLockExpiredClient(t, env):
+diff --git a/nfs4.1/server41tests/__init__.py b/nfs4.1/server41tests/__init__.py
+index c654212c617e..9141c1ea1933 100644
+--- a/nfs4.1/server41tests/__init__.py
++++ b/nfs4.1/server41tests/__init__.py
+@@ -7,6 +7,7 @@ __all__ = ["st_exchange_id.py", # draft 21
+            "st_reclaim_complete.py",
+            "st_secinfo_no_name.py",
+            "st_secinfo.py",
++           "st_mach_cred.py",
+            "st_sequence.py",
+            "st_trunking.py",
+            "st_open.py",
+diff --git a/nfs4.1/server41tests/st_mach_cred.py b/nfs4.1/server41tests/st_mach_cred.py
+new file mode 100644
+index 000000000000..6b97b79f7275
+--- /dev/null
++++ b/nfs4.1/server41tests/st_mach_cred.py
+@@ -0,0 +1,210 @@
++from xdrdef.nfs4_const import *
++from xdrdef.nfs4_type import state_protect4_a, state_protect_ops4
++from xdrdef.nfs4_type import locker4, lock_owner4, open_to_lock_owner4
++from .environment import check, open_create_file_op, use_obj
++from rpc.security import AuthGss
++from rpc.gss_const import rpc_gss_svc_integrity, rpc_gss_svc_privacy
++import rpc.rpc as rpc
++import nfs_ops
++op = nfs_ops.NFS4ops()
++
++def _privacy_cred(env):
++    """Return a krb5p credential for the principal behind env.cred1"""
++    c1 = env.c1
++    call = c1.make_call_function(c1.c1, 0, c1.default_prog, c1.default_vers)
++    cred = AuthGss().init_cred(call, target="nfs@%s" % env.opts.server)
++    cred.service = rpc_gss_svc_privacy
++    return cred
++
++def _mach_cred_session(t, env, allow):
++    """Create a session whose client ID uses SP4_MACH_CRED
++
++    The machine credential is env.cred1, so the test has to run
++    with --security=krb5i.
++    """
++    if env.opts.krb5pdir is None:
++        t.fail_support("Needs --krb5pdir")
++    if env.opts.flavor != rpc.RPCSEC_GSS or \
++       env.opts.service != rpc_gss_svc_integrity:
++        t.fail_support("Needs --security=krb5i")
++
++    protect = state_protect4_a(SP4_MACH_CRED,
++                               spa_mach_ops=state_protect_ops4(0, allow))
++    c = env.c1.new_client(env.testname(t), protect=protect)
++    if c.protect.type != SP4_MACH_CRED:
++        t.fail_support("Server does not support SP4_MACH_CRED")
++    sess = c.create_session()
++    sess.compound([op.reclaim_complete(FALSE)])
++    return sess
++
++def _close(stateid):
++    return op.close(0, stateid)
++
++def _open_downgrade(stateid):
++    return op.open_downgrade(stateid, 0, OPEN4_SHARE_ACCESS_READ,
++                             OPEN4_SHARE_DENY_NONE)
++
++def _locku(stateid):
++    return op.locku(WRITE_LT, 0, stateid, 0, NFS4_UINT64_MAX)
++
++def _delegreturn(stateid):
++    return op.delegreturn(stateid)
++
++def _got_deleg(deleg):
++    return deleg.delegation_type not in (OPEN_DELEGATE_NONE,
++                                         OPEN_DELEGATE_NONE_EXT)
++
++def _io_with_mach_op(t, env, io_op, io_name, mach_op=_close, mach_name="CLOSE"):
++    """Send PUTFH, io_op(stateid), mach_op(stateid) with the machine
++    credential
++
++    The client ID uses SP4_MACH_CRED with CLOSE, OPEN_DOWNGRADE, LOCKU,
++    and DELEGRETURN in spo_must_allow. The file is on an export that
++    permits only krb5p, and the machine credential is krb5i. RFC 8881
++    Section 18.35.3 lets the machine credential send those operations
++    but not READ or WRITE, so PUTFH has to return
++    NFS4ERR_WRONGSEC. PUTFH, mach_op(stateid) alone has to succeed.
++    For LOCKU, a LOCK sent with krb5p supplies the lock stateid. For
++    DELEGRETURN, the krb5p OPEN asks for a delegation.
++    """
++    sess = _mach_cred_session(t, env,
++                              (1 << OP_CLOSE) | (1 << OP_OPEN_DOWNGRADE) |
++                              (1 << OP_LOCKU) | (1 << OP_DELEGRETURN))
++    cred_p = _privacy_cred(env)
++
++    name = env.testname(t)
++    owner = b"owner_%s" % name
++    path = env.opts.krb5pdir + [name]
++    access = OPEN4_SHARE_ACCESS_BOTH
++    if mach_op is _delegreturn:
++        access |= OPEN4_SHARE_ACCESS_WANT_ANY_DELEG
++    ops = open_create_file_op(sess, owner, path, access=access,
++                              open_create=OPEN4_CREATE)
++    res = sess.compound(ops, credinfo=cred_p)
++    check(res, msg="OPEN of a file in --krb5pdir with krb5p")
++    fh = res.resarray[-1].object
++    stateid = res.resarray[-2].stateid
++
++    mach_stateid = stateid
++    if mach_op is _delegreturn:
++        deleg = res.resarray[-2].delegation
++        if not _got_deleg(deleg):
++            # The server may not have probed the callback channel yet.
++            ops = open_create_file_op(sess, owner, path, access=access)
++            res = sess.compound(ops, credinfo=cred_p)
++            check(res, msg="Second OPEN of the test file with krb5p")
++            stateid = res.resarray[-2].stateid
++            deleg = res.resarray[-2].delegation
++        if deleg.delegation_type == OPEN_DELEGATE_WRITE:
++            mach_stateid = deleg.write.stateid
++        elif deleg.delegation_type == OPEN_DELEGATE_READ:
++            mach_stateid = deleg.read.stateid
++        else:
++            t.fail_support("Server did not grant a delegation")
++    elif mach_op is _locku:
++        locker = locker4(open_owner=open_to_lock_owner4(0, stateid, 0,
++                                        lock_owner4(0, b"lock_%s" % name)),
++                         new_lock_owner=True)
++        res = sess.compound([op.putfh(fh),
++                             op.lock(WRITE_LT, False, 0, NFS4_UINT64_MAX,
++                                     locker)],
++                            credinfo=cred_p)
++        check(res, msg="LOCK of the test file with krb5p")
++        mach_stateid = res.resarray[-1].lock_stateid
++
++    res = sess.compound([op.putfh(fh), io_op(stateid), mach_op(mach_stateid)])
++    check(res, NFS4ERR_WRONGSEC,
++          msg="PUTFH, %s, %s with the krb5i machine credential" %
++          (io_name, mach_name))
++
++    res = sess.compound([op.putfh(fh), mach_op(mach_stateid)])
++    check(res, msg="PUTFH, %s with the krb5i machine credential" % mach_name)
++
++    if mach_op is not _close:
++        if mach_op is _open_downgrade:
++            stateid = res.resarray[-1].open_stateid
++        res = sess.compound([op.putfh(fh), _close(stateid)])
++        check(res, msg="PUTFH, CLOSE with the krb5i machine credential")
++
++    res = sess.compound(use_obj(env.opts.krb5pdir) + [op.remove(name)],
++                        credinfo=cred_p)
++    check(res, msg="REMOVE of the test file with krb5p")
++
++def testWriteClose(t, env):
++    """A spo_must_allow CLOSE does not exempt a WRITE in its COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED1
++    """
++    _io_with_mach_op(t, env,
++              lambda stateid: op.write(stateid, 0, FILE_SYNC4, b"machcred"),
++              "WRITE")
++
++def testReadClose(t, env):
++    """A spo_must_allow CLOSE does not exempt a READ in its COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED2
++    """
++    _io_with_mach_op(t, env, lambda stateid: op.read(stateid, 0, 4096), "READ")
++
++def testWriteOpenDowngrade(t, env):
++    """A spo_must_allow OPEN_DOWNGRADE does not exempt a WRITE in its
++    COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED3
++    """
++    _io_with_mach_op(t, env,
++              lambda stateid: op.write(stateid, 0, FILE_SYNC4, b"machcred"),
++              "WRITE", _open_downgrade, "OPEN_DOWNGRADE")
++
++def testReadOpenDowngrade(t, env):
++    """A spo_must_allow OPEN_DOWNGRADE does not exempt a READ in its
++    COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED4
++    """
++    _io_with_mach_op(t, env, lambda stateid: op.read(stateid, 0, 4096),
++                     "READ", _open_downgrade, "OPEN_DOWNGRADE")
++
++def testWriteLocku(t, env):
++    """A spo_must_allow LOCKU does not exempt a WRITE in its COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED5
++    """
++    _io_with_mach_op(t, env,
++              lambda stateid: op.write(stateid, 0, FILE_SYNC4, b"machcred"),
++              "WRITE", _locku, "LOCKU")
++
++def testReadLocku(t, env):
++    """A spo_must_allow LOCKU does not exempt a READ in its COMPOUND
++
++    FLAGS: all
++    CODE: MACHCRED6
++    """
++    _io_with_mach_op(t, env, lambda stateid: op.read(stateid, 0, 4096),
++                     "READ", _locku, "LOCKU")
++
++def testWriteDelegreturn(t, env):
++    """A spo_must_allow DELEGRETURN does not exempt a WRITE in its
++    COMPOUND
++
++    FLAGS: deleg all
++    CODE: MACHCRED7
++    """
++    _io_with_mach_op(t, env,
++              lambda stateid: op.write(stateid, 0, FILE_SYNC4, b"machcred"),
++              "WRITE", _delegreturn, "DELEGRETURN")
++
++def testReadDelegreturn(t, env):
++    """A spo_must_allow DELEGRETURN does not exempt a READ in its
++    COMPOUND
++
++    FLAGS: deleg all
++    CODE: MACHCRED8
++    """
++    _io_with_mach_op(t, env, lambda stateid: op.read(stateid, 0, 4096),
++                     "READ", _delegreturn, "DELEGRETURN")
+diff --git a/nfs4.1/testserver.py b/nfs4.1/testserver.py
+index f38279b36cba..a769fe360547 100755
+--- a/nfs4.1/testserver.py
++++ b/nfs4.1/testserver.py
+@@ -151,6 +151,9 @@ def scan_options(p):
+                  help="Use SERVER:/DIRPATH for ROFS tests")
+     g.add_option("--usefh", default=None, metavar="FH",
+                  help="Use FH for certain specialized tests")
++    g.add_option("--krb5pdir", default=None, metavar="DIRPATH",
++                 help="Use SERVER:/DIRPATH, on an export that permits "
++                 "only sec=krb5p, for the SP4_MACH_CRED tests")
+     p.add_option_group(g)
  
-     res = close_file(sess2, fh2, stateid=stateid2)
-     check(res)
+     g = OptionGroup(p, "Inter-server copy options",
+@@ -296,6 +299,14 @@ def main():
+                     p.error(e)
+             setattr(opt, attr, [comp for comp in path if comp])
+ 
++    # --krb5pdir has no default, so the tests that need it can skip
++    if opt.krb5pdir is not None:
++        try:
++            path = nfs4lib.path_components(os.fsencode(opt.krb5pdir))
++        except Exception as e:
++            p.error(e)
++        opt.krb5pdir = [comp for comp in path if comp]
 +
-+# How long to wait for a CB_NOTIFY_LOCK after the conflicting lock
-+# is released.
-+NOTIFY_LOCK_WAIT = 10
-+
-+def _new_owner_lock_op(open_stateid, owner, locktype):
-+    """LOCK of the whole file by a new lock owner"""
-+    open_to_lock_owner = open_to_lock_owner4(0, open_stateid, 0,
-+                                             lock_owner4(0, owner))
-+    locker = locker4(open_owner=open_to_lock_owner, new_lock_owner=True)
-+    return op.lock(locktype, False, 0, NFS4_UINT64_MAX, locker)
-+
-+def _notify_lock_conflict(t, env, locktype):
-+    """Set up a lock conflict between two clients
-+
-+    The first client holds a WRITE_LT on the whole file. The second
-+    client then requests a lock of type locktype on the whole file,
-+    and gets NFS4ERR_DENIED. Any CB_NOTIFY_LOCK the second client
-+    receives is recorded in the returned "notifies" list.
-+    """
-+    notifies = []
-+    notified = threading.Event()
-+    def pre_hook(arg, env):
-+        notifies.append(arg)
-+        notified.set()
-+
-+    sess1 = env.c1.new_client_session(b"%s_1" % env.testname(t))
-+    res = create_file(sess1, env.testname(t))
-+    check(res)
-+    fh1 = res.resarray[-1].object
-+    open_stateid1 = res.resarray[-2].stateid
-+    res = sess1.compound([op.putfh(fh1),
-+                          _new_owner_lock_op(open_stateid1, b"lock1",
-+                                             WRITE_LT)])
-+    check(res, msg="WRITE_LT by the first client")
-+    lock_stateid1 = res.resarray[-1].lock_stateid
-+
-+    sess2 = env.c1.new_client_session(b"%s_2" % env.testname(t))
-+    sess2.client.cb_pre_hook(OP_CB_NOTIFY_LOCK, pre_hook)
-+    res = open_file(sess2, env.testname(t), access=OPEN4_SHARE_ACCESS_BOTH)
-+    check(res)
-+    fh2 = res.resarray[-1].object
-+    open_stateid2 = res.resarray[-2].stateid
-+    if not res.resarray[-2].rflags & OPEN4_RESULT_MAY_NOTIFY_LOCK:
-+        t.fail_support("Server did not set OPEN4_RESULT_MAY_NOTIFY_LOCK")
-+
-+    lock_op2 = _new_owner_lock_op(open_stateid2, b"lock2", locktype)
-+    res = sess2.compound([op.putfh(fh2), lock_op2])
-+    check(res, NFS4ERR_DENIED,
-+          "%s while another client holds a WRITE_LT" % nfs_lock_type4[locktype])
-+
-+    return {"sess1": sess1, "fh1": fh1, "open_stateid1": open_stateid1,
-+            "lock_stateid1": lock_stateid1,
-+            "sess2": sess2, "fh2": fh2, "open_stateid2": open_stateid2,
-+            "lock_op2": lock_op2,
-+            "notifies": notifies, "notified": notified}
-+
-+def _notify_lock_release(s):
-+    """Release the first client's lock and close its file"""
-+    res = s["sess1"].compound([op.putfh(s["fh1"]),
-+                               op.locku(WRITE_LT, 0, s["lock_stateid1"],
-+                                        0, NFS4_UINT64_MAX)])
-+    check(res, msg="LOCKU by the first client")
-+    res = close_file(s["sess1"], s["fh1"], stateid=s["open_stateid1"])
-+    check(res)
-+
-+def testCbNotifyLockBlocking(t, env):
-+    """A blocking LOCK denied by another client's lock gets a
-+    CB_NOTIFY_LOCK when that lock is released
-+
-+    FLAGS: callback all
-+    CODE: CALLBACK2
-+    """
-+    s = _notify_lock_conflict(t, env, WRITEW_LT)
-+    _notify_lock_release(s)
-+
-+    s["notified"].wait(NOTIFY_LOCK_WAIT)
-+    if not s["notifies"]:
-+        fail("Did not receive CB_NOTIFY_LOCK within %d seconds of LOCKU"
-+             % NOTIFY_LOCK_WAIT)
-+    arg = s["notifies"][0]
-+    if arg.cnla_fh != s["fh2"]:
-+        fail("CB_NOTIFY_LOCK has the wrong filehandle")
-+    if arg.cnla_lock_owner.owner != b"lock2":
-+        fail("CB_NOTIFY_LOCK has lock owner %r, expected %r" %
-+             (arg.cnla_lock_owner.owner, b"lock2"))
-+
-+    res = s["sess2"].compound([op.putfh(s["fh2"]), s["lock_op2"]])
-+    check(res, msg="WRITEW_LT retried after CB_NOTIFY_LOCK")
-+    res = close_file(s["sess2"], s["fh2"], stateid=s["open_stateid2"])
-+    check(res)
-+
-+def testCbNotifyLockNonBlocking(t, env):
-+    """A non-blocking LOCK denied by another client's lock does not get
-+    a CB_NOTIFY_LOCK when that lock is released
-+
-+    FLAGS: callback all
-+    CODE: CALLBACK3
-+    """
-+    s = _notify_lock_conflict(t, env, WRITE_LT)
-+    _notify_lock_release(s)
-+
-+    s["notified"].wait(NOTIFY_LOCK_WAIT)
-+    if s["notifies"]:
-+        fail("Received CB_NOTIFY_LOCK for a non-blocking LOCK")
-+
-+    res = s["sess2"].compound([op.putfh(s["fh2"]), s["lock_op2"]])
-+    check(res, msg="WRITE_LT retried after the conflicting lock was released")
-+    res = close_file(s["sess2"], s["fh2"], stateid=s["open_stateid2"])
-+    check(res)
-
+     # Check that --security option is valid
+     # FIXME STUB
+     tempd = {'none' : (rpc.AUTH_NONE, 0),
 -- 
-2.56.1
+2.56.0
 
