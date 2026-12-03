@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306235;
-	b=MZHP3d2C/vDYe6Wue2ZA05h4UvliyAcKyX4vR6gYCCEF3D6HBJveT/QGF/8DvrAFo7DX
-	 9IaLCbKT9/GDgvDySJ9njXDuPSjopPlWF8oNyIBQC+OwVJT9nM/H/Qmem8nTiUVjBunit
-	 yzyceyMdnyVBDhzWq2K5TaPoKe5khAAkiHaWW+y3vBvycCb0MyOgAKhU2RGlNrWTrhEsW
-	 5TvOUm8ryi02jecif3g3O7e3EcaDZJZytC7U+hlu3Wvp2f3eW7I5vYbl+c7R3sZQl6mGU
-	 Mtry8K9gaDteI3D53nUsHgJzm8FOm1lv0ZC8Gs5lwBUzx08KKttYAdqhElvXTGWQaYA==
+	t=1796306236;
+	b=4UwL6GxoDOT5c/D5MxtCN61C7sqR8w8Te7emPtwaTSnFXwKz84bw1NJWid3DdEw/m7FX
+	 +jAGYmQ9TfDAXYCMotyAvkwuyZkadnabHM09KYDNM7reXzUHTvCRLxcdC698s8YqT+fmn
+	 AtBJyvSKn6eIkBZRP5iDK7+YZp3aYYlkn5tiKFIjl/bWxA3s/kk4lrBAK2F/UvlYSloDC
+	 exrwKDQVWw5Y4SALGNTrpK9NMzrCnS5Qr70sxS5zq0WsOq7WZeX6B2+Qmr5TZO+mFrzoE
+	 ME0no7XOg2XHK1vLEwhY6edZavhruJsXM3yvYL/ueE5Ztllg7MRN8HeOuRRmrjDBjFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jZylw4Kn/hAxjceidfwWfbLKJAsENKWdjmRWIHrqUQQ=;
-	b=lS8LnDyTuHI/leOJSQk1MPWaKLe33NvUrNoqZ1VHu2KUqK6OtKqNe8rqrn1JtpFD+j45
-	 5HIIajK45mGvDQKH1zl+t+44y38+ZBMqo+svyrCsBKz98L98CW87J2ysU55aZ7/yBcrhZ
-	 50Mj8Kt2yVu+Q3BycKkhC0IDLMuNMgHDCOErYB1CnzVZ+q40fwLe8wiPIb6svwhEo9uC/
-	 kqL7gawszECVeWXuJf83eKKTNc51+RLHEClnQaYQPC9QKuX9GdMQVz0pf58LpdWvlLaIz
-	 o0o3PlG0WnsWxj8L7NOytKQ4ABDtWh73D2PLRzjI2/QanBMHYP8hf7l+wrvfuJUzwCA==
+	bh=tCQMq/IKnETQPx9DU5gg1M+pquBU0vBDdK57CG3Fuko=;
+	b=iuOejFOzCvv+Ycw7rEYELA7Q1xwbvrvf7L7G5mkn4Gwlxx01kidQfHeYad8W7sIi0mra
+	 87g/WKF6pWO66vbc/0KjnKs66c6JNawAmNJpD+n7thInnzAODyczwbtmrVvnYWekIU4I/
+	 6TyxV5WrXXjRlVMWJSTkruEp0g3I9Xr+AUPYTSzz6cRAVysqyHSEn0WdvwM0GeDK52cm3
+	 OhGeT5JWUK6CjBuHn8otI+710uCyPIg/AXJU7X3C8GCQStdgKIf1Aekjv8u+wjPPRsNMu
+	 blOf+SgL+oHOTbcq6WaJyHH1Wa1iyx1BRfRdWB5Zob7NvCFAFsL9v2ohq+hsQpCGmsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=iaX7YovT;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=krHbkCYu;
+	arc=none smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9666606A337
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 13:57:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9666606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F45C606A33A
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 13:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F45C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=iaX7YovT
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57ed36fe509so2354604b6e.3
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 05:57:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=krHbkCYu
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-53dbe9b8d6eso903700b6e.1
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 05:57:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=hammerspace.com; s=google; t=1796306234; x=1796911034; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jZylw4Kn/hAxjceidfwWfbLKJAsENKWdjmRWIHrqUQQ=;
-        b=iaX7YovTKpArSiWSlKnea8syvCy+1n3LAv/jkB0AU/9WYGZKelBID8M/Cfs//gBIUb
-         yJq2EMf/E0RZL+AH2Ik2OU4RKlaSu48PqPF5hu7sfzXblsJiKrp5Fj1Fk35TkBPYPj85
-         2kylt4swhExregbIsNz7HMOUaITnsHb1kgG6SS8c8LM4CGgskJBVzndwXcrK20Az7o5y
-         2a6c5IQMZdVdZVW0J5q021be+zxxeLs0niH9FIE3vb8YQpm7KVBBh/ZXYJMIY+BDF4VE
-         UnddwqokzTml3OOR+JQZafSs8YwL1UMT36D4YNHGMbOiGPjpcfaZFHRkw0xNRtjeOeBB
-         9kVQ==
+        bh=tCQMq/IKnETQPx9DU5gg1M+pquBU0vBDdK57CG3Fuko=;
+        b=krHbkCYuO8K8g4ntFm4jNsxC2kfbULkpgWpEFR0DHNE/ErRQsjO3HbUO5okV54hmF1
+         P0Ms35lqePIP78HO2UjjU/Gwb5t13kYcOp0lx7dvYBBCVYgYWQVMnNTM8oUmNzidicBZ
+         QZXjGhxWEa8bIagkqiB8qTk5+SYBQ3k7V7yk6e6iUhLrQVNUg9fEs0y+yV177AALXmgB
+         46nfwsUma+afFfzCX4E7q6I+URXc6j5FbeE7Ue8q8DuFdXwIQI8MFQz8otTDAqylJsGP
+         3o2+v9Hyf+CX/9pTkAzNNppLMELAV4T1B7W4BOZxPM/wYdeI1769ZFpvvVXglYRJudtY
+         mlUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796306234; x=1796911034;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jZylw4Kn/hAxjceidfwWfbLKJAsENKWdjmRWIHrqUQQ=;
-        b=iZIx8QszY/CfBxwlseR7E0RRelYA8YPPTbyJEXllEHmCFEeegranoRut3KBMzlH1Sb
-         a3jP9pGfmMs3kUhoQIr1WXSo6GVMzyQgygI1zXFiJCWdc/RrQsBnBomWzhyPDLZYrW1b
-         gz+mc00GRB8hoM+9lIE/6bJr5r1a6DtQd1NmSogbkD4ygdYDSvfYrA0NJ4VxybPKyOen
-         z5ugl7GryzhCO6SEiegAwNt7doMzXGw+KHIl1xuwYpRh27L+jUmBvnENWN9FXFk/n7o2
-         R17Cj9QMKBCxp+Hwke3rNjFr3vAmsx3I0+f1/DNEbTMlkL4kfV043KBI2jVdiRbBKMM0
-         LAVA==
-X-Forwarded-Encrypted: i=1; AL+hErEgH5CWiM5ip8hYOC0mUr2u44qvFOGNg9pwVoziW5Coj27Yszvq5QUneX2gMM5pStDhtEdxQXl0J+o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BacfNSlahfTygEHySFcUTACIfjUTjwo3kpD+w423CG52aREPi
-	RSjHrrKgqoqUARKJeHtXkkYduX2tmsZAupKiodAwy+vUbSekgs8sWq0GXiiygRDp0Kk=
-X-Gm-Gg: AZFdTZdp9xBJNK2pVRpp6DDNrq5f4H/9b36e/A9HMLXzMW46iRscBUeZdf+LhQF1ZeS
-	rPhCcRu0PqqRWJQzWz+jJN9r3tIqRuLxOeoRVbOCJKwTNDLqoJ93jqLV1/HWf7szga5HGtnN3Xw
-	6YfkG2smSmit+4Xih/jC0B+rJBtfvONB0OdDlPnMuPtqQVH5ZDBlBgLc2ER9b7YvCmah6jvaVea
-	BcxNwToshiDh3w6iQDNz/ah6R7fZa+yhCLfcObYCz5F7PZ9bISRWOeO5CHTynIejATKNFb0fs+7
-	C5XOP+o2MBtRw3ac3Qhox3Q2U0nGTCVj7qwuk0I6BCbX1HeUz5Yq737dVAhbCD7pBnZQ9jmvtWx
-	qIm/Nxp+M3HJWlqB2MkJky7qaPvSdQDU48UjOdEkLklYonPkRWT6Tvg1VezO4hbh1cg5HDdHN25
-	EtyvRBdoHOUJ/2W7ZAx/IygQxd4ttvZ0TwPRa/vkxLFNZzUN7EE9SzmUr4V53Tl5kHER4czSx2x
-	yGmzgtoVmPDPSCbihqNuNgIQHiiHC9SV0HTtrncU5y91ka0DxmvCpu8BQVXY2Zv20YjbrOZjo+N
-	ri9kZ6h1M2+U06ICS0L5yGEdhukBFEm5bm0imIRqYxEfj/Fg1+tOkWS5nB3dMAAI9WjSMx1k
-X-Received: by 2002:a05:6808:f14:b0:4d6:92f4:d684 with SMTP id 5614622812f47-57a0ab2d472mr40832542b6e.63.1796306233616;
-        Thu, 03 Dec 2026 05:57:13 -0800 (PST)
+        bh=tCQMq/IKnETQPx9DU5gg1M+pquBU0vBDdK57CG3Fuko=;
+        b=D0BWpestfm79Xv8A5gBPjk6DyhnfUSYl0xH+TQ44K4tR334wUk96qzQjBcnn+45lqX
+         FdTJp+0r+jBagZlsRTa3bjgiksvzelVzBcmZXH0IFEbqGpYlkErVEeiBzFx3vURXVg+p
+         r6xywdImfGwK7E5b/oZQbCGqlVfsrFNB4U9yt5Pji84n7Jn8v+Sr4hi1GFBTGgZldD91
+         p9kcwvqvLrAAG0RMhUSEHS0z5v4dCADNjlVb0rvfiOkSCm6fHfHe5NiJmuwzoaVz0qd+
+         jWJAAYMdA9Gcqzc+pTW7PqAmkMqJhhwuAnGIsy2a3I5iX5lI8dKfm7NIlkyvQOHtbsnC
+         qJHw==
+X-Forwarded-Encrypted: i=1; AL+hErGXsUUXl9FiKRfQSVzbaOMo+GYJ+hdKPqWhxEG3NrcDXABDgTzo3Gohv2U4MHdLI8a8hbupYyhvLh8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yNGb2F8ShhjIRjjjVcooAB9LaPzQZOxHmo6job53vlby5o7Tx
+	+4Bs2jAy73SCPWC1CzgcSmSUVkMEwFWE8o/H8gXyv/hVjWCjCalPUSbTTaiptgvhWw6LLAtopBC
+	JOP70
+X-Gm-Gg: AZFdTZc/oLBTYmveTBzXXnilttgzopUfWG2GMmadMXBMudpTF5JJRi73ElVGJGkmzfw
+	EARHJuKt3rLlnH/SiqqFF11+kgzR47UkIzIFQyAGatUF62NszJl37SutcCLSSQH7YN6i+oy7v8+
+	QXuFirvRt7CF02RWjV5NAGARxzmObCGTjGEOY5c7gOVTa1eWsl/0jMWctpe1zu8QYDMzBbZGQhb
+	879tDZoBH9UO5glGh61EUEn+GemGMKEgbLxa8OTssCFCk6ds304RmaVoUjAQPUiZMr7f+go0k/H
+	9yLW+6oEBrfY+u2pbY/BpcaPZrrvmPqXv7FpG7sGtRqw/AVcn8b28Lhxl8/afjTCHzppZGsqMTA
+	ndXJ52k6DsCxRNcuo4Upg0xkvm4sT3oPPChtAHLvgXozdVQuYkhalaatairEJEqgjLLq5t3nHam
+	E53Rdiw5WhW7Rkrxq+fSa53DIowsCUKrnH82tGho7OxekDMq2xeSLeuFyj1uosKh+jkc5TjKd/+
+	MMPzCRmDX3rSG4GFUaTs+zkRnLkH4JkpoEuxzkvxQ7xvEnbiBa1PNS34l4oXVPGOASSoeBPKMxH
+	2nFL+bCnttpsk1E8V83Aeuyka0nJ43VRBFwP/c9QImtI0vmHP0NniHt548zY8qK7UC4/7VIU
+X-Received: by 2002:a05:6808:c138:b0:4f5:214:fb96 with SMTP id 5614622812f47-57f07dc6773mr1421487b6e.42.1796306234540;
+        Thu, 03 Dec 2026 05:57:14 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30973955b6e.11.2026.12.03.05.57.12
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30973955b6e.11.2026.12.03.05.57.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:57:13 -0800 (PST)
+        Thu, 03 Dec 2026 05:57:14 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v4 05/11] NFS: make the O_DIRECT write work a delayed_work
-Date: Thu,  3 Dec 2026 08:57:00 -0500
-Message-ID: <25f0c4473cf0c583553d0506c2554029fd3d12f6.1796306148.git.bcodding@hammerspace.com>
+Subject: [PATCH v4 06/11] NFS: wait before resending an O_DIRECT write that was refused again
+Date: Thu,  3 Dec 2026 08:57:01 -0500
+Message-ID: <642efcf13bdb7118b9b84052e85d0fbed2e1799b.1796306148.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796306148.git.bcodding@hammerspace.com>
 References: <cover.1796306148.git.bcodding@hammerspace.com>
@@ -103,60 +104,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-nfs_direct_write_complete() queues dreq->work on nfsiod_workqueue to
-commit, reschedule or complete an O_DIRECT write.  Make it a
-delayed_work, queued with no delay, so that a reschedule can be paced
-without sleeping in the worker.
+nfs_direct_write_reschedule() resends the requests of an O_DIRECT write
+from nfsiod.  When the resend itself gets -EAGAIN, for example because
+the layout driver has no layout segment to write with yet, the requests
+go back on the commit list and the work is queued again at once.  The
+worker then resends in a loop until a layout is available.
+
+Queue the work a second later when a resend ends with -EAGAIN.  The first
+resend of a write is still immediate.
 
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/direct.c   | 8 +++++---
- fs/nfs/internal.h | 2 +-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ fs/nfs/direct.c   | 8 +++++++-
+ fs/nfs/internal.h | 1 +
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
-index 4630dddeafa1..b355d2bbd919 100644
+index b355d2bbd919..efce806c2a95 100644
 --- a/fs/nfs/direct.c
 +++ b/fs/nfs/direct.c
-@@ -219,7 +219,7 @@ static inline struct nfs_direct_req *nfs_direct_req_alloc(void)
- 	init_completion(&dreq->completion);
- 	INIT_LIST_HEAD(&dreq->mds_cinfo.list);
- 	pnfs_init_ds_commit_info(&dreq->ds_cinfo);
--	INIT_WORK(&dreq->work, nfs_direct_write_schedule_work);
-+	INIT_DELAYED_WORK(&dreq->work, nfs_direct_write_schedule_work);
- 	spin_lock_init(&dreq->lock);
+@@ -633,6 +633,11 @@ static void nfs_direct_write_reschedule(struct nfs_direct_req *dreq)
+ 		}
+ 	}
  
- 	return dreq;
-@@ -746,7 +746,8 @@ static void nfs_direct_write_clear_reqs(struct nfs_direct_req *dreq)
- 
- static void nfs_direct_write_schedule_work(struct work_struct *work)
- {
--	struct nfs_direct_req *dreq = container_of(work, struct nfs_direct_req, work);
-+	struct nfs_direct_req *dreq = container_of(to_delayed_work(work),
-+						   struct nfs_direct_req, work);
++	spin_lock(&dreq->lock);
++	if (desc.pg_error == -EAGAIN &&
++	    dreq->flags == NFS_ODIRECT_RESCHED_WRITES)
++		dreq->work_delay = HZ;
++	spin_unlock(&dreq->lock);
+ 	if (put_dreq(dreq))
+ 		nfs_direct_write_complete(dreq);
+ }
+@@ -751,6 +756,7 @@ static void nfs_direct_write_schedule_work(struct work_struct *work)
  	int flags = dreq->flags;
  
  	dreq->flags = 0;
-@@ -767,7 +768,8 @@ static void nfs_direct_write_schedule_work(struct work_struct *work)
- static void nfs_direct_write_complete(struct nfs_direct_req *dreq)
++	dreq->work_delay = 0;
+ 	switch (flags) {
+ 		case NFS_ODIRECT_DO_COMMIT:
+ 			nfs_direct_commit_schedule(dreq);
+@@ -769,7 +775,7 @@ static void nfs_direct_write_complete(struct nfs_direct_req *dreq)
  {
  	trace_nfs_direct_write_complete(dreq);
--	queue_work(nfsiod_workqueue, &dreq->work); /* Calls nfs_direct_write_schedule_work */
-+	/* Calls nfs_direct_write_schedule_work */
-+	queue_delayed_work(nfsiod_workqueue, &dreq->work, 0);
+ 	/* Calls nfs_direct_write_schedule_work */
+-	queue_delayed_work(nfsiod_workqueue, &dreq->work, 0);
++	queue_delayed_work(nfsiod_workqueue, &dreq->work, dreq->work_delay);
  }
  
  static void nfs_direct_write_completion(struct nfs_pgio_header *hdr)
 diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
-index f3ca9be5e08a..f34da925f3d5 100644
+index f34da925f3d5..5a5c1b960546 100644
 --- a/fs/nfs/internal.h
 +++ b/fs/nfs/internal.h
-@@ -1036,7 +1036,7 @@ struct nfs_direct_req {
- 	/* commit state */
+@@ -1037,6 +1037,7 @@ struct nfs_direct_req {
  	struct nfs_mds_commit_info mds_cinfo;	/* Storage for cinfo */
  	struct pnfs_ds_commit_info ds_cinfo;	/* Storage for cinfo */
--	struct work_struct	work;
-+	struct delayed_work	work;
+ 	struct delayed_work	work;
++	unsigned long		work_delay;	/* jiffies */
  	int			flags;
  	/* for write */
  #define NFS_ODIRECT_DO_COMMIT		(1)	/* an unstable reply was received */
