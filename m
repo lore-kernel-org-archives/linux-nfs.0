@@ -1,92 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316881;
-	b=4AUkdyRlpBKGT8BEbFozY2Oesx8A38qNWmTdc4zA4BfanRUzPK8nkMscG9mOwyHq4atH
-	 xPWq0SOoKHMJXR8uIwJ1BzOhEOAU/Roo09E17ergKXM/UI65QWTD2gOYBoOkUHpaGWxdR
-	 vrE9yFjgR1Y31pt8o68jcJ4xk2/sQNbDB0+IPw6YgtGgg1+xVlK7nj2lxzFWtI9X3NGrT
-	 PdSH6iX6X0ZWSvWqfsJNjO627Xik3sGkfRtECNJMGnjQDzFBUO6Hy83IP3KuM6JnUuLbo
-	 E/ci/HlC8ek9DuqYEas6/bewPYmMVxvzV/fycJV53c0tgVhzLLwjeIRR7+y4J8zbX4Q==
+	t=1796316882;
+	b=UiTuggPXLThaMu625USH5JaWnZrdN+XSaC4tfMyCR7e06d94VJh6WV/FSVlGPV3NS7RM
+	 wPi4Ipaz6/k5gcJhZoFTBQqfmL1365DWcpPor9uv6YaO9rFeoOCpRX18hwo9wcmSAbZZM
+	 TPSzxXqml1um9XVn93EdxYYfTJwx9cnguTd0IUAjElle5G6VDgJtlG7z7A6oNroG2ZN3K
+	 /MAxFYfgXb1l6wC8G6F+vOA0WaYU6Sv7PubARh11OcZcbsDcr4ut4sO5xae1Wia6+ANWG
+	 I/w41NKAcctJIaKjugl25bKGEPZ4CJutUp+ZMxa4qwRe5xRdMmqvZlld4uD52pp38lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a42FUVElbO1cz3y1tuK7uj6H7ws0qNLTJmvHmCiSpO0=;
-	b=aGf0ksFkFMK9/TaLJn+IZzg9lYDjZmxCkJ6VbEfE0K1eT63/Lj67wHJddNc6Lz0xdcfZ
-	 cIddHpB3aLtCCLQukxIH6VWUHE4t/QQJeeatdlkDnC71OjhjVuzS4QhY4SpVxR7HFiek4
-	 P3ZZ9BimX9ubXa7NQW9pZppKnrTyBL/4xkyJ94l3wHgka9gidQ2KtHTv3kqS2n1I8n/eO
-	 6GUcQMEyhXDf8tCraRkMy0X3dZMs5QO2Z06IMIvrZCWGqcMRt35qNb01JDdJt3rnmK+i6
-	 VrXdMx1VBA4QYoGyGfkR+m+blaDwD2Wav+L0d53gI6epRypxw8TaDm+LY0Z83cMNeRw==
+	bh=eUgK6nsVJJi6iK3tULkbV75K26A0MbqBsSlgzEn55iU=;
+	b=z/F1SbzjeMeorDzAaFWHOOhVK87L0O9QGzAfmzt19wlTyLJAlzpl4GdeHhhHfof1gt/3
+	 +4xcUN+y/1IgWmAa3Go/iYCOOHlzGsykb1t32RHDpf/Iffc7pAwkgk33MfA5lgvTfYehS
+	 qBJX2WJysTjVhxABMrFQFVSEY5VEmQCcKJ6duO9yTAishq8MZugPXNUc3Xc4OgZVvpNdC
+	 ZQ4+fYOinN+EVh925BQOslQa3SH6Fe9SSW+TLomyg5fnOcRg5KfQN9N4/Zw0E2zxlUCWT
+	 N9ujQCXBhJUni3f21DHRzie02Gg4kkjE+Gb4cSGn6BO0OTfUD3ajhgRw1bmQ0dwjOTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=kmMj0Zwd;
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fA8pDuGm;
 	arc=none smtp.remote-ip=209.85.210.52
 Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F7C606A334
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F7C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232AA606A339
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232AA606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=kmMj0Zwd
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-862bb0a189aso32627a34.1
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fA8pDuGm
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8253bc5a613so59199a34.0
         for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 08:54:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796316880; x=1796921680; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796316881; x=1796921681; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a42FUVElbO1cz3y1tuK7uj6H7ws0qNLTJmvHmCiSpO0=;
-        b=kmMj0ZwdSXGxT/MoEsPnsPNpWTHOguXPaUH6YOf9eT3T+sOTDVK4BS0MJXBuhRGAKs
-         iCdb092dZTU83qP1+Z+5+W1xidW54jpWh5xlXlCvWvAZxN+8y7pc25xuTwnt2GjAN/4a
-         DvbvcP0oZSaZOw1P2p/u7odO0s2RQGogC0SXB+nPruuHvNbGz9n357K+gEg/9mPy8rDG
-         OH2j/VrEpV1QNeV2R8xsU75mjwfgnTX8AL67KTWyr9DP6vCzbbNULeV7oJAxf1KvaHWw
-         WUP/TzZujGgoJ+scz4p6QzAmZO7iWvXeaUl/wu2NrsY1d9Mr0jik5163m+HRbQI0bvsh
-         50jQ==
+        bh=eUgK6nsVJJi6iK3tULkbV75K26A0MbqBsSlgzEn55iU=;
+        b=fA8pDuGmMy4e5/Bt7XkkgfDuf1e8M7DlwQAgVRmF7jdlYTbGRNWfYdm+YcliEmd/lT
+         yDpF7063MrRzmzyx6hmYY1zFK3zhlTMN1/uDjZcZ0waz4hAbkzb9soqWycD75YA2kr1y
+         FQX73r8qdZnBLvcirqoMS5ZTg2mxGvLSKwf0v1SH8sHaoONWRvoM9HIl2iz8bAauEjZ0
+         Kfre64uinUdtVlYmPR9ovw4yRyAmZr0Rf20dPUxONNeWZ2M8BpK5Drt/ufTMY03wRKg4
+         kurX6y6nnTPqgJTMqIndBDxCQ9+u9JmAC8V64MqoW+Uj1wNb0NM6HpP7V1ymI1mGRjkq
+         1K5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316880; x=1796921680;
+        d=1e100.net; s=20260707; t=1796316881; x=1796921681;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a42FUVElbO1cz3y1tuK7uj6H7ws0qNLTJmvHmCiSpO0=;
-        b=IW6s4WYcHD7nH3E8iKbVwtg1QYu8wCXEPmsTCD9ZURebHrnsFXBq4w0adARI0iHFNl
-         vVTq/yooNh78ZWLgwPuLoINTUYl13VPTqC/KLhl+JyiKEAnbT0tYEG47eNQREsVAGkPs
-         IAAnPuA/dCrodaVdAJitttTxN2gEQbjwZyWLWFEWYuJsJEfl52GYgsrGTL0qFWSELl9p
-         D9165pGruKG0k0qEG+8goOozpSfjzGkorVrO9Mdtx6zAr+ZT53TcYAzuTTzc6vVZ6veB
-         VfGCtPmuPBbdJNq27zFE9V0+HaRSrWcn+YVp/7shgiMfbSHsZJj8Y5UxLwHca5maeS4E
-         fBlw==
-X-Forwarded-Encrypted: i=1; AL+hErHRBeiOZztcz+dR06sGYK8Qu2/A1GGhvQT98XNjk/VBA6jN9IB8xAYoHST4HsEhCgFiRr8yb1I7iPQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ufaLncSGYCBg5TufkpY2k1NI5NbykVTMBcAMGaFib0+72Y5NZ
-	+ENbdDK5o44oePYf7l5Zy3LMKUxaX7iZeiasrsIAvHj9TxaYfP7kqikKmpaTOnBvH4c=
-X-Gm-Gg: AZFdTZfr1MQ9Kothxbw/4aTdT7u5w76EcKS1o/99wAbcd5atMYrd+CNU20Z+VbMKJBp
-	aYSvR+oF0BMXdCsvG2ohPEplngeKwmREAY8BpT8xHWYh1NEmlsPttRjSijNRimvca8mfOYsQL4i
-	J6I3HZKk078NEMrL3EqzPG7hjN7uIEggLnvnnU8QLOKJZn2ds9noq2N/7sisNXX/JatU1CPIRXw
-	6abIixksgqe2kSTMfMQfRIoRQiimu3iQo+RxciyvJGov7V2GEk2UVPwVDs/yh5Mivw3GcO5hzVj
-	hnf4qNPxhUqag+9k7UqIxOxSY5Y6iJ8Bsw8ZY/6duVG0TvQ6aCiYLEAN4E+LEE5nQz6VnHJVBNA
-	g+xNGz7ChWIHA0gcoFpULLeE4isWeLlNRHvIi0MAgw6+p+IUTMIo6Xs/LILBQQcjSg7C5PhrnP6
-	2ImiaqNhDXDgxgWK0Bn3Nv4XXA0m3XMiyAypiYYp8EHjJ6jY0QSvIjVxn3clt/CJhOTBOpTqKaV
-	hthwTMKSpT5T48YY47x5BaUoJWO+bu5+MFy0TySpBK5ZeUzTnzfxCN1QLHICK0p09YOqXnOw4k7
-	1IcjXnwgRIUXDQ5igFTktpk0kNfiuaKAKHaUtQY4QebSOLDDnHxAj3yWHpOwUsdmij3EKVBv
-X-Received: by 2002:a05:6830:4108:b0:862:b109:249d with SMTP id 46e09a7af769-863159f2abbmr57729213a34.31.1796316880198;
-        Thu, 03 Dec 2026 08:54:40 -0800 (PST)
+        bh=eUgK6nsVJJi6iK3tULkbV75K26A0MbqBsSlgzEn55iU=;
+        b=uhzBIv9QQijOuKEGSiErQPqPFS0uZPUnXKA3FLC5H6X8IRiaVLv43ZGeYAvZK8n3HW
+         9WpCVp5Pluh3J4LXUkBLTSlFN+FOtDNxmaiwKfGRbU429pBUPS7IhjWdwLJT4n1nTMpu
+         r5iwHGlePaRKj8dG1Wa/OmssyjpcT6jBiU+QNDxdEnEo/U+A+ffPYiESinqb5rLT+WWa
+         SZ5nHlwCrd10joZ7nMYYlo6v4Di6WnCCr9xm+0V9nHuK9uItu2q7RPObE22xyLRC62zp
+         5Nr/ag+MY5QVevdLS93JezG0vqcIsQidnn5CVuvDdM3Kivl2geGYStaXXjdRXdZcQJSu
+         JnpA==
+X-Forwarded-Encrypted: i=1; AL+hErGurrGRu3jeKrwE6l2gepFusEyzJzAfBk3v5L7UgXr4bEKvawOyeOMtYiXFy93ZErDJU7FepvX8/o4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FQOHPwl3uui/0C6Hku6uz+ZBahu9ostcY5PNDtRC2l/WLE0Iw
+	Yj4+T65147Q93fVXym1uw5699Dm2v5QQdTe4v+QGo1vdL12O4l5BK8wLFG+sIqyL7J4=
+X-Gm-Gg: AZFdTZedzU/TawDR8ECSOB8UlOHjNw1iO+uCtjXRJImQESvxiO3Luv9a1qQt2h/ZvRC
+	FKL2xQ5A79zp6EqXwkYXN5i/+XnA1Cd/AHkb299dU7fKpY0LZXIzMCPaFLtytn/0N4nCEPE6hhd
+	Z4MQTd3riN9otto27FFnW93e+3YHgvGoG1boG9vt3ERwlFAJ9vchUtwY/miWlPjjxB8MI/4xcyR
+	hWXkKFH57QY19riYamuNL1FQJ60cmD0c6xLTx60LfjDUpx6szMJNCqoX3PFkT8nifVJMtedVyIa
+	lhifsiPChU2y/Cn80TryLHElhCGBD/6CL4DHyvxHNEDsywhpYIlTZV845m0dj3SjwN8HZOui3p6
+	bgcpROPlH4Pnm9kgr9Ew7hLl/wABPttgUtLOMQa4/Q9NHny8t/nwLzYhtYvXaxtnFJmaDkoU05M
+	n8lRXW+baloXmZ5UDK5GlRNAObQSqoyGg1WjDFflFvU46fqA2nkpTgmmrmgd63bIUsKktseXxMg
+	UgkN8Syryxjdf55RWKRV9+717omDrUNKk4Y/zC73cGWC4LiQDviglQY76eUojB3+BvPUQ2AxrMK
+	qncvxTEyq4nCWktoEiDT/r7fkRmNGbzVHN1pMwFAe8BreGEVUERY3ar57EGfORJrkq3nvw1cunD
+	KrkA8luSZUQFwimCb+w==
+X-Received: by 2002:a05:6830:a1cc:20b0:863:2172:f8ec with SMTP id 46e09a7af769-8632172fc04mr27739920a34.14.1796316881000;
+        Thu, 03 Dec 2026 08:54:41 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dcf38sm31827030a34.9.2026.12.03.08.54.39
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dcf38sm31827030a34.9.2026.12.03.08.54.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:54:39 -0800 (PST)
+        Thu, 03 Dec 2026 08:54:40 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v4 1/4] pNFS/flexfiles: pace writes that have no layout and can't use the MDS
-Date: Thu,  3 Dec 2026 11:54:34 -0500
-Message-ID: <a14d1e8768087254dccb3bab8d8b46c63f4d3120.1796315321.git.bcodding@hammerspace.com>
+Subject: [PATCH v4 2/4] pNFS/flexfiles: remove the layout-header NO_IO_THRU_MDS bit
+Date: Thu,  3 Dec 2026 11:54:35 -0500
+Message-ID: <536867a9059eed62970567ddb30c63618e98fc20.1796315321.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796315321.git.bcodding@hammerspace.com>
 References: <cover.1796315321.git.bcodding@hammerspace.com>
@@ -103,231 +104,102 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-When a write has no layout segment and its file's layouts carry
-FF_FLAGS_NO_IO_THRU_MDS, ff_layout_pg_get_mirror_count_write() returns
--EAGAIN.  nfs_writepages() resends it at once, so a writer spins for as
-long as pnfs_update_layout() has no layout to give: while
-NFS_LAYOUT_BULK_RECALL is set, while LAYOUTGETs are blocked or failing,
-and for the 120 seconds after NFS4ERR_LAYOUTUNAVAILABLE.
+Nothing tests NFS4_FF_HDR_NO_IO_THRU_MDS since writes moved to the
+inode's NFS_INO_NO_IO_THRU_MDS bit.  Remove it, its helper, and
+nfs4_flexfile_layout::flags, which held only that bit.
 
-The check also tests a bit on the layout header.  Once that header has
-been freed, a new one starts without the bit and the write goes through
-the MDS.  ff_layout_pg_init_write() has no check at all: when
-pnfs_generic_pg_check_layout() drops an invalidated segment, the rest of
-the descriptor's writes go through the MDS.
-
-Handle both places the way ff_layout_pg_init_read() handles reads: test
-the inode's NFS_INO_NO_IO_THRU_MDS bit, return -ERESTARTSYS when the
-task sending the write is killed or exiting, and on soft mounts give up
-once the next pass would exceed io_maxretrans.
-
-In nfs_writepages() the first resend after -EAGAIN is still immediate.
-From the second one on, data-integrity writeback waits a second before
-it resends, after the pass has unlocked its folios and requests, and a
-fatal signal ends the wait.  Other writeback stops there and leaves the
-folios dirty for a later pass.  nfs_wb_folio() and the O_DIRECT resend
-already wait the same way.
-
-The test is ff_layout_inode_no_fallback_to_mds(), which
-ff_layout_pg_init_read() now uses too, and the refusal is
-ff_layout_pg_refuse_write().  Emit the MDS-fallback tracepoint only when
-the write does go through the MDS, and a new
-pnfs_mds_fallback_write_refused tracepoint when it is refused.  No lseg
-pins the layout header that either tracepoint reads, so emit them under
-i_lock.
-
-Fixes: 1d62e659c0bf ("NFSv4/flexfiles: honor FF_FLAGS_NO_IO_THRU_MDS in pg_get_mirror_count_write")
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c | 88 ++++++++++++++++++--------
- fs/nfs/nfs4trace.c                     |  1 +
- fs/nfs/nfs4trace.h                     |  1 +
- fs/nfs/write.c                         | 13 ++++
- 4 files changed, 77 insertions(+), 26 deletions(-)
+ fs/nfs/flexfilelayout/flexfilelayout.c |  8 ++------
+ fs/nfs/flexfilelayout/flexfilelayout.h | 16 ----------------
+ fs/nfs/internal.h                      |  8 +++-----
+ 3 files changed, 5 insertions(+), 27 deletions(-)
 
 diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 0c5004ec1c3b..2360fa787bfd 100644
+index 2360fa787bfd..2b9ca3cac73c 100644
 --- a/fs/nfs/flexfilelayout/flexfilelayout.c
 +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -999,6 +999,49 @@ static bool ff_layout_pg_retry_wait(struct nfs_pageio_descriptor *pgio)
- 	return true;
+@@ -643,12 +643,8 @@ ff_layout_alloc_lseg(struct pnfs_layout_hdr *lh,
+ 	if (!p)
+ 		goto out_sort_mirrors;
+ 	fls->flags = be32_to_cpup(p);
+-	if (fls->flags & FF_FLAGS_NO_IO_THRU_MDS) {
+-		set_bit(NFS4_FF_HDR_NO_IO_THRU_MDS,
+-			&FF_LAYOUT_FROM_HDR(lh)->flags);
+-		/* Outlives this layout hdr; see NFS_INO_NO_IO_THRU_MDS */
++	if (fls->flags & FF_FLAGS_NO_IO_THRU_MDS)
+ 		nfs_set_no_io_thru_mds(lh->plh_inode);
+-	}
+ 
+ 	p = xdr_inline_decode(&stream, 4);
+ 	if (!p)
+@@ -1161,7 +1157,7 @@ ff_layout_pg_init_read(struct nfs_pageio_descriptor *pgio,
+ 	 * MDS there is no fallback to take, so wait for a layout on the
+ 	 * same terms as the -EAGAIN above.  The layout hdr that carried
+ 	 * FF_FLAGS_NO_IO_THRU_MDS may itself be gone by now, which is why
+-	 * this asks the inode and not the hdr.
++	 * the flag is kept on the inode.
+ 	 */
+ 	if (!ff_layout_inode_no_fallback_to_mds(pgio->pg_inode, IOMODE_READ))
+ 		goto out_mds;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
+index 6e3e2a1ac62b..a7520cf47bc4 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.h
++++ b/fs/nfs/flexfilelayout/flexfilelayout.h
+@@ -120,16 +120,12 @@ struct nfs4_ff_layout_segment {
+ 	struct nfs4_ff_layout_mirror	*mirror_array[] __counted_by(mirror_array_cnt);
+ };
+ 
+-/* nfs4_flexfile_layout::flags bit indices */
+-#define NFS4_FF_HDR_NO_IO_THRU_MDS  0   /* any lseg has had FF_FLAGS_NO_IO_THRU_MDS */
+-
+ struct nfs4_flexfile_layout {
+ 	struct pnfs_layout_hdr generic_hdr;
+ 	struct pnfs_ds_commit_info commit_info;
+ 	struct list_head	mirrors;
+ 	struct list_head	error_list; /* nfs4_ff_layout_ds_err */
+ 	atomic64_t		last_report_time; /* Layoutstat report times */
+-	unsigned long		flags;
+ };
+ 
+ /*
+@@ -193,18 +189,6 @@ ff_layout_no_fallback_to_mds(struct pnfs_layout_segment *lseg)
+ 	return FF_LAYOUT_LSEG(lseg)->flags & FF_FLAGS_NO_IO_THRU_MDS;
  }
  
-+/*
-+ * Returns true if the inode's layouts forbid I/O through the MDS.
-+ */
-+static bool ff_layout_inode_no_fallback_to_mds(struct inode *inode, u32 iomode)
-+{
-+	return nfs_no_io_thru_mds(inode);
-+}
-+
-+/*
-+ * Refuse a write that has no layout segment and can't go through the MDS:
-+ * -EAGAIN so that the caller resends it, or a hard error when the caller
-+ * should give up.
-+ */
-+static void ff_layout_pg_refuse_write(struct nfs_pageio_descriptor *pgio,
-+				      struct nfs_page *req)
-+{
-+	struct inode *inode = pgio->pg_inode;
-+	struct nfs_server *server = NFS_SERVER(inode);
-+
-+	/* No lseg pins the layout hdr, and it is detached under i_lock */
-+	if (trace_pnfs_mds_fallback_write_refused_enabled()) {
-+		spin_lock(&inode->i_lock);
-+		trace_pnfs_mds_fallback_write_refused(inode, req_offset(req),
-+						      req->wb_bytes, IOMODE_RW,
-+						      NFS_I(inode)->layout,
-+						      NULL);
-+		spin_unlock(&inode->i_lock);
-+	}
-+	if (server->flags & (NFS_MOUNT_SOFT | NFS_MOUNT_SOFTERR) &&
-+	    io_maxretrans && req->wb_nio >= io_maxretrans) {
-+		if (server->flags & NFS_MOUNT_SOFTERR)
-+			pgio->pg_error = -ETIMEDOUT;
-+		else
-+			pgio->pg_error = -EIO;
-+		return;
-+	}
-+	if (fatal_signal_pending(current) || nfs_current_task_exiting()) {
-+		pgio->pg_error = -ERESTARTSYS;
-+		return;
-+	}
-+	pgio->pg_error = -EAGAIN;
-+}
-+
- static void
- ff_layout_pg_get_read(struct nfs_pageio_descriptor *pgio,
- 		      struct nfs_page *req,
-@@ -1120,7 +1163,7 @@ ff_layout_pg_init_read(struct nfs_pageio_descriptor *pgio,
- 	 * FF_FLAGS_NO_IO_THRU_MDS may itself be gone by now, which is why
- 	 * this asks the inode and not the hdr.
- 	 */
--	if (!nfs_no_io_thru_mds(pgio->pg_inode))
-+	if (!ff_layout_inode_no_fallback_to_mds(pgio->pg_inode, IOMODE_READ))
- 		goto out_mds;
- retry_nolseg:
- 	/* Retry getting layout segment if lower layer returned -EAGAIN */
-@@ -1178,9 +1221,13 @@ ff_layout_pg_init_write(struct nfs_pageio_descriptor *pgio,
- 					    IOMODE_RW, false))
- 			return;
- 	}
--	/* If no lseg, fall back to write through mds */
--	if (pgio->pg_lseg == NULL)
--		goto out_mds;
-+	if (!pgio->pg_lseg) {
-+		if (!ff_layout_inode_no_fallback_to_mds(pgio->pg_inode,
-+							IOMODE_RW))
-+			goto out_mds;
-+		ff_layout_pg_refuse_write(pgio, req);
-+		return;
-+	}
- 
- 	/* Use a direct mapping of ds_idx to pgio mirror_idx */
- 	if (pgio->pg_mirror_count != FF_LAYOUT_MIRROR_COUNT(pgio->pg_lseg))
-@@ -1235,10 +1282,6 @@ static unsigned int
- ff_layout_pg_get_mirror_count_write(struct nfs_pageio_descriptor *pgio,
- 				    struct nfs_page *req)
+-/*
+- * Sticky hdr-level mirror of FF_FLAGS_NO_IO_THRU_MDS so callers that have
+- * no current lseg (e.g. between LAYOUTRETURN and the next LAYOUTGET) can
+- * still honor the no-MDS-fallback policy.
+- */
+-static inline bool
+-ff_layout_hdr_no_fallback_to_mds(struct pnfs_layout_hdr *lo)
+-{
+-	return test_bit(NFS4_FF_HDR_NO_IO_THRU_MDS,
+-			&FF_LAYOUT_FROM_HDR(lo)->flags);
+-}
+-
+ static inline bool
+ ff_layout_no_read_on_rw(struct pnfs_layout_segment *lseg)
  {
--	struct inode *inode = pgio->pg_inode;
--	struct pnfs_layout_hdr *lo;
--	bool no_fallback;
--
- 	if (!pgio->pg_lseg) {
- 		if (pnfs_pgio_update_layout(pgio, req, req->wb_bytes,
- 					    IOMODE_RW, false))
-@@ -1246,26 +1289,19 @@ ff_layout_pg_get_mirror_count_write(struct nfs_pageio_descriptor *pgio,
- 	}
- 	if (pgio->pg_lseg)
- 		return FF_LAYOUT_MIRROR_COUNT(pgio->pg_lseg);
--
--	trace_pnfs_mds_fallback_pg_get_mirror_count(pgio->pg_inode,
--			0, NFS4_MAX_UINT64, IOMODE_RW,
--			NFS_I(pgio->pg_inode)->layout,
--			pgio->pg_lseg);
--
--	/* No lseg pins the layout hdr, and it is detached under i_lock */
--	spin_lock(&inode->i_lock);
--	lo = NFS_I(inode)->layout;
--	no_fallback = lo && ff_layout_hdr_no_fallback_to_mds(lo);
--	spin_unlock(&inode->i_lock);
--	if (no_fallback) {
--		/*
--		 * FF_FLAGS_NO_IO_THRU_MDS: no current lseg but the server's
--		 * policy forbids MDS fallback.  Surface -EAGAIN so writeback
--		 * retries rather than silently issuing the WRITE via MDS.
--		 */
--		pgio->pg_error = -EAGAIN;
-+	if (ff_layout_inode_no_fallback_to_mds(pgio->pg_inode, IOMODE_RW)) {
-+		ff_layout_pg_refuse_write(pgio, req);
- 		goto out;
- 	}
-+
-+	if (trace_pnfs_mds_fallback_pg_get_mirror_count_enabled()) {
-+		spin_lock(&pgio->pg_inode->i_lock);
-+		trace_pnfs_mds_fallback_pg_get_mirror_count(pgio->pg_inode,
-+				0, NFS4_MAX_UINT64, IOMODE_RW,
-+				NFS_I(pgio->pg_inode)->layout,
-+				pgio->pg_lseg);
-+		spin_unlock(&pgio->pg_inode->i_lock);
-+	}
- 	/* no lseg means that pnfs is not in use, so no mirroring here */
- 	nfs_pageio_reset_write_mds(pgio);
- out:
-diff --git a/fs/nfs/nfs4trace.c b/fs/nfs/nfs4trace.c
-index 3fdc013f56d8..93a84f546de8 100644
---- a/fs/nfs/nfs4trace.c
-+++ b/fs/nfs/nfs4trace.c
-@@ -25,6 +25,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_mds_fallback_read_done);
- EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_mds_fallback_write_done);
- EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_mds_fallback_read_pagelist);
- EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_mds_fallback_write_pagelist);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_mds_fallback_write_refused);
- EXPORT_TRACEPOINT_SYMBOL_GPL(pnfs_ds_connect);
- 
- EXPORT_TRACEPOINT_SYMBOL_GPL(ff_layout_read_error);
-diff --git a/fs/nfs/nfs4trace.h b/fs/nfs/nfs4trace.h
-index de26df04da09..c756dab2df16 100644
---- a/fs/nfs/nfs4trace.h
-+++ b/fs/nfs/nfs4trace.h
-@@ -2160,6 +2160,7 @@ DEFINE_PNFS_LAYOUT_EVENT(pnfs_mds_fallback_read_done);
- DEFINE_PNFS_LAYOUT_EVENT(pnfs_mds_fallback_write_done);
- DEFINE_PNFS_LAYOUT_EVENT(pnfs_mds_fallback_read_pagelist);
- DEFINE_PNFS_LAYOUT_EVENT(pnfs_mds_fallback_write_pagelist);
-+DEFINE_PNFS_LAYOUT_EVENT(pnfs_mds_fallback_write_refused);
- 
- DECLARE_EVENT_CLASS(nfs4_deviceid_event,
- 		TP_PROTO(
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index dd41e3bd88aa..b2de95c945c7 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -660,6 +660,7 @@ int nfs_writepages(struct address_space *mapping, struct writeback_control *wbc)
- 	unsigned int mntflags = NFS_SERVER(inode)->flags;
- 	struct nfs_server *nfss = NFS_SERVER(inode);
- 	int priority = 0;
-+	bool resent = false;
- 	int err;
- 
- 	trace_nfs_writepages(inode, wbc->range_start, wbc->range_end - wbc->range_start);
-@@ -697,6 +698,18 @@ int nfs_writepages(struct address_space *mapping, struct writeback_control *wbc)
- 		nfs_pageio_complete(&pgio);
- 		if (err == -EAGAIN && mntflags & NFS_MOUNT_SOFTERR)
- 			break;
-+		if (err == -EAGAIN && resent) {
-+			if (wbc->sync_mode != WB_SYNC_ALL) {
-+				err = 0;
-+				break;
-+			}
-+			if (schedule_timeout_killable(HZ) &&
-+			    fatal_signal_pending(current)) {
-+				err = -ERESTARTSYS;
-+				break;
-+			}
-+		}
-+		resent = true;
- 	} while (err < 0 && !nfs_error_is_fatal(err));
- 	nfs_io_completion_put(ioc);
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index 5a5c1b960546..208c83cc1d99 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -557,11 +557,9 @@ static inline bool nfs_file_io_is_buffered(struct nfs_inode *nfsi)
+  * FF_FLAGS_NO_IO_THRU_MDS in ff_layout_alloc_lseg()).  The RFC 5661
+  * mdsthreshold hint must not be acted on for such a file, since the only
+  * thing pnfs_within_mdsthreshold() can ask for is the one thing the
+- * layout forbids.  Servers are assumed to be consistent in their
+- * no-fallback policy per file, the same assumption
+- * ff_layout_hdr_no_fallback_to_mds() already makes; if one were not, the
+- * only effect is that its mdsthreshold hint - a SHOULD - stops being
+- * honored for an inode that is already in core.
++ * layout forbids.  Flexfiles also retries reads and writes that have no
++ * layout segment instead of sending them through the MDS.  Servers are
++ * assumed to be consistent in their no-fallback policy per file.
+  */
+ #define NFS_INO_NO_IO_THRU_MDS	(30)
  
 -- 
 2.53.0
