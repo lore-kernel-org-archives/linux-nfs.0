@@ -1,73 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310097;
-	b=sCkoD5K/ej7893US/ZAvs5nnOHE5xwLsiAXM0q+kZkUC69gwxHrlbrZJie0uRvtlW5wL
-	 jSM4j0gCBIzcPUOoLZodAxg84q9+kP7oZkFmtLLSkDZjfCUS6KVyLMXl3sgsYKOEHZ9sI
-	 qZWJ+QnJF8i5xu+WFQtuzNiZH422/RkB2WynuGqN0N1iWa7s19Xe/gu6LGefqgw+YJT70
-	 ickB8YHCftiZ9t+aiRgVXOArTj0+lt+R0s+Z/eZfRyucD6N9U2mxCRPApg78QBzDv7055
-	 FzLd4AdBx/FyO2HNqRxfdKqJOpmm/BzBjfX1NM8QPHEzVjLLajhPye0+p3zgk96488A==
+	t=1796310804;
+	b=c1WDSEDIBcdxgdI/L3iaoYsI4hRDvgPg8VDWSvFOx7HA3LgihWohpWyyRgKO239OFmVp
+	 67auKH6MTsg2V53TAHn7MTAH17CtS4xyb2t4krxl6jietDPQ5ghFcxxgTgX+Bgfalt9Jx
+	 2VbGef6UWAXFjoK4awnDTSjkJwbYxRnEvcIcD2TfebzqZkYTXceZQAftCjda9jEElOVO8
+	 wKPAbSPWz3U1Ju5oWGdtXwQTV0rNyM0fxEAl5/KQ1Ca3f+qPvqvX2XUwrrTP8eNJ2H5EJ
+	 SByAUuHnZCPLGiGIOXei/CN42O/2kLA9AxBCW7q7CmFF2jhl6OfAuu4mPQMd/Ui1UcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310097;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9LxkV2tu5SKBBZEbUhZIZrh7Jruf6AQGZ0seeYvM+NI=;
-	b=kjpmOMvP358XmW6+g3eEafKLCREOfW8pLYBI6R8bm4VX58zeaHt6WXxbHE0ctcdBUDPA
-	 QbwaQwx0xDVDqWmC7x4JCWJCi88D9MrcBK2GP9LAX/Wko/0kRgJe/don2nhA0GdfRfoAL
-	 tquT3IVo5fos0sHXC8eaLfqwNys9VWHtBvvjYLWja1hUr8CFr/EgkvcOlJy7a5kx+TvdV
-	 niClx5LI1SuahJHZfOZHAr6B6BhXaG4ScFJW3fSr48T/GOgpiMPkdPB0N63+4XiNoQW5S
-	 WPjinvyeebmn+5LcEp1toHQzzu8j8/RjWi/l+GFW0W/omCiuqp2MAP/IJUbLwmx5HdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qaVy9/S+0U8O50SClMIi+jFuCwv27/03LNFjbRTuvRg=;
+	b=O+PQP283KDDALzc1JPmtqbr+zlkgpw4viwWElswZVElM73V0VGG72GuAgXcy0RY8hfxP
+	 vjOySx0hery+1ywD1d/jW552pYeajDy0QMLM9mXcFGUNkHyqr3bApXXkKNjzSPNmCPYxn
+	 zmINuXhpifyY+ZWSi3dyDwyvGw34YKbjU4Z7ez/JAG6plQYAzI7/deagGuKvPlkLmgID8
+	 chMfbXHiZI+KP/tYvY3GjG3aQKzdIoBOLPRT0e/LzP3hZJGfzUaUOIPZ6Y+bR5FxOOcen
+	 X1+4iYhchccbZC/1JPpabpYmWYbdLK9w8XdngybwIG5wMF/RhWHBCvDNwxWMZO7Lurw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3jqpCvh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=hammerspace.com;
+	spf=pass smtp.mailfrom=hammerspace.com;
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=PxbLO9oG;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA892606B277
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 15:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACCD606A32C
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 15:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACCD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3jqpCvh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9A21F00899;
-	Thu,  3 Dec 2026 15:01:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310096;
-	bh=9LxkV2tu5SKBBZEbUhZIZrh7Jruf6AQGZ0seeYvM+NI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=R3jqpCvh8/ZXmdyMiqIJroVjOHtupeVyeTQCZ4jPr8ukQiy5EK9i+hM0ewa72H6Pq
-	 z0ovTK61mxODRlnyB8EIGIRs2yZxL4eE5Tmfs/PHwO5jt2JrgemnewNCfkYZCf/B5D
-	 85yGnUw/hzl4sZTvilHXq3V5kH4OUXfpNnQI+pPZ1v/a7bKfdjgmZ+xx1J1Ur+y9UY
-	 Rh38m7L6R9H2bnYAguofG+B3eZi8p4dkfyynP33DueJdofB7YnGUnBvnT7fCtXEWoS
-	 8awpSxtnjw+ezn7M6CLbAnXwUcUHto+RILWHEioQAlJbaUrmP5HpUgq3FRpLByjQFg
-	 q0Z+s6Nz7MEAA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 2A992F40066;
-	Thu,  3 Dec 2026 10:01:35 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 03 Dec 2026 10:01:35 -0500
-X-ME-Sender: <xms:T4QRa1S22k59YmdJehqJegqF0uXaZS56FB5xH9Sdq-2XhImuEi4IXQ>
-    <xme:T4QRa5nt7dtudLKBiurbfjP-ap7xvERTx5STDRw70XuyL7v5otZwPyMnrGxQ1zF3K
-    53_INC_OR7emJcEaI0NTZ1ZFFOY4b2-jQP-SIcP_oqURL7DRQZjrl_M>
-X-ME-Proxy-Cause: dmFkZTFt3DotCTOU37b6MKwfS4zTBuAqjcPBd2u7sM3v/uCyrqZmAHwjlXelbEPqFOtRDr
-    +8KrlRj8tD2f1lZ4kQIM6BoTdaDxmKcMZ0GZjifQdjFR6rFW2f7LlqwnUxLw1VA0XYceJM
-    g6NFyxjz0q5+qK0t0zagepk4VxlkVs53E3eA3r6E++CWZq8sX8zHJ9nyeSkZ1+iASo1cpr
-    tZfgL5ZlAIHItM2Z27k3/E+OT6SfQILqK0TfoqH2Bv3FdCe6UARl1VV34XYfCj0lFkdiHR
-    eGbGb2no4eeTBuTk9cUvu34yR2nPUbq6L8K5VjxSSWIhkYfgI4An8pb3K6Tcf5cUgNw+s3
-    OjIBAw5qSgAU6QWRccn+FDrnbibwtrwR4602MNXY+2KHhHX2kDjUKRkPD9181Jnas4vnG/
-    Js//Ag7nDeQWX60LGG25dIZVQAx8QqbJDLxaKrTYz77hgIDNYR9+tU3D5Q5/yJwRGdX2Cr
-    iEhaykWNR2D7sv/yMNngkk0PuS+1i6kJUUyl42FMgLWZ1OnRn7OJD9SAVLJEphJnmtbv+4
-    15BrZ0OTCfqAC8OVuf2mAmON6jp0q573nRimiipozDIqSSNv+PuB1KTCFDxt4oEoGKSwpt
-    ZrQ5qVS0LTZzruqYaLuFFmMCWWjXkG8jtNZUwNarKDg7e9X0lkuOovzHO7sQ
-X-ME-Proxy: <xmx:T4QRawxOYdZX6qcGhv2GFJJ22Jo1OTzCII1Pr-GpRVfU682EGOceFg>
-    <xmx:T4QRa3UEEj9-UAknJEGYjnICQkeAq3VnDewFMs4g9nltRjponaMW5w>
-    <xmx:T4QRa8_bpvhBToryDD3fhPZn436m7PO2FW-j1TW9aCj0lJtdA6ZHrg>
-    <xmx:T4QRa6sIXsYs-ydPzRGSTzwMi3akPPHb3cMx_WvPQKr0cnKZgn_60g>
-    <xmx:T4QRa827N832PRlFGTAsgWApBr-Cr3QqyujyLPSV-knZn-Kojr84RRP->
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 00375780070; Thu,  3 Dec 2026 10:01:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=PxbLO9oG
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9497a167a6aso114758185a.1
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 07:13:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hammerspace.com; s=google; t=1796310803; x=1796915603; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qaVy9/S+0U8O50SClMIi+jFuCwv27/03LNFjbRTuvRg=;
+        b=PxbLO9oGbqOnWDn6L9R9n2HNrJQsIG6IM7NEV9i812etKLtW7tfQCZl/A/Qx7gXf96
+         JSItWKkUW3VkpWMCyUcdZPu0UtJ4S8JAJhOMeVDf9uc1VRV6rzfhdOv5onmaEZf6vkQK
+         Ea+oRf8j4XDMkLcR7CqNqc9d24fzmP/Gg0hfWW5VQT3kvFjcXdl23i0NVRfVD3ODX6Nt
+         2wrEhX9aH0sHLkTaAzAZtcxGrfqWFTZfUWvo2z9LJsq7k+KdG+JDAFaz8XLu67DAUqLl
+         3osOZyzDxMt+1wE9rggUjOTd5YuoXeUiVjn1v/2SJsSfAFB8Prd6pLbOZ+JXT7ldJwEp
+         sc6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310803; x=1796915603;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qaVy9/S+0U8O50SClMIi+jFuCwv27/03LNFjbRTuvRg=;
+        b=Jp2bHblufzIGSVgW3VcpZvF71UAqpPnSqZaWpAHD985IGtRTUakGPRQZulIlt461BN
+         l2hWS+YQ7Sahhd8G+uPHum+da5k/+r2SZchMpdkPVAz8wdwXAyBcZ0dQTkpo7f6u4UXk
+         db/Bxp8ITCgsX4cvymZ+/HkSW4rtgmn2eYzD+UI85/TWqFXa8vFeHaD6sW0azgig18J6
+         AZXq1Czyv9MeBmZAjSGIvEA0Ayt40s/zUhF1GdLbmVuUgv5RDjGjv4cY7Rjkd7yEE7ej
+         ssLHJA8C9mpsWao4FexKQNj/Oe3XBOhnvFt5RNhGikRvxUH8fMTzCzudd52aNUQa5ntt
+         Aapg==
+X-Forwarded-Encrypted: i=1; AL+hErGAhI3LKEAGGz7AgjeKKOVk6EzdziEkNSNlN1X/FhpzcAvf/P7EQYe2lwpb8oYmsXcHV6UKcaHBdWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LsLUjZLTrJr3mOhN1MW+6J1ZYaerin2B1WVYp+K3ECPDUKpZM
+	esjbWjubXTA0ZH0a+axtNz+YoMDY9zx8fcUbjIxPjSpij/zbX5wav1Kf6jHchqswPOY=
+X-Gm-Gg: AZFdTZc0Q9O4OZgHkdTE3ItsNJXhYMcv6GY6GxTUXDnztr5/YhYqyGRqHlKZVp9RZ41
+	sfy0epxnGbgsQcqYhk7RQ7Hbpm3HtMHsU83OqH3rLsihov9Rwu6Y1cbsBqGPqzsUfwcdTp9aHGH
+	rad1BSSzIc+Y7UxCaICpiFvjlkQZ46kUsQ3LiN+BWBiEPtmtVlCdMaKcC0LPJLJh6lEE6SPnktO
+	ijz7HGz/Henu4uzRSjBSCko7DjlH5nhcm+3/YizmTqslGIGWrtV1/DWOvO8lARRJ/x7jL1nMA8W
+	UZjDH8pyK05mJFIbt4JcJCIraV7DJ9B7+Lm8YlqWZ0QoHLEjFGzVTpdEQ8bM+U9tbomxKSTS3cS
+	Q39QSA1BpljDeWd9hpW6srs3WaCBgPOvzYknvUvEp4bSRysjG1Av67+FXOtakwj+m6d7j1JjUt5
+	5lyG6HHoAMUB8hkazuwC4rnKQ9S0Jbgy25TkKFqTKH9tZQppz2SjTgRe+YUlyDOuTfNfEcgH+CB
+	Y+ejNxvoN3kXZQeyC6VHRl1/JKH0I1WKi529OoH+bkd8cMnvoWlJYG5lqNsRAfYocF0tdVST8Ew
+	qhB6pXYP/njFacsOhvRbVmZC/VvTj5C9w8pOIDYFj3pachlcF9+qQg9YYfQj1UV19vGlGbVQlM9
+	MN2OnagF6EsO/Sm4F4sGoMhnHbNQVWlC8BK+Mlaw=
+X-Received: by 2002:a05:620a:4045:b0:949:8109:67e7 with SMTP id af79cd13be357-94a72337e41mr415432285a.36.1796310802855;
+        Thu, 03 Dec 2026 07:13:22 -0800 (PST)
+Received: from localhost (pool-68-160-167-46.bstnma.fios.verizon.net. [68.160.167.46])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm3361741085a.36.2026.12.03.07.13.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:13:22 -0800 (PST)
+Sender: Mike Snitzer <mike.snitzer@hammerspace.com>
+From: Mike Snitzer <snitzer@hammerspace.com>
+X-Google-Original-From: Mike Snitzer <snitzer@kernel.org>
+Date: Thu, 3 Dec 2026 10:13:21 -0500
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org
+Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
+ back shared pages
+Message-ID: <axGHEUegsqw42dWO@hammerspace.com>
+References: <20261112190911.84702-1-snitzer@kernel.org>
+ <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
+ <avtr9YaUNyjGHk4h@kernel.org>
+ <axCkYqYo0E4DzscV@hammerspace.com>
+ <axE0vh_NJDG_pSM_@infradead.org>
+ <axF2q7AuLuSzQ75M@hammerspace.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,106 +107,51 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AmJvenj9o5N7
-Date: Thu, 03 Dec 2026 10:01:14 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jiwoong Wi" <dwdnlzj@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
-Cc: "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, linux-nfs@vger.kernel.org,
- BoB_Tobabz <bobtobabz@gmail.com>
-Message-Id: <2e83b623-8713-4dd9-9133-0a68a625e445@app.fastmail.com>
-In-Reply-To: <20261202132114.31702-1-dwdnlzj@gmail.com>
-References: <20261202132114.31702-1-dwdnlzj@gmail.com>
-Subject: Re: [PATCH 1/2] SUNRPC: reject oversized legacy GSS init keys
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axF2q7AuLuSzQ75M@hammerspace.com>
 
+[trimmed my frustrations, my point stands: misaligned IO matters]
 
-
-On Wed, Dec 2, 2026, at 8:21 AM, Jiwoong Wi wrote:
-> rsi_request() encodes the context handle and input token as two hex
-> fields in a single PAGE_SIZE upcall buffer. A key that exceeds the
-> buffer cannot be delivered to the userspace GSS helper, but
-> svcauth_gss_legacy_init() first copies the token and rsi_lookup()
-> retains it in the cache. Distinct oversized keys can thus leave
-> unserviceable cache entries and consume memory.
->
-> Check the encoded key length before allocating the input token. Account
-> for both "\\x" prefixes and field separators, while accepting an
-> exact-fit upcall.
->
-> On a 4 KiB arm64 QEMU kernel, the legacy channel accepted exact-fit
-> 4096-byte upcalls for INIT and CONTINUE_INIT. In both cases, a key one
-> byte over the limit was rejected before rsi_alloc() and did not reach
-> the channel. No KASAN, lockdep, Oops, or panic report occurred.
->
-> The vulnerability research and validation were conducted by members of
-> the Tobabz team as part of the Best of the Best 15th program.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
-> ---
->  net/sunrpc/auth_gss/svcauth_gss.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
->
-> diff --git a/net/sunrpc/auth_gss/svcauth_gss.c 
-> b/net/sunrpc/auth_gss/svcauth_gss.c
-> index a7e6edbbc42c..ce84a58bb22b 100644
-> --- a/net/sunrpc/auth_gss/svcauth_gss.c
-> +++ b/net/sunrpc/auth_gss/svcauth_gss.c
-> @@ -95,6 +95,8 @@ static int netobj_equal(struct xdr_netobj *a, struct 
-> xdr_netobj *b)
+On Thu, Dec 03, 2026 at 09:03:23AM -0500, Mike Snitzer wrote:
+> On Thu, Dec 03, 2026 at 01:22:06AM -0800, Christoph Hellwig wrote:
 > 
->  #define	RSI_HASHBITS	6
->  #define	RSI_HASHMAX	(1<<RSI_HASHBITS)
-> +/* Two "\\x" prefixes and two trailing separators. */
-> +#define	RSI_UPCALL_KEY_OVERHEAD	6
+> > all my points about forcing this benchmarketing code onto the kernel
+> > still stand.
 > 
->  struct rsi {
->  	struct cache_head	h;
-> @@ -107,6 +109,14 @@ struct rsi {
->  static struct rsi *rsi_update(struct cache_detail *cd, struct rsi 
-> *new, struct rsi *old);
->  static struct rsi *rsi_lookup(struct cache_detail *cd, struct rsi 
-> *item);
+> Handling misaligned IO isn't some conspiracy.
 > 
-> +static bool rsi_key_too_large(unsigned int handle_len,
-> +			      unsigned int token_len)
-> +{
-> +	unsigned int max_len = (PAGE_SIZE - RSI_UPCALL_KEY_OVERHEAD) / 2;
-> +
-> +	return handle_len > max_len || token_len > max_len - handle_len;
-> +}
-> +
->  static void rsi_free(struct rsi *rsii)
->  {
->  	kfree(rsii->in_handle.data);
-> @@ -1177,6 +1187,10 @@ svcauth_gss_legacy_init(struct svc_rqst *rqstp,
->  		kfree(rsikey.in_handle.data);
->  		return SVC_DENIED;
->  	}
-> +	if (rsi_key_too_large(rsikey.in_handle.len, len)) {
-> +		kfree(rsikey.in_handle.data);
-> +		return SVC_DENIED;
-> +	}
->  	p = xdr_inline_decode(xdr, len);
->  	if (!p) {
->  		kfree(rsikey.in_handle.data);
->
-> base-commit: 86df59b69d8fbacb9ba5aae22291d472f02b15a0
-> -- 
-> 2.50.1 (Apple Git-155)
+> Hopefully Jan, Matthew and/or Christian ... realize my changes to
+> DONTCACHE ...
 
-I don't think there's anything wrong with these two patches. But I wonder
-if it's time to simply remove the svcgssd code paths rather than continuing
-to patch them. Distributions have largely switched to gssproxy and I'm not
-aware of any specific upstream testing that is done for svcgssd.
+are meaningful and that their complexity isolated to:
+1) DONTCACHE
+2) associated generic MM code's flag checks minimal enough that the
+   demonstrated wins are not something we should ignore.
 
-I'll try to post a patch soon that introduces a CONFIG ifdef wrapping this
-code to start the deprecation process.
+> If not ... I tried.
 
+AND I will keep trying because these changes are important.
 
--- 
-Chuck Lever
+So if we could take a step back and not get too hung up (on there being
+a benchmark that shines a big spotlight on how bad Linux is at handling
+misaligned IO) I'd _really_ appreciate it.
+
+For what its worth: I understand the concern about making changes
+to better suboptimal IO ("doctor it hurts when"), this isn't my first
+foray into upstream Linux kernel worthiness.  What I'm saying is: 
+that doubt is noted, but Linux should handle misaligned IO better _if_
+the cost doesn't come at the expense of optimal IO we do want to
+encourage.
+
+I just want misaligned IO to work better, because as much as I hate
+misaligned IO it shouldn't gum up the works, and these narrow changes
+actually achieve that goal for all Linux filesystems (XFS and NFS
+included) without too much complexity.
+
+Please test the changes, try to prove my claims wrong about these
+changes not causing inefficiencies for the fast path (optimally aligned
+IO, etc).
+
+Thanks,
+Mike
