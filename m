@@ -1,96 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317898;
-	b=5nmRRvmJn0JUMPg8rZZTX9xevj8naItx5eh8DeGzPv9y9uiNhhlbESjUvYV8pnw/e2Ra
-	 DLVIVp05sSWWSDjr704hopCWWY99FNR9UcVytufOBExRJtOYY6sH9ycDdYjJH4M6tpdKd
-	 XZJKkJjqFW9LEuHVKApaWRbrXkrch/lS8dUXhH58nEa6Auq0aSJemseNhUB0r+nvVS9cw
-	 ajoVoI52H8rH3ppHwp+m7PSWS4zS6C6R+lFZGEuCzvbt6bcpivCki+Bq9bO4lBwzsh33s
-	 PDMV9BVp1RmPqz0pLOqfaoqor9IBfq202Au8PJgdzDBidU3YgxwV/sBLhQxcHcL1VKQ==
+	t=1796318680;
+	b=E1zL/fkA0bbsRxBF8pIhMlbGrKq2oSeK4AHGyzYBLWx0yyKh18q4y+tkWgz/F0P21UVe
+	 MFoYz32Ja6c6DuYI+gZrYBN2COkL9XyjjjzLgGBAPGsa+RBvyZF68q7qZFbAY2++i+qjz
+	 RTO5HCSjeKWgZYEFGR/eDw3bkhBR+qMOOBjSrDtWt3Q+7+lkeSHCMJw0pHf02ZWZ2wkRJ
+	 nOlXJj0ITs5L8pJur4c2s0uvccFR+geD74O4rZ9pqjmHTaLulB+2c+pMNOZZAvWusL1ex
+	 zAypLJwi5UPnPTBi3jhP1RqjI4nAioV/Vzmu0FpHC8HYyAm6uq5AKD9KEn7d8pIsdIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:X-Mailer:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type;
-	bh=7eWqhoFKAx3x6W1xkPvQbiIy/eAXO8jDr/UuqEOEPkQ=;
-	b=XBbopA1efIWxh3siipE7+eqKdXKLOh6lcOceeB1mcQovwXE/0pFi3gSQ9F4sZ10x2UfF
-	 S05HOjr/Frrtq2vLi3LZIF/fLl7wGS80HL0YP34niPrCxpWdr1IUQLgqdbMfe8ITteJBz
-	 wJW8G6MsAtRWlEwmPjalYndXoagvYVGlQK8NT+pxnT/mNoQTmUVfOd3rS2DkCOeK/asvz
-	 7pfPPq2k4Qmdfy5Ks3LlYnKC/dxmSXuGYHW93nwaqyTjwIwTBY5k79ibkmBzkZp6CmIEq
-	 NVOrcb2mXKt851w1IqUXx8B2w8Zx/89KStCvtQDlAeoGx45nQjEkel6+ohHnWiO+C0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318680;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=Z6omPfv9F0hBVgKR6tkcJq1N3mVodz5kP9iAJIEc3A0=;
+	b=Q32lN3ayc43lU6L7AHsBsveEwY0GQd5Jvo4RF6mW+TjQm6ORC7rR7w1Y1eUfihf2E7Bw
+	 Uy/qJ5DJXXrcHmfscWapNtAUpAWOazdcrO/VPDaxPSSR6sRpZJmjzutUSEVRP5ibHSWRO
+	 /XUhb4gcH5KWGY/X6IPwfBZUOcjanqrwqQfAQMtKCisFdYbu2uVRwpMP/qiEekupu+ca3
+	 gA7Ifm+TUuWZTbQkT/Ed6+fjWRoKOWvlzvKYwAKX9OxrAQK7WVe5Ggr/hL6V3R4utRSPX
+	 eaVNc4f5NGN2rh45iJsaqx4xsyHqcXPPGF5eyrgZyAQngAAiy1t1Wq9DNHPnEv/kc2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hammerspace.com;
-	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=N5MJykUQ;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv8ihNI9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA13A606A683
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 17:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA13A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D7B606A32C
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 17:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=N5MJykUQ
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b76e3c8cso44680a34.1
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 09:11:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796317897; x=1796922697; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7eWqhoFKAx3x6W1xkPvQbiIy/eAXO8jDr/UuqEOEPkQ=;
-        b=N5MJykUQGi7ObzzJPbvp15kDYZsQLMTGgj/FN13+GZi+InhuwQuxujl/Zt6HTIO+sG
-         DK5Dis3R6jfinLiftVje8MsGDIpJnQ/cw7o16/F+KVMRdlaWnJ2dysnFFABTlrgIGc33
-         cCkcVaGqjK4q05aiFGNXGV0XeLlMamGi9aB/tHntocZTAISjd8z0S9VBXxys4u8vL/gu
-         onda9c4a3ZsH8wXJEjndEJVor513J9LQXvEmJkSYrsmuAqiNYLKYOJ8yOAFEr31Kd504
-         MHDlaAH9RlF/mFg8UlsC3HjImstJrQUZlrxGEY7ou5CeJR0Ag4cqNow8faE3rAGqlP+b
-         AWDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317897; x=1796922697;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7eWqhoFKAx3x6W1xkPvQbiIy/eAXO8jDr/UuqEOEPkQ=;
-        b=S0TiBcyLhqXI0Jpl3fhfLt0QdkbVsdJgZY7T+BSzcX1wSyOFb8kAStbbhnQdHsjTQK
-         M1lmAlxoKz9Sk+seXNRb+YAoXIzn8GQaL56xw7U6Kf3LUlPYPnoVDuG6A1LGCI8MyfD9
-         KHSPvewQS0WDkxpKycg+/6B9gVa3EmcEKRJOm/Ek04iWpgBY3YgS9NcEHaxqD1VeCakn
-         I+i0s+Ox7dkQcbVxpwjp6BdlF2wp4LmvMhqpRs5ikZvWx6d8GoPBFl/JHpAx1fgRTHQm
-         kX+P6BnqVtK9MO/ZmM3iM8fN8g2rQ9EB6/ZKzLRmUge2Tet/fWBytu0meb1Qoa8SUGlP
-         pyyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpCwg9PoD4hE+fY3cAH/iwtArINoKCWi4+GZpEEM/c8UqtNJ51Z/GHgzNAnL335mzaYUQwiDWMcts=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AI7myaCG4QAsVDlv6uBeNmwuy73nN9OwH6u8PRVSYrPzJ+0OG
-	WPHpd4inO283Om8PK6tD3V8HbdCQZjsuJ39ngUVGoELJQ3nGo/T3C5a4IhEpr4sSFoY=
-X-Gm-Gg: AZFdTZd7xD17nL8rlpSuhPzRA33txcg9jAXoHMEB1oB7Ksx6pn/SDFB+O9F9u9rQXJb
-	z9f1dSli6DJQ/IjI+DKTvsogffrYdkAkc0pO+CohdUg/ZCOrQe4dL6OtEFuJHq17o55stMzxN5t
-	wbkqOcPpaFHz7tdCAiFDDfC3vYbr2h1GAPHhRtQZsPBvptxqQeVMw7BJrv+7t4LqOHU1w8WBG18
-	p023ea3sXOT6OMlL06DtbOFFC2v+2ectgDfbSdfb05ZyPLNKvPCy6/0g70x73asWunVDGZ61MMk
-	7FW/tvZKqsku7jTf4T+Y6Hs1+Chy1HqLxgCMq+Km22l/R5VfYAYCbcUfoujZdhsItbBfd11TiqB
-	t79rP0mXBO+2tiUSHkU+V6aENWtHGz3DEhUtVqMJpOWheYiqFFJRzGSZAPDqcK2wKi+B3Z/3bNx
-	RaGSJWonGEe6Bfbi9XNfr2OWWqkoXKvxtPCtA9riVH6EO+3brCSQB6jsYqg+NFjuXIirZc0lVCe
-	UZHQGPDSkajoScSPzi6gtl2X/u6P3Ib7EdYpkezVkUZ/YpPh/T0AoeZ4aqs74eUpvXJqmaXfnxc
-	EHjB5oTgHC+Zonu5DTffqgtsuFjykrisYpiduGxVfX8RCfXQg0uZ0vIHXenNXY1QEfmgdQ==
-X-Received: by 2002:a05:6820:c5c2:10b0:6d7:a13d:fd7b with SMTP id 006d021491bc7-71b3942fc1cmr24442449eaf.28.1796317896596;
-        Thu, 03 Dec 2026 09:11:36 -0800 (PST)
-Received: from [192.168.254.51] ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beef0747asm215107eaf.2.2026.12.03.09.11.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:11:34 -0800 (PST)
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
-X-Google-Original-From: Benjamin Coddington <bcodding@hammerspace.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
- Thomas Haynes <loghyr@gmail.com>,
- Linux NFS Mailing List <linux-nfs@vger.kernel.org>
-Subject: Re: support for RT data checksums v2
-Date: Thu, 03 Dec 2026 12:11:32 -0500
-X-Mailer: MailMate (2.0r6272)
-Message-ID: <049F10AB-3AA6-4EE7-B521-A773456C94B8@hammerspace.com>
-In-Reply-To: <20261104085929.317544-1-hch@lst.de>
-References: <20261104085929.317544-1-hch@lst.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv8ihNI9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31421F000C1;
+	Thu,  3 Dec 2026 17:24:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796318680;
+	bh=Z6omPfv9F0hBVgKR6tkcJq1N3mVodz5kP9iAJIEc3A0=;
+	h=Subject:From:To:Date:In-Reply-To:References;
+	b=Tv8ihNI9krVF5cZDOVoRWcvOGV0s5k18fJwFPlKMOsVVoj1PG9nswwTfvW/sXn4Hf
+	 BeYOtzyxfhLgXSxmFaY6JyTF17uW4Tvf9CKk9AN2N6klbCw8lDXURQew7jcAgaA/VA
+	 cZ/Vb6N0Ba6elWpk67N8aGaF1j8NOoh60UPs35/dXBncUBlXg2RLSq42d3uAGVVqaw
+	 NLPpYl8RLPH945AAzPWjTV9e/kU4k/Pz00CxPQ+nFRiY3T+f+4s+PW9mbBy7DvgWC5
+	 heY2lF9Lb9tHHRQqVeur9/2+1rC1/rlNAd7a85VHfsP0/o5v0p3o8JlQqu1D5fygBF
+	 IW7tmabI9tZWw==
+Message-ID: <e942e9d5bc2792d740b7c86c625ed02c38b9f87f.camel@kernel.org>
+Subject: Re: NFSDv3 alone can't export btrfs dirs: mount.nfs: mount(2):
+ Stale file handle
+From: Jeff Layton <jlayton@kernel.org>
+To: Marius Dinu via Bugspray Bot <bugbot@kernel.org>, 
+	linux-nfs@vger.kernel.org, anna@kernel.org, cel@kernel.org,
+ trondmy@kernel.org
+Date: Thu, 03 Dec 2026 12:24:37 -0500
+In-Reply-To: <20261203-b221788c0-8b47dbb925d2@bugzilla.kernel.org>
+References: <20261203-b221788c0-8b47dbb925d2@bugzilla.kernel.org>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
+ n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
+ egyjnSsFt7EGoDjdKqr1TS9syJYFjagYtvWk/UfHlW09X+jOh4vYtfX7iYSx/NfqV3W1D7EDi0PqV
+ T2h6v8i8YqsATFPwO4nuiTmL6I40ZofxVd+9wdRI4Db8yUNA4ZSP2nqLcLtFjClYRBoJvRWvsv4lm
+ 0OX6MYPtv76hka8lW4mnRmZqqx3UtfHX/hF/zH24Gj7A6sYKYLCU3YrI2Ogiu7/ksKcl7goQjpvtV
+ YrOOI5VGLHge0awt7bhMCTM9KAfPc+xL/ZxAMVWd3NCk5SamL2cE99UWgtvNOIYU8m6EjTLhsj8sn
+ VluJH0/RcxEeFbnSaswVChNSGa7mXJrTR22lRL6ZPjdMgS2Km90haWPRc8Wolcz07Y2se0xpGVLEQ
+ cDEsvv5IMmeMe1/qLZ6NaVkNuL3WOXvxaVT9USW1+/SGipO2IpKJjeDZfehlB/kpfF24+RrK+seQf
+ CBYyUE8QJpvTZyfUHNYldXlrjO6n5MdOempLqWpfOmcGkwnyNRBR46g/jf8KnPRwXs509yAqDB6sE
+ LZH+yWr9LQZEwARAQABtCVKZWZmIExheXRvbiA8amxheXRvbkBwb29jaGllcmVkcy5uZXQ+iQI7BB
+ MBAgAlAhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAUCTpXWPAIZAQAKCRAADmhBGVaCFc65D/4
+ gBLNMHopQYgG/9RIM3kgFCCQV0pLv0hcg1cjr+bPI5f1PzJoOVi9s0wBDHwp8+vtHgYhM54yt43uI
+ 7Htij0RHFL5eFqoVT4TSfAg2qlvNemJEOY0e4daljjmZM7UtmpGs9NN0r9r50W82eb5Kw5bc/r0km
+ R/arUS2st+ecRsCnwAOj6HiURwIgfDMHGPtSkoPpu3DDp/cjcYUg3HaOJuTjtGHFH963B+f+hyQ2B
+ rQZBBE76ErgTDJ2Db9Ey0kw7VEZ4I2nnVUY9B5dE2pJFVO5HJBMp30fUGKvwaKqYCU2iAKxdmJXRI
+ ONb7dSde8LqZahuunPDMZyMA5+mkQl7kpIpR6kVDIiqmxzRuPeiMP7O2FCUlS2DnJnRVrHmCljLkZ
+ Wf7ZUA22wJpepBligemtSRSbqCyZ3B48zJ8g5B8xLEntPo/NknSJaYRvfEQqGxgk5kkNWMIMDkfQO
+ lDSXZvoxqU9wFH/9jTv1/6p8dHeGM0BsbBLMqQaqnWiVt5mG92E1zkOW69LnoozE6Le+12DsNW7Rj
+ iR5K+27MObjXEYIW7FIvNN/TQ6U1EOsdxwB8o//Yfc3p2QqPr5uS93SDDan5ehH59BnHpguTc27Xi
+ QQZ9EGiieCUx6Zh2ze3X2UW9YNzE15uKwkkuEIj60NvQRmEDfweYfOfPVOueC+iFifbQgSmVmZiBM
+ YXl0b24gPGpsYXl0b25AcmVkaGF0LmNvbT6JAjgEEwECACIFAk6V0q0CGwMGCwkIBwMCBhUIAgkKC
+ wQWAgMBAh4BAheAAAoJEAAOaEEZVoIViKUQALpvsacTMWWOd7SlPFzIYy2/fjvKlfB/Xs4YdNcf9q
+ LqF+lk2RBUHdR/dGwZpvw/OLmnZ8TryDo2zXVJNWEEUFNc7wQpl3i78r6UU/GUY/RQmOgPhs3epQC
+ 3PMJj4xFx+VuVcf/MXgDDdBUHaCTT793hyBeDbQuciARDJAW24Q1RCmjcwWIV/pgrlFa4lAXsmhoa
+ c8UPc82Ijrs6ivlTweFf16VBc4nSLX5FB3ls7S5noRhm5/Zsd4PGPgIHgCZcPgkAnU1S/A/rSqf3F
+ LpU+CbVBDvlVAnOq9gfNF+QiTlOHdZVIe4gEYAU3CUjbleywQqV02BKxPVM0C5/oVjMVx3bri75n1
+ TkBYGmqAXy9usCkHIsG5CBHmphv9MHmqMZQVsxvCzfnI5IO1+7MoloeeW/lxuyd0pU88dZsV/riHw
+ 87i2GJUJtVlMl5IGBNFpqoNUoqmvRfEMeXhy/kUX4Xc03I1coZIgmwLmCSXwx9MaCPFzV/dOOrju2
+ xjO+2sYyB5BNtxRqUEyXglpujFZqJxxau7E0eXoYgoY9gtFGsspzFkVNntamVXEWVVgzJJr/EWW0y
+ +jNd54MfPRqH+eCGuqlnNLktSAVz1MvVRY1dxUltSlDZT7P2bUoMorIPu8p7ZCg9dyX1+9T6Muc5d
+ Hxf/BBP/ir+3e8JTFQBFOiLNdFtB9KZWZmIExheXRvbiA8amxheXRvbkBzYW1iYS5vcmc+iQI4BBM
+ BAgAiBQJOldK9AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRAADmhBGVaCFWgWD/0ZRi4h
+ N9FK2BdQs9RwNnFZUr7JidAWfCrs37XrA/56olQl3ojn0fQtrP4DbTmCuh0SfMijB24psy1GnkPep
+ naQ6VRf7Dxg/Y8muZELSOtsv2CKt3/02J1BBitrkkqmHyni5fLLYYg6fub0T/8Kwo1qGPdu1hx2BQ
+ RERYtQ/S5d/T0cACdlzi6w8rs5f09hU9Tu4qV1JLKmBTgUWKN969HPRkxiojLQziHVyM/weR5Reu6
+ FZVNuVBGqBD+sfk/c98VJHjsQhYJijcsmgMb1NohAzwrBKcSGKOWJToGEO/1RkIN8tqGnYNp2G+aR
+ 685D0chgTl1WzPRM6mFG1+n2b2RR95DxumKVpwBwdLPoCkI24JkeDJ7lXSe3uFWISstFGt0HL8Eew
+ P8RuGC8s5h7Ct91HMNQTbjgA+Vi1foWUVXpEintAKgoywaIDlJfTZIl6Ew8ETN/7DLy8bXYgq0Xzh
+ aKg3CnOUuGQV5/nl4OAX/3jocT5Cz/OtAiNYj5mLPeL5z2ZszjoCAH6caqsF2oLyAnLqRgDgR+wTQ
+ T6gMhr2IRsl+cp8gPHBwQ4uZMb+X00c/Amm9VfviT+BI7B66cnC7Zv6Gvmtu2rEjWDGWPqUgccB7h
+ dMKnKDthkA227/82tYoFiFMb/NwtgGrn5n2vwJyKN6SEoygGrNt0SI84y6hEVbQlSmVmZiBMYXl0b
+ 24gPGpsYXl0b25AcHJpbWFyeWRhdGEuY29tPokCOQQTAQIAIwUCU4xmKQIbAwcLCQgHAwIBBhUIAg
+ kKCwQWAgMBAh4BAheAAAoJEAAOaEEZVoIV1H0P/j4OUTwFd7BBbpoSp695qb6HqCzWMuExsp8nZjr
+ uymMaeZbGr3OWMNEXRI1FWNHMtcMHWLP/RaDqCJil28proO+PQ/yPhsr2QqJcW4nr91tBrv/MqItu
+ AXLYlsgXqp4BxLP67bzRJ1Bd2x0bWXurpEXY//VBOLnODqThGEcL7jouwjmnRh9FTKZfBDpFRaEfD
+ FOXIfAkMKBa/c9TQwRpx2DPsl3eFWVCNuNGKeGsirLqCxUg5kWTxEorROppz9oU4HPicL6rRH22Ce
+ 6nOAON2vHvhkUuO3GbffhrcsPD4DaYup4ic+DxWm+DaSSRJ+e1yJvwi6NmQ9P9UAuLG93S2MdNNbo
+ sZ9P8k2mTOVKMc+GooI9Ve/vH8unwitwo7ORMVXhJeU6Q0X7zf3SjwDq2lBhn1DSuTsn2DbsNTiDv
+ qrAaCvbsTsw+SZRwF85eG67eAwouYk+dnKmp1q57LDKMyzysij2oDKbcBlwB/TeX16p8+LxECv51a
+ sjS9TInnipssssUDrHIvoTTXWcz7Y5wIngxDFwT8rPY3EggzLGfK5Zx2Q5S/N0FfmADmKknG/D8qG
+ IcJE574D956tiUDKN4I+/g125ORR1v7bP+OIaayAvq17RP+qcAqkxc0x8iCYVCYDouDyNvWPGRhbL
+ UO7mlBpjW9jK9e2fvZY9iw3QzIPGKtClKZWZmIExheXRvbiA8amVmZi5sYXl0b25AcHJpbWFyeWRh
+ dGEuY29tPokCOQQTAQIAIwUCU4xmUAIbAwcLCQgHAwIBBhUIAgkKCwQWAgMBAh4BAheAAAoJEAAOa
+ EEZVoIVzJoQALFCS6n/FHQS+hIzHIb56JbokhK0AFqoLVzLKzrnaeXhE5isWcVg0eoV2oTScIwUSU
+ apy94if69tnUo4Q7YNt8/6yFM6hwZAxFjOXR0ciGE3Q+Z1zi49Ox51yjGMQGxlakV9ep4sV/d5a50
+ M+LFTmYSAFp6HY23JN9PkjVJC4PUv5DYRbOZ6Y1+TfXKBAewMVqtwT1Y+LPlfmI8dbbbuUX/kKZ5d
+ dhV2736fgyfpslvJKYl0YifUOVy4D1G/oSycyHkJG78OvX4JKcf2kKzVvg7/Rnv+AueCfFQ6nGwPn
+ 0P91I7TEOC4XfZ6a1K3uTp4fPPs1Wn75X7K8lzJP/p8lme40uqwAyBjk+IA5VGd+CVRiyJTpGZwA0
+ jwSYLyXboX+Dqm9pSYzmC9+/AE7lIgpWj+3iNisp1SWtHc4pdtQ5EU2SEz8yKvDbD0lNDbv4ljI7e
+ flPsvN6vOrxz24mCliEco5DwhpaaSnzWnbAPXhQDWb/lUgs/JNk8dtwmvWnqCwRqElMLVisAbJmC0
+ BhZ/Ab4sph3EaiZfdXKhiQqSGdK4La3OTJOJYZphPdGgnkvDV9Pl1QZ0ijXQrVIy3zd6VCNaKYq7B
+ AKidn5g/2Q8oio9Tf4XfdZ9dtwcB+bwDJFgvvDYaZ5bI3ln4V3EyW5i2NfXazz/GA/I/ZtbsigCFc
+ 8ftCBKZWZmIExheXRvbiA8amxheXRvbkBrZXJuZWwub3JnPokCOAQTAQIAIgUCWe8u6AIbAwYLCQg
+ HAwIGFQgCCQoLBBYCAwECHgECF4AACgkQAA5oQRlWghUuCg/+Lb/xGxZD2Q1oJVAE37uW308UpVSD
+ 2tAMJUvFTdDbfe3zKlPDTuVsyNsALBGclPLagJ5ZTP+Vp2irAN9uwBuacBOTtmOdz4ZN2tdvNgozz
+ uxp4CHBDVzAslUi2idy+xpsp47DWPxYFIRP3M8QG/aNW052LaPc0cedYxp8+9eiVUNpxF4SiU4i9J
+ DfX/sn9XcfoVZIxMpCRE750zvJvcCUz9HojsrMQ1NFc7MFT1z3MOW2/RlzPcog7xvR5ENPH19ojRD
+ CHqumUHRry+RF0lH00clzX/W8OrQJZtoBPXv9ahka/Vp7kEulcBJr1cH5Wz/WprhsIM7U9pse1f1g
+ Yy9YbXtWctUz8uvDR7shsQxAhX3qO7DilMtuGo1v97I/Kx4gXQ52syh/w6EBny71CZrOgD6kJwPVV
+ AaM1LRC28muq91WCFhs/nzHozpbzcheyGtMUI2Ao4K6mnY+3zIuXPygZMFr9KXE6fF7HzKxKuZMJO
+ aEZCiDOq0anx6FmOzs5E6Jqdpo/mtI8beK+BE7Va6ni7YrQlnT0i3vaTVMTiCThbqsB20VrbMjlhp
+ f8lfK1XVNbRq/R7GZ9zHESlsa35ha60yd/j3pu5hT2xyy8krV8vGhHvnJ1XRMJBAB/UYb6FyC7S+m
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,30 +136,101 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
 
-On 4 Nov 2026, at 3:57, Christoph Hellwig wrote:
->  - exposing the checksum to userspace through io_uring with
->    IORING_RW_ATTR_FLAG_PI.  A prototype of this exists, but it needs
->    a bit more rework of common code than I'd like for the initial
->    review.
+On Thu, 2026-12-03 at 16:42 +0000, Marius Dinu via Bugspray Bot wrote:
+> Marius Dinu writes via Kernel.org Bugzilla:
+>=20
+> Hi.
+>=20
+> Kernel v7.2-rc4, git master branch, self-built.
+>=20
+> When built without CONFIG_NFSD_V4, all clients fail to mount directories =
+shared from btrfs.
+>=20
+> To reproduce the bug:
+>=20
+> 1) Build a kernel with this config and boot it:
+>=20
+> # zgrep -E 'CONFIG_BTRFS|CONFIG_EXPORTFS|CONFIG_NFS' /proc/config.gz
+> CONFIG_BTRFS_FS=3Dy
+> # CONFIG_BTRFS_FS_POSIX_ACL is not set
+> # CONFIG_BTRFS_FS_RUN_SANITY_TESTS is not set
+> # CONFIG_BTRFS_DEBUG is not set
+> # CONFIG_BTRFS_ASSERT is not set
+> # CONFIG_BTRFS_EXPERIMENTAL is not set
+> CONFIG_EXPORTFS=3Dy
+> CONFIG_EXPORTFS_BLOCK_OPS=3Dy
+> CONFIG_NFS_FS=3Dy
+> # CONFIG_NFS_V2 is not set
+> CONFIG_NFS_V3=3Dy
+> # CONFIG_NFS_V3_ACL is not set
+> # CONFIG_NFS_V4 is not set
+> # CONFIG_NFS_SWAP is not set
+> # CONFIG_NFS_FSCACHE is not set
+> CONFIG_NFS_DEBUG=3Dy
+> # CONFIG_NFS_DISABLE_UDP_SUPPORT is not set
+> CONFIG_NFSD=3Dy
+> # CONFIG_NFSD_V2 is not set
+> # CONFIG_NFSD_V3_ACL is not set
+> # CONFIG_NFSD_V4 is not set
+> CONFIG_NFS_COMMON=3Dy
+> # CONFIG_NFS_LOCALIO is not set
+>=20
+> 2) Start userspace daemons: rpcbind, rpc.nfsd, rpc.mountd, rpc.statd
+>=20
+> 3) Export a btrfs directory (in this example, /build):
+>=20
+>  # cat /etc/exports
+> /build -rw 172.27.143.9
+>=20
+>  # exportfs -rav
+> exporting 172.27.143.9:/build
+>=20
+> 4) Try to mount it from a client (in this example, same machine):
+>=20
+>  # mount -v -t nfs -o vers=3D3,softerr,timeo=3D10,retrans=3D0,fg 172.27.1=
+43.9:/build /mnt/test
+> mount.nfs: timeout set for Sat Jul 25 10:14:23 2026
+> mount.nfs: trying text-based options 'vers=3D3,softerr,timeo=3D3,retrans=
+=3D0,fg,addr=3D172.27.143.9'
+> mount.nfs: prog 100003, trying vers=3D3, prot=3D6
+> mount.nfs: trying 172.27.143.9 prog 100003 vers 3 prot TCP port 2049
+> mount.nfs: prog 100005, trying vers=3D3, prot=3D17
+> mount.nfs: trying 172.27.143.9 prog 100005 vers 3 prot UDP port 56200
+> rpc.mountd: Received NULL request from 172.27.143.9
+> rpc.mountd: Received NULL request from 172.27.143.9
+> rpc.mountd: Received MNT3(/build) request from 172.27.143.9
+> rpc.mountd: v4root_create: path '/' flags 0x12403
+> rpc.mountd: v4root_create: path '/' flags 0x12403
+> rpc.mountd: authenticated mount request from 172.27.143.9:1012 for /build=
+ (/build)
+> rpc.mountd: granted access to /build for 172.27.143.9
+> rpc.mountd: nfsd_fh: inbuf '172.27.143.9 0 \x0000001d00010000'
+> rpc.mountd: denied access to 172.27.143.9
+> rpc.mountd: nfsd_fh: found (nil) path (null)
+> mount.nfs: mount(2): Stale file handle
+> mount.nfs: Stale file handle for 172.27.143.9:/build on /mnt/test
+>=20
+> Note the error: "denied access to 172.27.143.9" and "nfsd_fh: found (nil)=
+ path (null)". That's AFTER the mount request was granted.
+>=20
+> My investigation so far:
+> - selecting CONFIG_NFSD_V4 and nothing else makes the exact same NFSv3 mo=
+unt work
+> - exports from ext2 work even without CONFIG_NFSD_V4, exact same config
+> - adding "fsid=3D0" to options in /etc/exports makes it work without CONF=
+IG_NFSD_V4 even from btrfs
+>=20
+> I suspect that NFSDv3, when v4 is not selected, uses file handles that ar=
+e too short to fit files/dirs coming from btrfs. The auto-generated fsid mi=
+ght be too long.
+>=20
 
-knfsd could use this too, as a pNFS data server.
+I thought that too, but it looks like it's not, actually. It looks like
+the problem is that fsloc_parse() and secinfo_parse() are stubbed out
+when NFSv4 isn't built and that breaks the export downcall parser. I'll
+send a patch soon.
 
-The flexfiles v2 draft (draft-haynes-nfsv4-flexfiles-v2, Tom's on Cc)
-has the client checksum each chunk it writes to a data server, and the
-data server stores that and hands it back on read.  crc32c is one of
-the algorithms.  With rtcsum underneath, nfsd could pass the client's
-crc down with the write and return the stored one on read.
-
-nfsd does its I/O through a kiocb, so IOCB_HAS_METADATA and a struct
-uio_meta would probably work if the file side takes it from any kiocb..
-today only block/fops.c looks at it.  Is your rework headed that way,
-or is the prototype tied to io_uring?
-
-The draft's checksum covers a chunk header plus the payload, one per
-chunk, so it doesn't line up with a per-block crc yet.  Do you already
-know of constraints there? (one tuple per fs block, crc64 for >4k
-blocks, alignment?)
-
-Ben
+Thanks for the bug report!
+--=20
+Jeff Layton <jlayton@kernel.org>
