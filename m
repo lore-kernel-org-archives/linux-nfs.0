@@ -1,121 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796318795;
-	b=jQ3Jwmk355XNsbophRD0f9XO21kGRwaTQMjEyIcpNvPJ4H1CWMoOnuDwoIYtOtCVvqX2
-	 iWXo6ACZdQORtIoBMCqHuvJp7BphsA0/PeMZxKr73d65uje8RRsOJverWISCZ3GPq4C03
-	 m+6pPTxY+JnQ511oObZk1pP6iHDnZ51eMlTB7AdO9CVZT3BusPKxU4JuWt/AK7FzyYAVC
-	 pZWeeYwSVGhSXdhQkZ/CZwpd4ldx2VE4t4thEsL84c4BYN7gEq0Rl40d6oTbwqiWM6KHt
-	 6YEEu9a0+jMqGAfU4nfWotIilYwjrdkvSeXzzW+7/A1ZSiNWwuN8aB1xf61+mVoaROA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318795;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AKfmHuuYpS4I7bu+ljo8YC0xITaVeuVhnpTyZoUoMOE=;
-	b=IvUz6rYNqN5yfJxrtCyQvi4/ZvKVXlajLUGyF6eJfmIEiH9hZ+LojsEFCh4N04o2j+8W
-	 xKSn17bW5T4ZOXoMl5nzF4Gp1Hxj+84t6oSYewU+WwoaDaA0CY8P4KtGC8v+68zGi4V2M
-	 wXKISWTiXZWUS64KSaciCKHpqDCyQPOfTbxF0waxr+2AquylSCetpZByjHNtF2US61QTg
-	 0tzy458SVwvT6oETDzYGIVMNcBST3KC8gxmQGd6ie6O3h09MEUp8Xkhn+KPEz6aJkizMh
-	 UlG2Aj1n+bFmmTDeXShWQotgaoPQ9TXB2CEXoTWHLbL6FnV1RXzG6wD8vttiPYN4SgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d8nulyCj;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=htFJIocK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796319069;
+	b=e7SsohizFGujZpJ8YWC5eIYUkCKOMXFfYxiSTpjG0LD1mgSvr/myvzPMVSRzNP0xijzN
+	 9ebmbPNiBq7BZnq95CxndMP47/nZA43JQ/kNH4AI0SPmeCQvo0Rho2a0i/SVDEiaDS69K
+	 4q+ZHAhrWYTwAkJPvjsb9ue6yNKkDYB/Tg/lkotrEY2D/ql/1LoKMN7iIyHHEj7A8yCYv
+	 BI1CncpSPgLxEfUmAAnYTeLxGZiiEjKgIDXbdWeR9yuXtdg73XUiha1v6QEAN1H7kKI74
+	 nvI19a6c5eoQBv+GS1vs13ftAt54CjhS2oQzPCqq3v1xLOFBehqCdFNr5I0nzM7Fc5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319069;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hmWyPhXSdm0yF1BOy1baxh1x0ccZpFB59LXDz1vR/Yk=;
+	b=gQFAJP5nWZKtTvKU6nIXAx5vRbTKwo5nkeOu+guMQ8jEJEIWJvQOu6kAW9K1xBemre5R
+	 M5b3v+N6obuD7iOohZ6i9waLVrin05dOl3ulpDkIMlBRHn8srGV95d2IDt+rH2WSTEc6g
+	 s33RzCqEVKZqnNabibbHK/2dgq/RbApNu5hOPkxKvIPa5JEqFV+QISx184MC5fTo9x1Y9
+	 DgUwdci5nV5GzQ8HRuzkEUcXqNXl1xKNvAROIFNFcxxbC5gcFTEVF3sp+d0w5DFEVqCRf
+	 mA6ySUN3uqDbaJMnUEP0lJd540bZqRR3467+NefRBm5zyXqzjgURB77pevqPtmqDl0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEugiXXk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558AB606A322
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 17:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558AB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A026B606A33B
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 17:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d8nulyCj;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=htFJIocK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796318794;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AKfmHuuYpS4I7bu+ljo8YC0xITaVeuVhnpTyZoUoMOE=;
-	b=d8nulyCjA3R/GK3GmIyDgHViua3ce8ywkbwSeR3p6iIjnuXhASnpViGqdHhL/jdE8PUrTa
-	vS7pusA+ZUTf5b5tZYu4Qv+p0UUH4gRmwlj9vKFktP19SMikr1WH6DiP7yiMInj/xc+kyv
-	1XxaZYz96Y3jg76qhfR9rzXa1JISKU4=
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
- [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-674-vqoVwjZlOXSGHDkUXhDynA-1; Thu, 3 Dec 2026 17:26:32 +0000
-X-MC-Unique: vqoVwjZlOXSGHDkUXhDynA-1
-X-Mimecast-MFC-AGG-ID: vqoVwjZlOXSGHDkUXhDynA_1796318791
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b97460a133so40609b3a.3
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 09:26:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796318791; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AlAe5ne1xJxb07fwipd2cP/b9GQsT/CWXXRFoBjakjLxV6GCKSil8VX+6VJUgCfuwK
-         5xA/HBcMGg8jZWHjtVfZny0ZT+8uy6COZipLrXfS+PUBAcjEx2NRXDzUd0Xe+BccAZbN
-         /i7Ni7uQa85ieujvOye5qBC/NBc1Xrbg4UmuutcIWHdOalf5eq5y/LcQ5XfZ1zAvMx4L
-         chonhBexKBYBoxkt2crjJbWhGsdszMVWCgq3ScBDxGMYREJ2p2fAjASj611n5m961kxt
-         B/wI/dHGgOMFLvGdAUFfdcve3bbNqQtu7XJ11XZYUfHLzZOekmrzVQgWUOcage5nW5ml
-         XNdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AKfmHuuYpS4I7bu+ljo8YC0xITaVeuVhnpTyZoUoMOE=;
-        fh=IPWVRF1s3+vycI9orx1JZrUSAkYCXqAhZrQNjs/5BV4=;
-        b=qc2jj40QGFTkyRmIMZjAwuYqDXfu1OUjzosBqaz63G5B/aPc2WPHofQyDWWVD1j1a6
-         lvsweoH1Np36bubIZvznwEJQDECDLZV2rc2TsQPDO8P9Rliax2rRDLc0I4JA1gIXywpJ
-         2JNZvZy9eqgik4jcg9shhC1rj0T/XTsx29z1FeToED5HjhzVFo0octsMdBmaz56Flyyu
-         Q9bs6GPrZMu4HIeP05KNLKPMQT6OlGTOlrsw1ZuHQMJQmIVE0vtgE92puKv+IJQRLXgL
-         /blNEBZF7osVy9Qms6EMfIQAMYKJ3Z4EWOVS4sFB4DgBRCODjJVx1QcLvbfmC7akM4C5
-         U90Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796318791; x=1796923591; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AKfmHuuYpS4I7bu+ljo8YC0xITaVeuVhnpTyZoUoMOE=;
-        b=htFJIocKAWsp+AVcR44G+1QSd7BSjnuu9iVnbUJ0kJ7oP7yRwGjmJJ2mYRWZeISCRp
-         Dpw2nwsHg89wOByL14FQ36ZDXjLnnekBXrPo8lI9VahqYektQSI5qwm1ufWqJX6hqNbu
-         ctaN3y5MID9HVyDIvPgAM9HESjPh1RlmkXMnZlsh5G8I7HI0OIbaiq146Q4qXpcnQ/NZ
-         XfvKxr7veCEgnESwAMtyBCjREtNz1TJ9Ys+HMSju3yKSs5XwrRTzNfHuqdRI0LoKv9q3
-         zz0FG+esA2dx+q5zr9xZn3ZUwO2yENGdTaPii1WKaSgmurdbuSDw+3d3N2IAXIzrnHB4
-         /bTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318791; x=1796923591;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AKfmHuuYpS4I7bu+ljo8YC0xITaVeuVhnpTyZoUoMOE=;
-        b=jSECLvgTFOI0qcd6+hcEL6K6fbm983FDAecE+YXjC5Q6uIwLn3m1HbDSmQdQ6i1EX4
-         jpS8HRzHFudaQyjiFmp0SU4wggW8dvwsCgBKIgnhlmhqFUtVy/iSxBQ37fpSKRVJ2hbT
-         J891e0Nkgude3UXyvTue3edWvnyy0ayOHC7ON6WOwlz1pFcswJtJuCVH+wZXrmZHzgge
-         4J8sK7hCt+b/6Dt/Doida72emi2W4JF0bNk8HQMvcUTI5ffmupT74bC/KyrysZUEhKoc
-         ChSW3uIqvz1A52bF4J5NTvwKQzbs6xONnybVJACxYmCNOhUL4h9yMQ8qZz7KUYJf+2/b
-         zQMA==
-X-Forwarded-Encrypted: i=1; AL+hErFHCYI3fwzsrlaqs73+mbShmxpXD9myhQZ+iuw6YEK4ukwuriGj41kdndvRpaHjjMmDaECPnB/G1Sg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5j+R1qStIwTm99Qx51pP/2jhiUQlhpOQJ8RZifJwNJlK+KnLK
-	OgHqqqR+p66/b2xqszSsaAs5fKTVQQHb7eSWR1m22wxdbS5Mfad2imjwWbqnWB28c/dm88sK1Dh
-	ACMDjARC8Cf+MXmAwff/+7AcsCd8ZNZwPcTgxNFowf4LDGynLluG69zZSVvsWwq4RHcn3STuuS4
-	TFa8tqMpcPxYT/ULy3eBq/mH235VRLGbhAxkxLj+OEKvM2Tq9Xmw==
-X-Gm-Gg: AZFdTZfzJmSIFn7FQShPgRbXuQ9k3JOkpbVGnQ4jd5X+Lu77mE9VHs1ZzoIxlZkOLZV
-	EoJvDWNQH6YdJKoSSTFR+FiaIq5SshouBVW49jn1Ad7xEEDGYNJy9C5f3xHgP+cjOD959vuE7fp
-	6McwFv7Vdew3uMzcpHAib6rcKnEdC6ZNaRemCtr7FKFrYXRqLKJ25h3zptK5nyZg5aYuNoV0ysG
-	XQKTkLdykic9ajHb8s=
-X-Received: by 2002:a05:6a00:1d8a:b0:886:ead5:6d36 with SMTP id d2e1a72fcca58-8c87d11efc2mr34505664b3a.45.1796318791020;
-        Thu, 03 Dec 2026 09:26:31 -0800 (PST)
-X-Received: by 2002:a05:6a00:1d8a:b0:886:ead5:6d36 with SMTP id
- d2e1a72fcca58-8c87d11efc2mr34505653b3a.45.1796318790552; Thu, 03 Dec 2026
- 09:26:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEugiXXk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF59C1F000C1;
+	Thu,  3 Dec 2026 17:31:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319069;
+	bh=hmWyPhXSdm0yF1BOy1baxh1x0ccZpFB59LXDz1vR/Yk=;
+	h=From:Date:Subject:To:Cc;
+	b=BEugiXXkBWYawAlhbTGIDmQEyYDNR0TI+RlpK3S8VBJbVrYggy1ruOEbo9WQNW8Kc
+	 1cHEXxXXffslLO9U/+EL2hwmQP0/f7HG/8hmnrKeaF36olCbr6LmDDsDgUR2p4/liv
+	 NIXODk0xfxClkV/9ZX6dz1eUj9PJ9vLn0CUYdt3bxenCYXVl4dmlYiNi4LzZyU8G+N
+	 FNkb2m22wYvT8odr2PYpCh1PzUG6vz7VHNpeMfrW6/2SKdWGflzkyeS4rv8d6xkFlg
+	 DhUTE4sV6Q/epEm+oD4L0SdjlQzzmAz3MXLcjJ7AMEdetr/0GDd7OacAGH34doGTFH
+	 zjb7D6lEqgZCA==
+From: Jeff Layton <jlayton@kernel.org>
+Date: Thu, 03 Dec 2026 12:30:57 -0500
+Subject: [PATCH] NFSD: parse fsloc and secinfo export options without
+ CONFIG_NFSD_V4
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -125,104 +53,86 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118125135.1991518-1-aekande@redhat.com> <20261118125135.1991518-4-aekande@redhat.com>
-In-Reply-To: <20261118125135.1991518-4-aekande@redhat.com>
-From: Abhinandan Ekande <aekande@redhat.com>
-Date: Thu, 3 Dec 2026 22:56:19 +0530
-X-Gm-Features: Aa3M54oYnmOCgxGXYe-waPVX710ZeY2K52BKm8Z3wgOYT9XxUZzdeyZaTTFoxps
-Message-ID: <CAC-M1srzPADa1UZEEhqRNcx0n_tqFrJTx77YL8-KahV8WquL3Q@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] NFS: only fall back to the legacy read path when
- fscache is absent
-To: trondmy@kernel.org, anna@kernel.org
-Cc: dhowells@redhat.com, linux-nfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-nfsd-nov4-export-parse-v1-1-f470e22a8cfb@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqEMBBG4avI1A4kcU2xV1ksgvldp0nCzCKCe
+ PcNll/x3kUGFRi9h4sUh5jU0uHHgdY9lS9YcjcFF6IPbuKyWeZSjxfjbFV/3JIaOGaX4BHinDz
+ 1uCk2OZ/xZ7nvPx2aqKdoAAAA
+X-Change-ID: 20261203-nfsd-nov4-export-parse-6d0ae1e265a1
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>
+Cc: Marius Dinu <m95d@psihoexpert.ro>, linux-nfs@vger.kernel.org, 
+ Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1822; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=sQkOX2tFUQ2hGL7ezerBOCYZj28LFYb36WA2E726SjY=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEadXvjnW1zoGjiHX78V+frGKKaoYFuA+aVb6c
+ /3dtliVYt2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxGnVwAKCRAADmhBGVaC
+ FTPFD/9wHHlCHsTOAQ2XqZk6b/2pyRTbn4Fh8jgKkhbHK5XJoQRNTLNHUpgrW2k7rhb+3x6nhhi
+ B9Ty8albS0xEud5JQamY+DPo0D+CkDkrO4Topbj+5MCt42EOQnYQIOfVisZEO3zu+T8Venuwx41
+ SIj9eJRUwZC4xtVVmSkjSy1swRfg69IxGr6st+f7vlntb5Uyb2dHoLZG0Kf/SPl52zy4p3NKYVO
+ +Ox4XMvZ17Gi4cpnRpHwVkbo/jkQLlvR5xC3gNcI9/eIm1C1QrSSFYw2A7SPVACEeqxYc9uUknl
+ /YLctbr4NzXm7QOH0V6k1GgyZ1qeFvL19PubIhpET1ml8wcRPz6BV+VLzc5BzpjYn6JE5UOQEfH
+ oWPtfZV8a7hxQTGgLj/8wLKd/BYn0u7rb9KWO9izKwcIS+/TEWrwXKrdNiKU/eB0UoYT26nFIRm
+ 8EWDkEUKCLk70VwmxZtz5YP5M6XKCft+63XL9K9MdRrGRZ7ldNd+v0ZLDCkZfk35dSXpoC00exB
+ LfAUIfmrHaqqOEb9ok+FqVBz8yEj2Lw3cRmK8pbTdGwWDoxVKm0I40ZcMf026H7oc0jIJfD2vq5
+ DhUvYeIZa0KnM+XeOZYUCuxwTQ+N7DMHteskoVXieQ0o2+I7sviGb5OKTQcW19xBu0XDOs+cMQY
+ S0rxobQx6uXsoGQ==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-Hi Trond,
+When CONFIG_NFSD_V4 is disabled, fsloc_parse() and secinfo_parse() are
+stubs that don't consume their arguments. mountd sends secinfo before
+uuid, so the parser stops at the secinfo list and the export never gets
+a uuid. nfsd then falls back to a dev-based fsid that mountd can't match
+on btrfs, and NFSv3 mounts fail with ESTALE.
 
-I noticed this patch has been included in your testing branch.
+Nothing in these parsers depends on NFSv4, so remove the stubs. Note
+that this means sec= options are now enforced on NFSv3-only servers.
 
-For this patch agentic review flagged one issue as below:
-Since commit c990057233d1 ("cachefiles: Don't rely on backing fs storage
-map for most use cases") in v7.4-rc1, when a cookie is present
-(cache !=3D NULL), netfs_read_folio() can still fail later inside
-netfs_read_to_pagecache() -> netfs_read_query_cache() ->
-cachefiles_query_occupancy() with -ENOBUFS (for example, if creating the
-backing cachefile fails due to -ENOSPC or cache withdrawal while the
-cookie is in FSCACHE_COOKIE_STATE_CREATING). On that failure path,
-netfs_wait_for_read() unlocks the folio via netfs_unlock_abandoned_read_pag=
-es()
-and returns -ENOBUFS out of netfs_read_folio(), which still causes
-nfs_read_folio() to fall into nfs_do_read_folio() with an already
-unlocked folio.
+Reported-by: Marius Dinu <m95d@psihoexpert.ro>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221788
+Fixes: e677bfe4d451 ("knfsd: nfsd4: parse secinfo information in exports downcall")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+ fs/nfsd/export.c | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-Restricting the fallback to -ENOBUFS is therefore not sufficient. Should
-I rework this to check for fscache cookie presence upfront and choose
-between nfs_netfs_read_folio() and nfs_do_read_folio() directly without
-falling back?
+diff --git a/fs/nfsd/export.c b/fs/nfsd/export.c
+index 589422bd4e2e..d085d0bd0d3e 100644
+--- a/fs/nfsd/export.c
++++ b/fs/nfsd/export.c
+@@ -1332,8 +1332,6 @@ static int check_export(const struct path *path, int *flags, unsigned char *uuid
+ 	return 0;
+ }
+ 
+-#ifdef CONFIG_NFSD_V4
+-
+ static int
+ fsloc_parse(char **mesg, char *buf, struct nfsd4_fs_locations *fsloc)
+ {
+@@ -1428,13 +1426,6 @@ static int secinfo_parse(char **mesg, char *buf, struct svc_export *exp)
+ 	return 0;
+ }
+ 
+-#else /* CONFIG_NFSD_V4 */
+-static inline int
+-fsloc_parse(char **mesg, char *buf, struct nfsd4_fs_locations *fsloc){return 0;}
+-static inline int
+-secinfo_parse(char **mesg, char *buf, struct svc_export *exp) { return 0; }
+-#endif
+-
+ static int xprtsec_parse(char **mesg, char *buf, struct svc_export *exp)
+ {
+ 	unsigned int i, mode, listsize;
 
-Sorry for the duplicates due to an email issue,
+---
+base-commit: 830c1154afdf4cb6e264ce60778abde4af0861fb
+change-id: 20261203-nfsd-nov4-export-parse-6d0ae1e265a1
 
-Thanks,
-Abhi.
+Best regards,
+-- 
+Jeff Layton <jlayton@kernel.org>
 
-
-On Wed, Nov 18, 2026 at 6:21=E2=80=AFPM Abhinandan Ekande <aekande@redhat.c=
-om> wrote:
->
-> nfs_read_folio() tries the netfs read path first and falls back to the
-> legacy path on any non-zero return:
->
->       ret =3D nfs_netfs_read_folio(file, folio);
->       if (ret)
->               ret =3D nfs_do_read_folio(file, folio);
->
-> That fallback exists for inodes without an fscache cookie, where
-> nfs_netfs_read_folio() returns -ENOBUFS before doing any work. Every
-> other error also takes it, and that is a problem, because
-> netfs_read_folio() unlocks the folio on all of its error exits,
-> and failures during the read itself are unlocked by
-> netfs_unlock_read_folio() during collection. Either way
-> nfs_do_read_folio() is handed a already unlocked folio.
->
-> nfs_do_read_folio() issues its READ RPCs anyway. Its
-> folio_wait_locked_killable() returns immediately because there is no
-> lock to wait on, so it returns 0 to the VFS while those RPCs are still
-> in flight.
->
-> Fix it by taking the fallback only for -ENOBUFS, the one case it was
-> written for. nfs_netfs_read_folio() returns -ENOBUFS only from its own
-> test for a missing cookie, before netfs_read_folio() is called, and
-> netfs_read_folio() itself cannot return it: its single -ENOBUFS source,
-> netfs_begin_cache_read(), is left out of the error set that aborts the
-> read and instead falls through to an uncached read.
-> nfs_readahead() needs no equivalent change, as nfs_netfs_readahead()
-> returns only 0 or -ENOBUFS and its fallback is already restricted to
-> the no-cookie case.
->
-> Fixes: 000dbe0bec05 ("NFS: Convert buffered read paths to use netfs when =
-fscache is enabled")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Abhinandan Ekande <aekande@redhat.com>
-> ---
->  fs/nfs/read.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/nfs/read.c b/fs/nfs/read.c
-> index 8d73fbd59d7f..61c803fb683c 100644
-> --- a/fs/nfs/read.c
-> +++ b/fs/nfs/read.c
-> @@ -432,7 +432,7 @@ int nfs_read_folio(struct file *file, struct folio *f=
-olio)
->                 goto out_unlock;
->
->         ret =3D nfs_netfs_read_folio(file, folio);
-> -       if (ret)
-> +       if (ret =3D=3D -ENOBUFS)
->                 ret =3D nfs_do_read_folio(file, folio);
->  out:
->         trace_nfs_aop_readpage_done(inode, pos, len, ret);
-> --
-> 2.55.0
->
