@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306241;
-	b=pH0cIc1PH2onPbHTC6GqtNencBc4a8gCyxD4TKx4BCVDEz4ihKzSB/7ohIx8N6H1E6ra
-	 NVgX3PLVmbFMC/hpgfj6pXtCDgpmf/ekB1CCrhmSXz+SeDdqb758g7d5n1nnRara/MeW6
-	 1ycvAaDjB2QRU1WarYMspTf5GorlqwY0OI8CXQWHNVRRTwcqIn6DF4cRKfpjUYxXxMoe2
-	 izY3cicIY54mLkY8tf0eHP3IXB+2iwPNoFem77gk0Tgam+HLupn3nHlC+xpYGRufSDkrR
-	 RtC2NuIXkgKvwl4mAq74MaUSKSLI9RCF+QEYJ6Nnh4d8qUMahYPrTgLChoTTsbVHxAg==
+	t=1796306606;
+	b=dGu9yvPzwZevr3ZAhs55aZTJgfbUE8mbaOwawPTFQUXvDSpZcPELJ80cyQCLTN3DCdxX
+	 Wqee1ytWkUsFPytN7pslo0oQadLHpgzYt/PMCNp5jIaOq8PcUP3cPYsElBYcBvUZdC2b6
+	 b4YkPjoQOpKNVv0O/ljAk1JMLuXmidt06F8IKc1+bs6/tC52WiuusdTSnHQ2TO4oRYU8z
+	 Er8Uo4hGBZbMw6xDJPsMtvggwNgvuamsLsNZx8R4lWuSqYxONf6Ei2mOyOLT72OYYOYp3
+	 HS1+F3vuM0jna6RFbs7DelRTfinXC1PZDuKgwjr+ZG/vvRDVvZ/fPtzfN2Wu0sSkn4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306606;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bIh6/8lipLNSP7zV+If/t5Pmo5uZqFxmiVoKr+ZHRss=;
-	b=OP7GduDd1RmRE0sfUS37PsbrfNsvEWeFu0UbUu0tLEVMPvcRjnywg7iwo9kHqhKQkq+c
-	 DbC1XDDHMbPiyWq0pcItFCWWEhlixxK5ikAv0Czg4PDeWbNxvIo16yfciS4+Ks6xSOzcK
-	 BFO4F08pXnJ3z6sEKdTDOeVuV8S486CaO108/wstkP91GCkOggisfsHbjm5Rq0eL5Mt70
-	 H6ACSRi+406D4dzwiyZInpc4yE79/zvoL0lXoO6wNfE5bKHRDeVux1E29L/KFp/u/KoiV
-	 G09uHbFXXAe6cqrF+wXCOBfmRdTUD3L4QHhfTo3KXwQWWBewbolEBkp5c8QmUcwF9xA==
+	 Sender:From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WpwuxYm9sfLTuKfDOjDJA04M0fMlLrtg05FIONYQMAs=;
+	b=kmHU8lGEqSTi+Bm1QgsnooWCF/LBcQPhpXYMDHvkMn5QUH0oZEbVRmE1cI9X7e3lPEej
+	 jcW8CuCLcFZ+ueA39qi2xHtLZt4cs8eSJ8Lw+0cYbRt1Ei/r/8WYO/dHeK0n4EkN/YnQY
+	 dUp4WFyq2CPVQSFXQF16gDCR8QyePDfCum8CiO3jgToeJYj9O+b5pcQl8rkGDAPJDil2V
+	 sfnF0y8wP2bl+ZFq2ilrgd7zVqlY6fKLDMxUMCpCVvPKWXoZ2mSbbasvKioeCCYCZDUfN
+	 IjfnRhKNUzqagE0gV+PbgXHXGRNy0iAXSXjBAEjxHf0O7vXG5FMGFKWRnwNRzzBzlFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=ooGetpq6;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=lcVujYTC;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF00606A33C
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 13:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF00606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7EE606A334
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 14:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7EE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=ooGetpq6
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57f16997391so74356b6e.1
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 05:57:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=lcVujYTC
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5430f70c827so165332951cf.2
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 06:03:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796306240; x=1796911040; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bIh6/8lipLNSP7zV+If/t5Pmo5uZqFxmiVoKr+ZHRss=;
-        b=ooGetpq6/ON3+rGjv829RfZck5kql5RA53jRDsv3ZyUq/w2RN9eCx5GW8F+HThfRAs
-         RpJnCJIElWSYHVJAU3kRKBldz0S++zmY28vVigJgJJkNx1cuDttqnW6rAdtHU3CTqBCp
-         qXo2+fbIx/phf1FMfy0TV5D5gxDsNyHB4Cke7ckPQspjkXuhLXE4DjcxcFqK3lDlVACl
-         g9itBYn9HqdOhI9Nb/W3zZGsQzBQa5doHzgekzYS93nZq5+CnJ4OKNR3CyUcwgV1VejZ
-         Yy1cjFG1uofTDYCOaxlrBDXhvaAv3FtpcCqqpSUQAvclQpe/5x/wtVfEy1nCrrdUuVDE
-         6qYQ==
+        d=hammerspace.com; s=google; t=1796306605; x=1796911405; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WpwuxYm9sfLTuKfDOjDJA04M0fMlLrtg05FIONYQMAs=;
+        b=lcVujYTCch4BCn/dT2j51Ja+B22Ot1MtExbqnw1gIx6AIYV473ZFs2wmMxVFEAxipV
+         3f5slFBCRz9glnM8yMtDU6mOvL/tDTKVVLhVBuljKBln0iBgMyqW2XJcjbqlFOy0ETFh
+         DZUYM50v0lfLvVt56wCqHASse4CifZE9MCEeNKq5Ijvk8jhlR1/edjNchTG+3+L6zJh3
+         jKznLLoCvGmBZweGJu1CCImZ7ZzjQ6tLmqLfQTYB8qsDcVSAzZpXufnoMmOn9agp5mrA
+         9Zn5RYYDlxSUy4SqHrvxM1iEicrJHYa7/XgC3TIFFLVMKEXt2T39DNpx9mtXMRJJDVO/
+         t4Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306240; x=1796911040;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bIh6/8lipLNSP7zV+If/t5Pmo5uZqFxmiVoKr+ZHRss=;
-        b=NerV5CxwmQ8OrYkVH9Co3pQ5PgGac/zDRm136a+TdZQ+irk4YmKBpLRf0UVTjo8mpu
-         g5JjhtIcsPWMwM8yyxozrqP5gtgvy4NMM/ujsfs6Oy9hMPZrU+xwQ5n+7H+f+nyCAEh9
-         DILgmHk2EpcYAuEXoFO5eRxUK7Ry4M1SEEOVd90C7R5vEEYq2MMTxxJuOVOTOjO9MTgG
-         bU7R9y46gvinvhF25chjxYOvO3yC+LOb9jFYIjyGb3fCMLLdC3hgSf5ULgSkE0WnT201
-         EpTD1NXgrx/q6AkzkR6DmfSbb1448mEs2AdwCSpYYL4aM4oMVrSOvt6KitLUKAA0F0bw
-         MnQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEEaT/FE18O0Hf3FFD/sZVkOcWYqkB8BI50lYASXgnWgep0YfgQjFIBK+ksqBveDy5/K3sFYiWXV4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3op3InJ3zyyG+03TNij7eZvBMpL47D7QegDhhk2ZsmqQmlBiW
-	1QRv72TmB+PNQ/BQzrgAM5M6Xvhtf5J1pOCcHGiKtoMaQYTPlXhgXu+bN4Q5qPi1PUs=
-X-Gm-Gg: AZFdTZdy0/XAsPfIP+7cpuVQ1SnUVHvVR9khh1D+hgSS/RfdangZHkLeufpyNxVEBZL
-	qDQKJSeN0wjtnUOJxDWyFIqohJPIMczANduSbc1FZAA8tWm1HuWwajhtj12KdkW8GFsZ1/UdPOM
-	aM+Qw5etKnEs19ioHug8DOnS0Dv0iImos3l0l7uumRaku7WEOUSdOOyWIPbbGzyrxZkp8z82wGx
-	3KKLuU0T0x/ZH0gUbBpbgJ6Dd9sv63d7axiPS5z6dWf8SnAZuUrHaGPEILVzAtrgIIEss8sIzHE
-	FEi9upkCrFBe7Hnn/Dn4n+F1ZjIsbSEvHS2SJHgeufpBWracds2nf8bv7XbipD3ovUtHQW+MNSQ
-	uwMpWoi8TAvUNJDgmnBTWuLVjVwraVkthjn0WPxFlRJpPG6zYiqV42EGuhVi4Aa9yEMIe0DdDZx
-	7UCgVH15iHyv91O6dfwGLZu3ymTWs3fERBiTn7Pi+mkXknUv4UFRUFY3v9ZsSE7R9GvkNP8XhQA
-	w0MphLqFLyR0fZGNYPJHsmLhYHpX50jCxDKqdYGievPj6+ktG/zDTXx/pMGfqUtv8Kh3Tz9dszF
-	DBITG/6tLRchfaqVVilbT4ik63bdgyT3dCbanmgbPOE9/+H5N5clP5fjZiD1GPVfITzdMgtw
-X-Received: by 2002:a05:6808:2f0f:b0:577:2888:47a6 with SMTP id 5614622812f47-57a0d2f316cmr41915432b6e.66.1796306239845;
-        Thu, 03 Dec 2026 05:57:19 -0800 (PST)
-Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a350548ffsm30973955b6e.11.2026.12.03.05.57.18
+        d=1e100.net; s=20260707; t=1796306605; x=1796911405;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WpwuxYm9sfLTuKfDOjDJA04M0fMlLrtg05FIONYQMAs=;
+        b=lJqiStMqcoYASHGCw1cZWzFx+Satt1nZXLzGdcnMrsHUZroDRT7HHEWq9YiFBCld7b
+         eUSvCM48xNyrCma8QcVbiJE/qQdIL3UOiO8TEvDFVxPw3xFmw4W3Efdq8t7NNLLXFZ9y
+         R1aUZXTZgKK9U0oKlA+rRf4kgzYZrkl0OwX8QhwzIkwHfCnsUIwAkczFBqSWNFAOsTRa
+         U+W9VK4vsfOPYyABCEdA2g51bh368kUc3RU/pClsIrdlsKw1hSxGkzZW3uJ6oZsO2ZEp
+         oaQMdMk5Lz2tNoZbWwnwStTSfRnCN0TlSniE5yxTkesuGVlYlIuPrNlNwRk3VeTBiHnX
+         Fw8w==
+X-Forwarded-Encrypted: i=1; AL+hErHuqnRql6xO++unnj9Gwdv/kxBAEVKXegezAgRrUayM9NT68ci9JvFMyQZISOyFpDoMHRCXjN2uzmQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AYWjJJ/ZYq1WebQq/QgCb3kVrRoQ3BAV8BJawKNi6MR/kLR6B
+	CBDfQ/h2d7enIQNvCX7nC6k4q9soFw/x7tqlQuvSXpMGpKglxi/3M3EOXVeL2q4bMeo=
+X-Gm-Gg: AZFdTZeV0Qj5fBkdA+qUo+V75NSuaPGKNPLRxbi5jaPGW57yGTZ+5djdP0L+Z5Yo2EQ
+	3LnyqoxhTl7Bw7Z2F9aIdmgwAHUL5SlA6WYWnQ4OaJOLjv0mbqJ232hC4CbokFF01QpoVGXR9CC
+	D/erU4xwXP+XlC/rYlpmNq+jXQAoW9A8qKIehI5nBUvys8TlFNhyF87HRFzdTfFc58eiOQvxhLj
+	R/JjCfSEJ0EfCuB5+j1uOeihwZB2+yBqGB4sHFna+8EwE3NsuZDcPsWRrnXK5wnZBo0EnEbo8BO
+	Iws3R/ZxLxHu0Sjmg8kFKWjfObOmoHZyeYvY2tPMzjTBYiNuSVJ/mLFmMYdIEp3oqWJhBNi9G4S
+	P/w1/Je2U5rlbsDYb1J/+xnJFZCxNPgQTSwoucCcb35rY7Oheugju/ChIldMRY/2qALqAMYyqB6
+	6+4bgHlX2wF8LkxZSTJ3EAggOsmndoI44grTzHzmh96r9/U//PVtkKjnGZEdd5U7K+c+2d24Sxb
+	WK/mkiDS6U1DGb3URg228kugzHo6frAdRjOk9X7VbHk9H0XD8X2cuT8d3kuutqQER62HKqfe+lK
+	dsVdDlbuIGcZ8c6Dy9PDvx9ZhrXoQVG8gOmgzdyycVusovKf4iJK8GK6ulOSPM7XltHeYpXGY9w
+	0Mszw/mAYpHyGA4mrjbODJIRnPrlYGCIlw+o1cSk=
+X-Received: by 2002:a05:622a:2507:b0:55d:535f:fb26 with SMTP id d75a77b69052e-55d76a2070fmr824067431cf.40.1796306604770;
+        Thu, 03 Dec 2026 06:03:24 -0800 (PST)
+Received: from localhost (pool-68-160-167-46.bstnma.fios.verizon.net. [68.160.167.46])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882e2c6sm365503251cf.12.2026.12.03.06.03.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:57:19 -0800 (PST)
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>
-Cc: Olga Kornievskaia <okorniev@redhat.com>,
-	linux-nfs@vger.kernel.org
-Subject: [PATCH v4 11/11] pNFS: answer a file recall with NFS4ERR_DELAY while I/O drains
-Date: Thu,  3 Dec 2026 08:57:06 -0500
-Message-ID: <b2adc25d7978276f9f6e2a729367e02d56cf22b1.1796306148.git.bcodding@hammerspace.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796306148.git.bcodding@hammerspace.com>
-References: <cover.1796306148.git.bcodding@hammerspace.com>
+        Thu, 03 Dec 2026 06:03:24 -0800 (PST)
+Sender: Mike Snitzer <mike.snitzer@hammerspace.com>
+From: Mike Snitzer <snitzer@hammerspace.com>
+X-Google-Original-From: Mike Snitzer <snitzer@kernel.org>
+Date: Thu, 3 Dec 2026 09:03:23 -0500
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org
+Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
+ back shared pages
+Message-ID: <axF2q7AuLuSzQ75M@hammerspace.com>
+References: <20261112190911.84702-1-snitzer@kernel.org>
+ <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
+ <avtr9YaUNyjGHk4h@kernel.org>
+ <axCkYqYo0E4DzscV@hammerspace.com>
+ <axE0vh_NJDG_pSM_@infradead.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -99,108 +106,27 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axE0vh_NJDG_pSM_@infradead.org>
 
-From: Benjamin Coddington <bcodding@hammerspace.com>
+On Thu, Dec 03, 2026 at 01:22:06AM -0800, Christoph Hellwig wrote:
+> Hi Mike,
+> 
+> even when you drop me from the recipients list,
 
-A layout stateid can be invalidated without a LAYOUTRETURN, for example by
-pnfs_destroy_layout() after an NFS4ERR_BADHANDLE, while I/O already sent to
-the data servers still holds its layout segments.
-pnfs_check_callback_stateid() then answers a CB_LAYOUTRECALL for the file
-with NFS4ERR_NOMATCHING_LAYOUT, so the server treats the layout as returned
-while that I/O can still reach the storage device.
+Yet somehow you managed to slither out of the depths of your ego to
+continue your simplistic effort to taint work that you didn't even
+properly understand when you were given the respect and opportunity to
+contribute in a meaningful way 11 revisions ago.
 
-If the recall matches the invalid layout stateid and a segment within the
-recalled range is still in use, answer NFS4ERR_DELAY, and cancel the I/O
-on those segments if clora_changed is set.
+> all my points about forcing this benchmarketing code onto the kernel
+> still stand.
 
-Fixes: bd3d16a887b0 ("NFSv4.1: Fix a potential layoutget/layoutrecall deadlock")
-Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
----
- fs/nfs/callback_proc.c |  8 ++++++++
- fs/nfs/pnfs.c          | 35 +++++++++++++++++++++++++++++++++++
- fs/nfs/pnfs.h          |  3 +++
- 3 files changed, 46 insertions(+)
+Handling misaligned IO isn't some conspiracy. Please stop your bullshit.
 
-diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
-index f9362f7409d1..fb70b2af715c 100644
---- a/fs/nfs/callback_proc.c
-+++ b/fs/nfs/callback_proc.c
-@@ -276,6 +276,14 @@ static u32 initiate_file_draining(struct nfs_client *clp,
- 		goto out;
- 	}
- 	pnfs_get_layout_hdr(lo);
-+	if (!pnfs_layout_is_valid(lo) &&
-+	    nfs4_stateid_match_other(&lo->plh_stateid, &args->cbl_stateid) &&
-+	    pnfs_invalid_layout_busy(lo, &args->cbl_range,
-+				     be32_to_cpu(args->cbl_stateid.seqid),
-+				     args->cbl_layoutchanged)) {
-+		rv = NFS4ERR_DELAY;
-+		goto unlock;
-+	}
- 	rv = pnfs_check_callback_stateid(lo, &args->cbl_stateid, cps);
- 	if (rv != NFS_OK)
- 		goto unlock;
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 4a0ae9ccd859..78cd101b7485 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -2889,6 +2889,41 @@ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
- 	return -ENOENT;
- }
- 
-+/**
-+ * pnfs_invalid_layout_busy - check for I/O on segments of an invalid layout
-+ * @lo: pointer to the invalid layout header
-+ * @recall_range: range being recalled
-+ * @seq: seqid of the recall
-+ * @cancel_io: cancel I/O on the matching segments
-+ *
-+ * A recall that is answered NFS4ERR_DELAY is sent again, so with @cancel_io
-+ * the layout driver is asked to cancel the I/O on every pass until the
-+ * segments are freed.
-+ *
-+ * Context: the caller holds the inode's i_lock.
-+ * Return: true if any segment matching the recall is still in use.
-+ */
-+bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
-+			      const struct pnfs_layout_range *recall_range,
-+			      u32 seq, bool cancel_io)
-+{
-+	struct nfs_server *server = NFS_SERVER(lo->plh_inode);
-+	struct pnfs_layout_segment *lseg;
-+	bool busy = false;
-+
-+	assert_spin_locked(&lo->plh_inode->i_lock);
-+
-+	list_for_each_entry(lseg, &lo->plh_segs, pls_list) {
-+		if (!pnfs_match_lseg_recall(lseg, recall_range, seq))
-+			continue;
-+		busy = true;
-+		if (!cancel_io)
-+			break;
-+		pnfs_lseg_cancel_io(server, lseg, NULL);
-+	}
-+	return busy;
-+}
-+
- static void
- pnfs_mark_layout_for_return(struct inode *inode,
- 			    const struct pnfs_layout_range *range,
-diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
-index 6b320c379467..94bf24eaa0dc 100644
---- a/fs/nfs/pnfs.h
-+++ b/fs/nfs/pnfs.h
-@@ -335,6 +335,9 @@ int pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
- 				const struct pnfs_layout_range *recall_range,
- 				u32 seq, bool cancel_io,
- 				const struct nfs4_deviceid *devid);
-+bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
-+			      const struct pnfs_layout_range *recall_range,
-+			      u32 seq, bool cancel_io);
- int pnfs_mark_layout_stateid_invalid(struct pnfs_layout_hdr *lo,
- 		struct list_head *lseg_list);
- void pnfs_set_layout_drain(struct pnfs_layout_hdr *lo);
--- 
-2.53.0
+Hopefully Jan, Matthew and/or Christian can see through you being your
+worst and realize my changes to DONTCACHE aren't the big bad you'd like
+them to think they are.
 
+If not, fuck it.. I tried.  But do try to suck less Christoph.
