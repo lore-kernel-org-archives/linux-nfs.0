@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316168;
-	b=kiOaf4IoNqzWWzfOQzQyw0KBdcUpNf8rtvAQvRaBuDnfFCzGSn0rEvx/FI5JEf+07JNU
-	 88z9RoLZywClmZSnT/KHD6tGj51DdlneBYaqmrYzPva977FjfhJiE8TuK2KvHoTwO6gv1
-	 8oEDS/oYlQBHeM5ugiApKUvXqHeFJMtP4wiokX4YwmI/hF62y0QvG30j1FNj44kze+RqN
-	 pbjL/WTjhRS5YjxsGP6z/5UoELD21U/OqgkRu//rBa3mHxn759JhkliK1tIykzrzaSA1g
-	 HSUUcekgrDdiEdbnzjHwEaWZQ7iMdu0YzekVRyx+O7BRAtIUa+cBJFR4uNxHZhTW3DA==
+	t=1796316169;
+	b=xgMyIyHraGDz73mMjByrPm1Q7Eib3QBtQ6mlyvDwdPcai5Z4HdYNmi46o47k9ay0KKBt
+	 3FvijtCpVht8gWwlaaQ8wCoxycz/2x+8ppNeN3L+/InNDRM+phtluGOfY/F2hQmhMOY2w
+	 UeCwZ6B0m7HbRLWQGcwNOdL1O0iEvkSImIC5+lsbqnkxuf4TVjGjBQ04q76aZQkxIDyKX
+	 /yQLu5P6Hi2lAGkBun8tcsTY8Vtd3d5wyUFe4jf0Rdiz3cMURFgi5wIVdj3yhOpNm4eAV
+	 AuKwlVZAjJVxks62J08H49ofTfja9NjsU6d3RTfm4xmHRF43IOwX7Za1ivYOEghen7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316169;
 	h=Received:DKIM-Signature:Received:From:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Message-ID:Subject:X-Bugzilla-Product:
-	 X-Bugzilla-Component:X-Mailer;
-	bh=XBNaAJvSUuzK7hLEUAAI8j9v/zhMdgSR5qPJtDqjdj8=;
-	b=LbCUykfNMWIV21eptTgrOu9eN4oDD5PNTXy3jdTSxeU23fYEdn49O83L+oYjIZyJ5iRK
-	 diViSMh5VCD39dxVYzN1KF3+x9citMNeAunYPRVk4LcDfzPwpp3byF74pqwv+HmnevPeP
-	 Z52iGCM+k0PIG7MSJ+H7d8JJ+ua7kwZxt7OqhIYoe+X1ogb/yDtGln2Wtjce//v2ZzJ3I
-	 vJQdQbZthuCNDF6Tm0RxZamqicimd8wOjchCqXNgurEBN1Y8bbu5NzQpFE+ikA9rY0r3Q
-	 PxQwYt/6xoj2pKveDb6cvhFQ+vLZLY/QBZYq3KMZsw1oVNbMAj4TlVWYLYBr+DeF7+A==
+	 Content-Transfer-Encoding:To:Message-ID:In-Reply-To:References:
+	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer;
+	bh=hR8aUoBl+hoodXj0PErR75zvSu4xvLMFoNYKHIzRD6Y=;
+	b=5iCsRh8MoYnfH/Pwy+xrgU0C4GINUvTj/BtGjOPj0aebRKs/9Ruvt+fzmzl7mWLjAT1E
+	 FusQQ7s3GXjKoP0C0Trd37A3UwlpGvYEEG9zJ0STr9K3mfWROfmKzcQ6MBiHhTmf4EMVa
+	 +kP4cBHpLodzsC2poMfgQlL9wM/90JOjwvAeAHfRON5OAjeAqCiuE8iXu9X/w4a/9fBRl
+	 r2+KJdS6wrDoby8ZTZ8YQWYKGD87jDNer9JowPjvo8Hheff6MrGYa6JhP42dnHi+6z5k2
+	 QYKYLQJfe8KsRuN46vHsLxj1IC3+33biPvTGKktCjzg22PWWQ5K4lT8lbxxDzyzCQ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErrvHRhI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QN9WqwLp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B64606A32C
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BBF606A339
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErrvHRhI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06EC1F00898;
-	Thu,  3 Dec 2026 16:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QN9WqwLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D0C1F00893;
+	Thu,  3 Dec 2026 16:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316167;
-	bh=XBNaAJvSUuzK7hLEUAAI8j9v/zhMdgSR5qPJtDqjdj8=;
-	h=From:Date:To:Subject;
-	b=ErrvHRhIu8OJaYyoUO/l5vdP6onkpB10gYEeXYzhOajyxA8uaJOVRfBYhyKgyLLHJ
-	 Vl6Zev91A9w3o66UM0rI5inRg7wmVIMbWzayRCiyPN2jESQsxY9+AkSU6qe8nQO7ii
-	 QI759GdwsK3A6GWO2YusMfuB7TTUka/n2ga+YJVOG4aoQAujMHp6hP1qjh5wSagRPQ
-	 gicrX8/zZdZaueX4rzrMnSElcJKEoPnd7kUN7W9UkDAnLgpQjHolFhB9EjFPdHZW/I
-	 M/DoUsXs1uiGu7dW/CvJcH3vJiE+pMGK+EHp4w5PS+rGMoZeUfptaJEnpsU/p0soZw
-	 aDtP0WIv1hb3A==
+	s=k20260515; t=1796316169;
+	bh=hR8aUoBl+hoodXj0PErR75zvSu4xvLMFoNYKHIzRD6Y=;
+	h=From:Date:To:In-Reply-To:References:Subject;
+	b=QN9WqwLpHh/5g5ZQRu00gzlBBMqiuV62PESM6Yh9V0R44nLBQ2sTlKwdKEugEwzDI
+	 IksQD9jKsg+gcBa/Um7Q4iD/M/UX+2IC/6Xn5kSyGY+d1JGUuEudK45N+Y3Fxxpkp2
+	 DbTioVseqX4GWgvWcHmsWLw+cTYcrcHM7JQUvxQCydaJddgOxsD1gr565Jn2BfkexS
+	 KNgaApAcvF5NkVpNAmFYqXPOn7PLO/7Uugu4PLSREJUfmCfv+Gf574Lq8DUSpvQ5pd
+	 VGK6d2GyKqpNnapDw9LCpwhrNEed5N7XZUl2AkrxAUWSHYoTF20doc2CNhvhZ0n9B2
+	 N8MnO1lm408Dg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BE43805D97;
-	Thu,  3 Dec 2026 16:42:47 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAEF3805D97;
+	Thu,  3 Dec 2026 16:42:49 +0000 (UTC)
 From: daffyduck via Bugspray Bot <bugbot@kernel.org>
-Date: Thu, 03 Dec 2026 16:42:43 +0000
+Date: Thu, 03 Dec 2026 16:42:44 +0000
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,89 +55,28 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 To: linux-nfs@vger.kernel.org, anna@kernel.org, cel@kernel.org, 
  jlayton@kernel.org, trondmy@kernel.org
-Message-ID: <20261203-b221631c0-5636da63b9c8@bugzilla.kernel.org>
-Subject: kernel compile error in: fs/nfsd/nfs4state.c
+Message-ID: <20261203-b221631c1-6b7edf340980@bugzilla.kernel.org>
+In-Reply-To: <20261203-b221631c0-5636da63b9c8@bugzilla.kernel.org>
+References: <20261203-b221631c0-5636da63b9c8@bugzilla.kernel.org>
+Subject: Re: kernel compile error in: fs/nfsd/nfs4state.c
  (linux-5.15.209.tar.xz)
 X-Bugzilla-Product: File System
 X-Bugzilla-Component: NFSD
 X-Mailer: bugspray 0.1-dev
 
-daffyduck added an attachment on Kernel.org Bugzilla:
+daffyduck writes via Kernel.org Bugzilla:
 
-Created attachment 310288
-".config" file for Linux "make"
-
-Note:  appears to be the same issue as in another kernel series, 2025:
-     https://bugzilla.kernel.org/show_bug.cgi?id=220745
-
-- "linux-5.15.209.tar.xz"  fails to compile (compile error)
-
-- ".config" file attached; it is an Ubuntu config with debian keys removed:
-    commented out orig: CONFIG_SYSTEM_TRUSTED_KEYS="debian/canonical-certs.pem"
-    commented out orig: CONFIG_SYSTEM_REVOCATION_KEYS="debian/canonical-revoked-certs.pem"
+I fixed it by, but my fix misses the point. I don't need nfs, so I don't care. 
 
 
-How to reproduce:
+###############  How I fixed it (badly):
+	in fs/nfsd/nfs4state.c:1826:10:
+		avail = clamp_t(unsigned long,  avail,  total_avail/scale_factor,  total_avail/scale_factor);
 
-###############  (make of linux-5.15.209.tar.xz)   x86_64
-
->gcc --version
-gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
-
->make  clean
->make  mrproper
-### copy in the attached .config
->make
-
-warning:
-  CC [M]  drivers/hid/hid-picolcd_cir.o
-drivers/vhost/scsi.c: In function ‘vhost_scsi_flush’:
-drivers/vhost/scsi.c:1450:1: warning: the frame size of 1032 bytes is larger than 1024 bytes [-Wframe-larger-than=]
- 1450 | }
-      | ^
-
-
-In file included from <command-line>:
-In function ‘nfsd4_get_drc_mem’,
-    inlined from ‘check_forechannel_attrs’ at fs/nfsd/nfs4state.c:3542:16,
-    inlined from ‘nfsd4_create_session’ at fs/nfsd/nfs4state.c:3615:11:
-././include/linux/compiler_types.h:333:38: error: call to ‘__compiletime_assert_940’ declared with attribute error: clamp() low limit slotsize greater than high limit total_avail/scale_factor
-  333 |  _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-      |                                      ^
-././include/linux/compiler_types.h:314:4: note: in definition of macro ‘__compiletime_assert’
-  314 |    prefix ## suffix();    \
-      |    ^~~~~~
-././include/linux/compiler_types.h:333:2: note: in expansion of macro ‘_compiletime_assert’
-  333 |  _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-      |  ^~~~~~~~~~~~~~~~~~~
-./include/linux/build_bug.h:39:37: note: in expansion of macro ‘compiletime_assert’
-   39 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-      |                                     ^~~~~~~~~~~~~~~~~~
-./include/linux/minmax.h:188:2: note: in expansion of macro ‘BUILD_BUG_ON_MSG’
-  188 |  BUILD_BUG_ON_MSG(statically_true(ulo > uhi),    \
-      |  ^~~~~~~~~~~~~~~~
-./include/linux/minmax.h:195:2: note: in expansion of macro ‘__clamp_once’
-  195 |  __clamp_once(type, val, lo, hi, __UNIQUE_ID(v_), __UNIQUE_ID(l_), __UNIQUE_ID(h_))
-      |  ^~~~~~~~~~~~
-./include/linux/minmax.h:218:36: note: in expansion of macro ‘__careful_clamp’
-  218 | #define clamp_t(type, val, lo, hi) __careful_clamp(type, val, lo, hi)
-      |                                    ^~~~~~~~~~~~~~~
-fs/nfsd/nfs4state.c:1826:10: note: in expansion of macro ‘clamp_t’
- 1826 |  avail = clamp_t(unsigned long, avail, slotsize,
-      |          ^~~~~~~
-make[2]: *** [scripts/Makefile.build:289: fs/nfsd/nfs4state.o] Error 1
-make[1]: *** [scripts/Makefile.build:552: fs/nfsd] Error 2
-make: *** [Makefile:1924: fs] Error 2
-
-File: .config-removed-Debian-keys (text/plain)
-Size: 254.13 KiB
-Link: https://bugzilla.kernel.org/attachment.cgi?id=310288
----
-".config" file for Linux "make"
-
+View: https://bugzilla.kernel.org/show_bug.cgi?id=221631#c1
 You can reply to this message to join the discussion.
 -- 
 Deet-doot-dot, I am a bot.
