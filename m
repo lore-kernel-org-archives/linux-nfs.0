@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316171;
-	b=nszvrU+a4mMZkwNpDVTxnQckUx+c+6Pn4oqqOq6HIuFt97oRR/9l8Om1U7B5Fi9cmAr2
-	 3PTHdah8R/uGIcWsTEe6XGAlMMuogwTJ/589MQ+n2KTEvpZR4GrpwgOsN5gBWpM+ZSk6B
-	 az6beXlozET9fwCc/YaCaVjEzhniyxZP/wzuy1dFPY72NFWnH924KVzWKQNS+5gjIMRZR
-	 t8z0Duxu5SeGQ1Oj28sQ5DK3rwGraBfyI9YiUw13zRGD76m6tFnYPGqSuPFHbMaDVOBEb
-	 C0p8hM7b7xKg4W6ArI/riXiNYUdcYtJHvdopI9SDsykYfSkm1z4Ul2Iv9Bcj9hz0ssA==
+	t=1796316172;
+	b=s7JuIfjoTA15ikeQvh6zxaC2MwHNNpI4yBZSG1CKQZhQVIH88TAGQIHe2PR0+J/SrurI
+	 Yn8KI5UOyHGm4tkqVZxXiLHrc10+l0oFMIUaBYDgBVaWs8CRqGxydmHh0qDY90fxkofQ0
+	 wNUzdu4p+jhgUvM1ADyMMM3iWA2pGKFXMCDl9p5qROMTQUougy31kHwkwpFpZ+cGjARje
+	 MGujBbrPXMPAebZ1bh+cgwuzLb8/Sr6iTUQaEeuAXrx9C6jALGgP9BZOZITQKxTZOAXtO
+	 /19PNSK4VYVP7iLQw62E2MsdyslAvLS2HEE1Blxe+lotrFQc9nXiyTAbctWBfrLhT3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316172;
 	h=Received:DKIM-Signature:Received:From:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:To:Message-ID:In-Reply-To:References:
 	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer;
-	bh=VnerFCu0vazXNftyNRnI23jEQNVOdbGgxNEs4lfmoc4=;
-	b=nL0N+ayvYUklGhsphYe5RCu97hKfhOGuPVgpmMadhSCxMoqsPcIEEcs94vgh2jd0YvR1
-	 eimisG2TmIbXOC4m4lJC3A2HpkzfNsvls7rL467iSNyxjZkKqiM7BJIoR76DESIWth6HD
-	 SRe3gCsz7L/M3bdF7Qjc6iYO+7l48RZCTtpP3LPWTeCnAuli0voGBFWafdkxVc6OI4Jn4
-	 Z0cI05KaNrNmjbscn49ZhFgyDFAkHAS0+CR/M1uCsUuGTV2y5YWEBOtDVH7G/CM3K5C8R
-	 D2IjkcwOUvrPlcjf4mExw5DiohPViND++hDbQR+KcQdkx8fxGh9SfikT8XCZDd+icpg==
+	bh=H0n+7iyCWEQOTfDRcmx41VnKslWkrnka++AFYnxWKhg=;
+	b=0sOQ3FUBkSJfRJHcCYn5E7ydPEGg/sC4Xgh7fWXqFH8LQ9gROtxEiCYEM/FMvR4J+xBO
+	 BrQfYxhYAOq7iXssVzXI+KPKXmGkgTo73MxLOnuA+Cuq1uhYFtsWeoW6gGeCplVuhEhwg
+	 8Cy8TI0Ri20sXyIitZTiha3fgzI32cbR+ojGtgKaZdMJnyhEEl3RvV4L3PpDjiRFuMG9c
+	 b6ReAMnTXQOkM6zTWrMhuR78pfzwCG2WY2DuLERgxvJaxwaOkmCZ2StZkcVNs8vQPbCvW
+	 7/TqmM9OC8b3Vevk38jOsWPpUPOUTh3g3pvQZd3cJdvXPSlRMCJFIzc6+wLxrae1sww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lenzuHRT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/KM034c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C86F606A322
-	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991CB606A330
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 16:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lenzuHRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07F31F00893;
-	Thu,  3 Dec 2026 16:42:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/KM034c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286B71F00893;
+	Thu,  3 Dec 2026 16:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316170;
-	bh=VnerFCu0vazXNftyNRnI23jEQNVOdbGgxNEs4lfmoc4=;
+	s=k20260515; t=1796316172;
+	bh=H0n+7iyCWEQOTfDRcmx41VnKslWkrnka++AFYnxWKhg=;
 	h=From:Date:To:In-Reply-To:References:Subject;
-	b=lenzuHRTyzo9WeR/pZoYlR9hR55x7p4RKlwoWtKcO/uIHl1PF6cWxQpfqFbs11C7s
-	 qCsB3Luef1PLUI6R9VVpFrGijWQa8B3jGYyBtNLNEruUAMoQMg1Il+haWdCFQu/ezI
-	 nCB9vSfPIAMG/918doM/vmJ396oHDG1f5KsmSKg4BqMEM3/wisbvj8tRtOsla8Ypur
-	 m8UpNJvPteIu8moCpOiTGUqZC1FBOeRYwWulXjG6iGmW9nV6kF7vQSpOQIReCj3U9i
-	 yUZYHjPXSNsoahe4JwM8NIECcoaq2fL0Ljz+fN7Rt1fuInnvKxvFojBJ4qTi9nwEYK
-	 Ci96iLXMS6B9w==
+	b=j/KM034ctgV2BZ6pqPgt3HSsuLsUwiAurI4HPh6t14THmA/oGfdGIIYTrCCP5twUV
+	 f7f9XPW8Ct04oWsjG3sVLIUDFUVvm72tgkMOPBWj8izeewedRj4bVQAzC9d2n4I1qu
+	 WlLzUFzGpUNQp3G53Ve96WAlNacHChOheWJCR4YNPFsVRkSJLt8GJMyJ2ct0/qeAVe
+	 xww//UBmPOIua+NEDCaBgJ4cFh0I/pf5aKN0V5hFYyymu7Km5biSr02wZa/vWfmM4H
+	 9vROmPy1+iDIrcFQgmxnxm5PWZFrN6NG0a8cgaFn9Vh8UIYhP4WIIUh7Ke0/P43U3Y
+	 GU9j4F3BjjFcA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C2F3805D97;
-	Thu,  3 Dec 2026 16:42:50 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CF6C3805D97;
+	Thu,  3 Dec 2026 16:42:52 +0000 (UTC)
 From: daffyduck via Bugspray Bot <bugbot@kernel.org>
-Date: Thu, 03 Dec 2026 16:42:45 +0000
+Date: Thu, 03 Dec 2026 16:42:46 +0000
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -58,7 +58,7 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 To: linux-nfs@vger.kernel.org, anna@kernel.org, cel@kernel.org, 
  jlayton@kernel.org, trondmy@kernel.org
-Message-ID: <20261203-b221631c2-b24ccad397f7@bugzilla.kernel.org>
+Message-ID: <20261203-b221631c3-81e15a257566@bugzilla.kernel.org>
 In-Reply-To: <20261203-b221631c0-5636da63b9c8@bugzilla.kernel.org>
 References: <20261203-b221631c0-5636da63b9c8@bugzilla.kernel.org>
 Subject: Re: kernel compile error in: fs/nfsd/nfs4state.c
@@ -69,38 +69,11 @@ X-Mailer: bugspray 0.1-dev
 
 daffyduck writes via Kernel.org Bugzilla:
 
-The kernel "works" with that ridiculous patch of mine, but I didn't test nfs.
+Confirming that, with the patch as described, kernel 5.15.209 compiles without errors, boots and works.
 
-I'm now doing another kernel build (same kernel version, same gcc version), but this time I applied the patch as mentioned at the end of this post:
-https://lkml.org/lkml/2025/11/10/12
+But, note again that I didn't test any functionality of NFS.
 
-So I'll report how it went... but still I won't test nfs, I'll only compile and boot the kernel with the patch.
-
-Here I copy-paste the patch from that post:
-
----
- fs/nfsd/nfs4state.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 08bfc2b29b65..d485a140d36d 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -1822,8 +1822,9 @@ static u32 nfsd4_get_drc_mem(struct nfsd4_channel_attrs *ca, struct nfsd_net *nn
- 	 */
- 	scale_factor = max_t(unsigned int, 8, nn->nfsd_serv->sv_nrthreads);
- 
--	avail = clamp_t(unsigned long, avail, slotsize,
--			total_avail/scale_factor);
-+	avail = __clamp((unsigned long)avail,
-+			(unsigned long)slotsize,
-+			(unsigned long)(total_avail/scale_factor));
- 	num = min_t(int, num, avail / slotsize);
- 	num = max_t(int, num, 1);
- 	nfsd_drc_mem_used += num * slotsize;
---
-
-View: https://bugzilla.kernel.org/show_bug.cgi?id=221631#c2
+View: https://bugzilla.kernel.org/show_bug.cgi?id=221631#c3
 You can reply to this message to join the discussion.
 -- 
 Deet-doot-dot, I am a bot.
