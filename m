@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284509;
-	b=IN0pQ8sLYNMoAJsJL4rRkQL7iFYqz9+yf+OwbZbeezksRaTHGTmfzONiO2MHsqDnanDv
-	 UJKtKQJPiJGj03NVk/QEdF2HHAfzXXNiDimJBdu66SWyAYRGlxM3W2lzhyyt3JE4TA+0L
-	 XKh2atgNlkI2TqMEXjPQXEO94Q4mShchJ79BCheeaDZk+vID+qcjAf0zulBVN0ME6HvsM
-	 l7ZPN+55JbYoAO1XS42W7/Aw+r9lNhTDuDffy9dZC/sjEP8UsxphF3SqICBM1GuX3GMZg
-	 90KMZEJnJLAAopsxeK/XKsTqGd8xy/wqvuS0G8CR6xDMatuYeonEDgc6cZQOivEt2ZQ==
+	t=1796287288;
+	b=PoHHFEZ4lfeGGjY0iIRqvzrAUphSKGxtrJMhZtbWqLSdZuQgjp420ZQ8BhqAat38H2xe
+	 6oxgFtVZ7owm5DBXdyuYQ8WCs+iTiddj0tDA17rtr3kqBLZOR+CAA/oSo5x2OIFRc/JTD
+	 YDDd8JHHTh27JoLJH+ZbgPApis0qXCs6uq/0pSnmBwMbqxAt5a65VwsNBRsE41fL277AR
+	 ac6F8g44ZUy7cH2PqnNR5XlMmO8TRCdmn7Ju8bM5GyXlfwhI6xK49GlIzMstCn5g7j1DL
+	 +5Vs09BEq9tEoLcYuY59DlecBV52Iy1/uqvBGzyusYWVaIAqd6uTQw2D7BfrIOTNnQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284509;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yjxDPHpP6nXn9zPtyOQy86qpl6gpbWdhnUIwVwo1eCk=;
-	b=Yo6dGS628iVp2pc0ZrKv9cBEEqiKTc7pO23AZfUa9uEoU8pwGFirqWGl81QNh+NXP+7U
-	 kmysJQjzjVJAdocpsSwI1soPYl6qKx4FR0PNgy7rs0IP+kIA5Fp48Y2LoXfHR+jCFrNtH
-	 U2Qy6Zhdf1+q9vXLYkM1GawXVcu+zeIm6WJTggUSlp8Ciee47IjL71iPHzbbu/Xjh/ybV
-	 jW5ojsfbpbgS/5Im8KZGfRlWEwv4AtTunQIrqlodiPyUIJicI4oL2Y7qDfrlxZoNC5ETY
-	 E9qKC7DRhFFtDCCDboDyfhnChreNEbBToO41R5v4sJ8rrWu4ktMGg3nLdXUe1VSSk4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287288;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tgQV1MCfiRZC4NZbaXOx9Mi6gwbiysAeLPNmBojR+xk=;
+	b=UMUEUjFlfyYvlxfvruiF0tIbRocg9BHXWoNiCCa28tAZ9E+q7k8GG4NEde97ZW45xLpJ
+	 gJJHoDqJwyfWCvfUydV8zxFej/PGiFarACGRqDRNqXIsb5f6643jrkWvGiLNEaa6TsEYA
+	 ZmGIvLlCYr9JbnITr0+jWTPypzWcQFB6rVeQwLblKPWcCoFgDG7uaA37FrAmiurE95H0g
+	 TX7BVEtFfOzjzPf4PUuj+m4GDVC7iwRQrKAOYGOVbrIN/zZ6Jt7TGw2GwbL37Tdm8CMGO
+	 8Bl7uqdxDEoKGGCBrcPg9AU7AGpJW6QrXjL5HJuG05w/p83jUU2jebHMUQhsl+Khh1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hWOhshgs;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aLWEW5WB;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D18606A32C;
-	Thu,  3 Dec 2026 07:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D18606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDDF606A322
+	for <linux-nfs@vger.kernel.org>; Thu,  3 Dec 2026 08:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDDF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hWOhshgs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796284496;
-	bh=yjxDPHpP6nXn9zPtyOQy86qpl6gpbWdhnUIwVwo1eCk=;
-	h=From:To:Cc:Subject:Date;
-	b=hWOhshgsZUeGoTtMgZ0TjWFGbV7QMxIxI4xcffkZlbn/FzsZTjgLy9t7Y8oSUEhah
-	 6JMg1piOf4nm6DOQT7dg7CMF9N9M8scmCqq0UjQNPu52yAPqL6gcFHSFauVfnpRj7W
-	 RreSMNpV5eHPJU2aAiJArF71AFIQyYmhVV7XTnow=
-Received: from HAPYCAO-MC1.tencent.com ([61.151.228.149])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id DB61762F; Thu, 03 Dec 2026 15:54:54 +0800
-X-QQ-mid: xmsmtpt1796284494tq0qxngl9
-Message-ID: <tencent_B61AF4C554D84F6B2B158F49B6DAA9D2E205@qq.com>
-X-QQ-XMAILINFO: MfnHk2ggLakhkqHG9zU/4Sc7hKMNyK9eBhOtBPJYQhY2SkYJsj5ltLq7tm/FLU
-	 8mSd4HWyHvC2erxNf74kjFNijxi5RWPWc7slA+UixxXX/owCRAaU1n5FpVm+Y1udstfl4CvJuBXT
-	 nFeIj63qZrjQK0epTO4govFmB63PGCQdi+v567Xz6fs//hrLPX4PFZVSjquu0sX6EVesxiM7jDs+
-	 MVoLwkNDQ3d20CnCFRPxATH8Ct7Y7VRjoE5kuvUGjEgppgSTxYTXBvHTheKes5u/11/2eSfujKhg
-	 GsY6yvMH4janFtbgKy6vsOhhS5BBhZ3SirSOw0NHUI5czKO1SkSS/w7pvN60XO9trO1o+vkeJ2Au
-	 r1eWY6SWe7mCMsreP3TTbzW8PhCQ9VBA1NMQBBIu64GtNs3OLJmx0KZw5AqQ/3RiIA9Pcf4VE/+Q
-	 AmU3rSRX+2ZAdFrxe3QwL8u4tBmXWiJOcsCBlex+HQ4coKRxNcVQzdtWcTBZdJ8wD+K4PBz6N2g5
-	 z5H8pHgQYTLYmXhAyuS8S/acn0ShYWnz1LhVu8NhRekxQqc2i5o0HdfPOFNH59gE6tHcmBNBE9KS
-	 dd0FYtBzslZglRkGeUeo5ev64EBRgvtt1rSUZwF5Re8RJ/wCvOhPgmco6Zr06FbIsd3e0/Jy7yPw
-	 3x21hlMAQubbaQ4TqkNfGD7vlpsDIVCIErYi25MEwwGEKUhTZUErXBlbP5+fXfVPUkDBXhDCu7dn
-	 Nwyp62vQojaLh0/Oq0DroL2f9RrhkzV7heSoeNrN8aFdl/7y/jw5OuLMQr29EExTAO8POnl0fGUH
-	 UUvD4Y9MyKmnXk7tMCvRH1SAT1ctFsX0wqg/rIvTGwQmvOCZFP4orZWTPgyJanT5M3cKsbz3p1Y+
-	 3hptwj+YHoxZkr+qDNoz9h3t+FlHQbrzAnoDrC/wwOTi2oJFo0oT8GaC8aJGFtM0s2De/HaUy0GZ
-	 0+72VcS5Rv+qitIM8ti+y+bUcK59l19sQ89IpffOI49KUOqH0C/kco5MZdzmu7Fb81cppYnnPkAA
-	 jD6+WV+lUJgOW7+1EFHSMpNJJBYtnAmZh9sAqXtw+s/UX40A6lNswpnVFRld9HrZ62GV+1cA==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: bo cao <treebacker@foxmail.com>
-To: linux-nfs@vger.kernel.org,
-	trondmy@kernel.org,
-	anna@kernel.org
-Cc: stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bo Cao <treebacker@foxmail.com>
-Subject: [PATCH] pNFS: Fix use-after-free of layout header in pnfs_update_layout()
-Date: Thu,  3 Dec 2026 15:54:52 +0800
-X-OQ-MSGID: <20261203075452.18754-1-treebacker@foxmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aLWEW5WB
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so145442055e9.2
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 00:41:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796287287; x=1796892087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tgQV1MCfiRZC4NZbaXOx9Mi6gwbiysAeLPNmBojR+xk=;
+        b=aLWEW5WBXatWnvILbjFaDJ0wTBhjPY7UEy2jFqpC+sP3GLeGSNdABqbe2HrPAiquJv
+         ka+GCpii5k2rR7gW7o99O7izZfcXzPhV32ZEZOTrRodhUgi+WUt13/mB8XzQpZV+XuFf
+         pydPChciEPlBrNxT+lV/LXnLNaVcwLF/7Wrrq4IsY68unoBsSR92+ThBOApGaR06y0zw
+         6AgnpZi8CUWmwBcXTGlasWkuTdERkW8alzo/oYu1Y44yhcMBeZtLtOpi9IWj3XPaaH0B
+         kYjUqYzfanByFZx1PXb1RlwizO0/dwjOAfy3/ouETRkioI9yWk/dBL9aEzi41IXP+Lf5
+         SCiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287287; x=1796892087;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tgQV1MCfiRZC4NZbaXOx9Mi6gwbiysAeLPNmBojR+xk=;
+        b=rkoNdztuQ7gUTgCA+RUGgOYY/qCUFBghn1fqq7hj9w9jqGpqAU7lU2T+ykzpIx1djF
+         ZPqSbS8Tvzoh07MySsdlIFY3cy/6MOdEK77z2eDDjX82xrDyM4dbIj/EqWJjUmWhhgys
+         OQGdFVl2UM53Xz/aKJUFsLT2NNYO6cNwwfyZYPrApX2VWPGsXQ9QsN7946TqkqyTj7qO
+         8wWrJxAroC/4WBHUFSkLcn+WvV5bhtZDy+hsvDIoif3arF1xS3ZXtSzGMDxRNe6kCXAm
+         rUje/NrZY/PirLz+xAzJ1+sx27sykYukGt04wMkBE8e5QG0+7x8KkMwUDQVzlyBVGvfw
+         rBXg==
+X-Gm-Message-State: APuU4Z+zmcpf5X+4JTu1OLAZ2jibSHIza8Mx4Fd6Ff3ULj1vB2asX1nX
+	UXTyj9MkDxMf4G48KmUnzcelk3druaLkfXd2xbU1TVmEps5scuxvLgw14b1I+Q==
+X-Gm-Gg: AZFdTZeiWfBkrtVD74XetBdHTdmmnfzpByHVxE7EkXqe1FThN2Bls9Ebw2uYLzP3Cfm
+	eraVcz8dC3QzSUHA35UFHokw564YoFEnDimJz83d2Zzy80juxUhWkRt6ZZPQyfD5yc+4Dj6Jmq+
+	ui0SeDfi0FjDbN2yeZDxNzLR5aj6fZKaCjtrg1ZqsI9UEHkngH+UDgde051MlZPKUfKlESOndYs
+	09VZSGJpS6qcrIJgmr3j8cWHND2FCzj16dShFE/dCN/rx0DSWe/yRYWMa7T5mQh0xEYGu8WsFFZ
+	rWVxaC1Bdw6pC2cNsV5DRo01XhWtMReMzuN03Rr/SknGkmD58lH6Zr/yX3N3sqxG8Bogthrt47X
+	PUjRXbn5mHT2Ajm1lNJf+5AF79p/kduCSHkI+cfeHlA38br367F1a4uu83ysow8RMnLsP6IQnUk
+	QcujI3nriA01bq7cscpYv4GHh3ErD3CzAkcpehZLbxt9ceRjv0KLVYIzSAq2b63kWTB3tioedcU
+	gnG5LScSyRrt3Ylcikl8ER4oxGda5CSyCOEhvjGtc/VDOYZgIWnpPdmj/O3J1315FpetxFtgk9U
+	rKhpZo1h4ab4E6KU3xNwWZ9LjtOQxiFPI0+0fPgFdPCeSYBk4ebnnIxYag==
+X-Received: by 2002:a05:600c:46c4:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bb888106damr871938295e9.20.1796287286452;
+        Thu, 03 Dec 2026 00:41:26 -0800 (PST)
+Received: from rbta-msk-lt-302690.astralinux.ru ([89.107.11.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm446695765e9.0.2026.12.03.00.41.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:41:26 -0800 (PST)
+From: Alexandra Diupina <dyupina99999@gmail.com>
+To: linux-nfs@vger.kernel.org
+Cc: Alexandra Diupina <dyupina99999@gmail.com>
+Subject: [PATCH] blkmapd: fix NULL dereference in bl_add_disk
+Date: Thu,  3 Dec 2026 11:41:06 +0300
+Message-Id: <20261203084106.10463-1-dyupina99999@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -82,100 +93,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Bo Cao <treebacker@foxmail.com>
+Check serial and disk->serial for NULL before comparing
+to prevent NULL pointer dereferencing.
 
-pnfs_update_layout() drops its reference on the layout header with
-pnfs_put_layout_hdr(lo) and then jumps back to the top of the
-lookup_again loop.  When that was the last reference the header is
-freed through kfree_rcu(), but the local variable 'lo' still points
-to it.
+Fixes: 6b9d7ab4 ("blkmapd: Add complex block layout discovery and mapping daemon")
 
-The check at the top of the loop for failed open state recovery
-(added in 2fdbc20036ac) passes 'lo' to the pnfs_update_layout
-tracepoint.  Its TP_fast_assign reads lo->plh_flags and
-lo->plh_stateid, so with the event enabled this reads freed memory.
-The tracepoint is the only user of 'lo' at the top of the loop, so
-without tracing nothing is dereferenced.
-
-KASAN on v7.4-rc5 with the event enabled, LAYOUTGET failing with an
-error that is retried while open state recovery has failed:
-
-[  282.313103] BUG: KASAN: slab-use-after-free in trace_event_raw_event_pnfs_update_layout+0x5bc/0x5d0
-[  282.313151] Read of size 8 at addr ffff000014d6fe58 by task pnfs_uaf/1905
-[  282.313153]
-[  282.313161] CPU: 0 UID: 65534 PID: 1905 Comm: pnfs_uaf Not tainted 7.4.0-rc5 #8 PREEMPT(full)
-[  282.313164] Hardware name: linux,dummy-virt (DT)
-[  282.313165] Call trace:
-[  282.313173]  show_stack+0x18/0x24 (C)
-[  282.313191]  dump_stack_lvl+0x74/0x8c
-[  282.313214]  print_report+0x118/0x5e0
-[  282.313225]  kasan_report+0xc0/0x12c
-[  282.313227]  __asan_report_load8_noabort+0x20/0x2c
-[  282.313230]  trace_event_raw_event_pnfs_update_layout+0x5bc/0x5d0
-[  282.313232]  __traceiter_pnfs_update_layout+0xa0/0xf8
-[  282.313237]  trace_pnfs_update_layout+0x100/0x19c
-[  282.313238]  pnfs_update_layout+0x490/0x18c4
-[  282.313240]  ff_layout_pg_get_read+0x190/0x324
-[  282.313242]  ff_layout_pg_init_read+0x370/0x890
-[  282.313243]  __nfs_pageio_add_request+0x8e8/0x14d8
-
-Set lo to NULL after each put that is followed by a jump to
-lookup_again, so the tracepoint takes its existing NULL branch.  The
-pointer is re-acquired by pnfs_find_alloc_layout() later in the loop.
-The retry path is the one reported by KASAN; the other four sites
-have the same pattern by inspection.
-
-Fixes: 2fdbc20036ac ("NFS: avoid infinite loop in pnfs_update_layout.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bo Cao <treebacker@foxmail.com>
+Signed-off-by: Alexandra Diupina <dyupina99999@gmail.com>
 ---
- fs/nfs/pnfs.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ utils/blkmapd/device-discovery.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 14f4a4b12ffd..80e5cac2906c 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -2235,6 +2235,7 @@ pnfs_update_layout(struct inode *ino,
- 		if (IS_ERR(lseg))
- 			goto out_put_layout_hdr;
- 		pnfs_put_layout_hdr(lo);
-+		lo = NULL;
- 		goto lookup_again;
- 	}
- 
-@@ -2252,6 +2253,7 @@ pnfs_update_layout(struct inode *ino,
- 						 lseg,
- 						 PNFS_UPDATE_LAYOUT_RETRY);
- 			pnfs_put_layout_hdr(lo);
-+			lo = NULL;
- 			goto lookup_again;
- 		}
- 		trace_pnfs_update_layout(ino, pos, count, iomode, lo, lseg,
-@@ -2288,6 +2290,7 @@ pnfs_update_layout(struct inode *ino,
- 				goto out_put_layout_hdr;
- 			pnfs_put_layout_hdr(lo);
- 			dprintk("%s retrying\n", __func__);
-+			lo = NULL;
- 			goto lookup_again;
- 		}
- 
-@@ -2305,6 +2308,7 @@ pnfs_update_layout(struct inode *ino,
- 			clear_and_wake_up_bit(NFS_LAYOUT_FIRST_LAYOUTGET,
- 				&lo->plh_flags);
- 			pnfs_put_layout_hdr(lo);
-+			lo = NULL;
- 			goto lookup_again;
- 		}
- 		spin_lock(&ino->i_lock);
-@@ -2397,6 +2401,7 @@ pnfs_update_layout(struct inode *ino,
- 			trace_pnfs_update_layout(ino, pos, count,
- 				iomode, lo, lseg, PNFS_UPDATE_LAYOUT_RETRY);
- 			pnfs_put_layout_hdr(lo);
-+			lo = NULL;
- 			goto lookup_again;
- 		}
- 	} else {
+diff --git a/utils/blkmapd/device-discovery.c b/utils/blkmapd/device-discovery.c
+index a565fdbd..221b14c5 100644
+--- a/utils/blkmapd/device-discovery.c
++++ b/utils/blkmapd/device-discovery.c
+@@ -179,7 +179,8 @@ static void bl_add_disk(char *filepath)
+ 		/* Already scanned or a partition?
+ 		 * XXX: if released each time, maybe not need to compare
+ 		 */
+-		if ((serial->len == disk->serial->len) &&
++		if (serial && disk->serial &&
++			(serial->len == disk->serial->len) &&
+ 		    !memcmp(serial->data, disk->serial->data, serial->len)) {
+ 			diskpath = bl_get_path(filepath, disk->paths);
+ 			break;
 -- 
-2.39.5 (Apple Git-154)
+2.30.2
 
