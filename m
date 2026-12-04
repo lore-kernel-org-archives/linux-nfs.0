@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342886;
-	b=mbZZ2nsTsK2OnZzDxBPyGGML9mOLo7ETlBwuPwsOXhDsBt4P/6RWHMItKavpPPRbHU2c
-	 6ME91OUIABakM4Fv9fjttvfQKt8vRW6VEvOKkKRJ0FFl5dGCPplmGcoOgQ6IyM7m9NO0T
-	 MABYE6qOPDJrPju/VIHlHX+R4J8ffwDE0QLWCIUBpaW4BG/aNTXgbB+Kaw7d5AWT8fMUZ
-	 wtJemJKgHNhiNBH3FvAQL5yShik9A7SxrcOJpfiZ+UpAGoZPbwQmRpU9UxhDZae5aogZK
-	 whc9aepsuT1NAv8IVadR04+GDsOp4ZOiXOa2LLCab4Rp9DzwK0yylmvzTTNwgFw6pSg==
+	t=1796345530;
+	b=vZrmvdIhpK4Nlv6JAPc2gxdmLYhQBI6qSedcFuT8x3y/wXulpZqvv/orE4uKlaUBrSF/
+	 i1ctwCMQu1DpFN9//1TgbGDtTtpl9mRLTxduBlft736TJoc4MnFxZjaNlGwB2q2du2UDW
+	 97/Gx1HanxkdqMGWuDL7AAzW/ocfafH8uaWcq4Oqe1kaHD0Y41yDvy+C73U2DyFeQ604O
+	 OBZMehj+hYbYOeTxfrEyGWEvXV3t/U876uF49VRTeNSvXf6x9BuA5XjCywlZYPJdyz5sn
+	 iCnmU2X7GKzhqV/FYL/xIAn2k/qVrexV+JM2OzJcdI8c2ow5Vi6a9iBV5GJwr+bXPzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
+	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
 	 References:In-Reply-To;
-	bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-	b=CPOXZrEyzFkNJ3wSjLDpkezyLEgjTVMxPGtGbf3YO6hsTjJEb1xb8WUZvRf+3cMjq07d
-	 ps2MUPAc1mxtcmV1Rpt9IBtp8RUj38F5fiwBrfui59fT56gOYWeL2ILoO3zI+jQs2anGH
-	 mYGTPOZG22KgdoB3kDOzjTbN00XbtwLWMBkGWBs3Ux+C2veZhPDs9AhWvJYyXUt9BzANZ
-	 qym2K7qTgKyUW6PftqSMFxLreRDdFsPw1cEs+UhBQeoBEq0qQmwBMJRm8qD/Xb564zgOM
-	 bav4nFthbBBRbNDP8Mh0TvJGR2k019555xXwgoxFjUDj9NQgAbyjOesbnzceN7iHtGg==
+	bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+	b=j5ULOIhziIlQj956fxzP7Wy+wyuHX+Ld33CzdRMwMsVouHEwoJwwLST5FNGkLpyXGsXM
+	 9gQ3l8/jTzaiKHZ+iWMvtNTrkeEVS6fxQsYkQQmQTsUoWE4OPgXzFzP4005YQs/RWnNTO
+	 KyYDwZEh7wz0cqvqqyJYQdOI4NJgULsyvQK6q781UL9pIN2TQNFYug5tea5hRKzBg2Z0a
+	 VIQEzuS2X4Eyec6GazgyM1FwkvBwBk8lopTF4V2vDNY2WBGDtoSu9kSo0lm9TAvAU0zor
+	 QTIll+HgmjixxAyjEhPFukkfipbkkFeR3Z2ahT589xoHjTMBpPwx0uz2f3CPHpGXfQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2249606A333
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 00:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2249606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31FB606A32F
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 00:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31FB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so255518f8f.0
-        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 16:08:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso3925055e9.1
+        for <linux-nfs@vger.kernel.org>; Thu, 03 Dec 2026 16:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342884; x=1796947684; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
+        d=gmail.com; s=20260707; t=1796345528; x=1796950328; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
          :content-type:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=e8wBb3Tym3Y4sbR084I6d+nsxh1HIweWLgG21AJxIpl/s2BjcwvoGFuGMQR9rSXeY3
-         iNJ0d6nuj6aF9vTgxOgm61sVqharg4N/99e4+Reqq4EO8mjhf7Atpbmh0Lkx4YA7yZjH
-         b+tDh8pjrPyq807dizUcUmMIAJKTpSn0ZBcoNtfcFU1oKpsAWrx0NZWwhdk6B0ZYhmEE
-         jJYs7uhOCPnjMSyNIQOKDAH9MA3hAoa7/b8/BKwEKX71wpU+aoAX96yPUa71S7F7Glje
-         VcXH87TwnNeV/zq0ms3yVYn9Ir+H3qtwfjaDQmnlCcsGv7ukdJUxO8xVSTHuA6MIrLVj
-         BOYw==
+        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+        b=u4aim3WROmAOyuIr754992DZ1jST75kWxrWPTFFIRnZh3ilKFSQnOFkglgyrnXnk8f
+         L5pu03jJGAp7Kyh1cIdocFvz7ZvjX3G64542FbI77xb920u45FyuVjvqEv2u+6+He6WX
+         x8BluRnLH7iL8ElMqZSjqY21Ax2mh8xIbj7sgXjPRDUEVQzz68htgTknBPHw4tgW033B
+         d3Shhf/HCraXEMMAIlNX62dCMlaQi2g2QY2AONyy2Q9D248vGZP7pWhduqDstFlNzBSE
+         Ea48vscwr0tcnhvLEMmRuRH2axYQowACBaSs/CBqBevBfzhfgxF+ixAa6LMbAuypf1x4
+         1ZSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342884; x=1796947684;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
+        d=1e100.net; s=20260707; t=1796345528; x=1796950328;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
          :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=Tbliyq1SS0IpxiqK+uRYfkXl0RWGsE5rznC2Y+ytqm4z6rNCQeV4tqw7GaXWu4WM3n
-         5pOXtISovSHltgCKjVhoTPiPvkaEzOWTRdNYCXULJmTE1eY/NOebOxpK0KZq0DXsDPRR
-         qMCMkrNILg90MfdYga4v19u1Cxtb+9E4vLVnXTV4fFH/IYk6c/O0l9A2ne9VDDhTZuZY
-         7l/7VCPRat/0TuPEYPjZquc6w9O/jcnHaaPkpo7jcG4/LwRPNsNUNjOnP0nPbO+Wv0P+
-         iSs3kObP8xAC2TANZpP1l+4RQKYQn+nwhliy09tBWry8g62BSVaMzJkCvUVD6Dou6DqG
-         //fQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqxqZ3NQH3uenv0s4AX26OLgcrZ13FVd6p61EUi2SZvuVjt0FGO4KnCQt1oFGL9pKZkSPzATFFxRQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PJUJANjMZ4JBDU6IZdba0TVOdnyVn3r8tNPvJvowKoyVTUJ+u
-	t+qPRnysaJRb3tBivuHEnbFe3G2YGUFbU1egaszAGWDJAoTfAzN2m1BW
-X-Gm-Gg: AZFdTZcZTzxUnNaZooUjQVyQ1+20n1TlRp7WB7GDehuPwtHL75jQ0RiPnoCElVQ8rMN
-	qACxl0omCpeC/LaKK8oKeBbk1dHfnxcigRdPBDh6ZGN6ppa6sYfqOadbb4T5rMz0ZY+K8g4CTHX
-	aVy+QgYMTa4SNYRlknLjH3H7x1DfQbZX4UHf5k3nrUkAyvbcWtv/wJcuFcSAGqFWhTacu3T9Hte
-	6UXKICZHFo5676j4gha4rm+pbtlolYx8g/Y7LroRUSI0KtHlpymG/jt5c940PX6+eVHbHhFqulj
-	n8HuNHNQV9gsRNGX0xFPBUJHZZUtrybQ4e+Sch8AweuSvkRknSgcizZm6RthFU2Xk58bG+ysgKD
-	WUWFXUY8izFAw1KbKR8EK7CBHivRnQ2jO4kr8me/oopQLoyhJZO33Tu0livjoSXMrJGSKgqmlDc
-	Rf0njoM+Xen27++3Tnk9TY6dh/ay0ENrZCHkmmKwhn3WXxY0klN/djJvSM+Ge8rl574EDveVWm2
-	+CKTuOWdpizRaVjKT6eVb2cuLs6xQHja7vFcfV3VQbm0TG+VOJAsL7rCO8z/K09ugFlJalhyKWT
-	+coufqFBbaKuEv8BQkTXL5qQZA==
-X-Received: by 2002:a05:600c:3547:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bbeb8bbfd7mr4138495e9.20.1796342884228;
-        Thu, 03 Dec 2026 16:08:04 -0800 (PST)
+        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+        b=JvJZ6MVsrKHCMPDBiq/JrehduTOdV+23ATCycv5toF5ycmLEu5EFyN7TplaC/EF3Qj
+         4nktlFyvYpSasbRa+x7cS59tTuMKGuwlLsPjnMpkKUcTj0A2/VATPkdO2chl1OvHY/52
+         Hgy3UkbPJ7jrugxxTG57+8fCNwPeeG+wa5PEfOb/ls059iON2+cE4R7cQbe9yMDPgsPy
+         A7C1SBZL75hjrJfiJ3zh2pgoSlbcKkepVBMrAikKezesLU2DnMHRVEuNIPS4cLld7/oE
+         /iictvQNEDVUeTMnF+/9qFdsYPWE8p6LlJR9nNi05A4A79DL75caN7HmRoO13MvjKQ4H
+         Ju+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFTZsaHGFDNBSgNQtU1xy3hJ940zsEnMdhLonh89TKJbHq8dsxJmYvJkH2cSr7z0RIUPTmjgCGJPMo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HVoOa5v/Cs+Q7aAEdadi0QaSfBh9EJk+InRoZCPj65gQcbAN4
+	DYcLprrLguhskhG/ltChsq0P5kl6qArV3ph4zuoGryJilOxF9PaLjx1N
+X-Gm-Gg: AZFdTZfj5HyPr92/eX1kFQWmmjSe7VSSTEK2YlT99gEYxQuPQ7/XpwbtQS+cP0yzn7q
+	zTMcu5Kw6jEnEBoOBZKlEhfYFOLfQYsope6+p/Fa1EA+oKZVrSrvhv0klbBQs2ure4M1zguZyff
+	xbrEg5u1sh+lEXQZqLOL22tLnJqlKowp/TbpIZtqPQqR5Zbkuzwy3S2swI0IlCMi6MB8YNLkC1v
+	Ll2rzscsEw4poqn1l+VkG89XaIrfmRO9fBRUkNx4OyTeClZd6/qujWraNG0CV1U3TkN3WHOxHOM
+	wNKEKcrOB5lWil2bHJ+L0hFewN5FVlSCkWzTMiTDKbZ09H2VK273q+bZ03L6Z+ATWHuGLRdRnBN
+	vmsyBneZ/hKLxwohJ6aNMx6RlLDgesRbG8URjtH86IpGMmm/f/cW08Kx41qM1kTGwKnp/0C/bR4
+	eKpbXRO7Qm6SzxabAzRKiTKDCnobre/nUvENPp+hNWpwbbprFqpOivkKi2vIRHtTz5fM1BH9kX1
+	bY5ucrVq6MQe09kIiXq6AgLLaJKpS81bV0vT3IZs42js+heNSD+X3vZZ7SaWM3xERoxRg+aQpKD
+	xZGtCeXIl0I+JXk88nvew2N6Pw==
+X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr5843575e9.31.1796345528400;
+        Thu, 03 Dec 2026 16:52:08 -0800 (PST)
 Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b7f47sm9436845e9.0.2026.12.03.16.08.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm28793635e9.1.2026.12.03.16.52.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:08:03 -0800 (PST)
+        Thu, 03 Dec 2026 16:52:07 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -88,12 +88,13 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 Content-Type: multipart/signed;
- boundary=60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c;
+ boundary=717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff;
  micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 01:07:58 +0100
-Message-Id: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
+Date: Fri, 04 Dec 2026 01:52:03 +0100
+Message-Id: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+From: "koraynilay" <koray.fra@gmail.com>
+To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
+ <amir73il@gmail.com>
 Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
  <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
  <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
@@ -112,7 +113,6 @@ Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
  <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
  <linux-unionfs@vger.kernel.org>
 Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-From: "koraynilay" <koray.fra@gmail.com>
 X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
 References: <20261202215427.798262-1-koray.fra@gmail.com>
  <20261202215427.798262-8-koray.fra@gmail.com>
@@ -124,180 +124,69 @@ References: <20261202215427.798262-1-koray.fra@gmail.com>
  <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
  <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
  <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+In-Reply-To: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
 
-On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
-> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
+On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+> On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+>> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com>=
+ wrote:
+...
 >>
->> On Fri Dec 4, 2026 at 12:29 AM CET, Amir Goldstein wrote:
->> > On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
->> >> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
->> >> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmai=
-l.com> wrote:
->> >> >>>
->> >> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
->> >> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@g=
-mail.com> wrote:
->> >> ...
->> >> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >
->> >> >>> > Still very much not happy about this section.
->> >> >>> > How about merging only some of it with with XFLAGS table above
->> >> >>> > For example:
->> >> >>> >
->> >> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode |=
- Flags mode  | Description and Constraints                           |
->> >> >>> > ...
->> >> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Ca=
-se-insensitive lookups.                             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Ca=
-se not preserved in directory lookups.              |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | P=
-roject ID value flag (VER1).                         |
->> >> >>> >> +|                                |            |        | Upda=
-tes require ``init_user_ns``.                     |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Co=
-mpressed file flag.                                 |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Enc=
-rypted file flag (fscrypt). Read-only.             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>>
->> >> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a colum=
-n so we
->> >> >>
->> >> >> Yes.
->> >> >>
->> >> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) a=
-nd have
->> >> >>> only 1 table instead of 2?
->> >> >>
->> >> >> One table, yes.
->> >> >> Writing all the flags there like this and their hex values:
->> >> >>
->> >> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
->> >> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
->> >> >>
->> >> >> I think it's just silly and has no place in this doc.
->> >> >
->> >> > Hmm, can you check how it looks? https://koraynilay.neocities.org/v=
-fs-masks/fileattr
->> >> > (don't mind the unclear writing in the note above it, I haven't rea=
-d it
->> >> > manually yet)
->> >
->> > In my eyes it is ugly, because it looks like a page from a spec, which
->> > is not what
->> > this doc is about, but I can get over it if it means so much to you.
->> >
->> > How exactly is this:
->> >
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> >
->> > Less informative than your expanded form?
->> >
->> > As a design/overview doc, what is missing to you when you read this?
+>> We are talking past each other.
 >>
->> A way to see, at a glance, which flags already got converted to xflags
->> and which not.
->> While I like this because it's informative, thinking about it it would
->> be pretty useful for the
->> > Please document the rule that a filesystem should accept masks on set
->> > only after all of its writable FS_*_FL flags have xflag counterparts,
->> > because FS_IOC_SETFLAGS of a flag without an xflag will fail with
->> > EOPNOTSUPP. Until then, use get_only_masks.
->> part from the first email, so developers can see how many of their flags
->> need to be converted and decide if it's worth the effort or not.
+>> I didn't mean to remove any INFORMATION that you included in your
+>> docs, I just proposed a compact format for the same exact
+>> information that was in two bloated tables inside one compat
+>> table, so I ask again: what information is missing in the table
+>> format that I proposed?
 >>
->> This way they don't have to grep around and still not be 100% sure (or
->> they just make their LLM generate a table like this).
+>>> >  | ``NOCOMP``       |   -   | RW  |  ....
 >>
->> > As a design/overview doc
->> Personally I don't mind if it's in this exact doc or not, but if not,
->> where would we put it?
+>> is a non converted old flag entry
 >>
->> (I am also totally fine with keeping 1 general table like this
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> and have the table with only the conversions by itself (like in this
->> patch).)
+>>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
 >>
+>> is a readonly converted flag
+>>
+>>> >   | ``BTIME``          | MRW | -  | Birth time.
+>>
+>> a masks only flag
+>>
+>> What information does it not describe that you want another table or mor=
+e
+>> columns to describe?
 >
-> We are talking past each other.
->
-> I didn't mean to remove any INFORMATION that you included in your
-> docs, I just proposed a compact format for the same exact
-> information that was in two bloated tables inside one compat
-> table, so I ask again: what information is missing in the table
-> format that I proposed?
->
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->
-> is a non converted old flag entry
->
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->
-> is a readonly converted flag
->
->> >   | ``BTIME``          | MRW | -  | Birth time.
->
-> a masks only flag
->
-> What information does it not describe that you want another table or more
-> columns to describe?
+> Ah, I'm sorry, yeah I understand now, that makes sense.
+> Basically it's "concept" "xflag support" "flag support" and if someone
+> wants to see the actual macros they can just grep the concept string and
+> find both, right?
 
-Ah, I'm sorry, yeah I understand now, that makes sense.
-Basically it's "concept" "xflag support" "flag support" and if someone
-wants to see the actual macros they can just grep the concept string and
-find both, right?
+Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+
+What do you think?
 
 Thanks,
 koraynilay
 
-> Thanks,
-> Amir.
+>> Thanks,
+>> Amir.
 
 
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIEXgAKCRDmj22qf5IG
-XA/CAP9KxHGBWzO8lIEUpj//6Um7zbWyE4lhZycdT8cflK741gEAvN6YA31xmFoB
-MNYI1z2WRnK87DyAv07tS4H84RkxCAY=
-=lSOO
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIOswAKCRDmj22qf5IG
+XBCIAQD5mbQZY3sAxv055Q7JBxvGGg6q+pZAyxbg37Rn1CQ6ewEAqyesgk/WcS8y
+g+vBpo3ZWJqVI5WH3CGhroLJScoTqgk=
+=bNwK
 -----END PGP SIGNATURE-----
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c--
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff--
