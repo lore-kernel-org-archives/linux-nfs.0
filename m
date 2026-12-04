@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406127;
-	b=CojcVd9i6iKeGnEyttK0oKtz6I3x8tuw823yQ3+GL/OiSnqH9JzBFFcq9euFUPhlMp+C
-	 SJu/z2wWIW7Oh5BNWmnNU/qX4b4oNuC2l9MyjxpLxYdpekJlDfgWWgseU0jWq9XGwhl27
-	 638d8TD1xynex+HmNvDreeJUErimVzJvZqu3Xqe+QFyQYeUnPQgpSMrD2kGsfwp3cb1hx
-	 lRCAjCSJQ0iK7QIPKAonZCJwskI2gZQOUBbHbLezqI2rZjEPwZGWMYx5QgzE11LA/4Gy/
-	 IevzBfzljDgf+oI/VgacEIjxyanDQWL1zdxvSe2SRVFRrt92PxIUnXGQMY919IZW7LQ==
+	t=1796406128;
+	b=UEbYUm1jkiJBzOhoRLKr1H1b51HGS4QM0lc79eKBriciARVbQazMQrQE6vZ4WcOrjlRT
+	 hhAJJCDfbjpcCLesOjp2wXFXm9v/FzUKonDuK4GRUZMDx/cBvfeJ+eBTC6Q28t/MZXpYs
+	 kjlTnCVJW1AsOu9LaDuyHfmTd0GOIbo8BlXO9eUQ9BzU7JyvIj6uz5tOEMbuJruqw6Ovc
+	 dzhc1dXGVwBf+lG4OxvBgOrUHPf3R6Z1QIBq9h+BA4AI9c/jNFkHzuKqFnZEpmR4sVlUM
+	 osN+ItRkkGH7AIZzprWOoDPlee+JAn1wiK8mIpiRUVSELYNm0t+tGYTvZi/bmfStTag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406128;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=J73HjT+Z5O9G/J7I1RntPwjaF5NgQ70dM5kxPE7gKEE=;
-	b=BPF31PD0qCSlAeJtzQAnZHMc71NNz3CE353TVNKSQ93YBX6UO85FiathSC7JtZ5FaWwy
-	 9kGNegMAGFJYnMBP0fXd4Gb03XNpg7Mqd7wn/E3q7zOu7z/8/wZJfJzOGPu3rNgDUXGKM
-	 UAcdwDMQ1UVWLxqAVGcV2Tju8IXzyPsuL77+JFL3yD4leijSnE7ajllCFMdCFaxVBZ52m
-	 i8PnB1LzVsX63+B4uffwRgvnVUK9DKS5DVUwv/CcXKiJS2eOZ67S6IsQbiB+jjXXLN1Ra
-	 hi+kdWa6zVcZKb6lwvW/ZitkgUsDIvB4vp3qTSpwFJjfpfmMm3RW3bSRmGfsCjYGwug==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lD00AUZcXkU23QZ6ZFEievVgDsgzVLXgwRweB29cubI=;
+	b=Wc6D4fDHu7wYeg4sIbO+XYkRSSZhhxYqs4jGOeoDlckDJXZ93FVfqu9nl+D+XAG6k3W7
+	 Ru1QoKfY5luhZym1GzwCUsnjzk23QwTwDKdw6eqZBiB9RDI2xeH8Pz6hQ9A3dCU4yVW7T
+	 0LqvfXYimwcAHM04LCFqjbh0JyzROFgNL3V9biLw3XovlEERf5tfWqcVD+WgIba8wR9Tv
+	 h8TGP+p9PrQVGkDm5yZzQXdPiqQmBNHTAGgWMdg14g31P+N8lMmL/d4MGMV+f8QeVxuSN
+	 N/AJL9KvOgXABBLaPqFTWJzwYCA/vRv6gNPxtCND2WzloBpAu26Z7pcgLJoZ/Has7og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=pgFJMjFc;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=SP0C6JoL;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472D8606A32D
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472D8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536AD606A334
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536AD606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=pgFJMjFc
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86156cf8a7eso1751649a34.1
-        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=SP0C6JoL
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-703be215729so497662eaf.1
+        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796406126; x=1797010926; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J73HjT+Z5O9G/J7I1RntPwjaF5NgQ70dM5kxPE7gKEE=;
-        b=pgFJMjFcYqTVkFf5BRYWYHCAuc/yTrYGIfcquXIO066ImYBYoXLUiA5mZnvhtznqeV
-         zVijoH1XxN5SmVHzbLlW/eduJogvfbCJ8BC10OYqZjTP5nvq54xo9c9bnPYSZf4M1oS9
-         jpdwnA/FCGhu5R1XHGIgHHeRdHMj2z4z/hP1WXODPG4okU7kB1uNgIVuxezTQvWnSrFV
-         3kgJ4vd9UxeinfshpZwrTzARKfBRmD3BNGUsK8tQkvkFvyJFSM7854T2Ghag0efQ+MO+
-         Gu9o8s2RkgZs+4jkEZDTcjwju3r/ixSP3ZjaVYflD57Ph2aNuuOReaaFggD4+ute5s4J
-         5LZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406126; x=1797010926;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=hammerspace.com; s=google; t=1796406127; x=1797010927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J73HjT+Z5O9G/J7I1RntPwjaF5NgQ70dM5kxPE7gKEE=;
-        b=T4LLycLpo6bd5kSUn/xDZXhN2bMZEPGRUQoAnZydAYOSIqjdYgdlMI5Vesjs0Zr3oc
-         dsQYKJHoZkO5p7uq8UHsxpfotaGf/MJ+Ampb3jZnKrK1VMfWuPrXW89Xh62CzFJmo2Y4
-         RbGZQP1drev0rhZagTq3OgphcDq2P6z1Q/kRIl+xnvV5gcxs+phuhQ7hEslxDdvCWRoU
-         O8dUHvENkablcZ6NAkQTwI0G5VmJjYGNAFI/d5Oqj69k/IeRq7g1zW+BCNyEJlHIDzTj
-         VaapFOVsm0OJKNGiutIMb4e1ms1zIsq1iVbuU7WHMsfs2WpCpiOrQlW43fjvmkXxDxo+
-         ouYg==
-X-Forwarded-Encrypted: i=1; AL+hErFDALAbvs4qIn1V6OOVTzz0mB6mFrFuJQnwZHPb4bsaLfra86lYwLV0TLdQnQ0NzfeuaFzlaVoobP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aPnzElsx/Xk8erldjsH0jz0doc7BtV6PxdEffmwplrOxTDmPJ
-	Wvu9m+AJ6XE7ow/LdbihH35nqPirnAYYjYx8B7aGbsZF+RD77PsorweYIOtKOV9ti1Y=
-X-Gm-Gg: AZFdTZeRv4mMDDItS0k2ZbI15u0bqTZ8FvzpF4V93MffAdvmf+069+bof3GNMgctToa
-	3P91I90yYK6xA7I0uJv0HxacveEeWWhXuFi49vXclq81K9mf36ZLv138gJyyade1eioCUkU+BYe
-	9H7vmvQHRRigYSCkiiMiAMEUhCNa345zBCYMu1dUxJ7r0/t2ySgbDwDotI7g9qwMOffQQpSuyXo
-	xv5hVPnopQ0+9Grnn4LWXiTjwpzoyLgqmKlF7wQaMgarFBDdhil615/yM9XGHG0km4Fml6DFAuS
-	RJXk2z56RRhwl2T8mXrpmqidTJEGYTf3G3Xm037hzdG+1EILcBnWyrXE5AkSB4aeh0ynTtXFD1a
-	Bm8J/QTdDb1G2C4kPRtvv2Zd+HP/o4YPnOF/YUuuPVQ5moxPDJk+7rniXeunnplgEJplKIP1FGh
-	vRraEksmLdNQ/DybUCCUuQECl2tyV3L/VpRqI8sPLiGHjofxg7nnZJHJRCmqzdZDz9kvqZyuVHI
-	PnsaMPK4Vd+tO9T1aQ4DWGGaOb8jZBD1WKOBWukgq9SrbYJt7nlIL800EOmGOxjs9ZwmAW+Yfdk
-	8tHZtNDnohXBzKoZqxqkT4dPn2GvAAbUC9ylMtLp+DesdoxdkgJWw24vNqeFGNSc19JvEs9b
-X-Received: by 2002:a05:6820:3511:10b0:71a:fec1:da65 with SMTP id 006d021491bc7-71bf21ad7c2mr1221455eaf.46.1796406125829;
-        Fri, 04 Dec 2026 09:42:05 -0800 (PST)
+        bh=lD00AUZcXkU23QZ6ZFEievVgDsgzVLXgwRweB29cubI=;
+        b=SP0C6JoLEtqkkAQYJGeRDoCiM9uOEJcFT4rjGl0G7QUXJXaoVWY6q2/q87fiPy8vNx
+         6RXqYjJVNazBTiMcc9gDOyjw4iaWUP2ig/lHboS7xVoeIVQk8ZPrFL5ObJWMajs52ece
+         Ptqvd0MGL75mfSzhC9CZJvR2KsAWfoQ7Fhd7VkBLDQz71OMBcUwW/3NraB8uDzmxKp+b
+         Yq87Eeo+jQVx6c6YnGgTkH5hRles59Racy43vGNJw3+IAkVF2cmxoE/NwGSSFzTdPENT
+         sKuWQLSrpmeZtFIJyfrPZlcZjSGPBPpJl8T9wJuvHmpQ8XRkHV7u6vxW/G9Tw49mRLRz
+         iPdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406127; x=1797010927;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lD00AUZcXkU23QZ6ZFEievVgDsgzVLXgwRweB29cubI=;
+        b=M4SJdmf0BomKW996DF1yDBpu/ErlnWoP4fxVACtH1gJ6j5TZS5hSWoerIgudThIxsd
+         UIpYqDLkFoMkQ+EVVcyLMXUMeSvmWic3wAUdoiEBm9Wp4u+Z0mjBuk4lYVippOFVrlXu
+         aM81Lj5FZd72FUnyEQHSsU4lHkY/EWgqNzX1+1rLywy/yrtFO0r0VmaBpgZj7rtiK60z
+         7Aj+xi2s1/ZrhKA88Dnra0pjtAgKsg9X57wHhakJ5LItHIy4ydcriE2tQ4UcIx/hCv4q
+         Z9p/kGTAbQA3GSz/nE7nHKXQU2+rK8LOzdCYXJ8GAuBrJ8qA+4cv5LnZI1TSqXCECtg+
+         6kbQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9SqXdFb4gjawas22kWTVTQrpWxF8EvVuQGFuSx0t9SMD9qf9KGu9OikBUfMjrjnbc2P1Lz1jAbWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oyroGryWFpG9fGgNzd+eAIZ5B+AUu1wu88A2gur74fbnIWspq
+	dvshxBAbwv7TJeQcps04Wzc9dEJb/n8T0X+BPzmzb4ruyv9112xmV77PuALeYaGbU6nvQwMFeRs
+	TyUac
+X-Gm-Gg: AZFdTZclzwzwmqbOkx3+slFZg2hhAJ3V02BcBO9mqw2xkw+aI9BjywU1qFjea63cT+Z
+	tF9WrhjobcqUHcnz8M2ivIbWhSvEmRGDMEbiM3jSHXX4QE2XXMHdMpgw2sJwwDvc/5xG4brt3Pw
+	V8L+o7WcGtK09hCfMAoLOir4OCE3WwXWOiGt73aeIVfmMMTXOIPqS1N3yUpVW5xcMWPTtFsE7eb
+	2qzsw26LRRSReKbXtT6J3ds4VBjmBrIZV/5btfoCgM5fE4pHcCjY6z7XcYSWZY/YvVYX6z82eTu
+	dEL84M6nOgb3Fc32bTAS8R3t0eKDyOHjCqnmAuV2ESjZWdwp4i4/4QjFLv+xwSzfFRU91jkPmoc
+	uN8uE8uvvYvzHA7pN92aKsEdQvBlKm+3UveXKfoNVt00Uby4M7ByDhPYkR8yiBUh4zUSkh3FTTe
+	QGmV/8B/7CWRePNf/OxPhJ7yrOHbSkdcEvwX9IBMP7ZAWg5PkpLkpXA+jECLT4gQQZ2rVeaisHN
+	OMEbIWxbCQlc1773yDKDy7rfFd+qwUm6BNi/MiabMRkXv2iO7X6Xf544UUFR7HcO2Zv0BNShVfU
+	jLZHnZiITwMMLG2O5xP9oZ6WFWo6Od9TOuHrTvkLrkfom8k9JPOAIHEFkjDivOabZRVxFDDNZU/
+	771PELjvV3wE34Oi25g==
+X-Received: by 2002:a05:6820:5086:b0:71a:ecfc:4438 with SMTP id 006d021491bc7-71bf2038cb1mr2256128eaf.24.1796406126968;
+        Fri, 04 Dec 2026 09:42:06 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.04
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:42:05 -0800 (PST)
+        Fri, 04 Dec 2026 09:42:06 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v5 00/12] pNFS: layout recalls and writes that have to be resent
-Date: Fri,  4 Dec 2026 12:41:51 -0500
-Message-ID: <cover.1796405840.git.bcodding@hammerspace.com>
+Subject: [PATCH v5 01/12] NFS: resend O_DIRECT write requests that error cleanup gets with -EAGAIN
+Date: Fri,  4 Dec 2026 12:41:52 -0500
+Message-ID: <800dceb7f4876ff11c2424da73bc05fc1ce95b58.1796405840.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796405840.git.bcodding@hammerspace.com>
+References: <cover.1796405840.git.bcodding@hammerspace.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,180 +105,203 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-v3 answered a CB_LAYOUTRECALL with NFS4ERR_DELAY while I/O on the layout
-drains.  Trond pointed out on 5/6 that a layout segment reference does
-not mean I/O is in flight: a pageio descriptor keeps its segment while
-it waits for a folio lock or faults in an O_DIRECT buffer, and a commit
-bucket keeps one until the COMMIT is sent.  Those holders keep a recall
-from completing, and what they wait for can be waiting for the layout
-the recall holds back.  Two cases deadlock, with or without v3:
+A layout driver's pg_init can fail a descriptor with -EAGAIN while it
+still holds queued requests; flexfiles does this when the mirror count
+changes.  nfs_pageio_error_cleanup() hands those requests to
+error_cleanup, and for O_DIRECT writes nfs_write_sync_pgio_error() just
+unlocks and releases them.  nfs_direct_write_schedule_iovec() treats
+-EAGAIN as soft and defers only the request it was adding, so the queued
+requests, already counted in requested_bytes, are never written and no
+error is reported.
 
- - An O_DIRECT write whose buffer is an mmap of the same file.  The
-   writer faults the buffer in with its descriptor and its commit
-   buckets holding segments, and the fault's read waits for a layout.
+Pass the descriptor's nfs_direct_req to error_cleanup.  On -EAGAIN, put
+the O_DIRECT write requests on the commit list and set
+NFS_ODIRECT_RESCHED_WRITES so the write completion resends them.  Move
+that code out of nfs_direct_write_reschedule_io() into
+nfs_direct_write_requeue() and use it in both places.
 
- - Writeback that has queued one folio and waits for the lock on the
-   next, while the task holding that lock is in nfs_wb_folio() or
-   nfs_read_folio() waiting for a layout.
+This also changes the other -EAGAIN cleanups of O_DIRECT write requests:
+the requests queued in nfs_direct_write_reschedule()'s descriptor, a
+mirror copy cleaned up by nfs_pageio_cleanup_request(), and the pages
+left over when nfs_pageio_resend() fails with -EAGAIN are all requeued
+rather than released.
 
-This version stops those holders from keeping the layout in use.
-Patch 8 adds a second count on the layout segment, pls_hold, which keeps
-the segment allocated without keeping it on the layout.  Patches 9 and
-10 move the pageio descriptor and the commit buckets to it.  They take a
-reference only when they put I/O or a COMMIT on the wire, and if the
-segment has been invalidated by then the requests are sent again with a
-new one.  Patch 12 is v3's file recall patch without the flag that
-blocked LAYOUTGET: it answers NFS4ERR_DELAY only while a segment in the
-recalled range is in use.
+Fixes: 954998b60caa ("NFS: Fix error handling for O_DIRECT write scheduling")
+Cc: stable@vger.kernel.org # v6.6+
+Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
+---
+ fs/nfs/direct.c         | 48 +++++++++++++++++++++++++----------------
+ fs/nfs/pagelist.c       |  7 +++---
+ fs/nfs/read.c           |  3 ++-
+ fs/nfs/write.c          |  5 +++--
+ include/linux/nfs_xdr.h |  3 ++-
+ 5 files changed, 41 insertions(+), 25 deletions(-)
 
-A held segment keeps its mirrors on the flexfiles layout header's list
-after the segment has been returned, so patch 7 has the lookup for a
-deleted deviceid walk the segments that are on the layout.
-
-That resend path is the one the mirrored write fallback series fixes,
-and the recall tests don't pass without it, so its remaining three
-patches are here as patches 1, 3 and 4, and that series ends:
-https://lore.kernel.org/linux-nfs/cover.1795148523.git.bcodding@hammerspace.com/
-With patches 8 to 10 and without patch 1, an O_DIRECT write under
-recalls returns success with mirrors left holding old data.  Without
-patch 4, KASAN reports a use-after-free of the mirror array.
-
-Patch 2 returns the error from an O_DIRECT read whose requests were
-all dropped, and ends the read's count at the first request dropped.
-Patches 5 and 6 pace the O_DIRECT write resend, which otherwise runs
-without a pause until a layout is available.  Patch 5 is 2/5 of the
-FF_FLAGS_NO_IO_THRU_MDS series unchanged:
-https://lore.kernel.org/linux-nfs/cover.1795122899.git.bcodding@hammerspace.com/
-
-Splitting the references also solves the nfs_wb_folio() problem I
-asked about on 1/5 of the FF_FLAGS_NO_IO_THRU_MDS series.  With patch 9
-a task can wait for a layout with the folio locked, so patch 11 has
-nfs_wb_folio() wait and resend a folio that the layout driver refuses
-with -EAGAIN.  That replaces 1/5.  The rest of that series is posted on
-top of v4 of this one, and I'll rebase it on this version.
-
-v3's 6/6 (write through the MDS while a recalled layout drains) is
-dropped.
-
-Tested on a KASAN kernel against a reffs MDS that hands out six-way
-mirrored flexfiles layouts with FF_FLAGS_NO_IO_THRU_MDS, with knfsd as
-the NFSv3 data server so that writes are UNSTABLE and need a COMMIT:
-
- - Buffered and O_DIRECT readers and writers on three files while FSID,
-   ALL and FILE recalls, with clora_changed set and clear, run in a
-   loop.  The files and each of the six mirrors match the data written.
-   On the base, a buffered write(2) in this test fails with EAGAIN in
-   some runs.  With patch 11 it doesn't.
-
- - The O_DIRECT write from an mmap of the same file, with an FSID recall
-   sent while the writer is between chunks.  On the base the writer
-   stays in ff_layout_pg_retry_wait() until it is killed.  With the
-   series the write completes and the recall gets
-   NFS4ERR_NOMATCHING_LAYOUT.
-
- - Writeback stopped after queueing its first folio, with a test-only
-   delay, while a FILE recall is outstanding and a second task reads or
-   writes the next dirty folio.  On the base both tasks hang.  With the
-   series both finish and the data is correct.
-
- - Buffered data written UNSTABLE and not yet committed when an FSID or
-   FILE recall arrives.  The data is written again with the new layout
-   and reads back correctly.
-
-Not tested: layouts with a single mirror, the files layout driver, and
-the block layout drivers.  The changes since v4 are for cases these
-tests don't reach, and were made from the review alone.
-
-The series is based on Trond's testing branch at 3e1999173432, which has
-1/6 to 4/6 of v3 and 2/4 of the mirrored write fallback series.
-
-Changes since v4, from the sashiko review:
-https://lore.kernel.org/linux-nfs/cover.1796306148.git.bcodding@hammerspace.com/
- - New patch 7: the flexfiles lookup for a deleted deviceid walks the
-   layout's segments.
- - Patch 9 (was 8): a LAYOUTERROR takes its segment reference only if
-   the segment still has one.  A descriptor's segment may have left the
-   layout by then, and v4 took the reference from zero.
- - Patch 9: a write that is rescheduled from the submitter drops its
-   open context reference through nfsiod, as writeback must.
- - Patch 9: the reference for I/O is taken without the inode's i_lock.
- - Patch 10 (was 9): pnfs_generic_commit_pagelist() keeps the layout
-   header while it goes through the commit lists.  In v4 a commit
-   bucket's hold could be the last reference on the header that the
-   lists are part of.
- - Patch 11 (was 10): nfs_launder_folio() doesn't resend from an
-   exiting task or a kernel thread, where no signal ends the wait, and
-   a fatal signal is checked after every wait.
- - Patch 4: a failure to create the DS RPC client returns the layout
-   unless the write goes to the MDS.  v4 retried at once on the same
-   layout.
- - Patch 2: the read's count ends at the first request dropped.  A pNFS
-   read that is resent can drop requests from the middle.
- - Patch 3: an O_DIRECT write that fails with a hard error ends its
-   count at the request that was refused, whose copy another mirror may
-   have sent.
- - Patches 3 and 4: the stable tag is v6.6+, where patch 1 applies.
- - Changelogs of patches 10 and 11 corrected (LOCALIO commit,
-   nfs_update_folio()).
-
-Changes since v3:
-https://lore.kernel.org/linux-nfs/cover.1793627813.git.bcodding@hammerspace.com/
- - 1/6 to 4/6 are in Trond's testing branch and are not reposted.
- - New patches 8 to 10: the pageio descriptor and the commit buckets
-   don't keep a layout in use.
- - Patch 12 (was 5/6): doesn't set NFS_LAYOUT_BULK_RECALL, so LAYOUTGET
-   is not blocked after the recall completes and a partial recall only
-   waits for segments in its range.  I/O is cancelled on every recall
-   with clora_changed set.
- - 6/6 dropped.
- - New patches 2, 6 and 11.  Patch 5 is from the FF_FLAGS_NO_IO_THRU_MDS
-   series.
-
-Changes to patches 1, 3 and 4 since v2 of the mirrored write fallback
-series:
- - Patch 3: when the current mirror asks for a retry, the other mirrors
-   are not sent until it has been coalesced again.  The changelog no
-   longer says the mirrors stay in step when their wsize differs.
- - Patch 4: a fatal error preparing the DS no longer returns the layout
-   under FF_FLAGS_NO_IO_THRU_MDS.
- - Patch 1: unchanged.
-
-Benjamin Coddington (12):
-  NFS: resend O_DIRECT write requests that error cleanup gets with
-    -EAGAIN
-  NFS: report the error when an O_DIRECT read's requests are never sent
-  NFS: send every mirror when one of them can take no more
-  pNFS/flexfiles: don't switch a busy mirrored write descriptor to the
-    MDS
-  NFS: make the O_DIRECT write work a delayed_work
-  NFS: wait before resending an O_DIRECT write that was refused again
-  pNFS/flexfiles: look for a deviceid in the layout's segments
-  pNFS: add a layout segment hold that doesn't keep the layout in use
-  pNFS: don't keep a layout in use from an idle pageio descriptor
-  pNFS: don't keep a layout in use from a commit bucket
-  NFS: wait and resend a folio refused with -EAGAIN in nfs_wb_folio()
-  pNFS: answer a file recall with NFS4ERR_DELAY while I/O drains
-
- fs/nfs/callback_proc.c                 |   8 +
- fs/nfs/direct.c                        |  74 +++++---
- fs/nfs/file.c                          |   6 +-
- fs/nfs/filelayout/filelayout.c         |   2 +-
- fs/nfs/flexfilelayout/flexfilelayout.c | 117 ++++++++-----
- fs/nfs/inode.c                         |   1 +
- fs/nfs/internal.h                      |   3 +-
- fs/nfs/nfs42proc.c                     |   6 +-
- fs/nfs/pagelist.c                      |  46 ++++-
- fs/nfs/pnfs.c                          | 233 +++++++++++++++++++++----
- fs/nfs/pnfs.h                          |  12 ++
- fs/nfs/pnfs_nfs.c                      |  74 +++++---
- fs/nfs/read.c                          |   3 +-
- fs/nfs/write.c                         |  49 ++++--
- include/linux/nfs_fs.h                 |   1 +
- include/linux/nfs_xdr.h                |   3 +-
- 16 files changed, 499 insertions(+), 139 deletions(-)
-
-
-base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
+diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
+index a3c6e8f4ea06..c771bb1b0730 100644
+--- a/fs/nfs/direct.c
++++ b/fs/nfs/direct.c
+@@ -330,7 +330,8 @@ static void nfs_direct_read_completion(struct nfs_pgio_header *hdr)
+ 	hdr->release(hdr);
+ }
+ 
+-static void nfs_read_sync_pgio_error(struct list_head *head, int error)
++static void nfs_read_sync_pgio_error(struct list_head *head, int error,
++				     struct nfs_direct_req *dreq)
+ {
+ 	nfs_release_request_list(head);
+ }
+@@ -818,39 +819,50 @@ static void nfs_direct_write_completion(struct nfs_pgio_header *hdr)
+ 	hdr->release(hdr);
+ }
+ 
+-static void nfs_write_sync_pgio_error(struct list_head *head, int error)
++static void nfs_direct_write_requeue(struct nfs_direct_req *dreq,
++				     struct list_head *head)
+ {
++	struct nfs_commit_info cinfo;
+ 	struct nfs_page *req;
+ 
++	nfs_init_cinfo_from_dreq(&cinfo, dreq);
++	spin_lock(&dreq->lock);
++	if (dreq->error == 0)
++		dreq->flags = NFS_ODIRECT_RESCHED_WRITES;
++	spin_unlock(&dreq->lock);
+ 	while (!list_empty(head)) {
+ 		req = nfs_list_entry(head->next);
+ 		nfs_list_remove_request(req);
+-		nfs_unlock_and_release_request(req);
++		nfs_unlock_request(req);
++		nfs_mark_request_commit(req, NULL, &cinfo, 0);
+ 	}
+ }
+ 
+-static void nfs_direct_write_reschedule_io(struct nfs_pgio_header *hdr)
++static void nfs_write_sync_pgio_error(struct list_head *head, int error,
++				      struct nfs_direct_req *dreq)
+ {
+-	struct nfs_direct_req *dreq = hdr->dreq;
+ 	struct nfs_page *req;
+-	struct nfs_commit_info cinfo;
+-
+-	trace_nfs_direct_write_reschedule_io(dreq);
+ 
+-	nfs_init_cinfo_from_dreq(&cinfo, dreq);
+-	spin_lock(&dreq->lock);
+-	if (dreq->error == 0)
+-		dreq->flags = NFS_ODIRECT_RESCHED_WRITES;
+-	set_bit(NFS_IOHDR_REDO, &hdr->flags);
+-	spin_unlock(&dreq->lock);
+-	while (!list_empty(&hdr->pages)) {
+-		req = nfs_list_entry(hdr->pages.next);
++	/* -EAGAIN: requests already counted by the caller must be resent */
++	if (error == -EAGAIN) {
++		nfs_direct_write_requeue(dreq, head);
++		return;
++	}
++	while (!list_empty(head)) {
++		req = nfs_list_entry(head->next);
+ 		nfs_list_remove_request(req);
+-		nfs_unlock_request(req);
+-		nfs_mark_request_commit(req, NULL, &cinfo, 0);
++		nfs_unlock_and_release_request(req);
+ 	}
+ }
+ 
++static void nfs_direct_write_reschedule_io(struct nfs_pgio_header *hdr)
++{
++	trace_nfs_direct_write_reschedule_io(hdr->dreq);
++
++	set_bit(NFS_IOHDR_REDO, &hdr->flags);
++	nfs_direct_write_requeue(hdr->dreq, &hdr->pages);
++}
++
+ static const struct nfs_pgio_completion_ops nfs_direct_write_completion_ops = {
+ 	.error_cleanup = nfs_write_sync_pgio_error,
+ 	.init_hdr = nfs_direct_pgio_init,
+diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
+index c76c32a33be5..0bb18acaf872 100644
+--- a/fs/nfs/pagelist.c
++++ b/fs/nfs/pagelist.c
+@@ -1209,7 +1209,8 @@ nfs_pageio_cleanup_request(struct nfs_pageio_descriptor *desc,
+ 	LIST_HEAD(head);
+ 
+ 	nfs_list_move_request(req, &head);
+-	desc->pg_completion_ops->error_cleanup(&head, desc->pg_error);
++	desc->pg_completion_ops->error_cleanup(&head, desc->pg_error,
++					       desc->pg_dreq);
+ }
+ 
+ /**
+@@ -1340,7 +1341,7 @@ static void nfs_pageio_error_cleanup(struct nfs_pageio_descriptor *desc)
+ 	for (midx = 0; midx < desc->pg_mirror_count; midx++) {
+ 		mirror = nfs_pgio_get_mirror(desc, midx);
+ 		desc->pg_completion_ops->error_cleanup(&mirror->pg_list,
+-				desc->pg_error);
++				desc->pg_error, desc->pg_dreq);
+ 	}
+ }
+ 
+@@ -1443,7 +1444,7 @@ int nfs_pageio_resend(struct nfs_pageio_descriptor *desc,
+ 	nfs_pageio_complete(desc);
+ 	if (!list_empty(&pages)) {
+ 		int err = desc->pg_error < 0 ? desc->pg_error : -EIO;
+-		hdr->completion_ops->error_cleanup(&pages, err);
++		hdr->completion_ops->error_cleanup(&pages, err, hdr->dreq);
+ 		nfs_set_pgio_error(hdr, err, hdr->io_start);
+ 		return err;
+ 	}
+diff --git a/fs/nfs/read.c b/fs/nfs/read.c
+index 1fdca07761f6..ad9e948f4cb1 100644
+--- a/fs/nfs/read.c
++++ b/fs/nfs/read.c
+@@ -220,7 +220,8 @@ static void nfs_initiate_read(struct nfs_pgio_header *hdr,
+ }
+ 
+ static void
+-nfs_async_read_error(struct list_head *head, int error)
++nfs_async_read_error(struct list_head *head, int error,
++		     struct nfs_direct_req *dreq)
+ {
+ 	struct nfs_page	*req;
+ 
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index af8735d0d67f..7967487e026c 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -1378,7 +1378,8 @@ static void nfs_redirty_request(struct nfs_page *req)
+ 	nfs_release_request(req);
+ }
+ 
+-static void nfs_async_write_error(struct list_head *head, int error)
++static void nfs_async_write_error(struct list_head *head, int error,
++				  struct nfs_direct_req *dreq)
+ {
+ 	struct nfs_page	*req;
+ 
+@@ -1394,7 +1395,7 @@ static void nfs_async_write_error(struct list_head *head, int error)
+ 
+ static void nfs_async_write_reschedule_io(struct nfs_pgio_header *hdr)
+ {
+-	nfs_async_write_error(&hdr->pages, 0);
++	nfs_async_write_error(&hdr->pages, 0, NULL);
+ }
+ 
+ static const struct nfs_pgio_completion_ops nfs_async_write_completion_ops = {
+diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
+index c0e29b4dfa62..fce0e773bd7b 100644
+--- a/include/linux/nfs_xdr.h
++++ b/include/linux/nfs_xdr.h
+@@ -1742,7 +1742,8 @@ struct nfs_commit_data {
+ };
+ 
+ struct nfs_pgio_completion_ops {
+-	void	(*error_cleanup)(struct list_head *head, int);
++	void	(*error_cleanup)(struct list_head *head, int error,
++				 struct nfs_direct_req *dreq);
+ 	void	(*init_hdr)(struct nfs_pgio_header *hdr);
+ 	void	(*completion)(struct nfs_pgio_header *hdr);
+ 	void	(*reschedule_io)(struct nfs_pgio_header *hdr);
 -- 
 2.53.0
 
