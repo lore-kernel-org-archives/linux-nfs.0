@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406138;
-	b=aVmenMZ8t5tghM0pznBb3VNZNd3pG6Bw0q8y3BzEmiBx0Drxned3b3wWXwWLXzYOUG+m
-	 DrsC9NDcFsXckyPQr23CsLMwS99wlleqa/wLMoZ0dn68t/XlBXQCKP5hJTBk0HgbIZ6S/
-	 GYaykyuBU6vD0jYCI7rNMrMv+29E3n9Q+RhGaIDBwhOs7s7Wq6cGR/oZBBbxsE5hcZohE
-	 lvTLKpOPxLzGsIorC0YkgHXnC/Mx+FD1Md4X9EEXJT3wNQSnXAR9fENyHUQ1ea1tWa2hK
-	 pXAG1AYb5bvsIcrHzRmCowputonzOzxidHunHrUA80imB60f6YSvKA+KKzCLwBhxApw==
+	t=1796406139;
+	b=vM/fyjOP5+RPDVResUy70ZwtGhs9zXdUKJVyUzGpmLAyHtrKs0S6Nb3ZDuH3glmZmqnX
+	 PMNaldiuZu/JFFOWDtpgLZcZgBsZBQmhV4LnVA6mUDMvj9J2rJw6qq0Efa8HRN1be2b+z
+	 RUeMTOiArkuLi0RRyBuH5pnJYOpjU2NcrcyMPadj0ylmokPwAFffmNh/oty2X2fZL9f0c
+	 YzzA9Xv9y4MiYcTDclJ9Yep/1LxvdxdSf/pvIPHWGyxWHZiGhQDulctrXQr0Hogwet2Pi
+	 cZPKdPDW24G+dBFluKwey7OvjUxmuVb1IBlCWhgI4NwHlLl2TSApoH0VuJJvrXHer2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n6IS2WHuJiteZFGkWZ4xxhR8tp0FHFj3CjqPVHtIf4I=;
-	b=RthLnw6wJhZSVDH6DC8PmcsqZnpPHIOtXiucJVgEjMcBXLhl+kuymboPGvbcMmegAv/C
-	 Fq2Re9mekKk1dBbdt6O5nW8xT9ItNgvQUsE5yK9Lk0osVCRp0hhIRc+vMJdl/+LIHlbe3
-	 UDaJjGybNwqk+IkgSP3/zz+GV4+FPQQ8sI6kEoevpCPtlLDlr9vNpFfLVqx21aZGTSiod
-	 sfSD0J6k9jKSz/CVG7dXXlY8Jc5CCx7mz7Dsxp/z53CrfnuXL4k+ePkQfmAG2NY8L61oI
-	 whl48XmdjNLVkVvF5m7AXtg8u9yfa8lmYK54J34GKsmk0SbOIhOpG4XFuEpG9Cjzfjw==
+	bh=cIBoCgKGbVSgQCvVXiDLtczKrjxC67f7McWJ4hnCP5k=;
+	b=LnlrAeM+PN1zPiWP+aPBXSBMBBIAWNH4E7BoNgrjuciAON5lAd09QRHuErWgBkqIvhEr
+	 rJis6aRT/qh1jaux2NffL+PaWdVcX+YK0842x9BJDUWK9SKLrN/UwM0zFimLjY3reiRqH
+	 WF8lJ3ozlYhEn+6mhOI1N+N9vmCCUmRmUTSqrQQ4f/M/wIHisBTsz4UsUQ873zH53ons6
+	 vK6qaG07fn5Hoo9ZIQVrLBO1N9KOLXsXAw7p4RRMr1fUx9F3WmmO6unFG1FcoAN4lIeoo
+	 hUlOGyCnxB90IoaIHcR5FKt05tq5lTIM2RLnS+GszF180c0a6nskj5QdV9qx97vnlzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b="gLaSc/aK";
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=XO283ams;
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ABC606A33F
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72ABC606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9D3606A338
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9D3606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=gLaSc/aK
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71ad1db7e31so1391855eaf.1
-        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=XO283ams
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71ac9e15640so696412eaf.3
+        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796406137; x=1797010937; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796406138; x=1797010938; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n6IS2WHuJiteZFGkWZ4xxhR8tp0FHFj3CjqPVHtIf4I=;
-        b=gLaSc/aKPvBvzM6mUpY8o1qsS7JNfqShgNBGTp8IhDvN66xHl+foVrXx0NYcIUMTx1
-         9FElTu8GUAzYOg7/uajjRrohB/ZU+z2ceUBxYBxgDvo6hpz5xS47aUbtOakdVL8LKGKl
-         cY5bh6WoMKa/zKzYudPKgb53y1vslKe5bYsE7sTX8k8stp7zVF4axR5PMeo3SdcPhHXn
-         vjm1MIX4mTbkVkm5KokbOMrONL9eOS2Jua1tmML3jbpaGP9TCgtJCZLO9lKaEYB6ssvJ
-         oct9xZzJPQ0Zv8C0LGqSoJyplHhDXZyAc1k1YK999yzDbZ7ula+A/1IdwguemPU6+Sqx
-         ui4w==
+        bh=cIBoCgKGbVSgQCvVXiDLtczKrjxC67f7McWJ4hnCP5k=;
+        b=XO283amsGWEeAWVQyTZVGF3FvV5em5iXjJEIa7YDO+iB0YVLQ+ahUCTG36SxvC/GoT
+         qab201Ci17g7aJQkJUYygeLjBEOqdhxqfQxUm6mPum9FvMlI+EUkcOeMzNyEHiTl2y52
+         bGNB4Pv7nfg3CI73Tki5bKO5Tc7UuMte3INmHIaNWvB7x8froS7WEBJVO1hU8Re1GUG6
+         74p+PV2nMK+yA5td2yWMZEPIg3h5MfOXkdIQ4y0LlReYBZyu7avGCkc8ZqleXRpT4DDj
+         QcN06+F4diiUU+pc0dRNS37s8M1u69Hg80fHMuN+DXoLA8acpORJLVLnrT8gWsVtcT4y
+         Q16A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406137; x=1797010937;
+        d=1e100.net; s=20260707; t=1796406138; x=1797010938;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n6IS2WHuJiteZFGkWZ4xxhR8tp0FHFj3CjqPVHtIf4I=;
-        b=EK6ToBWKGjiosh+GH/CsGqDNvSBhCa37L9Vt17fuDJn2nZYduv2STts5do90JhweBd
-         dna5wRyTPksdZe+SuDVs9xlGTBiETkgEzLIg4g/W30syOW4boD/i+Ac1iRLZsdS++Zin
-         ouQTXMyTqQT7agGKEhaOSa1S3YcmCwDqqVl2uWLOISiw17baXbbc8YerH9yH7EY5xTta
-         4GD8Pa0bAhb8rx2LSSv7cMTI9pHqj2IkF18UeX2iULNzEQKshlC6klTBNfS5FkNJlxfZ
-         bMQLn2L2XdkveqGxzRWdF9uyFI3ZZyJAM0MJnwWX+sfQAYTo0x5VbEsnNqG3nBALy7bI
-         WYqA==
-X-Forwarded-Encrypted: i=1; AL+hErGT9W3a1cy9E46igM5MJSS/iBkSrcABW26sGA8qcpMys/sscGBgbRHYH7/r6fT2RAWKM1qxmaJv/T8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FP4K1imZi3Go0wqlA2j2spVhhBpHzlgrvAbtPDk9EyKz75gy2
-	zUAfF0OZbaBDAAqeBsxLMe95NXxdZGKuPptGT6DNCXrnqlLnmyIaPs+z2tuzk4a0VLQ=
-X-Gm-Gg: AZFdTZd48fUW8I7wuVRZt+ZrWs+lnpMFBQFjU6b+pXt7PxmrRdfWj2wHVKzjuCYTBuC
-	69Bc6Am1XAjz1LefqdRaYBDiuZ2zRrIin03hwq7Bw+Jye/+53XkQ9Ewvh52vfJ22BBScHkDAbM9
-	daaGIEh0F7e4J2Bwz+Ki7wgGPyxJfxtRePKvIi/Ux0WChaDpO/YaqPC6RjZbVCEDk7HClbyeNKp
-	N4QCqNBFbi3JaKAXKfS4n8FOwFuj+ANH0Q8EfzSwvGbVzXOhTEflIxfdDWYDtxRtMKNgK1SWDyx
-	gEaqx0aGMWtwjYQiRDeR/yPm8D5Kfgj77kNhHmCub3OgrUpKoQcowAi9b5OYObVxW7sn44qcwu9
-	ifsQLGJ1IO6X1YmSbG43rdjKPQdyq1yRzx6sume5dyEt/RG7TpWzcTKwEN4Qms++kb8g06mtZyj
-	jopx1JhK4pmafvDweEvWTE8J6dogVmvkFizyxXilZcU+b3/FQWqpL0oaharJDsk5DH4GFWpc6iI
-	/ENd3ySEwIRld3osD92fRD05dVYvtd+PSN9YfqPiGAntgZq+QwXRPAOwwHg51UCM/weXf4ixpKM
-	ZS0b5aoLmgyWoG8NBrHO4ymlxNsiF25Opitt3jHf+rrkjEIdRTjwjCBsO0IeMOP5C04zLnlE
-X-Received: by 2002:a05:6820:f003:b0:71a:ea6a:4f51 with SMTP id 006d021491bc7-71bf20259c6mr1753507eaf.14.1796406137217;
-        Fri, 04 Dec 2026 09:42:17 -0800 (PST)
+        bh=cIBoCgKGbVSgQCvVXiDLtczKrjxC67f7McWJ4hnCP5k=;
+        b=y4bzPqiPVkSTSXrfWw9JpPQsfKDrMY8UHNbvlLIYlVBu4j3Gz+1FQ1GzUK7dm66dFX
+         7EcD59CgorlIY4skS63x99La9aeQqHHfWhYYMaMfhmniDfL81RiwQOAnjH1zLVJaxgjt
+         VWq1Ozb7RHGzPFcAvfJy3Wz7J0ZCvtrhYAJGdSmmDfNqU/ULWjSH5WlrTM2UwXGl/c4t
+         y6GVLZrOyp446A+t13X3K9dY+M+lYkBGccO91dBQ9ePDxhdXRPmJlt+1BoE0i6bZokhJ
+         YmcCliFJ8PCrhk/pWRG8gJ9JkunXFms4e7kYrKi5KXFxESZly1M8r7knrL4OZfCsWt4L
+         jGCA==
+X-Forwarded-Encrypted: i=1; AL+hErENR0Xw4+ZZL8XypybudEmIWR/I/SZlvVWMh9kM4TtAgQQFSmZUwEkcD4k/SfjGAslk7G9eqZH46FQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Jfj5ux8nQMJdLNrCf7oKnK/FnkJuNw1T3kiqCbny3JrRTUf6F
+	AECDvYM2pQaZf5nx17Dlkr33YBpP4gLzveef9JM+3aVwcnckSl8wAsHDFfVX/fLa5tk=
+X-Gm-Gg: AZFdTZcxfARpbFZ0v6BwWt5wN6NuQ+iFVSjpTqktcNm9DrT6EKy4aYy6pgeFfhpy6Na
+	3dJtHAjyrIamdyOW4YS2DJMtnyC1EkOhoDwy7cHJU9erpdIOFieY1iu+ExMd565Oi6ro+Yu27aj
+	FJbpwKVG5kHgrICOG/ZwqQ0onBc3QiRtBzW3bxM2EI7YXfuzGScurrVWDgQiP/2jLY+3JMz8AGV
+	28tm7jbeG1klGjn9Tuojf0o4SrnZOKsU5cQ6emCP0kPOk3Nu8aMJwrz6pOr9ehjvpqCDbckj18+
+	TPxnSPPUYrlt9t47Rlz3wi7ALy4pTJ7gQl21IQGgNViDLjZMWbqh48M1b3duvKMQwf8E2NxRxlo
+	mcOeQe78rxlsxJFl0I5Nb+OsrxkX6pH+u3o7DcJBKDMSFWpEl7beFJTtEapLthjdQp1f0/Owve0
+	1mtH67KNH0Ha+fvkCSX0W3coV8k8tWojq7FlWyHU+kbEJRt8i5cFZloB885N+KLYL1s5U70uvYw
+	4UHHYfpZ2MBB2vWjvko2GlW5c9EQaqquH7Ltk9+6nf9MvjaLIrQtfEZ3sA6VLVcR0oXYJJ+Q9nL
+	LzSwN4ZBrfPYtUQliC8a2ZBIQvw8GvBCgJ7UlTzjHsGeFzwLXXt8RSMme41ouVRGnCL+2ASt
+X-Received: by 2002:a05:6820:16a0:b0:71b:c1a8:d822 with SMTP id 006d021491bc7-71bf2074829mr2550656eaf.53.1796406138251;
+        Fri, 04 Dec 2026 09:42:18 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.16
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:42:16 -0800 (PST)
+        Fri, 04 Dec 2026 09:42:17 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v5 10/12] pNFS: don't keep a layout in use from a commit bucket
-Date: Fri,  4 Dec 2026 12:42:01 -0500
-Message-ID: <c4168e463e46e3aecd5414d0321c72a16aef3143.1796405840.git.bcodding@hammerspace.com>
+Subject: [PATCH v5 11/12] NFS: wait and resend a folio refused with -EAGAIN in nfs_wb_folio()
+Date: Fri,  4 Dec 2026 12:42:02 -0500
+Message-ID: <09f61b9bf5ec68fbd78c307ead3ad41e94c20548.1796405840.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796405840.git.bcodding@hammerspace.com>
 References: <cover.1796405840.git.bcodding@hammerspace.com>
@@ -103,222 +103,154 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-A commit bucket keeps a reference on its layout segment from the first
-unstable write until a COMMIT is sent.  For an O_DIRECT write that is
-after every chunk has been scheduled, so a writer blocked in a page fault
-on its buffer keeps a recalled layout in use, and the fault may be waiting
-for a new layout.
+A pNFS layout driver can refuse a write with -EAGAIN so that it is
+resent.  Flexfiles does so from ff_layout_pg_init_write() when the
+layout segment's mirror count no longer matches the descriptor's, and
+from ff_layout_pg_get_mirror_count_write() when there is no layout
+segment and the file's layouts carry FF_FLAGS_NO_IO_THRU_MDS.
+nfs_do_writepage() redirties the folio and returns the -EAGAIN.
 
-Make the bucket hold the segment instead, and take the reference for the
-COMMIT when the COMMIT is built.  If the segment has been invalidated by
-then, the requests are written again: a COMMIT can't be sent to the data
-server once the layout is returned.
+nfs_writepages() resends it, but nfs_wb_folio() returns it to its callers:
+nfs_update_folio() through nfs_try_to_update_request(),
+nfs_flush_incompatible(), nfs_read_folio(),
+nfs_invalidate_folio() and nfs_launder_folio().  A read(2) or write(2) on a
+blocking file then fails with EAGAIN, for example when the folio is dirty
+while a layout is being recalled.
 
-The flexfiles driver never puts a COMMIT on the wire for an invalid
-segment.  ff_layout_initiate_commit() builds one for a segment that is
-marked for return, but ff_layout_commit_prepare_common() ends the task
-and the data is written again.  It is now written again without the
-COMMIT being built.  A LOCALIO commit doesn't go through rpc_call_prepare
-and used to be done; it writes again now, and so does the files layout
-driver, which used to send the COMMIT.
+Resend the folio from nfs_wb_folio(), and wait a second before every
+resend after the first.  The caller holds the folio lock throughout.
+That used to be unsafe: writeback kept its layout segment in use while
+it waited for that folio, so a recall, and with it the layout this
+resend needs, could wait on the folio.  A pageio descriptor no longer
+keeps its segment in use.
 
-The bucket's hold can be the last reference on the layout header, and the
-commit lists of a buffered write are part of the header.
-pnfs_generic_commit_pagelist() keeps the header while it goes through
-them.
+A fatal signal ends the wait, and a softerr mount still gets the
+-EAGAIN, as it does from nfs_writepages().  nfs_migrate_folio() doesn't
+resend: it ignores the result and returns -EBUSY while the folio still
+has requests, and resending would hold up compaction.
+nfs_launder_folio() doesn't resend from an exiting task or a kernel
+thread, where a file can be released and no signal ends the wait.
 
+Fixes: 1d62e659c0bf ("NFSv4/flexfiles: honor FF_FLAGS_NO_IO_THRU_MDS in pg_get_mirror_count_write")
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/pnfs.c     |  2 +-
- fs/nfs/pnfs.h     |  1 +
- fs/nfs/pnfs_nfs.c | 74 +++++++++++++++++++++++++++++++++--------------
- 3 files changed, 55 insertions(+), 22 deletions(-)
+ fs/nfs/file.c          |  6 +++++-
+ fs/nfs/write.c         | 44 ++++++++++++++++++++++++++++++++----------
+ include/linux/nfs_fs.h |  1 +
+ 3 files changed, 40 insertions(+), 11 deletions(-)
 
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index ff0053ce722b..694e08e4a447 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -679,7 +679,7 @@ EXPORT_SYMBOL_GPL(pnfs_lseg_ref_to_hold);
-  * reference is dropped, so a recall either finds this reference or keeps
-  * it from being used.
-  */
--static struct pnfs_layout_segment *
-+struct pnfs_layout_segment *
- pnfs_lseg_get_io(struct pnfs_layout_segment *lseg)
+diff --git a/fs/nfs/file.c b/fs/nfs/file.c
+index b377c16c92fe..e90073b955cb 100644
+--- a/fs/nfs/file.c
++++ b/fs/nfs/file.c
+@@ -571,7 +571,11 @@ static int nfs_launder_folio(struct folio *folio)
+ 		inode->i_ino, folio_pos(folio));
+ 
+ 	folio_wait_private_2(folio); /* [DEPRECATED] */
+-	ret = nfs_wb_folio(inode, folio);
++	/* No signal ends a wait to resend in an exiting task or a kthread */
++	if (nfs_current_task_exiting() || (current->flags & PF_KTHREAD))
++		ret = nfs_wb_folio_noresend(inode, folio);
++	else
++		ret = nfs_wb_folio(inode, folio);
+ 	trace_nfs_launder_folio_done(inode, folio_pos(folio),
+ 			folio_size(folio), ret);
+ 	return ret;
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 7967487e026c..9e2dd04c7179 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -2073,15 +2073,8 @@ int nfs_wb_folio_reclaim(struct inode *inode, struct folio *folio)
+ 	return 0;
+ }
+ 
+-/**
+- * nfs_wb_folio - Write back all requests on one page
+- * @inode: pointer to page
+- * @folio: pointer to folio
+- *
+- * Assumes that the folio has been locked by the caller, and will
+- * not unlock it.
+- */
+-int nfs_wb_folio(struct inode *inode, struct folio *folio)
++static int __nfs_wb_folio(struct inode *inode, struct folio *folio,
++			  bool resend)
  {
- 	if (!lseg || !refcount_inc_not_zero(&lseg->pls_refcount))
-diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
-index e05f37bdb916..6b320c379467 100644
---- a/fs/nfs/pnfs.h
-+++ b/fs/nfs/pnfs.h
-@@ -291,6 +291,7 @@ struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg);
- void pnfs_lseg_release(struct pnfs_layout_segment *lseg);
- struct pnfs_layout_segment *
- pnfs_lseg_ref_to_hold(struct pnfs_layout_segment *lseg);
-+struct pnfs_layout_segment *pnfs_lseg_get_io(struct pnfs_layout_segment *lseg);
- int pnfs_pgio_update_layout(struct nfs_pageio_descriptor *pgio,
- 			    struct nfs_page *req, u64 count,
- 			    enum pnfs_iomode iomode, bool strict_iomode);
-diff --git a/fs/nfs/pnfs_nfs.c b/fs/nfs/pnfs_nfs.c
-index 14d419b8bfc7..c2187d779bb3 100644
---- a/fs/nfs/pnfs_nfs.c
-+++ b/fs/nfs/pnfs_nfs.c
-@@ -76,7 +76,7 @@ pnfs_free_bucket_lseg(struct pnfs_commit_bucket *bucket)
- }
+ 	loff_t range_start = folio_pos(folio);
+ 	size_t len = folio_size(folio);
+@@ -2091,6 +2084,7 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
+ 		.range_start = range_start,
+ 		.range_end = range_start + len - 1,
+ 	};
++	bool resent = false;
+ 	int ret;
  
- /* The generic layer is about to remove the req from the commit list.
-- * If this will make the bucket empty, it will need to put the lseg reference.
-+ * If this will make the bucket empty, it will need to release the lseg.
-  * Note this must be called holding nfsi->commit_mutex
-  */
- void
-@@ -94,7 +94,7 @@ pnfs_generic_clear_request_commit(struct nfs_page *req,
- out:
- 	nfs_request_remove_commit_list(req, cinfo);
- 	if (bucket)
--		pnfs_put_lseg(pnfs_free_bucket_lseg(bucket));
-+		pnfs_lseg_release(pnfs_free_bucket_lseg(bucket));
- }
- EXPORT_SYMBOL_GPL(pnfs_generic_clear_request_commit);
- 
-@@ -323,7 +323,7 @@ pnfs_bucket_recover_commit_reqs(struct list_head *dst,
- 		ret += nwritten;
- 		freeme = pnfs_free_bucket_lseg(b);
- 		if (freeme) {
--			pnfs_put_lseg(freeme);
-+			pnfs_lseg_release(freeme);
- 			goto restart;
- 		}
- 	}
-@@ -356,20 +356,31 @@ void pnfs_generic_recover_commit_reqs(struct list_head *dst,
- }
- EXPORT_SYMBOL_GPL(pnfs_generic_recover_commit_reqs);
- 
-+static void pnfs_bucket_splice_committing(struct list_head *head,
-+					  struct pnfs_commit_bucket *bucket,
-+					  struct nfs_commit_info *cinfo)
-+{
-+	struct list_head *pos;
-+
-+	list_for_each(pos, &bucket->committing)
-+		cinfo->ds->ncommitting--;
-+	list_splice_init(&bucket->committing, head);
-+}
-+
-+/*
-+ * Returns a reference on the bucket's segment for the COMMIT, or NULL if
-+ * the segment has been invalidated and the requests have to be written again.
-+ */
- static struct pnfs_layout_segment *
- pnfs_bucket_get_committing(struct list_head *head,
- 			   struct pnfs_commit_bucket *bucket,
- 			   struct nfs_commit_info *cinfo)
- {
- 	struct pnfs_layout_segment *lseg;
--	struct list_head *pos;
- 
--	list_for_each(pos, &bucket->committing)
--		cinfo->ds->ncommitting--;
--	list_splice_init(&bucket->committing, head);
--	lseg = pnfs_free_bucket_lseg(bucket);
--	if (!lseg)
--		lseg = pnfs_get_lseg(bucket->lseg);
-+	pnfs_bucket_splice_committing(head, bucket, cinfo);
-+	lseg = pnfs_lseg_get_io(bucket->lseg);
-+	pnfs_lseg_release(pnfs_free_bucket_lseg(bucket));
- 	return lseg;
- }
- 
-@@ -391,17 +402,20 @@ static void pnfs_generic_retry_commit(struct pnfs_commit_bucket *buckets,
- 				      unsigned int idx)
- {
- 	struct pnfs_commit_bucket *bucket;
--	struct pnfs_layout_segment *freeme;
-+	struct pnfs_layout_segment *lseg;
- 	LIST_HEAD(pages);
- 
- 	for (bucket = buckets; idx < nbuckets; bucket++, idx++) {
- 		if (list_empty(&bucket->committing))
- 			continue;
- 		mutex_lock(&NFS_I(cinfo->inode)->commit_mutex);
--		freeme = pnfs_bucket_get_committing(&pages, bucket, cinfo);
-+		/* An invalid segment sends the requests to resched_write */
-+		lseg = pnfs_lseg_hold(bucket->lseg);
-+		pnfs_bucket_splice_committing(&pages, bucket, cinfo);
-+		pnfs_lseg_release(pnfs_free_bucket_lseg(bucket));
- 		mutex_unlock(&NFS_I(cinfo->inode)->commit_mutex);
--		nfs_retry_commit(&pages, freeme, cinfo, idx);
--		pnfs_put_lseg(freeme);
-+		nfs_retry_commit(&pages, lseg, cinfo, idx);
-+		pnfs_lseg_release(lseg);
- 	}
- }
- 
-@@ -469,6 +483,7 @@ pnfs_generic_commit_pagelist(struct inode *inode, struct list_head *mds_pages,
- {
- 	struct pnfs_ds_commit_info *fl_cinfo = cinfo->ds;
- 	struct nfs_commit_data *data, *tmp;
-+	struct pnfs_layout_hdr *lo = NULL;
- 	LIST_HEAD(list);
- 	unsigned int nreq = 0;
- 
-@@ -484,6 +499,17 @@ pnfs_generic_commit_pagelist(struct inode *inode, struct list_head *mds_pages,
- 		nreq++;
- 	}
- 
-+	/*
-+	 * cinfo->ds is part of the layout header, and a commit bucket's hold
-+	 * may be all that keeps the header.
-+	 */
-+	if (!cinfo->dreq) {
-+		spin_lock(&inode->i_lock);
-+		lo = NFS_I(inode)->layout;
-+		if (lo)
-+			pnfs_get_layout_hdr(lo);
-+		spin_unlock(&inode->i_lock);
-+	}
- 	nreq += pnfs_alloc_ds_commits_list(&list, fl_cinfo, cinfo);
- 	if (nreq == 0)
- 		goto out;
-@@ -498,10 +524,16 @@ pnfs_generic_commit_pagelist(struct inode *inode, struct list_head *mds_pages,
- 					    RPC_TASK_CRED_NOREF, NULL);
- 		} else {
- 			nfs_init_commit(data, NULL, data->lseg, cinfo);
--			initiate_commit(data, how);
-+			if (data->lseg) {
-+				initiate_commit(data, how);
+ 	trace_nfs_writeback_folio(inode, range_start, len);
+@@ -2099,6 +2093,17 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
+ 		folio_wait_writeback(folio);
+ 		if (folio_clear_dirty_for_io(folio)) {
+ 			ret = nfs_writepage_locked(folio, &wbc);
++			if (ret == -EAGAIN && resend &&
++			    !(NFS_SERVER(inode)->flags & NFS_MOUNT_SOFTERR)) {
++				if (resent)
++					schedule_timeout_killable(HZ);
++				if (fatal_signal_pending(current)) {
++					ret = -ERESTARTSYS;
++					goto out_error;
++				}
++				resent = true;
 +				continue;
 +			}
-+			pnfs_generic_prepare_to_resend_writes(data);
-+			pnfs_generic_commit_release(data);
- 		}
- 	}
- out:
-+	pnfs_put_layout_hdr(lo);
- 	return PNFS_ATTEMPTED;
+ 			if (ret < 0)
+ 				goto out_error;
+ 			continue;
+@@ -2115,6 +2120,25 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(pnfs_generic_commit_pagelist);
-@@ -1358,14 +1390,14 @@ pnfs_layout_mark_request_commit(struct nfs_page *req,
- 		goto out_resched;
- 	bucket = &array->buckets[ds_commit_idx];
- 	list = &bucket->written;
--	/* Non-empty buckets hold a reference on the lseg.  That ref
--	 * is normally transferred to the COMMIT call and released
--	 * there.  It could also be released if the last req is pulled
--	 * off due to a rewrite, in which case it will be done in
--	 * pnfs_common_clear_request_commit
-+	/* Non-empty buckets hold the lseg without keeping the layout in
-+	 * use.  The COMMIT call takes its own reference.  The hold is
-+	 * released when the bucket empties, which could also be when the
-+	 * last req is pulled off due to a rewrite, in which case it will
-+	 * be done in pnfs_generic_clear_request_commit
- 	 */
- 	if (!bucket->lseg)
--		bucket->lseg = pnfs_get_lseg(lseg);
-+		bucket->lseg = pnfs_lseg_hold(lseg);
- 	set_bit(PG_COMMIT_TO_DS, &req->wb_flags);
- 	cinfo->ds->nwritten++;
  
++/**
++ * nfs_wb_folio - Write back all requests on one page
++ * @inode: pointer to page
++ * @folio: pointer to folio
++ *
++ * Assumes that the folio has been locked by the caller, and will
++ * not unlock it.
++ */
++int nfs_wb_folio(struct inode *inode, struct folio *folio)
++{
++	return __nfs_wb_folio(inode, folio, true);
++}
++
++/* As nfs_wb_folio(), but a folio refused with -EAGAIN isn't resent */
++int nfs_wb_folio_noresend(struct inode *inode, struct folio *folio)
++{
++	return __nfs_wb_folio(inode, folio, false);
++}
++
+ #ifdef CONFIG_MIGRATION
+ int nfs_migrate_folio(struct address_space *mapping, struct folio *dst,
+ 		struct folio *src, enum migrate_mode mode)
+@@ -2129,7 +2153,7 @@ int nfs_migrate_folio(struct address_space *mapping, struct folio *dst,
+ 	 */
+ 	if (folio_test_private(src)) {
+ 		if (mode == MIGRATE_SYNC)
+-			nfs_wb_folio(src->mapping->host, src);
++			__nfs_wb_folio(src->mapping->host, src, false);
+ 		if (folio_test_private(src))
+ 			return -EBUSY;
+ 	}
+diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
+index 29f59796ed57..da8931814516 100644
+--- a/include/linux/nfs_fs.h
++++ b/include/linux/nfs_fs.h
+@@ -627,6 +627,7 @@ extern int  nfs_update_folio(struct file *file, struct folio *folio,
+ extern int nfs_sync_inode(struct inode *inode);
+ extern int nfs_wb_all(struct inode *inode);
+ extern int nfs_wb_folio(struct inode *inode, struct folio *folio);
++int nfs_wb_folio_noresend(struct inode *inode, struct folio *folio);
+ extern int nfs_wb_folio_reclaim(struct inode *inode, struct folio *folio);
+ int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio);
+ extern int  nfs_commit_inode(struct inode *, int);
 -- 
 2.53.0
 
