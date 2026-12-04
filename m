@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409019;
-	b=aP+dSwkOvSff9PNkYMsYAYlaIVOCsAEDNjNqALv2jJe+E/qgj9BfojkF5eW0y2X4GkbU
-	 0A4MMzd/rhjQ4ZuZseuoZxxi681YJNYozyg1KqaodgekyzemQmAZ04AKtM+ZadQwDNoVd
-	 7/IRDNqhrAoBRcco6KkH2aCjzSlHVxz0iVTmm8+7Rzj6EnLIL+wp0sAD3URl22f3Ua43t
-	 RLsN21tP8WwI/fiR7VtY0zKaSUWzyOmSlf+me3ChUHmLwzPN403In8+ooL0+rNJYV0bXa
-	 Cje54jr9Dcf1Gf6ho6/QtXRiVvqdDZtyjlxFyLow27e5WZ5jCEVO+fTw1GYJeuqs6Mw==
+	t=1796411322;
+	b=aggAYeNg2gakAa9sekc9XJqwb/5OydvfiSfb2B7zzrzgLZSgS4gtX6142ntgtyv60MmJ
+	 HAyaYwGMkF5kd8n9L/2mhTBs5z2ZseO9hIBJUFZaLntqBBOWx3m8SNqqL0SF+AcNy0IcN
+	 vvbq8yecVXzq8j/NJde9A5F/WgM/2eVuHUZphwCiUX9rVTzmViIUvCFyZ/taggmtdhsWd
+	 oA8CU0JXERAQrSGoJJUMk4QJezuWgeSXrq0dozmlY6pCM5XIo5uXFXtvXKiNnRIREMFXP
+	 CLSeZaxC/msjWwjRFOZXocQBhGUChsBckfZ9DWsVMlMV8sI+t3chla/N0cqfvteggPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409019;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AYSsir/wr+NXP8siA+Qc7f++ShYIvrzTPMjoxhyLeWQ=;
-	b=nidt1NGLJpgvo3Dx8CTpeG2DHt8IW5T+I4WCBX+17nsYAr3h8l1n+nJJmVmVnPh7e2cC
-	 bKhXrL2l8WJIoSbTkudHJzZRF4OQQpxXWbi82/QyT50vd/kKubkdo08PPvFH3eC30jprD
-	 9cvjgMQhl8fDrFEuXuo6bWWZwPGnBXwUTXhbE9GU7dOazf0VF44uaAV4pSuvF8zFaZVUt
-	 fL+eWUeNwN9xKKq1rtu3oW51K75QKV8gbJXJj2Xyy1SMgm92AD/PtPBMYWbvVPsOb9eOE
-	 CMyTfYjSzp1Pn6pn/P4GajokBT6gma1909+NoX4hrciBPHt42dWJ0jvNQzYvttdkSvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411322;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=s7xg2bR/Mf6R+QBqlJWR3dXiUHafVtpqpFd6XBlvSAw=;
+	b=Hs4A+FJM5qa16bdPupSQhu29g9FQBKgRMzGCuH1lYJEU4bNJKWPeSm+YVV3sT5bbBgI/
+	 Z3HUHfeiLOdxnduRJi0+OZ29Ysyq+uXa4Lk5ZH9GBUnehb3oAcXMiFRtC+1xqrvSb6aw7
+	 mjP+9lxYcfNZrCASvbWFLPyhcWGfHwX2TOuu3/YQZT1BJpzugBEJmWJm/ISjv0VJpvk7v
+	 pwuhJQy+ujyadKMuPYjsuNtuUeSjnePv1la0eHhR0ROqDyGQLgZ8t/xtLoxJCxFQM813g
+	 sBjXXjMpD/royCYgAyoq0c2u8C5Ug7tfH7NCMONmf4ZFiFC9jA2F4kj28FHcYoDWLxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp74BIfp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP7cd7DV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D81606A322
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 18:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBF0606A322
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 19:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp74BIfp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563D51F00936;
-	Fri,  4 Dec 2026 18:30:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP7cd7DV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52921F00A06;
+	Fri,  4 Dec 2026 19:08:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409018;
-	bh=AYSsir/wr+NXP8siA+Qc7f++ShYIvrzTPMjoxhyLeWQ=;
-	h=From:Date:Subject:To:Cc;
-	b=Bp74BIfpT9w3BNhhfnDg4n+4fwqxRvzeKuEnVcfaDWPlJRhqGPkEsY0qyUTEpp6dw
-	 QaJ9R0UeSc/wQs8xREAOFpi++JKJhXew04cOAoyTdxSyimzHydnP8Y3tXnVq0VHQhk
-	 w/oXBtpj0MVvGLGmaOZU9zoJtvSxJgWbLs4jLANQKKhCXIdPTdayGtAPDSSDn8Aoy0
-	 5s2SLsaxHZlpk5sf+ugsesTyxIi9UpxGv4WKUv8cTDvSN4i22/EezjUC6GpKs8ydS8
-	 dFtcc0mtTrXlF1zLGIgRfAC9Q0AqMx/yZzEiM3ocPs+FFZjpad/f1a7lkjvq8YPuMp
-	 ffg+OC7iSYJxA==
+	s=k20260515; t=1796411321;
+	bh=s7xg2bR/Mf6R+QBqlJWR3dXiUHafVtpqpFd6XBlvSAw=;
+	h=From:Subject:Date:To:Cc;
+	b=QP7cd7DVOGkQGz7LpSFFBnNkHVorTpiM2XMzkrdSCF2I40uuI+FXXoObt6Gc2LaXq
+	 hNqzZ/EY6wYnX1r9NApAMNtiIfxhz5iWwBSMTBTWI3w2T9nuLOmIcDm78QHyOobxm+
+	 A/0K22RHroX34Unw5xfvG0g3X07Kt/uQyKxr4lz+EFKatr5PMH/7Ou1YjTPMJscbXs
+	 ENyJQQse/gc2roLN2SER+I+l63Bh6AH3Xzu7jWBBHBSRTo5U0tyJoDoJgyBcO4G/OC
+	 duqUblYM3aOA/iwLdeYrhazD8a0AFF2d8u37aUo0iVtwfA7KL7ZPRCk7Z+EvGIM4Ji
+	 FZ8OiYG+r/3TA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 04 Dec 2026 13:30:06 -0500
-Subject: [PATCH] NFS/localio: complete a write outside of
- file_start_write()
+Subject: [PATCH 0/3] LOCALIO: don't recall a localio client's own
+ delegations
+Date: Fri, 04 Dec 2026 14:08:24 -0500
+Message-Id: <20261204-localio-deleg-v1-0-9dcb7d24e425@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,98 +56,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-localio-freeze-v1-1-447caf7af2ca@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBN0kKKuEi1ExxoQjREiiu6et
- HyL/x+oJEwV5u4BoZMrl9xg+g787vJGikMzoMbBoLYqFe8SFxWF6Cal3TQEixHDaKBFh1Dk6x8
- u6/t+SZfnj2AAAAA=
-X-Change-ID: 20261204-localio-freeze-0a96d42f2d71
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Mike Snitzer <snitzer@hammerspace.com>, 
- Benjamin Coddington <bcodding@hammerspace.com>
-Cc: Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBRF0a3IHyeoRVJbiQair/ogGQoRhHtPG
+ p7BvS8VZEahWbyUcXPhdDboTpA/3LlDcmgmo8yojRpkTN5FTjIgYpdB2TDAAlNvqTVXxsbP/1v
+ WWj9BqmQeXwAAAA==
+X-Change-ID: 20261204-localio-deleg-d07d4e7ee937
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
+ Anna Schumaker <anna@kernel.org>, 
+ Weston Andros Adamson <dros@primarydata.com>, 
+ Mike Snitzer <snitzer@kernel.org>
+Cc: Anna Schumaker <anna.schumaker@oracle.com>, linux-nfs@vger.kernel.org, 
+ Trond Myklebust <trond.myklebust@hammerspace.com>, 
  Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2167; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=O8EwvVofbFk0dkAWI4zxHveU+Dq9KLbjwrkL/b0v85I=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEwa1qdzChO9E3ATe7K2YhK3w3fT0eDxOUf6sZ
- lmTXFH5o3qJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxMGtQAKCRAADmhBGVaC
- FSoYD/9WXkqFJpCA6t3/6dxsCN1pyJbzemVz6xPwcr4M8XTWOmFeCiaWzu0Rwa4dCkP/uZ/c1s/
- QjeRKaX80oNQ50LyaKFr5Q24F9MfzMvZ6kcOFnmvtPfOqanYoZAkH9AY/AzDhRBbFi1Mgj+aOJY
- GXLT2Ck7lPGl0S6vZx6Y1bqDFhqQrb5rDa8BLp2Ega9U8x8h5+lCxhKoGWa61X/xZovVqchX2sI
- APn0rwUGJ/zSJYwjtYvqyHICx3/WhUAm50o0A9VvwD20xMlpKiEeNRnA8KzjNkGaYx6aigexohp
- VkvG3vUc0FoGd/oan2smet6xz+tGLJcpEqBofUXUopq44Qm59Azzb8XkM4PnUTsz6Tm2g5atl8n
- uHpcsn9MPiF5eKLWWxcJjcUHNHU6BvlhsDrbO9xsfte7aL45eYvkkpWkVM+OG70J35rwe/0r1S2
- Y471vQkMSWwWy1UN7WEVDpTuEeb10W4a4gpXaVq7ju+djHpcojYtbt/ImTvy/ZNHl9tTxKGx8RN
- ZrFqA+O+sxVi8wMs84+9iww8+4euZkf3Bg4NDUAuxg/4ohrKoUFrtBbmCQaQgtEMfG17zNq/KGX
- 7sRGn/BtWQV+YnRDwX2xk+Tr+02NetmZseoyyFRhqXc3FzA7zFp+ptjzfqCZ2u6DKsJ0WNmv/+O
- ccBjdBTWmfJu8Dg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1783; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=nbmot87PIQeBsbq+oUbYclWS9kTMW9c5ERsKkjsO/fw=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrEw+xj/KIxTuV/H05bt/hMPe6epakAKCXYxJQB
+ H/XBbzOfeSJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxMPsQAKCRAADmhBGVaC
+ FXwrD/9+HYgkQrtEg7tF5pLpMteasNA5O4Mo8p8XzLRq2TwY4vCRwbnvltkJeTyHkq2mAEYbnC4
+ GH/a3oA+wPoxaNGspcb1Ls5VsrazwsiTQ7+pOKYwEmXf9DXE88NM/YE6jar8byFtHq5MEhcCojY
+ DElAwBcaHMLItUQg4FjDzqgZS8Jkgx4Sry67K3uE0HHGjWuK4FfcsC+JWTo0bYPnKWuhdpWm0Qj
+ bHL5d6xiDqWnObZAD5tlZtpppqw8h9sGtbzG8f9gtVipGHkF7I5Jorans3Or86q5EwPga7GdKau
+ s7t2HnbS+s+9/7EZINLbEGpdEID9wJS18DBOXfsxOb6Kh0S8fhVF7CQSp1nzmqkkg6dy1h+V4Q+
+ 5p2q83s/+IOTQW/chM9KJnwinuNt0jU0ooHhk6iDWv4T76z43zVTWvsv0eFNnbuZyhziiXUsTrK
+ b8mu7qsmEEDInzo8akp4BZjbaF3t8PIbGJdrpw8PC6D8hRLDPivDjG6pUr2GtwFOOjZM+z7xqoO
+ D1GJRtZmGdHLYFQCXBkG6BlhUnQ1Ekf2Dx3nz6CytmyOEz0TYyuB80sL0N6NEV1v2okyoiot6Fj
+ yJr2pMJdT3nv9QUFQvGnhtnzajah3uNoZoP2y2d0Lrq7wWs56EYOLXZIclFsnOoItRCa3IhxHRr
+ MfLqKYs9qTEf+mA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-nfs_local_call_write() completes the I/O while it still holds
-sb_writers from file_start_write(). When the write comes up short (a
-fatal signal stops generic_perform_write(), for example), the
-completion restarts it:
+This patchset fixes an issue with localio: namely that localio opens
+break the the client's own lease. Because that open is done from the
+client's context, we can't rely on looking at whether it's an nfsd
+thread.
 
-  nfs_local_write_iocb_done
-    nfs_local_pgio_release
-      nfs_local_pgio_restart
-        nfs_local_do_write
-          nfs_local_call_write
-            file_start_write
+Thus we need to do a bit of extra tracking in the server to keep track
+of tasks in localio. The first patch adds this. The second and third
+patches make the localio callers in the client pass in the right info to
+vet the lease holder and breaker.
 
-Since LOCALIO issues I/O inline outside of reclaim context, that
-restarted write runs in the same task and takes sb_writers again.
-Lockdep reports possible recursive locking, and if freeze_super()
-starts waiting for writers in between, the second file_start_write()
-blocks behind it forever.
+This is a combined client and server patchset, but most of the changes
+are in nfsd, so this should probably go in via Chuck's tree.
 
-Drop sb_writers before completing. The restart, or the release of the
-iocb, then happens with no freeze protection held.
+Please consider for v7.6!
 
-Fixes: da729ddd4a1bc ("NFS/localio: issue IO inline when not in a memory-reclaim context")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/localio.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Jeff Layton (3):
+      NFSD: don't recall a LOCALIO client's own delegations
+      NFS: tell nfsd which client a LOCALIO open is for
+      pNFS/flexfiles: tell nfsd which client a LOCALIO data server open is for
 
-diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
-index 68b24872f752..cfda82ffdebb 100644
---- a/fs/nfs/localio.c
-+++ b/fs/nfs/localio.c
-@@ -993,6 +993,7 @@ static void nfs_local_call_write(struct work_struct *work)
- 		container_of(work, struct nfs_local_kiocb, work);
- 	struct file *filp = iocb->kiocb.ki_filp;
- 	unsigned long old_flags = current->flags;
-+	bool done = false;
- 	ssize_t status;
- 	int n_iters;
- 
-@@ -1030,12 +1031,19 @@ static void nfs_local_call_write(struct work_struct *work)
- 				set_bit(NFS_CONTEXT_WRITE_SYNC,
- 					&ctx->open_context->flags);
- 			}
--			nfs_local_write_iocb_done(iocb);
-+			done = true;
- 			break;
- 		}
- 	}
- 	file_end_write(filp);
- 
-+	/*
-+	 * Complete outside of file_start_write(): completion restarts a short
-+	 * write, which can call back into this function in this same task.
-+	 */
-+	if (done)
-+		nfs_local_write_iocb_done(iocb);
-+
- 	current->flags = old_flags;
- }
- 
-
+ fs/nfs/flexfilelayout/flexfilelayout.c | 10 ++++-
+ fs/nfs/internal.h                      |  7 +--
+ fs/nfs/localio.c                       | 39 +++++++++++++----
+ fs/nfs/pagelist.c                      |  2 +-
+ fs/nfs/write.c                         |  3 +-
+ fs/nfs_common/nfslocalio.c             | 13 +++++-
+ fs/nfsd/localio.c                      | 14 +++++-
+ fs/nfsd/netns.h                        |  3 ++
+ fs/nfsd/nfs4state.c                    | 78 ++++++++++++++++++++++++++++++++++
+ fs/nfsd/nfsctl.c                       |  2 +
+ fs/nfsd/state.h                        | 22 ++++++++++
+ include/linux/nfslocalio.h             |  5 ++-
+ 12 files changed, 179 insertions(+), 19 deletions(-)
 ---
-base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
-change-id: 20261204-localio-freeze-0a96d42f2d71
+base-commit: eb76c146d6facf9588b6c1da360e2db41cdda335
+change-id: 20261204-localio-deleg-d07d4e7ee937
 
 Best regards,
 -- 
