@@ -1,103 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394450;
-	b=xcc3cMTF/DkNI2EJivC5bjTrskhYVO64FrQKu8XRNtcto+FHxV8qsPt3ijaVf5rNAXZn
-	 A7Qql1lb9rKzUeEbXVOEmiutaho6gkw2y+2PbvWHwqFrallamzvfj3OKgaLlrCysTPrM5
-	 6JHlh7Q9pAaqeeNaT0WYvDR1IwBf3BcFnYeYncNeYwsfg8k8vRAZNEi6zGtOyD/Z3o4fK
-	 TkizkrVU5FX0V8MZgX3Nw5nP1zU3lpvbAlPn0vH6D0PqAAtff6ct38IvTBH5JHUJUTnzY
-	 /3mYaQD6zTNr8d+KmtpX5lr49PYkWSVAg0dsdaFdGO7xH7StUu+pf8iJhSHYeMwURMg==
+	t=1796394679;
+	b=A3ZstZlxaFxhRMAP44Tyv3rvqhc9cKt/JSNcDXKNt2pZXkyeAjqPvLvTp1LxVVd2a/xu
+	 l1g+mERHsfbtIricmgfPmdBeWDWTuIKdxjk101x6lZEBvFjtcDl9MV5wE4j+CV3TPJknw
+	 6XXJ7qZIXP5mhqrDQcZINTaOTJs4b/dqpe6I1eIS62azpGanZ5qsCU7Am+SzthfHhnFRg
+	 8wiGkXCbRfHh8yImi7BV1/5LDhmUKZaPI4zj0QxmkBpe0eB6IWyEJqoVSjCuK9izRjkt7
+	 qxqjbHXz55d4hZ8zDWX030bLksU9BNeFR9YDc5xFxd2HZHEaTHLR2khuj00ZXApI1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UoQva/0Tr8QsBQZSg5ot415ylklP8OjyBtdrCsqpGZ8=;
-	b=U2Eb1rZ3NxDW8kc+6ZwYP0Cb1uZ1CY1kCBxevGFyOhWRoJB3yK5sGpBO0WpcAgr2E9EV
-	 q+XBh6tjuatIvo43wi1L7UECA69+A6sj9yg4mI0/cp707ksq9fmazXNtla0l/spVHWxzL
-	 4k4V/W9F5gMoP03THlb42RpmiVqdULcihWC9DMlwN4w6CI/QWV4clKdizSqAPgKLdMyK4
-	 Pvy6kDa+4p1PZU7DeZaFUnmgOdVNV51pD1HFGxf6+okFHP7TOm7AvSchPKEaVpbTpPm4g
-	 AHial1KGOdSUZiFHP8E50079W05VUC8Ge7h+9LIXWSywdSJvFF3ft64A2eE/KRJPZ1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394679;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=c/DNkyP/j7Ge8O5UTONIH5YAauM+76798Hq2Lj3HbFs=;
+	b=0qw3i8SQwzbitDjpBffE6bUlH2mURn/39rH8dli1Hz5oAzKoHB9RKnPxln/8Flo+cmol
+	 SpJ9Lr/FGCprc05Ce31cfgtx4oSU7HPYkeR1MYG9woY+4q//wZ8M3/btFn+Q1onTR2owO
+	 nMBhDXr1l6HeZm3GMp+68u+HL89dN5LTrZtzMwJYI2c5QVQWDeQbh0DC1nh+Qlq2IE6Qr
+	 9FAd+LW+zAnIr97oWvHRWZAHiSwuWTMIiiqgVaFUFKEUcL0U5mRWguRXGsKGA66ed5kum
+	 cKSbf9DXNnDYHWOxihUpGMKaBoJPphzFhLmf9JW6u/csWBt71S2ZwaCYJvr8ICHwE7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=debian.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+Lo4PFY;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6OO4clX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADEF606A33C
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 14:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADEF606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7D7606A322
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 14:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+Lo4PFY
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a42b34e930so871639f8f.2
-        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 06:27:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394449; x=1796999249; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UoQva/0Tr8QsBQZSg5ot415ylklP8OjyBtdrCsqpGZ8=;
-        b=s+Lo4PFYh4USg8P8d0rhOlByjxa8S/SJe8MzfsUObWoYQzAX9KXgOabd3mU0Zemdqh
-         RA+KyaBo2SQoSUUgg1ee/GTYR1s7x/+0hIsu8UdUMM16/dWDBHLrd1Jg67qHQsdDKooU
-         KsWUaZXnA9Ap5w7MRRUSG4/DRgVEFkjl4PQVoT0ZSyqoKF8XyRns4Hyhv0f5gZ1fzUWJ
-         Mz7ZzCHYWR1QpoJAg/WFxveSLP64gNdVke63ehndLORT3F2PbcQYmgRqtdt+8flBCgme
-         7/AdVkFkZrvcGonVwCDp1Q22gKnjtK4voB8MCe6T+cttKqEWdxsjxnsJUywECqbcROD4
-         +bnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394449; x=1796999249;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UoQva/0Tr8QsBQZSg5ot415ylklP8OjyBtdrCsqpGZ8=;
-        b=Q9NG9d7KTQubKhHXrZVP43x0r0oH77g1e78bdVdMq3bYNsJFf/dBrmJj16rguX4ZLv
-         L8GUrDAcryxi7fMDUqYN5LuTlMKMu+C3sAwIPbcwGHC7xDpg/i5YddnsVPdu2Vn9vf/k
-         jOhwDsIHWTA/6HknYz2FG4eJO6qCf+bZLVweqzMY+RpQ+phXPsECCldE2iDIMWJ7bB4j
-         P5c+PJIVxQYYZA4WyXCl0+iFku1gA2kmwzobozXSZ/Xfq5OT+NpcoOnKcwTqCcROYMv8
-         nLYkyTyNdjVFXfWcHg81+0kqt6f5ps635XjDidOhffYtXQopmkpR4rE+uJ3WiZ6f0pgL
-         /RNw==
-X-Gm-Message-State: APuU4Z/nNYqXcAm5m3qvmLrq7rlUWmv3nPefHgeUPLqbhWa3FqBSyGze
-	DJwGOhFfBREb1IKi4tABKE4LM8HqcR3mrb2aqtxi1UBeDNcMDGofzbC8
-X-Gm-Gg: AZFdTZc846L9ckYD29jY0Tt6QZX9WOhitsgCyiHi7PKaNFAwYAUa7GGmkVxfWK3399/
-	PuP/EHW7JbC8x52ZsaHiG5E3NyXMRXerdCj6zs56WGrm4XPyRHCpcXJEzpfhjweXt6jzhPeU/JZ
-	+086zwVVP3+YESBffWAtBzTFKrb37F2BwWHBAU/WThXHGw0jdgA2++u6ezWPnfGLA/UgGIYNJmX
-	VRTouv1x4zoI41N7xt8JRKi3YfvjZ0Js2aCrTLz/1vbP5QJ1AIv3ksLk0qyDdYOTNnjcgVCX3UL
-	rgenBVmDZAXIPVgQsYC4DKzMZpLA19W5Uq67JbE8J9SF20hAHzOwDxLLe5C35pRDlxJf3IJh/Q7
-	Esr6ADRt3HdIeQnaifJa/krlWHPocNL+YQ+CMH2nM7oc++VExKXco2lvJaWna1MJ6I7kUdOcgps
-	s29Mx9jun2hjjjUPu45A48ARhBVDI3T7AcU/xqsffv96bflNgXHS7wq6bFMfY4udsVSjQv0kZCS
-	XqQCclCPIiAk/e7WE/NpgDGCpv363+kqVyffcGvQ96ivtOZEWBocCdVCy8T0NBgqleh8Y9/XPb6
-	5DBw5CXdKg1PT/eH7D+mtqJRzLoFHyHkAerdTvDBe4PFHegxnhXZtevWt7B0AraorBV6I85vOfa
-	WbU6RJkI6yA==
-X-Received: by 2002:a05:600c:1d1f:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bbeb850fb4mr41051145e9.9.1796394448574;
-        Fri, 04 Dec 2026 06:27:28 -0800 (PST)
-Received: from eldamar.lan (c-82-192-247-196.customer.ggaweb.ch. [82.192.247.196])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm25426475e9.0.2026.12.04.06.27.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:27:28 -0800 (PST)
-Sender: Salvatore Bonaccorso <salvatore.bonaccorso@gmail.com>
-Received: by eldamar.lan (Postfix, from userid 1000)
-	id 61DC0DC04A2; Fri, 04 Dec 2026 15:27:27 +0100 (CET)
-From: Salvatore Bonaccorso <carnil@debian.org>
-To: Julien Leclerc <julien.leclerc@saatchi.fr>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
-	1153524@bugs.debian.org,
-	Chuck Lever <chuck.lever@oracle.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	Chuck Lever <cel@kernel.org>,
-	Salvatore Bonaccorso <carnil@debian.org>
-Subject: [PATCH 4/4] nfsd: fix FL_SLEEP being set unconditionally for all LOCK types
-Date: Fri,  4 Dec 2026 15:20:32 +0100
-Message-ID: <20261204142703.1100372-5-carnil@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204142703.1100372-1-carnil@debian.org>
-References: <20261204142703.1100372-1-carnil@debian.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6OO4clX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9571F000C2;
+	Fri,  4 Dec 2026 14:31:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394678;
+	bh=c/DNkyP/j7Ge8O5UTONIH5YAauM+76798Hq2Lj3HbFs=;
+	h=From:Subject:Date:To:Cc;
+	b=c6OO4clXsvbV+dwJi3rKN2B+K5Le3BWwfrgq23x+CXJZutknocC68vozbZ+Y4uP8l
+	 c5sxBK3wsajZg9U/3wq7aZZ41T5iVyj4LYsotcFHyyAkaL0J0ouh4Z3nMC3XgRiy3W
+	 W6qcKWmdWHcTnUTRdUbq7c8ovOTBnMLwK6AapH0DbvGEKF2mMEx5j4HwWxA61b2gby
+	 IYJJjfQLXq/gKqpkY4C2eldgttIC1JrzhkgPY0X7OOFlhAEBTH6rNK+h9dRRWO5PZh
+	 Fa/pZZSq+ItfeCQPfnRmUzAuGDWNTfn5OmCu9ErlXyOL/hTI7ZlruMYZWbLDXjJHUu
+	 CbzvDbg3anRiQ==
+From: Chuck Lever <cel@kernel.org>
+Subject: [PATCH 0/4] SUNRPC: Fix a stale RPC GSS Reply match and two decode
+ bugs
+Date: Fri, 04 Dec 2026 09:31:04 -0500
+Message-Id: <20261204-gss-stale-reply-v1-0-902eae7812ca@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -107,51 +54,85 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0JmbSNtKglexbiYlhHGYCEz1WgId
+ 7fV5fv5722gJEwK52YDoRcrL6mAPTQQJ0wjGR4Kg2tdZ13rzahqNONMRmidP8afXEDfYT/0Foq
+ 1Ct34/Stern/WZ7hTzDVTHwGVTBBMcarTIjxyOj5QMwns+xeSA4qKkwAAAA==
+X-Change-ID: 20261204-gss-stale-reply-452ba46a9d91
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2537; i=cel@kernel.org;
+ h=from:subject:message-id; bh=rtW5FaoF1eFuvE8ZwMz4RyiKIcEUeEsyWveikSQ6K7I=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrEs6uyoyy/DeO5uEGux/vwwhpI7j82VKlNI8Te
+ rvwPhI61q+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxLOrgAKCRAzarMzb2Z/
+ l0/iD/9jmt/rR9YVolx7Lf3MTqzn/u2NTsHef0SvJDkDzSJH6sLZh7SEor3drQlbsVUHnSUO/9u
+ qjKgE/BBRFZ122NZdQLn4CPjddBFO9OF8tixgMeUKM+29pHIhrq68JSD+to0xCEsSA2huMGyKuA
+ 6dn3YgsFQ2LWWqiwufGqw5h1lgYbWeUPO0EX0hEU8vmXdKcS8uZmE0s9RNmCrAeYrY7uhXjmSex
+ N+sWBZuMwchCeIoFt4nB29XLWnopDhA/Zb+nV07EAKUuYoJrMHCTHkWUmHFTduGV6+IwrkKX1li
+ K82+CAcJ4Lf4PGXofNXyysm3JJ0jq6CXbAyZg+BBbGRpGecu0madYtHO2IdJ3vttCWR7vJ2Da8P
+ NPKJuX/02Zd9+sUR1o45WU0iPTyv84YT+HWnFRKUDPUtJa4m8IXXSfo6FcxjhazIpR7f93XIYG8
+ tR8NYcyGp4XVqQ7UM7lLDL30ye6LlFVy3B5sx9cG42n0cjF22d1nZ3RXo2M9cLHI4hUspRKjTSN
+ +MY7Gs1BcyxouKWyPqlUw0wz0CrxHM9H4m7Xjg2DkANNe2qMwE6jremux4roZsjfVs7SKyiIp+D
+ njPa5Eo3u2o8AdeYTyDCBKHyWWt2Rz+bd52ybs258mpvbeAq1HYScWiEvfc5yDYra0nAVfsCumf
+ FKs89E4fiy2BJ0Q==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-From: Jeff Layton <jlayton@kernel.org>
+We've been chasing the GSS sequence number window under-run bug for
+many years. One of the side effects of that issue is frequent
+transport disconnects. Concurrent with those disconnects, I saw a
+number of EIO failures on client workloads that I couldn't explain:
+these RPC tasks should be successful since the request executed on
+the server, and the Reply is still valid even though its connection
+is gone.
 
-commit 246a90a5109bb2857db41f491277882ee2743b26 upstream.
+After a disconnect, call_encode() assigns a waiting request a new GSS
+sequence number, but the Reply to the earlier encoding can still
+arrive. gss_validate() tries every cached sequence number against the
+reply verifier, as RFC 2203 Section 5.3.3.1 expects, and accepts a
+match against an older entry. gss_unwrap_resp_integ() and
+gss_unwrap_resp_priv() then compare the Reply body against only the
+newest cached sequence number, so a Reply that matched on an older
+entry is rejected and the caller gets EIO for a request the server
+already executed.
 
-The FL_SLEEP guard uses lk_type & (NFS4_READW_LT | NFS4_WRITEW_LT) which
-computes lk_type & 7, non-zero for all valid lock types including
-non-blocking ones. This was introduced by commit 7e64c5bc497c
-("NLM/NFSD: Fix lock notifications for async-capable filesystems") when
-refactoring from per-case switch arms.
+Auditing gss_unwrap_resp_integ() for that fix turned up two further
+bugs in the same function. The checksum length it reads is bounded
+only by the space left in the receive buffer, so a forged length near
+the end of that buffer reaches kmalloc() with no upper bound. Once the
+checksum verifies, the function also never truncates the xdr_stream to
+the end of databody_integ, so the upper-layer decoder can read bytes
+the checksum does not cover.
 
-Replace the bitmask test with explicit equality checks.
+Tested on 7.4-rc5 against an NFS server, vers=3 and vers=4.2,
+sec=krb5/krb5i/krb5p, over TCP and RDMA: READ, READDIR, READLINK, and
+NFSv3 GETACL data matched the server's across a range of sizes, with
+no unwrap, MIC, or XDR overflow trace events. A 60-second run of
+concurrent chmod(2) calls against a server dropping connections (via
+fail_sunrpc) completed with no EIO, during which thousands of replies
+verified against an older cached sequence number. Forged Reply
+content was not tested.
 
-Fixes: 7e64c5bc497c ("NLM/NFSD: Fix lock notifications for async-capable filesystems")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Link: https://patch.msgid.link/20260611-nfsd-testing-v2-10-5b90e276f2d9@kernel.org
-Signed-off-by: Chuck Lever <cel@kernel.org>
-Signed-off-by: Salvatore Bonaccorso <carnil@debian.org>
 ---
- fs/nfsd/nfs4state.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Chuck Lever (4):
+      SUNRPC: Fix integer overflow in gss_unwrap_resp_integ() bounds check
+      SUNRPC: Check a GSS reply body against the verifier's sequence number
+      SUNRPC: Limit the size of a GSS reply checksum
+      SUNRPC: Stop krb5i reply decoding at the end of databody_integ
 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 6487d9706de0..b911c08546dc 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -8398,10 +8398,11 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		goto out;
- 	}
- 
--	if (lock->lk_type & (NFS4_READW_LT | NFS4_WRITEW_LT) &&
--		nfsd4_has_session(cstate) &&
--		locks_can_async_lock(nf->nf_file->f_op))
--			flags |= FL_SLEEP;
-+	if ((lock->lk_type == NFS4_READW_LT ||
-+	     lock->lk_type == NFS4_WRITEW_LT) &&
-+	    nfsd4_has_session(cstate) &&
-+	    locks_can_async_lock(nf->nf_file->f_op))
-+		flags |= FL_SLEEP;
- 
- 	nbl = find_or_allocate_block(lock_sop, &fp->fi_fhandle, nn);
- 	if (!nbl) {
--- 
-2.55.0
+ include/linux/sunrpc/xprt.h    |  1 +
+ net/sunrpc/auth_gss/auth_gss.c | 24 +++++++++++++++++-------
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261204-gss-stale-reply-452ba46a9d91
+
+Best regards,
+--  
+Chuck Lever
 
