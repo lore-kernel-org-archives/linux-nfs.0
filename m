@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406129;
-	b=CVFYrfLXcELHHsY4DtpmfjEqaOVmjpBPByFPs8H6o1THYm5hsS43trvNcE8MDJ24DXhR
-	 7qhNRzawygXDRDDgHUtkbM8u1BTENlh616EC2QnwkBSS4IFF9pp1wmKgwNFx7TIj6Iytu
-	 YtLQmKuHKuvPHKckkUbwLi/2ftucNyi3LBh/kp6wvb9OvR3DX1rW1q2X7/F+/rTN4q0FD
-	 uOGPLnXxgHhFP2z3KOBA2H/qyojAmZ6RWkpicWnQIQVSK5PJVgY4JZTFM1SvDhzGyVUx/
-	 Xl5MTlugbweUQFreobZai3E8TSAgrFhHIY/rsBj//kiGWQW1aNHGkmIQKC/akQ/Pj8A==
+	t=1796406130;
+	b=A9oiwS6aMOf9spNDDNzbfUtMta1tpUmQ86wboKYMmpo6hgTw0dj+s1Vm22YMCxdnN1H6
+	 lRcYWb1NZMHKbQpqiCf19RL+KLO8groNYIyfN8Gqv4JDnzbYGufgZxViAIM8qS0FAU1Qg
+	 aQWWByuURFIJAZQxXRwuTxlpYj7dcEjntQsFdR2I8bbz//yUoA9yJZgqsQU+pBLWJIDJ4
+	 8zIQEOchS3n2WnIOkyfhcfQjC/YBDSyGJgOAU8sKss1egAlG29prGrgO2lL9hQSV2O+R4
+	 W8F7iVOz3EJglFVWG2or7T/7cdozZSV+XM08q1HXo1IFOgI6lmQ6eVfvmpTVdWaAhSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6fD9QrKKYovPRK42OjygpcZa6fBUySNYUDj9poT9UiM=;
-	b=burlC9M12TLb4sLlSL3X+n4fiS8KaRP+vs6hULs1m2P8OOdeT7PsaOmu5GS7pGJZzMZE
-	 a8KleZCXgfqc4oEVk3dSc/tC05ccj7we7ORlp96/l1cfvWpF7H7YlviQ7wyr9E3H5ANHv
-	 FuESjwmQVyfmqpJtRB/coVsyPtQsLoiPPR3BQw1q0U3zQkT9ixk7qMcwWIxGvgJ6RmV8S
-	 nKSAhyInEu3WGz4fefuFZmKubUBRefH9K4iskM4vguRog+eiJ6FIPfsgXzy7JIFiU7dPF
-	 X2IXnN7kac34EkwIg2y7T4LmaQV2Vpp80DXuxWGGnoA3ruSF0LNczGnSN2g4Mhi7UiA==
+	bh=SRC4JKjeEunbUpaeJqb+sQRR7ZLhemdPN5WDOUni2EU=;
+	b=FAvl5ur6ct7Wpl+Nd/vSgAmeYAD4kbeQBve8Otj4NkkfOQL3XBQSGoiqgdygnwAkafXK
+	 TNw+FgmJx69n50f+6b+d03O6qSeewptP3ZJ7IEY+5Uy8C67St8lr7+Ae5K9DcG+C+bP81
+	 1NsyUAWQxzN8nyMRm5NYdXlNtw6XbaW3kSyia8/wiQY3cVn0+1zOlY41msZi7TrUTJrb9
+	 DVhS0p5WIRqGUP4VVWI+Jkz4/tktpFYTp3GlzPfYwOQn29F/KcyXDr/EN9bpJSZ4taxfU
+	 jvBNsGGIKvMhf5OV7b4H6JBSxoTDBTr32oAgx4V2AsUSMvD/LZWPfMxpdJ9g8vQmjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=bKMz27fs;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b="djwx9/Id";
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4023E606A337
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4023E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCC4606A32C
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 17:42:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCC4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=bKMz27fs
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4b190cdc9feso863335b6e.0
-        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=djwx9/Id
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4877837890fso522632fac.2
+        for <linux-nfs@vger.kernel.org>; Fri, 04 Dec 2026 09:42:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796406128; x=1797010928; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796406129; x=1797010929; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6fD9QrKKYovPRK42OjygpcZa6fBUySNYUDj9poT9UiM=;
-        b=bKMz27fs4iqXANDpV4tE4qucBhLaxnSSzzwDkF7dsGMu8IuABYjzbUQ6vf+/QPYWH3
-         01QR8WI/K3lZEqMd+WargSomcP1r+V/m+SOFTpfhbBL05+8g5PzkClE2uuog2kIvycBr
-         MXwa4qOhCFK058cNKXvSUB1FI1NOREfjl4ly5MEKySYsTeYxFaS/u+XXZQxsYvbb8tih
-         JFy1JLJIk4mOlHK7Lol5WSKVhJrIAY9uNEggoTnGdMaDRbmtHkjNqx0xtwSNlUZxeFZU
-         yvjgDCH9VTF70DPU3l5wNIPexgJQKivXmBHwwFVT9QUCcvdNZS6wCCyEEnGp6WBP6TN5
-         ZV+g==
+        bh=SRC4JKjeEunbUpaeJqb+sQRR7ZLhemdPN5WDOUni2EU=;
+        b=djwx9/IdlPym181y72wBjTGRDd9qluLfNQh6wC7+8ZkdqxMhdy/ymEieH928RZZCQP
+         Z1NzS1+ah/jq5X7LPUPsG81LvY3KBSwWttwV+6lM/d7qUofIGhX7oabQ0eoggXOdYcMb
+         UeV0hYNEetYXsbVNci5254OlqMjKHNd4GIBS+FyW7EeLbOB4wRaz9Hm7uIktbpSaz9S+
+         1TRXSK9n96Iw5QV+GDAUlEpVXrjwfzTVSq2/3fApf4EmUlJHfKhdduU41xSesBtTQfzi
+         VNQBODAxdw5jBJefdustVk8UFuHLCcRGzvQ5uXJy2pIjR42KWv8mUHey6P2+2ojE1M4F
+         zZnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406128; x=1797010928;
+        d=1e100.net; s=20260707; t=1796406129; x=1797010929;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6fD9QrKKYovPRK42OjygpcZa6fBUySNYUDj9poT9UiM=;
-        b=1jAIeJt8YGCXMY03tPlMMQOw4EciTrQSJrM7Ng8SzUTIkhHiGFKzrR32+XRI/SU8Fb
-         yNVGJkmtgliKRk9PdpYwDG1I7LuthO/J97Y0Y6wNEGlPf396K7WQsta39T0ie3glrvQJ
-         q6G4wnCDYFf4ufVjDy3vMjpHI6vXrNWX1SPik/I91nkhQe3429StIqoVChtjwCvmzBFb
-         P+ZTWDnwpzDf+x6pFwfWBV1Y5Ne02ZXYXFxWK/XCTolDS8FAuXSASgl5KtqyJkfEy+rU
-         cqcAy7EatmpeZBdpFmm/mWbFgUBoy++SOQXQnlwTXKu4wO8DtkkTTDdevBOZuDrlvPHf
-         sHiw==
-X-Forwarded-Encrypted: i=1; AL+hErEq8GR9heJmhl4erQg4R2wmyXneH/N64rMVwNfuEbOTqw1WRHWvHAx3wnMNw04IsioUS+7BDbdBREU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qDwVZdwSMMOx7Cfd+NABvULK/DY7iYIwvQTH7fVuXTbYDXg6O
-	ABiYMvDonsd2KFJfCs6+XMoNz7UvMFxL7oZQPDd6EQCdc5LVlnmop2o8hM98g+92LD8=
-X-Gm-Gg: AZFdTZe+ju2Hdw6k7zMoZaldORTGYMlvYoLp9gvG8FO38/abpEbWBaCisNZIqJljfSJ
-	P/p97DAaztWywAf8yqAtS3NFNrh6+I9wKc/+N8rqD8d2BqaeTPtmsGReXOCAP2senWSBSuBEjpP
-	Sv1axVgKhvvahcEJ5xoLrhB5ObHUpMPBGevf6p1Ojpe4D/QapkA4YnlO679rrXSvvZI67QoRujp
-	vP26A3c2WXy37xyeSyIpz4dGkL/+C8wrIwbnnmKOQhLI/G3swaFRzFfNiJC52CEnAojlJsibVAy
-	H+G+dJNxn4OSch8+wVfRcOja62f2OhTLb2BmzSzjS85TvVdO+v4c3dE1RBJtE7M5Rg6c6izGI+G
-	iAenS49ZlyWP5+piAuatmk/ZZUUpR1cXxJ3bUgYDWukSCGmReNSMYJucWFxEqYc3TN3DgOueoG7
-	mIGl1U1/q3/9f+DYbsA5IGP0dXLXGC+lF7E3wOg+Ai72TXkoExrEDKnsNBvPPzwwDtbiZuo+P+l
-	soY6PkGVlkfV+F9nLr3S+oqM0p5MK/AuYThDRF7T3aMc1q4znXxRZK8lKmbsczOoLsNRGbwHH4n
-	Aeydig/GxjjGqCO2hXvo/syrwskcNqKkR/u8m0H7LFCZSaQBg4GrnblssomAoPuYuq3HJ0Pq
-X-Received: by 2002:a05:6820:a78c:20b0:709:f34e:e466 with SMTP id 006d021491bc7-71bf22e8043mr1597120eaf.88.1796406128059;
-        Fri, 04 Dec 2026 09:42:08 -0800 (PST)
+        bh=SRC4JKjeEunbUpaeJqb+sQRR7ZLhemdPN5WDOUni2EU=;
+        b=xrzM0vHUQSEvl5oPhgVXcIhmczehFOgLTdMtHjo5ZkA9qFPdLXj7+SsHoxpRXpntU+
+         AclgPWmTeIaZFRavwKDCdTB1mdOrc6b9vEMUvnQgWfQJE7Gf/IVT9iiEi1wFenqVpYUq
+         PG4Rw9QRiiq0mLLWnZN5JrliLBpqGWOOANMQvhjqz0jbm9Gb6aAhSOODBCKoyGZxvw7T
+         3BawjDwgzMKyQaE/xkeQFKP2ujFrsQ2usGpvy4ILYG6ueSXTc5Ay4AFNRKorMHYxz5mD
+         ypLgnCVF0LyMmN5naUqaZYAa21eagLB9Z4U8nasPlrlTdfok6Cm1kmW60lC6GJTJsnW9
+         vbUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQnEA/Mv42Uo8J8B6RT55srO5gXZoIsntitN9FZyEs0RzYj0KbSQqM4MbiRzfeKXIJF40Nlr8sseg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/md+oa+mTOKiU/+COf6HzUCQ7nMNR0vY6ycnswfGUMQwruwr9z
+	QhF+vTFXcmDdPAKhNjVBO+CJ5JfGejTaWic7Z4vqW15VM+tWrqFOAYAco6FRqiZyBK7i7OmQ8F6
+	KzXfv
+X-Gm-Gg: AZFdTZdGcCTcsQxeYkmZeCGa86OH1nW/MdbS+zN2f0v3r3tpaYoONXcjuPf9AXjZZBm
+	QfrB6Ed+RWaa/fdWSFWi5LYtQrCppmtYl98FIfQSSyVM73OczaBlacO7bXfxqmqMpBDMOzDqjKZ
+	hDEjjAHfYKpfMVj1tRtEuGb0a0qKAGPKTEHIM/F2NQ3f7jkkGSqceyHOm9C3lUaxkZc5GXNdRPR
+	1F3mPJ1ENlRunFEF3I6brEtT/ZjmTUuGyb3JCk1reF9WjXGF9iCAP796GNevZW3YStrwrjMQaDB
+	Ehdewb0HQCUXusXTVaD9At70rGzwXCs0ErffYtFDiiHZvQlIvxE2+axFYaj6CUfotHJ6yTomy2k
+	NVPHqmUmjnMH/L97th7DUiz+CNn1IZlYDzmoT9c/BQHFcMl1rDR8XRskzCZRcv9eFeTMw3/wl6s
+	mnsTJJ91lDjDBJ1SlkoLYp1rAoQOvcC3qbjwliQv5Wv8kwR2F8YPXo+ifk2Le2PxG4F5KCkowNf
+	HXEn8sqGVh8QiLxz2BWw+6zldHIqkQcLuA7tuS2snf0B1gfUFh2HQCmt3lkwtzYFcu+jNwJ/Sso
+	zUJvTgs2OMV1WX60+FyAZIToKjlAKn3PhZkxbDP1HFCDvc8tMq+gX62VQYSP+nnSrwiqBCLr
+X-Received: by 2002:a05:6820:a791:b0:71a:fa4c:efad with SMTP id 006d021491bc7-71bf20638bcmr1639791eaf.46.1796406129423;
+        Fri, 04 Dec 2026 09:42:09 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.07
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0cd34asm3035398eaf.3.2026.12.04.09.42.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:42:07 -0800 (PST)
+        Fri, 04 Dec 2026 09:42:09 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v5 02/12] NFS: report the error when an O_DIRECT read's requests are never sent
-Date: Fri,  4 Dec 2026 12:41:53 -0500
-Message-ID: <30ecb529c450df3ff8d8e01c3112ffcf762da79c.1796405840.git.bcodding@hammerspace.com>
+Subject: [PATCH v5 03/12] NFS: send every mirror when one of them can take no more
+Date: Fri,  4 Dec 2026 12:41:54 -0500
+Message-ID: <02881de34036f99e31c04d5af08161208b1719b4.1796405840.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796405840.git.bcodding@hammerspace.com>
 References: <cover.1796405840.git.bcodding@hammerspace.com>
@@ -103,44 +104,115 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-When a pageio descriptor fails with requests still queued, error cleanup
-releases them.  For an O_DIRECT read nothing records that, so if none of
-the read was sent, the read returns zero and the caller takes it for end
-of file.
+When a request doesn't fit, __nfs_pageio_add_request() sends only the
+current mirror.  The other mirrors keep their requests until they fill
+too or the descriptor completes, so a pg_init for the next request runs
+while they still hold the previous ones.  If that pg_init has to give up
+the mirrors, as flexfiles does when the next range has no layout segment
+and its write falls back to the MDS, the requests still queued on them
+are stranded.
 
-Record the descriptor's error in the nfs_direct_req, and end the read's
-count at the first request dropped.  Most often the requests dropped are
-the last ones of the read, but a pNFS read that is resent after an error
-can drop requests from the middle, and the completion of a later part
-would count over them.  A read that got data before the first dropped
-request returns it as a short read, and a read that got none returns the
-error.
+Send every mirror at that point.  With the same wsize on each data
+server the mirrors fill at the same request, so the copies go out
+together and the next pg_init finds the descriptor empty.  With different
+sizes a mirror may be sent before it is full, or with its copy of the
+request that didn't fit on another; a later pg_init can then still find
+a request queued.
 
-Fixes: c18b96a1b862 ("nfs: clean up rest of reqs when failing to add one")
+If the current mirror asks for a retry, leave the others queued: it is
+recoalesced first, and the mirrors are sent together when the request
+that didn't fit comes round again.
+
+Only the current mirror is recoalesced on this path, so if sending
+another mirror requeues its requests for a retry, fail the descriptor
+with -EAGAIN; error cleanup then redirties or requeues the requests of
+every mirror for the next pass.
+
+A mirror can now have sent its copy of a request that the current mirror
+goes on to refuse.  If an O_DIRECT write fails there with a hard error,
+end the write's count at that request: its bytes were never counted as
+requested.
+
+Fixes: a7d42ddb3099 ("nfs: add mirroring support to pgio layer")
+Cc: stable@vger.kernel.org # v6.6+
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/direct.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/nfs/direct.c   |  4 ++++
+ fs/nfs/pagelist.c | 39 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
 
 diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
-index c771bb1b0730..77df7e3b8224 100644
+index 77df7e3b8224..274ed8aabb78 100644
 --- a/fs/nfs/direct.c
 +++ b/fs/nfs/direct.c
-@@ -333,6 +333,14 @@ static void nfs_direct_read_completion(struct nfs_pgio_header *hdr)
- static void nfs_read_sync_pgio_error(struct list_head *head, int error,
- 				     struct nfs_direct_req *dreq)
- {
-+	struct nfs_page *req;
-+
-+	spin_lock(&dreq->lock);
-+	list_for_each_entry(req, head, wb_list)
-+		nfs_direct_truncate_request(dreq, req);
-+	if (!list_empty(head) && !dreq->error)
-+		dreq->error = error;
-+	spin_unlock(&dreq->lock);
- 	nfs_release_request_list(head);
+@@ -937,6 +937,10 @@ static ssize_t nfs_direct_write_schedule_iovec(struct nfs_direct_req *dreq,
+ 			/* Exit on hard errors */
+ 			if (desc.pg_error < 0 && desc.pg_error != -EAGAIN) {
+ 				result = desc.pg_error;
++				/* A mirror may have sent its copy of req */
++				spin_lock(&dreq->lock);
++				nfs_direct_truncate_request(dreq, req);
++				spin_unlock(&dreq->lock);
+ 				nfs_unlock_and_release_request(req);
+ 				nfs_release_request_list(&nfs_page_list);
+ 				break;
+diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
+index 0bb18acaf872..0a7b140c0e1f 100644
+--- a/fs/nfs/pagelist.c
++++ b/fs/nfs/pagelist.c
+@@ -1202,6 +1202,43 @@ static void nfs_pageio_doio(struct nfs_pageio_descriptor *desc)
+ 	}
  }
  
++/*
++ * When one mirror can take no more, send every mirror: with the same wsize
++ * on each the copies stay in step, and a pg_init for the next request finds
++ * the descriptor empty.  A mirror that asks for a retry is recoalesced
++ * while the others still hold their requests.
++ */
++static void nfs_pageio_doio_mirrors(struct nfs_pageio_descriptor *desc)
++{
++	u32 cur = desc->pg_mirror_idx;
++	u32 midx, restore_idx;
++
++	nfs_pageio_doio(desc);
++	/* A single mirror can have a nonzero pg_mirror_idx (flexfiles reads) */
++	if (desc->pg_mirror_count == 1)
++		return;
++	/* It is recoalesced first; the mirrors go out together after that */
++	if (nfs_pgio_current_mirror(desc)->pg_recoalesce)
++		return;
++	for (midx = 0; midx < desc->pg_mirror_count; midx++) {
++		if (desc->pg_error < 0)
++			break;
++		if (midx == cur)
++			continue;
++		restore_idx = nfs_pgio_set_current_mirror(desc, midx);
++		nfs_pageio_doio(desc);
++		/*
++		 * Only the current mirror is recoalesced from here, so fail a
++		 * retry on another one; error cleanup then redirties or
++		 * requeues the requests of every mirror.
++		 */
++		if (desc->pg_error >= 0 &&
++		    nfs_pgio_current_mirror(desc)->pg_recoalesce)
++			desc->pg_error = -EAGAIN;
++		nfs_pgio_set_current_mirror(desc, restore_idx);
++	}
++}
++
+ static void
+ nfs_pageio_cleanup_request(struct nfs_pageio_descriptor *desc,
+ 		struct nfs_page *req)
+@@ -1263,7 +1300,7 @@ static int __nfs_pageio_add_request(struct nfs_pageio_descriptor *desc,
+ 			/* Can't coalesce any more, so do I/O */
+ 			nfs_page_group_unlock(req);
+ 			desc->pg_moreio = 1;
+-			nfs_pageio_doio(desc);
++			nfs_pageio_doio_mirrors(desc);
+ 			if (desc->pg_error < 0 || mirror->pg_recoalesce)
+ 				return 0;
+ 			/* retry add_request for this subreq */
 -- 
 2.53.0
 
