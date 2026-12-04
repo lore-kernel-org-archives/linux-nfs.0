@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394681;
-	b=aoFNa6bXkASZKnWABZ+XP9Ih2anCEe/vL2c2Htjsc9ACplQ/87xMu28+YmQTXebaDMru
-	 83jg66k5gKhfbAHUr4PkWBbTEmZLGeZLiGl0+j3wOWCJdjQU0pkUcy2ELyoVOzEw5I/31
-	 gLdcplGquY8UVJ0t2CZPIxlGHA5J7XwitVVXoz/nY2fEIhzSVsAArilzhwoqBbjwkMnBQ
-	 bWGjgjYkaj1MTu3IFCL3lAOJiThoVGp2I6xz6en/WH3F9uMixAxPbRTxMNYuW2pXgBPu6
-	 NrMQlqrUjw7O2uaX9wpR94nDMuLzezhWvg7WCzm69qzqvre2Xj7DJbhL4QCTOku208Q==
+	t=1796394682;
+	b=bI4RO6ZidLM0ZmDZsK3dBoAf6C1hSRgrTxRus8zbt/HCS+wRwZ4D5/qSCT9FkoyLotGB
+	 8sPfXI5/zDFZegRRtNshVbkxU+c0JUfJd/6OYvwpi9cxs1EwlzkHYUwF7jGu6sE/zjpC5
+	 YAcCg6aZ1+Fnf+vQO/8QvlLtu7gbJv/sJdOg3Q6g4mLF0IJbUGWCbBxObQYCGKKPjUnxv
+	 Zw8aT/vSCVQAtDowFVgy8yxM0gwYOwaYtT7SZgQ8HSEku5J3N05vCF98pyIcWtvLzPNMg
+	 OJmEeVyYsEWo2S5innGbyGua0/eCzhpeSjg1oBZQt2GRFNPr//WTGb1MyBixdUVwAkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394682;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NSPL+1fbjHA6I4hfne+q5a3HmUxq1ziNor13jcb/nDc=;
-	b=R9CpelKuAPU9kYZVq2x0VbY9oux/ki6DjsUHzpNUzPGuuKfKuPLeG/5SHpF/R8/fyqwu
-	 VkDSWthHtKQuNaNdckbYqNYspDj1Wv2UgvKR2ameSnWcwQLYCcU/kV+mYQhSUfvM3IgDg
-	 uf/XVXpuVJeegB0wRAuh3n30o7em72/ZoiWXS7IwN9AfjjY8WqQ/4fpL/J6roRXSDs5rK
-	 9s4cfG1+L7pNa9tMwKlzcyWrwV9VhTx4Gdr2NwMA4pmpJbkCwhsknFIDkDdG6WVdKJGkV
-	 MLl+EGs7jKOT4vzvoMHh32Qy0QfAUlUksvTzm0sN7/+6BFY0fr4aInRupUvR2wzukIg==
+	bh=c7RXyPWDTJf0awbIsF1UsTH/zar997Izn+yG5hpP0IU=;
+	b=xo6/19aCnAOUW6yhH7YlWrVZbz43kxlyV9Lsif2djHnB4PzpfzI4fuFFqAPcjPtSgw+l
+	 JvsoqkeTZgCu4gCulNwppLuRsBDYWi0Nfx+eRgXwn9M+LOWDX+I36hmYftqU75EfDjdX3
+	 oZVL+9UCit69ryB95ySF69TtikLl2yJNGrK9Z5yN0Q/Eabi0vJUQ5v7/A2bPj+y92aGm9
+	 ygNHpLYBDW3RCqRiilbNnj20eQeKcZ5w8o5v17PDwv8w+P1jPtZ3qOfaRqzl6VArWKNCB
+	 hl4T3jlZhb6BOLna6cPR0L5ZxOS9bGshZ2O4v98Sg/dVegY5DUdat0pKwJok23+Sxdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/WBT2Yq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auG2GSIb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAFD606A332
-	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 14:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A573606A332
+	for <linux-nfs@vger.kernel.org>; Fri,  4 Dec 2026 14:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/WBT2Yq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60591F00933;
-	Fri,  4 Dec 2026 14:31:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auG2GSIb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B44F41F0093A;
+	Fri,  4 Dec 2026 14:31:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394681;
-	bh=NSPL+1fbjHA6I4hfne+q5a3HmUxq1ziNor13jcb/nDc=;
+	s=k20260515; t=1796394682;
+	bh=c7RXyPWDTJf0awbIsF1UsTH/zar997Izn+yG5hpP0IU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=i/WBT2Yq/It1o2fxsHIw63hyb5Sg510rM2SktsGdrVHF9WxNm2sP9d/JcbJJk51xk
-	 baixIpsvt43xBnuV7nxYbtpRS3P2o4j33kiTvv0UltVr9y6/of83k19fNzuLjp5YsR
-	 pIlA05VIcjhWuHxjnn4Hz66xrW1Kvs+StTYAnadWm4LD0Jb9CWtbwIJa7z76ae83BZ
-	 mc63jha/pHIW15MvFaEzz2PGIQUUz1cywrS057la4qkHiGMdoV2mZcm+sBCSYhbHoH
-	 Pj8YikxXr/Smbt06pr/We5g6svVQCKZXU2UxBOjyCI6/8UoJtT20gdgrkkjYrWO8h5
-	 IlVEg7lq+ei7A==
+	b=auG2GSIbmYx376H/DotdjMV0mW1J6vUZVYjjZ19hQNMdIBMRMW9hh8yZRQXMJAqBL
+	 Kzq4Fewe/tNLoVyZCDzJqtEUeP9A9ozlsUFZZBWnnyxR9fmLNXo5W+Zd9Wqbx7kWEI
+	 W4LEdGHsoQVYWKz73vh4XyvJZTWrVIGUbTQr6whe7k8XfZgTjx5Quw+tge9skuornQ
+	 3Ym7NDKt9zfR/6jzBWVfZTzBUwfRm6NHuugpvGHQI4gj5eyRLiULoxjHMY3zu5IDQw
+	 D8zdcF7KxhESKeExYhoomCvTSEDxgKVxxjdrdcXY7GXBW8od2HNXEWp9iRG+vv1kEE
+	 MDoV5ge3UaJKg==
 From: Chuck Lever <cel@kernel.org>
-Date: Fri, 04 Dec 2026 09:31:07 -0500
-Subject: [PATCH 3/4] SUNRPC: Limit the size of a GSS reply checksum
+Date: Fri, 04 Dec 2026 09:31:08 -0500
+Subject: [PATCH 4/4] SUNRPC: Stop krb5i reply decoding at the end of
+ databody_integ
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-gss-stale-reply-v1-3-902eae7812ca@kernel.org>
+Message-Id: <20261204-gss-stale-reply-v1-4-902eae7812ca@kernel.org>
 References: <20261204-gss-stale-reply-v1-0-902eae7812ca@kernel.org>
 In-Reply-To: <20261204-gss-stale-reply-v1-0-902eae7812ca@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -63,51 +64,68 @@ To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
  Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1224; i=cel@kernel.org;
- h=from:subject:message-id; bh=DcGnjytulMPptf5USu6pF3EWES4hkHRlC2TfSyjk3ec=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrEs61Ke5bsA7m01v186lPNVQlkF9koQuPaO8+i
- 2T+4iE0zXuJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxLOtQAKCRAzarMzb2Z/
- lxy6D/4+RW+Uog5AlYqo0X1/yL+EUem8LWCoV1E5q0c1MYF0uVNjaa+GomFSw6PU53K7+pcGpXr
- MEQpf3yjKAosmqheeD+p9NsolyshH2KXrulZzpXtpSMaNCvBALZuvI2k0B30DhSt6BlPY2tUoue
- 6Rij2eN5vRJi1aMVnVfYJdNKzIjNtVRkmQ9k8wgYcO3LcDIsnLx0S41LEBtA2RIJJi9AvsDhd6U
- tWwv5eMRv4CVljk5fYonQ44INjlEbbEsst3whgMnV13KAoW7/d3/iEqtfSYZfTOOLoMBM1oX53J
- 74smQ4y3doBkYfR0B/WPd6Fov7MlxMsAHaWusK5zeVkrMHG0hTCUl2+YFCbkXM3BsILAiCKeHv1
- mbV73ploM95EVA+xUo3WOnskjwe9Q0XvKm7XQckgS06kE+JOtBO3U+bbeu/reCXpQLVHKAbiHYO
- 3rTivKQ13IYC/4kxytvTirjK0ZW+v5W9qiN/gB8MMlVRGCZ+6gI7CIrC4LXf/g4lcc5kDELSMw4
- kWu8IObzMQz+8eJndK5S1lDDUAut804KoFnqqyfWUqYjkSanFBSxbhn6RTqZeatz3b9lmGWWOJ6
- +u66FmE8liu8SGFfwbzkj0Oy6NxAQvVB4u2TSemM6NqreECCNY8gfGm4I6vLPuw5q8YY9q5kUOX
- j28VivCtM1fAD9g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1841; i=cel@kernel.org;
+ h=from:subject:message-id; bh=2q+ksKm3OwltbFp7DUk67I69wQHRENHwpEPE6naxG6k=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrEs61czX9KFP/wlubJxlXpyK5qMJq3rNR+SFYJ
+ mGjvwjeNGGJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxLOtQAKCRAzarMzb2Z/
+ l9srD/4imDhduuE08McaeraK03398T/hg4U45cTzjuWYsqNEgFQNZcBFfBdt2VmkBTayKmQaqXM
+ zMEFUNwEQ782vAh8r9RKwUJ+nWilLSL64eshMLHz5Vx5Sym47Btlk4yNzQ79fBbP1JUHWSX819B
+ 5p2f2gEGB9pNj8dCHhlZ3DUB+kJmsA2DCfRwsdSWUzUfwyjelzg2ocz3hPz4Mzb2tPKfKczRm1c
+ OIwsBL72Yj72ppdIrvZFOpoMHuC2F6nFdvvSCLitrN5v+e9cNt4WBA9jKNUX1t05j0mtBwN7id/
+ fuWAsh0JogSt3HElLrGsLvNSj7no/E3/kKqAf4MdTq6sKpdaJ7MD1xqmoOA9IvpkevXBPMrl+FP
+ YGSOR76OZFJYW7dLcfooKpeT4ns0EORax1Kv3t1Nqqt3TkiFju8DczMi/4R1xMjRMWvAxkblI4U
+ 1Id8NTSnalcE11Ze4MdjTz8IOhJfAPZxzY10icFaKRDZRolxcN1OHJv/cOoz95Mzc0blWLPdR/A
+ oJc12d40ZuSaYyc9uXnaPkeNvBcYEC+2fJNLfvq5ZN1MoRo1yR3XDioUhhxkAt4Sb4Gbb9PFdVT
+ El2+rFL16xVhZcedZc0brCp1S4/9NBUbgZ0wUZLDcmv3enSYq6eGjqXAu5E/f5Pq5pMg7Rzx/AE
+ 5OjTRfkv5FcN5LA==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-gss_unwrap_resp_integ() passes the length of the reply checksum to
-kmalloc() before anything has verified the reply body. The only limit
-is the space left in the receive buffer. On a large READ, a faulty
-server, or anyone able to modify replies, can make the NFS client
-attempt a contiguous allocation of nearly the size of the reply.
+gss_unwrap_resp_integ() verifies the reply checksum over
+databody_integ but leaves the rest of the reply in the xdr_stream.
+The upper layer decoder can therefore read bytes that the checksum
+does not cover.
 
-Reject a checksum longer than RPC_MAX_AUTH_SIZE, which is the limit
-gss_validate() applies to the MIC in the reply verifier.
+gss_unwrap_resp_integ() also accepts a databody_integ that holds only
+the sequence number. The MIC in the reply verifier covers the same
+four bytes, so anyone able to modify replies can copy that MIC in as
+the checksum. The NFS client then decodes its results from the
+checksum field and from any bytes appended to the reply.
 
-Fixes: 4047aa909c4a ("sunrpc: Fix gss_unwrap_resp_integ() again")
+Truncate the xdr_stream at the end of databody_integ once the checksum
+verifies. Reject a databody_integ too short to hold the sequence
+number.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- net/sunrpc/auth_gss/auth_gss.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/sunrpc/auth_gss/auth_gss.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/net/sunrpc/auth_gss/auth_gss.c b/net/sunrpc/auth_gss/auth_gss.c
-index 56ed4dcd8e88..9b3f60464e7b 100644
+index 9b3f60464e7b..a4304087504f 100644
 --- a/net/sunrpc/auth_gss/auth_gss.c
 +++ b/net/sunrpc/auth_gss/auth_gss.c
-@@ -2027,6 +2027,8 @@ gss_unwrap_resp_integ(struct rpc_task *task, struct rpc_cred *cred,
- 	if (xdr_decode_word(rcv_buf, offset, &len))
+@@ -2004,7 +2004,7 @@ gss_unwrap_resp_integ(struct rpc_task *task, struct rpc_cred *cred,
+ 	/* opaque databody_integ<>; */
+ 	if (xdr_stream_decode_u32(xdr, &len))
  		goto unwrap_failed;
- 	offset += sizeof(__be32);
-+	if (len > RPC_MAX_AUTH_SIZE)
-+		goto unwrap_failed;
- 	if (offset > rcv_buf->len || len > rcv_buf->len - offset)
+-	if (len & 3)
++	if (len < XDR_UNIT || len & 3)
  		goto unwrap_failed;
- 	mic.len = len;
+ 	offset = rcv_buf->len - xdr_stream_remaining(xdr);
+ 	if (xdr_stream_decode_u32(xdr, &seqno))
+@@ -2044,6 +2044,10 @@ gss_unwrap_resp_integ(struct rpc_task *task, struct rpc_cred *cred,
+ 	if (maj_stat != GSS_S_COMPLETE)
+ 		goto bad_mic;
+ 
++	/* Nothing past databody_integ is covered by the checksum */
++	xdr_truncate_decode(xdr, xdr_stream_remaining(xdr) -
++				 (gss_data.len - XDR_UNIT));
++
+ 	gss_update_rslack(task, cred, 2, 2 + 1 + XDR_QUADLEN(mic.len));
+ 	ret = 0;
+ 
 
 -- 
 2.56.0
