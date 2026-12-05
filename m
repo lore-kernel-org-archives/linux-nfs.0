@@ -1,83 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510569;
-	b=4JVVszvWGebeTiX6NKSYsixS7yfyf1Tp3rR/iF1rHXuwk+ug9C2MTIBP6dNX9kCNp1xW
-	 51lGuPSBSwdjq3P5LX+I39/0ZjgnkGTiQTHcQLzvYKrQ1cRj2LpH+pPuhpxLNfMvHHTGo
-	 2SPBHXN8+DvBieCr7o+PdVt3CngiJFt/wYdL9O6QsS60kmnChgcVDJFxloy/ZDJe/eQbD
-	 L47y/9CoJzF7KRvclHypZTz+/ZWoSzRP22qoMYxF97QH+PGP/rk29zKjhWJPJfiyf4hyp
-	 HdiQ+lEwLX9jRG1ergaR5WGigKP2HPIk/eWSYE0FyJmJNSqnauBOgyk5RySOuZOSAdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510569;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796510598;
+	b=KYhspuW62WdltD9qP3rDTdkT4h/eNasBp/t9haRt7z4b3Oe8bUdSluGStSZMafTdKb/x
+	 7lGWqvhncNFmPJX9sKTBi++501e5r3Qr/n8popYogG3BHP8gZVofEpZrMbQ2aR0Q3NvL2
+	 vdAXvjXXA6aTjlRYQjbZafaL8trSTCmHd32iPbd/C40mNRfjCSCr+GOzut23zAZnL9NcM
+	 cevidSm0JCctJaFQzMi8QWD+oaLRPWh3WvFECHDugCFOHFOM8UqxDM9RuTywC5vG7hYrh
+	 HMeK4ydDVJDE06pf3ZBFOLH4udGrZnt0dUI9T2x4lke23k9yKcZRbNGUAzHNm2sTFHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510598;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=Uu1QB40nnf5FodISJZ9Th2tCnwuHauF+EFwyBuoLcF4=;
-	b=N8pQU+nJogbY271gMcjaM6Z7JBZmMkHEworHfipcFRHYa1J6QCOwNI2JxLMgstAnAiWU
-	 YiVEm9tABiLsp4/kemPQ4la3FoIe95gx2RnlTKgJ0rU8Z7l4Z1VWfGcjtBNsxA0eCUDXC
-	 3V8x88aKMqKrglSwrztdx9EXhMMjLMXSaRyxFMOU7IPF157wq++uRcYxs4R0N4Id3tncb
-	 oDifE5yxzgqj907YWxB05FRWVf/5YElpCOnBlwDWe9C1B2VwMLUSTIxrdetMJ8Y1ceu76
-	 1ewUv2slxwbZy6I6ezk3o9UAEDlFAqeI+xcgH7YkSK6bA3Nv7i1mCqt7ywy1bGvr3lA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kZqAAFh3EKDtuNhD9/DU6Asvgb1n3WRBfYxRS7DMarE=;
+	b=AeLP2mNjoKyMkCkuMGkoeqhs6SPnfxsrkwbAx71klaRZiK8TTobpzes33tM2sOM6TZ4E
+	 F0WMGFUddqN8Am/7mdN6wnUSNSasqOJ/5IiWKZEysp3l+XBSrmhhO84ltc6yPu916YPtv
+	 MMf9c5Lli7mfQJ3JMQES14C380R2I6wbB5gE/bIGPC7DMxcf3nULd2hHbC0bCFp3/MY7T
+	 l8kvu5FUEYhUZgjLtLUt5leKdG4sMMRPajcJjY0UneedHywmy0N27zBmaOQgfeQltIsWZ
+	 II+2pZRceAcIM7vQWkTqcbF8fHnUVT7ktFBXKAuEt9tpfpOXN6ijxcKa2rm4OrTverA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E747tLKi;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeMjUSdu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BE8606A31F
-	for <linux-nfs@vger.kernel.org>; Sat,  5 Dec 2026 22:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BE8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635C0606A31F
+	for <linux-nfs@vger.kernel.org>; Sat,  5 Dec 2026 22:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635C0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E747tLKi
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so12556975e9.1
-        for <linux-nfs@vger.kernel.org>; Sat, 05 Dec 2026 14:42:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeMjUSdu
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db763cec7so1765527d50.1
+        for <linux-nfs@vger.kernel.org>; Sat, 05 Dec 2026 14:43:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796510597; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pgt8OxYP8ArQpAKQ7xQUeEsG/Lvy8B+9MJyEgsI3QmRWsn7xwOIzCx9E7uKgRHsaYP
+         irfJefumO9SjUHRMNEoMIXLuK0AJAq8MCv2xJ+dIglLcr6WE+0YLWVCnptgtOgLQYgwu
+         ZInCX292qVopO+s8p9Gw4hCVKT3oHUpHiIPcxyBYfyVsUilkvtPFRIm+f3dSeRlXikf0
+         Entraq0VAWMyWfUG/d8QQSsyiRDnmjpCYN8jkP3QSXtWINd/MC8GliMmgQ+NqhQZBjTM
+         4hj1zytmRauAwXc8PYx1b7HPDbpXkwgNjU787NDvxhCIrMLRrl9NRQqpmda9jbKk+mHT
+         t3jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kZqAAFh3EKDtuNhD9/DU6Asvgb1n3WRBfYxRS7DMarE=;
+        fh=qNUhecCs6tKfeTxCVV/Nnho1l8VxtS5fiAQVyUbsrVY=;
+        b=iN+y5IFMK7VGI9vbdrPNT2ZJ2KgLjlt69LeZRKE2vFDxzYnWMVf+5m7ZR++gdgFuoQ
+         6JhRnv3r77PSysQ0R6sqCHGDd7Gt3s8od7YZJeYb3QGZ72+x6Kf9P+P0/0Gu1Uy6lGIE
+         NYScZaplkL6GGbMP8MvFSa65PRcugWDOmTTkmK54ehu8oSA928srMEUY1BRe6ib1E4tO
+         9mOl19MAJDz9HGqVbSh4mWPMOPwuiOV+VIJSS09p8vVa+td4UkISa68mVvl+STrd66Vc
+         C0R7KiFnfr7TGeLlbBI/oB6wO6peo3KTDJFb1WgvePSr7FGqswtlK7mh/iVkVFSebvMf
+         m0nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796510567; x=1797115367; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Uu1QB40nnf5FodISJZ9Th2tCnwuHauF+EFwyBuoLcF4=;
-        b=E747tLKia0ABVkRAuYKRH2ewBrcJ3rL3moJwDGlPaXOA4Ia8Q6mDNv0Zdn1vlSLvtM
-         Th97yX71yiVEcsdlXt/ZfeKcv247j2162SVqYCb37X6QWojvSxXGBQjub5gq2+3efzs4
-         0oSDq7uTgF3wa+qQy9yHOoRlxu+yijVPctIszVKjUTxutrObbHrAgPy7PNkXYC3E7GSB
-         6CRXqEcqcxXpEN3vl1nyuYqMLLZU1OIEloTV/qsJlcsAptTWvy1nZDrtHC3eyB6DzuRl
-         jPMT+O3q5JSTuIKQnzdVhPGy2F/7iZDtJ0vtsi9mZqUUN7JuAifALrh7HOZqzSAtozWU
-         i+AQ==
+        d=gmail.com; s=20260707; t=1796510597; x=1797115397; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kZqAAFh3EKDtuNhD9/DU6Asvgb1n3WRBfYxRS7DMarE=;
+        b=QeMjUSduKVc5JtnFiAzXT70r+46mzNhBFdy/tLFCLLfBxPeUuX1sIwixFMQ+W9+WLe
+         S4xRqCby72srgYYra+iqL6slUiP6vIBMHmoyy+be9wAgDCQ6SuOG5OjZLOtr+0q/+Tvm
+         H0Mz3B9F+3D0K76oZfkVMGTukfy8h0b5fmLDS8IjVi99PftN/n+E6Owk9VSTujh3RH4u
+         C39ccNL3vqbtvcO0ohQVqGFvBrEmjyd3YgRqJzWew6XmNQYFTrs2ALqabavPreNzu68I
+         vSIFaeSnGbf5bAxtOedqSSQrOgKeMtGv4VdHsFdZrbyFU8JjSibvr+xAGiZeBVWPQKLg
+         J4Uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796510567; x=1797115367;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Uu1QB40nnf5FodISJZ9Th2tCnwuHauF+EFwyBuoLcF4=;
-        b=R2rioVpct26S7Rm5beefjoxQLwLat9MFJybhnvIdm+1YJsIDx5G6faKof1HfFSJt4r
-         L8lzC7XqM8Gl1OZM29pifN/S0BPq6Z0opfUVC4I0htwt1px+aURPOUtgwT1orZnGxL94
-         nf4H7Fr0TJlUmlTuZX/DQLv6iBNLvLkSxYms5f7pnCEC3q8aksD1YdbBgFVhRBZujX/G
-         bB0YeJn0pGOGTkBx1P8ywK0OVzd+du3acY/KLe7Q9bpFKYmEWp6iuBINvrwHQyAsiNnP
-         6x6mOfglgarGtIvwXPYg8v8JKtARl7QWWqU/p2c0MaJYk/T+sFqXfb3j3/h2bOdc9+vu
-         tYIg==
-X-Forwarded-Encrypted: i=1; AL+hErEeyoM50y+YbxazflwqW3YjKhDJV64ausTBGNBCcAQP3AF1VrZId5Xm0QntEcV/iiTMH10V/MGgOvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T9yQPod6xJMWRp/B9Tnh2n24yWS3pWATqvccqOqbLa4bBmrlJ
-	F4dlRmqsiMkE2sZYCnHPxu5/kc3/pgyUDhMRlpzEWMnKnSD3KZeFRJp1
-X-Gm-Gg: AZFdTZdv3rPUVbJoXxFRzL27VXWOP7JZlttKpxqxC/OreQI9LZGqYutKBPzkVr0AWtY
-	hSKkjFqo2hbCDq4XOu+fj0J8/O+QPN+6tSR4SLNy9kFcoPO+haSdhc3MM7g2ovfJsuJAtkbz4ne
-	A7qLdpSmTNWsGEtZ48JCsu5C0DM/ruLB1wsRwhiFtXj/vWRSLW2BCyS/2MLDSlRY1qc2FaOWX1U
-	DbcIPbAnNZtHVhaP6oa9mQLx4vv1f3VSKeMOzIbG/GSuVhLDZIENMAUr+XNrRRSEx3/G0Kzd1gG
-	iMCPGMzLyA2wv16BLyXhFiNJ8OF9Ln2eJiBDL3w35ZoObL+0Q8quvMnNbKG6AqW7UMxMc7lnz5u
-	rCZ37zAiKJxkH0/frJ7T2IkuWpTrNvdquLAXDTVMUzaggLtciIRCAhnGPfcZH2Gjw6L05iBfvjb
-	RIMI180vdkGenHGwzgtcmGjO9bYNgz9sBV0JBoyiqcdXOAtgCnY7s+9ycR1vPZ/L5cCQxM9vMiE
-	iY9uxoqvgZZtP/NCusRfp9gGB0PG8qSCnRNHEcZrj54DhRwNg1vowxPAzY6TslDMEVDZ3vNv0Ie
-	pOzszqABlnVAuojC0G7jx+A5ZA==
-X-Received: by 2002:a05:600c:3b90:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bbeb8ef5d4mr116048345e9.24.1796510566953;
-        Sat, 05 Dec 2026 14:42:46 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm258509155e9.10.2026.12.05.14.42.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 14:42:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796510597; x=1797115397;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kZqAAFh3EKDtuNhD9/DU6Asvgb1n3WRBfYxRS7DMarE=;
+        b=ptux2N/NSLxUaJWSl49tXui0KbUfKLWw7SmJc0JGubqa49NYBmbE5u+g79M2eVSWxt
+         mMxJ/LmMQIGsiFqwDKZMXvSE4NuX5f4rtS8hL/Jk60Ybql/f1QKDdxB8PnptzSpm+eej
+         41cgeQl6RPHpMDLkKxowk3BS7WvVDLbDBMPLdiECCUIApo4SL1rcn9IUKejfbm/pLsNi
+         qDRH8MQyrvjsh7Io9odJeWf2TjzLVbntyn0GHZ0zPWwapg5BnCI5VCl2/IsKVNZu/I5I
+         O3ieN21a3vyCRyChiyiLCzXcsnSSW7T7LL+SZOohS4tyKLPxZDQW0+l8QLCSeqhMnG7D
+         TYLg==
+X-Forwarded-Encrypted: i=1; AL+hErE2BDXlg5Q85D573QlPMeA/l267Sye6guhYHxmUPDwVoxiqupf7od7lHBO5rpkBI8suhthcvKItFH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfTdb49ESQrpzReeWuEMECt8j12KhHZpY5Wkpsk7niMbGenQqG
+	zPuT7szZ8Th5alpR+xOrv0pQBbhSkTRwKGyQkxO4L/uwkoMgM7heGSOzTqutitwAH8W/7Y+QMXp
+	e3TAtv5iKp/vM0kCZqZGCA7q2OFn8UNM=
+X-Gm-Gg: AZFdTZfRr0rXH+vwUaCeLNtvUkIgqBxa4Y8Ic99qlbHLrBfJ/hkt+QveQKakScF+fc0
+	THJKbe7eAEukEY/CXHy78gFcLBQ0aEpO2sbQAGKxN5P1+TPU0NyiwzWgGbp9HWIViVX5hIplxdP
+	r5Cg7Me6tQiTGInib1pO84HJu/yNsn6gcWQg5Sdn1kNlfrlKphcUzlaR1ZB0IqfU1nwCX0sPDty
+	tjobv9orxZ+BwBBWNiJsBBUVe4CT0084B5Ls8agpKekk0Wq9PbbP+NwbgorC7cQ3VOCr5tEielI
+	PD8QSBD/nZqcWPmpzCepFtXEOdCaPsmOhdDO4R2ifg/CQFLLids4tUVlOUEVkfaVLW71ftsbST6
+	cedvrcB5Ibvmxyh6f5feM+0jL7BCkWmfMpYTMJVJ8MWdiuqg6b+cZ45sSV9YCBypVfx8=
+X-Received: by 2002:a05:690e:4012:b0:67d:d7ee:e25b with SMTP id
+ 956f58d0204a3-67f724820c6mr2358057d50.79.1796510597287; Sat, 05 Dec 2026
+ 14:43:17 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,309 +103,269 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=1a670cff5ab662f8df103676fe4b7cf959ba64662216cdded32f3b8dc0fc;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sat, 05 Dec 2026 23:42:44 +0100
-Message-Id: <DND5UFNAGR68.3LL0L2F89B9UY@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 02/12] fs,overlayfs: rename FS_XFLAGS_MASK and
- shorten other internal macro names
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-3-koray.fra@gmail.com>
- <CAOQ4uxgfm6kqvGvDAXx2KtV43gKMcMmyDudAcCDeW_eod9iQ=A@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgfm6kqvGvDAXx2KtV43gKMcMmyDudAcCDeW_eod9iQ=A@mail.gmail.com>
-
---1a670cff5ab662f8df103676fe4b7cf959ba64662216cdded32f3b8dc0fc
+MIME-Version: 1.0
+References: <CANkg2rNRVyYLYLaVnCz75nYvC0DAKrphNazX1Asacf8MuBnxAg@mail.gmail.com>
+ <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com> <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
+ <CANkg2rMdsNvRnccvEQLAcMw6udvLOggpumNWXdL4MSRKwn4xTQ@mail.gmail.com> <CANkg2rO8NOJmUph8AGc81_HhY8p=awDm=9iNPbJ8f_AfuDsj1A@mail.gmail.com>
+In-Reply-To: <CANkg2rO8NOJmUph8AGc81_HhY8p=awDm=9iNPbJ8f_AfuDsj1A@mail.gmail.com>
+From: Rida Shamasneh <ridahani@gmail.com>
+Date: Sun, 6 Dec 2026 00:43:01 +0200
+X-Gm-Features: Aa3M54phUx3cll2xsTef3QIXLU8Dt3j1lzhu2c120XJeIdXc_4aFnzc7DMCbuTc
+Message-ID: <CANkg2rOxaRAr+mfH3hP79pj-0NrGDkbZEf7B=CaXc12qvi+7Ag@mail.gmail.com>
+Subject: Re: RFC: RPC-over-RDMA client transport for pynfs (testserver.py --rdma)
+To: Chuck Lever <cel@kernel.org>
+Cc: Calum Mackay <calum.mackay@cdmnet.org>, Jeff Layton <jlayton@kernel.org>, 
+	linux-nfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Sat Dec 5, 2026 at 9:09 PM CET, Amir Goldstein wrote:
-> On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> Rename FS_XFLAGS_MASK to FSX_FSXATTR_MASK and make the internal xflags
->> collection macros' names shorter so the code that uses them can be
->> cleaner and more readable.
->>
->> Add an explanatory comment for FS_COMMON_FL/FSX_COMMON, FSX_RDONLY_MASK
->> and FSX_FSXATTR_MASK, so it's clearer which xflags they include.
->>
->> Also add FSX_EXTSIZE_MASK to avoid long lines caused only by OR'ing
->> FS_XFLAG_EXTSIZE and FS_XFLAG_EXTSZINHERIT.
->>
->> Don't touch the names of the actual xflags macros as those are exposed
->> to userspace so they can't be easily changed.
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>
->> Sorry, dropped Reviewed-by: Amir Goldstein <amir73il@gmail.com> because
->> I added FSX_EXTSIZE_MASK.
->> (Wasn't sure if I could keep it or not)
->
-> As long as you say what you change the re-review is easy so now
-> may restore my RVB thanks.
+Hi Chuck,
 
-Ok thanks.
+A short update on the RDMA work for pynfs:
 
-> One comment though
->
-> fs,overlayfs: rename FS_XFLAGS_MASK...
->
-> lose the ",overlayfs" prefix please - it's out of context and
-> a very robotic thing to do.
->
-> The commit message is NOT a list of changed subsystem
->
-> THIS is an fs: change. As such it can affect several filesystems
-> it happens to affect only one (overlayfs)
+You can get a quick overview from the following PR:
+https://github.com/RidaShamasneh/pynfs/pull/1
 
-Ah ok, yeah that makes sense.
+WHERE IT STANDS
+I plan to share it as a series of 6 patches:
+ 1. rpc: add an RPC-over-RDMA client transport
+    (rpc/rdma.py and rpc/rdma_verbs.py)
+ 2. rpc: pass transport hints through send_call and add connect_rdma
+ 3. nfs4.1: add --rdma to testserver.py to run the tests over RDMA
+ 4. nfs4.1: add unit tests of the RDMA transport
+ 5. nfs4.1: add server tests for NFS over RDMA
+ 6. nfs4.1: document running the tests over RDMA
+
+Over TCP nothing changes. RDMA is only used with --rdma, and the
+librdmacm and libibverbs libraries are loaded through ctypes when the
+first RDMA connection is made, so there is no new Python dependency.
+
+TESTING
+Against Linux nfsd 5.15 over soft-RoCE and soft-iWARP, and also against
+NFS-GaneshaV15.13 (source with RDMA support) the testserver.py --rdma
+run with --minorversion=3D1 or --minorversion=3D2
+
+LIMITATIONS
+Client side only, NFSv4.1/4.2 only, no reconnect, and tested only
+against nfsd over soft-RoCE/iWARP (No real hardware or RPCSEC_GSS).
+Some behaviour is nfsd-specific and described in nfs4.1/README.
+I also have a branch that adds --rdma to the NFSv4.0 tests; I would
+send that after this series.
+
+When do you think I should submit this patch series?
 
 Thanks,
-koraynilay
+Rida Shamasneh
 
-> Thanks,
-> Amir.
+
+On Sun, Dec 6, 2026 at 12:41=E2=80=AFAM Rida Shamasneh <ridahani@gmail.com>=
+ wrote:
 >
+> Hi Chuck,
+>
+> A short update on the RDMA work for pynfs:
+>
+> You can get a quick overview from the following PR: https://github.com/Ri=
+daShamasneh/pynfs/pull/1
+>
+> WHERE IT STANDS
+> I plan to share it as a series of 6 patches:
+>  1. rpc: add an RPC-over-RDMA client transport
+>     (rpc/rdma.py and rpc/rdma_verbs.py)
+>  2. rpc: pass transport hints through send_call and add connect_rdma
+>  3. nfs4.1: add --rdma to testserver.py to run the tests over RDMA
+>  4. nfs4.1: add unit tests of the RDMA transport
+>  5. nfs4.1: add server tests for NFS over RDMA
+>  6. nfs4.1: document running the tests over RDMA
+>
+> Over TCP nothing changes. RDMA is only used with --rdma, and the
+> librdmacm and libibverbs libraries are loaded through ctypes when the
+> first RDMA connection is made, so there is no new Python dependency.
+>
+> TESTING
+> Against Linux nfsd 5.15 over soft-RoCE and soft-iWARP, and also against
+> NFS-GaneshaV15.13 (source with RDMA support) the testserver.py --rdma
+> run with --minorversion=3D1 or --minorversion=3D2
+>
+> LIMITATIONS
+> Client side only, NFSv4.1/4.2 only, no reconnect, and tested only
+> against nfsd over soft-RoCE/iWARP (No real hardware or RPCSEC_GSS).
+> Some behaviour is nfsd-specific and described in nfs4.1/README.
+> I also have a branch that adds --rdma to the NFSv4.0 tests; I would send =
+that after this series.
+>
+> When do you think I should submit this patch series?
+>
+> Thanks,
+> Rida Shamasneh
+>
+> On Wed, Dec 2, 2026 at 12:38=E2=80=AFAM Rida Shamasneh <ridahani@gmail.co=
+m> wrote:
 >>
->> Thanks.
+>> Thanks for the update, and thanks to Calum for the sign-off.
 >>
->>  fs/file_attr.c           | 16 ++++++++--------
->>  fs/overlayfs/copy_up.c   |  2 +-
->>  fs/overlayfs/inode.c     |  2 +-
->>  include/linux/fileattr.h | 34 +++++++++++++++++++++++-----------
->>  4 files changed, 33 insertions(+), 21 deletions(-)
+>> My plan has two steps:
 >>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 0f2975c9b7bc..cc1621d3b710 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -102,7 +102,7 @@ EXPORT_SYMBOL(vfs_fileattr_get);
->>  static void fileattr_to_file_attr(const struct file_kattr *fa,
->>                                   struct file_attr *fattr)
->>  {
->> -       __u32 mask =3D FS_XFLAGS_MASK;
->> +       __u32 mask =3D FSX_FSXATTR_MASK;
+>> 1. First, a patch series for the happy path: the RPC-over-RDMA client
+>> transport (RFC 8166) with its tests and README documentation. It needs
+>> only librdmacm and libibverbs, loaded on first use, so TCP users are
+>> unaffected.
+>> 2. Then, a follow-up series that makes the RDMA parameters
+>> configurable and adds hooks for custom and negative tests (malformed
+>> chunk lists, odd credits, inline-size boundaries). That is the
+>> scaffolding for your svcrdma work.
 >>
->>         memset(fattr, 0, sizeof(struct file_attr));
->>         fattr->fa_xflags =3D fa->fsx_xflags & mask;
->> @@ -122,7 +122,7 @@ static void fileattr_to_file_attr(const struct file_=
-kattr *fa,
->>  int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __=
-user *ufa)
->>  {
->>         struct fsxattr xfa;
->> -       __u32 mask =3D FS_XFLAGS_MASK;
->> +       __u32 mask =3D FSX_FSXATTR_MASK;
+>> On testing: I developed and tested it with soft-RoCE (rxe) and with
+>> SoftiWARP (siw) against the Linux kernel NFS server over RDMA. I have
+>> not been able to try it on real RDMA NICs, and I'd welcome anyone with
+>> that hardware running it, since NIC behavior can differ from
+>> soft-RoCE.
 >>
->>         memset(&xfa, 0, sizeof(xfa));
->>         xfa.fsx_xflags =3D fa->fsx_xflags & mask;
->> @@ -141,12 +141,12 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->>  static int file_attr_to_fileattr(const struct file_attr *fattr,
->>                                  struct file_kattr *fa)
->>  {
->> -       __u64 mask =3D FS_XFLAGS_MASK;
->> +       __u64 mask =3D FSX_FSXATTR_MASK;
+>> If you have particular svcrdma corner cases in mind, tell me and I'll
+>> design the hooks around them. Please let me know when the release is
+>> out and which branch you'd like the patches against.
 >>
->>         if (fattr->fa_xflags & ~mask)
->>                 return -EINVAL;
 >>
->> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FS_XFLAG_RDONLY_MAS=
-K);
->> +       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
->>         fa->fsx_extsize =3D fattr->fa_extsize;
->>         fa->fsx_projid =3D fattr->fa_projid;
->>         fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> @@ -158,7 +158,7 @@ static int copy_fsxattr_from_user(struct file_kattr =
-*fa,
->>                                   struct fsxattr __user *ufa)
->>  {
->>         struct fsxattr xfa;
->> -       __u32 mask =3D FS_XFLAGS_MASK;
->> +       __u32 mask =3D FSX_FSXATTR_MASK;
+>> On Tue, Dec 1, 2026 at 4:49=E2=80=AFPM Chuck Lever <cel@kernel.org> wrot=
+e:
+>> >
+>> >
+>> >
+>> > On Tue, Nov 24, 2026, at 10:43 AM, Chuck Lever wrote:
+>> > > [ Corrected Calum's email address ]
+>> > >
+>> > > On Mon, Nov 23, 2026, at 4:08 PM, Rida Shamasneh wrote:
+>> > >> Hi Calum,
+>> > >>
+>> > >> (Resending in plain text: my first copy was rejected by the list fo=
+r
+>> > >> having an HTML part.)
+>> > >>
+>> > >> I've added an RPC-over-RDMA (RFC 8166) client transport to pynfs, s=
+o the
+>> > >> NFSv4.1/4.2 tests can be run against a server over RDMA:
+>> > >>
+>> > >>     ./testserver.py --rdma SERVER[:PORT]/PATH <tests>
+>> > >>
+>> > >> Before I clean it up for submission, I'd like to know whether you w=
+ould
+>> > >> be interested in having this upstream, and how you would like it sp=
+lit.
+>> > >>
+>> > >> WHY
+>> > >> pynfs can only exercise a server over TCP today, so the RDMA transp=
+ort
+>> > >> code of a server (svcrdma in nfsd, for one) gets none of the
+>> > >> protocol-level coverage the tests give it over TCP. This runs the s=
+ame
+>> > >> tests over RDMA, including chunks, the backchannel (RFC 8167) and t=
+he
+>> > >> connection setup (RFC 8797).
+>> > >>
+>> > >> WHERE
+>> > >> https://github.com/RidaShamasneh/pynfs/tree/add_rdma
+>> > >> 17 commits on top of master, about 3,000 lines added: ~1,200 for th=
+e
+>> > >> transport (rpc/rdma.py, rpc/rdma_verbs.py), ~1,350 of unit tests
+>> > >> (nfs4.1/rdmatests), ~150 of README (nfs4.1/README, "RPC over RDMA")=
+,
+>> > >> and the rest glue in nfs4client.py, nfs4lib.py, rpc.py, testserver.=
+py
+>> > >> and environment.py.
+>> > >>
+>> > >> WHAT IT DOES
+>> > >> - Pure Python and no new dependency: it talks to librdmacm and
+>> > >>   libibverbs through ctypes, loaded when the first RDMA connection =
+is
+>> > >>   made. TCP behaviour is unchanged (apart from the logging fix belo=
+w).
+>> > >> - The inline size is negotiated with the RFC 8797 private data (4 K=
+B
+>> > >>   with nfsd, 1 KB otherwise).
+>> > >> - Read, Write and Reply chunks. The Reply chunk is sized per call f=
+rom
+>> > >>   the session's maximum response size and a bound on the COMPOUND's
+>> > >>   reply. READ data goes in a Write chunk. The data of a big WRITE i=
+s
+>> > >>   sent from the caller's own memory with a Read chunk at its positi=
+on,
+>> > >>   so nothing of it is copied in Python.
+>> > >> - The backchannel works over the same connection, with separate for=
+ward
+>> > >>   and backward credits.
+>> > >> - A lost connection fails the waiting calls at once, instead of lea=
+ving
+>> > >>   them to pynfs's 300 s timeout.
+>> > >>
+>> > >> TESTING
+>> > >> Against a Linux nfsd 5.15 over soft-RoCE (rxe), the pass/fail resul=
+ts
+>> > >> over RDMA are identical to TCP, test for test, as NFSv4.2 sessions
+>> > >> (testserver.py's default minorversion) and, for the 179-test subset=
+, as
+>> > >> NFSv4.1 sessions too. That subset is what I used as a regression
+>> > >> (exchange_id, create_session, sequence, open, rename, file, dir and
+>> > >> others). The remaining groups (copy, xattr, deleg, pnfs, flex and
+>> > >> others) and courteous/callback were run as NFSv4.2 and also match T=
+CP.
+>> > >> The failures are ones nfsd also has over TCP. The reboot group has =
+not
+>> > >> been run over RDMA. The transport has 80 unit tests of its own (fro=
+m
+>> > >> nfs4.1: python3 -m unittest discover -s rdmatests -t .); about half=
+ of
+>> > >> them need no server.
+>> > >>
+>> > >> NOT COVERED / LIMITATIONS
+>> > >> - Only tried against nfsd 5.15 over soft-RoCE: no iWARP, real hardw=
+are,
+>> > >>   other servers or RPCSEC_GSS.
+>> > >> - Client side only, and NFSv4.1/4.2 only (nfs4.0, nfs3client, the p=
+roxy
+>> > >>   and the data server are not wired).
+>> > >> - No reconnect: a lost connection stays lost.
+>> > >> - Some of it is nfsd-specific (5.15 wants the Reply chunk to cover =
+the
+>> > >>   whole reply even with a Write chunk, and mishandles a Write list =
+with
+>> > >>   more than one chunk). It is documented in the README.
+>> > >
+>> > > Fwiw, I'm interested in seeing pynfs get RDMA capabilities. Or, as t=
+he
+>> > > kids say these days: +1
+>> >
+>> > I've spoken with Calum about this privately, and he has signed off on
+>> > moving RPC/RDMA forward if we can. We still have a backlog of a few
+>> > previously-posted patches which need to be put into a fresh pynfs
+>> > release first.
+>> >
+>> > I'm working on improvements to svcrdma (the kernel SunRPC implementati=
+on
+>> > of RPC/RDMA). It will be great to have scaffolding to build corner cas=
+e
+>> > testing onto.
+>> >
+>> >
+>> > --
+>> > Chuck Lever
 >>
->>         if (copy_from_user(&xfa, ufa, sizeof(xfa)))
->>                 return -EFAULT;
->> @@ -166,7 +166,7 @@ static int copy_fsxattr_from_user(struct file_kattr =
-*fa,
->>         if (xfa.fsx_xflags & ~mask)
->>                 return -EOPNOTSUPP;
 >>
->> -       fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FS_XFLAG_RDONLY_MASK)=
-;
->> +       fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FSX_RDONLY_MASK);
->>         fa->fsx_extsize =3D xfa.fsx_extsize;
->>         fa->fsx_nextents =3D xfa.fsx_nextents;
->>         fa->fsx_projid =3D xfa.fsx_projid;
->> @@ -247,7 +247,7 @@ static int fileattr_set_prepare(struct inode *inode,
->>
->>         /* Extent size hints of zero turn off the flags. */
->>         if (fa->fsx_extsize =3D=3D 0)
->> -               fa->fsx_xflags &=3D ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZI=
-NHERIT);
->> +               fa->fsx_xflags &=3D ~FSX_EXTSIZE_MASK;
->>         if (fa->fsx_cowextsize =3D=3D 0)
->>                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
->>
->> @@ -290,7 +290,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, =
-struct dentry *dentry,
->>
->>         /* initialize missing bits from old_ma */
->>         if (fa->flags_valid) {
->> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG_COMMON=
-;
->> +               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FSX_COMMON;
->>                 fa->fsx_extsize =3D old_ma.fsx_extsize;
->>                 fa->fsx_nextents =3D old_ma.fsx_nextents;
->>                 fa->fsx_projid =3D old_ma.fsx_projid;
->> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
->> index c147ad155b79..20f369863faf 100644
->> --- a/fs/overlayfs/copy_up.c
->> +++ b/fs/overlayfs/copy_up.c
->> @@ -220,7 +220,7 @@ static int ovl_copy_fileattr(struct inode *inode, co=
-nst struct path *old,
->>         newfa.flags &=3D ~OVL_COPY_FS_FLAGS_MASK;
->>         newfa.flags |=3D (oldfa.flags & OVL_COPY_FS_FLAGS_MASK);
->>
->> -       BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
->> +       BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FSX_COMMON);
->>         newfa.fsx_xflags &=3D ~OVL_COPY_FSX_FLAGS_MASK;
->>         newfa.fsx_xflags |=3D (oldfa.fsx_xflags & OVL_COPY_FSX_FLAGS_MAS=
-K);
->>
->> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
->> index f1c6df39d0ae..92df4f5c071e 100644
->> --- a/fs/overlayfs/inode.c
->> +++ b/fs/overlayfs/inode.c
->> @@ -709,7 +709,7 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
->>  static void ovl_fileattr_prot_flags(struct inode *inode, struct file_ka=
-ttr *fa)
->>  {
->>         BUILD_BUG_ON(OVL_PROT_FS_FLAGS_MASK & ~FS_COMMON_FL);
->> -       BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
->> +       BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FSX_COMMON);
->>
->>         if (inode->i_flags & S_APPEND) {
->>                 fa->flags |=3D FS_APPEND_FL;
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index 09e32b84e02a..79371aa93a61 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -3,37 +3,49 @@
->>  #ifndef _LINUX_FILEATTR_H
->>  #define _LINUX_FILEATTR_H
->>
->> -/* Flags shared betwen flags/xflags */
->> +/*
->> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via eithe=
-r UAPI
->> + * flavor. They must NOT include flags that are read-write via one API =
-flavor
->> + * and read-only in another (e.g. CASEFOLD).
->> + */
->>  #define FS_COMMON_FL \
->>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
->>          FS_PROJINHERIT_FL | FS_VERITY_FL)
->>
->> -#define FS_XFLAG_COMMON \
->> +#define FSX_COMMON \
->>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
->>          FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
->>
->> -/* Read-only inode flags */
->> -#define FS_XFLAG_RDONLY_MASK \
->> +/*
->> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
->> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
->> + */
->> +#define FSX_RDONLY_MASK \
->>         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
->>          FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
->>
->>  /* Flags to indicate valid value of fsx_ fields */
->> -#define FS_XFLAG_VALUES_MASK \
->> +#define FSX_VALUES_MASK \
->>         (FS_XFLAG_EXTSIZE | FS_XFLAG_COWEXTSIZE)
->>
->>  /* Flags for directories */
->> -#define FS_XFLAG_DIRONLY_MASK \
->> +#define FSX_DIRONLY_MASK \
->>         (FS_XFLAG_RTINHERIT | FS_XFLAG_NOSYMLINKS | FS_XFLAG_EXTSZINHERI=
-T)
->>
->>  /* Misc settable flags */
->> -#define FS_XFLAG_MISC_MASK \
->> +#define FSX_MISC_MASK \
->>         (FS_XFLAG_REALTIME | FS_XFLAG_NODEFRAG | FS_XFLAG_FILESTREAM)
->>
->> -#define FS_XFLAGS_MASK \
->> -       (FS_XFLAG_COMMON | FS_XFLAG_RDONLY_MASK | FS_XFLAG_VALUES_MASK |=
- \
->> -        FS_XFLAG_DIRONLY_MASK | FS_XFLAG_MISC_MASK)
->> +/* Flags for fa/fsx_extsize value fields */
->> +#define FSX_EXTSIZE_MASK \
->> +       (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT)
->> +
->> +/* Flags supported by FS_IOC_FS[GS]ETXATTR and file_[gs]etattr() */
->> +#define FSX_FSXATTR_MASK \
->> +       (FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
->> +        FSX_DIRONLY_MASK | FSX_MISC_MASK)
->>
->>  /*
->>   * Merged interface for miscellaneous file attributes.  'flags' origina=
-tes from
->> @@ -69,7 +81,7 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags);
->>  static inline bool fileattr_has_fsx(const struct file_kattr *fa)
->>  {
->>         return fa->fsx_valid &&
->> -               ((fa->fsx_xflags & ~FS_XFLAG_COMMON) || fa->fsx_extsize =
-!=3D 0 ||
->> +               ((fa->fsx_xflags & ~FSX_COMMON) || fa->fsx_extsize !=3D =
-0 ||
->>                  fa->fsx_projid !=3D 0 || fa->fsx_cowextsize !=3D 0);
->>  }
 >>
 >> --
->> 2.56.1.dirty
->>
+>> --
+>> Thanks,
+>> Rida Shamasneh
+>
+>
+>
+> --
+> --
+> Thanks,
+> Rida Shamasneh
 
 
 
---1a670cff5ab662f8df103676fe4b7cf959ba64662216cdded32f3b8dc0fc
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxSTZAAKCRDmj22qf5IG
-XN+zAP93jMrLIxqGOmWSeeyl3cHviYFzPDFs57JIYhDdnC8AdAEAooCGBcfsMzD4
-TujymZ2hNoQ+qJXw4HYKmxlo5nyNkgQ=
-=Q63G
------END PGP SIGNATURE-----
-
---1a670cff5ab662f8df103676fe4b7cf959ba64662216cdded32f3b8dc0fc--
+--=20
+--=20
+Thanks,
+Rida Shamasneh
