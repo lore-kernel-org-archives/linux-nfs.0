@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796563762;
-	b=E46HZ/mhCVLDBNEXhuQlR4RdwX+qQqYSaYmV9CFQSTaSOeV40JPETfCkBe01NyK4b0+A
-	 8MFtGzuBEhxYTqhV9z4fDuuGmSRcRQnpRHeE65xY6hIegkF1hCJqkS/wRjUFSWSiLJ1Kl
-	 1SJMsw/eB8B2CmYOeoZ62VtHuGkNCMPZpqIBXNRJNohxqF/swrXbeKOONVNHJWfHfIMf8
-	 XpX3VXVmEFpiZxEXcllt4WynNt4zEcsIfwZOHa1w4MvDDxAhN99ukNxBDKy0sy5E6YmDO
-	 J2gEM2X5skmH6E7YyjGE9+76Jxsrpda27VZQfihjCTJw1Q9FFnbhP/40AAc5z5PE3vQ==
+	t=1796563763;
+	b=b7rqatb16k+WV/X2UY0Icau4wo9W6WgO8qSMs5wyY8Pa+I8j+MeuKyjT/QWZQzx2IISX
+	 TF+FNETglmRdyXE7JXobGSQmdOYJrpQVsmtION7n8iCpJcUletoDUig8ekGB91w+6Iqa7
+	 Y1+WdISMJEjCXNf3E2H6AMJcGpYvIN2ns5nRXs5fQVR4APehaZYRFmQIcC/tJzPbkT6lC
+	 U9aMf2moUnLv53b08aDSa2RUg91OFZuqHBsJXPLb7J2DISw/QKfLc/89T0VQGDColK1h7
+	 rvh9AIKp7Dua92qd1nRaU1KJIYtZK8a5bWhdcafAmsOdZLOGgxlOvgBV9+ub9yp8V0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796563762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796563763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6xWvgxbBiDnxNxRLYz5/keG+E9dAkLNHKymOenPgags=;
-	b=tNWPyJSxLbEZK9zJhcfQERgkSHJpmBAvdNGexvNACcI94sYEGYMnFjnF+WZA3T1EKMkx
-	 vUk2FOc5bk+lLRFlxH8WDskNT2/sE33jgolxUNjKFS73UOLxbwt/M09MfL9yAlNiHPIB5
-	 2w3MEIozAlbpRPautGAoIn97JprDRhwXFn69iqhXS/WBz0DknDCQr/56w4ZuLiigrSvro
-	 HFzGwbTHPvms9kExDE9aQvMkPlgW3sG3NQspzfJaGcN4mhe6gt0yulqBt3UioqVRVBvvX
-	 H8qscQwzRlZ2PNHTMoZexf6PDGR9eB+4yukcGRMlSF9hQMIpwvxEXR8n8Ft8W+mv2UA==
+	bh=rQbTOthQHhJE6VXkLs4KLl2B8nsIu52uSf052G6wFXc=;
+	b=TnHR1ElxoCucgmNVQsZhmvXEqcFRZMk6szxPSgUl+K4m+Uxk4X68laoWuHPVCjKtIQKu
+	 wB5Fa8Z/2j1PT+/6kQVeBhLSmFNrKf4xKlaEok1Ceyx+IY9FLr0WdVp3Pq8Kxf2mMQAZ8
+	 eFU/LTFWcOrCDkcCZfTEVBKZGJHEpaHGva8MTeLfHLRNF7t2yU2fzwg4h0Sr1iflQLyJR
+	 QGjR3vt3v7rScU73UEucq1yZZV4J8MfWKFV8JGmWJjshNUYZW7Rxquh3A+5JX55Iyze15
+	 4mKpU6/lBqo50Ehqi6X/pYlQH4ebj5P7JIc7HgaunSMH/mOYuqst+h6KYxAL9o96oeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dK7deFjd;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe8Q2BId;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF313606A31F
-	for <linux-nfs@vger.kernel.org>; Sun,  6 Dec 2026 13:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF313606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D009606A31F
+	for <linux-nfs@vger.kernel.org>; Sun,  6 Dec 2026 13:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D009606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dK7deFjd
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so283376b3a.0
-        for <linux-nfs@vger.kernel.org>; Sun, 06 Dec 2026 05:29:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe8Q2BId
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so177975b3a.2
+        for <linux-nfs@vger.kernel.org>; Sun, 06 Dec 2026 05:29:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796563761; x=1797168561; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796563762; x=1797168562; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6xWvgxbBiDnxNxRLYz5/keG+E9dAkLNHKymOenPgags=;
-        b=dK7deFjdhzOFuNmfh2A4lMwH44T2EWLpR2JeL9ld00TY+eKYYScakVdCdZgZ/3GhB4
-         O6X1DXVQfbL/32JJe4zTK79cY7awDloyAMXSmabAr1ZcwJjL8vShQ32iIYJYfaTNMISX
-         Y7iwoUBodYbqYgQxktzBSCibbvxS4cuctbRa+aNdxEavnQ5D5zHvHKMuQTvtUhADIFT1
-         wiNaeOYwvUPNYSHXwD9Yu+pX9RCt1bJCfdT8/EC+rEJoJpkjJJQHQAu2ZbWBC5+ML1X3
-         flRXIVkwOl5VxmjkEmHbNzQWxytLBFrJdPh7C2gdGp/zoQxeeNXhkK7FYnGgSYLVwV27
-         Lhww==
+        bh=rQbTOthQHhJE6VXkLs4KLl2B8nsIu52uSf052G6wFXc=;
+        b=pe8Q2BIdbH8xytwuNCLb9FqYGeCx1FzzgEEwzL45SILneV7ltkblOyso5QuffrGV1k
+         ZdV7ZDufWJqRgFyVMwI77wlutt2OKJbgPgdDnyW6BZiG386EP68lNLWLKtFDqDVtiYKG
+         kyZz9y+k1jlhhjVw5JubhagP3Dhju0EVq2JOVO32zCEW8YfdDW86xN3AJZPmgQRtu+Eg
+         OiumR1QxoLAzBOWSgnPgqtc+CZW2SWPL/UUT288kHVqMQPu6EqtJDULU4U2inhKmRHkn
+         Obm0j1piV1r9/5AOL5RdKCBQeDzCxZv9k322UG4YgjOaDql6u+vUg7KqIQVkSigJZzE8
+         5spg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796563761; x=1797168561;
+        d=1e100.net; s=20260707; t=1796563762; x=1797168562;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6xWvgxbBiDnxNxRLYz5/keG+E9dAkLNHKymOenPgags=;
-        b=ZdPGmv7XB5S0rEdmNvGZfeZPCZnnrDQdpVquZcCtCNip2HmLp0Vqjbs5/6AlRAH1sY
-         wyGt/tQXfYoQZwCcoX3ZgIZg27FWu7KGwtC3E01hvznOcNCGkMCtcZIJIvv0b6S9czkj
-         bThWi3W39CAw94D9fVm8K9s8qJiRtGgnADh0L/MGg/QmKVJsSVwqLqd1N4ju8YU2rZSW
-         pCbWTnpYZ4EucvuAjO7+7yrCHoYUsC2ib7oYkig2+JH+CJBOIH1p/He1TUMsalMR7DCf
-         MoNqyILc5bZUyXRQSSh/c1EMGpIdmgbTXmIsnlhHNUMbsdLWDjpdDLV95aAphGevfUnn
-         b8jg==
-X-Gm-Message-State: AB4q+uG1kiio9iv3z+DmFiuORE/RzK+yRkk8UaJPf3pMoVNMpVKr8XSF
-	T8zs4U8pGTlSKKuoJdi7nDzv73wxsNrumeDun/V/4lGAjEzo0oY3YxZb
-X-Gm-Gg: AZFdTZefx0rYfkeu+MZibB8V0Su6udxp/7AXQNdPqg3FyUVTb4yYSU0a+QTGLbpLkLU
-	Evpqk98Y9OGaiznZSFaO4qVkCtZmwRlMd+cKY4eB2/U1EBpyYljtYsB01Vcd8KpJxTP66hGZwlS
-	T3e5shu89fmoPLdglWF/4P7x7evQJHeUEIRvTxf6ekx//5p+9JmXtCiL34mn+TY/isxbz0u6Z76
-	VTZuYoVW40mTPXU15UFySJYTrbhJSdKxZreA6O8cYs/Tm5p9+IdTQGmflIn5y+0KvCRMRIMVmT8
-	24xOXSE55B52czycxLAhxkIrALdvLss3CbjXmGrQ6P+7MfbphmKIaePb1Caty1G9yfjxGSTsTF/
-	gv8AV8wKDOxN2sCNtOF7tLN+lzuVUwli+g895jZqChsC7cTBD1yWISscsfM5GkVt6lz9MndigFQ
-	BBawnNhp1qNyFyhiiHaXMRBN+JpIpusSwf+fJmxmnkPm+8lUJQ0lcZvVlK7lGnkN5fHpruf1IdA
-	613X71wV8DfQbPH/bI6i1Et/UeR3JgEK2thJrrRpU4CymcK15h21CXm4G6Hz/l8W6f3Xv02jYc5
-	EZNrixoUrTc3dkSG08Ibh8IZyxA/Tdu83BHj5p4+RdK9mBN3xMoh5A==
-X-Received: by 2002:a17:90b:1641:b0:3b4:1926:9eb5 with SMTP id 98e67ed59e1d1-3b5e0600a2bmr6321819a91.10.1796563761046;
-        Sun, 06 Dec 2026 05:29:21 -0800 (PST)
+        bh=rQbTOthQHhJE6VXkLs4KLl2B8nsIu52uSf052G6wFXc=;
+        b=O4HO7LGRFppOYomLtFGExBRz1H3rREtjW/JzqJW305d/X2gOiabQDN1xZ3tdJb6pMf
+         6Y8i3mPIRV/BS+PUG5Lbe+NXG/bMQlsU3SwHNiszjTR73gFJX4P0N6MxDjv7uQu6vX8Y
+         LS6G+tN+wXKv17v6mrAXCcWOvaFYL36iEboCmV2tn6/SZAg8sbCHVGSK9+/JyWk8UUdQ
+         9gNZMg5hzeLlc/DVPljk9aSdJAwcI5fGHsYv2VM2BnnNncBunofyp8Vs2eP4HTjBy3wI
+         wE8NvqTyNmu15qreQxWHRsOZ6KXGjfRHuIfKS5n+3vFqbMuw9OdGuo696yFivb+aGyyU
+         TkOA==
+X-Gm-Message-State: AB4q+uGuvAi09AbQWUspns58CttHotMD2vKXBova3e2KtPGfvMCJLzUk
+	4kpMEeg5rzenjTg+CCsiBB8FP2W3Fw7m1BCY8+0I5YBljtzlgpnhcTMq
+X-Gm-Gg: AZFdTZeV3r2IBmjv0ZAl6buSDnuUIVdGkv0UErV9F2H7O8j+Xg6OM8QY/BeNfJkWDja
+	4Hv0RtTYm0J+2QE1E7rzUC0mORW0aRFizwtNouWbponv7lXDuBXjHD7uGoylB3LhNJKF3fTllV1
+	ky2XuZSoCuSs6hNRECv7Pin03pX9RL4DR7ja9wPQyFHwIRflCJT3TCev4xZMdiHIbVUacflhwh+
+	ODRJBs7hwT9xb8Fv+YGx4b2rgS7RUIWIVsl85D49r/3P/7gL5Zww4xEMMPpV1Wkas1m44N4f2ez
+	aeFadKbsOznsohuDicO/2mn9YtyBo8oVoBJb+q7Jus5q8i42WKo5P13WQF+8CNolqdtTjmXBhBm
+	v7lrf3Q9aCXRqjzfTUgluTllUGxPBZWOCuLxD1UpXRioa03qCWSpOj+jw55tFSHb1o7uFk2NgIV
+	Oc+U1SCHjRBpNUkopDNNU0ro8jpQzqpaTHyMU6XBi9U2Pj2CsG66OFQa2QYMg0v/q8Ezq+t2F5H
+	9UM2WR03PM4g8rVmhiSxz8aJCLgw+cgxKQvPhKv2N6m2w/BWyFjU4wcj9Inh6m7/6qypvdwFux2
+	itSXWt6gTu2OshnaBTG/X0C2dj4q0tiHfSxGFZLSJoTKpf2uPdzvAg==
+X-Received: by 2002:a17:90a:ec83:b0:3b3:b595:2473 with SMTP id 98e67ed59e1d1-3b5e06a0c4fmr6797365a91.24.1796563762533;
+        Sun, 06 Dec 2026 05:29:22 -0800 (PST)
 Received: from localhost.localdomain ([183.96.27.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm18079219a91.10.2026.12.06.05.29.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm18079219a91.10.2026.12.06.05.29.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 05:29:20 -0800 (PST)
+        Sun, 06 Dec 2026 05:29:22 -0800 (PST)
 From: Seunghun Shin <18shshin@gmail.com>
 To: calum.mackay@oracle.com
 Cc: linux-nfs@vger.kernel.org,
 	Seunghun Shin <18shshin@gmail.com>
-Subject: [PATCH 1/3] 4.1 server tests: add CLOSE test with an old stateid seqid after OPEN upgrade
-Date: Sun,  6 Dec 2026 22:29:14 +0900
-Message-ID: <20261206132916.45047-2-18shshin@gmail.com>
+Subject: [PATCH 2/3] 4.1 server tests: add OPEN_DOWNGRADE test with an old stateid seqid after OPEN upgrade
+Date: Sun,  6 Dec 2026 22:29:15 +0900
+Message-ID: <20261206132916.45047-3-18shshin@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261206132916.45047-1-18shshin@gmail.com>
 References: <20261206132916.45047-1-18shshin@gmail.com>
@@ -98,59 +98,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RFC 8881 section 8.2.2 requires NFS4ERR_OLD_STATEID when a stateid
-carries a seqid older than the current one, which happens when a client
-closes a file without knowing that a parallel OPEN upgraded it. A server
-that accepts the old seqid destroys the open the client was just given.
-
-NFSv4.0 has this test (CLOSE5); add it for NFSv4.1.
+RFC 8881 section 8.2.2 requires NFS4ERR_OLD_STATEID when the stateid
+presented carries a seqid older than the current one. NFSv4.0 has this
+test (OPDG7); add it for NFSv4.1.
 
 Signed-off-by: Seunghun Shin <18shshin@gmail.com>
 ---
- nfs4.1/server41tests/st_open.py | 37 +++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ nfs4.1/server41tests/st_open.py | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/nfs4.1/server41tests/st_open.py b/nfs4.1/server41tests/st_open.py
-index 28540b5..92c06ba 100644
+index 92c06ba..a42b10d 100644
 --- a/nfs4.1/server41tests/st_open.py
 +++ b/nfs4.1/server41tests/st_open.py
-@@ -195,3 +195,40 @@ def testCloseWithZeroSeqid(t, env):
-     stateid.seqid = 0
+@@ -232,3 +232,21 @@ def testCloseWithOldStateid(t, env):
      res = close_file(sess1, fh, stateid=stateid)
      check(res)
-+
-+def _open_upgrade(sess, name):
-+    """OPEN a file for WRITE, then upgrade it with a second OPEN for READ
-+
-+    Return the file handle, and the stateids of the first and second OPEN.
-+    """
-+    owner = b"owner_%s" % name
-+    path = sess.c.homedir + [name]
-+    res = create_file(sess, owner, path, access=OPEN4_SHARE_ACCESS_WRITE)
-+    check(res)
-+    expect(res, seqid=1)
-+    old = res.resarray[-2].stateid
-+    res = open_file(sess, owner, path, access=OPEN4_SHARE_ACCESS_READ)
-+    check(res)
-+    expect(res, seqid=2)
-+    fh = res.resarray[-1].object
-+    return fh, old, res.resarray[-2].stateid
-+
-+def testCloseWithOldStateid(t, env):
-+    """CLOSE with the stateid of an OPEN that was since upgraded
-+    should return NFS4ERR_OLD_STATEID, and leave the open alive
-+
-+    A client can send such a CLOSE when it closes a file without knowing
-+    that a parallel OPEN upgraded it (RFC 8881 section 8.2.2).
+ 
++def testOpenDowngradeWithOldStateid(t, env):
++    """OPEN_DOWNGRADE with the stateid of an OPEN that was since upgraded
++    should return NFS4ERR_OLD_STATEID
 +
 +    FLAGS: open oldid all
-+    CODE: OPEN32
++    CODE: OPEN33
 +    """
 +    sess1 = env.c1.new_client_session(env.testname(t))
 +    fh, old, stateid = _open_upgrade(sess1, env.testname(t))
 +
-+    res = close_file(sess1, fh, stateid=old)
-+    check(res, NFS4ERR_OLD_STATEID, "CLOSE with old stateid")
++    ops = [op.putfh(fh), op.open_downgrade(old, 0, OPEN4_SHARE_ACCESS_READ,
++                                           OPEN4_SHARE_DENY_NONE)]
++    res = sess1.compound(ops)
++    check(res, NFS4ERR_OLD_STATEID, "OPEN_DOWNGRADE with old stateid")
 +    # The open must have survived
 +    res = close_file(sess1, fh, stateid=stateid)
 +    check(res)
