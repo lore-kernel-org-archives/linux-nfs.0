@@ -1,73 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665914;
-	b=nb2smZvYUEVEHf/qxWrQyS6jTt/0A4+OsaUb2LY1gprJrongGEFlCL1KOwDUD00Rd2kj
-	 4wV7o3d5VbS0wn/7aSrSfncOtcK6P+mBdynVIRvEbEurk1DDTigJkmwUq61NMUUqnjyce
-	 +8WWZNVMCsTKz39q3XwGHP4kuXeM9B1LFyeKOyAMMa6lpo+k8dVsRSBy/c1HTqIjBdWMw
-	 PQdUGqWOZYz36ukQHGtHOtiOJRaDYQZP29z0+ZFHBU5GIEuagwlb+Ia/Pe0CY/zd6Aw37
-	 m7prELjCQbLQsBa4RhgArHLkxtScb58oNrgfhbZfhS2I2cRUIu6D+lLSK1mJt7qUKUg==
+	t=1796665948;
+	b=wSPe2XbJ8b70zCrbqxQPIEUG8qSt2Qw6r6jLQS+S15R37QrOZwfmOKFRYsHluuHoU+JE
+	 oHMfNNH9YqjmZDY5ODzzTVkwqJKIeCvsCDawlHwne4fX4YhejkI6xAAuMKKdq7qvDerEs
+	 7hRay9O0UAX4L819ybBqk2AZntfk/y6EF5vhj0RHvKQdgQK41vSiWjdXnQ/QT8ZtydypN
+	 4VtmnVILvg1xOrJ1Be1dIPHeMV5yWNK0GPTXULKLjeKLM8Ef9Mp1gI/XuRAMjfmusuVIM
+	 jVXD0aVj+t3jlNGuJmPxnfrtOOjmNa3oDsVDgP1q72+YTMBzU6EGozYC68i3ateGRvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665914;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zhri7VsWftAPFRMWHzoR8G03ieicvTD60FBrimRoa0M=;
-	b=vqev72on2Vf3y4ihXbT/PZREceeb8PNt08aLWDMiY/ZgzYn06LTt1jFwbJ+oMtWEcsxc
-	 m9KmK7Km4Q5YCX77Bz2I1VvFXCHOKHu4M0f7FrxqYNMmy1mL+YJ59e4wb1JxeAj6pakoZ
-	 RgrYYr/cZRdfmyjgMpgkLAhZto9c5SpQfXkxGxEe1OAB9a4b8xLruQ1Tj6uWIVtsg01EE
-	 6s1DxI9U1PqBYswTebarYh/dTYfjY9p3kdMxGtzXE4mJMlIqruuvO+YmrV4QpV6k5ZyU6
-	 z7NnhtivB7y4MqU5rPvAFtE+rQdnEKYNNZ+7K/pFvnTZy+4IM8T6fd/ZN+cE0pbhQbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665948;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Htz9aYVvrhxc7n6PXnSrVEX7RNsg5q73odmqi+YVReY=;
+	b=QxKdMLrPAEKdZR3TkPM4axqZqxHOuSXISzSvnIJYADYL92YquJKXXb4tLTw192DF3dgw
+	 AjilxGXTqeLVnD8oyi+p4A80o0OC+OLrz4EEVg9ZIr1KSJKh0igXJeLrl1Zfk3BtuFkex
+	 lpP2lTrnxX0Mezzeczu6M1cObrxP/YiSFgkNL1o6H3cy5YX50eSdcmqMkEF2epO+wJOIz
+	 7Cqm2bQsivyq7HHFW0kfi5QkAJP8HMyorHmA54Z+Qem6WJR7osvuj1nT1/jucbmsDd0J8
+	 k6mdZlgjIpND2VW5XQ/naOy3yftuHTXvR7dvxa4Lp2O4UNeXQUe+HRt7DvSInLkXJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKdbrFU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PG86XriL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4BE606A33E
-	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 17:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BFF606A31D
+	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 17:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BFF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKdbrFU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3BA1F00A12;
-	Mon,  7 Dec 2026 17:51:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665914;
-	bh=zhri7VsWftAPFRMWHzoR8G03ieicvTD60FBrimRoa0M=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=mVKdbrFUEuR86wKV5jF3zQ0EYDN1Y9+c9lhGwgqugFb5nRx3N8BV+JQ5M2GBwpKky
-	 5G3m5rkuLbXHo6hnE5OzloMZhFWJwRDzUrukSUGDeiLbphWBBzwhX4vjrCIkalWUBP
-	 19d9dwCyrc57++ApsLa9FvUcbunowpi/vEU8AyTtOTto2yIu3o0obfs0g7p+j86LGk
-	 fTObHkWc1jdpbEInxEb5uopzXWIX6vgdQgwe2iriPndeQK4A5GzG98PMHHauOICzWA
-	 2k+UzuPMXbVVsXufnpGh84w7y4usSYeH6aSl8lO04fTa4chzog8gb1H56zVvfS8gFU
-	 w8Qwz9CzGCwZg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 9B9AFF40066;
-	Mon,  7 Dec 2026 12:51:53 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 07 Dec 2026 12:51:53 -0500
-X-ME-Sender: <xms:OfIWa7KYLlJDNGUqkHDk5izHXBvZgfg4wf57mf7NjHDtNF5Wj51Owg>
-    <xme:OfIWa5_DrdZ14YwCyE25M5xDmvmB9Vl3qMZmuJyi8kv59iSFXYL2Y2KBuLOZxMGBX
-    xzusk7p6Ubrd1y0ZRX4cdHLXRrYDkBpb-MMjWU0V5VVKBM4FRS20GZS>
-X-ME-Proxy-Cause: dmFkZTGopPh2nyPfVz/llYPM3MmrHcJ676e8ciCTzDHEQo22UkCauBgTm5tJf4+TRbFbSe
-    b6WfsPQGmFhgKh7wjWP7aczvYyrrGiP2e6TGdTB9BOcxl1OHcautm42hIPtNZpU7z2NcVv
-    jvpSOmxWZoBomS4BtLcd73WHBoC0TpdTtDcJ2q/PZ2N2SA3vYqrStJkABfHaMPSmmpPIMk
-    ov7vRlfFKchIG+r9J6b429yGpgwWAKFNqw5yjd5MOTD9uLFAi69oLDdhxgNC18/0VrchBT
-    5QcE0eC2Q/ATeeffM/00NKsHyAHOfe0gid6+pscjhzfonoQ1VoN6rPYu1UrkGbXi2HUpTN
-    oFrZjG5E5p1UcM/5UDG5gBCT50vV8MNqHRxEorIY2lBHXYmr2j53zVChbZpbDw1ssJj13Z
-    NbiUMcD2Xxn4i/spKLhAWXeJZ4PTpKg79dbRevAJ2pl/jQU5pBYDhqRy+ynZugyomwVc8f
-    ZJfEzxw3hgqOExFbZjPVHaMvhNr8Bud2rch2i1J5lr/2iYz6JI0K4lb+6VnWHFJKPY7Q2V
-    Ct50TRS2UAVZTDP/ByMLF1xO6qi16SfeNCiz8o7o0A0RmtbStIyB45SqTmTAthIqu/hC+a
-    Traqx1bzJyKpnbpFSWIOaYKs7wdQ49d+MSjQ513GAsfUVTlctAMujjo2xYHw
-X-ME-Proxy: <xmx:OfIWa2q-0RNfFfoEH9lwTASjNdd-4Xn0PVSWUQWMlP1ZYMr8NsXuag>
-    <xmx:OfIWa3tQjoeYK5gVzpMOM21nZK5tY2XxFxqFpyKF-DxVtspskH0zkg>
-    <xmx:OfIWa12eaMsFH4t1UfZBxG4idjwv1Qk9YDbLwJEAohkq4NQQksOCwg>
-    <xmx:OfIWayFzkRZrgWFoHIhI7_CYhHWsPQoIuVBPNi4zrsqiCi_W9g2ywA>
-    <xmx:OfIWawsUip23OJRgDBabD5Pouxz7IHod9jlmiJECXdzZlkAYUD0c58XB>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 76F5A780070; Mon,  7 Dec 2026 12:51:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PG86XriL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796665947;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Htz9aYVvrhxc7n6PXnSrVEX7RNsg5q73odmqi+YVReY=;
+	b=PG86XriLPizWIS8bOqJFrqG4axt/2Spix4pXbgNG/Vv2GwVCwWJfMaZAHfJN8QijvVIOZM
+	iVOuS6JuCJOmgNGkSIu2qTACxLyY1qQHRlstO+7vi3lLBYwzGLTkXV3htKrc4rkVrSNP3h
+	u0R6LkzKJTYFsJRE9MFpRvcZRPMv+Ys=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-675-lAFvtCMMNHChEs8vCy3qag-1; Mon,
+ 7 Dec 2026 17:52:22 +0000
+X-MC-Unique: lAFvtCMMNHChEs8vCy3qag-1
+X-Mimecast-MFC-AGG-ID: lAFvtCMMNHChEs8vCy3qag_1796665941
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BC3931955BCB;
+	Mon,  7 Dec 2026 17:52:20 +0000 (UTC)
+Received: from smayhew-thinkpadp1gen4i.remote.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 845BE3000394;
+	Mon,  7 Dec 2026 17:52:19 +0000 (UTC)
+Received: from smayhew-thinkpadp1gen4i.redhat.corp (localhost [IPv6:::1])
+	by smayhew-thinkpadp1gen4i.remote.csb (Postfix) with ESMTP id 33BEF5DFBA72;
+	Mon, 07 Dec 2026 12:52:19 -0500 (EST)
+From: Scott Mayhew <smayhew@redhat.com>
+To: calum.mackay@cdmnet.org,
+	jlayton@kernel.org,
+	cel@kernel.org
+Cc: linux-nfs@vger.kernel.org
+Subject: [PATCH v3] pynfs: report xattrs as unsupported instead of failures if the server doesn't support them
+Date: Mon,  7 Dec 2026 12:52:19 -0500
+Message-ID: <20261207175219.642733-1-smayhew@redhat.com>
+In-Reply-To: <a4130167-7338-44a8-9680-a0c0e8965c3c@slotpi15m67>
+References: <a4130167-7338-44a8-9680-a0c0e8965c3c@slotpi15m67>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,79 +82,164 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AxZma4pDPl1g
-Date: Mon, 07 Dec 2026 12:51:33 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>,
- "Weston Andros Adamson" <dros@primarydata.com>,
- "Mike Snitzer" <snitzer@kernel.org>
-Message-Id: <fdb290ec-327a-4cf8-b91c-f2e8e9740602@app.fastmail.com>
-In-Reply-To: <20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org>
-References: <20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org>
-Subject: Re: [PATCH v2 0/3] LOCALIO: don't recall a localio client's own delegations
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
+Extended attributes are an optional feature, so a server not supporting
+them shouldn't be treated as a hard failure.
 
+Signed-off-by: Scott Mayhew <smayhew@redhat.com>
+---
+v3: read the value of xattr_support instead of just checking that it's
+advertised, and probe sess.c.homedir instead of the root filehandle
 
-On Mon, Dec 7, 2026, at 11:36 AM, Jeff Layton wrote:
-> This fixes a legit bug noticed by sashiko, and I also did some rework
-> to make the new cache use a hashtable instead of a simple list:
->
-> This patchset fixes an issue with localio: namely that localio opens
-> break the the client's own lease. Because that open is done from the
-> client's context, we can't rely on looking at whether it's an nfsd
-> thread.
->
-> Thus we need to do a bit of extra tracking in the server to keep track
-> of tasks in localio. The first patch adds this. The second and third
-> patches make the localio callers in the client pass in the right info to
-> vet the lease holder and breaker.
->
-> This is a combined client and server patchset, but most of the changes
-> are in nfsd, so this should probably go in via Chuck's tree.
->
-> Please consider for v7.6!
->
-> Signed-off-by: Jeff Layton <jlayton@kernel.org>
-> ---
-> Changes in v2:
-> - nfsd: track LOCALIO opens in a per-net hash keyed by task, with
->   per-bucket locks, instead of one list under a spinlock
-> - nfsd: give the hash its own cachelines at the end of struct nfsd_net
-> - nfsd: LOCALIO opens done by nfsd threads (re-exporting a local NFS
->   mount) override the request's client, even when no client ID is passed
-> - Link to v1: 
-> https://lore.kernel.org/r/20261204-localio-deleg-v1-0-9dcb7d24e425@kernel.org
->
-> ---
-> Jeff Layton (3):
->       NFSD: don't recall a LOCALIO client's own delegations
->       NFS: tell nfsd which client a LOCALIO open is for
->       pNFS/flexfiles: tell nfsd which client a LOCALIO data server open is for
->
->  fs/nfs/flexfilelayout/flexfilelayout.c |  10 ++-
->  fs/nfs/internal.h                      |   7 +-
->  fs/nfs/localio.c                       |  39 ++++++++--
->  fs/nfs/pagelist.c                      |   2 +-
->  fs/nfs/write.c                         |   3 +-
->  fs/nfs_common/nfslocalio.c             |  13 +++-
->  fs/nfsd/localio.c                      |  12 ++-
->  fs/nfsd/netns.h                        |  14 ++++
->  fs/nfsd/nfs4state.c                    | 137 ++++++++++++++++++++++++++++++++-
->  fs/nfsd/nfsctl.c                       |   2 +
->  fs/nfsd/nfsd.h                         |   4 +
->  fs/nfsd/state.h                        |  26 +++++++
->  include/linux/nfslocalio.h             |   5 +-
->  13 files changed, 254 insertions(+), 20 deletions(-)
+v2: add a helper to check for xattr support and call that in the
+beginning of each test instead of checking for NFS4ERR_NOTSUPP after
+each compound
 
-I need an Acked-by from the NFS client maintainers if I am to take
-this series through the NFSD tree. Thanks!
+ nfs4.1/server41tests/st_xattr.py | 43 ++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
 
-
+diff --git a/nfs4.1/server41tests/st_xattr.py b/nfs4.1/server41tests/st_xattr.py
+index f67df95..98cec8d 100644
+--- a/nfs4.1/server41tests/st_xattr.py
++++ b/nfs4.1/server41tests/st_xattr.py
+@@ -1,7 +1,7 @@
+ from .st_create_session import create_session
+ from xdrdef.nfs4_const import *
+ 
+-from .environment import check, fail, create_file, open_file, close_file
++from .environment import check, fail, use_obj, create_file, open_file, close_file
+ from .environment import open_create_file_op, do_getattrdict
+ from xdrdef.nfs4_type import open_owner4, openflag4, createhow4, open_claim4
+ from xdrdef.nfs4_type import creatverfattr, fattr4, stateid4, locker4, lock_owner4
+@@ -12,15 +12,9 @@ import threading
+ 
+ current_stateid = stateid4(1, b'\0' * 12)
+ 
+-def testGetXattrAttribute(t, env):
+-    """Server with xattr support MUST support.
+-
+-    FLAGS: xattr all
+-    CODE: XATT1
+-    VERS: 2-
+-    """
+-    sess = env.c1.new_client_session(env.testname(t))
+-    res = sess.compound([op.putrootfh(), op.getattr(1 << FATTR4_SUPPORTED_ATTRS|1 <<FATTR4_XATTR_SUPPORT)])
++def _probeXattrSupport(t, sess):
++    res = sess.compound(use_obj(sess.c.homedir) +
++                        [op.getattr(1 << FATTR4_SUPPORTED_ATTRS|1 <<FATTR4_XATTR_SUPPORT)])
+     check(res)
+ 
+     if FATTR4_SUPPORTED_ATTRS not in res.resarray[-1].obj_attributes:
+@@ -28,11 +22,24 @@ def testGetXattrAttribute(t, env):
+ 
+     bitmask = res.resarray[-1].obj_attributes[FATTR4_SUPPORTED_ATTRS]
+     if bitmask & (1 << FATTR4_XATTR_SUPPORT) == 0:
+-        fail("xattr_support is not included in the set of supported attributes")
++        t.fail_support("xattr_support is not included in the set of supported attributes")
++
++    attrs = res.resarray[-1].obj_attributes
++    if FATTR4_XATTR_SUPPORT not in attrs:
++        fail("Server didn't return the xattr_support attribute")
+ 
+-    if FATTR4_XATTR_SUPPORT not in res.resarray[-1].obj_attributes:
+-        fail("Server doesn't support extended attributes")
++    if not attrs[FATTR4_XATTR_SUPPORT]:
++        t.fail_support("xattr_support is false for the test directory")
+ 
++def testGetXattrAttribute(t, env):
++    """Server with xattr support MUST support.
++
++    FLAGS: xattr all
++    CODE: XATT1
++    VERS: 2-
++    """
++    sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+ 
+ def testGetMissingAttr(t, env):
+     """Server MUST return NFS4ERR_NOXATTR if value is missing.
+@@ -42,6 +49,7 @@ def testGetMissingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -58,6 +66,7 @@ def testCreateNewAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -81,6 +90,7 @@ def testCreateNewIfMissingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -104,6 +114,7 @@ def testUpdateOfMissingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -122,6 +133,7 @@ def testExclusiveCreateAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -143,6 +155,7 @@ def testUpdateExistingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -170,6 +183,7 @@ def testRemoveNonExistingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -188,6 +202,7 @@ def testRemoveExistingAttr(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -209,6 +224,7 @@ def testListNoAttrs(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
+@@ -232,6 +248,7 @@ def testListAttrs(t, env):
+     VERS: 2-
+     """
+     sess = env.c1.new_client_session(env.testname(t))
++    _probeXattrSupport(t, sess)
+     open_op = open_create_file_op(sess, env.testname(t), open_create=OPEN4_CREATE)
+     res = sess.compound(open_op + [op.close(0, current_stateid)])
+     check(res, NFS4_OK)
 -- 
-Chuck Lever
+2.56.1
+
