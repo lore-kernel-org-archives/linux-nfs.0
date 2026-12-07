@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646583;
-	b=zrPsuVyvDGA0NFOQFFydGfw9ObzuOU2hSgAGggd1Gh647v+zcsx3PtlxaEjlaBfbGoSL
-	 /QUEuV3sMcmNjhbQ9kOJjFnlRgM0HuEZ/WrRSijJYl/0GIi8Eoc2mTOGFB9aqcVremb+a
-	 892y5cR5FMG4YYluFPVjJCMwe7rQfREZoO1r4LCZp4wR6aHt/lUP6/WsFPMkNnQuKkNaf
-	 DFHHxP0Ym6H2Z6TklbajcnMI5lGoYsq7WXcaiHlESNsgQ0shyY6q0oeVPeiXnVEWAQpSw
-	 MMUXYSm3kT4N7hPeOrU8N6QgfDBXRrqtJKoXN3Ojgwra9y9mQzG/H3iTUjcohVdFV6w==
+	t=1796646584;
+	b=3KsWT9j27oZdJhMfFvNN6NRMfIaYjvbdf/b0FyhPp8Bz8diri9WAfSSw9pEhkXM4o7YT
+	 5zmLP3KvyTc9ixQ8ZtpVpo0Immr+Pb2zr7UCtVG5WE2kzgk7vu6W1XaZWQJYJ1z6S/xlB
+	 75xr3SiDr3bZHeFalzsZXw7zOrL+rkthVNJpj+s9fK6oCm69rweQ1uo9tD5SZKk3Uqp83
+	 yUJvl629DDbjO96pbFjWJ2h1xf+cE1uLzBGVcd51zWUq6jcf3iUEh0z4eT08uZQy/1Hft
+	 FgO4WMOJZ1jc7EjY5QRlkpGjcwSuXEhGfH6P5eHvKb6dRQ0zwdVVlcZDBi38Xi12JPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646584;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JYnkkqA25epS6JsPG/mZTytVYAZYqOJMzu/SzIcaoiE=;
-	b=NH518r4CE+A1IirteuY8TlARYLpKeK26oOEWofmtNFjuM0PgLPS45qgecPv+OCQIDaoh
-	 WaMhjWvNSvhJDEZWEFvZSP9E0jXJDzof2nk/qnCJXpIUL5PmrqVkGy9KIRKA/Vorufr7w
-	 pXYLao2rEJ716Hk0n20uffnzVFKVtjX5n5b5FnIhBW3ccGusCN4bKmogGdtg7VOaPHlOG
-	 RT6x3BVhT4XdhwDgTWWUjGfOgIr+KZiXSvlysqfONqmiJLZkMA5l+VMC5LOTMTbZBwn2Q
-	 nGXwQkqyadf5/AHhIJA3xJfS6zaiFU1m4hy/yVLpDH0riF8PYSfRAYBpbLP6QSg32Rg==
+	bh=4iSlu8vOnFPibso2LQujZ4qlLm5C/0tUVsPt/XvuZWg=;
+	b=rhUbF04mmB7aNYubj4gBeeq9IJgIcoj7435J4MwxlW8hY9X/nVkuPDC029MQDmiZ6jsU
+	 a+Kkvgb6CyG/KABBBRdPCL7L5dty8p+AuRf61dw9+eQAB6csXUKkd7vqdwC5rAKVFoe54
+	 zVNKe24p29aC9PligrvAB6WrhMRixCKEIjhvfv1+p7xDdF3uuhvNtS2A8yakYeuK5YJp3
+	 3L5GuMi2YN0tblsMjVsuISj9R4CuQ9JT/FCzHgPz9NjBqv4ThDSdLrF3jVC4B1ic5uw5O
+	 WKmxFOdZcYRcqSjDrh0ycSOIPz83E+Th2c/l25tPZ2jR03frC69QND1oI6OPssJs4xA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHxco0l8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjR7pKR6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D6D606A333
-	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 12:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1FE606A31F
+	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 12:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHxco0l8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjR7pKR6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646583;
-	b=U7zG6FJPqqU6A41qaKT6sGKDJv8jEgqL04hdNDxKJS7iF6ZjBhvmXz25SakpoJvluu9N
-	 kz5FahJy/GhgB+kRVL+qhVQib0S3LR2+zri2/+CXekk1T2/swB6DfXneMukQKH4l9Lc7N
-	 xhnRYOOBDjf2vw+qn+yTauutST3ocONmHCTZD30iytUcX/db6RpP69zbWY0PmDCVltuAx
-	 0uQlGWDHYd33NDfw/V166OWfNZ9Vvu74d0ss6GKuyx7OF1pcU9nSbWhzqw0vdl5x8EcRe
-	 ZXJr7Y/GoOHO990C/X0VxqJZkX6arkFpuYLdCEjrDLRyE0YiEBJjwjfaI3aUePPKDWw==
+	t=1796646584;
+	b=KSazndicrGmEJ4aPK9SPZVPCo33vrZ5H4VRew+KKn5hjJhWk7oXnnTsvKdcxji9NBcIf
+	 12cwDzuxbUH418WShEnYzgiwmIRQae68dZc81JEPFVavRwp2HUsqcl1Y5fEmr4lAlcTtE
+	 me8DK+nEot8A44Ju5DfAJPF0aozPBgVHbg9cEmYqcxC3IUBOZX2LMdfyG/4oZKn/qgtqm
+	 AkMOsS9MPGIgAO8637xrA5N6db+bVoK6Hy90U7c+7wov4CeurgzqGFI0o/f29arBCvOn+
+	 0TWyDtJWoeRdyn2f3YayJXmmHn8Qrb2yQSMhUxGUYD7TUAzj0aRjAqTfdBfDS+HPysQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646583;
+	c=relaxed/relaxed; t=1796646584;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JYnkkqA25epS6JsPG/mZTytVYAZYqOJMzu/SzIcaoiE=;
-	b=cBHEHuArEvB//jpH1ZZb26OeTDVNMOfrJiRhE1jTVBRDxqfmJbNSnq+Pa1euoIE/jzG2
-	 9L4qRn+esWrkng7TMwXRnLJTjt5eOq/ieUf+FvxubIstxiLI+Ii+tybW1D9qD2Whj69YB
-	 zXtHqcuI8HiW/h6/rsxQkd5s5+MMadFFwVcREIt/hc/0IJHzQ+SOv/CQ/fWOgPO8Lz5/0
-	 at9hsVlr7otcl1rrOZFh1CpLrUzhaNyBOOVCrYFBFgUURBuzeyOzBh/NOtCuNXYOKbxgS
-	 egwZXZMt7jCJ1dqVmz/QRhBu5DkTmXvtWIkkVMQTPQ7p0cZMT0kpHstakTpGy3pGSGw==
+	bh=4iSlu8vOnFPibso2LQujZ4qlLm5C/0tUVsPt/XvuZWg=;
+	b=f4x8TCxk+mrTd7StGcGDZgR0kKS9XZarFddToirPnUYX0E58TJ+8LzQDDPGG0VZT+h9J
+	 iXKIIpzojT7XKlNp+3CiSe5xW4GnyOCO+VKU1WiUOhe8HyKjrZmO1zBtvoNLGgphDjcAt
+	 oeBrvyioOoNHaVmM5iZ7k5KuQ5qjJmygI3FniypmUAD8oKp1IApj2ejvSe3i0PbXoXlM9
+	 rKrrrFqWj3aSCG5MIzw7Y16R4XxC+eSTRfSP55a/cdMn/A0TPUxpN5FiYyD2hBcBul2G+
+	 RUx15YBTvHzQ/vPKWrtIhYh0w0udTGf1cJILQxsOsQ5tao+BuK1DhurLk/52+Z94QGA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C73A1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id E86B71F00A12;
 	Mon,  7 Dec 2026 12:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646583;
-	bh=JYnkkqA25epS6JsPG/mZTytVYAZYqOJMzu/SzIcaoiE=;
+	s=k20260515; t=1796646584;
+	bh=4iSlu8vOnFPibso2LQujZ4qlLm5C/0tUVsPt/XvuZWg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NHxco0l8FOysSVBbTT62OqlnI69O+JHAIoXLrwGrjjylVSvTdNR/uMY6u8UcN6+WZ
-	 cZoqgA8OPKiPpuehfJ9Yo61gDsgfYnQXqC6+7Khg7HspBD3mWRZe9jTK02LO3F9cvz
-	 SfSNT4ogo7OcOo7LtfSMJeOVechsGP2zDe+t7NE7oLD9asI57kUlrh0jaoxHR1vUjA
-	 dVqQ3UnAdecXwRUdzzlyQFsxSN97AvTgYIO3cbN3QbxOmEARDM6tgnNz4yEOMonkqj
-	 XbGiOuyqcv+s/zfA4VjCcSn2IWSvPRWp8PHYjg9qfPYEH7hiV2qmuuBkGVyZuU7W6A
-	 GrjXCnQEfcNQw==
+	b=UjR7pKR6y7uzjs52Mwec/+W+8DYzG6z60iuHrOGKRyZrsFaLp8W4SzUXeeABvIfx2
+	 ZFhDm+/0mdHpZ5bRaiZEBQOp5pq+HlQgDewrHm6QWl9rrTQE/PQn9s7nOItic9QmcG
+	 u51CStmqKXSzrhr77U8N4YEIdrWRP4VF9zX5NPxTHBWD3ZarKgsgetxaTGHOBLGmFK
+	 oiWTOI5+ba5c7BA/kJ2OF6ewd4R/6ab2ObRzFXRoLFwXK13/ohQvMYFIyn9QhC68X3
+	 0RMOhXMHjbAEVNkoZ82T4Ylg/jw7K6Ki90Zd6+UvAYIxOi4s3HkNB80ftGlZywhTMs
+	 7TeX0xr+H9K0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2FEB050CAF;
+	by lkml.kernel.org (Postfix) with ESMTP id 7F73E50CB7;
 	Mon,  7 Dec 2026 12:29:42 +0000 (UTC)
 From: Christoph Engelbert via B4 Relay <devnull+me.noctarius.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:29:27 +0100
-Subject: [PATCH v2 2/4] NFSv4.1: retry a LAYOUTCOMMIT refused with
- NFS4ERR_GRACE
+Date: Mon, 07 Dec 2026 13:29:29 +0100
+Subject: [PATCH v2 4/4] pNFS: reclaim uncommitted layout writes after a
+ server restart
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-pnfs-layoutcommit-reclaim-nfs-testing-v2-2-431666b0df15@noctarius.com>
+Message-Id: <20261207-pnfs-layoutcommit-reclaim-nfs-testing-v2-4-431666b0df15@noctarius.com>
 References: <20261207-pnfs-layoutcommit-reclaim-nfs-testing-v2-0-431666b0df15@noctarius.com>
 In-Reply-To: <20261207-pnfs-layoutcommit-reclaim-nfs-testing-v2-0-431666b0df15@noctarius.com>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -98,21 +98,21 @@ Cc: linux-nfs@vger.kernel.org,
  Trond Myklebust <Trond.Myklebust@netapp.com>, 
  Benny Halevy <bhalevy@panasas.com>, Mingyang Guo <guomingyang@nrchpc.ac.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1578; i=me@noctarius.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10186; i=me@noctarius.com;
  h=from:subject:message-id;
- bh=UqM71l9okTxeC7VzAW2Je5SodH42pA8OE7Mu/o+jqEk=;
- b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrFqawDofSe0vjSMmPi4/TnmQSNJjHDteFP3Glg
- Xt88xYhqXKJAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaxamsBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgzkuNw//egdejZMcLJngNwwSIL+KpwXOeHvWxHe
- BfkNxPW1dUhGvPzuJ8joyifu2qXyEhM/G6HjWqxjWaMSMsZVckXWB3Dq8mAdyY5ESlOkeG5radb
- zpSjeCVxZN0aH/2QaPzY19UE9j99rVVudxXRu9t0e865XA01HgBbjsJlquESenxFOWcLBWpcze/
- 0PhBkmwXMu5ziVmRsjR5pM339+JnSwvWp9qan72e+YL1mU+S9bm8gy8+IyqfcUhD5S1ainQiLCO
- KtMdWXttSZOpTB4qEacv8a92EdmRkapZVWyGztESzjsNB3xgLZlvy5QSORBOUNuCQ/jFhCmZX2g
- zp8IryCZAelSHD/Dp2A8/hLIV4qjjQPBeVS/AA4xWVxbBHfCTI+W9qoRaYCAApU7hcy8N/36+p0
- TTpHi+lRZ+9m5kLmayuaKOxIbBXveandhARBnLPOUxmpFQocObtJGxGuxTltv8xJCcjYofWUH22
- UUfOaSNICDuGp7WUNc6NGwHZ6aJQpzPisjEW+VPxvQGQwtY1Jw2bv3iFf5R+uwfFRH6+EQgjtul
- yDfJq7uX9dpFIACbo26xlaunRlr17Oh7NROi9bR7pnBG9V8nKY8JTNdgU8vycY0QxKILhWzpZ3B
- 8KISnMefNVglM9MdRV1D3vdi6RdZalzORGU1lHH7GvxaYrH8AYWY=
+ bh=hy6n2GXAVM8jNQpF+B78NAjGalEsp835VZH8RYw08lk=;
+ b=owEBiQJ2/ZANAwAIAVhbnBNI3YM5AcsmYgBrFqayn0JMUz3pGlND1vRt11b/dZlzr8+6f0E37
+ pXgLRNHTg2JAk8EAAEIADkWIQS7rwhH2diBc7a5gYtYW5wTSN2DOQUCaxamshsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQWFucE0jdgzlOHg/+MzMm43qQJCQ4RPvyVpVghXpnLvfAGtq
+ t1GGpuew6a2VpSrVqGhtNwJazJs58CnP6zke/IvvGUil6A8+J4aVlDDSyNWoIrZFqZrnVYGaAU6
+ 8pLP2z4XyB/udEaKwCXXRLBYsWzd3G1bs8l/mCS/sHLnGV6t0cyAp2ZbcSLDA69ZEeq/iuy2FZj
+ lL5bVGe4vcaK9QRg5fQPZ63WcIPuj8sh4suukrP2g2hJsJz/tz/5YVRsIrxzH9ZBQPl4vWZ/IH4
+ qmrPDsAhUjT14lFmrBcMIJXy4rK0B/LCQLqQd16ZbJ3MkIoPgMbJ0CgS1SY3ZKwnP9mAQj05EW+
+ XpEFfk1pb0qnCuyWYQKTJien6ABi+t/I+ly3CtruFbY7tR1wSRPQ098eu4yzUVadIzYL5N5JFlj
+ wc+RSdbDD/a+pT0qm6VJbVQlOhu11OmPFVKRGft4MhjdNWiAKmTp0euwfo6Mb+B9Jxi9XwN/Bly
+ XukPs/Kp8YOroiBqZw4dl1EwhUH6q0O2KzrLR6D81USlNYMFpfVwuLnI59ZgdC8aYeJ4YzvOsJB
+ AKaxUoQ4/ahQX1NSCFxOAGtMYoUNPvG6Hh9duNeZgk8afG9JLnn1GqQm0aKLZOJIbTREpDHqgMp
+ UrxeRUHi8Sz3kJfiXKOSz7JAlvkTfg4h/WEseY0E38I1Td31JJso=
 X-Developer-Key: i=me@noctarius.com; a=openpgp;
  fpr=BBAF0847D9D88173B6B9818B585B9C1348DD8339
 X-Endpoint-Received: by B4 Relay for me@noctarius.com/default with
@@ -123,39 +123,280 @@ Content-Transfer-Encoding: 7bit
 
 From: Christoph Engelbert <me@noctarius.com>
 
-A server in its grace period refuses a LAYOUTCOMMIT that does not set
-loca_reclaim with NFS4ERR_GRACE. nfs4_layoutcommit_done() ignores that
-error, so the commit is never sent again. Commit f770d34f7112
-("pnfs/blocklayout: report data lost to a failed LAYOUTCOMMIT") made the
-block layout put the extents back and record -EIO, so fsync() and
-close() now fail for data that a commit after the grace period would
-have recorded. Before that commit, they returned 0 while the server
-still had the blocks as unwritten.
+A client that wrote to the storage devices through a layout, and had not
+committed the layout when the metadata server restarted, has data on the
+devices that the server does not know about. On a block or SCSI layout
+it sits in blocks the server allocated as unwritten, which every other
+client reads as zeros. The writer finds out only if a LAYOUTCOMMIT it
+sends after the restart fails. RFC 8881, section 12.7.4 gives a
+LAYOUTCOMMIT with loca_reclaim set, sent during the server's grace
+period, as the only way to recover it.
 
-NFS4ERR_GRACE asks the client to try again later, so take the generic
-error path, which delays and retries the commit as it does for
-NFS4ERR_DELAY. A commit of a layout granted before the restart is sent
-as a reclaim by the state manager before the grace period ends.
+The client never sends one. On a restart, pnfs_layout_handle_reboot()
+returns and invalidates the layouts, and the layout driver's record of
+what was written under them goes with them.
 
-Fixes: e59d27e05a64 ("NFSv4.1: Fix layoutcommit error handling")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Send a reclaiming LAYOUTCOMMIT from pnfs_layout_handle_reboot(), which
+runs in the state manager after the opens are reclaimed and before
+RECLAIM_COMPLETE, for every layout before it is returned or invalidated.
+The layout driver encodes it in prepare_layoutcommit with args->reclaim
+set, which the block and SCSI layouts, the only drivers that implement
+it, now honor. The reclaim does not take NFS_INO_LAYOUTCOMMITTING: a
+commit sent before the restart may still hold it, waiting for the
+recovery this runs in.
+
+A reclaim refused with NFS4ERR_DELAY is sent again after a delay. An
+error that leaves the server unasked keeps the layout, and the layouts
+after it, for the next pass of recovery; nfs41_sequence_done() has
+already scheduled the recovery of a broken session. A server that
+refuses the reclaim has lost the data, which is recorded as a writeback
+error on the mapping, so that the next fsync() or close() reports it
+instead of returning 0.
+
+The layouts are no longer committed with an ordinary LAYOUTCOMMIT
+before they are invalidated after a restart. That commit carries the
+stateid from before the restart and is sent once recovery ends; nfsd
+answers it with NFS4ERR_BADLAYOUT. The reclaim has committed the writes
+or recorded their loss by then.
+
+Fixes: 863a3c6c686d ("NFSv4.1: layoutcommit")
 Signed-off-by: Christoph Engelbert <me@noctarius.com>
 ---
- fs/nfs/nfs4proc.c | 1 -
- 1 file changed, 1 deletion(-)
+ fs/nfs/nfs4proc.c |   7 ++-
+ fs/nfs/pnfs.c     | 140 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ fs/nfs/pnfs.h     |   7 +++
+ 3 files changed, 148 insertions(+), 6 deletions(-)
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index bea74c922655..ea7bf329771e 100644
+index ea7bf329771e..f70a0ab5a9dc 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -10089,7 +10089,6 @@ nfs4_layoutcommit_done(struct rpc_task *task, void *calldata)
+@@ -10082,8 +10082,13 @@ nfs4_layoutcommit_done(struct rpc_task *task, void *calldata)
+ 	 * A reclaim is sent by the state manager during recovery, which
+ 	 * decides what its outcome means for the data it covers.
+ 	 */
+-	if (data->args.reclaim)
++	if (data->args.reclaim) {
++		if (task->tk_status == -NFS4ERR_DELAY) {
++			rpc_delay(task, NFS4_POLL_RETRY_MAX);
++			rpc_restart_call_prepare(task);
++		}
+ 		return;
++	}
+ 
+ 	switch (task->tk_status) { /* Just ignore these failures */
  	case -NFS4ERR_DELEG_REVOKED: /* layout was recalled */
- 	case -NFS4ERR_BADIOMODE:     /* no IOMODE_RW layout for range */
- 	case -NFS4ERR_BADLAYOUT:     /* no layout */
--	case -NFS4ERR_GRACE:	    /* loca_recalim always false */
- 		task->tk_status = 0;
- 		break;
- 	case -NFS4ERR_OLD_STATEID: {
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index d2ff78acbed9..d377b291cbed 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -919,6 +919,109 @@ pnfs_layout_bulk_destroy_byserver_locked(struct nfs_client *clp,
+ 	return 0;
+ }
+ 
++/*
++ * Errors after which a reclaiming LAYOUTCOMMIT is sent again on the next
++ * pass of recovery, rather than taken as the server's refusal.
++ */
++static bool pnfs_layoutcommit_reclaim_again(int status)
++{
++	switch (status) {
++	/* nfs41_sequence_done() has scheduled the session's recovery. */
++	case -NFS4ERR_BADSESSION:
++	case -NFS4ERR_DEADSESSION:
++	case -NFS4ERR_BADSLOT:
++	case -NFS4ERR_SEQ_MISORDERED:
++	case -NFS4ERR_CONN_NOT_BOUND_TO_SESSION:
++	case -ENOMEM:
++	case -EAGAIN:
++	case -ETIMEDOUT:
++		return true;
++	}
++	return false;
++}
++
++/*
++ * Send one reclaiming LAYOUTCOMMIT. Returns 1 when the layout driver could
++ * fit only part of the writes into it and another has to follow, 0 when
++ * none are left, and a negative error otherwise.
++ */
++static int pnfs_layoutcommit_reclaim_one(struct inode *inode)
++{
++	struct pnfs_layoutdriver_type *ld = NFS_SERVER(inode)->pnfs_curr_ld;
++	struct nfs4_layoutcommit_data *data;
++	struct pnfs_layout_hdr *lo;
++	int status, more = 0;
++
++	data = kzalloc_obj(*data, GFP_NOFS);
++	if (!data)
++		return -ENOMEM;
++
++	spin_lock(&inode->i_lock);
++	lo = NFS_I(inode)->layout;
++	if (!lo || !pnfs_layout_is_valid(lo)) {
++		spin_unlock(&inode->i_lock);
++		kfree(data);
++		return 0;
++	}
++	nfs4_stateid_copy(&data->args.stateid, &lo->plh_stateid);
++	data->cred = get_cred(lo->plh_lc_cred);
++	spin_unlock(&inode->i_lock);
++
++	INIT_LIST_HEAD(&data->lseg_list);
++	data->args.inode = inode;
++	data->args.reclaim = true;
++	data->args.bitmask = NFS_SERVER(inode)->cache_consistency_bitmask;
++	nfs_fattr_init(&data->fattr);
++	data->res.fattr = &data->fattr;
++	data->res.server = NFS_SERVER(inode);
++
++	status = ld->prepare_layoutcommit(&data->args);
++	if (status == -ENOSPC) {
++		more = 1;
++	} else if (status) {
++		put_cred(data->cred);
++		kfree(data);
++		return status == -ENODATA ? 0 : status;
++	}
++
++	status = nfs4_proc_layoutcommit(data, true);
++	return status ? status : more;
++}
++
++/*
++ * Commit the writes made under a layout granted before the server
++ * restarted. The data is on the storage devices, but only a LAYOUTCOMMIT
++ * with loca_reclaim set, sent during the server's grace period, makes the
++ * server record where (RFC 8881, section 12.7.4), and once the layout is
++ * destroyed the layout driver no longer knows either.
++ *
++ * Returns -EAGAIN when recovery should try again. A server that refuses
++ * the reclaim has lost the data, which is recorded as a writeback error on
++ * the mapping for fsync() and close() to report.
++ */
++static int pnfs_layoutcommit_reclaim(struct inode *inode)
++{
++	struct pnfs_layoutdriver_type *ld = NFS_SERVER(inode)->pnfs_curr_ld;
++	int status;
++
++	if (!ld || !ld->prepare_layoutcommit)
++		return 0;
++
++	do {
++		status = pnfs_layoutcommit_reclaim_one(inode);
++	} while (status == 1);
++
++	if (!status)
++		return 0;
++	if (pnfs_layoutcommit_reclaim_again(status))
++		return -EAGAIN;
++	mapping_set_error(inode->i_mapping, -EIO);
++	pr_warn_ratelimited("NFS: %s refused to reclaim writes to inode %llu after a restart: %d\n",
++			    NFS_SERVER(inode)->nfs_client->cl_hostname,
++			    inode->i_ino, status);
++	return 0;
++}
++
+ static int
+ pnfs_layout_free_bulk_destroy_list(struct list_head *layout_list,
+ 				   enum pnfs_layout_destroy_mode mode)
+@@ -926,6 +1029,7 @@ pnfs_layout_free_bulk_destroy_list(struct list_head *layout_list,
+ 	struct pnfs_layout_hdr *lo;
+ 	struct inode *inode;
+ 	LIST_HEAD(lseg_list);
++	bool again = false;
+ 	int ret = 0;
+ 
+ 	while (!list_empty(layout_list)) {
+@@ -935,8 +1039,29 @@ pnfs_layout_free_bulk_destroy_list(struct list_head *layout_list,
+ 			lo->plh_inode->i_ino);
+ 		inode = lo->plh_inode;
+ 
+-		pnfs_layoutcommit_inode(inode, false);
+-
++		if (mode != PNFS_LAYOUT_REBOOT) {
++			pnfs_layoutcommit_inode(inode, false);
++		} else if (again || pnfs_layoutcommit_reclaim(inode) == -EAGAIN) {
++			/*
++			 * Keep the layout for the next pass: once it is
++			 * invalid, its writes can no longer be reclaimed.
++			 * Once one reclaim has to wait for that pass, so
++			 * does the rest.
++			 */
++			spin_lock(&inode->i_lock);
++			list_del_init(&lo->plh_bulk_destroy);
++			spin_unlock(&inode->i_lock);
++			pnfs_put_layout_hdr(lo);
++			nfs_iput_and_deactive(inode);
++			again = true;
++			ret = -EAGAIN;
++			continue;
++		}
++		/*
++		 * After a restart, the reclaim has committed the writes or
++		 * recorded their loss. An ordinary LAYOUTCOMMIT, with the
++		 * stateid from before the restart, can do neither.
++		 */
+ 		spin_lock(&inode->i_lock);
+ 		list_del_init(&lo->plh_bulk_destroy);
+ 		if (mode == PNFS_LAYOUT_FILE_BULK_RETURN) {
+@@ -1054,6 +1179,10 @@ static int pnfs_layout_bulk_list_reboot(struct list_head *list)
+ 
+ 	list_for_each_entry(lo, list, plh_bulk_destroy) {
+ 		server = NFS_SERVER(lo->plh_inode);
++		/* Returning the layout ends the record of what it wrote. */
++		ret = pnfs_layoutcommit_reclaim(lo->plh_inode);
++		if (ret)
++			goto err;
+ 		ret = pnfs_layout_return_on_reboot(lo);
+ 		switch (ret) {
+ 		case 0:
+@@ -1081,8 +1210,7 @@ int pnfs_layout_handle_reboot(struct nfs_client *clp)
+ 	pnfs_layout_build_recover_list_byclient(clp, &list);
+ 	if (!list_empty(&list))
+ 		ret = pnfs_layout_bulk_list_reboot(&list);
+-	ret2 = pnfs_layout_do_destroy_byclid(clp, &list,
+-					     PNFS_LAYOUT_INVALIDATE);
++	ret2 = pnfs_layout_do_destroy_byclid(clp, &list, PNFS_LAYOUT_REBOOT);
+ 	if (!ret)
+ 		ret = ret2;
+ 	return (ret == 0) ?  0 : -EAGAIN;
+@@ -3741,7 +3869,9 @@ void pnfs_cleanup_layoutcommit(struct nfs4_layoutcommit_data *data)
+ 
+ 	if (nfss->pnfs_curr_ld->cleanup_layoutcommit)
+ 		nfss->pnfs_curr_ld->cleanup_layoutcommit(data);
+-	pnfs_list_write_lseg_done(data->args.inode, &data->lseg_list);
++	/* A reclaim takes neither segments nor NFS_INO_LAYOUTCOMMITTING. */
++	if (!data->args.reclaim)
++		pnfs_list_write_lseg_done(data->args.inode, &data->lseg_list);
+ }
+ 
+ /*
+diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
+index bbe56b682dc0..8330cabaecb0 100644
+--- a/fs/nfs/pnfs.h
++++ b/fs/nfs/pnfs.h
+@@ -127,6 +127,7 @@ enum pnfs_layout_destroy_mode {
+ 	PNFS_LAYOUT_INVALIDATE = 0,
+ 	PNFS_LAYOUT_BULK_RETURN,
+ 	PNFS_LAYOUT_FILE_BULK_RETURN,
++	PNFS_LAYOUT_REBOOT,
+ };
+ 
+ struct nfs4_deviceid_node;
+@@ -197,6 +198,12 @@ struct pnfs_layoutdriver_type {
+ 	int (*prepare_layoutreturn) (struct nfs4_layoutreturn_args *);
+ 
+ 	void (*cleanup_layoutcommit) (struct nfs4_layoutcommit_data *data);
++	/*
++	 * With args->reclaim set, for a LAYOUTCOMMIT with loca_reclaim set
++	 * after a server restart: encode every write made under the layout
++	 * that the server has not acknowledged, including those of a commit
++	 * still in flight, and return -ENODATA when there is none.
++	 */
+ 	int (*prepare_layoutcommit) (struct nfs4_layoutcommit_args *args);
+ 	int (*prepare_layoutstats) (struct nfs42_layoutstat_args *args);
+ 
 
 -- 
 Git-157)
