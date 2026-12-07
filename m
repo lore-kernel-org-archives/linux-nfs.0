@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661406;
-	b=SrqBcnrTpo/4dzknNkYlqWWTtf0gQ9Rn4pWVGJEx3YZMbHwutepFZ6j+9Yb3quH3+9SK
-	 UViroTzLiUy9SoZofs051MxzipmjQxydZM1nfCMwlQ1cT0XxxBE173BSKiMeuDDyilKkA
-	 R13rjG7gidWsvUK3fcaZsBidNgwe22jzAf02pfnwl+l5DqpPSJflFUvrbkFZPuqBGn2Lj
-	 tp0vMQgb00gy/zEmezJFp5QnWJ7kdcdObH1qnHLMhqd+tTes9fLbit1bK9M2DWY4GQGUY
-	 OsmQO8jOMHXm4Qz5NpUglK2wGhI5JLIaXKVK5/1IQA7I5d8E9YPOvss0CwcU3op98kw==
+	t=1796663246;
+	b=u4cuzmJ3Lu3QDpMq7azI+nhr8c+gCOlXL+VsWuQlP4jwQqf0BccsWyO9HOKObNnD0ynU
+	 +MwsACiYW84QWxEflacQZZaAgfhvuQlbEROEOO5L+1yW9ylmkep2O6MY3qeBJhg2GWKxo
+	 peSVcMg+eyM49GGES9tDlAmNxUmfW1rFW09UkEoY/lT5WhECT/2YNcl3cyBYU3plIr67C
+	 HEPCMpqa9ZYGVpqsZQNfB3rTVD5RZmfRwEvyBqQgEs7u8tHy95+eu15b2KetXzpOAgfTC
+	 zkbaWkGt8yHqjWQKSvEA3QdMdee9eYaPYD0Dvi/rkJrDOhDikCw9FMzOklTSasdDYEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661406;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LwTml2gEMCHLoKS4nCd1ii9+lqRxbMzwruCflzq+eKg=;
-	b=pWOS+dO/MDQe4zrrnsAyelyMfRWinmrmZY6417yPy5/h+G9tSFS6DLgJFDCZzJGoUg1O
-	 W1ezQMi+78XbuAatndwuBWvdz4peCuAg6DMfgEKRmFs+jBqrCqWxIl4lFK3o/42CeZ7fO
-	 /9piO2dz3WAjluoC6hEGdIIZOFOZPa5JHM3kiKZZW4GXFk/3ORXuEMRKgC+1ZU3ix9DkH
-	 /oQGaCY39Nz7VcFGzetjNe1AD/9wlJYXTEPPGmCSKRCUiu0DgKk6AurvZ2KBYJrYndUh2
-	 9c+cyplRIgp7M9uMbDFqJ1DYp+VY2VT9R7L5Mm6sCBvOH0WLeznMcYAr14kcXlUs6/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+	b=gTniWO4gxKSVvIf3glkorhuVdpUwOL6iIggybNXuqdPZMIYsBj+3EF3tHgzD0cwEhgsh
+	 jaF9Rl608426eYCvk74/Gwmr5D8Mz5WWF4ymC2106dbYEQDyCIF0Hdf79RqQTLYVOSNay
+	 gEZw+/3NszYjLF75mJHOE8yGTIHk8DSPMWazOrkqLa0qG8FqMUrwfjAyhDsQeWJc7Rb5D
+	 XsB1md4htvDE2kmQCm1gJhweJlPDgWWMCx8K5+kfw9wooRf4/njixoX+d68TsJVFPMgU7
+	 9JPTnEUyAQiIT80tcHlqFc2GuUUyuj5cPid8JNlxddttwkwYRYt/Il5kTVWk2Qo4dZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OR5KcwzM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Za+vXsmm;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F028E606A68B
-	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 16:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622AC606A31D
+	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 17:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OR5KcwzM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D713C1F00A10;
-	Mon,  7 Dec 2026 16:36:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661405;
-	bh=LwTml2gEMCHLoKS4nCd1ii9+lqRxbMzwruCflzq+eKg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=OR5KcwzMZWRWVN4E3dS7apD3D6UOI33Hyd7eONGTN99a//Jzytq2+WsWfrXnAFy1/
-	 5sA+6b9KBiI8BN8KFyLtA975Ny8JohKF21lzTerXVsBOyA4vPrhpnxsQh3B+nG3hKG
-	 Op4O6mZVr11ar6fSE7XntUvf6PpRyakxW59MuUGDIVPOcdwGG0kzWKB9z3R+ldoeli
-	 hIQUVWYAbN8EJM6lLb40SKk24IANwLjRGS2OGaQQdF/8/IwdFM6LsFg5OYwZ1FYo4g
-	 NZHXoekkQ03f4JBXZLRenavK1G35qgqxvuwjRgWWIimLKB9IHsFtTnQ8zdbq0hD6RZ
-	 EerZv4OHzYwhQ==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Mon, 07 Dec 2026 11:36:28 -0500
-Subject: [PATCH v2 3/3] pNFS/flexfiles: tell nfsd which client a LOCALIO
- data server open is for
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Za+vXsmm
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4196308c88.0
+        for <linux-nfs@vger.kernel.org>; Mon, 07 Dec 2026 09:07:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796663244; x=1797268044; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+        b=Za+vXsmmv77rxyYBXPtA2hcfeM6DDdsrbasHJZNBaOl4BOLUtKqzbCs8Mu/g76zoYz
+         DZMXck2hOj8XC6kxroAREwgg+KmymnQLMRKkDaTHFl1mqF6eYcjjA/mq38gRGytF40RV
+         ui960TFThSvwOgLmG3V9ZVJT1+Eqcvdu2801g=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663244; x=1797268044;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+        b=UDjhrk7UmjpnMefumIjeDcgsOxzQRMJDFYuMITyeO4qrZEdtf1RLFJaeKo+9i3vYyH
+         teMjDUCQo00OaT3glLSE5/XGiy5vKL/83Uww6pp4oVFa8reCZ1bdGz5mD9bkWjTuIC7A
+         ADSbK44j1ZGGUJI+v7kkS2f1J5cP+xmJ9ubw/wXl/l80wQxD0veDGwFloDNXbVT9yNfa
+         xNYqpeAavJ8Cdui399RW5rI2y6Yf9OKnLwqoyVZB4LE03XvteOP1J6Wpx/wAdeQCaYbN
+         g//vDlOMWOosIBks0LlNLjzTOrWrn1B/YgaJDRN52+MJs7T01yElKxBuvRpJqCnIfFIt
+         EvfQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOV7DriT2AThVYvBh0ziOdmSAsuv4XffHMQBcNvvTyC/p4zisOInFOmuceU+69m+XXgto9mP1+/Qk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Zf0NhR4k+8jqvBlrnCOOnzW8uHEgEHRFcBIfJd/t+0BYVDzxM
+	G3pzWmQcGIsY1QLJp4XqtshYlKmG04EX/+aZFPol0+SaVl10OSQsA7Pms/lLra7RxEo=
+X-Gm-Gg: AZFdTZfHyP855d5At4XEjy/iqSM/CLQ1aKvRwI0K0qGrxNcAFyEZDZoGcZE5vPrMg5v
+	rq8YhoXGNxAB+iZu6mjWG9VWn4yiJr8eNdvX3C7DAq18T3OxO1G973inI4g0ejtWai3CY5gGwXx
+	8M/cf4K9t3FnSTBYWfuXW8d3cKFX4d+g2QTf0KB/XCYcsYAXcRZDWbCP3CxUU/bsURNsJljr3yt
+	7VzbOu4rEAmtkkvWRfWOuCbU1w5c4KGlHfCSIKkMTsPkrMLdHHg8ImmflsS6vVXCrTRPpyTuGqX
+	hexKHZVKfrg+1PSIE9tNJ4qqBVPdXd2K/yEh0AaElY+4OA0Zkg8pBl4HxcfLWTR5Zc9aOFByOou
+	MAF6ia/h/wGUrmE8xvfF8xQoaP5g5fjr8MPz8rWhjgoXIUVfervWUmYjZdyBfJXL5K1d+5j5VOl
+	A3iiLLIfwZ8pTjU8IvaKOTLjxhizcXiICTqir1ydaZyuIMGXyCho6HGtGChSwdPUNwdErG7Ehps
+	2WSx4UOHUuH0a2hSXirRUwyDVnqLoNbeLFSx9lcntR3OP2pOukkEnUzEMQ/LLMJ0pd2X+KhSMP4
+	0SBLhutF4QhwJySABrzGRr8ti3SDqf7Uz4eWL/Fd9tZZhgBprR+V/amf36ehs4PDkKs+PzIITbZ
+	uQ+wqVM3biMVboyt9KYP54uvFdZs2FXrnUcE4HFmWZ04tFIbVVqTC7i9cW7NsCwLpfg==
+X-Received: by 2002:a05:7022:b1ca:10b0:1b5:b93b:da99 with SMTP id a92af1059eb24-1b5d705cb82mr10775632c88.3.1796663244180;
+        Mon, 07 Dec 2026 09:07:24 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5f1e40452sm2240088c88.5.2026.12.07.09.07.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:07:23 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	linux-nfs@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] pnfs/blocklayout: check the volume indices in a device address
+Date: Mon,  7 Dec 2026 22:37:16 +0530
+Message-Id: <20261207170716.2905979-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -53,80 +94,108 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-localio-deleg-v2-3-32ecf3eeeff1@kernel.org>
-References: <20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org>
-In-Reply-To: <20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
- Anna Schumaker <anna@kernel.org>, 
- Weston Andros Adamson <dros@primarydata.com>, 
- Mike Snitzer <snitzer@kernel.org>
-Cc: Anna Schumaker <anna.schumaker@oracle.com>, linux-nfs@vger.kernel.org, 
- Trond Myklebust <trond.myklebust@hammerspace.com>, 
- Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1831; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=YHxNINYxJQ/1gc2ZEpsa1wT848PE7MKXETv69ashhxk=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrFuCYVsriv4y2JoVQG1cUdi5TJi8fQszZ9yfcJ
- R70UntqQqqJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxbgmAAKCRAADmhBGVaC
- FVy0D/4yG6A2el+bePd/+ROFrKr/F4ERE4ZtFGEp33LQFiY8AW2IFn/uTYq+QLWUExHlV5ELnQR
- xuYzoVVdvcBKsTYrihmyp+l2gHoC8TdpoFX+z75YkS3foEhU03blEdueHOQdIFuZ/Ut7jGHRzPS
- xvUkkXxWwO3TISuDqjXd6JyXp3M3WS3v3Ex5r3yfkUMXAT5vPpg4W9/mzifowj2INtUqaxCCL5k
- fCUUHuLG7YgsczvYzuwkqSzfuE7xJaLsD/uVAZHn5bNgBwWnoNIGli04KQu71TEI5eJ+NCKzjoe
- YmcQOUh/mcC4JU55L4ZaMlxQNets1cOaCpx0MtzQjPAJbV+p6G+/cMVzvBt69CI0bruT8J1n7cE
- W+dBaUNOworpOZgDqoRaI8TB5G8kcmn0GL9UBgDZyFlvo882QldtaythMN127VjIP6/VZhR3TqS
- +/z518mBnR6PYhfTYo1shvVTe+0ubXgjQsnmud61r2qfYr+PiFkRuPzX2hm1e8H3qn6nUKhgboH
- wGR64FGz5P68z3oeAyChjgxPfejxWJ2CDoK1YM6oGKRQJTpXYAFHRUrClNwG5gr76mEsHOpIBfV
- SF85yOUtpBG/hG2kjkD33XP06qaZUo7O/BuiM5qdn89aFn1xwWedtBdpgdL3IQHVFsg+I+BIZ3+
- tdnWnQ6evu6BMXQ==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Transfer-Encoding: 8bit
 
-A knfsd that hands out flexfiles layouts names itself as the data server,
-with NFSv3 and the same filehandle. When the client does that I/O with
-LOCALIO, the open goes through the NFSv3 data server client, which has no
-NFSv4 client ID, so nfsd recalls the delegation that the client holds on
-the same file from the metadata server.
+A slice, concat or stripe volume in a GETDEVICEINFO reply names other
+volumes by their index in the reply's volume list.
+nfs4_block_decode_volume() stores those indices without checking them,
+and bl_parse_slice(), bl_parse_concat() and bl_parse_stripe() pass them
+to bl_parse_deviceid(), which indexes volumes[] with them.  A server that
+offers the SCSI layout type and sends one volume, a slice of volume 1,
+makes the first read of a file give:
 
-The I/O is covered by the open state on the metadata server, so pass
-that client to nfs_local_open_fh(). Its client ID is only sent when the
-metadata server and the data server are the same local nfsd instance,
-since client IDs are only unique within one server; otherwise leases
-are broken as before.
+  BUG: KASAN: slab-out-of-bounds in bl_parse_deviceid.isra.0+0x39/0x810
+  Read of size 4 at addr ffff888021b14250 by task poc/9534
+   bl_parse_deviceid (fs/nfs/blocklayout/dev.c:567)
+   bl_parse_slice (fs/nfs/blocklayout/dev.c:490)
+   bl_parse_deviceid (fs/nfs/blocklayout/dev.c:573)
+   bl_alloc_deviceid_node (fs/nfs/blocklayout/dev.c:625)
+   nfs4_find_get_deviceid (fs/nfs/pnfs_dev.c:217)
 
-Fixes: d488b9d01fbc ("pnfs/flexfiles: enable localio support")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
+A concat or a stripe of volume 1 gives the same report.  These volume
+types are parsed for the SCSI layout as well as the block layout.
+
+Reject an index that is not below the number of volumes when the volume
+is decoded.
+
+This was found by code review with Claude Code next to a bug that
+syzkaller, driven by an AI agent, found in nfs4_block_decode_volume();
+the fix and this changelog were drafted with Claude Code and reviewed
+and tested by us.
+
+Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Tested with KASAN on d70570cf8003 (dev.c identical in mainline
+c3500c5ef648 and next-20261204), local NFSv4.1 server with the SCSI
+layout: an index one past the list hit this 6 of 6 times before, 0 of 6
+after; slices, concats, stripes of volume 0 behave the same on both.  A
+volume naming itself still recurses until the stack guard page is hit;
+that needs its own fix.  Reproducer available on request.
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 8ed5f96e9706..055527b9d13d 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -172,9 +172,16 @@ ff_local_open_fh(struct pnfs_layout_segment *lseg, u32 ds_idx, u32 dss_id,
- {
- #if IS_ENABLED(CONFIG_NFS_LOCALIO)
- 	struct nfs4_ff_layout_mirror *mirror = FF_LAYOUT_COMP(lseg, ds_idx);
-+	/*
-+	 * The I/O is covered by open state on the metadata server. When the
-+	 * data server is the same knfsd, opening the file there must not
-+	 * recall that client's own delegation.
-+	 */
-+	struct nfs_client *mds_clp =
-+		NFS_SERVER(lseg->pls_layout->plh_inode)->nfs_client;
+ fs/nfs/blocklayout/dev.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
+index 00462e6affb1..33e5a08154f4 100644
+--- a/fs/nfs/blocklayout/dev.c
++++ b/fs/nfs/blocklayout/dev.c
+@@ -122,7 +122,8 @@ bl_free_deviceid_node(struct nfs4_deviceid_node *d)
+ }
  
--	return nfs_local_open_fh(clp, NULL, cred, fh, &mirror->dss[dss_id].nfl,
--				 mode);
-+	return nfs_local_open_fh(clp, mds_clp, cred, fh,
-+				 &mirror->dss[dss_id].nfl, mode);
- #else
- 	return NULL;
- #endif
-
+ static int
+-nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
++nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b,
++			 int nr_volumes)
+ {
+ 	__be32 *p;
+ 	int i;
+@@ -173,6 +174,8 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_decode_hyper(p, &b->slice.start);
+ 		p = xdr_decode_hyper(p, &b->slice.len);
+ 		b->slice.volume = be32_to_cpup(p++);
++		if (b->slice.volume >= nr_volumes)
++			return -EIO;
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_CONCAT:
+ 		p = xdr_inline_decode(xdr, 4);
+@@ -188,8 +191,11 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_inline_decode(xdr, b->concat.volumes_count * 4);
+ 		if (!p)
+ 			return -EIO;
+-		for (i = 0; i < b->concat.volumes_count; i++)
++		for (i = 0; i < b->concat.volumes_count; i++) {
+ 			b->concat.volumes[i] = be32_to_cpup(p++);
++			if (b->concat.volumes[i] >= nr_volumes)
++				return -EIO;
++		}
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_STRIPE:
+ 		p = xdr_inline_decode(xdr, 8 + 4);
+@@ -206,8 +212,11 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_inline_decode(xdr, b->stripe.volumes_count * 4);
+ 		if (!p)
+ 			return -EIO;
+-		for (i = 0; i < b->stripe.volumes_count; i++)
++		for (i = 0; i < b->stripe.volumes_count; i++) {
+ 			b->stripe.volumes[i] = be32_to_cpup(p++);
++			if (b->stripe.volumes[i] >= nr_volumes)
++				return -EIO;
++		}
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_SCSI:
+ 		p = xdr_inline_decode(xdr, 4 + 4 + 4);
+@@ -613,7 +622,7 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
+ 		goto out_free_scratch;
+ 
+ 	for (i = 0; i < nr_volumes; i++) {
+-		ret = nfs4_block_decode_volume(&xdr, &volumes[i]);
++		ret = nfs4_block_decode_volume(&xdr, &volumes[i], nr_volumes);
+ 		if (ret < 0)
+ 			goto out_free_volumes;
+ 	}
 -- 
-2.56.1
+2.34.1
 
