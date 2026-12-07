@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796653183;
-	b=2PZ4Kmz9tN5jWrsPrM1WGA4CxY8yJDE68ESWo4bfdOa8DYybi1kCdeXEPCla6e2FRGPa
-	 ODGnHQye74uDDOVpZZDhF4Z2FhZw/Hl0UNo+ydyRrudMZSU/hMjSZcFUsQ7dWH8+kHdHW
-	 pxArHp2A0//MCZAuK9ghFa5rvNsWMfFeASQCvuAlCs1ticoIax10AAvGrKuUs3cVDgFF+
-	 YYPagwFhgI+uVSA/wq5Q497Cxs5DL3bi4QRqgB/gw8r7vW8b8eSBRw4rpGIuDMmCmWSGH
-	 xaHgJiUsr+eLdNVqbuuASprf86yJ3DbbpJ68JUdWVKoAQorsWe3euZf0I4fHVNEBMKw==
+	b=Ls5HDWg9Ib2hrbbsfumeMuowUxOm3gv0LbkksWeb3ScsQlh1G+WyKcfEDxQXp5kRrki+
+	 5Le+cPgLb5zvNb8MywCi6NNsj+58+q6Mz1EBc8EJzzbErMZlMnY/Muc3LIQtTEEKXELYe
+	 HaNZI6N2aXppUY4E4op+uVSVDwx54el672oHzACjgxUm6OPt1onP5DbwupQIT66m9W+gP
+	 VfdKR9IchktbxeurS5dL0AvYgGTx9Ot2fLKtLMIuXNhkV7iRNofN2pv7UOSgh5a4MLAX8
+	 On+61sLB6UxGqZAG3kJPCElnL7ImzrKHBCxbdeiJi0u67D2rckhXj0UQ7shnDCXUFzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796653183;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M6Aw1eRVDdXRGmBhvFTgD+rYe3zJvxw9S/FWBs0rnAk=;
-	b=BhFH/zQ5Uf2vbEcLN3Twa9lhueeR2KrzeHTJaVfao3qgRjYvrtHfFOOTWIyXN4jkU13X
-	 zXyZfcyPGqxOGJTbsfiKvzsTgBlFUXNL4V9IXW9PL9iHtSp2wWWj5W52gLdu+1YgseoB5
-	 f4sxrEV/8lYdaCVkKlmJhxud6d/p2vLg3562i8jpE70pNnNB7ypTtfAoA93YAvS464k+r
-	 cpK6vc5468XpvFBqDIxDLG3Cd/kqTJpPOI37LqlpZ+13h+coourcWTpsQJzxMIfxrq/15
-	 +cV3+a7RDHzvMe0P5sVOnD9hSIKabgJanaAw1oKeI+kEP2O7fZJ4Hu8J7PwOaL7NUCw==
+	bh=ABxXX6zFTnGjJEB5d9GSU0/utRRDzZsbcA4tuzGoqkA=;
+	b=nq9nkIrRM2sL56x8Sm1TI+bMlwU8dGucBKX8QDOBhjZUqhmiOEhGOfbaGWIsbOj2q5PQ
+	 78Aj2AYGttqgx3eiPIVAp84jfpz2F6nq/35r8bwYPREBgfBW85olNRp8SH+Q2qyCE9jq7
+	 c/Qw6qbQ+nEQSTOmBxHor/WJyVbkG4+SKsw2+kcxbCv3/SATlHiFyPE7QahRly6j597DW
+	 p+1sUAeEw69tDRpAqjLXEKM10soSVefyHhj1u4RvRDsek6GoLBGXjPRWqws1TJTfNzKWN
+	 zjSWtHVGRlIVhUQmFTiFwmyCyBi85z6YKYvrAQnm5jthjiZYXKEgYzjzKEd5cQ5/U+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqmQRQG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRofC2xh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DAE606A31D
-	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 14:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7A1606A321
+	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 14:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqmQRQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15D3A1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRofC2xh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92221F00A07;
 	Mon,  7 Dec 2026 14:19:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653182;
-	bh=M6Aw1eRVDdXRGmBhvFTgD+rYe3zJvxw9S/FWBs0rnAk=;
+	s=k20260515; t=1796653183;
+	bh=ABxXX6zFTnGjJEB5d9GSU0/utRRDzZsbcA4tuzGoqkA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bJqmQRQGnt8SinAya3Nra84oznLFJvkcYOg+LH5ImU7epFlFdyiG2cXMMMb0MXXjY
-	 E0MmpGKwLa26vvrs1aw0aiV5KPg+hjbr9uD+5ikEVl6oOem2xre5td2eqL0KZcsTKt
-	 /PbK0r5S9TfDco7nJ7myzRItjYpoD2GIwiMrB7iQOL6MqITTJpigWhNjRCsg4W44qj
-	 kMyrz9L2RHoHwVM4ssre86uri8+fBNEYNfGgBACQGfn4GTedvq9gHxL3v5N1k/SupI
-	 RXXveAhxFevlZCZSp4agpFCIwyIuPnLM5s975vd5/BvPbuXzQMTTcl9S5gsx8GDPsc
-	 lVB/uM+q+OmlA==
+	b=ZRofC2xhC8QG4U4Q5BKe6vKftJy2T4AuUjGFc9jzT/hFdXkqs69881euLDZdJe9zP
+	 0/n6jegMNjVYmLFAbmGVKYKhIz/jYju1DUKFHDOM7Gzi0DF3HERp/mJRf5gtU+YUM/
+	 R71D3uk7nCiAELAf8zHVEdZeRajIwAPr54YriG4nNYQ5T68qkadIMfkJmy8BPPO3MU
+	 k9TNYUJtFPubn1T/slEYDS+tpmzPD2UOmHA0q+vZUNR7TgNhGgfAWHZ80yrL1N8Yl1
+	 sqfO20mdKQOsxnCEN2fScd4CHdCmSLmb/AhrIuFDuo/3wtwOOylogudRr685HHIJiz
+	 ZkhfyRSVJp5tQ==
 From: Chuck Lever <cel@kernel.org>
 To: NeilBrown <neil@brown.name>,
 	Jeff Layton <jlayton@kernel.org>,
@@ -46,9 +46,9 @@ To: NeilBrown <neil@brown.name>,
 	Dai Ngo <dai.ngo@oracle.com>,
 	Tom Talpey <tom@talpey.com>
 Cc: <linux-nfs@vger.kernel.org>
-Subject: [PATCH 2/3] NFSD: Do not cache replies that carry page data
-Date: Mon,  7 Dec 2026 09:19:39 -0500
-Message-ID: <20261207141940.245045-2-cel@kernel.org>
+Subject: [PATCH 3/3] NFSD: Raise the DRC's maximum cached reply size to 512 bytes
+Date: Mon,  7 Dec 2026 09:19:40 -0500
+Message-ID: <20261207141940.245045-3-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207141940.245045-1-cel@kernel.org>
 References: <20261207141940.245045-1-cel@kernel.org>
@@ -63,48 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfsd_cache_update() copies only head[0] of the reply into the cache
-entry, and measures the reply's length from head[0] alone.
-xdr_reserve_space_vec() starts every READ payload in the page array,
-leaving head[0] short. A cacheable NFSv4.0 COMPOUND that also
-contains a READ, such as PUTFH, WRITE, READ, therefore passes the
-size check. The cache entry then lacks the READ data, any XDR pad in
-the tail, and the results of operations encoded after the READ.
+nfsd_cache_update() does not cache a reply whose NFS result is longer
+than 256 bytes. A successful NFSv3 CREATE, MKDIR, SYMLINK, or MKNOD
+result is 216 bytes plus the length of the new object's filehandle,
+so NFSD stops caching these replies once the filehandle grows past 40
+bytes. Several export configurations produce filehandles that long:
+btrfs subvolume exports, exports that use subtree_check, and, since
+commit 2a83ffc55750 ("NFSD: Sign filehandles"), any non-root ext4 or
+xfs export with sign_fh enabled.
 
-When the NFS client retransmits that COMPOUND, NFSD replies with the
-truncated copy, which the client cannot decode. Only a client that
-puts READ in the same COMPOUND as a non-idempotent operation can
-trigger this, and the Linux NFS client does not.
+Raise the limit to 512 bytes. The largest NFSv3 result that the DRC
+caches is 280 bytes, a CREATE result carrying a 64-byte filehandle,
+so every cacheable NFSv3 reply now fits. NFSv4.0 COMPOUND replies
+between 257 and 512 bytes are now cached as well.
 
-Do not cache a reply that has data in its page array or tail. The
-NFSv2 and NFSv3 replies that the DRC caches use neither, so this
-check affects only NFSv4.0 COMPOUNDs. A COMPOUND whose reply is not
-cached loses replay protection for its non-idempotent operations, as
-a COMPOUND with a reply larger than 256 bytes already does.
+Note that the limit itself remains necessary. The DRC caps the
+number of entries, not their total footprint, so the per-entry limit
+is what bounds its memory use. Without it, an NFSv4.0 client can add
+operations to a cacheable COMPOUND until each cached reply
+approaches a page. The sizing comment above nfsd_cache_size_limit()
+budgets about 1KB per entry in the worst case; the DRC's maximum
+memory consumption stays within that estimate.
 
-Fixes: 1091006c5eb1 ("nfsd: turn on reply cache for NFSv4")
+Fixes: 2a83ffc55750 ("NFSD: Sign filehandles")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- fs/nfsd/nfscache.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/nfsd/cache.h    | 3 +++
+ fs/nfsd/nfscache.c | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/fs/nfsd/cache.h b/fs/nfsd/cache.h
+index 3bc4856e34b8..b568dabc847f 100644
+--- a/fs/nfsd/cache.h
++++ b/fs/nfsd/cache.h
+@@ -79,6 +79,9 @@ enum {
+ /* Checksum this amount of the request */
+ #define RC_CSUMLEN		(256U)
+ 
++/* Largest NFS result, in bytes, that the cache retains */
++#define RC_MAXREPLYLEN		(512)
++
+ int	nfsd_drc_slab_create(void);
+ void	nfsd_drc_slab_free(void);
+ int	nfsd_reply_cache_init(struct nfsd_net *);
 diff --git a/fs/nfsd/nfscache.c b/fs/nfsd/nfscache.c
-index 1127579bc23a..fcfa822b964d 100644
+index fcfa822b964d..6945ef881cc6 100644
 --- a/fs/nfsd/nfscache.c
 +++ b/fs/nfsd/nfscache.c
-@@ -602,6 +602,12 @@ void nfsd_cache_update(struct svc_rqst *rqstp, struct nfsd_cacherep *rp,
+@@ -564,7 +564,7 @@ int nfsd_cache_lookup(struct svc_rqst *rqstp, unsigned int start,
+  *
+  * We're copying around data here rather than swapping buffers because
+  * the toplevel loop requires max-sized buffers, which would be a waste
+- * of memory for a cache with a max reply size of 100 bytes (diropokres).
++ * of memory for a cache of small replies.
+  *
+  * If we should start to use different types of cache entries tailored
+  * specifically for attrstat and fh's, we may save even more space.
+@@ -597,7 +597,7 @@ void nfsd_cache_update(struct svc_rqst *rqstp, struct nfsd_cacherep *rp,
+ 	len >>= 2;
+ 
+ 	/* Don't cache excessive amounts of data */
+-	if (len > (256 >> 2)) {
++	if (len > XDR_QUADLEN(RC_MAXREPLYLEN)) {
+ 		nfsd_reply_cache_free(b, rp, nn);
  		return;
  	}
- 
-+	/* Only head[0] is copied, but a READ payload starts in the pages */
-+	if (rqstp->rq_res.page_len || rqstp->rq_res.tail[0].iov_len) {
-+		nfsd_reply_cache_free(b, rp, nn);
-+		return;
-+	}
-+
- 	switch (cachetype) {
- 	case RC_REPLSTAT:
- 		if (len != 1)
 -- 
 2.56.0
 
