@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681189;
-	b=Mrb7B20BS0Ub7ya5e9nVDmKUUrnwdcK3X3nnb164cpRbj0Si8/AtyPPotHNrCc6B/+eH
-	 QSeV9Y//VUcczk18aqn/AUq8tAUUDUHawdWnTM4qtOPKA4uA/us55J1PtN6tz3gorD1Lo
-	 z69hXfZJn95s5RuI7HnAUh5ei2UbBSL+Va8Cs1nCq6NcLp0J+bRCTJd/b9jXfnucpPFaz
-	 8W157fy6c1WGEC2EIVJQHef+bFJL9hin2ywam2K/2oq7uQLh70Ivbks85uuvAoMC62vro
-	 F5Fugwni2jcskARSPX1rAzqGrel0AbiN5PlmwV5fws65biO5tapf5NZNChEkRmzdp0A==
+	t=1796682259;
+	b=1nu8Y2pkTpU426AcqE2YisnOdxv3a/EKnlgNXclMpp5NAZS3BEAu1b1i6w4qQ1gbHHcS
+	 7hZ/4XjgpD4wOmgR9HozW9ag8cpiUj2YcgV1emH2FikWmaXRCD2BfyPrU80xMUC1+cKgL
+	 wDEaHQnNM/RwOxgD1njRF5RchF2x346StmHxfOBtCdQFiSfN1nLJ5ILu/t7TFRLatGu55
+	 H/XOE143DjCPxD8Sbv17a/gmOH+tJA1QRfdPKFENxZd7g+CmwY1RnoT1hFssjCl4lkod+
+	 yHKVPUlFRLkAFs8yHrZWsJ5ZiqUlCG1fwYXLjcCuFWvHzCbSJqUG6FwFOUYxM0ARF2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681189;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Z2vUtYcu/J0y0KKLC2m9K5kR4y59lWb+fNkqvhXnitU=;
-	b=sO8rKBkdPxLzFYx7TU82WSfJbEwO5Sh5mmJYeDbMWsCElQEZz6QoPNxCF5jYoZO0YAr1
-	 dYW77jt/JOlb9RESHTwsjSg4lIveW6mWBhENrZM8URylMMS1EKRTgjQ/QsOpUj3BPF4o/
-	 /ppV/fo2yAbAjnWWrVSWbsJawrHBXnx9GqVarKpb1Pr8uCGmG0UEhqYj0taSBWwVYxS/S
-	 5GrlbUfHT9CC2h51FVxsv081zH+QfJQzpZo9o5mTP7PTE5Ia0YMJI/pTccDWlZDiLx5Dn
-	 fAwBajcNf9M+kGs0vkZrPXddctugCVNvzq7D6fz2h55N5t4UVBJ43Um7d9605B/c1rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682259;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XwWlEQdtolxmdBZ8qBfT23wnnQwTC7IVQqeVy+5JrLU=;
+	b=eT8gx23kyANzrTq4fcII8NBWZ0zctE20qv3iVOP5gM2sDdgoLXERKMDft2PUKx2d96U6
+	 L+cF0kMH9rfuOUI9Pjd33Axs/GOWrUNgxLXPshJzxKWwq9WuUsoSnhDSfDtXuYxQiAsUu
+	 J9jaPJZPt8lB1aIqn46Xi9m/rc37+cLDkhYmJsF0hBqPSWs+Cvt0/w4MYTrC64DOmuBBy
+	 gl1viww+rX7N6OFCMCWaZV/IMNsetNW36IPdD4hexqoXd2OI3NKcWW+M7SGrybIryzNXb
+	 9dkXKcYjnVAZqjs4FlTOrdTUwsq25Is/B7IUh9+sIiO8lx+YxQvTOlo0AM3c86RodSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaUrStQG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJtFCtVx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644DC606A336
-	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 22:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B376F606A697
+	for <linux-nfs@vger.kernel.org>; Mon,  7 Dec 2026 22:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaUrStQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7749D1F00A13;
-	Mon,  7 Dec 2026 22:06:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJtFCtVx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9321F00936;
+	Mon,  7 Dec 2026 22:24:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681189;
-	bh=Z2vUtYcu/J0y0KKLC2m9K5kR4y59lWb+fNkqvhXnitU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YaUrStQGd7vnUQYs39H5f2RIU9SHa/keXADvdZivKfReN4tZT8DfwO+vY/TPdvo8p
-	 4IBU5sp6Jm36/LKaA6vySzg6PEyIAnDbnnTAbDfmCp621PtJt80D4WT4l2kWYBE/Mu
-	 pKnd2hhOzbxYLzkGG0c43o33LeQhN4ZKcM9/TsMAkTxtp749M4z44/9WdxKVotX9T9
-	 KgBLuoOzzoUiWbq+4q50VpPBRBwd+OYxrRL4LXO1j2/wpvbEQ0QI7+GoDV5CDKOupq
-	 qnQi0pJ8qA5F1mXzx2oMQBTJoxVcCXajfdlBbrkOqKutET7I7ZAcQ9WADRoWq6pTE8
-	 ys9Rq9hyf3JLw==
+	s=k20260515; t=1796682259;
+	bh=XwWlEQdtolxmdBZ8qBfT23wnnQwTC7IVQqeVy+5JrLU=;
+	h=From:To:Cc:Subject:Date;
+	b=cJtFCtVxIx88XZoqUpmtzpTtGxhWz1s2FFggdoIF9LpCEnoYvEMxFAj6kxWcJaiq+
+	 Fx0U1F4TEV6U/sBJF/mtIp3KJAsj6QOw0VFqlVI0RtJmxeLgZm5jXbUjdhiUFhoHH4
+	 yVzFit9s+IFn5t9afFlV/8NKrORxcgof/C/2wYErlmnAjKAMLuK8GabJVF9ep/IF5f
+	 Jw8iYgcxNCXdZvkIb+34HB0Xlw7z1dAbz1ETYqVTLNJVqhs+Dsy6NXbvyIswZ8L1cw
+	 khs3momD1qLQ9aBN8Fi1wL1bb0/T1OTDR7sOCfZ+PfkIXMubm9cnGSSCR6HS03CQCa
+	 rBSRmU/Qi7zsg==
 From: Chuck Lever <cel@kernel.org>
-Date: Mon, 07 Dec 2026 17:06:17 -0500
-Subject: [PATCH v3 3/3] SUNRPC: Set MSG_MORE on all but the last record in
- a send batch
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-nfs@vger.kernel.org>
+Subject: [PATCH] SUNRPC: Advertise a larger RPCSEC_GSS sequence window
+Date: Mon,  7 Dec 2026 17:24:17 -0500
+Message-ID: <20261207222417.323726-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -53,165 +59,56 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-svctcp-next-v3-3-9782b891082c@kernel.org>
-References: <20261207-svctcp-next-v3-0-9782b891082c@kernel.org>
-In-Reply-To: <20261207-svctcp-next-v3-0-9782b891082c@kernel.org>
-To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org
-X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4496; i=cel@kernel.org;
- h=from:subject:message-id; bh=DHQKWCD0iaUh9R5r4hfjIT1hgtgfZhceJZGmG7sUP54=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrFy3gawBMqdDYfabCX9ZpVq7zdI3PefSRgekZU
- QL1Y6ic7mmJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxct4AAKCRAzarMzb2Z/
- l/4CD/4/LfK+jWnDL/JdGlNW4/UpfOEiGcaCWrFjplXox9eywTbM1sDn19pFbFBT1jslutuhTTf
- /S2KoTFIG2asBGLR8GmkR8AJEfqwouaGA2hXQwaSrg1WssxzLwZjruXxThJh/aPrRv78ZEVNDVd
- 0lBS6BVBIEITJ7gdmz9tZCSa42jCDWc3Z7sf1NiVcwWGweKIyL2I05CPrkoThYhNTwk2N8qx1wZ
- LZ48yh71PSzkKgw1VEHpUDZbI6VxUUS8rBm3QnNprx/Zya4w2OSSSKfU7TEHWY9xpL8Zn2wUURe
- zbThe36mOnXUtlJA4taHUfJ9+jURXMbGlZAdAyERfmrZ1hE00qc6mQB4ooGHtTZx0A2jWbANFiP
- kNO9tCz6tQJD4JJZobS4MQ/yAE+rEQ5atg0b7A+fhHMhJaiwfIhCFerw8DRMthArfbKJAym4q4h
- VXMEbGKW9HbUGdTU4b5ZwIvvDczWynyUEZR8oyZyoyObCvGpKErncJlP3DpKpvwf/gR/saMD9iM
- YzulM9kuIPZyIdFLZ3pXHXO18o1QnwII11Cb0WoJe4bP/7K0LfsTMMnfhBSa/l6qSGDq6eiaZnW
- vp94l7+mJdR4NQ550Y+cQjBncXm4WIW/T4nvEE5nu0OfzrgTffXLaED7uX+x8uDOJ/ronyG96tl
- //iY5AMTi/xBF9Q==
-X-Developer-Key: i=cel@kernel.org; a=openpgp;
- fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
+Content-Transfer-Encoding: 8bit
 
-NFSD's TCP sockets run with TCP_NODELAY, so each sock_sendmsg() call
-in svc_tcp_combine_sends() pushes the last partial segment of its
-record onto the wire before the next record is written. A batch of
-small replies leaves as at least one segment per record, even though
-every record in the batch is already queued.
+The seq_window that a server returns at context establishment is
+the number of requests a client may have outstanding on that context
+(RFC 2203 Section 5.2.3.1). The purpose of this sequence number
+window is to detect and prevent replay attacks.
 
-Pass MSG_MORE on every record except the last one in the batch. TCP
-then holds the partial tail of each record and sends that tail with
-the start of the next record. The final sock_sendmsg() call, without
-MSG_MORE, pushes whatever remains. When the transport dies mid-batch,
-the remaining entries are not sent, and the held data stays on a
-socket that is already being closed.
+NFSD advertises and enforces a sequence number window of 128,
+closing the connection when a request arrives 128 or more below
+the highest sequence number it has seen on the context. That limits
+how many requests a client can have in flight on one GSS context,
+even when it spreads the context over several connections.
 
-A record whose marker allocation fails is never written. Had its
-predecessor already gone out with MSG_MORE, nothing would push that
-held tail. Allocate the markers for the whole batch before the first
-write, and drop each backchannel Call whose allocation fails from
-the batch, so the last record actually written goes without
-MSG_MORE. A reply whose allocation fails stays in the batch and
-closes the transport when its turn comes.
+Raise NFSD's GSS_SEQ_WIN to 1024 to permit more concurrency. On
+a heavy local workload or a workload over a network with a high BDP,
+more concurrency helps improve throughput. The cost of a larger
+window is the bitmap that tracks the window grows from 16 to 128
+bytes in each struct rsc.
+
+This change also happens to make GSS sequence window under-runs less
+frequent, but it does not fix under-runs completely. A client that
+transmits anywhere inside the advertised window can still arrive
+below a window of any fixed size, and NFSD still closes the
+connection when such a request arrives. Other code changes are
+still needed to address the window under-run problem fully.
+
+With unmodified Linux clients using krb5p and nconnect=4, three
+60-second rounds each, below-window requests per run on NFSv4.2 fell
+from 291-461 to zero over TCP and from 116-134 to 6-13 over RDMA.
+NFSv3 kept losing connections at a window of 1024, with 15-45
+below-window requests per run over RDMA and 153-825 over TCP.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- net/sunrpc/svcsock.c | 58 +++++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 39 insertions(+), 19 deletions(-)
+ net/sunrpc/auth_gss/svcauth_gss.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index 1ddf7769cb56..a96acd1fb3eb 100644
---- a/net/sunrpc/svcsock.c
-+++ b/net/sunrpc/svcsock.c
-@@ -1364,6 +1364,7 @@ struct svc_pending_send {
- 	unsigned int		msg_flags;
- 	ktime_t			*xtime;
- 	struct bio_vec		*bvec;
-+	void			*frag;
- 	int			count;
- 	struct completion	done;
- 	int			result;
-@@ -1446,10 +1447,9 @@ static void svc_tcp_combine_sends(struct svc_sock *svsk, struct svc_xprt *xprt,
- {
- 	/* The allocating thread decides what reclaim is safe. */
- 	gfp_t gfp = rpc_task_gfp_mask();
--	struct llist_node *pending, *node, *next;
-+	struct llist_node *pending, *node, *next, **link;
- 	struct svc_pending_send *ps;
- 	bool transport_dead = false;
--	void *buf;
- 	int sent;
+diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
+index 918b91b398f2..166ef2d704d4 100644
+--- a/net/sunrpc/auth_gss/svcauth_gss.c
++++ b/net/sunrpc/auth_gss/svcauth_gss.c
+@@ -354,7 +354,7 @@ static struct rsi *rsi_update(struct cache_detail *cd, struct rsi *new, struct r
+ #define	RSC_HASHBITS	10
+ #define	RSC_HASHMAX	(1<<RSC_HASHBITS)
  
- 	/*
-@@ -1460,7 +1460,36 @@ static void svc_tcp_combine_sends(struct svc_sock *svsk, struct svc_xprt *xprt,
- 	if (!pending)
- 		return;
+-#define GSS_SEQ_WIN	128
++#define GSS_SEQ_WIN	1024
  
-+	/*
-+	 * Attach every marker before the first write, so that MSG_MORE goes
-+	 * only on a record that another record follows in the batch.
-+	 */
-+	for (link = &pending; (node = *link); ) {
-+		next = node->next;
-+		ps = container_of(node, struct svc_pending_send, node);
-+		if (ps->count >= 0) {
-+			ps->frag = svc_tcp_set_marker(svsk, ps->bvec,
-+						      ps->marker, gfp);
-+			/* svc_send() does not retry a reply that fails with
-+			 * -ENOMEM, so the reply stays on the list and closes
-+			 * the transport in arrival order.
-+			 */
-+			if (!ps->frag && !ps->rqstp) {
-+				/* Nothing reaches the socket, so the record
-+				 * stream stays intact.
-+				 */
-+				*link = next;
-+				ps->result = -ENOMEM;
-+				if (ps != self)
-+					complete(&ps->done);
-+				continue;
-+			}
-+		}
-+		link = &node->next;
-+	}
-+
- 	for (node = pending; node; node = next) {
-+		unsigned int msg_flags;
- 		size_t expected;
- 
- 		next = node->next;
-@@ -1468,6 +1497,8 @@ static void svc_tcp_combine_sends(struct svc_sock *svsk, struct svc_xprt *xprt,
- 
- 		if (transport_dead || svc_tcp_send_check(xprt, ps->rqstp)) {
- 			transport_dead = true;
-+			if (ps->frag)
-+				page_frag_free(ps->frag);
- 			ps->result = -ENOTCONN;
- 			if (ps != self)
- 				complete(&ps->done);
-@@ -1476,28 +1507,17 @@ static void svc_tcp_combine_sends(struct svc_sock *svsk, struct svc_xprt *xprt,
- 
- 		if (ps->xtime)
- 			*ps->xtime = ktime_get();
-+		msg_flags = ps->msg_flags;
-+		if (next)
-+			msg_flags |= MSG_MORE;
- 		sent = ps->count;
- 		if (sent >= 0) {
--			buf = svc_tcp_set_marker(svsk, ps->bvec, ps->marker,
--						 gfp);
--			/* svc_send() does not retry a reply that fails
--			 * with -ENOMEM.
--			 */
--			if (!buf && !ps->rqstp) {
--				/* Nothing reached the socket, so the record
--				 * stream is intact.
--				 */
--				ps->result = -ENOMEM;
--				if (ps != self)
--					complete(&ps->done);
--				continue;
--			}
- 			sent = -ENOMEM;
--			if (buf) {
-+			if (ps->frag) {
- 				sent = svc_tcp_sendmsg(svsk, ps->bvec,
- 						       ps->count, ps->xdr->len,
--						       ps->msg_flags);
--				page_frag_free(buf);
-+						       msg_flags);
-+				page_frag_free(ps->frag);
- 			}
- 		}
- 		trace_svcsock_tcp_send(xprt, sent);
-
+ struct gss_svc_seq_data {
+ 	/* highest seq number seen so far: */
 -- 
 2.56.0
 
