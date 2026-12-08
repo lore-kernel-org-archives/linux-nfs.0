@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744253;
-	b=5LySOB3pQEmfRx9ldmAK5745ctkPI53mFDw0HwXuZ9TeFMF0z7hqqtw7sQymM7G6WmG8
-	 K7B6WrRG7xmann52TGo3dkJ8shUTzsI79qQBttkGXmf64Y41k1lJlsva2cRFTWgXPFjiv
-	 bFIy3rtEWl9rn1c+5RHN/2dvWFu6U2mEdJ+jUS2e0p1LXCA4T4lpTQesJNS1SRZCrI3Zn
-	 nwQsAGkrhQCOydIuGLmI70NgA2uULJtCpTlXMXwlNTIoHHwwTcRnLIGtWsXG1gnAer7hy
-	 CWP9CXVjgycbGvcKKMxA7huz+v7EtFpQ+nBb/aDSSVfBPemZC2OpC+AqnYxUO6rMIeA==
+	t=1796744363;
+	b=3abG3R30zhlrlt0MFvDVwxwvp9ar7iU0oUiXzxV7ifUBMV3D6ZvCljTiHnPBKXmNOCem
+	 Aaww6qZlRavkoG8/8Dm43EPRpJFxZeVJoSVQ+V7Zpb5XhbqWldcvXoQ0uTKDWFdedpYDN
+	 ropc1MxIc50RA+/Qi5m7ozvGaycLBfZhuGkJtgLBgzJn8w2CLhzgS0AV1ETfSC5VKPz4S
+	 JwHLCT/o1TMsz+nDIH7BxQMiXJY/FzCZuOhHiHu9iPKG4hDRn1cUpl5obc655Yf9yZmTk
+	 ArE/NTbQtCfFIswtmX3bvegPBquuErIJ23ugrVfVJhTmdxRegkkhRSbJIvOeU9EZXyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744253;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:X-Mailer:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SFnwvNRY4JrGR+lMmpa9MZKuHN0jKiP+HoURsbUZsw4=;
-	b=D99GBdRoQxqNbfyxtC43peyg4px14ZA1sHLF0Q+Lr/4ejsRKJQwI4ojYX+JvrAjgB/hn
-	 qi5Q5CmUL6+WchhwF31PE1ZXSOJyKTNtit9261z5vXEZYds9BK8mxsXsb0GYhjIuNklaB
-	 P3Y7L1BuSdAAaIGqut3xrrqvOiJz9Lrkzbazq+am/23W5+zbrZ8nXQM7TSi4TwVqDknkH
-	 xRNIOmlpm9/yNbNCypiDPxixUZqu0/6wlPiocDQW7Kxg1kAJvUNnTmFpXNveLkM5837Lk
-	 KYeI61KcEGyfqeH462EE1VojQVcz0lnu3bjusSAxLwfDYdsHMFKbQZ5hLvWIB+JT7Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744363;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
+	b=U9RxY4eSMcJeMJodEIG5Gm6xHXAMSoJe4hkjP+JcWTp9N9pSlXyOOfuwBNOWLNKFJHS0
+	 Q0i4rBygN9ZIy2pxm6HRYglLDw0W7mvZTiQgOqEgNqhBO5Vv4VqHZbkVpm8aNMHprCNOH
+	 kTOxU4atmnqOo2ACT7w0nBgOWyefLBbxZwe2s3+wavt3pXRGBcP7mKGIdBprbljhqlCmR
+	 UuktelV2xTem3QQwknHv0hHcrsWNap0DIikygaqvVeserz1islimVe9ululX1xmcSZ498
+	 wRf9OO/ys8Ib4BEFSf9fzJ1ahodMxRN7kEuns6w5TE7WHD6xtp6fgrNiuN2usK2LX5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hammerspace.com;
-	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=SprYIYh6;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4+IM17J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D3D606A32F
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 15:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23D3D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F8F606A32D
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=SprYIYh6
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-86428dfb8a9so437a34.0
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 07:37:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796744252; x=1797349052; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SFnwvNRY4JrGR+lMmpa9MZKuHN0jKiP+HoURsbUZsw4=;
-        b=SprYIYh6JlbW6dXsyN4czwFXQ1zCkA4fD3Grh8iBJr+wYhePIish1rnK/vYeXMxBN/
-         MFBTcdE2h6SvqzUzotsxNE/SdaVF9Uu1WQhb48kSQXIeT88LUcFW8SNT81Sq9Jm5mH+8
-         vmrFgkfTdO5Q5NW3ol/NetwIo/C+0xHT4kAID07t0u3ZT9NcrUaZ5lXR06HrXMlNbaQj
-         g8/zRnAyCwqaMMVy+itRlbCqLNAKagHp6USpQm6vi8yh22NFzoYqmpEK8IwnwNKDeADO
-         7tSm2DyHSfELXJMAYVr05ZgfQcm9iRhe7WWXfSRTHxjiWQvM43vJ+ynX9B4ssrKzgAMW
-         UV9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744252; x=1797349052;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SFnwvNRY4JrGR+lMmpa9MZKuHN0jKiP+HoURsbUZsw4=;
-        b=vAC90dO7FIdAmUhTGAFml4JP3o5ehCrNDk91vKlBM1ReYl8D8rdPbwcDFWiH3xHBGu
-         g1myD+VfZ/uVIeeuxxKkIAunsdzwY7BOkdRPhTU7ATpyX69RIg3iAqvw/PbjXW/Q1OVm
-         zgK5FeDxT+7HevN6JaXqcxgG9T8dMcFUVGKYZF5ndRzxnuajA2XZ/SUL1NY0YXwHhlX8
-         7fdVq7GVctMODpqgJMWHqvrIB03kU0PAMkWZilTI6oExuGbbA5GfkwmiQ0Y93KmM+o2F
-         VUzA/WSL8SeHp26Epf01nkGYl6/xHpMVfDxmQ2j6SwY749dxwNqFifMBFvacrDCe5ukI
-         RXog==
-X-Forwarded-Encrypted: i=1; AL+hErH+5nN6DP4p4irXSmF8HpsAHqwEltux2NEscz53N/B7h2qrDE3SnUlBkDkazoeYfjpyB1llA8+hXWE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bqFk4frlFTN1wEHF8enk2wtXiWFs1uGKPzCuFdRGjDfvEDaKD
-	7phNbR5Ixmv7/oK25C42o/seEZiD7Ons2nJg2gVPyfirQGE+I/IV+iipPe+qVSpsSY5NcJ9KE70
-	Af/Uk
-X-Gm-Gg: AZFdTZdOY5BKa1EPB9HRunl5HuCIKOdc0MKGWF/FjLytejAQ93CvpJB3Jm+GZoGZlUy
-	FOWDKiODtpPaI2oZHuikm0OB6g3VifHpAg1jaKVxckiL2Mf6qRwtQscL26GBG4XqxME73oV/oDX
-	J3tp208WX9c87im8Ze2idtxELLCdiVPIe//M92704vxLHT+aNvrF9NgyWbzvAYUQO8GBv9EQKY0
-	+/TM04DhofcZ0tVCBtCRNq3K2hat3jG1wxh1ERGrHTZwm0aN9qJs+rsyqWoh6LIsCh8XpWzedlK
-	R1zwTSWe85xZxq79xrg+3g0n7BKeUNp2ntOmBOJqrVWspCCdfHMeueIy+qYqpCT+zgRZUDGTxgA
-	2fj/muLU72KNSVU1uiaLEr5707AuBU1gXcmEZ9xDmaGN+SLv4X3Dqn3Z/PV+nptsYy0o86grOor
-	WEYPoL4iVgHetsgmD9eseqWf0FFtbLUhedMEew6Yv15q2ttPtWSNUpc6JyZzsv0dtYU9oEn66gF
-	MrYCh7P9EmYHOlbeySWhnHSQw43Rr/rGWlCyDFp8s0379zVnChYxzLfMvfqiZxmTiR48IpFsWUS
-	PSGOrrENpkcBwASDOL+cVnq51vU8+Vy6LCpI7Qri72s6Exzf2lnWPysuyoI4vURezqMtXQ==
-X-Received: by 2002:a05:6830:440e:b0:862:c685:849a with SMTP id 46e09a7af769-863f88505ecmr13073197a34.0.1796744251579;
-        Tue, 08 Dec 2026 07:37:31 -0800 (PST)
-Received: from [192.168.254.51] ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e6241sm14237962a34.4.2026.12.08.07.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:37:31 -0800 (PST)
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
-X-Google-Original-From: Benjamin Coddington <bcodding@hammerspace.com>
-To: Jeff Layton <jlayton@kernel.org>
-Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Mike Snitzer <snitzer@kernel.org>, NeilBrown <neil@brown.name>,
- linux-nfs@vger.kernel.org
-Subject: Re: [PATCH] NFS: fall back to RPC when LOCALIO can't start an I/O
-Date: Tue, 08 Dec 2026 10:37:29 -0500
-X-Mailer: MailMate (2.0r6272)
-Message-ID: <242363F1-64AF-4DB7-AE91-41CA06F741D2@hammerspace.com>
-In-Reply-To: <20261207-localio-fallback-v1-1-134e5e028ca0@kernel.org>
-References: <20261207-localio-fallback-v1-1-134e5e028ca0@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4+IM17J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1A11F00A06;
+	Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744363;
+	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=B4+IM17JLAsaXmqnoXCZPukdBqgOADaQcTb372GPx/m1ZM+n64cHy0qeh/u6p6a+v
+	 RknUZr4Hmx2rVSI6T2+fkD40SjzO8SFQXTkWv/TOKZQkbeqvep8VElspUfD2sG5dO8
+	 T2Yp4Cg+gVLdivkdfjMY8+xWOTJRY3f3aeyrNCuiSAW/8nMYKUp71shxQnYI0Gr7Kl
+	 Xk9RSbqcNEQ2jTyDeCU7YtxLWfYCU6KSZRp9AeEf9U9fNfUJB43OMHRkw43Z+Dkncd
+	 +0i6frSy8pj9MDIR40FpqeHYtpx/jGSMfyucXiq283kWb03XQvmgLdq4C6cDd297H2
+	 bNto3qPiL1vpg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 358C1F40066;
+	Tue,  8 Dec 2026 10:39:22 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 10:39:22 -0500
+X-ME-Sender: <xms:qiQYaznTwR2Zg2HzMizY_m-3ts-lLz_jDJglvU3F_bgSvbbortyHZg>
+    <xme:qiQYaxr5ZtGiTDpdyH1pKaVGWkqo3xuGoITNSWntSWYh5j7BeLAVsgiNfIT-hodhi
+    OZ-EyP60unROyOoFRtCBMnNz3NfJWAMVCUV67YuErms-fkhBNmsL4HU>
+X-ME-Proxy-Cause: dmFkZTFDcznxYD/kEe2O/omXf9kwnzZTu10B5YTDdNl4yHnNjS4vbVf24y+HgOhLxG+Sz8
+    senBXoxR9KpHeHgi+KdQjQjfdYWofk4BwlS3c28T8s8dyUyX1bbO6DdSmlXOc9PdpdA8zV
+    +uWl4Ft6e4CjpNG6hAFl6Cgv09DPGPu+8jhSmOu5Bh2RQSkpsnP3bTrEhla8YhUIBMlEEe
+    UobK34AWgGdW2GvnwqXS2FruMR7ww9UZqvcBOVbRLtwzTmR3gAVazwJIHl+ncBAjBbP8C3
+    s1Dm7CwYkd48+bs6NXDlmdhjDiXjYKx6w3+hfJwe/MVcNQqWwiKWRV39Hk+0zEhaEWjQjB
+    kpnn3CC0ClWTEWiCFkD0oJnFeIT2rRh1VY0JISsAcN1zZaRkHrbycAa9dmBMlaKzd77ngx
+    SwSsylzhNUgkUFnwB5y/u7hK+YznPy6abX8wnEHbBurrQt3ZFeoLxP1+g/G4bMpGiI6f9d
+    KQ4eTLhng00BwkZ8SJSg9EGDvAPURPGN4E88W9gbnYJUXegphaCfLZGQIFoWXgiBWRgdog
+    K57APkL5pkXxVBwZWEfUVsbaEfkGsuLswSTD7Hpd0UhwcZTHf/q1WivCpWbkpe0/M3g6+D
+    0cOUc6VmZs6SDkw/4ftKksoNJ92uGCenuuqFD6tmmIaK3T6kKGHd4zBFJU5A
+X-ME-Proxy: <xmx:qiQYa725U40dndxSsyuHtC9A3WPMJTVRBqGwLz5Mt-0UXSRnJj10iA>
+    <xmx:qiQYa6iZY5d2WMXRm8nkg1gVUU8S1yWFpJaK5v6BkBdPdVS8Kfv_Wg>
+    <xmx:qiQYa8lYXBG16LH4h1OfRvSoBL1xj-MmwNb2dSCNxe4_iVO_4s2bfg>
+    <xmx:qiQYa4ZKLvt3bMSPzHDhSMqRk0B8WgjH4_FmQuu_MENX-uIGbE97GQ>
+    <xmx:qiQYa_FX2ORQEyEdcaXoVdsPWesfdUjh0KmAeZLufgg-qrmUxG26_D0s>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 18755780070; Tue,  8 Dec 2026 10:39:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -102,79 +77,50 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: AarnUgkMEl8J
+Date: Tue, 08 Dec 2026 10:39:01 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Mike Snitzer" <snitzer@kernel.org>
+Cc: "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
+ linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
+ linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
+ "Christoph Hellwig" <hch@lst.de>, linux-nfs@vger.kernel.org
+Message-Id: <4fb19a99-fd82-498b-adf1-233bf4c6462d@slotpi15m67>
+In-Reply-To: <20261208040551.94273-6-snitzer@kernel.org>
+References: <20261208040551.94273-1-snitzer@kernel.org>
+ <20261208040551.94273-6-snitzer@kernel.org>
+Subject: Re: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD
+ syncs
 Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On 7 Dec 2026, at 11:03, Jeff Layton wrote:
+Mike Snitzer wrote:
+> @@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
+>  	*cnt = 0;
+>  	for (i = 0; i < nsegs; i++) {
+>  		kiocb->ki_flags = segments[i].flags & ~sync_flags;
+> +		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
+> +			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
 
-> When nfs_local_iocb_init() fails, nfs_local_doio() returns the error
-> without completing the header or putting the nfsd_file. Since commit
-> e43e9a3a3d66 ("nfs/localio: refactor iocb initialization"), that
-> happens on a GFP_NOIO allocation failure for a WRITE, or when the local=
+NOKICK depends on the vfs_fsync_range() after the loop, but an error
+from a later segment returns before that sync runs:
 
-> file has no read_iter or write_iter.
+		host_err = vfs_iocb_iter_write(file, kiocb, &segments[i].iter);
+		if (host_err < 0)
+			return host_err;
 
-There aren't any exportable filesystems without read_iter or write_iter
-in-tree, but if there were taking that path would previously turn off
-LOCALIO for the whole client.
+Suppose a FILE_SYNC WRITE splits into a buffered prefix, a direct
+middle, and a buffered suffix. The prefix completes with NOKICK set,
+then the direct middle fails with -EIO or -ENOSPC. The prefix folios
+stay dirty and counted in WB_DONTCACHE_DIRTY, and nothing schedules
+their writeback until periodic background writeback finds them.
+Before this patch, generic_write_sync() kicked writeback for that
+prefix.
 
->
-> nfs_generic_pg_pgios() records the error in pg_error, but by then
-> nfs_generic_pgio() has moved the requests to hdr->pages, so error
-> cleanup finds nothing to clean up. The flexfiles callers ignore the
-> return value. Either way the header leaks, with its requests still
-> locked and its folios under writeback, and anything that waits on that
-> writeback hangs. A header with a zero byte count leaks in the same way
-> through the early "return 0".
->
-> The RPC path is still available, and nfs_initiate_pgio() has already
-> set up the RPC task.
+The client sees the error either way, so data integrity is not at
+stake. But those DONTCACHE folios linger in the page cache. Should
+we care?
 
-^^ hmm.. technically no - but it has created the RPC task setup data!
 
-> Have nfs_local_doio() put the nfsd_file and return
-> -EAGAIN when it can't start the I/O, and have nfs_initiate_pgio() send
-> the header over the wire in that case. This covers the MDS path and
-> flexfiles; the files layout driver never uses LOCALIO.
->
-> Fixes: e43e9a3a3d66 ("nfs/localio: refactor iocb initialization")
-> Fixes: 70ba381e1a43 ("nfs: add LOCALIO support")
-> Signed-off-by: Jeff Layton <jlayton@kernel.org>
-> ---
-
-Looks pretty good -- I have a comment down below inline, but as-is:
-
-Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
-
-=2E..
-> diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
-> index c76c32a33be5..88944a210bec 100644
-> --- a/fs/nfs/pagelist.c
-> +++ b/fs/nfs/pagelist.c
-> @@ -809,9 +809,14 @@ int nfs_initiate_pgio(struct rpc_clnt *clnt, struc=
-t nfs_pgio_header *hdr,
->  		hdr->args.count,
->  		(unsigned long long)hdr->args.offset);
->
-> -	if (localio)
-> -		return nfs_local_doio(NFS_SERVER(hdr->inode)->nfs_client,
-> -				      localio, hdr, call_ops);
-> +	if (localio) {
-> +		int ret =3D nfs_local_doio(NFS_SERVER(hdr->inode)->nfs_client,
-> +					 localio, hdr, call_ops);
-> +
-> +		/* Not started locally: send it over the wire instead */
-> +		if (ret !=3D -EAGAIN)
-> +			return ret;
-
-An UNSTABLE WRITE that takes this fallback gets nfsd's real write
-verifier, but the COMMIT that follows will usually go through
-nfs_local_commit(), since the local file still opens fine, and that
-returns the client-side cl_nfssvc_boot verifier from
-nfs_set_local_verifier().  nfs_commit_release_pages() sees the
-mismatch and redirties the pages, so the data is written twice, on a
-machine that just failed a GFP_NOIO allocation.
-
-Could/should we transform the write to NFS_FILE_SYNC for this case?
-
-Ben
+-- 
+Chuck Lever
