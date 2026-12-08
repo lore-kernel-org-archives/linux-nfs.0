@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732041;
-	b=in7Nt8wgdIbNjpvUE/mYxKS1/IOSS1CMflu2tAXf9qz5AEI9hExGWSXbMlAOqc7Cugud
-	 XsPOk9xrpg+IQfeDy036HbrFlS7FMm/2s3+lpQXtAXjzRMovv1hwDsrubOQ4jKly86cw9
-	 sShgnClnUosZO2Pxnha6hVbrmkKgYywCCuirbFqD/uq5ec3aJmpuxE0GZ8qp4FtOlkeMR
-	 XaPpHWYMgKgt9kY9JNMzBa2pMEsOLYn7JKaT0r1S/KIObSwx763Tt40hnx2p0/7i5pdZU
-	 ccoD7R6bp0xjLmyqs+VjiuoKIIyOco7yYn6PoU5fN7udy6DUaKf9OluLNo/+c9hDGOQ==
+	t=1796732187;
+	b=izQoLEbAvpXQIpRfX/Z+z1xzDStUBN/zSsH5S2gKz3GDS0p5bihvtPUuAvXHqIwELR3s
+	 ldGxJnp16ln3bvWCi5MNg72L4CHsGLVZHnNyoLm1utKgW8ybjVVERvt6E6m5mb9c0CVvh
+	 ve0XfUZHb4ar0/YYAHMLX9BwacsklqvmdBKfJKQkNuMQlfNnXgxTykdKHXI0kr2guTjIQ
+	 UqewJF1i8G4g50wR2gPkBKfVBLdfQgzuaIHxMMJMq3Q8fru1M7jkElTrzTymySOmZgyrM
+	 gUCJqlxgGiiT6pNeZ0NHKyfej9dxvLkgEBX16htnAibNnU/7ij4rVV/75defbKiDRtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732187;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=DDKIvD4cScew8MBcEy+t1oFbB5b6AAegq8wn2gqxpv4=;
-	b=q87ZzJLmDfpR6RoG6xcOSZ0UVW1gL5tfVOi/shBAZYeEcz+4MbMZPHhrpgZGYRJ4bO7V
-	 e5t9ileiDyF0nmM2nuc77Zgo6vUrBr+baOx8x3Oz5DEAo2bIbD8LLWaC+gh+f4lUa5CXx
-	 r6Khv0EdqkPTSZfgWAB5Kn5FFLOM7s79cYewL5z7EKJeTcC8YRY0KzfWRD78Z5vuhHoUn
-	 CAXqeRQDOw+xAosLYWbTJG7IceaWnEvvulctrfFxx1UKTVabBVxLqFOCwE86C//gRlvT1
-	 I+KoqXxUyyCJiEpZaFRgy5/wmQxJXZlzWWJRr5sj0Pbk79bCdSO/LKyewval5krjx4A==
+	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
+	b=srRdBOphSaXBDbho+sWOzkne012OM/SyaLuMYZXiex0JBLRACSbaA39Qi8880yiiZQ8Z
+	 u1sDfqTC8xz1PyBoRBmCQkj4ZcVTzFY2K2GvhSsWelNUOGXHkNoohztEMbxPhDU48YbA1
+	 A8lDr1kZHELdUtVMNnt92ZK30zOK8p6Ik7URa1wTerHdAAWR987MxI3UIReB63KvDYOPS
+	 P++jC5mhpEzgpLVK4D6ozJiHURfEDZBdXpUph80JW4KyTd+cdlGAkRlncpUAbSfyu68Tc
+	 JaGWu7lmAomyxRva/oE9E4TZNLbdKEmRjOLFMTR2avfnD12mmYIxOFTFkKUrBJEeV/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLLltEdx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU6CwtR8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A4F606A31D;
-	Tue,  8 Dec 2026 12:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC76606A31D;
+	Tue,  8 Dec 2026 12:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLLltEdx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24411F0092B;
-	Tue,  8 Dec 2026 12:14:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU6CwtR8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8386B1F00A04;
+	Tue,  8 Dec 2026 12:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732041;
-	bh=DDKIvD4cScew8MBcEy+t1oFbB5b6AAegq8wn2gqxpv4=;
+	s=k20260515; t=1796732187;
+	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TLLltEdx657ed03nS3eKUcHDMpFKuClicdFI90h1qxJqeZ8x9m06FfWad4EjwoLtK
-	 KpMcMDjAhXW11NWpwpfOYCUTxJTFzDIS8K4mqJod8MR3SUBjSdaL2bf6v6R3tLJorQ
-	 P0zJNh3o1BsHs4qTNT2PdXDj1bPF1W7+LqdEOQj1BmshHEm4CcO+l1aHn3mgEF51/w
-	 fGYeQ1L4s9IeGJ9UUfP0/RemezeAW/ee12ladZp6M8LI1PgH0wppm5yz0ytAgj5pK3
-	 JwnwnsMjaEtU0PisPUWs19DJ0ZgN/Dg+6Xee3FjLKL/NLP2GETGqR0GPui+jq7nyVm
-	 E7TJbAS77U6zA==
-Message-ID: <94ff07bd323271bb97085ddff36487da4277e73f.camel@kernel.org>
-Subject: Re: [PATCH 2/5] mm: take a folio off WB_DONTCACHE_DIRTY only if it
- was counted there
+	b=hU6CwtR8YyaxI+3eH6jxTYKBf3rAotuJPDpG74cAmCzDZYnRpR9M81I7cb8XhToV2
+	 fQ+rJxowwNoU4S1a1nv2GCQAeHa/C5G20v/PS2IpRDYJWg4HjdQAcauzCl3i4TT4ES
+	 NAEZZ0GUC9j+Jro2kRj4jl0R5WstlPbv7w4FjdI6CpBkr1Aov3C0qrzadZtTgldTQY
+	 VxSDpx84ofBSAvTdSypZGrj/EiALmg3QtXmNM2urRsCfISlY9J2LrVsbJX0McKBhEd
+	 tFYhvqs1vlQLsGNZzDJqaw3LJ2pntabaHrJtp5ETQOgeStFqQ5Hps/KQ64Uqvb+Nke
+	 186SCk5Cbj2PQ==
+Message-ID: <cbfe901f98e03e6d9168926afdc159a0242e5cde.camel@kernel.org>
+Subject: Re: [PATCH 4/5] fs: let a DONTCACHE writer that syncs the range
+ itself skip the kick
 From: Jeff Layton <jlayton@kernel.org>
 To: Mike Snitzer <snitzer@kernel.org>, Matthew Wilcox <willy@infradead.org>,
   Jan Kara <jack@suse.cz>, linux-mm@kvack.org, Christian Brauner
  <brauner@kernel.org>, 	linux-fsdevel@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>, Christoph Hellwig <hch@lst.de>, 
 	linux-nfs@vger.kernel.org
-Date: Tue, 08 Dec 2026 07:13:59 -0500
-In-Reply-To: <20261208040551.94273-3-snitzer@kernel.org>
+Date: Tue, 08 Dec 2026 07:16:20 -0500
+In-Reply-To: <20261208040551.94273-5-snitzer@kernel.org>
 References: <20261208040551.94273-1-snitzer@kernel.org>
-	 <20261208040551.94273-3-snitzer@kernel.org>
+	 <20261208040551.94273-5-snitzer@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -140,48 +140,67 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Comment from Chuck's sashiko. It might be a reasonable optimization,
-but can likely wait for a follow-on patch if so:
+On Mon, 2026-12-07 at 23:05 -0500, Mike Snitzer wrote:
+> generic_write_sync() kicks DONTCACHE writeback after every
+> IOCB_DONTCACHE write that is not IOCB_DSYNC.  Some callers sync once,
+> after writing several segments.  NFSD does this for a WRITE that the
+> client sends as FILE_SYNC or DATA_SYNC.  NFSD splits such a WRITE into a
+> direct middle and buffered DONTCACHE start and end segments.  It takes
+> IOCB_DSYNC off each segment and runs one vfs_fsync_range() over the
+> whole WRITE.  Each buffered segment then kicks writeback for folios that
+> the caller's own sync is about to write.
+>=20
+> Add IOCB_DONTCACHE_NOKICK.  The caller sets it with IOCB_DONTCACHE when
+> it writes the range back itself.  generic_write_sync() then does not
+> kick DONTCACHE writeback for that write.  Nothing else changes: the
+> folios are marked as before, and the caller's sync drops them.  NFSD
+> sets it in a later commit.
+>=20
+> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+> ---
+>  include/linux/fs.h | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 016eeea5da5bf..62a1a9859c2a1 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -358,6 +358,8 @@ struct readahead_control;
+>  /* kiocb is a read or write operation submitted by fs/aio.c. */
+>  #define IOCB_AIO_RW		(1 << 22)
+>  #define IOCB_HAS_METADATA	(1 << 23)
+> +/* With IOCB_DONTCACHE: the caller writes the range back itself, no kick=
+ */
+> +#define IOCB_DONTCACHE_NOKICK	(1 << 24)
+> =20
+>  /* for use in trace events */
+>  #define TRACE_IOCB_STRINGS \
+> @@ -375,7 +377,8 @@ struct readahead_control;
+>  	{ IOCB_NOIO,		"NOIO" }, \
+>  	{ IOCB_ALLOC_CACHE,	"ALLOC_CACHE" }, \
+>  	{ IOCB_AIO_RW,		"AIO_RW" }, \
+> -	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }
+> +	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }, \
+> +	{ IOCB_DONTCACHE_NOKICK, "DONTCACHE_NOKICK" }
+> =20
+>  struct kiocb {
+>  	struct file		*ki_filp;
+> @@ -2702,7 +2705,8 @@ static inline ssize_t generic_write_sync(struct kio=
+cb *iocb, ssize_t count)
+>  				(iocb->ki_flags & IOCB_SYNC) ? 0 : 1);
+>  		if (ret)
+>  			return ret;
+> -	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
+> +	} else if ((iocb->ki_flags & (IOCB_DONTCACHE | IOCB_DONTCACHE_NOKICK)) =
+=3D=3D
+> +		   IOCB_DONTCACHE) {
+>  		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
+>  	}
+> =20
 
------------------8<----------------
 
-Thank you for your contribution! Sashiko AI review found 1 potential issue =
-to consider:
+In hindsight, I really wish we had split the DONTCACHE flag into two: a
+DROPBEHIND flag and a KICK_ME flag. They're really separate things and
+it'd be nice to be able to specify them separately. Oh well.
 
-- [Medium] mm: clean dropbehind lookups take the mapping-wide XArray lock
---
-
-commit 8877e2d528e955e207a8cac49bba5c2994542cea
-Author: Mike Snitzer <snitzer@kernel.org>
-
-mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
-
-This commit serializes clearing dropbehind with dirty accounting using
-the folio and i_pages locks, checking both the dirty bit and dirty tag
-before decrementing WB_DONTCACHE_DIRTY.
-
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index 26f776e679ab..fd79ca97cc75 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-
-[ ... ]
-
-> +	xa_lock_irqsave(&mapping->i_pages, flags);
-> +	if (folio_test_clear_dropbehind(folio) && folio_test_dirty(folio) &&
-> +	    xa_get_mark(&mapping->i_pages, folio->index, PAGECACHE_TAG_DIRTY))
-> +		wb_stat_mod(inode_to_wb(mapping->host), WB_DONTCACHE_DIRTY,
-> +			    -(long)folio_nr_pages(folio));
-> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
-
-[Severity: Medium]
-Could clean dropbehind folios avoid taking mapping->i_pages here?
-DONTCACHE readahead produces clean dropbehind folios, so parallel cached
-faults on distinct prefetched folios now serialize on this mapping-wide
-lock despite needing no dirty-accounting adjustment.
-
-This is a locking scalability regression from the previous flag-only
-clear for clean folios; its throughput impact has not been measured.
-
---=20
-Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
