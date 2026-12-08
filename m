@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734716;
-	b=wpjinrLZBE6CJsVBHKAPmTzZnl34OqYSnafrGBH4t+b132o4HiHWOvQsGqRkQ6EyXUaU
-	 73h1Wzi8TyvSd9od1o6at2P85jRGOyqBBIzx+TKMBufvpq6FB0fVOlMpNNJsN6q1fXtCO
-	 gK4zlAJM1sso0Rk/TxQ8jqkP3PB+2jXCyW1NohISw1IoNI7KYOnYAn5QPy7YBfGWoGFQ/
-	 YwgUFeHMni8kUP5E6dTZvIEWcgDIsJmXlNMiMk6jUlWWo0Sf/XTeH4vDFlV1rPM87jcBu
-	 T5VHH/mikUpjs7GKhyrA2sIg9UgqjUlr1kuHZAaiyKM2OMLYMDAcET531YaJrdiH44w==
+	t=1796734718;
+	b=TBy4tGkHNewgkNqupp7IE+etKmN9/HONLWz7HLIwJAbOG/rJbLQAhasft+yvJ8zyEXSp
+	 tfFX1C2C5dtWYty7+L3TWn57lwn5U/O0YDoQWEQH1rE1NOiXZHf9L6AnMiM0IFMUcGmru
+	 oU+iyKmsxryGsMJlAW95Q5ASRRzf61N9/rOMPD3VcByKCd+TGAaDySotQA9c9/uynx60g
+	 NLT7A84TkmR/Y6yxFRAAJJSo0Eb1vyBcoS62VgTz9a0ozQxfGnELi2zRbS11hiKbwLWnt
+	 Nesrqe0RtI1sWR+0VNWH6lAPnAXoga2cWrFXOOVeJK/dBzcnsjweIGa9KvgPPNBhQJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NHupr3Dhr9jhi/SCNp0yFOHNkmPitve9qE4zv54RrfY=;
-	b=vc0iABFdfL2cM8keDymsfkSGOYDZPoybdviS1q5STSYOTprnKesqJGM7LESObJb6DrPx
-	 ve0bcIwS3tM6JOcKyEO3GBsl9yXgUYGy9kGepRXHbZ5LWm5vyiFKaSqzCaGYkIQOqUjjS
-	 EbAs6DU43QjKdnUIc4bchIFIdOzcXpF1Q7xisUXHo8tS5xiPth6Kzraq7GYsZrS8xiDYB
-	 jjqga66W5VSyRPwo30YnJeXamYznxwcr0J7v+rmdddXE8yDYBVZp+jC5JhsiKq2mTKsVq
-	 bhwfSDS2sf4GSZkRhfPOuZf2bMIhEfBZl+dbD8DXaJ34E73JiQ2K1LdFxaY+95nhc5A==
+	bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
+	b=BtZjocnCRFYfVhQlaNpXiQofepYPe2cn8qjSgW6VfN7i1BGJQJQfgRmiB7N01CHBsVsi
+	 rZuk1wGgWN/a4UO2WXuvAqpG9aC5sDzsg9XMOlyUsfc2OvUZKkzyGP1koa3Gr2Uu489lS
+	 cGqCh8hJBGY5Hsy3KyfOhCIQ5DIzR+RcZTSjnxwvJJNFRTE8uqLtcr6yJESJbh52j4Fse
+	 1bXsX6yzdakrHIDgVuxrMkwu23D87fLx9wuschVt0Z8y/fXsD0wVlFACZwXQREpg9G/a/
+	 QyLl2hlAfeYYnPpAEC8Qhe2nGkmzsq5i6JzldmdEW37OD88wSFOPZv4iRLxAxYrAuVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=CrJMXwUh;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=RbtWlEKz;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A61606A68C
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 12:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A61606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9878D606A680
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 12:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9878D606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=CrJMXwUh
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ac9e15640so3072846eaf.3
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 04:58:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=RbtWlEKz
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71ad2c6491fso520627eaf.0
+        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 04:58:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796734715; x=1797339515; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796734716; x=1797339516; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NHupr3Dhr9jhi/SCNp0yFOHNkmPitve9qE4zv54RrfY=;
-        b=CrJMXwUhiI64EyVTxvuyQIHAFIp4npl05qn6YPwPEjP3WDzpxpPRPbjgUgA2d5vWp2
-         Ot97NluGCpmZFYMqaNFYkgxiTKhZIbPxUILmPqvxALWiY/425ol7q+vk9vwppjS9hV2l
-         lPovnIhr4mqdYL7OhBXEytohdC6JmnSsCog+HaqvID++AX++0MOo23KWdRYOzI5Myx+l
-         GrEE+h9hSUhUPwhKDiBrUYlndyERwKUZZVKQe5YMuWuCH3X2ex5tQM/SMq9PJeIUlv7q
-         e43PKlksRg0JwysTxyFAF71PerwIFwWKP1c5IjfSREzk0nyjo16hcPf3pUsPEFdsy2IJ
-         5o8A==
+        bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
+        b=RbtWlEKzKAGyW5iAY/NB+oK0hH/C5fpFo1jkXv2TJWZeADwlw8l+yjgrXmdcz3PkrO
+         Mzc3LbC1+cCVZMuIijQNhhPbvCvqZFJwDL+MjSEYL8ZJYtnx8KjbgqQ6glioPqn7Dggu
+         gWzWTGgG6OyfeycvefnYgcPA+YEmxrQfG/sQD43swMBX2oTTuqUD4vkq+vQcC8lmb8lN
+         71BdYTCZew59OOoacHqwfdYDP+YOgAcwvk9X+ahnHkYCldZkktjjs9t0OsBWGWTxL8bI
+         DPQrMMFHckUROJ96+RFsFrZyj5rPcLZnvW3Ngw5ReB6g5ExvKsv8SFPI7tAeBgXT2rp8
+         SjaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734715; x=1797339515;
+        d=1e100.net; s=20260707; t=1796734716; x=1797339516;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NHupr3Dhr9jhi/SCNp0yFOHNkmPitve9qE4zv54RrfY=;
-        b=kENdekgvFTAW10XCoIADKtMv7pkJrPWJmYvOhXVOeEQgbC0clzNyLY77n10qzv+7vz
-         rQDFLy3ay2aYdKzmvM7lpvrn+HFNHQDBMhySFvnGkXaneh3vRahu4nMxzR8/4CTv0pQd
-         FdnqgXflVXYncJCdSpeH0Rwbqp/UN8Htl4fo9v/Uc686fwVVmTA6ATojrGeP6ccvXQfO
-         PtzKSDKF5EGsWKbWjhGdU6zEkqEYFOHbMNAFPM1HVNyn0bO+LKmQRdnBkvnzpZWn4DAD
-         0p/vH6yDR26UCDRmOm90hspmr5XI3r7IGSVIJgbU2gZ8lRe7wU0p12326SSZEM+xJBc2
-         oAJg==
-X-Forwarded-Encrypted: i=1; AL+hErFSse/6ZpauiDRYxgHrwoo0aVPiCiA3+83/wt3rL1npMAc007eP6M+tzWdoFxdOKGVRveaOVgx7mkk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZNd15t1mExRyvu1cC1bAXKdNkDwCgf70WnvnOYSiQYxsYZ7oG
-	Yj3BJWxvwEtCdD9jjL8GgXc6DbveMXDQ4Ml4Lkq2Adl1Vc+TndL5pzVWsNRtrlC3RK7szQ4lR7n
-	lTHY3
-X-Gm-Gg: AZFdTZeyolP2tHG9Gt2zT4UFlZ6EwFd0lUbBHeq13esMMSiY/se+9Nl4mv+5fk+Obgy
-	IAigNhqFxA+vX5f2/CpCuu1GSJKt+cjWTEa3IibedJPtudxUaCjziWFBnyQqNqgwSmg2bilzY4z
-	HfuSoRCQ3N+TV3RS7zAJOaZqcSlBUaM6tDwA4aRib09cl1HRV6GEnK/0VCPmWU70gu7Z+t69tUp
-	GHClCKpj3o5mftaHnwdaDuHigKdoYg+htmi7XHe/G1iQIged9v9aB1lVpZAciWZfd/UQ7zbsHAg
-	E6OF2x+u2FTiBqS1qjWpVdI40VwBOVjR7Xjy6Ts1Bj/4iGE+WJLiAZj30Q/IHI2z7WnMZpTcKSE
-	TklAMIEEzSvMUWCH8d6JCm2uoqEUSRQJ2aPKUF7m3sJanRDRvAnT77xtb5UCoYASRozcdn5nkn8
-	yF9INsbHxKCMVrD8TUa6jPHa3va4ZAZU7B4qWvnMwqUkNosgonufTt40HmqCdOnUH9vt2cOwWOj
-	Ua9Nt+hlxcHLj08Ll6yJT/ZxFcM1pQZPD5GzlADdGoqbYsLXMzSnEHfvU2NKuUXTfPviVKXFm/E
-	esrwpkbQvnXKLl/XKMmrsDZ+GNi6W4baJT7a77rXlCyxz1SlPHZUYt9qDNnhEHqkOoc5BCa6oA=
-	=
-X-Received: by 2002:a05:6820:a70e:20b0:71b:cf5d:a82 with SMTP id 006d021491bc7-71bf203aa91mr8250487eaf.31.1796734715353;
-        Tue, 08 Dec 2026 04:58:35 -0800 (PST)
+        bh=H2hBZX6LIz425IQmjNlbKu7yxcSfT/ESp9X6lG3UtDI=;
+        b=MDyoRSlOfzJ99OOiJvfF5EUMAkeDyInzQWbsMBsdSP6t3RlNcKabziKoyg29QPrxjv
+         q/5kzrM6Z0I5WLPJqLnPanRouJ/GDCLjG/my4XDGZO+iZUzAoPqloIZDo2ZrcMZY5xa1
+         ZOfzp4X21C5j7wzjFBuQPwwfdpb4YNTr035QpYD16ChD9jb0Ct1OKedWhOaRhz/hYQuy
+         8gBooWVXAxwiuO5jBRB8yavGQtQlu3NLlZn8nvW+z2c5WNwJNghMyrXl0aSPzZf4jvyV
+         zoUnWhpA5BB3gSJFxhhv9RGqz/3n8DhCsZwfPJQxStpFAKEzVZeiz2SjTt7gLTAOBOV2
+         QQZw==
+X-Forwarded-Encrypted: i=1; AL+hErGf1XLLa5JPRNgteCG3iH8hZxjQ0+v6h1I95vFqPkL7WiJd0lioqHCbbbT4Zkss7HOdjhdpm57RboM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JZKO+i56KRuoV4JuJQsgvzXHL3O31rgV5tdsZwt8HRfplqoIv
+	kT/TqRQ3n3I/1Qou6g0xNXSzQuaK2N1KA4dBoHFa04ulPrKGUQolfmMxM0zDwouTy5o=
+X-Gm-Gg: AZFdTZfuddFEm2AQZ+R9CXGc0lxPMhynJbAsTvg3Q/60a+msLT7AuNCDgkm2jSlcK9Y
+	u09SBOj68ngC5j0PVUKfPLOCy6TIY1vFtUNrJJ41sVLfzx2w2o4mAXj1sQGRKGMRG5oXnM4SU4k
+	Cpok30wB//JE8qxAZ/O0eFWblPBZkEE9iRGejK6U512Zk+nVRbCT5v8R2GWTfzXmhjErsqrABDh
+	d1hR8MQxbzAmr5xjkuAea9Tzups0tno9wILt1JSwBezDjz5wsfcKLl9eMgIKkts0Wqb8Bakuyru
+	QdtjKY5u2c1AS2bwI0SYEelemG+VarbAhvbS3UpqXFV1KK/IbhG2DFYPVfKn/6b8UIAY5d5c3AA
+	h3ff8B9MpFgYHH84IE4VKK7Zw3tHbwNasvKD9Z5iTbWGYx++RDJIdwQgBy8EAQmfL1726DYfAy8
+	sIcRJ4JSiap6j4hhpxhv5ZmX6wZ0eplR+st8c4uy4civ/omsaUSE2Sxbh/gUdqS03wylr+cXMNJ
+	4JBLKwk8iUHFfFu1zCJ4VKkDA11cCFyZ2SLYAE7O1cOZhTUKxEBJHb3UiGZssBakYynjAoLPv2r
+	xysuyFbrcwZ1D2vZ8gJheVk7yKWy3IKyPbYEgI7VQaqLE109zlSZFkEU+Q+FSDA/qtqBfQiO+Vd
+	UiFxAgEDD68jjpWMq+A==
+X-Received: by 2002:a05:6820:2911:b0:6df:7512:951b with SMTP id 006d021491bc7-71c1b032b4amr1946838eaf.40.1796734716316;
+        Tue, 08 Dec 2026 04:58:36 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14239908a34.13.2026.12.08.04.58.34
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14239908a34.13.2026.12.08.04.58.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:58:34 -0800 (PST)
+        Tue, 08 Dec 2026 04:58:36 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v6 09/14] pNFS/flexfiles: look for a deviceid in the layout's segments
-Date: Tue,  8 Dec 2026 07:58:17 -0500
-Message-ID: <36455516750c23cef5df671176b65d5cbfe24372.1796732784.git.bcodding@hammerspace.com>
+Subject: [PATCH v6 10/14] pNFS: add a layout segment hold that doesn't keep the layout in use
+Date: Tue,  8 Dec 2026 07:58:18 -0500
+Message-ID: <f18ea80c31026c8551c4b06f7457af5e2d411d6d.1796732784.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796732784.git.bcodding@hammerspace.com>
 References: <cover.1796732784.git.bcodding@hammerspace.com>
@@ -105,66 +104,117 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-ff_layout_references_deviceid() walks the layout header's mirror list.  A
-mirror stays on that list until the last segment that uses it is freed.
-The next patch lets a segment stay allocated after it has left the layout
-and been returned, and the recovery for a deleted deviceid would then
-find a reference in a layout the server no longer counts it in.  If the
-layout stateid is still good, that re-establishes the client ID.
+A reference on a layout segment keeps the segment on its layout, so a
+recall or a return of the layout waits for every reference holder.
 
-Walk the segments on the layout and those waiting for their LAYOUTRETURN.
+Add a second count, pls_hold, for holders that need the segment to stay
+allocated but have no I/O in flight on it.  The references share one hold,
+and the layout driver frees the segment when the last hold is released.
+A hold also takes a reference on the layout header, which the segment
+points to.
+
+Nothing takes a hold yet.
 
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c | 28 ++++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ fs/nfs/pnfs.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/nfs/pnfs.h |  3 +++
+ 2 files changed, 52 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 49fa1894d1a0..b3f9c1abc1ae 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -2715,19 +2715,35 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg,
- 	}
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index d2ff78acbed9..58ba779a8711 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -595,19 +595,65 @@ pnfs_init_lseg(struct pnfs_layout_hdr *lo, struct pnfs_layout_segment *lseg,
+ 	INIT_LIST_HEAD(&lseg->pls_lc_list);
+ 	INIT_LIST_HEAD(&lseg->pls_commits);
+ 	refcount_set(&lseg->pls_refcount, 1);
++	refcount_set(&lseg->pls_hold, 1);
+ 	set_bit(NFS_LSEG_VALID, &lseg->pls_flags);
+ 	lseg->pls_layout = lo;
+ 	lseg->pls_range = *range;
+ 	lseg->pls_seq = be32_to_cpu(stateid->seqid);
  }
  
--/* Called under @lo's inode i_lock. */
--static bool ff_layout_references_deviceid(struct pnfs_layout_hdr *lo,
--					  const struct nfs4_deviceid *id)
-+static bool ff_lseg_references_deviceid(struct pnfs_layout_segment *lseg,
-+					const struct nfs4_deviceid *id)
++/*
++ * pls_refcount keeps a segment on its layout, where a recall or a return
++ * has to wait for it.  pls_hold only keeps the memory: the pls_refcount
++ * references share one hold between them.
++ */
+ static void pnfs_free_lseg(struct pnfs_layout_segment *lseg)
  {
--	struct nfs4_flexfile_layout *flo = FF_LAYOUT_FROM_HDR(lo);
- 	struct nfs4_ff_layout_mirror *mirror;
--	u32 dss_id;
-+	u32 idx, dss_id;
- 
--	list_for_each_entry(mirror, &flo->mirrors, mirrors)
-+	for (idx = 0; idx < FF_LAYOUT_MIRROR_COUNT(lseg); idx++) {
-+		mirror = FF_LAYOUT_COMP(lseg, idx);
- 		for (dss_id = 0; dss_id < mirror->dss_count; dss_id++)
- 			if (memcmp(&mirror->dss[dss_id].devid, id,
- 				   sizeof(*id)) == 0)
- 				return true;
-+	}
-+	return false;
+-	if (lseg != NULL) {
+-		struct inode *inode = lseg->pls_layout->plh_inode;
+-		NFS_SERVER(inode)->pnfs_curr_ld->free_lseg(lseg);
++	struct inode *inode;
++
++	if (!lseg || !refcount_dec_and_test(&lseg->pls_hold))
++		return;
++	inode = lseg->pls_layout->plh_inode;
++	NFS_SERVER(inode)->pnfs_curr_ld->free_lseg(lseg);
 +}
 +
-+/* Called under @lo's inode i_lock. */
-+static bool ff_layout_references_deviceid(struct pnfs_layout_hdr *lo,
-+					  const struct nfs4_deviceid *id)
++/**
++ * pnfs_lseg_hold - keep a layout segment allocated without keeping it in use
++ * @lseg: segment the caller has a reference to or holds
++ *
++ * A held segment and its layout header stay allocated, but the hold doesn't
++ * delay a recall or a return of the layout.
++ *
++ * Return: @lseg
++ */
++struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg)
 +{
-+	struct pnfs_layout_segment *lseg;
++	if (lseg) {
++		refcount_inc(&lseg->pls_hold);
++		pnfs_get_layout_hdr(lseg->pls_layout);
+ 	}
++	return lseg;
++}
++EXPORT_SYMBOL_GPL(pnfs_lseg_hold);
 +
-+	list_for_each_entry(lseg, &lo->plh_segs, pls_list)
-+		if (ff_lseg_references_deviceid(lseg, id))
-+			return true;
-+	/* The server has these until their LAYOUTRETURN is done */
-+	list_for_each_entry(lseg, &lo->plh_return_segs, pls_list)
-+		if (ff_lseg_references_deviceid(lseg, id))
-+			return true;
- 	return false;
++/**
++ * pnfs_lseg_release - release a hold on a layout segment
++ * @lseg: held segment, or NULL
++ *
++ * Frees the segment if this was the last hold and it has no references.
++ * Takes the inode's i_lock, and can send a LAYOUTRETURN asynchronously.
++ */
++void pnfs_lseg_release(struct pnfs_layout_segment *lseg)
++{
++	struct pnfs_layout_hdr *lo;
++
++	if (!lseg)
++		return;
++	lo = lseg->pls_layout;
++	pnfs_free_lseg(lseg);
++	pnfs_put_layout_hdr(lo);
  }
++EXPORT_SYMBOL_GPL(pnfs_lseg_release);
  
+ static void
+ pnfs_layout_remove_lseg(struct pnfs_layout_hdr *lo,
+diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
+index bbe56b682dc0..2b8e77f0437b 100644
+--- a/fs/nfs/pnfs.h
++++ b/fs/nfs/pnfs.h
+@@ -77,6 +77,7 @@ struct pnfs_layout_segment {
+ 	struct list_head pls_commits;
+ 	struct pnfs_layout_range pls_range;
+ 	refcount_t pls_refcount;
++	refcount_t pls_hold;
+ 	u32 pls_seq;
+ 	unsigned long pls_flags;
+ 	struct pnfs_layout_hdr *pls_layout;
+@@ -286,6 +287,8 @@ extern int nfs4_proc_layoutreturn(struct nfs4_layoutreturn *lrp,
+ /* pnfs.c */
+ void pnfs_get_layout_hdr(struct pnfs_layout_hdr *lo);
+ void pnfs_put_lseg(struct pnfs_layout_segment *lseg);
++struct pnfs_layout_segment *pnfs_lseg_hold(struct pnfs_layout_segment *lseg);
++void pnfs_lseg_release(struct pnfs_layout_segment *lseg);
+ 
+ void set_pnfs_layoutdriver(struct nfs_server *, const struct nfs_fh *, struct nfs_fsinfo *);
+ void unset_pnfs_layoutdriver(struct nfs_server *);
 -- 
 2.53.0
 
