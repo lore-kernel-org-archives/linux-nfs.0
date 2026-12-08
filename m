@@ -1,73 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744363;
-	b=3abG3R30zhlrlt0MFvDVwxwvp9ar7iU0oUiXzxV7ifUBMV3D6ZvCljTiHnPBKXmNOCem
-	 Aaww6qZlRavkoG8/8Dm43EPRpJFxZeVJoSVQ+V7Zpb5XhbqWldcvXoQ0uTKDWFdedpYDN
-	 ropc1MxIc50RA+/Qi5m7ozvGaycLBfZhuGkJtgLBgzJn8w2CLhzgS0AV1ETfSC5VKPz4S
-	 JwHLCT/o1TMsz+nDIH7BxQMiXJY/FzCZuOhHiHu9iPKG4hDRn1cUpl5obc655Yf9yZmTk
-	 ArE/NTbQtCfFIswtmX3bvegPBquuErIJ23ugrVfVJhTmdxRegkkhRSbJIvOeU9EZXyA==
+	t=1796745237;
+	b=zTZyyPWyJeclr3RGKB3J6kceUwIO12d9ohP6as2C162TvvitiiKUFV9mJ+Ug6GK9MSFf
+	 ICtNnnWx7K6On/A2VS4oZtK04cH6MeS94NFfLwYUaMIAKCIg2zf24rUU4g75mObdeop+P
+	 G9MMped58HUr5Qv1UN+3ZihBcsvc8V5fDzXNKQ4opd/ADEOvnzC+xgP7jyIAH9P5g0GCP
+	 z0ErmF6b9ALAVzS03tDSFp8aG/c973RMivOshsrw9DfX6eQUR2cEjCDd8C6Z19aC3GGt4
+	 jPjUSX+i59YBe5gtYL/FZWaH5aDiAswJR6VziqBF1JSfVdZphcrDP65z7QAVmLYILXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744363;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
-	b=U9RxY4eSMcJeMJodEIG5Gm6xHXAMSoJe4hkjP+JcWTp9N9pSlXyOOfuwBNOWLNKFJHS0
-	 Q0i4rBygN9ZIy2pxm6HRYglLDw0W7mvZTiQgOqEgNqhBO5Vv4VqHZbkVpm8aNMHprCNOH
-	 kTOxU4atmnqOo2ACT7w0nBgOWyefLBbxZwe2s3+wavt3pXRGBcP7mKGIdBprbljhqlCmR
-	 UuktelV2xTem3QQwknHv0hHcrsWNap0DIikygaqvVeserz1islimVe9ululX1xmcSZ498
-	 wRf9OO/ys8Ib4BEFSf9fzJ1ahodMxRN7kEuns6w5TE7WHD6xtp6fgrNiuN2usK2LX5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745237;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+J62z/Jkz+3c01I4ACL/lqe9ScixoNQeZVKeniHWJmU=;
+	b=iwfcNIIYada5D1RorKbfQjr3yOaW92rNgn008nMiIp2vzv544asYwrYdwPkQ+CO3i5O+
+	 350meILpwddZmOrSHthc7hqOjfhdX2oChV3jwa3Ln1/SEky2l7KHmTHSXpvGZ+hVqkhzM
+	 DPPops7O7mqoIpOiiQ/UXTrtrMczDpVRTt7Cc/3Re66mwftIuiKZnxd1d2DaoWgJQfsqt
+	 SfopoWxa8vS8umayiZjsSfgz91YBZ1AxU7E1qXroRHM6mon4oUpeowPlOpE8wjvbzVYaE
+	 tw8rqW5ZqiZUHMaY3TtnTrtZYlK+XKtVt39PZ+Taq5u/EqKATkPaUWc2HmDb9SBsnIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4+IM17J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR2PIgoi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F8F606A32D
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4939606A31D;
+	Tue,  8 Dec 2026 15:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4+IM17J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1A11F00A06;
-	Tue,  8 Dec 2026 15:39:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR2PIgoi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C31B81F00936;
+	Tue,  8 Dec 2026 15:53:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744363;
-	bh=p9fDficuZdqCRnRQKYt4SVT5GJ3RSGVHGcFlrC2KwPk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=B4+IM17JLAsaXmqnoXCZPukdBqgOADaQcTb372GPx/m1ZM+n64cHy0qeh/u6p6a+v
-	 RknUZr4Hmx2rVSI6T2+fkD40SjzO8SFQXTkWv/TOKZQkbeqvep8VElspUfD2sG5dO8
-	 T2Yp4Cg+gVLdivkdfjMY8+xWOTJRY3f3aeyrNCuiSAW/8nMYKUp71shxQnYI0Gr7Kl
-	 Xk9RSbqcNEQ2jTyDeCU7YtxLWfYCU6KSZRp9AeEf9U9fNfUJB43OMHRkw43Z+Dkncd
-	 +0i6frSy8pj9MDIR40FpqeHYtpx/jGSMfyucXiq283kWb03XQvmgLdq4C6cDd297H2
-	 bNto3qPiL1vpg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 358C1F40066;
-	Tue,  8 Dec 2026 10:39:22 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 10:39:22 -0500
-X-ME-Sender: <xms:qiQYaznTwR2Zg2HzMizY_m-3ts-lLz_jDJglvU3F_bgSvbbortyHZg>
-    <xme:qiQYaxr5ZtGiTDpdyH1pKaVGWkqo3xuGoITNSWntSWYh5j7BeLAVsgiNfIT-hodhi
-    OZ-EyP60unROyOoFRtCBMnNz3NfJWAMVCUV67YuErms-fkhBNmsL4HU>
-X-ME-Proxy-Cause: dmFkZTFDcznxYD/kEe2O/omXf9kwnzZTu10B5YTDdNl4yHnNjS4vbVf24y+HgOhLxG+Sz8
-    senBXoxR9KpHeHgi+KdQjQjfdYWofk4BwlS3c28T8s8dyUyX1bbO6DdSmlXOc9PdpdA8zV
-    +uWl4Ft6e4CjpNG6hAFl6Cgv09DPGPu+8jhSmOu5Bh2RQSkpsnP3bTrEhla8YhUIBMlEEe
-    UobK34AWgGdW2GvnwqXS2FruMR7ww9UZqvcBOVbRLtwzTmR3gAVazwJIHl+ncBAjBbP8C3
-    s1Dm7CwYkd48+bs6NXDlmdhjDiXjYKx6w3+hfJwe/MVcNQqWwiKWRV39Hk+0zEhaEWjQjB
-    kpnn3CC0ClWTEWiCFkD0oJnFeIT2rRh1VY0JISsAcN1zZaRkHrbycAa9dmBMlaKzd77ngx
-    SwSsylzhNUgkUFnwB5y/u7hK+YznPy6abX8wnEHbBurrQt3ZFeoLxP1+g/G4bMpGiI6f9d
-    KQ4eTLhng00BwkZ8SJSg9EGDvAPURPGN4E88W9gbnYJUXegphaCfLZGQIFoWXgiBWRgdog
-    K57APkL5pkXxVBwZWEfUVsbaEfkGsuLswSTD7Hpd0UhwcZTHf/q1WivCpWbkpe0/M3g6+D
-    0cOUc6VmZs6SDkw/4ftKksoNJ92uGCenuuqFD6tmmIaK3T6kKGHd4zBFJU5A
-X-ME-Proxy: <xmx:qiQYa725U40dndxSsyuHtC9A3WPMJTVRBqGwLz5Mt-0UXSRnJj10iA>
-    <xmx:qiQYa6iZY5d2WMXRm8nkg1gVUU8S1yWFpJaK5v6BkBdPdVS8Kfv_Wg>
-    <xmx:qiQYa8lYXBG16LH4h1OfRvSoBL1xj-MmwNb2dSCNxe4_iVO_4s2bfg>
-    <xmx:qiQYa4ZKLvt3bMSPzHDhSMqRk0B8WgjH4_FmQuu_MENX-uIGbE97GQ>
-    <xmx:qiQYa_FX2ORQEyEdcaXoVdsPWesfdUjh0KmAeZLufgg-qrmUxG26_D0s>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 18755780070; Tue,  8 Dec 2026 10:39:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796745236;
+	bh=+J62z/Jkz+3c01I4ACL/lqe9ScixoNQeZVKeniHWJmU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FR2PIgoicUXgYZKnijdpsL2r56HBQACvuGLNaqlBOm/k0zL5hcJxhlc5S/NJHmFbJ
+	 IkuQNLMZlFcf0gtLnTxZbqGZlKlqKVd5+uRZGB3lELVDE9Dz2AEoBJJuBL0kNKkdCM
+	 +qc75pOH6LrbIPl5DUSRlRP0/vvvX5Gux87w3QwVCX9IqCi4lWjh1IlOHC3Ayhetxb
+	 W4D54Z4FkLke+E+VH5jNXaWmQuFdC7FwAJ/XFM0Oj+TtC0+R/X6rcYFSpftfj3Y/EF
+	 yS1aaw8gBTcNmYvcgyQbzSiAw15VwxpLKjlR/IjA7w8Hl3rrRf+SglZi1lUEHIqa+d
+	 jtsOrYHDjVrag==
+From: Chuck Lever <cel@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Yingjie Wang <x-professor@outlook.com>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] NFSD: reject negative thread counts in threads-set
+Date: Tue,  8 Dec 2026 10:53:51 -0500
+Message-ID: <179674522216.351886.8623575308206546433.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261208075517.3737397-1-x-professor@outlook.com>
+References: <20261208075517.3737397-1-x-professor@outlook.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,50 +73,33 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AarnUgkMEl8J
-Date: Tue, 08 Dec 2026 10:39:01 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Mike Snitzer" <snitzer@kernel.org>
-Cc: "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
- linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- "Christoph Hellwig" <hch@lst.de>, linux-nfs@vger.kernel.org
-Message-Id: <4fb19a99-fd82-498b-adf1-233bf4c6462d@slotpi15m67>
-In-Reply-To: <20261208040551.94273-6-snitzer@kernel.org>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <20261208040551.94273-6-snitzer@kernel.org>
-Subject: Re: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD
- syncs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Mike Snitzer wrote:
-> @@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
->  	*cnt = 0;
->  	for (i = 0; i < nsegs; i++) {
->  		kiocb->ki_flags = segments[i].flags & ~sync_flags;
-> +		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
-> +			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
+On Tue, 08 Dec 2026 07:55:20 +0000, Yingjie Wang wrote:
+> NFSD_A_SERVER_THREADS is a u32, but nfsd_nl_threads_set_doit() stores
+> each value in an int array that is then passed to nfsd_svc(). A value
+> above INT_MAX becomes a negative thread count. The /proc/fs/nfsd/threads
+> and pool_threads interfaces reject negative counts, but the netlink
+> command has accepted them since it was added.
+> 
+> Since commit 2c01f0cf324b ("sunrpc: remove special handling of NULL pool
+> from svc_start/stop_kthreads()"), svc_stop_kthreads() no longer checks
+> that the pool has a thread to stop. On a server with a single pool, if
+> threads-set is sent with 0xffffffff and min-threads is zero (the
+> default), svc_set_pool_threads() computes a delta of
+> -(sp_nrthreads + 1). svc_stop_kthreads() stops every thread in the pool
+> and then waits in TASK_IDLE for one more victim that does not exist.
+> The caller never returns and keeps holding the per-net nfsd_mutex, so
+> the server is left with no threads and later commands such as
+> threads-get in that network namespace block as well:
+> 
+> [...]
 
-NOKICK depends on the vfs_fsync_range() after the loop, but an error
-from a later segment returns before that sync runs:
+Applied to nfsd-testing, thanks!
 
-		host_err = vfs_iocb_iter_write(file, kiocb, &segments[i].iter);
-		if (host_err < 0)
-			return host_err;
+[1/1] NFSD: reject negative thread counts in threads-set
+      commit: 292c84e14099d9e7af809b78f793133dd30f525e
 
-Suppose a FILE_SYNC WRITE splits into a buffered prefix, a direct
-middle, and a buffered suffix. The prefix completes with NOKICK set,
-then the direct middle fails with -EIO or -ENOSPC. The prefix folios
-stay dirty and counted in WB_DONTCACHE_DIRTY, and nothing schedules
-their writeback until periodic background writeback finds them.
-Before this patch, generic_write_sync() kicked writeback for that
-prefix.
-
-The client sees the error either way, so data integrity is not at
-stake. But those DONTCACHE folios linger in the page cache. Should
-we care?
-
-
--- 
-Chuck Lever
+--
+Chuck Lever <cel@kernel.org>
