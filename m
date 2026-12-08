@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732187;
-	b=izQoLEbAvpXQIpRfX/Z+z1xzDStUBN/zSsH5S2gKz3GDS0p5bihvtPUuAvXHqIwELR3s
-	 ldGxJnp16ln3bvWCi5MNg72L4CHsGLVZHnNyoLm1utKgW8ybjVVERvt6E6m5mb9c0CVvh
-	 ve0XfUZHb4ar0/YYAHMLX9BwacsklqvmdBKfJKQkNuMQlfNnXgxTykdKHXI0kr2guTjIQ
-	 UqewJF1i8G4g50wR2gPkBKfVBLdfQgzuaIHxMMJMq3Q8fru1M7jkElTrzTymySOmZgyrM
-	 gUCJqlxgGiiT6pNeZ0NHKyfej9dxvLkgEBX16htnAibNnU/7ij4rVV/75defbKiDRtA==
+	t=1796732245;
+	b=TzQexUhAP35rTsgL6AC5MVCcx3DUO8TZfwT1wJcdNU5eHY0/tjlq3CTaj+54fXz0KCCr
+	 2Erj40BtQfd8uHLqOvr4bfCSILNFHo9/abtsTFtTnGuZ4QLXeHMqAGwcKPQUnO3wh3vG6
+	 KuQpx1F7nqMyRbx9yczmjOwYx4Z6krz8c/p+UcL30acfMB9UAycxEGfgcJNcQaiLRo3XC
+	 bTNemFCJKwBUypQKZ+iUZgepG3kPBGU4VUIpDhuKNzhWlroycOsn9nVMs9byNMv9NwZ1Q
+	 OIOfePXSkUL+hMrN7p3cQ+FgZ9XrpKx72vQPG0LJy/t8WumztpUINPe8LeSsT2bgkVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732245;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
-	b=srRdBOphSaXBDbho+sWOzkne012OM/SyaLuMYZXiex0JBLRACSbaA39Qi8880yiiZQ8Z
-	 u1sDfqTC8xz1PyBoRBmCQkj4ZcVTzFY2K2GvhSsWelNUOGXHkNoohztEMbxPhDU48YbA1
-	 A8lDr1kZHELdUtVMNnt92ZK30zOK8p6Ik7URa1wTerHdAAWR987MxI3UIReB63KvDYOPS
-	 P++jC5mhpEzgpLVK4D6ozJiHURfEDZBdXpUph80JW4KyTd+cdlGAkRlncpUAbSfyu68Tc
-	 JaGWu7lmAomyxRva/oE9E4TZNLbdKEmRjOLFMTR2avfnD12mmYIxOFTFkKUrBJEeV/w==
+	bh=KBPFgreXvndidE/WK4t+ZIe6l7lYxK0hw0AtaB+PCYQ=;
+	b=Z9q5QAvidckaDolKIlj3P6KzMnI5NRwmmBydrn7mAUaMwhOA1l138jRJRHphhbFdYPQ7
+	 ssFEpbQyq5XyQaOnu7BJjBzRbqj0upZ0baqf1IBPPgjXla1EmNca9gQdmVRgJxV+JjjfZ
+	 MQ6cmIHm2W/OAz8zBAunck7hbHQJwdIx+RZQSoUxGHNzKmRTYoEr17lZVKUu7Kugx9BqN
+	 Exf+0eXPHaHqg2Bhp19t7QCbn0KDSrS0jPdFRsKfL84TgTNyr+D7S+UcUA/EIWjeNeM9s
+	 0VB32ffN3ffipOAlH4TftJC9R1oNvgZQAN4n3Fk1uAAZDL9bgLyRJLQy2cI5YDmJJ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU6CwtR8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koQgwJ5l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC76606A31D;
-	Tue,  8 Dec 2026 12:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E2C606A32D;
+	Tue,  8 Dec 2026 12:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU6CwtR8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8386B1F00A04;
-	Tue,  8 Dec 2026 12:16:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koQgwJ5l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0F91F00936;
+	Tue,  8 Dec 2026 12:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732187;
-	bh=RF+5eQVs+3O6VM38P6Ug1no5t1aFjSz7TYlw4S/maBg=;
+	s=k20260515; t=1796732245;
+	bh=KBPFgreXvndidE/WK4t+ZIe6l7lYxK0hw0AtaB+PCYQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hU6CwtR8YyaxI+3eH6jxTYKBf3rAotuJPDpG74cAmCzDZYnRpR9M81I7cb8XhToV2
-	 fQ+rJxowwNoU4S1a1nv2GCQAeHa/C5G20v/PS2IpRDYJWg4HjdQAcauzCl3i4TT4ES
-	 NAEZZ0GUC9j+Jro2kRj4jl0R5WstlPbv7w4FjdI6CpBkr1Aov3C0qrzadZtTgldTQY
-	 VxSDpx84ofBSAvTdSypZGrj/EiALmg3QtXmNM2urRsCfISlY9J2LrVsbJX0McKBhEd
-	 tFYhvqs1vlQLsGNZzDJqaw3LJ2pntabaHrJtp5ETQOgeStFqQ5Hps/KQ64Uqvb+Nke
-	 186SCk5Cbj2PQ==
-Message-ID: <cbfe901f98e03e6d9168926afdc159a0242e5cde.camel@kernel.org>
-Subject: Re: [PATCH 4/5] fs: let a DONTCACHE writer that syncs the range
- itself skip the kick
+	b=koQgwJ5lr4yOiPOpbZP2g350bDOwjmzhQ3j2wd5OYUTmtkIzkiwvW7SVLv3oHgTuE
+	 8XFLzrzVeGm6R6ShAbG3oYQpeHEE6bEM4Enhr/AydPAEszKtQPDkpb9rpsEOy6FYp1
+	 a7Kk0AchSiDf4G/aKj/9LQK0eWD0jCtVl3vjYQtTZvntvp+esfCjvpxaAl8YoZTpl3
+	 1m3rO1+8sPbwR76qqcNsq++1jtaEG11zbDZtETCiKt9v8gP+5F6HYjGeSn2WQERmEB
+	 YX/WCGNfKDO54bL6W4ch0J8CcOzS/NCUv3RpJpUtVbZ4I67fG5ZlRr0ugX46JDpKyq
+	 e23QVn9B0Ilvw==
+Message-ID: <fc618e4d054a8c9ccdccc966ab58d42662eff870.camel@kernel.org>
+Subject: Re: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE
+ that NFSD syncs
 From: Jeff Layton <jlayton@kernel.org>
 To: Mike Snitzer <snitzer@kernel.org>, Matthew Wilcox <willy@infradead.org>,
   Jan Kara <jack@suse.cz>, linux-mm@kvack.org, Christian Brauner
  <brauner@kernel.org>, 	linux-fsdevel@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>, Christoph Hellwig <hch@lst.de>, 
 	linux-nfs@vger.kernel.org
-Date: Tue, 08 Dec 2026 07:16:20 -0500
-In-Reply-To: <20261208040551.94273-5-snitzer@kernel.org>
+Date: Tue, 08 Dec 2026 07:17:22 -0500
+In-Reply-To: <20261208040551.94273-6-snitzer@kernel.org>
 References: <20261208040551.94273-1-snitzer@kernel.org>
-	 <20261208040551.94273-5-snitzer@kernel.org>
+	 <20261208040551.94273-6-snitzer@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -141,66 +141,59 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-07 at 23:05 -0500, Mike Snitzer wrote:
-> generic_write_sync() kicks DONTCACHE writeback after every
-> IOCB_DONTCACHE write that is not IOCB_DSYNC.  Some callers sync once,
-> after writing several segments.  NFSD does this for a WRITE that the
-> client sends as FILE_SYNC or DATA_SYNC.  NFSD splits such a WRITE into a
-> direct middle and buffered DONTCACHE start and end segments.  It takes
-> IOCB_DSYNC off each segment and runs one vfs_fsync_range() over the
-> whole WRITE.  Each buffered segment then kicks writeback for folios that
-> the caller's own sync is about to write.
->=20
-> Add IOCB_DONTCACHE_NOKICK.  The caller sets it with IOCB_DONTCACHE when
-> it writes the range back itself.  generic_write_sync() then does not
-> kick DONTCACHE writeback for that write.  Nothing else changes: the
-> folios are marked as before, and the caller's sync drops them.  NFSD
-> sets it in a later commit.
+> NFSD splits a misaligned direct-mode WRITE into a direct middle and
+> buffered DONTCACHE start and end segments.  For a split WRITE that the
+> client sends as FILE_SYNC or DATA_SYNC, NFSD takes IOCB_DSYNC off each
+> segment.  It runs one vfs_fsync_range() over the whole WRITE.  Without
+> IOCB_DSYNC, each buffered segment kicks DONTCACHE writeback, for folios
+> that NFSD's own sync is about to write.  Set IOCB_DONTCACHE_NOKICK on
+> the DONTCACHE segments of such a WRITE.
 >=20
 > Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 > ---
->  include/linux/fs.h | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+>  Documentation/filesystems/nfs/nfsd-io-modes.rst | 3 +++
+>  fs/nfsd/vfs.c                                   | 5 ++++-
+>  2 files changed, 7 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 016eeea5da5bf..62a1a9859c2a1 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -358,6 +358,8 @@ struct readahead_control;
->  /* kiocb is a read or write operation submitted by fs/aio.c. */
->  #define IOCB_AIO_RW		(1 << 22)
->  #define IOCB_HAS_METADATA	(1 << 23)
-> +/* With IOCB_DONTCACHE: the caller writes the range back itself, no kick=
- */
-> +#define IOCB_DONTCACHE_NOKICK	(1 << 24)
+> diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentat=
+ion/filesystems/nfs/nfsd-io-modes.rst
+> index 28235eceb0c7d..3f96524c686a0 100644
+> --- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
+> +++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
+> @@ -197,6 +197,9 @@ Misaligned WRITE:
+>      above. Set it to N for a workload that reads back or rewrites what
+>      it just wrote.
 > =20
->  /* for use in trace events */
->  #define TRACE_IOCB_STRINGS \
-> @@ -375,7 +377,8 @@ struct readahead_control;
->  	{ IOCB_NOIO,		"NOIO" }, \
->  	{ IOCB_ALLOC_CACHE,	"ALLOC_CACHE" }, \
->  	{ IOCB_AIO_RW,		"AIO_RW" }, \
-> -	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }
-> +	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }, \
-> +	{ IOCB_DONTCACHE_NOKICK, "DONTCACHE_NOKICK" }
-> =20
->  struct kiocb {
->  	struct file		*ki_filp;
-> @@ -2702,7 +2705,8 @@ static inline ssize_t generic_write_sync(struct kio=
-cb *iocb, ssize_t count)
->  				(iocb->ki_flags & IOCB_SYNC) ? 0 : 1);
->  		if (ret)
->  			return ret;
-> -	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
-> +	} else if ((iocb->ki_flags & (IOCB_DONTCACHE | IOCB_DONTCACHE_NOKICK)) =
-=3D=3D
-> +		   IOCB_DONTCACHE) {
->  		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
->  	}
-> =20
-
-
-In hindsight, I really wish we had split the DONTCACHE flag into two: a
-DROPBEHIND flag and a KICK_ME flag. They're really separate things and
-it'd be nice to be able to specify them separately. Oh well.
+> +    A split FILE_SYNC or DATA_SYNC WRITE does not kick DONTCACHE
+> +    writeback: its own sync writes the segments back.
+> +
+>  Tracing:
+>      The nfsd_read_direct trace event marks a READ that NFSD issues as
+>      O_DIRECT. It records the offset and length the client requested.
+> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+> index a990c76dce0fc..fb1e83ec4cdfd 100644
+> --- a/fs/nfsd/vfs.c
+> +++ b/fs/nfsd/vfs.c
+> @@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct sv=
+c_fh *fhp,
+>  	 * Sync a split WRITE once, after its last segment, instead of after
+>  	 * each segment that carries IOCB_DSYNC. A single segment keeps the
+>  	 * flag so a direct overwrite can complete with FUA instead of a cache
+> -	 * flush.
+> +	 * flush. The sync writes back the buffered DONTCACHE segments, so
+> +	 * they do not kick DONTCACHE writeback.
+>  	 */
+>  	sync_flags =3D kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
+>  	if (nsegs =3D=3D 1)
+> @@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct sv=
+c_fh *fhp,
+>  	*cnt =3D 0;
+>  	for (i =3D 0; i < nsegs; i++) {
+>  		kiocb->ki_flags =3D segments[i].flags & ~sync_flags;
+> +		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
+> +			kiocb->ki_flags |=3D IOCB_DONTCACHE_NOKICK;
+>  		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
+>  					segments[i].iter.count,
+>  					kiocb->ki_flags);
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
