@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734721;
-	b=APZCBLqrrv27xtod/gHHs48Vz4Z+2TrjqJwwGg4ONJ1N7wocl+Y0LW9lmTpwKm4LvZBT
-	 osAKeTx0Mp6loJNNXwWWqWeLH5nAP5rlXyMqx0HN+j2CbrNumKyLhjyh15JENJzEEUluY
-	 AQ53DKi0XByX/4rv2yO9nMShnBBqcGZLxbAxBE5wkXMhsuX1F8fRXdCITEioSx259PWef
-	 UY4Vl7a1j6iHZPgSeF6jQ7MCPYWdYlBj8VMuk5Om30m6VcO9Z6YtaZ6GnFhUH0lCp3+1n
-	 /BJ0W7j1Jje5jsBiDlBqWP8KOuK6syt+aWbd79r6AaD7VKQMMNiaQh8eAm4fxzp2rgw==
+	t=1796734722;
+	b=ffq50dlCdZNDRSRxL9cvmKy9rt+i/f5LMMVWQ6/mXQWHFFvFSOQ7xqrbPWeOMioclnl/
+	 Yq5safFLt3pKi814jRTDpCsn/iAP5o14KgZfJ58Th+RKbY/04zYeG+H5u3j66PNx4MGP+
+	 GBi/wxFKwACTRXKIOkqnV7NWbR8V3NE+YThXzFwO41kj2d+FbjiM44eLLSEkwRQjqFmN/
+	 8Q6eqZii74zX++B4RVmAaN0mGKYcD7deuCLbD8+blBn/f6XiM96gX4jLNyepMcLXIJuXU
+	 timy+IONeX+YhciQC0Qxhz6fdzyOAnqiKHE/1iv5JWMYLc2MqDhMJdCrKc6T82Xc4EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734722;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bOk+OJdkNvshXPbJ7PHlU2wDzknYl11UHgY4PzD7Wss=;
-	b=MyaKE3GXlV8o7IkBT2Lf7HysTf/k6tUC0XY/P1CJ3cmFKmx0hOhG0X1D1X3qSHpI3ou4
-	 EPrW+9IaKHMAFYMuu2kXz0GuYczR3fjhWV9QtrzgJfVShj2jT90OLBNZiI/Km2Cqufl4k
-	 5cBQHDH8MSFhF1GJ+koOMLSSWDDBA3ycGBYhzi9lGTRl0fOUGtq7QJXbFgtiaDyVgcVDM
-	 FDvmzvAB1ijJugRIuc0wXmPNWasWQGcuQLsllf5gjRGfyXBFxXXv9lPD4UfaWfYgWu+41
-	 fstiZGzMvn/TMsfDlYHwo54BcfLQ0s1plT3RM7lp1tVwud7mnCFBQKTwuDLxVfSVpzg==
+	bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
+	b=xGlXXhTbb0OwrzDJ1LthQzAAhlYaNetqIrfefTgXuyfAp8ifKmQqreTyx2edKBbB0fJO
+	 Dtf7Kdo6Ylv1bYSEkawisKP5bf88aUHWArmAyDcYPHJSJCVy5Lw+43BMK3EADNPlODpD4
+	 stiqmu2hZhylDJx0ZmDu/84v6ulDipVG6+3eLOczbthjJ75dwQRY0dxJTqICdAALZqQYU
+	 2ILeOIYmjGg7qa5TJbYeeqxNX2lqfXuB9LJvcBQ1eQaUN29Guiai+9KZAT8+W/407EuTe
+	 Y99ZtEcO9f2QKkL7+7dKe0woMeexhcASrkoVurBDOmu6BdfEh+Spq/5D/Rwor6IFOfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hammerspace.com;
 	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b="j/R+ACmC";
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=WeJSEUpv;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA02B606A333
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 12:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA02B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F9C606A333
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 12:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F9C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=j/R+ACmC
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b98b2e47so394622a34.2
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 04:58:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=WeJSEUpv
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ad099391dso336219eaf.3
+        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 04:58:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796734720; x=1797339520; darn=vger.kernel.org;
+        d=hammerspace.com; s=google; t=1796734721; x=1797339521; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bOk+OJdkNvshXPbJ7PHlU2wDzknYl11UHgY4PzD7Wss=;
-        b=j/R+ACmCCHLIXYBiPNFBUvioHwNm9BwAPMOqM81LyEId9hB/K5ivJ0rdfXKOPki2tz
-         Nfo/KzX/vTIvEJUDNgzGddxztsOChCm3op8LEwwgEP0GLdyrIC0vKur3aZqGdmS7v2ND
-         +1NQwl/QxSFMz5xX6duu+zrMQ2c7oMrtNxtijWxVVu1ULb5axs/lmhjWWyUlTnjbYjeD
-         Tm1YjleMprmsuW4vEtHkUvzTk2+UUs9LIaAhYN8qmj3RID7v2h+W5f4+wr8SbsUCVjhG
-         w//Yi1rGhgTwT+yXla2qIHwtS+0k3SX/sInmgxFfVqgYNwdqRnr+5QIykE6K97p3tx8n
-         Gymg==
+        bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
+        b=WeJSEUpvomnZB+3IOpvLa8mZVfXLIDbX7x6Og7m/oCH5wEPdGrdT1mDMX0vJXhTyDw
+         XXDMk40WYel/h9g8F974FYVL61D9K4wH0sunrfWsiIMUJVzOW0dbhPg2weK9wsLvXzjt
+         sA/Nxjtwcs6ebc7Xfy9FaDWXRLFmxyJrdgIRp70unXF/RI4GXtw13TEHE/2Gcjv80vJi
+         Ul7OEbpNQnNRiouPz4RvCDTd5gkfEbviTwHdX1hnkIbqXXWdK2LSc8JLNc2fiwf2+5Go
+         bZVO32Qz/xTajZoyYgMJGnb6HaWxxspHVB5f7172xRPMMZIqMSSNsUd5mkWKTeALql2f
+         jbRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734720; x=1797339520;
+        d=1e100.net; s=20260707; t=1796734721; x=1797339521;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bOk+OJdkNvshXPbJ7PHlU2wDzknYl11UHgY4PzD7Wss=;
-        b=heZtIzBumgZAXgIX9Q5gavmq/1BhFoutb4QoH9C9Z5m1IDamcq3lqPZkaY5hcm527C
-         fLt/xB3lYf/pUm9aXPQJEqR4IfDaJkwyyHM2Ek+REdPEziwJvvIXwx1G2Q9SHUNx1Uny
-         euPHPcFi6x8CTTz6G/+jglEjWEYwMg8ycjCI2v5L2u3/hRccR2GU7LGpyXRNmKV39dFL
-         jYlpkR+BIt9J9WbJBKO3E1dMoGhKY6ZO4SM8K5+K+wnCQdrUl8UsqeTmOU5soYoVpU0/
-         0dQ4JYY2OSbkQSMKOPJZ038lsWvuDYLX5eoUSksC1b0S/coTwVEY5PwUX53TUW3AqthZ
-         /TgA==
-X-Forwarded-Encrypted: i=1; AL+hErF5L7nv03458BZeqsRHA04DKjzNwJGbMGTGcjC6vErZ5E+0oAb07uaY8E8sBa2FWfsWtUZ6L35xhwI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8EEbnfG0yOMtquX+7GbLNkqTegR3xqK+U7YHRbtQTaGv4UnD5E
-	KODScNMnsXxp54+tWH1hvPjh9Jx3cv0/WlykgqpziflbKGbSRf1B8i8np+noADEIZ2s=
-X-Gm-Gg: AZFdTZcDQBIlH9JQ9VP6kSd/UodcK7qLzXJ7uN3cKQk7FwnU5A/i+yaBmii9yF0DqSk
-	Mk+6dmta6iTJKUC6iEJCwVRyzA2Qm+tc4O60LAR1yllkfNlCn80HHVMnqfwqoMb9OR7wyt+pDnZ
-	S+zScguv5M/yTys1Qu7GNRQ0agrGxaCazrC6kdiIqGNDX+UAYeBp69JVLcPDMH1pIVSaqkU4omW
-	fuMArW/WxFU9Ofm95h3HyGPgMVk2b98uwGLoLAoQXE971t3vtjOh4bjrPzxTW+N3+PqWtdC6pP8
-	KrbukFIcBEMGifJcOpZFF6P+4/uIKxLXe34Gq5+2DsNXUTf9f3FqJMuyfxwNWwFnKuTIjY5aGY4
-	JLrfu4VBSN1V4dUz5plQvnSMsZnSUP/HI/HyTXDSHbKJs7vigvc+eUKxHXQ/whUHFD0E+IlPObO
-	Jqj26ADXfDU+tAZ5ivBB3Zz5ngK8ndCJYTMfCBWZE5vhE1IG0Cgi9AJWSTZir+lPoqY5leNlQwd
-	6B1vdgRItvcCVy3eJZZ3piGBbnVDl1jaNINHjSI6xaNlWtsy2rgcNWBl8TsDMlvq10/lJO3L4ij
-	yVvsDqMRnsZyuZqJLiz968b6SxPbS6/jKCLtlszL+iEMTEh8mVukabTRYVsziq3y1sMPGThjWTO
-	cWp4Fyb/NInHgdIsZWy0=
-X-Received: by 2002:a05:6830:924:b0:862:c3f1:6353 with SMTP id 46e09a7af769-863f89b2783mr17279132a34.11.1796734719615;
-        Tue, 08 Dec 2026 04:58:39 -0800 (PST)
+        bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
+        b=ruGKZHRImw6RHOgsRPQFIFQdjmykcvSKvg2Q/EgxTmD/YukQAiTRAjbDN+0gJA5bXH
+         aWcv0Eyq6tknl8zdaTHpmh/Zk5cya11Y/3RacbkaieejGDENpIATJmPvdRtydsWANBXB
+         lWTHAE19IIO89hdk9Ol+pT4Jh4w7uMDDk+6YsbM0ijo+fDnpfu9fT1CIfguyrzyYllff
+         46o/xLHKoCQTCOU3Pseoz2RvDnueqN+IB76reD1YT0kOnS1Bn+FszmTE369S1JV1Ga+w
+         OYzBu4mpWJOYS9LffXq+sbvji15J10vE0dFLM74fx5YudvuD0fVUTBWEXFwnaDRLzUpB
+         7pPg==
+X-Forwarded-Encrypted: i=1; AL+hErEaJhm0fOHAtxuqZ7nETRzgMRmPY9hn8wL2/CYftcqQuUR8QQkO3/e/EWNFBU4vTy2+ccC/zGn04qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ubz0iY8IE25rL5rQJwq9F8AmdPNW1kN+2NR4kUV8WHtzyVr7V
+	oFjpITnkM6ii5ruLzhYQKdpepPHnpUo/eB90PtKJfL+Grmpk8rY82UQNRez/U+RfHB8=
+X-Gm-Gg: AZFdTZe3rhymOOOJVBee/PwxdMHQy8w2FbDhRTKk3+hdoOmh7U4+QoubGqDRBzSGkol
+	3ZxS1QXahOIO0jbGX+t1L51QSxHoYoJGBQ5j1DpcdnUR43/cjaIphFmeXSgd55NIFfdc4xDTre6
+	t6hGpLF9R9oPM6tp6T60W3Owcyc+frK0P8nA7j8j3mCXwKvditK7u6dC6AFnxoNhVo0Wb4C1kLQ
+	kGCFHp8iz0q6V1fnnUOsrUJlUW4CtgiTeWRZyrEw+lVnut+U+8XzMhZgADbYnaW/hFPUjHI8p9S
+	alBeTaWslcOtD6oSLzI7J13N6E1KQ6N6EEviGYOGjDDXcEfH2+6cOenR9ImJtkC7EgHcev8F634
+	e6yxqNr99LGv9TQXBC+R2+exfezklxa0SATDnyS5z4bBBgkWFb465JYM+3Zktif8j7CsrQwzHcq
+	kGr9//q507TAcf+8d3iw9vGFBh+1Fo7picTD9NLjvVA1R4oKzm7fEETmyf/+gF6O+zWZSiBmNRJ
+	yosupfln6xx8rSkwy/iIj3motRqqFwVC1W0hitdEZxbWLY4rvhEEVUzNzQegEw1R+XUDgib0cy0
+	M6dF1oUiXze9PGlP/g2B3IWmNfYzMwIiFQix7Shs5OF9Ys8FIGGpoN6HvzETYDWKBNWUAodi
+X-Received: by 2002:a05:6820:2227:b0:71b:bfdb:69c5 with SMTP id 006d021491bc7-71bf21af07amr12073921eaf.53.1796734720959;
+        Tue, 08 Dec 2026 04:58:40 -0800 (PST)
 Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14239908a34.13.2026.12.08.04.58.38
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14239908a34.13.2026.12.08.04.58.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:58:39 -0800 (PST)
+        Tue, 08 Dec 2026 04:58:40 -0800 (PST)
 From: Benjamin Coddington <ben.coddington@hammerspace.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Mike Snitzer <snitzer@kernel.org>
 Cc: Olga Kornievskaia <okorniev@redhat.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH v6 13/14] NFS: wait and resend a folio refused with -EAGAIN in nfs_wb_folio()
-Date: Tue,  8 Dec 2026 07:58:21 -0500
-Message-ID: <f125b4f74b2b4c3ab9fc20e2efc1e21732a66c01.1796732785.git.bcodding@hammerspace.com>
+Subject: [PATCH v6 14/14] pNFS: answer a file recall with NFS4ERR_DELAY while I/O drains
+Date: Tue,  8 Dec 2026 07:58:22 -0500
+Message-ID: <b34e2e70ad0cd493b26dad394e1f3710c9fb50db.1796732785.git.bcodding@hammerspace.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796732784.git.bcodding@hammerspace.com>
 References: <cover.1796732784.git.bcodding@hammerspace.com>
@@ -104,154 +103,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Coddington <bcodding@hammerspace.com>
 
-A pNFS layout driver can refuse a write with -EAGAIN so that it is
-resent.  Flexfiles does so from ff_layout_pg_init_write() when the
-layout segment's mirror count no longer matches the descriptor's, and
-from ff_layout_pg_get_mirror_count_write() when there is no layout
-segment and the file's layouts carry FF_FLAGS_NO_IO_THRU_MDS.
-nfs_do_writepage() redirties the folio and returns the -EAGAIN.
+A layout stateid can be invalidated without a LAYOUTRETURN, for example by
+pnfs_destroy_layout() after an NFS4ERR_BADHANDLE, while I/O already sent to
+the data servers still holds its layout segments.
+pnfs_check_callback_stateid() then answers a CB_LAYOUTRECALL for the file
+with NFS4ERR_NOMATCHING_LAYOUT, so the server treats the layout as returned
+while that I/O can still reach the storage device.
 
-nfs_writepages() resends it, but nfs_wb_folio() returns it to its callers:
-nfs_update_folio() through nfs_try_to_update_request(),
-nfs_flush_incompatible(), nfs_read_folio(),
-nfs_invalidate_folio() and nfs_launder_folio().  A read(2) or write(2) on a
-blocking file then fails with EAGAIN, for example when the folio is dirty
-while a layout is being recalled.
+If the recall matches the invalid layout stateid and a segment within the
+recalled range is still in use, answer NFS4ERR_DELAY, and cancel the I/O
+on those segments if clora_changed is set.
 
-Resend the folio from nfs_wb_folio(), and wait a second before every
-resend after the first.  The caller holds the folio lock throughout.
-That used to be unsafe: writeback kept its layout segment in use while
-it waited for that folio, so a recall, and with it the layout this
-resend needs, could wait on the folio.  A pageio descriptor no longer
-keeps its segment in use.
-
-A fatal signal ends the wait, and a softerr mount still gets the
--EAGAIN, as it does from nfs_writepages().  nfs_migrate_folio() doesn't
-resend: it ignores the result and returns -EBUSY while the folio still
-has requests, and resending would hold up compaction.
-nfs_launder_folio() doesn't resend from an exiting task or a kernel
-thread, where a file can be released and no signal ends the wait.
-
-Fixes: 1d62e659c0bf ("NFSv4/flexfiles: honor FF_FLAGS_NO_IO_THRU_MDS in pg_get_mirror_count_write")
+Fixes: bd3d16a887b0 ("NFSv4.1: Fix a potential layoutget/layoutrecall deadlock")
 Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
 ---
- fs/nfs/file.c          |  6 +++++-
- fs/nfs/write.c         | 44 ++++++++++++++++++++++++++++++++----------
- include/linux/nfs_fs.h |  1 +
- 3 files changed, 40 insertions(+), 11 deletions(-)
+ fs/nfs/callback_proc.c |  8 ++++++++
+ fs/nfs/pnfs.c          | 35 +++++++++++++++++++++++++++++++++++
+ fs/nfs/pnfs.h          |  3 +++
+ 3 files changed, 46 insertions(+)
 
-diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-index b377c16c92fe..e90073b955cb 100644
---- a/fs/nfs/file.c
-+++ b/fs/nfs/file.c
-@@ -571,7 +571,11 @@ static int nfs_launder_folio(struct folio *folio)
- 		inode->i_ino, folio_pos(folio));
- 
- 	folio_wait_private_2(folio); /* [DEPRECATED] */
--	ret = nfs_wb_folio(inode, folio);
-+	/* No signal ends a wait to resend in an exiting task or a kthread */
-+	if (nfs_current_task_exiting() || (current->flags & PF_KTHREAD))
-+		ret = nfs_wb_folio_noresend(inode, folio);
-+	else
-+		ret = nfs_wb_folio(inode, folio);
- 	trace_nfs_launder_folio_done(inode, folio_pos(folio),
- 			folio_size(folio), ret);
- 	return ret;
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 31223d9e947b..fa08602678c7 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -2077,15 +2077,8 @@ int nfs_wb_folio_reclaim(struct inode *inode, struct folio *folio)
- 	return 0;
- }
- 
--/**
-- * nfs_wb_folio - Write back all requests on one page
-- * @inode: pointer to page
-- * @folio: pointer to folio
-- *
-- * Assumes that the folio has been locked by the caller, and will
-- * not unlock it.
-- */
--int nfs_wb_folio(struct inode *inode, struct folio *folio)
-+static int __nfs_wb_folio(struct inode *inode, struct folio *folio,
-+			  bool resend)
- {
- 	loff_t range_start = folio_pos(folio);
- 	size_t len = folio_size(folio);
-@@ -2095,6 +2088,7 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
- 		.range_start = range_start,
- 		.range_end = range_start + len - 1,
- 	};
-+	bool resent = false;
- 	int ret;
- 
- 	trace_nfs_writeback_folio(inode, range_start, len);
-@@ -2103,6 +2097,17 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
- 		folio_wait_writeback(folio);
- 		if (folio_clear_dirty_for_io(folio)) {
- 			ret = nfs_writepage_locked(folio, &wbc);
-+			if (ret == -EAGAIN && resend &&
-+			    !(NFS_SERVER(inode)->flags & NFS_MOUNT_SOFTERR)) {
-+				if (resent)
-+					schedule_timeout_killable(HZ);
-+				if (fatal_signal_pending(current)) {
-+					ret = -ERESTARTSYS;
-+					goto out_error;
-+				}
-+				resent = true;
-+				continue;
-+			}
- 			if (ret < 0)
- 				goto out_error;
- 			continue;
-@@ -2119,6 +2124,25 @@ int nfs_wb_folio(struct inode *inode, struct folio *folio)
- 	return ret;
+diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
+index f9362f7409d1..fb70b2af715c 100644
+--- a/fs/nfs/callback_proc.c
++++ b/fs/nfs/callback_proc.c
+@@ -276,6 +276,14 @@ static u32 initiate_file_draining(struct nfs_client *clp,
+ 		goto out;
+ 	}
+ 	pnfs_get_layout_hdr(lo);
++	if (!pnfs_layout_is_valid(lo) &&
++	    nfs4_stateid_match_other(&lo->plh_stateid, &args->cbl_stateid) &&
++	    pnfs_invalid_layout_busy(lo, &args->cbl_range,
++				     be32_to_cpu(args->cbl_stateid.seqid),
++				     args->cbl_layoutchanged)) {
++		rv = NFS4ERR_DELAY;
++		goto unlock;
++	}
+ 	rv = pnfs_check_callback_stateid(lo, &args->cbl_stateid, cps);
+ 	if (rv != NFS_OK)
+ 		goto unlock;
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index 694e08e4a447..d537138c1492 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -2887,6 +2887,41 @@ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 	return -ENOENT;
  }
  
 +/**
-+ * nfs_wb_folio - Write back all requests on one page
-+ * @inode: pointer to page
-+ * @folio: pointer to folio
++ * pnfs_invalid_layout_busy - check for I/O on segments of an invalid layout
++ * @lo: pointer to the invalid layout header
++ * @recall_range: range being recalled
++ * @seq: seqid of the recall
++ * @cancel_io: cancel I/O on the matching segments
 + *
-+ * Assumes that the folio has been locked by the caller, and will
-+ * not unlock it.
++ * A recall that is answered NFS4ERR_DELAY is sent again, so with @cancel_io
++ * the layout driver is asked to cancel the I/O on every pass until the
++ * segments are freed.
++ *
++ * Context: the caller holds the inode's i_lock.
++ * Return: true if any segment matching the recall is still in use.
 + */
-+int nfs_wb_folio(struct inode *inode, struct folio *folio)
++bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
++			      const struct pnfs_layout_range *recall_range,
++			      u32 seq, bool cancel_io)
 +{
-+	return __nfs_wb_folio(inode, folio, true);
++	struct nfs_server *server = NFS_SERVER(lo->plh_inode);
++	struct pnfs_layout_segment *lseg;
++	bool busy = false;
++
++	assert_spin_locked(&lo->plh_inode->i_lock);
++
++	list_for_each_entry(lseg, &lo->plh_segs, pls_list) {
++		if (!pnfs_match_lseg_recall(lseg, recall_range, seq))
++			continue;
++		busy = true;
++		if (!cancel_io)
++			break;
++		pnfs_lseg_cancel_io(server, lseg, NULL);
++	}
++	return busy;
 +}
 +
-+/* As nfs_wb_folio(), but a folio refused with -EAGAIN isn't resent */
-+int nfs_wb_folio_noresend(struct inode *inode, struct folio *folio)
-+{
-+	return __nfs_wb_folio(inode, folio, false);
-+}
-+
- #ifdef CONFIG_MIGRATION
- int nfs_migrate_folio(struct address_space *mapping, struct folio *dst,
- 		struct folio *src, enum migrate_mode mode)
-@@ -2133,7 +2157,7 @@ int nfs_migrate_folio(struct address_space *mapping, struct folio *dst,
- 	 */
- 	if (folio_test_private(src)) {
- 		if (mode == MIGRATE_SYNC)
--			nfs_wb_folio(src->mapping->host, src);
-+			__nfs_wb_folio(src->mapping->host, src, false);
- 		if (folio_test_private(src))
- 			return -EBUSY;
- 	}
-diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
-index 29f59796ed57..da8931814516 100644
---- a/include/linux/nfs_fs.h
-+++ b/include/linux/nfs_fs.h
-@@ -627,6 +627,7 @@ extern int  nfs_update_folio(struct file *file, struct folio *folio,
- extern int nfs_sync_inode(struct inode *inode);
- extern int nfs_wb_all(struct inode *inode);
- extern int nfs_wb_folio(struct inode *inode, struct folio *folio);
-+int nfs_wb_folio_noresend(struct inode *inode, struct folio *folio);
- extern int nfs_wb_folio_reclaim(struct inode *inode, struct folio *folio);
- int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio);
- extern int  nfs_commit_inode(struct inode *, int);
+ static void
+ pnfs_mark_layout_for_return(struct inode *inode,
+ 			    const struct pnfs_layout_range *range,
+diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
+index 6b320c379467..94bf24eaa0dc 100644
+--- a/fs/nfs/pnfs.h
++++ b/fs/nfs/pnfs.h
+@@ -335,6 +335,9 @@ int pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
+ 				const struct pnfs_layout_range *recall_range,
+ 				u32 seq, bool cancel_io,
+ 				const struct nfs4_deviceid *devid);
++bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
++			      const struct pnfs_layout_range *recall_range,
++			      u32 seq, bool cancel_io);
+ int pnfs_mark_layout_stateid_invalid(struct pnfs_layout_hdr *lo,
+ 		struct list_head *lseg_list);
+ void pnfs_set_layout_drain(struct pnfs_layout_hdr *lo);
 -- 
 2.53.0
 
