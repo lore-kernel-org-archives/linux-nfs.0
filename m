@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701282;
-	b=jwE3Xz4csywLUFfYkxCAw0srF3a105vQtc7lSYkUcrOm2VqIaCiPznSDI661hy6Q7EwG
-	 Y8Wo8Sk1+lu1R44mVE6ZE6oEhlj/W6ZFP3HyOY+waCvfqQQ7YbeAvL4DHlIA7bXF2tVe0
-	 avidquISHtbQlEaY5zDWA/aoh1BaH/tcL9vmY0IuEFRzzqyyAoqZlDeiIHE1tVW5p3rW/
-	 8vMlh+UDUeBYXRxU9Gkqs/DKf1ylsgwHY0RcdPlisUczXEIZtlL6YnR2/eEKtK8jCnW4I
-	 nWDh44nC5BasuctmgS62IB3o8vrue10Xh/p1FFdFyIUdL1Kv15N93RIldP6n+4iyxuw==
+	t=1796701293;
+	b=T0Wy2flcx99CRBgdeBECKJPiMnF8TUU8zTNpoNW3VnGuMb5vBQb1FEgCdQiKprxyt66r
+	 6O8IC3ZWbllhMMOtOSu25L/T5X2wAV6xsf+Shtwrjgig2oqW5t4/Q0gV+CYungEvAShe7
+	 hlnS98mXCXOyA/fJJu0XlsR9JGkxO5mss+wHImS0KMyE9bASpAfTX0E5Dj+xMmoF+hNaI
+	 ZheP4fXQjkCdyDDW0se5f0m1Y46a41cRWUsPzK8vQOpjKyCQpXeTpIRCo1RbKgd015sZ0
+	 VDxWSN18fsSviRCsucmq48p7dSfx0XcoSr0U6rmla0QGCySZMObwjndgXGXVqgmCpMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
-	b=5mhZCynjuBCNA/45IQC2qaqB67yhDz7Udcsz5UB0BikS67xCIVyeYXlhDIEyrxyL4nvK
-	 mmY4e0hwDH89vHbsK0qUXeS8j3rgghoAhG+UF9nw4fh0zeIUThv1b5g4/9rtkYtYgty15
-	 d+d91RjhrawsjxZINCpYmbce5lsk3ia4c2JhXXyYkOAAjo7z2AdgQZMwUqRLKNf3T45BX
-	 0YRxodO/VJutpoGxzfKVEk5SX2tfFymO4Pyum+FKaWk7/IA52GJQJ1EMZgB0pfHKb9ECZ
-	 VWtq21Df9bRIeHZ/UaDJ2z12XsBjfxqoGFAUNGC5uZU29KrzAr42sgPPSPDsUFUcurw==
+	bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
+	b=Z6503y5eKv9QwXuZm7W/ksO56RdRBQYL91Gnywnu7TIApWGoJWMgoOTPqT80Bhd/heuU
+	 tmKZuCtn/VkHSjv+L24t0+MLA08W5Ev7BzK0yn5m7dEHiaJlsauIwwtmu8y8uFH43spcc
+	 7Fmb2zxwx+9u/lLmwNldMwV43rf6HKa7kwYOrHjPlbP91Tm2PvX0F7rTrYzZ5iOzLR1+E
+	 J1fl4dlGb2/dbKqyB3ybWeVucIRmV7jB0Ag5Z4iN1/QIsN/93rb09SY4ULVZwptY2Dz2W
+	 fXyNyJDtEW1pURxvci46pCS9tQuX8gBAFr8MQx8ZqhC7vLAqvc8sBQAyKN9adNgOu3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HaRDcPBb;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDFA606A32F
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 03:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDFA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36686606A32D
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 03:41:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36686606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HaRDcPBb
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so1934148a12.1
-        for <linux-nfs@vger.kernel.org>; Mon, 07 Dec 2026 19:41:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3204239b3a.2
+        for <linux-nfs@vger.kernel.org>; Mon, 07 Dec 2026 19:41:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701282; x=1797306082; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701292; x=1797306092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
-        b=HaRDcPBburXw08nRLyABytefZCWvtSq1D0BoGmMwqnz8+1UpsKTAoQmr+cDPN7VLtD
-         gyhpUQoxnHaTf+Ie0gTvDnDYkKyHFzhNCUg4z5Cp0NcvnmRtEW7XKKWEv61mgYQF7i/w
-         XApHZFgQMQOWSpOKpwD8mYve2rCnBkpzjZvuEHVgW8eUidPaKJ5gznj2oIS68jad1mt5
-         t0SSdKX5eP9KhSR8SK1JdpjgNKh4n1HqOyJdF9GigPaLG4hjlTnihm7mPP9+eBG1tYbu
-         BpzbUYBOXqeKaGyDT+v6tY+F2Be9mTCAA1inWAUV71s5rhBlBt/qHgSUMUeCmYZj1KQ7
-         P4Qw==
+        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
+        b=j0eCCtX4XV/M+9HgXXtg55xnhTI8o6tbG4fPB20U//Xshf+L4H+pUprN3/7xVC7udq
+         e3/HyN4AY6PskSXHMC9kqy7MyCq+QUmzr6eLNBHm7F617WxonBYH/JUrQnWx7wuyrlyz
+         TjnoWwRrJHKkrRPNLQf0CSuoEMraOzZS2SHXt1ue7yfBpOeBf6enRp66H7/62NohLust
+         GZviSXftSgSV2A09lE1oVHgblTty1LsBCIu7MnKrvu2HXerkqrQ6ipx7vOAKXISNbW3D
+         8X/hO6aW62P0OKvcP/r4a9ZkXVI9RcF+RCIj23r3rWflQkXbZjDZQafTYZ7SB8/NP7A2
+         M3yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701282; x=1797306082;
+        d=1e100.net; s=20260707; t=1796701292; x=1797306092;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
-        b=15/IMeVWVWm1XihncRY5+ZYcJdc9J/ohVUrx51CBczx6PgjmxBsiP6Y7cKaX3SL3TJ
-         oBvM9H7VpFCDzmnE634XNyKNlnJxNmC+AyjDHNiFyTbdmNpRPhoLRLEE+gh8UHvEK6st
-         dXhkmLIFKkX8QV+SN8m0qJeEImRU+Y4DEXnKgkhwGBAOl/avfdcETqDEIQy5hZNoZybw
-         k2BCxBJ7KDTBcXxLLYT+o4ctjRbJkVtefdOJPDN5tDdo7YROSs9yszbVEg/+LGUM6qBm
-         iCMJjRE1kloK1AjlrcKSSuizLL9iIhIt2/2cwKfNTZ2cGy0zP2ZgTEquHTcnrGjG68O6
-         yxXw==
-X-Forwarded-Encrypted: i=1; AL+hErENTsby3LnojixHaaUTl4h7QLJ1WxYJvvx//+Cjb7sEpFpDkZSWqfUXWivi+V6/8thrJjESqJxJvmY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gw95XebSsyrfdvsdBR830qTubZQNaeQO4b4I+K0kLGR+PmskH
-	OsjnoQI2wYj8MqaL2sTQTfIXxJ/KSVfpz1mtFrd2dPhaAeY0PeID67RW
-X-Gm-Gg: AZFdTZdu3qmtrQyMG6FHgOYoFLay3yx5ocNn/Sj5sbnfnxDpdSxVGRtSTUOROd9dMsX
-	Rn6Bj5d5+M4sXKCRvcpKXhAqHkToth31BW9BwoZoFDUgtAIwZ+G9Hz3qPKppFWBYgoUTtXxcru9
-	+XNeTKhFPb6TvDM4ogiHn0m8VNC2ZJ5B/V3+D1bwhlpC47XnY3OFFfHezud8QKwcsxmt5c9oWjr
-	MkDNHBX/qAL4co+hu4ExGD9JxkvwAeA5ZNLHdbW6XeRwR5b5504hF1lGVUwsVH7SGORggwRew9b
-	nNvpjYMyp8/CdACYJfwOFLzMSzjF1b+Z1B7HxVMAy+tYweAgtInsKiQZcVwK2wlnMcfy+5UL+Ed
-	sBAaWbrU0cOVGHA0lG9ikspk1eecI1OFM2EkRSxLRjIvmNsGp/bhNiUGY6jsuf4/iJ+Et9kx8Kp
-	+R9AgK8uuO5XNTfcCPRQrh/Wsk0esEfLvlE4wjhTNY77KvoFKzMsq4YZL2RCjTGcvZ93XdEDYKi
-	Vnw8vyKDUn7YBlG2aAJEXwh+wmF5EQsyjsvsQmeQld1rHOW5yhFfRCHuimZUByiLvkVk8vN2M7o
-	RpWBv46YCKTUk6HXWI9iXzCMRF5LqOB/GygSTuGLzhFUeD9ny8NBq3aMFSEj
-X-Received: by 2002:a05:6a20:4f1a:b0:41b:5b56:2474 with SMTP id adf61e73a8af0-41b5b562821mr274466637.41.1796701281744;
-        Mon, 07 Dec 2026 19:41:21 -0800 (PST)
+        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
+        b=Ko+YIQ/sPRg0ZcHXoJDzmMSz0qPG4JYP9rgSryvCm60RvKMsNsGqqrAjh1W4fG+HVJ
+         +X0YKlkSEMXqLA1IJY2AEDhih2FEOBFlHZqFSUA1f2q8BheS8zjal88uxK4uyTV65i1u
+         szP26GW0kouVNla5taro98loR995+dD9cYrVhK898USrXgKjq6Ycv8AvuONkd0IJkhet
+         88woycoZVHjQmNLchBld3PLrrQH6/ynH8EwOMHUAPz9bxnmzBufxa8pmfiRquVmtzjOv
+         tlUuw/1qdkcRQ7HK4XEVeP9GdupYr2FUEkbn05azEdHB6/BatfKtpHqFXcCoGJqiVvrb
+         9Lrw==
+X-Forwarded-Encrypted: i=1; AL+hErEMbA9TPB82LKs7eIMndQ6oH3LCRwLu2SdIsjgH7GHBbnqdKHi7yMGRoK6vUbW888tErV2nHcWgqME=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/E0c1hqxmxfcpf1vjlaVW2kbtyUYDKUK4iq/RhzXQg7t0JFO7A
+	57Xs+QfydsA7z/+SQ5Horja6zVl/tQGPQMDRqnptsEOan4LaO5GyZ9d+
+X-Gm-Gg: AZFdTZcc1dA7fNvKIkSyBMm67aDl0OyZVc1g3xypNR5Ns8+E9QJfh9w1g10tDJWVOIq
+	6hiygmhi/ZGtYdVPd5Olty+ev3zVlHfC1LdUVE8tdI61qU4QdbrEtMAK7bAc5n/Kk1HWJQeshR7
+	zc6VdfQzfm+/Q8KsBT82OA7G9+y7gLU2Irh9+jdF2Evqa5mclxNluRCjzWE+Aotx6rlVHP5ZaFf
+	0y/ARRAyNeJeLG5FMqdwO+176Eq5Z6bUei5UeDHpYmtDAvG7QzdMp/ztKMpERRsQid//cPYsPfz
+	PjEssQbUYhrUrZzhFpHY71wf6W5mcswX1Nwxo38OhGLi54LeXa4P3nCh+wGxVxFZVinoD/o6sg+
+	UqFFKNYeWsKzuiGSC2vhCEqlG3IAXooh505eyWfY76wLxEUCmevb1dMbpvKzx0eSFaQNQDXxwDj
+	d9yBSpKwfq/KmA+cGhwFWzGGjZCkJ+HMWRnItBawWHdCoeMNgDPF2/nm32bSfaUUwEGxGqRxCMZ
+	QoB70IMl25gjLX8YV01f/3wnDnMBfX+id0flKVU2gbarDWEO6OTBgDPQwtgTFscrmP8WKG/PYYi
+	e3cVhB5tN9t1kU8ie94Tl204umqx379//uA1Z9HvWNxKgspZSbJ0+PP+hget
+X-Received: by 2002:a05:6a00:f8e:b0:8e2:75e1:4799 with SMTP id d2e1a72fcca58-8e275e14b16mr3637667b3a.47.1796701292341;
+        Mon, 07 Dec 2026 19:41:32 -0800 (PST)
 Received: from DaejunLaptop.vivo.xyz ([98.98.232.248])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237bb41bsm5565747a12.20.2026.12.07.19.41.15
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e00458ce9esm4090482b3a.56.2026.12.07.19.41.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:41:21 -0800 (PST)
+        Mon, 07 Dec 2026 19:41:31 -0800 (PST)
 From: Daejun Park <pdaejun@gmail.com>
 To: Christoph Hellwig <hch@lst.de>
 Cc: daejun7.park@samsung.com,
@@ -97,12 +97,12 @@ Cc: daejun7.park@samsung.com,
 	linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] xfs: factor the mapping of one pNFS extent out of xfs_fs_map_blocks()
-Date: Tue,  8 Dec 2026 12:41:11 +0900
-Message-ID: <20261208034111.5-1-pdaejun@gmail.com>
+Subject: Re: [PATCH v2 2/2] exportfs, xfs, nfsd: map a whole pNFS block layout in one ->map_blocks call
+Date: Tue,  8 Dec 2026 12:41:22 +0900
+Message-ID: <20261208034122.19-1-pdaejun@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201081728.GB26856@lst.de>
-References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-1-6d85b1388739@samsung.com> <20261201081728.GB26856@lst.de>
+In-Reply-To: <20261201082453.GD26856@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com> <20261201082453.GD26856@lst.de>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -114,57 +114,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:17:28AM +0100, Christoph Hellwig wrote:
-> > +	error = xfs_bmapi_read(ip, offset_fsb, end_fsb - offset_fsb,
-> > +				imap, &nimaps, XFS_BMAPI_ENTIRE);
-> > +	if (error) {
-> > +		xfs_iunlock(ip, lock_flags);
-> > +		return error;
-> > +	}
-> > +	if (nimaps)
-> > +		xfs_trim_extent(imap, offset_fsb,
-> > +				max_t(xfs_fileoff_t, end_fsb,
-> > +				      XFS_B_TO_FSB(mp, XFS_ISIZE(ip))) -
-> > +				offset_fsb);
+On Tue, Dec 01, 2026 at 09:24:53AM +0100, Christoph Hellwig wrote:
+> On Thu, Nov 26, 2026 at 10:52:26AM +0900, Daejun Park via B4 Relay wrote:
+[...]
+> > lockdep. With XFS_DEBUG, generic/013, 075, 091, 112, 127 and 263 run,
+> > and 075, 112 and 127 fail with fsx errors as without this series.
 >
-> nimaps must be non-NULL here (I should have spotted that in your
-> original patch adding the check).
+> Interesting, I've not usually seen them fail with pnfs layouts.  Do
+> you only see this with DEBUG enabled?  What is the failure mode?
 
-Thanks. v3 drops the nimaps checks from xfs_fs_map_extent().
+No. They fail the same way without XFS_DEBUG and without this series.
+All three end with a Size error: fstat() returns a smaller size than
+fsx wrote. I traced generic/127, and the cause is in the Linux client.
+Its fsx run passes over NFSv4.1 and fails over NFSv4.2. I have not
+traced 075 and 112. Over NFSv4.2 two client issues show up in 127, one
+after the other:
 
-> > +	*seq = xfs_iomap_inode_sequence(ip, 0);
-> > +
-> > +	ASSERT(!nimaps || imap->br_startblock != DELAYSTARTBLOCK);
->
-> Or the very original addition.  IIRC we used to have a corner case
-> where 0 nimaps with a 0 return value could happen, but we fied that a long
-> time ago.
+- Size error: with delegated mtime, nfs_getattr() starts writeback
+  but does not wait for it. fstat() sends a LAYOUTCOMMIT for the block
+  write that has completed, and another block write completes while
+  that LAYOUTCOMMIT is in flight. On the reply,
+  nfs4_layoutcommit_release() calls
+  nfs_post_op_update_inode_force_wcc(), and i_size drops to the
+  server's size. With Lucheng Bao's "NFSv4/pNFS: prevent i_size
+  regression while layoutcommit is outstanding", the Size error goes
+  away.
 
-The ASSERT loses the !nimaps part as well.
+- Zeros read back: fsx then reads zeros later on. It uses
+  RWF_DONTCACHE, so the read goes to the device, and a NONE_DATA
+  extent from a READ layout taken before the LAYOUTCOMMIT hides the
+  block the client just wrote. That is the case of my
+  "pnfs/blocklayout: don't let a READ layout hide written extents".
+
+With both patches on nfsd-testing without this series, the fsx run of
+generic/127 passes twice over NFSv4.2.
 
 [...]
-> > +	if (!write || (nimaps && imap->br_startblock != HOLESTARTBLOCK)) {
-> > +		xfs_iunlock(ip, lock_flags);
-> > +		return 0;
-> > +	}
-[...]
+> >  static __be32
+> > -nfsd4_block_map_extent(struct inode *inode, const struct svc_fh *fhp,
+> > -		u64 offset, u64 length, u32 iomode, u64 minlength,
+> > -		struct pnfs_block_extent *bex)
+> > +nfsd4_block_iomap_to_extent(const struct iomap *iomap, u32 iomode,
+> > +		u64 minlength, struct pnfs_block_extent *bex)
 >
-> Maybe keep the original flow here that leaves the alloction is the more
-> exceptional path in the branch?
+> Can you split the refactoring of this helper into a prep patch?  That'll
+> make the real change much easier to read.
 
-Will do. v3 keeps the allocation inside the if branch, with the
-unlock in the else branch, as in xfs_fs_map_blocks() today.
+Will do. v3 adds a prep patch that moves the conversion of the iomap
+into nfsd4_block_iomap_to_extent() and changes nothing else.
 
-> > +	error = xfs_fs_map_extent(ip, XFS_B_TO_FSBT(mp, offset),
-> > +			offset + length, write, &imap, &seq, &update_inode);
->
-> Passing the offset as FSB and the end as bytes is a bit odd.  I'll
-> see if there is a good reason for that in the next patch, but in doubt
-> we should avoid this if possible.
+> Also maybe break up the nfsd/exportfs change for the new interface
+> into one patch, and then another one for filling in more than a
+> single extent in xfs, as that might be useful if we have to bisect
+> bugs later.
 
-The end was in bytes only to keep the byte comparison with i_size that
-xfs_fs_map_blocks() does today. v3 passes both in bytes, and the loop
-in xfs_fs_map_blocks() turns the end of each mapping back into bytes.
+Will do. In the interface patch, xfs still fills one mapping, and
+nfsd calls ->map_blocks again until the range is covered, as it does
+today, so the layouts stay the same. The next patch lets xfs fill the
+array.
 
 Best regards,
 Daejun
