@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702756;
-	b=evS2ogfUKraFCbTLReYuXal3M/rs++9l9IGKxyXyFR4CTMQ2lFPQ7OJ54S6hvRZiDGuh
-	 zoMuVqqacc353KLXgKA7qzj3f37tJReY5P3NZNM2wf2oavO6c0GJnR81K0rpLLikCTIrX
-	 YZ/oOaLgpIOfi3nXXvFi7Ot98eVNuOlVOS+rW7b90xB4Z06pO60mbhffl56xMKP9rX+L6
-	 lWbm/+xmTH/kBxJmFR0WTqyPe4RfSaHgxXPTt1CJ40PFhZb7CMZOoz/GM/KiYaNCq9f5g
-	 r7OKdtMnWwSOzoZb+zY1aTrjBLR2tW3PbIn8CUB/P2+MUYVeQrZqEmjwTy2DLA58asA==
+	t=1796702759;
+	b=udI1/x1jxvPG/NOzdXmNfFrVezx3cInkGjWrl7rqo7qvV7BnGRHZJwOJE3sdtPhXNeBZ
+	 OurYoWNcHKHYa+r/7nXji2vQhzqU0z13BtIDkVmmzXjg/RuyRxIWr14QaCdm6/PK9zalW
+	 6PmYvyDNMKGXv4gtqBxJriatE4BagdvLfkhiOy+VKwqACNdMVUcwlhivM2xiKIMBKQri/
+	 X9P8I1SfZPXzWD31eWttt9v21pFH0p6YOsw0xgso4f8/Cue4ueVUe73PsCImDvkfSHUU6
+	 lk38R6bcCj9IYA5nl9P9S8DvmLTIg3fP2ayFCxaXNZi79/fBBVaVkCiOM4LODjOsMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rLJAafYICZUhw70TnEwiMlngkDDUwxR/x1cUky2khq4=;
-	b=wJi0p/80rWJLt0Y4KA4JX4UM8WqnRYJnNKFMz/64EFbf3RvolrWh3t8yzPVfSMBOqxZe
-	 s/ghd9dfOHavRia1Sm5LNcbwp/BeazBvzSVVA7dS71FQXE/NEP5CnXa5wIH/DXl+LJCxq
-	 PEVeNjFY80yLrXDQoHydLMIe0HJoN/eQTYWYyuSTG5YQcL6X3653pBBV3CJthCwGlMPKG
-	 OmQupbatMRh2VcI9LSkM6flf6l/3H1czHOyV+fPB7q+mUgOEGW/ipvSw6ps1XderZOCsg
-	 Pjr8guTXItaluet2xpkFjvtJNbIoxnubjrsvSrBgA/bPK8vS97jw3rRQVWjbkCxsMvA==
+	bh=MEKMHMEnsQGEURdiw1EhepIgChtJDHIS/r3gCQ7rX2Q=;
+	b=mNunMryz8NyZZsf8DeEjx4HyUCrH9mWbi0GyRe7bJ3pNZ6KwE7Yb9l21usYlgtA+gWq4
+	 skFEHOFSaKALVs1LVq6GVL+y+SFf/rP0XCghY+5V/Z4egKpyqydwjkldlAost9KBhNlmq
+	 e+EwoIIoCJBYrz7KmYd0G8LjcYU38OnLlVBOf16BC+WChFIVsWFnKfMBCDoUWOER4kv1m
+	 QpksUovrD04mRxgDRN4I9Fg3JRBD5tPwEtSPggKT15pm0mU5O0Zp1dOQkyYvNRqAnRE4e
+	 DyV5VUlzjZPB5Im4KgLD7huPuD08e1PbzdI42OlkpqwlJoOcQ+tSoVZN8gk8aAyHWfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BFe/S6Dz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBxzESo4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D374C606A338;
-	Tue,  8 Dec 2026 04:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53132606A689;
+	Tue,  8 Dec 2026 04:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFe/S6Dz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5881F00A15;
-	Tue,  8 Dec 2026 04:05:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBxzESo4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C047C1F00A20;
+	Tue,  8 Dec 2026 04:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796702756;
-	bh=rLJAafYICZUhw70TnEwiMlngkDDUwxR/x1cUky2khq4=;
+	s=k20260515; t=1796702759;
+	bh=MEKMHMEnsQGEURdiw1EhepIgChtJDHIS/r3gCQ7rX2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BFe/S6DzhlJvcWM3clEs0SnYY059zdwK9ZICieAGX7sBcPNN1MPGuVbId0PbZ3Dm7
-	 Y9CGsN2IfYVX1RQuvLQIWqqL8DAsfjT+6L6AEG3FURPQnWLP1K4hNWfOjko8Dk6xFX
-	 gCrB6TzSnfUZSSJOy/AaPhWJIOPLer4y1x30JFxq11UfIGjYj/S3fu5JjbarxQyee8
-	 yUiqwUgm4uxCJXe1AG7fV3DDpMpK/dx/pKAn2Lezq5Fp5Nuk9N9AeFhd/5nf+afMzS
-	 LrMRLmXawZzs5oxkl+4Ubz7/PhDrekzStW70SvIq5ipG1oatQJ2tk8v/6N3Zx7/8bl
-	 al2Uy7YvGFd8Q==
+	b=eBxzESo4+6cAga7+lR0X56IXOd2NMZLsB180aFOqj6gjbuMwOqX+uvR8xaECsZdDN
+	 rxin5Z1xDXXKvcf87yyjfIYIutbC+QU9fzvUf/Rfe3JbJTJwSCbnUCm4MWxxAZvs+e
+	 pAgvIRDggELg5swF/dvo5I/kIfYGhek0uW6OZUj9ms9z0+7+rPh8TH5JmK1OTrb6MS
+	 r6/D/gD5zM1Cw5iz93zSpWfMuRXRBIQedpOiamYmc/gEdZlWGlUkU3nPjfFZpzCcZR
+	 KBCyNq85o3Ny9I6k8wvgD+jfBLtuCo1y8gYNkIjYT2gSSTNqfqyARdor+xAJ5nkNqJ
+	 Hw+on+k+vVpQA==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>,
@@ -49,9 +49,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH 3/5] mm: expose WB_DONTCACHE_DIRTY in bdi debugfs stats
-Date: Mon,  7 Dec 2026 23:05:44 -0500
-Message-ID: <20261208040551.94273-4-snitzer@kernel.org>
+Subject: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
+Date: Mon,  7 Dec 2026 23:05:46 -0500
+Message-ID: <20261208040551.94273-6-snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261208040551.94273-1-snitzer@kernel.org>
 References: <20261208040551.94273-1-snitzer@kernel.org>
@@ -66,76 +66,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The per-bdi_writeback WB_DONTCACHE_DIRTY counter drives how much the
-flusher writes back in response to an IOCB_DONTCACHE kick, but it is
-not reported anywhere, so the DONTCACHE dirty backlog can only be
-inferred from MemFree/Cached movement.
+NFSD splits a misaligned direct-mode WRITE into a direct middle and
+buffered DONTCACHE start and end segments.  For a split WRITE that the
+client sends as FILE_SYNC or DATA_SYNC, NFSD takes IOCB_DSYNC off each
+segment.  It runs one vfs_fsync_range() over the whole WRITE.  Without
+IOCB_DSYNC, each buffered segment kicks DONTCACHE writeback, for folios
+that NFSD's own sync is about to write.  Set IOCB_DONTCACHE_NOKICK on
+the DONTCACHE segments of such a WRITE.
 
-Report it as BdiDontcacheDirty in /sys/kernel/debug/bdi/<dev>/stats
-and as WbDontcacheDirty in the per-wb stats, next to the
-Reclaimable line.  Use wb_stat_sum() rather than wb_stat() to fold in
-the per-cpu batches: the flusher targets the summed value and small
-backlogs would otherwise read as zero.
-
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 ---
- mm/backing-dev.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ Documentation/filesystems/nfs/nfsd-io-modes.rst | 3 +++
+ fs/nfsd/vfs.c                                   | 5 ++++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index fad1495d3b200..a09c21759fb9f 100644
---- a/mm/backing-dev.c
-+++ b/mm/backing-dev.c
-@@ -46,6 +46,7 @@ struct wb_stats {
- 	unsigned long nr_dirty_time;
- 	unsigned long nr_writeback;
- 	unsigned long nr_reclaimable;
-+	unsigned long nr_dontcache_dirty;
- 	unsigned long nr_dirtied;
- 	unsigned long nr_written;
- 	unsigned long dirty_thresh;
-@@ -78,6 +79,7 @@ static void collect_wb_stats(struct wb_stats *stats,
+diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentation/filesystems/nfs/nfsd-io-modes.rst
+index 28235eceb0c7d..3f96524c686a0 100644
+--- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
++++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
+@@ -197,6 +197,9 @@ Misaligned WRITE:
+     above. Set it to N for a workload that reads back or rewrites what
+     it just wrote.
  
- 	stats->nr_writeback += wb_stat(wb, WB_WRITEBACK);
- 	stats->nr_reclaimable += wb_stat(wb, WB_RECLAIMABLE);
-+	stats->nr_dontcache_dirty += wb_stat_sum(wb, WB_DONTCACHE_DIRTY);
- 	stats->nr_dirtied += wb_stat(wb, WB_DIRTIED);
- 	stats->nr_written += wb_stat(wb, WB_WRITTEN);
- 	stats->wb_thresh += wb_calc_thresh(wb, stats->dirty_thresh);
-@@ -125,6 +127,7 @@ static int bdi_debug_stats_show(struct seq_file *m, void *v)
- 	seq_printf(m,
- 		   "BdiWriteback:       %10lu kB\n"
- 		   "BdiReclaimable:     %10lu kB\n"
-+		   "BdiDontcacheDirty:  %10lu kB\n"
- 		   "BdiDirtyThresh:     %10lu kB\n"
- 		   "DirtyThresh:        %10lu kB\n"
- 		   "BackgroundThresh:   %10lu kB\n"
-@@ -139,6 +142,7 @@ static int bdi_debug_stats_show(struct seq_file *m, void *v)
- 		   "state:              %10lx\n",
- 		   K(stats.nr_writeback),
- 		   K(stats.nr_reclaimable),
-+		   K(stats.nr_dontcache_dirty),
- 		   K(stats.wb_thresh),
- 		   K(dirty_thresh),
- 		   K(background_thresh),
-@@ -163,6 +167,7 @@ static void wb_stats_show(struct seq_file *m, struct bdi_writeback *wb,
- 		   "WbCgIno:           %10lu\n"
- 		   "WbWriteback:       %10lu kB\n"
- 		   "WbReclaimable:     %10lu kB\n"
-+		   "WbDontcacheDirty:  %10lu kB\n"
- 		   "WbDirtyThresh:     %10lu kB\n"
- 		   "WbDirtied:         %10lu kB\n"
- 		   "WbWritten:         %10lu kB\n"
-@@ -179,6 +184,7 @@ static void wb_stats_show(struct seq_file *m, struct bdi_writeback *wb,
- #endif
- 		   K(stats->nr_writeback),
- 		   K(stats->nr_reclaimable),
-+		   K(stats->nr_dontcache_dirty),
- 		   K(stats->wb_thresh),
- 		   K(stats->nr_dirtied),
- 		   K(stats->nr_written),
++    A split FILE_SYNC or DATA_SYNC WRITE does not kick DONTCACHE
++    writeback: its own sync writes the segments back.
++
+ Tracing:
+     The nfsd_read_direct trace event marks a READ that NFSD issues as
+     O_DIRECT. It records the offset and length the client requested.
+diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+index a990c76dce0fc..fb1e83ec4cdfd 100644
+--- a/fs/nfsd/vfs.c
++++ b/fs/nfsd/vfs.c
+@@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
+ 	 * Sync a split WRITE once, after its last segment, instead of after
+ 	 * each segment that carries IOCB_DSYNC. A single segment keeps the
+ 	 * flag so a direct overwrite can complete with FUA instead of a cache
+-	 * flush.
++	 * flush. The sync writes back the buffered DONTCACHE segments, so
++	 * they do not kick DONTCACHE writeback.
+ 	 */
+ 	sync_flags = kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
+ 	if (nsegs == 1)
+@@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
+ 	*cnt = 0;
+ 	for (i = 0; i < nsegs; i++) {
+ 		kiocb->ki_flags = segments[i].flags & ~sync_flags;
++		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
++			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
+ 		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
+ 					segments[i].iter.count,
+ 					kiocb->ki_flags);
 -- 
 2.52.0
 
