@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751229;
-	b=3kNBX/7iqf584zuFA2EpUFK+dJtTHZL7maHnU2dGs/cTta/c86uAdb7KyZACCNeJURvp
-	 /j7+V9esj6G/0eXCT0vD8VNBO0X/TMs0rElVImkQW3LpBKuBrRITyTTHDp54Xy8FGtMVN
-	 iqJl/xUkxQ/YbU5jbkMCWxtN715GOwq+E9FcAKVyVNEL59Qn3Rky9Ws9zbNlxuPkerYLG
-	 r0inIZaRtS6Jv6aLc9S+puszbJmNBlRThSjL2aYS+fivgur4weWkSvADx0tCzGQUBi/wZ
-	 N/DX/tpCaT78Ii7tUkcsKWpiOTvL/Vw2cY0PGteyxmGoIs0M3cmhTDLtNep74HpTbWw==
+	t=1796751233;
+	b=sjKcBNCUUnOh24WiCa8bILco8RWfTgKKZsPnQ1DSAcK/D/5OAe12OqcjmpesM3xEqW9f
+	 g2MM+wMeDAbMbrJPqS/MJiM2U1V37y7RHpGjPxcbe6smSI8G4HdZmYMCtyzunu75phGO9
+	 v/UY/6VFuuEEfdHrt7ooQquERMRWKhSvwn96jOb+s7BxgjYHltPAqxJlQDYROqhJses+1
+	 GVK/p3YSvSpdow7l5xI1EYPvbE3AAyJmRsZeaeupEK0uHA0/Dj85a5DPAMzmRx/HZpIZ5
+	 Xiarovm5yzjlSlgIPoT9xAFiA6M+apwbEps7UMeDwZpFzbWqxXjWvHQiLpcjlT+206Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
-	b=1G4BKFy4Q7+XzIrMbNJyZB3//S/5mlgbgbhMZyz11ism6Gbrg3UeTqQJwNAWlDQW2rBf
-	 QXbe2+nKe4nDlblA9t/XhY34DliF/z7W3+2Q0zJ2N+K7j0bmfwEecmFgd02MqSPBkgs7y
-	 zn2Z2fMsp7lp08X+Fz0WMGFwclqpKjUaLW8liBJr5M7YZn/FbvXP++oanFq9V+A+x3XNb
-	 MxX+6NCwNVQ4e3GBrMZYypg2kiHkMC5KJcN6yqi728LM2NwYkcAYD6zKHrDPB+P4RIrYT
-	 wwz2ZKz4NUfCOOM6DyzDUfBDaQvDntl3NbOVe/DDFUZltSbMFCwef2IuwI2gc+oMYQA==
+	bh=l1EYDuTjUu9aOV53PMO4BWhaAmpF4ZhJB4wJGolG0Uw=;
+	b=xs4jr6ncEZ7dxK6eNo9wHUX1yQV+IGYowxwr7veWpj05kGnKzc+kCRhDqNJqwfSQ79xW
+	 nhSbUlrBm9EQ4L85dz15//tm15vbzrWYJ8m0s4EXFGIFNKcqMR2z+ihrQyyG338CIx4tI
+	 aIibpiBGNVKZ+S7AzyCyjXo5039VGEYu4ZStR2ie1/zE40OfIRkjxzlRF0E8AgCuQjHHB
+	 D+3QPjrpBAr3PwlkMVQcD2b4VZ+cYfRCnzvTh/+LPzG782VrU/hK11HmsTKddkWh1kUhU
+	 +amhUOtVtL+Jpkc/al6wDJYBkAUkj+p1cnoLQxUKyzdNtzvdAgBe96OH2QAstmoKCmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudlinux.com;
 	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=hEdFWGfI;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=Vmh1HXqz;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334DB606A32D
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 17:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334DB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A296A606A32D
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 17:33:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A296A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=hEdFWGfI
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so702806f8f.0
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 09:33:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=Vmh1HXqz
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so79405f8f.0
+        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 09:33:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1796751227; x=1797356027; darn=vger.kernel.org;
+        d=cloudlinux.com; s=google; t=1796751231; x=1797356031; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
-        b=hEdFWGfIg3HqTtPsmo0nG0g71ZtqMruSB3WH1FEq7BSYmHZynzbe9r14zpcGd/yPkm
-         21/fWETbDyxCiblq9tFBrdeiwsHU1+CvNRqPc0+spYKonIMhdKvsJ3tEX5hwquN197ff
-         H/Kf4lBl36U2o5qhUFRVccvc1zb7feUV6ezI/c6+4nng+51kFsYRZ+PH40V9tvWN6Qel
-         EcJ47sZk7+dBmhvWxyfQFRuafKlc5VpzcP6McP6kDLs4PRpduIaGclt4/EPWJvk9CFc6
-         fFbAQKkntJdiywcE2tyNaee1UDlwAVgsDaNkvIpeHhG7wkG9qD1GrHZAGWi63zlYF55j
-         caWg==
+        bh=l1EYDuTjUu9aOV53PMO4BWhaAmpF4ZhJB4wJGolG0Uw=;
+        b=Vmh1HXqzZQPTsRIvPgUJsrSyFt9PK0gdS8aJTp3YEuzlBPxl9zItbtmvEx+MmWAiAz
+         zhtEl5dqufyGSBQFUwylUvAw2leAJ0XC0YGTDI99akJD1X6OIDcPNyQX1qYI0MD+CNLR
+         Ff4b+6WUtIeYdC/CghSmM5BrPW9OR+kpZP53vE43xbb0Q+S5gJaJZ3I1oDGGBYks56Te
+         2hC5AHxGgRzVl1OPE2BhmlWubqBLGZ3iVDsD0uYAE1ILH7U/9Uivm7RzGVYsVhggyzlb
+         tC0+7LSb6LLse7lfJKtiNwaayZevTdRPmK2iibQk6gw+aWbXo/mFLZpdBXZJWmNCFJpS
+         1vGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751227; x=1797356027;
+        d=1e100.net; s=20260707; t=1796751231; x=1797356031;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
-        b=TU2HPuGkK6/EQlaj9dpUCVHxIkyjJ7m32ckOmJyYXCVCzAvBh0jbtNZsUKSZntYffY
-         UtKK302eO/Wu6/cWLpnqKUWcT+ynL2cCx09VUmDTELy8j2Ix8Hgx++wF9EAlW+61El3j
-         bmPursFUe8DYBU2M8CsChAINYjqtC6njiySYrO/Q70+3baa/CcYFVTEznrmRl5bgGecZ
-         MXpqBMLY7uZOvKGJy7o9pwLG7hLAeplPBI3bICmub8ogsrdRVT9/ka5CHemnwP+mR+K2
-         wwT46QKBT7CflGLeT76qxwbQilWJatm8uHu9R0kA6A5cyyoVOIHAnefeOcFM1ebeKzs0
-         cWCg==
-X-Forwarded-Encrypted: i=1; AL+hErF2fi7cLVdDZ3pkregluxSCCN0XuFGCxvTWMYzVrOUqvCtwP6CJlc5eSUjIwvNrXEOiqaIJrjObYWo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHi98hIV0r820NPP6qvA+gCnjyWuKM99mzi+hQgI/yr4Brut5Zk
-	hmH4UA/4SU0p97WmDNKC62SGbPvJo9N42TV/RVN1P954cD99GZin/3gghJ7Qbf0ZrRY=
-X-Gm-Gg: AZFdTZeQ06hmbja9QL/3mOFR6jkXyw7Z2LCynI1qyoerW9scioQJKAr0eNTsVx1lyEY
-	eTNMYSdSkaZburcuvKOGFEDL8R7FDuGBlteApG1fjn9Xq4mxbL6Hmc73u9mF2kYQTC0evG1pCOh
-	84BE+ayIwh+Dv4C9mvFejpzX8/qROkW//FWgDQhwZIm73HxJ0PB7G0fQ66Bknd17uySk/82xAnn
-	XDoHn+dZkVKAuPZHSIzdZZcmroaPOLaP6FrRottpneIOhjv240mN1HyPP6++MZgJe1L/zC0dy5n
-	hwZkxsoTLlsPzD2ZgyGNciWMluA4X8y2nynOfUS1HIYsfG21ydFpjB+hUtQMwnhDZWtlr+5H0rQ
-	bk4vf1w9Zv/9Gw+zmgCk6ZJ/KCPjpfgqlFTIMUBGXwGb4KVYFOmAqRv0LUnqnCYurHy/UnTYIU2
-	GwtKbh0O0tOxzaWkgguabrrak870Zikcp5Q1+RJTtIBF9eQkQXwHmv9/vg/HbsNxp3o+oSO6Wb9
-	QneKxsUsv0nh/57QzAu5JQ6FNAC+yS0cS5j4u8ZYlHamptKL3y/U3HUV8VgTpBMrE2XWPnc1K3J
-	ON9bkTC2KFK/peHpZo1E3h0MZabp3n5LbvVjS7A=
-X-Received: by 2002:a05:6000:2613:b0:4ba:a47a:f21c with SMTP id ffacd0b85a97d-4dd80ec0d52mr7989322f8f.5.1796751227647;
-        Tue, 08 Dec 2026 09:33:47 -0800 (PST)
+        bh=l1EYDuTjUu9aOV53PMO4BWhaAmpF4ZhJB4wJGolG0Uw=;
+        b=QrjV96mL3+0EML8A+u94XjCKvftRq4pMzuwIsJeOHUjjLzx9F9FmgstDyAE7ZhEbP4
+         HipYwb88LDqy+4mKbokbcka7+S7bSWuQAWRDmrUt/lmO+zDTkjuT27Hbv6R7oiEa3IYp
+         UiyHZaqZkgDVkYoLLYpAPbv+00r6qIkunT6Nrk5d13EsnV0DNkvfYNyfVV1s0zMJltK4
+         fRLen6ussSmLAMkH1/lcRPAcG11zUmL6uWHhjKjL8NxlGkP7gXh/87KR3heRr8fVcSOf
+         TiCexGOVS7HxBwazB4pVo293xqlEDtPhOThL26x01Fb3PXtGMYuiJ4GjCzgnx2eP3o5+
+         CeXg==
+X-Forwarded-Encrypted: i=1; AL+hErE2KxzmPp9ddfAsOf5AzNSe3iw+ikBbQDbuBnFX1lYeRk8rfoNNPFNVmawTxPkA9e0d+Ay0Uj2Nd7w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMvnCP4cE/ekHpStPiwa/lYnlccsccjaayed5XTmKhL2BlUvaF
+	2ww9G3/dCTxPiAHLGDVfy9Kehgtw5VHw0xMCUNlA2b8cGqiLMRk2h4mzgxI5IcV4WVaFRngmn2Z
+	2xRTchcI=
+X-Gm-Gg: AZFdTZcV+qWo10aT5dAn4h0O4nbG8Hb3GA/9nV/R2Zpcpy5KMTnNBd2qtNU/HWOuNNy
+	SC4uQbMdMy/iGqNRqambOBTdGPgC5TdNPqGNhtYxOu6LA0Kkb1V0JxX+/+YDitWuLYcyitqAYXa
+	JfOvr7ZLFbBazWrnCYS+BgJFBm+xRWg8vzfpRVmv6gXGB83919GNDjZbbOljV+PzrNFdVcvBp9v
+	OHG4/5nKom4nS1gLLvohevQVw6451yX9n3LepRUhQKKXhMp0R5ZcgxwWIo5CelGq/0ykFzF8Gwb
+	RxnyxgrbvlUlVzDpn86tfVH7RyhaH2/gyYuVt4RTvitpvqp5xjIlTBq6pp+5dLFBVMJVwIkLy5X
+	kogj99lj2/eifHATUQPelTtuu0wIWMI8E9SNKlO+dHL6fl8Rdn4joaVq/neq5GhkziYYD9ONcht
+	S80dvYpu0S+5zUiW9f33edoLjQvCkqxkXEc8D2vNzN7+XOQ16UwTnhlGeN2pYkuFB+vsUVetkFa
+	+hfMFRHRDtJqpoHqWQbqMa0vnxPNIWobZRCVvxvS/zSXIjhi8rqiSqQm0kHuAW9YsRk/OEV084q
+	r983bYiDR2Crgd3+5P6IUVbAcbHYB5O1rsW1ERyMaWDVWMr0dFzlaYvOj1w=
+X-Received: by 2002:a05:6000:61e:b0:4b7:70aa:4553 with SMTP id ffacd0b85a97d-4e04737be0amr110836f8f.38.1796751230961;
+        Tue, 08 Dec 2026 09:33:50 -0800 (PST)
 Received: from winnie.home.arpa ([62.4.45.73])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm418193f8f.13.2026.12.08.09.33.46
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm418193f8f.13.2026.12.08.09.33.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:33:47 -0800 (PST)
+        Tue, 08 Dec 2026 09:33:50 -0800 (PST)
 From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
 Cc: Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
 	linux-nfs@vger.kernel.org,
-	Jeuk Kim <jeuk20.kim@samsung.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] NFSv4: Set the sequence slot ops where the slot is taken
-Date: Tue,  8 Dec 2026 18:31:33 +0100
-Message-ID: <20261208173257.3220930-2-snizovtsev@cloudlinux.com>
+	Jeuk Kim <jeuk20.kim@samsung.com>
+Subject: [PATCH 2/2] NFSv4: Keep the sequence slot ops in the slot table
+Date: Tue,  8 Dec 2026 18:31:34 +0100
+Message-ID: <20261208173257.3220930-3-snizovtsev@cloudlinux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208173257.3220930-1-snizovtsev@cloudlinux.com>
 References: <20261208173257.3220930-1-snizovtsev@cloudlinux.com>
@@ -102,84 +102,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The sequence slot operations of a request have to match the slot it
-uses. Since commit 9c54afc10611 ("NFS: Move sequence slot operations
-into minorversion operations"), nfs4_init_sequence() takes them from
-the client it is given, but the slot is taken later, in
-nfs4_setup_sequence(), from the client given there. For pNFS I/O these
-are two clients: the read, write and commit setup functions pass the
-MDS client, and the layout driver passes the data server client.
+Which sequence slot operations apply is a property of the slot table:
+the table of a session needs the NFSv4.1 operations, the table of an
+NFSv4.0 client the NFSv4.0 ones. struct nfs4_sequence_res carries a
+copy in sr_slot_ops, which every request has to set from the right
+client.
 
-A flexfiles layout from an NFSv4.1+ MDS can name an NFSv4.0 data
-server. The NFSv4.1 operations then run on an NFSv4.0 slot, whose table
-has no session, and the first READ or WRITE completion oopses:
+Store the operations in struct nfs4_slot_table when the table is
+created, and call them through res->sr_slot->table. sr_slot_ops is no
+longer needed.
 
-  KASAN: null-ptr-deref in range [0x00000000000003e8-0x00000000000003ef]
-  Workqueue: rpciod rpc_async_schedule
-  RIP: 0010:nfs41_sequence_process+0x110/0x11d0
-  Call Trace:
-   nfs4_read_done+0xf8/0x650
-   nfs_readpage_done+0xe3/0x460
-   nfs_pgio_result+0x86/0x1d0
-   rpc_exit_task+0x155/0x680
-   __rpc_execute+0x2ae/0xd90
+nfs4_init_sequence() does not use its clp argument any more. Removing
+it touches 34 callers and is left for a separate patch.
 
-The data server version comes from the GETDEVICEINFO reply, so the
-server decides whether a client hits this.
+No functional change intended.
 
-Move the assignment to the top of nfs4_setup_sequence(), so that the
-operations and the slot always come from the same client.
-
-nfs4_open_confirm_done() called sr_slot_ops->done() directly. A task
-that is cancelled before rpc_call_prepare runs still gets
-rpc_call_done, now with sr_slot_ops not set. Call nfs4_sequence_done()
-there, which checks for a slot first.
-
-Fixes: 9c54afc10611 ("NFS: Move sequence slot operations into minorversion operations")
-Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-mythos-5-2
 Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
 ---
-The assignment has to be at the top of nfs4_setup_sequence(): the
-function returns early for a slot that is already attached, and a task
-that sleeps for a slot can get it from nfs41_assign_slot().
+Tested together with 1/2, see the cover letter.
 
-Testing is in the cover letter.
+ fs/nfs/nfs40client.c    | 1 +
+ fs/nfs/nfs4proc.c       | 9 +++------
+ fs/nfs/nfs4session.c    | 1 +
+ fs/nfs/nfs4session.h    | 1 +
+ include/linux/nfs_xdr.h | 1 -
+ 5 files changed, 6 insertions(+), 7 deletions(-)
 
- fs/nfs/nfs4proc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
+diff --git a/fs/nfs/nfs40client.c b/fs/nfs/nfs40client.c
+index f44d68faea937..cc04e6e1e58ca 100644
+--- a/fs/nfs/nfs40client.c
++++ b/fs/nfs/nfs40client.c
+@@ -77,6 +77,7 @@ int nfs40_init_client(struct nfs_client *clp)
+ 		return ret;
+ 	}
+ 
++	tbl->ops = clp->cl_mvops->sequence_slot_ops;
+ 	clp->cl_slot_tbl = tbl;
+ 	return 0;
+ }
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 6759fa61b9b45..4f6641c1b1203 100644
+index 4f6641c1b1203..8c64294b8befb 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -790,7 +790,6 @@ void nfs4_init_sequence(struct nfs_client *clp,
- 	args->sa_privileged = privileged;
- 
- 	res->sr_slot = NULL;
--	res->sr_slot_ops = clp->cl_mvops->sequence_slot_ops;
+@@ -1052,21 +1052,21 @@ void nfs4_sequence_attach_slot(struct nfs4_sequence_args *args,
+ static void nfs4_sequence_free_slot(struct nfs4_sequence_res *res)
+ {
+ 	if (res->sr_slot != NULL)
+-		res->sr_slot_ops->free_slot(res);
++		res->sr_slot->table->ops->free_slot(res);
  }
  
- static void nfs41_release_slot(struct nfs4_slot *slot)
-@@ -1081,6 +1080,9 @@ int nfs4_setup_sequence(struct nfs_client *client,
+ static int nfs4_sequence_process(struct rpc_task *task, struct nfs4_sequence_res *res)
+ {
+ 	if (res->sr_slot == NULL)
+ 		return 1;
+-	return res->sr_slot_ops->process(task, res);
++	return res->sr_slot->table->ops->process(task, res);
+ }
+ 
+ int nfs4_sequence_done(struct rpc_task *task, struct nfs4_sequence_res *res)
+ {
+ 	if (res->sr_slot == NULL)
+ 		return 1;
+-	return res->sr_slot_ops->done(task, res);
++	return res->sr_slot->table->ops->done(task, res);
+ }
+ EXPORT_SYMBOL_GPL(nfs4_sequence_done);
+ 
+@@ -1080,9 +1080,6 @@ int nfs4_setup_sequence(struct nfs_client *client,
  	struct nfs4_slot_table *tbl  = client->cl_slot_tbl;
  	struct nfs4_slot *slot;
  
-+	/* The slot is taken from this client, also if the task sleeps for it */
-+	res->sr_slot_ops = client->cl_mvops->sequence_slot_ops;
-+
+-	/* The slot is taken from this client, also if the task sleeps for it */
+-	res->sr_slot_ops = client->cl_mvops->sequence_slot_ops;
+-
  	/* slot already allocated? */
  	if (res->sr_slot != NULL)
  		goto out_start;
-@@ -2407,7 +2409,7 @@ static void nfs4_open_confirm_done(struct rpc_task *task, void *calldata)
- {
- 	struct nfs4_opendata *data = calldata;
+diff --git a/fs/nfs/nfs4session.c b/fs/nfs/nfs4session.c
+index 175390e5b93f9..9978723c9b092 100644
+--- a/fs/nfs/nfs4session.c
++++ b/fs/nfs/nfs4session.c
+@@ -564,6 +564,7 @@ struct nfs4_session *nfs4_alloc_session(struct nfs_client *clp)
  
--	data->c_res.seq_res.sr_slot_ops->done(task, &data->c_res.seq_res);
-+	nfs4_sequence_done(task, &data->c_res.seq_res);
+ 	nfs4_init_slot_table(&session->fc_slot_table, "ForeChannel Slot table");
+ 	nfs4_init_slot_table(&session->bc_slot_table, "BackChannel Slot table");
++	session->fc_slot_table.ops = clp->cl_mvops->sequence_slot_ops;
+ 	session->session_state = 1<<NFS4_SESSION_INITING;
  
- 	data->rpc_status = task->tk_status;
- 	if (data->rpc_status == 0) {
+ 	session->clp = clp;
+diff --git a/fs/nfs/nfs4session.h b/fs/nfs/nfs4session.h
+index ee2f4baf16a17..74bd21106f9e9 100644
+--- a/fs/nfs/nfs4session.h
++++ b/fs/nfs/nfs4session.h
+@@ -38,6 +38,7 @@ enum nfs4_slot_tbl_state {
+ #define SLOT_TABLE_SZ DIV_ROUND_UP(NFS4_MAX_SLOT_TABLE, BITS_PER_LONG)
+ struct nfs4_slot_table {
+ 	struct nfs4_session *session;		/* Parent session */
++	const struct nfs4_sequence_slot_ops *ops; /* For this table's slots */
+ 	struct nfs4_slot *slots;		/* seqid per slot */
+ 	unsigned long   used_slots[SLOT_TABLE_SZ]; /* used/unused bitmap */
+ 	spinlock_t	slot_tbl_lock;
+diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
+index c0e29b4dfa626..bc81dae621fbc 100644
+--- a/include/linux/nfs_xdr.h
++++ b/include/linux/nfs_xdr.h
+@@ -217,7 +217,6 @@ struct nfs4_sequence_args {
+ };
+ 
+ struct nfs4_sequence_res {
+-	const struct nfs4_sequence_slot_ops *sr_slot_ops;
+ 	struct nfs4_slot	*sr_slot;	/* slot used to send request */
+ 	unsigned long		sr_timestamp;
+ 	int			sr_status;	/* sequence operation status */
 -- 
 2.56.1
 
