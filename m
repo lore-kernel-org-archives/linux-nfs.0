@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751208;
-	b=wB7jlKIov2Ghq5tCT4Lq6uXip6OonAIDZlX4MPTRL7m0X3ke9mlNlWZp8wnZ9s3XGGTs
-	 4w5qhjeNNubWlR2QJkE/HTeZcMYkHWanVtKJoEpJvuR2WjeQNjC2xjlA3upQWmAlx7ILx
-	 H2J3Y+otdEdB4/xL3sjxuTlqCCkbBbz6a+vveFQ31u3O8z0YMbkvfwe9XjG5JhWBggcmJ
-	 987HSUSZ1/a1l8gP5NP5qk2RQYtxut9xlYXLWndOpN2rk5U3lv2ZylfJHx5Quwz9WB5HS
-	 nO0V6wCRFYik0ydic6tHVERKO5HzMurtnMX6Wb2qR7dcBLs1HIq7JcH2rCPp4uM6fdw==
+	t=1796751229;
+	b=3kNBX/7iqf584zuFA2EpUFK+dJtTHZL7maHnU2dGs/cTta/c86uAdb7KyZACCNeJURvp
+	 /j7+V9esj6G/0eXCT0vD8VNBO0X/TMs0rElVImkQW3LpBKuBrRITyTTHDp54Xy8FGtMVN
+	 iqJl/xUkxQ/YbU5jbkMCWxtN715GOwq+E9FcAKVyVNEL59Qn3Rky9Ws9zbNlxuPkerYLG
+	 r0inIZaRtS6Jv6aLc9S+puszbJmNBlRThSjL2aYS+fivgur4weWkSvADx0tCzGQUBi/wZ
+	 N/DX/tpCaT78Ii7tUkcsKWpiOTvL/Vw2cY0PGteyxmGoIs0M3cmhTDLtNep74HpTbWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g0Wnk/Yvdy+iwBOhUB/cRHfDGqSLzzeuFIy7nR1r1tQ=;
-	b=is89x8m8dzgRGF35NqNwtTu7XddSucpN/7fUx50gjrvWfz20I5QyFYvn//p7ZFWw8Ttn
-	 Qh6+tIzYzG/B9RcRZ64gD/2v02ZADeV4L9Uhh51jDgIonE5cB8pkCMQ98tMn9u7oWrZsK
-	 dqhO9gWP8CfsDAYSRCrzbxQRiUM+aUJeddlsE4cELogMEMLcbl/v3X6QInfqHz15vp2Si
-	 61xPKJD7DjzXQ9aP5FsxkHu8MepmnLTXVulMQyyFAO3kVKmdk3l0BmNPErXMZDAAdEib2
-	 WL4U1Oj1r6XCkrnyZZbdbhnHmi2HOxogOxSNajgRxHtPA/mjyFm1Vo8rlnnN0synWtw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
+	b=1G4BKFy4Q7+XzIrMbNJyZB3//S/5mlgbgbhMZyz11ism6Gbrg3UeTqQJwNAWlDQW2rBf
+	 QXbe2+nKe4nDlblA9t/XhY34DliF/z7W3+2Q0zJ2N+K7j0bmfwEecmFgd02MqSPBkgs7y
+	 zn2Z2fMsp7lp08X+Fz0WMGFwclqpKjUaLW8liBJr5M7YZn/FbvXP++oanFq9V+A+x3XNb
+	 MxX+6NCwNVQ4e3GBrMZYypg2kiHkMC5KJcN6yqi728LM2NwYkcAYD6zKHrDPB+P4RIrYT
+	 wwz2ZKz4NUfCOOM6DyzDUfBDaQvDntl3NbOVe/DDFUZltSbMFCwef2IuwI2gc+oMYQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudlinux.com;
 	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=I3EMb7wp;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=hEdFWGfI;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95EC606A330
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 17:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95EC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334DB606A32D
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 17:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334DB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=I3EMb7wp
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so39680505e9.2
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 09:33:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=hEdFWGfI
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so702806f8f.0
+        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 09:33:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1796751206; x=1797356006; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g0Wnk/Yvdy+iwBOhUB/cRHfDGqSLzzeuFIy7nR1r1tQ=;
-        b=I3EMb7wpcpLOq2Dc4rcVEKFrDIrgiFYRMvPxtqotxZ0vHXtC41niRX7ke573fMX3Fh
-         mr6ev+fQ/NTE4ZMwDefkMJs2mZMZDPs6XglVl3XBtBDayKn9QUadZcf2QjJrwRAOwhMK
-         iDjHZ8Nw1ZZ9z9oe9U6/XDY0c31RKX6ERKHNVVAPJbiMrXWLhMNQ9RatUn3cpVIp0koY
-         lC+37dS60sWbnQn8hvY92ZHyFjn/dheRCCcXWWPVOWevzABLRzaGK0HM9wfsyvoQ8hZO
-         3ch+4ku4lplQ1gStUD1rT/usAomZYWcYtKbva9Qzr65I5c/4erCnZb00TdB49cBSc1Z5
-         kqIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751206; x=1797356006;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=cloudlinux.com; s=google; t=1796751227; x=1797356027; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g0Wnk/Yvdy+iwBOhUB/cRHfDGqSLzzeuFIy7nR1r1tQ=;
-        b=mRv9eVo+HwjPrkn1Ga8Z4abeguvTxI20HnksUtN1bh63B/Pv5whlLDFtIll1FsVisx
-         Z4ioYjiZXa1ylzBafe7ff5NeI8PAMsADpxw2Csk7jpF3gjaaZIjh80lylE5uato7h1iM
-         /81+ksjLnXhKU8Gk05QpQa0JymYtNNZstWDEzz0T3S8REwV4/cHRz7Dy2y0C7IfbulXK
-         Wh8czcgrE/c2RFc9P2yIzznJvi4vUZ9RMbiChj92yE0d0maM07i6SDyWVTYO3zkfxrlX
-         7MzmJKCKnPc2RQcZlGTouyN2Jkqz28JXyRplHM28xBEIxiMg/MaqiDDLu+Yfxu0/FsD6
-         QJxg==
-X-Forwarded-Encrypted: i=1; AL+hErG61fjRVcaSebHjxHKM2ElL+XEfdvQ3LhYutKzZ1Fct4I2KO8VnncaBL0Pdp2+GurP3zNQOheFmX40=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+vYr8TvZ5qhmrkbDEwhEpyDmGbHpIXPRXsNkutQmi+7H4Kuv/
-	rizmiBD40DxM6ZtbOlr37+7T6mVg+S+1O3lDatPl7tvb9phSN+PIWkkO16qjdx2mN+g=
-X-Gm-Gg: AZFdTZeS1M1F8oJDIRCbTSNPTye3VdTEKCPz7WZlW6Ec1jJNjjPmjCuIFtVq/5168Oo
-	JsCZRkP65nKl8USRDHeuoHAIvyvA8Mbvlls6jzX1E8uSKlxaPAnHWLhh0GGD0j0ea3JuX8orv1d
-	UgykvYPaMMzT8NjRXoWtCkwO8JDZGKVv/2Tsm6xUoXHpvEjYGcFAWv0xHa+pxG0quEHq+W170HL
-	DM3GefXOB8zLQLYSgRHA3cAOhlMz29rYNcF6l/UsFTSlUiMpPAHLkVTpF2jemMFN/gshqZcx0Ku
-	Gurpigej20s1CnHfCnzBqYzolJztuMs88age9ssQ4GJBu8hJLAjVCf0ax/H/D/hAe89he9MRAOc
-	XDiyAor1Bxxf5TnWyiNO4i5iczP4/w1iSSO+HAOi5IN0NE6RZgH8kQopLLk8ZJgTwR+XUHENemP
-	BONpixF/usCvFfb9sZbGHI3OJ1b1LBzZRSJKHpmnP670o9AiioHRGDgolytg7qtO5kvAf4wVSkW
-	jDNxAHmhBMDJ7fdGqZjIdnbpvcDZwXuY8tIqoj8hJ0dJyCVmJ5ZuqMLpvddniwxf6Jf+q29uyOF
-	MwtKNUpLr4EuAJ+EkytZJUemHtR/kUxYOeeUOCd5yDt3bPtglOgzZQ0HXOE=
-X-Received: by 2002:a05:600c:1986:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc0ed26b08mr587175e9.20.1796751206345;
-        Tue, 08 Dec 2026 09:33:26 -0800 (PST)
+        bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
+        b=hEdFWGfIg3HqTtPsmo0nG0g71ZtqMruSB3WH1FEq7BSYmHZynzbe9r14zpcGd/yPkm
+         21/fWETbDyxCiblq9tFBrdeiwsHU1+CvNRqPc0+spYKonIMhdKvsJ3tEX5hwquN197ff
+         H/Kf4lBl36U2o5qhUFRVccvc1zb7feUV6ezI/c6+4nng+51kFsYRZ+PH40V9tvWN6Qel
+         EcJ47sZk7+dBmhvWxyfQFRuafKlc5VpzcP6McP6kDLs4PRpduIaGclt4/EPWJvk9CFc6
+         fFbAQKkntJdiywcE2tyNaee1UDlwAVgsDaNkvIpeHhG7wkG9qD1GrHZAGWi63zlYF55j
+         caWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751227; x=1797356027;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3Epfg+qgpJKOFGt0vU6a05eg1HVKTOGC+SNkd7SWTL4=;
+        b=TU2HPuGkK6/EQlaj9dpUCVHxIkyjJ7m32ckOmJyYXCVCzAvBh0jbtNZsUKSZntYffY
+         UtKK302eO/Wu6/cWLpnqKUWcT+ynL2cCx09VUmDTELy8j2Ix8Hgx++wF9EAlW+61El3j
+         bmPursFUe8DYBU2M8CsChAINYjqtC6njiySYrO/Q70+3baa/CcYFVTEznrmRl5bgGecZ
+         MXpqBMLY7uZOvKGJy7o9pwLG7hLAeplPBI3bICmub8ogsrdRVT9/ka5CHemnwP+mR+K2
+         wwT46QKBT7CflGLeT76qxwbQilWJatm8uHu9R0kA6A5cyyoVOIHAnefeOcFM1ebeKzs0
+         cWCg==
+X-Forwarded-Encrypted: i=1; AL+hErF2fi7cLVdDZ3pkregluxSCCN0XuFGCxvTWMYzVrOUqvCtwP6CJlc5eSUjIwvNrXEOiqaIJrjObYWo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi98hIV0r820NPP6qvA+gCnjyWuKM99mzi+hQgI/yr4Brut5Zk
+	hmH4UA/4SU0p97WmDNKC62SGbPvJo9N42TV/RVN1P954cD99GZin/3gghJ7Qbf0ZrRY=
+X-Gm-Gg: AZFdTZeQ06hmbja9QL/3mOFR6jkXyw7Z2LCynI1qyoerW9scioQJKAr0eNTsVx1lyEY
+	eTNMYSdSkaZburcuvKOGFEDL8R7FDuGBlteApG1fjn9Xq4mxbL6Hmc73u9mF2kYQTC0evG1pCOh
+	84BE+ayIwh+Dv4C9mvFejpzX8/qROkW//FWgDQhwZIm73HxJ0PB7G0fQ66Bknd17uySk/82xAnn
+	XDoHn+dZkVKAuPZHSIzdZZcmroaPOLaP6FrRottpneIOhjv240mN1HyPP6++MZgJe1L/zC0dy5n
+	hwZkxsoTLlsPzD2ZgyGNciWMluA4X8y2nynOfUS1HIYsfG21ydFpjB+hUtQMwnhDZWtlr+5H0rQ
+	bk4vf1w9Zv/9Gw+zmgCk6ZJ/KCPjpfgqlFTIMUBGXwGb4KVYFOmAqRv0LUnqnCYurHy/UnTYIU2
+	GwtKbh0O0tOxzaWkgguabrrak870Zikcp5Q1+RJTtIBF9eQkQXwHmv9/vg/HbsNxp3o+oSO6Wb9
+	QneKxsUsv0nh/57QzAu5JQ6FNAC+yS0cS5j4u8ZYlHamptKL3y/U3HUV8VgTpBMrE2XWPnc1K3J
+	ON9bkTC2KFK/peHpZo1E3h0MZabp3n5LbvVjS7A=
+X-Received: by 2002:a05:6000:2613:b0:4ba:a47a:f21c with SMTP id ffacd0b85a97d-4dd80ec0d52mr7989322f8f.5.1796751227647;
+        Tue, 08 Dec 2026 09:33:47 -0800 (PST)
 Received: from winnie.home.arpa ([62.4.45.73])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm418193f8f.13.2026.12.08.09.33.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm418193f8f.13.2026.12.08.09.33.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:33:25 -0800 (PST)
+        Tue, 08 Dec 2026 09:33:47 -0800 (PST)
 From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
 Cc: Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
 	linux-nfs@vger.kernel.org,
-	Jeuk Kim <jeuk20.kim@samsung.com>
-Subject: [PATCH 0/2] NFSv4: fix an oops on I/O to a flexfiles NFSv4.0 data server
-Date: Tue,  8 Dec 2026 18:31:32 +0100
-Message-ID: <20261208173257.3220930-1-snizovtsev@cloudlinux.com>
+	Jeuk Kim <jeuk20.kim@samsung.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] NFSv4: Set the sequence slot ops where the slot is taken
+Date: Tue,  8 Dec 2026 18:31:33 +0100
+Message-ID: <20261208173257.3220930-2-snizovtsev@cloudlinux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208173257.3220930-1-snizovtsev@cloudlinux.com>
+References: <20261208173257.3220930-1-snizovtsev@cloudlinux.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,151 +102,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+The sequence slot operations of a request have to match the slot it
+uses. Since commit 9c54afc10611 ("NFS: Move sequence slot operations
+into minorversion operations"), nfs4_init_sequence() takes them from
+the client it is given, but the slot is taken later, in
+nfs4_setup_sequence(), from the client given there. For pNFS I/O these
+are two clients: the read, write and commit setup functions pass the
+MDS client, and the layout driver passes the data server client.
+
 A flexfiles layout from an NFSv4.1+ MDS can name an NFSv4.0 data
-server.  Since commit 9c54afc10611 ("NFS: Move sequence slot operations
-into minorversion operations", v7.0) the client then oopses in
-nfs41_sequence_process() when the first READ or WRITE to that data
-server completes: the request uses the sequence slot operations of the
-MDS client on a slot of the data server.  This has been reachable since
-commit 2b03ebbf8d5e ("NFSv4/flexfiles: fix NULL dereference for NFSv4.0
-data servers", v7.3, also in 7.2.6); before that the client oopsed
-earlier, in nfs4_init_ds_session().
+server. The NFSv4.1 operations then run on an NFSv4.0 slot, whose table
+has no session, and the first READ or WRITE completion oopses:
 
-1/2 is the fix: it sets the operations where the slot is taken.
+  KASAN: null-ptr-deref in range [0x00000000000003e8-0x00000000000003ef]
+  Workqueue: rpciod rpc_async_schedule
+  RIP: 0010:nfs41_sequence_process+0x110/0x11d0
+  Call Trace:
+   nfs4_read_done+0xf8/0x650
+   nfs_readpage_done+0xe3/0x460
+   nfs_pgio_result+0x86/0x1d0
+   rpc_exit_task+0x155/0x680
+   __rpc_execute+0x2ae/0xd90
 
-2/2 is a cleanup on top and can be dropped: it keeps the operations in
-the slot table, so that a request has no copy of its own to get wrong.
-After 1/2, nfs4_init_sequence() does not use its clp argument.  I left
-its 34 callers alone and can send that separately if you want it.
+The data server version comes from the GETDEVICEINFO reply, so the
+server decides whether a client hits this.
 
-Tested on mainline as of 2026-12-07, commit 36727e33dc6a ("myri10ge: fix
-arm64 build error"), x86_64 under virtme-ng with KASAN:
+Move the assignment to the top of nfs4_setup_sequence(), so that the
+operations and the slot always come from the same client.
 
- - The reproducer below.  Without the patches it oopses on the first
-   READ, or on the first WRITE when run with "write".  With 1/2, and
-   with both patches, READ, WRITE and COMMIT complete through the
-   NFSv4.0 data server.
- - An NFSv4.0 mount of knfsd, for the nfs4_open_confirm_done() change:
-   OPEN_CONFIRM completes with 1/2 and with both patches.
+nfs4_open_confirm_done() called sr_slot_ops->done() directly. A task
+that is cancelled before rpc_call_prepare runs still gets
+rpc_call_done, now with sr_slot_ops not set. Call nfs4_sequence_done()
+there, which checks for a slot first.
 
-Not tested: a real flexfiles server with NFSv4.0 data servers, file
-layout, NFSv4.1+ data servers, CONFIG_NFS_V4_0=n.
+Fixes: 9c54afc10611 ("NFS: Move sequence slot operations into minorversion operations")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-mythos-5-2
+Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+---
+The assignment has to be at the top of nfs4_setup_sequence(): the
+function returns early for a slot that is already attached, and a task
+that sleeps for a slot can get it from nfs41_assign_slot().
 
-Reproducer.  knfsd on loopback is both the MDS and the data server; it
-needs python3 and no nfs-utils.  Kernel options: NFS_V4, NFS_V4_0,
-PNFS_FLEXFILE_LAYOUT, NFSD_V4, NFSD_FLEXFILELAYOUT, KASAN.
+Testing is in the cover letter.
 
-  vng --run . --user root -- sh run.sh
+ fs/nfs/nfs4proc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----8<--- run.sh
-#!/bin/sh
-# Flexfiles layout with an NFSv4.0 data server under an NFSv4.1 MDS, all on loopback.
-# Run as root in a scratch VM, next to proxy.py:  sh run.sh [read] [write]   (default: read write)
-export=/tmp/pnfs/export mnt=/tmp/pnfs/mnt proxy_port=20490 never=2147483647
-
-# knfsd, NFSv4 only, exporting a tmpfs with "pnfs" (flexfiles layouts).  No nfs-utils: the
-# export caches are filled by hand.  0x22402 = insecure, no_subtree_check, fsid=, pnfs.
-mkdir -p $export $mnt
-mount -t tmpfs tmpfs $export
-mount -t nfsd nfsd /proc/fs/nfsd
-ip link set lo up
-head -c 262144 /dev/zero > $export/file
-printf 'nfsd 127.0.0.1 %d client\n' $never > /proc/net/rpc/auth.unix.ip/channel
-printf 'client %s %d %d 65534 65534 0\n' $export $never 0x22402 > /proc/net/rpc/nfsd.export/channel
-printf 'client 1 \\x00000000 %d %s\n' $never $export > /proc/net/rpc/nfsd.fh/channel
-echo "-3 +4" > /proc/fs/nfsd/versions
-echo 10 > /proc/fs/nfsd/nfsv4gracetime
-echo "tcp 2049" > /proc/fs/nfsd/portlist
-echo 4 > /proc/fs/nfsd/threads
-
-# The MDS mount: NFSv4.1 through the proxy, which makes knfsd's NFSv3 data server an NFSv4.0 one.
-python3 proxy.py $proxy_port &
-sleep 1
-mount -i -t nfs4 -o vers=4.1,addr=127.0.0.1,clientaddr=127.0.0.1,port=$proxy_port 127.0.0.1:/ $mnt
-
-# I/O through the layout.  On an affected kernel the first one never returns.
-[ $# -gt 0 ] || set -- read write
-for operation; do
-	case $operation in
-	read) dd if=$mnt/file of=/dev/null bs=64k ;;
-	write) dd if=/dev/zero of=$mnt/file bs=1M count=4 conv=notrunc,fsync ;;
-	esac
-done
-grep -h 'minor version' /proc/fs/nfsd/clients/*/info
----8<--- proxy.py
-#!/usr/bin/env python3
-# TCP proxy between the NFSv4.1 client and knfsd, which is both the MDS and the data server.
-# knfsd only offers NFSv3 data servers; the proxy changes the data server version in the
-# GETDEVICEINFO reply from 3.0 to 4.0 and forwards everything else unchanged.
-# usage: proxy.py LISTEN_PORT
-import socket, struct, sys, threading
-
-KNFSD = ("127.0.0.1", 2049)
-
-
-def xdr_opaque(data):
-    return struct.pack(">I", len(data)) + data + b"\0" * (-len(data) % 4)
-
-
-# ff_device_addr4 as knfsd encodes it: one netaddr4 (knfsd itself, port 2049 = "8.1"),
-# then ffda_versions<> with one entry that starts with version and minorversion.
-ds_netaddr = xdr_opaque(b"tcp") + xdr_opaque(b"127.0.0.1.8.1")
-DS_IS_NFSV3 = ds_netaddr + struct.pack(">III", 1, 3, 0)
-DS_IS_NFSV40 = ds_netaddr + struct.pack(">III", 1, 4, 0)
-
-
-def recv_exactly(sock, length):
-    data = b""
-    while len(data) < length:
-        chunk = sock.recv(length - len(data))
-        if not chunk:
-            raise EOFError
-        data += chunk
-    return data
-
-
-def forward_rpc_records(source, destination, is_reply):
-    try:
-        while True:
-            record, last_fragment = b"", False
-            while not last_fragment:
-                marker = recv_exactly(source, 4)
-                (word,) = struct.unpack(">I", marker)
-                last_fragment = bool(word & 0x80000000)
-                record += marker + recv_exactly(source, word & 0x7FFFFFFF)
-            if is_reply and DS_IS_NFSV3 in record:
-                record = record.replace(DS_IS_NFSV3, DS_IS_NFSV40)
-                print("proxy: GETDEVICEINFO reply: data server version 3.0 -> 4.0", flush=True)
-            destination.sendall(record)
-    except (EOFError, OSError):
-        pass
-
-
-def in_background(function, *args):
-    threading.Thread(target=function, args=args, daemon=True).start()
-
-
-listener = socket.create_server(("127.0.0.1", int(sys.argv[1])))
-while True:
-    client, _ = listener.accept()
-    mds = socket.create_connection(KNFSD)
-    in_background(forward_rpc_records, client, mds, False)
-    in_background(forward_rpc_records, mds, client, True)
----8<---
-
-Sergei Nizovtsev (2):
-  NFSv4: Set the sequence slot ops where the slot is taken
-  NFSv4: Keep the sequence slot ops in the slot table
-
- fs/nfs/nfs40client.c    | 1 +
- fs/nfs/nfs4proc.c       | 9 ++++-----
- fs/nfs/nfs4session.c    | 1 +
- fs/nfs/nfs4session.h    | 1 +
- include/linux/nfs_xdr.h | 1 -
- 5 files changed, 7 insertions(+), 6 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364 (v7.4-rc6)
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9b45..4f6641c1b1203 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -790,7 +790,6 @@ void nfs4_init_sequence(struct nfs_client *clp,
+ 	args->sa_privileged = privileged;
+ 
+ 	res->sr_slot = NULL;
+-	res->sr_slot_ops = clp->cl_mvops->sequence_slot_ops;
+ }
+ 
+ static void nfs41_release_slot(struct nfs4_slot *slot)
+@@ -1081,6 +1080,9 @@ int nfs4_setup_sequence(struct nfs_client *client,
+ 	struct nfs4_slot_table *tbl  = client->cl_slot_tbl;
+ 	struct nfs4_slot *slot;
+ 
++	/* The slot is taken from this client, also if the task sleeps for it */
++	res->sr_slot_ops = client->cl_mvops->sequence_slot_ops;
++
+ 	/* slot already allocated? */
+ 	if (res->sr_slot != NULL)
+ 		goto out_start;
+@@ -2407,7 +2409,7 @@ static void nfs4_open_confirm_done(struct rpc_task *task, void *calldata)
+ {
+ 	struct nfs4_opendata *data = calldata;
+ 
+-	data->c_res.seq_res.sr_slot_ops->done(task, &data->c_res.seq_res);
++	nfs4_sequence_done(task, &data->c_res.seq_res);
+ 
+ 	data->rpc_status = task->tk_status;
+ 	if (data->rpc_status == 0) {
 -- 
 2.56.1
 
