@@ -1,95 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734722;
-	b=ffq50dlCdZNDRSRxL9cvmKy9rt+i/f5LMMVWQ6/mXQWHFFvFSOQ7xqrbPWeOMioclnl/
-	 Yq5safFLt3pKi814jRTDpCsn/iAP5o14KgZfJ58Th+RKbY/04zYeG+H5u3j66PNx4MGP+
-	 GBi/wxFKwACTRXKIOkqnV7NWbR8V3NE+YThXzFwO41kj2d+FbjiM44eLLSEkwRQjqFmN/
-	 8Q6eqZii74zX++B4RVmAaN0mGKYcD7deuCLbD8+blBn/f6XiM96gX4jLNyepMcLXIJuXU
-	 timy+IONeX+YhciQC0Qxhz6fdzyOAnqiKHE/1iv5JWMYLc2MqDhMJdCrKc6T82Xc4EA==
+	t=1796736341;
+	b=Y3bQRwPSo3ginmYxFJZsjZumnSqSdD69PdDIma4IT/6XTgafFp9+FsRfejpvrv8MmHpv
+	 OzemMUfqzTfs/0sTwPsSnc0ZfAm/ETjreEpYBn7dw85ZG4XyOrxIOuXvwHJp8k/s2EA3q
+	 71uDEmCM8r6Pbm4lWEX7w6zHCF8r5ztKyVVZFWyRzlMLFfUXALg2gdF1K4ze0QX7hUq1f
+	 VAfKF3ZeQbXmltBHtYuxVu9kT6IlUyu9Ck+WbG9JJ4IX4slfb7weHIcQdBytx7RzJhMBc
+	 kZSfD/d7m9dxoG4cyyjQPNmO98kb0j0hwNzolW/clD2HTJv3QFzeinrgN/es1/VBflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734722;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
-	b=xGlXXhTbb0OwrzDJ1LthQzAAhlYaNetqIrfefTgXuyfAp8ifKmQqreTyx2edKBbB0fJO
-	 Dtf7Kdo6Ylv1bYSEkawisKP5bf88aUHWArmAyDcYPHJSJCVy5Lw+43BMK3EADNPlODpD4
-	 stiqmu2hZhylDJx0ZmDu/84v6ulDipVG6+3eLOczbthjJ75dwQRY0dxJTqICdAALZqQYU
-	 2ILeOIYmjGg7qa5TJbYeeqxNX2lqfXuB9LJvcBQ1eQaUN29Guiai+9KZAT8+W/407EuTe
-	 Y99ZtEcO9f2QKkL7+7dKe0woMeexhcASrkoVurBDOmu6BdfEh+Spq/5D/Rwor6IFOfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736341;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=AwklhIzgoUqBI81Yp8wjExKvW1qMKF72IZOXKBGrtoI=;
+	b=PVO+KaXP4dcQp5DMrISGvLL4S38V9sXSOrxjnupQbasZC8ChTVTU0gWfV62DEOYj+U7P
+	 Zy/fV0cQ1k2CC713Ns+dYeT2cygna5X99bsptiagxh2iq9C58i6bKD5a1m+aiRk57sxFp
+	 mOShpeXA/iY5vxka6TJ+Ea+AST0R7ATtiR3VvUW4csQHlPwGydFK3fc2LSRLX1LcfRK33
+	 uutObrskGmsM3R98J/z1/W50wRXCitRqjn0E3LnKH8ndwnpdhy3SuoVDa2gvEPLFhkfEO
+	 7YF8ruRDsm4R7Jut/QZl0ybTI0rEr7jpqgiGB7I4QiQ0FD/IbAQ6aV2bjQe85V+6HRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hammerspace.com;
-	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=WeJSEUpv;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=IlRWEh4y;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F9C606A333
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 12:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F9C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F7D3606A33E;
+	Tue,  8 Dec 2026 13:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F7D3606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=WeJSEUpv
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ad099391dso336219eaf.3
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 04:58:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796734721; x=1797339521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
-        b=WeJSEUpvomnZB+3IOpvLa8mZVfXLIDbX7x6Og7m/oCH5wEPdGrdT1mDMX0vJXhTyDw
-         XXDMk40WYel/h9g8F974FYVL61D9K4wH0sunrfWsiIMUJVzOW0dbhPg2weK9wsLvXzjt
-         sA/Nxjtwcs6ebc7Xfy9FaDWXRLFmxyJrdgIRp70unXF/RI4GXtw13TEHE/2Gcjv80vJi
-         Ul7OEbpNQnNRiouPz4RvCDTd5gkfEbviTwHdX1hnkIbqXXWdK2LSc8JLNc2fiwf2+5Go
-         bZVO32Qz/xTajZoyYgMJGnb6HaWxxspHVB5f7172xRPMMZIqMSSNsUd5mkWKTeALql2f
-         jbRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734721; x=1797339521;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lStHWVi1lOVH5Z4oMNbHAF5iJRY73azPOM+nfJhPH+Y=;
-        b=ruGKZHRImw6RHOgsRPQFIFQdjmykcvSKvg2Q/EgxTmD/YukQAiTRAjbDN+0gJA5bXH
-         aWcv0Eyq6tknl8zdaTHpmh/Zk5cya11Y/3RacbkaieejGDENpIATJmPvdRtydsWANBXB
-         lWTHAE19IIO89hdk9Ol+pT4Jh4w7uMDDk+6YsbM0ijo+fDnpfu9fT1CIfguyrzyYllff
-         46o/xLHKoCQTCOU3Pseoz2RvDnueqN+IB76reD1YT0kOnS1Bn+FszmTE369S1JV1Ga+w
-         OYzBu4mpWJOYS9LffXq+sbvji15J10vE0dFLM74fx5YudvuD0fVUTBWEXFwnaDRLzUpB
-         7pPg==
-X-Forwarded-Encrypted: i=1; AL+hErEaJhm0fOHAtxuqZ7nETRzgMRmPY9hn8wL2/CYftcqQuUR8QQkO3/e/EWNFBU4vTy2+ccC/zGn04qw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ubz0iY8IE25rL5rQJwq9F8AmdPNW1kN+2NR4kUV8WHtzyVr7V
-	oFjpITnkM6ii5ruLzhYQKdpepPHnpUo/eB90PtKJfL+Grmpk8rY82UQNRez/U+RfHB8=
-X-Gm-Gg: AZFdTZe3rhymOOOJVBee/PwxdMHQy8w2FbDhRTKk3+hdoOmh7U4+QoubGqDRBzSGkol
-	3ZxS1QXahOIO0jbGX+t1L51QSxHoYoJGBQ5j1DpcdnUR43/cjaIphFmeXSgd55NIFfdc4xDTre6
-	t6hGpLF9R9oPM6tp6T60W3Owcyc+frK0P8nA7j8j3mCXwKvditK7u6dC6AFnxoNhVo0Wb4C1kLQ
-	kGCFHp8iz0q6V1fnnUOsrUJlUW4CtgiTeWRZyrEw+lVnut+U+8XzMhZgADbYnaW/hFPUjHI8p9S
-	alBeTaWslcOtD6oSLzI7J13N6E1KQ6N6EEviGYOGjDDXcEfH2+6cOenR9ImJtkC7EgHcev8F634
-	e6yxqNr99LGv9TQXBC+R2+exfezklxa0SATDnyS5z4bBBgkWFb465JYM+3Zktif8j7CsrQwzHcq
-	kGr9//q507TAcf+8d3iw9vGFBh+1Fo7picTD9NLjvVA1R4oKzm7fEETmyf/+gF6O+zWZSiBmNRJ
-	yosupfln6xx8rSkwy/iIj3motRqqFwVC1W0hitdEZxbWLY4rvhEEVUzNzQegEw1R+XUDgib0cy0
-	M6dF1oUiXze9PGlP/g2B3IWmNfYzMwIiFQix7Shs5OF9Ys8FIGGpoN6HvzETYDWKBNWUAodi
-X-Received: by 2002:a05:6820:2227:b0:71b:bfdb:69c5 with SMTP id 006d021491bc7-71bf21af07amr12073921eaf.53.1796734720959;
-        Tue, 08 Dec 2026 04:58:40 -0800 (PST)
-Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14239908a34.13.2026.12.08.04.58.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:58:40 -0800 (PST)
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>
-Cc: Olga Kornievskaia <okorniev@redhat.com>,
-	linux-nfs@vger.kernel.org
-Subject: [PATCH v6 14/14] pNFS: answer a file recall with NFS4ERR_DELAY while I/O drains
-Date: Tue,  8 Dec 2026 07:58:22 -0500
-Message-ID: <b34e2e70ad0cd493b26dad394e1f3710c9fb50db.1796732785.git.bcodding@hammerspace.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796732784.git.bcodding@hammerspace.com>
-References: <cover.1796732784.git.bcodding@hammerspace.com>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=IlRWEh4y
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jkKTr0VxFzKnnT;
+	Tue, 08 Dec 2026 14:25:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796736337;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=AwklhIzgoUqBI81Yp8wjExKvW1qMKF72IZOXKBGrtoI=;
+	b=IlRWEh4yUCrHsCB39XkCbbD+i+Rqs4oN0DZy0QGhDwjnkGUaR/YXiwOyHYI1vH0FObD4iV
+	LyvITl0WoU5TpGiJQAP7lJOTwMOGjyE9NepWCjxKXOrHL4XXk7yI77tlziZyQMWE6MxXGC
+	iA7Ba57Zvx2b9WOBFPUi1I51Edet87JNNvrNaXR4lP2+wojH3G4j7pJ1kWqrpymAiAGoPh
+	MpVLZNSkDHzkAvMJzb1hFTys0MyDmmGsMdtANRAEXOdcjfwZJujAqcAodbcrHY5NY3TzDv
+	Z4fVC1mlt32SMG5vK9g/eFCAZ8m5l4Kb+t5WOJ/46RzE0vCoZPAIFkVB6NOKwg==
+From: Qing Ming <a0yami@mailbox.org>
+To: trondmy@kernel.org,
+	anna@kernel.org
+Cc: olga.kornievskaia@gmail.com,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	a0yami@mailbox.org
+Subject: [PATCH] nfs4: only remove switch members in nfs4_test_session_trunk
+Date: Tue,  8 Dec 2026 21:25:21 +0800
+Message-Id: <20261208132521.1098556-1-a0yami@mailbox.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,107 +71,99 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: h4m7z8tjxqkm8u6fw4enr96muwzseebw
+X-MBO-RS-ID: 48e847937729fc59446
 
-From: Benjamin Coddington <bcodding@hammerspace.com>
+A malicious or compromised NFSv4.1 pNFS flexfile server can serve
+layouts that name 2 data server devices with overlapping but
+non-identical address sets.  The client creates 2 nfs4_pnfs_ds objects
+for them, both resolve to the same nfs_client, and the 2 connection
+flows race in rpc_clnt_add_xprt() to add a transport for the same
+address.
 
-A layout stateid can be invalidated without a LAYOUTRETURN, for example by
-pnfs_destroy_layout() after an NFS4ERR_BADHANDLE, while I/O already sent to
-the data servers still holds its layout segments.
-pnfs_check_callback_stateid() then answers a CB_LAYOUTRECALL for the file
-with NFS4ERR_NOMATCHING_LAYOUT, so the server treats the layout as returned
-while that I/O can still reach the storage device.
+nfs4_test_session_trunk() is the add_xprt_test() callback for that add
+path and for rpc_xprt_probe_trunked().  When the trunking test fails with
+a non DELAY error it removes the tested transport if
+rpc_clnt_xprt_switch_has_addr() finds any transport with the same address
+in the xprt switch.  The check runs on the address while the removal runs
+on the tested transport.  The race needs 3 conditions that a malicious
+server controls: device address sets that overlap without being
+identical, 2 connects that pass the has_addr precheck in
+rpc_clnt_setup_test_and_add_xprt() before either transport is added,
+and a trunking test that fails after the winner has added its
+transport.  The server holds the window open with NFS4ERR_DELAY and
+fails the retry:
 
-If the recall matches the invalid layout stateid and a segment within the
-recalled range is still in use, answer NFS4ERR_DELAY, and cancel the I/O
-on those segments if clora_changed is set.
+	CPU0 (ds1 connect)               CPU1 (ds2 connect)
+	------------------               ------------------
+	add_xprt(B1) test
+	  has_addr(B) false
+	                                 add_xprt(B2) test
+	                                   has_addr(B) false
+	  EXCHANGE_ID -> NFS4ERR_DELAY
+	  ssleep(1)
+	                                 EXCHANGE_ID ok, add B2
+	  EXCHANGE_ID -> error
+	  has_addr(B) true
+	  remove_xprt(B1), never added
+	  xprt_put at out_put_xprt -> underflow
 
-Fixes: bd3d16a887b0 ("NFSv4.1: Fix a potential layoutget/layoutrecall deadlock")
-Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
+B1 never joined the switch, so the removal drops a reference the switch
+never took.
+
+The issue was found in a static audit of the xprt switch reference
+counting.  The bug is reachable from unprivileged reads on an NFS mount
+of such a server.  A reproducer with 2 concurrent read processes over 2
+files triggered it on the first round in 4 of 4 runs, and the same
+trigger fired on every one of 667 rounds of later runs.  The harness
+stayed silent for 8 rounds when the 2 devices were served the same
+address set, and 8 rounds on a kernel with the guard reached the same
+decision point without a report.  KASAN reports the use of the freed
+transport:
+
+  [  100.384354] BUG: KASAN: slab-use-after-free in xprt_put+0x2f/0x80
+  [  100.387645] Write of size 4 at addr ffff888009d05000 by task dd/951
+  [  100.392236] Call Trace:
+  ...
+  [  100.392347]  xprt_put+0x2f/0x80
+  [  100.392392]  rpc_clnt_add_xprt+0x3eb/0x4e0
+  [  100.392440]  _nfs4_pnfs_v4_ds_connect+0x6d4/0x8a0
+  [  100.392573]  nfs4_pnfs_ds_connect+0x33d/0x420
+  [  100.392588]  nfs4_ff_layout_prepare_ds+0x249/0x6f0
+
+The transport is destroyed while rpc_clnt_add_xprt() is still using it,
+and the final xprt_put() at out_put_xprt writes to the freed object and
+underflows the kref.
+
+Require the tested transport itself to be a member of the xprt switch
+before removing it.
+
+Fixes: e818bd085baf ("NFSv4.1 remove xprt from xprt_switch if session trunking test fails")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qing Ming <a0yami@mailbox.org>
 ---
- fs/nfs/callback_proc.c |  8 ++++++++
- fs/nfs/pnfs.c          | 35 +++++++++++++++++++++++++++++++++++
- fs/nfs/pnfs.h          |  3 +++
- 3 files changed, 46 insertions(+)
+ fs/nfs/nfs4proc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
-index f9362f7409d1..fb70b2af715c 100644
---- a/fs/nfs/callback_proc.c
-+++ b/fs/nfs/callback_proc.c
-@@ -276,6 +276,14 @@ static u32 initiate_file_draining(struct nfs_client *clp,
- 		goto out;
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9b45d44e4f3bb55fb727e5d685f5d1a..6025a84d05e33fa0773afdb41e4de9ceb06218f6 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -9006,8 +9006,10 @@ void nfs4_test_session_trunk(struct rpc_clnt *clnt, struct rpc_xprt *xprt,
  	}
- 	pnfs_get_layout_hdr(lo);
-+	if (!pnfs_layout_is_valid(lo) &&
-+	    nfs4_stateid_match_other(&lo->plh_stateid, &args->cbl_stateid) &&
-+	    pnfs_invalid_layout_busy(lo, &args->cbl_range,
-+				     be32_to_cpu(args->cbl_stateid.seqid),
-+				     args->cbl_layoutchanged)) {
-+		rv = NFS4ERR_DELAY;
-+		goto unlock;
-+	}
- 	rv = pnfs_check_callback_stateid(lo, &args->cbl_stateid, cps);
- 	if (rv != NFS_OK)
- 		goto unlock;
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 694e08e4a447..d537138c1492 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -2887,6 +2887,41 @@ pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
- 	return -ENOENT;
- }
+ 	if (status == 0)
+ 		rpc_clnt_xprt_switch_add_xprt(clnt, xprt);
+-	else if (status != -NFS4ERR_DELAY && rpc_clnt_xprt_switch_has_addr(clnt,
+-				(struct sockaddr *)&xprt->addr))
++	else if (status != -NFS4ERR_DELAY &&
++			rpc_clnt_xprt_switch_has_addr(clnt,
++				(struct sockaddr *)&xprt->addr) &&
++			!list_empty(&xprt->xprt_switch))
+ 		rpc_clnt_xprt_switch_remove_xprt(clnt, xprt);
  
-+/**
-+ * pnfs_invalid_layout_busy - check for I/O on segments of an invalid layout
-+ * @lo: pointer to the invalid layout header
-+ * @recall_range: range being recalled
-+ * @seq: seqid of the recall
-+ * @cancel_io: cancel I/O on the matching segments
-+ *
-+ * A recall that is answered NFS4ERR_DELAY is sent again, so with @cancel_io
-+ * the layout driver is asked to cancel the I/O on every pass until the
-+ * segments are freed.
-+ *
-+ * Context: the caller holds the inode's i_lock.
-+ * Return: true if any segment matching the recall is still in use.
-+ */
-+bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
-+			      const struct pnfs_layout_range *recall_range,
-+			      u32 seq, bool cancel_io)
-+{
-+	struct nfs_server *server = NFS_SERVER(lo->plh_inode);
-+	struct pnfs_layout_segment *lseg;
-+	bool busy = false;
-+
-+	assert_spin_locked(&lo->plh_inode->i_lock);
-+
-+	list_for_each_entry(lseg, &lo->plh_segs, pls_list) {
-+		if (!pnfs_match_lseg_recall(lseg, recall_range, seq))
-+			continue;
-+		busy = true;
-+		if (!cancel_io)
-+			break;
-+		pnfs_lseg_cancel_io(server, lseg, NULL);
-+	}
-+	return busy;
-+}
-+
- static void
- pnfs_mark_layout_for_return(struct inode *inode,
- 			    const struct pnfs_layout_range *range,
-diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
-index 6b320c379467..94bf24eaa0dc 100644
---- a/fs/nfs/pnfs.h
-+++ b/fs/nfs/pnfs.h
-@@ -335,6 +335,9 @@ int pnfs_mark_matching_lsegs_return(struct pnfs_layout_hdr *lo,
- 				const struct pnfs_layout_range *recall_range,
- 				u32 seq, bool cancel_io,
- 				const struct nfs4_deviceid *devid);
-+bool pnfs_invalid_layout_busy(struct pnfs_layout_hdr *lo,
-+			      const struct pnfs_layout_range *recall_range,
-+			      u32 seq, bool cancel_io);
- int pnfs_mark_layout_stateid_invalid(struct pnfs_layout_hdr *lo,
- 		struct list_head *lseg_list);
- void pnfs_set_layout_drain(struct pnfs_layout_hdr *lo);
+ 	rpc_put_task(task);
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.53.0
+2.34.1
 
