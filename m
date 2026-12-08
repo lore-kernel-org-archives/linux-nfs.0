@@ -1,83 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759647;
-	b=gYhG8/Y3xfO6uPOsBAu8SdE/bjjf0jULnp5r2OOVhyKmMv2whrdMVqXPZ4oRK6+rZQ32
-	 pQq7id5KHtiROuM7VNKnvTY6Y7XVMKQNA5hWHFnN5mI7ibQscyH7rHF/BKCmvG0fOPvZx
-	 OcR4/TM4ln2+unCXNjIgNSoG7srX/pKwxWrzNrnNjlMLT9S3nKoe7JwMJa8mw6YDrjNvS
-	 pfdir65YSmp76DB8Jsixw8wpko3IuW1y4RToU3R7xs6FcFM9zxDOWOe6X3fXBiUsreCrf
-	 qcBoMSkNVHwH/DGI0q+wb22vtQOdTiH6JZ8f8vbOOpJP/MxhTZFKO+9VxINmwWTwzTw==
+	t=1796761897;
+	b=kur3APQ16XxA13chDV/UNWgMyfeCecPm/F3BSkIsBHDmajzxDd72bJ1R9eGps7inTB9/
+	 xPktFIvPGyzNzcDJyyTdAsxt4yh0XfPOVY7yoSTIJP+ITiyDbUF7mCpb7T6LG8/V9sYjn
+	 94mGXhVbW1R5FR6uWBgNU5Uee5dWh4xYTjPY4njKC1XHyzVy/1Ksq6UpYvg0V8Dad4xmY
+	 239tWRz5AymxPn3I5bm1d8VZNTRNyW4ludxT9DczD0HZ2bhRRZz/RfvtbFGlzTFhGh42q
+	 KWIJ9+rJHYr0+XYBBusgvB2/Peie2E/55KyuQ3nwSNVUpEq/7sqSsF0WaNK3k6+oN+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759647;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-	b=n9YrNaIC08ERhrUy7zS2zEQNv9KmKujkuOjydTFbbSGBoYoYoiskBYaqHXHifueKrwJm
-	 kTb0IKedxGB20u0DyuRh+V07aU0/CpvPBCawd7CqZtW0zatL2Ymi2haYnpEmkrtQnh700
-	 ERiy7s9/JqkRq6+0NWz61t9KLnAdiXvuS/JiS7HfO621/CacQxVPOsWPKWWO9EB/cY/65
-	 PmwzAKnBmwzKRI3Y7pUfL3J4zOvrYTK7GVI0zFE+oesU0m3cgk4ue3dTK00SNN+7t79UP
-	 Vl52l95U70ULmVgCaoLl5BCynkn4dlFWH7n+b2d75ZK2u6KT852ipjrOMG2ymXtykKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761897;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lfNrb9P99jFsonSpv2wQ/YJqsbMaxjD7OIYU4xLUf04=;
+	b=gybg/gbuhVE4BtZXYAPiy8j09AqGefEIwHW6m8Q9lZf8nnOUixFiMnz2Z0dctKDH8Qky
+	 OwXz3YQcfuD+zIB0U4mMh3TN+srm+Ij5YTB/jFKrrdSFOax4O762l50VJsANENd1WrHoD
+	 fMnq9ZwyazpnpHSx1CEw7SvoytTlWOXv5293B8RX4ixBnH3aZK9B2CI36fj0Q57rGxt9W
+	 JbNNIpMp0P+8Csag+QiqgG8f+eNQyH72jQ0saY23zAq9H0pnd3oOK1qS9UsTXrkpN+0l7
+	 1FCGCjvN+yQ+EUoxsGqOYkV7/gor/tsbxkQzOiWk8gCq9DnsDDVVWNKNZvZwNkwZB5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFJS8fIC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6EA606A336
-	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 19:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6EA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB78606A31D
+	for <linux-nfs@vger.kernel.org>; Tue,  8 Dec 2026 20:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso1299755e9.0
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 11:54:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759646; x=1797364446; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-        b=IaPRil0Ng/YAEvyYllfqek+eCSU70MLzzjPX9fyX556RVRKCQjVmtoYrYDyVEyHjsn
-         BVZ4qtryL8xpJn9sGc0EFIwvk5WuGiT0IqeE/+e/bI2IHBDpt9jmDEiRIMa6SFYX4Wql
-         Hst6kn/hgouOVo4mPXunW1lLMUC8a+dw/ZeU/UfurHZJpSgWvbesLhlLlV5WfDSgbZpt
-         H784DmMvRIPGKJNmeSfqaNec2LFMgpfq987mJLg4JdWyq9W2XdokmkBjFeAZIEkKQ3pm
-         CsvR9sWgvW+Q6OZSTZkdYE/pGVyJ2Y4chDu6IVAQHbB87J5+r7Wyj82Cq1pPoO0jm4xV
-         fPYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759646; x=1797364446;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
-        b=RvVz2rEqYTer8YeQ01SvYT5wFlpiHgGd2Dy82IoThhSm7cT2uIWU2/6PnqgEY0RYmq
-         bo4BPTubLmpqcwYCa1iJeLr1fkR9+K/KshUS1x89vBdn+GqDqTovQNIBI3SP0jFkfMB5
-         oL9w+liDM0mbCYK8bH8JrZYjcYmNV+JiTLvUfLGEKQTD2ebisrewo/XGPRjr6+H1K4bA
-         BhBo19NGfpVkv8OtPU5Scr3k2jEfTbqBYafT3c9ELbueWxAuXLLHS3RbB3KGVjmc+fB0
-         42XJw8Z8G0HnoRZMiAllga1l7usfOw4wZqCpijsduU4GdzQroJk+9CP6OqBK1X8i7ubW
-         jJWA==
-X-Forwarded-Encrypted: i=1; AL+hErGkAJ26gfeCPAeWuwjgffx4HgpyyVhSbnCtdjzXnx0p3BR2Lsl7n97oeTAY7goje2w1l1VSeDopOSI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eKTVStXy38iUE20675gpUgQ68KUJkqjORujdbdIA45wUK7NUr
-	7D4igpyGEWSz/wx2RNhj7WbvQxXCOYKLo70Yz2yiMFyT2cw7UJ6WvoWS
-X-Gm-Gg: AZFdTZePjvU4kDmpFRogszXfc+IWzcTr/bByQh1i3Seb+mEWCsbXpLsY7yLqn4RfKXE
-	T+OwJOYsAXVcHjiWt0foDCWnZu87G49CswiCP3LKNjSBXedJojCQge1rDWCvyCtWs6aop6TXLHC
-	cOVYE63GSPf2alhDQtsSatRN3D99Lb97ovfxC9DIASBmJryFYVIdRZ2sl1yoFLDmk2fJKCqAHG8
-	LHKF/Raa3Z+SYbMLFpwSUBH6xkSX20PM8JrYQ9CsVWH5vhKFKQ7UnXLWPlr2MVa5W0QuhA7ujaS
-	tws3PJX2o7dun9S8T09e37V4SWw1j2wy1oIbaCArd4PNc1UFiFfZDrRxxd1d50ZaOZWpLOAA95Q
-	Ol2DkkrCkJnP5Zv9ZrF8KBOEqRiw+g3LuMVlehIteA7F86p0CfyYNTYvC/ShHPdK7lh8TAG5NDq
-	d9ORgS22BfftDraKMJ/5SZ4grDlgJ/uWOoRXliwT+4VnSD1crIUtEQJt5rzHAuJoyf+IGW01KXG
-	+Sq8MXAfp9J6snN8kLSK11C/vrrWSNxtMH12l+uuTT8CCgu0DSrez6pHDJGSKy2l/8XRkAzLquQ
-	n8FuekDnIewzFIH+3x+9QMdUUw==
-X-Received: by 2002:a05:600c:3489:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bc0ecc5628mr7053525e9.2.1796759645540;
-        Tue, 08 Dec 2026 11:54:05 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm870728f8f.19.2026.12.08.11.54.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 11:54:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFJS8fIC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 066FE1F00936;
+	Tue,  8 Dec 2026 20:31:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761897;
+	bh=lfNrb9P99jFsonSpv2wQ/YJqsbMaxjD7OIYU4xLUf04=;
+	h=From:Subject:Date:To:Cc;
+	b=GFJS8fICdxoQ8xdWtoU8GSJca/ev1CT6Mzzp5LEWXTBhwk5cj0/Lq4Hgu/2EvZH6p
+	 91Z0fuObg4XwnUMezz6KRobi8GvXM0Ocuk8TBBjL12gvo0Ff0ZSyjScBUIiapY4Hxp
+	 CmZYONp4MSRkK4ZP5cNm1opRmApilhiHocWnMyEfbnTVaELyR3h+CzAxrJsW+Abkn+
+	 ITBR9meEUoPDov0Aaaaj7Ch4dynoGUl2teE4FlvJsQIGoTjA1v+kLa+IylxmH+1PU2
+	 86TO01NRpzq691c1+PqHm3eBtwmleT/lfYTzRit6T/UTlLZwSHj/MfuON1eDgTY7/T
+	 UWFJ99Y3k3D+g==
+From: Chuck Lever <cel@kernel.org>
+Subject: [PATCH RFC 0/2] SUNRPC: Hold GSS Calls until the sequence window
+ has room
+Date: Tue, 08 Dec 2026 15:31:25 -0500
+Message-Id: <20261208-gss-seq-span-v1-0-9bf00a000368@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,77 +53,103 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Tue, 08 Dec 2026 20:54:01 +0100
-Message-Id: <DNFM4W2RM276.UN05XYTP6XMG@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Theodore Y .
- Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander Viro"
- <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan
- Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J
- . Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
- Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
- "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
- <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
- <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Eric Biggers" <ebiggers@kernel.org>, "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <20261207213003.GF1010416@google.com>
-In-Reply-To: <20261207213003.GF1010416@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1JmbTBpqVi3Qg/gVlxM4piOYFpnq
+ gildzfR5Xv8/xZQEiaFQ7WA0JuVx5TBbSoIA6ZIhq+Zobb1ztV2b6KqUXoanTAZcp21TdO1vkX
+ Il0noxp9f7gyn/giXv9SXv1OYS6jMPCoZL5jCUNQoHDltH6gzCazrF5c+mXCVAAAA
+X-Change-ID: 20261208-gss-seq-span-e19003395b5a
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3307; i=cel@kernel.org;
+ h=from:subject:message-id; bh=gd6J+bybwZO550hStVTzmT/kJjxaNEQ3nH/MzIX6X5o=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrGGkhNN5OfrN9nX2DQ4Ya2/y9AfXMmX74bEDO+
+ 8wGAASue4+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxhpIQAKCRAzarMzb2Z/
+ l95aEAC6LyQibgYPKFP8XghPAPbaJXXeG2cx658WKI+a8ex6KndK0TJaR0F5Dwzmwg8NeOUQJAf
+ 8H8aacXEE5PoC5yuXRZqBrdgmKvFHZ6JEUategDczRAeDDDZSAlax5eVicg5L2cwr9AsaE6ubPV
+ RJYglqy9NiBtD9BC0TVQU20xIMfZB77KgDEEbtTywnUZgL3yZMkEW3r7L1ZwoCyk97N16oSKmHY
+ JNs4mSQIe61wUXfRgeRBR8VdWNER/CNYTjeoz6p1ufwH0RFBJVmKRQYLm2PUDdOWbPuXCBa1hW5
+ GZDucfgYrH65lO6F9i0kbzDG+eX3bQeWNPhI65po2pKscBwQj5eKyGR3w0koiQZ0EAJXR1T+R1A
+ mxpfcDUz9pnINfhZhdMjceWFAsZPScbJKomwnZD4YrRqFsnSmjkSGw3ceenY0/2IZn3JlIsLglZ
+ lyiuNwIB0mbtIxN/S+lrdVzUt5nSrYVsoPxI7x1qtBdhW7ZDScnE1ddv9xU7mxKWlq4QsuXUmnC
+ pV9H4X/j8CAYbJpt8FReMkC/3aTLqsvL0M4kR8+GKfuL0fDZZlaLmDKsoRwpDbRa8mW4P26rZZ/
+ fteGXfsxBJ6o+3HtPcZypFV280k6pB6yjWExQWwX6yRVRLlhg/1Wzt0NR/yFo9bZQB5nkltJrJm
+ G33RG7904nda/iQ==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+An RPCSEC_GSS service is required to silently discard a request whose
+sequence number has fallen below its sequence window (see RFC 2203
+Section 5.3.3.1). NFSD additionally closes the connection because
+several existing client implementations rely on that signal to
+detect the lost message.
 
-On Mon Dec 7, 2026 at 10:30 PM CET, Eric Biggers wrote:
-> On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
->> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> _masks API upgrade for fs/ntfs ([1] and newer versions).
->
-> Do we really need yet another way to request the same information?  To
-> check whether a file is encrypted we already have FS_IOC_GETFLAGS,
-> statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
->
-> Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
-> for fscrypt,
+The Linux RPC client assigns the GSS sequence number when it encodes
+a Call. Later Calls can transmit ahead of an earlier Call, so a busy
+krb5p mount (especially with nconnect) regularly sends requests that
+NFSD needs to drop. Connection loss has its risks, and this behavior
+makes such loss frequent.
 
-Yes, sorry, I missed that detail in the flag table, I'll fix it in v8.
+Once this series is applied, the Linux client blocks when the next
+GSS sequence number to be assigned would exceed the lowest sequence
+number that is still pending. This approach completely addresses the
+under-run.
 
-Thanks,
-koraynilay
+Since this fix sits in the client's encode path, I'd like to know
+whether this is a sensible general approach.
 
-> yet this patchset makes ntfs return it for NTFS encrypted
-> files (which are unrelated to fscrypt).  If it is intended to have a
-> filesystem-specific meaning then the documentation should say so.
+The GSS sequence number cannot be chosen at transmit time because
+the GSS checksum or wrap token computed during encoding covers that
+number. Instead, call_encode() now waits until the next number is
+within the sequence window of the oldest number on the GSS context
+still awaiting a reply. Every GSS Call gains a new sleep point, soft
+ones included. A waiting task gives back its congestion credit so
+the request holding the oldest number can still transmit.
 
+The wait is bounded by the retransmit timeout of the request holding
+the oldest number. Past that deadline, gss_reserve_seqno() stops
+tracking the number. A copy of that request already in flight can
+still arrive below the window, and NFSD then closes the connection.
 
-> - Eric
+The GSS context now embeds an rpc_wait_queue whose tasks sleep with a
+timeout. rpc_destroy_wait_queue() can sleep, so the context has to be
+freed in process context rather than from an RCU callback (patch 1).
 
+This series is independent of "SUNRPC: Fix a stale RPC GSS Reply
+match and two decode bugs", which fixes EIO failures that follow the
+disconnects. Both series add fields at the same spot in struct
+rpc_rqst, so whichever applies second needs a trivial merge conflict
+resolution.
 
+https://patch.msgid.link/20261205-gss-stale-reply-v2-0-c9e745261524@kernel.org
 
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
-Content-Type: application/pgp-signature; name="signature.asc"
+Tested with krb5p and nconnect=4 against NFSD on v7.4-rc5, with an
+earlier version of the gss-stale-reply series applied underneath. In a
+240 second run, none of 4.2 million window checks asked for a
+re-encode, and no request timed out. The v7.4-rc6 rebase posted here
+has been build-tested only.
 
------BEGIN PGP SIGNATURE-----
+---
+Chuck Lever (2):
+      SUNRPC: Free GSS contexts from a workqueue
+      SUNRPC: Keep GSS requests inside the sequence window
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxhgWQAKCRDmj22qf5IG
-XObXAQC1EML+WkIwRSIwpunYTDXuZGtP61IEuCtVSlgtWrUdRAEAr0ykZyqSbM9m
-yXV2fYhSqXGPCMdejOai0l1IFTTvzw0=
-=WXzj
------END PGP SIGNATURE-----
+ include/linux/sunrpc/auth.h     |   6 ++
+ include/linux/sunrpc/auth_gss.h |   5 +-
+ include/linux/sunrpc/xprt.h     |   4 ++
+ include/trace/events/rpcgss.h   |  12 +++-
+ net/sunrpc/auth.c               |  59 ++++++++++++++++
+ net/sunrpc/auth_gss/auth_gss.c  | 150 +++++++++++++++++++++++++++++++++++++---
+ net/sunrpc/clnt.c               |   7 ++
+ net/sunrpc/xprt.c               |  29 ++++++++
+ 8 files changed, 262 insertions(+), 10 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261208-gss-seq-span-e19003395b5a
 
---2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1--
+Best regards,
+--  
+Chuck Lever
+
