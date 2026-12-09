@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833440;
-	b=XxskqF2CkJLNiXWfeec4RxOVFqf5xc6X5DrYopSPMWLn5U+juWDKhrVy+ay412+qjqit
-	 Ml9nlkydF11gWBZlgdRYefUOVO4zmuX0sS07AlB/+B74QaqIx+xFchx+uGMawCYI9vMk5
-	 7H15uzwrIMyESNsGvGktTs3zw6YwTgRxsFs21qGLAuqpgTnXXzXG0J0BNwmFnm1xXpdPL
-	 XMTjl/L+RzvRDzWFUYayaDkO206t785r13N+fb9cxfbbL52JBJdpPET3Zd06tyaFEm7za
-	 qcNJznv35f5TQy+g3dHIEiwAgQLG8i7AEbG8j8Q9lVmQalxsKGTVwVrrB7ehMbf2znA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
-	 References:In-Reply-To;
-	bh=2k9pJSe6wUL9gUhTYLLW0cUoAKx3Mjo7B0ga3z/8y2c=;
-	b=EC0RkGYnDSsBl7I+hh7t89oP+D343Ak/dptKea1V5j//z5/oSUSfskZO+DaVvxlfEWGD
-	 fijLruiTJ9hULthqykmv9W6UjMVfXJno4U5pIJgezXi2Pg3SfPuK8sZ0tqGt7f+BfG2vo
-	 RPHKJpfg6rX1kYK3DkHFcS4ze+yFL/WfaXzxq+XnjUEslBwjmR6xO3omeG3bTTphONyG1
-	 2fcftyEuykD9ey1t56+N3sFQhqNvOoMIkMOyQbOJ8Lu1TLP0gu1lm5kvOkaVozzGyQHu4
-	 uwff5ubNZC0eDAZ5odozRWghm8v+AaCg1VbvjdV2PwlEz1I0v5NM9JKGFH42UGTaXvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwxaKbcg;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796834582;
+	b=sQRVtNQNX9P4i3cJsvce8TEJX0WSWRibO2RHA/NyrAOiwBohmOgrWVr0CrP87pOvU8/e
+	 E15UmRizenAVviVCHXP+ah4A8chcBPdaYplLpKzwZXApr95z9HZQ4/oPjVzC1vIcUirox
+	 NIcRkExaBqHoA9/nryGP4NNSOuCdjOjFw/Q4X4yCR14QLsoIVf2CKXZZm6DfpPTQ38MF8
+	 5yb3T9QtGxc1H08mFicjh/EYmweALIuHu2M4blS/NSHPvneP3KceKw7MbL9OzvcYpw6+U
+	 3Cn694UUJ+AulWwC46SFXiDL0i1uutjEbahgVdfzb/4MXSd0oiKAzGnrct29/6VIGCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834582;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	b=s6dRwgNLbTa/NN0rnSVSOG6WaH1kjo5L1AnLp8rOpaS6RU+Kh8smphhJWoef6so9tvy8
+	 mZLoPMT9S0zV6COs4/dAOuPE4aD3R8sFb7nV6/kEu3VbjYMvkhIOegu7iq6osCZjAtgzc
+	 EL5xnVxO6d6h2Rri5Qee8s5rv2N3Eupl1P34PHdYnnOUujNqdRHHW6evE3vBp7yJmIg3O
+	 YWQ1Rpoc95EgwkhSGA8urBzeT8MEwX2j7+y34rAY5Tc9HPq4jpPr6TyUi4ItkF/JLt6HP
+	 aTQWBJmsqCLlAd3xFOG3KVe5xpVp+BEsapSaZRuJR+1ob+GvR0WrEmdzvuQWNE40QXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0JDxkk+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F57606A681;
+	Wed,  9 Dec 2026 16:43:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0JDxkk+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796834582;
+	b=RK6I23kLTZB5LfDhTUy+Ps/YoWpvSA4RHTeAJ453jtYXbK+ibUobnx333sIBOJmSAVjs
+	 8IzspKQmdGscTfRiKf2gwNZgzKyB9uHqqlFg9OP6/r4JJvD9XBPiU6SIa2Tw2S+H58DQm
+	 f08/vFJNKWUWV7+jfc3/IpZf2O9zRvuv4Swp8AZxk4wVacUtvlYnVHeYs2sRw6n7F0b/W
+	 miHIiKpnPa+tlOA/xVASdACKw9EXLzTAug1sARcU9lhd3nLGE7QYVmKJRLc76fm/8ZgJ2
+	 xmFEe1eB+oOYdbz1CUSg0f1aA7hpBJE3vw2/Ilx+ID+RelVVP47hY8Oqx48Lm2Ji6cw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796834582;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	b=jQiAS2cn0zOR2OLoVV+cWW80Z83uf+W6tT8a9nL1Mzt3w9SRH/34AWIqO8TgvSamX+g3
+	 j27qygaVvOCV30gxfPG99nNEcyf/iZz4qnbEQuyOLFHSB9Go3p+DA96MotHt9GsUFjS25
+	 gizUWV8+NmO3LOXaap7sberojEArmw81/l0JPSgXr/AQNbUmRa9wej2oVzf0dtVlTrxjU
+	 lophsRro7qp1qWb9dAoUfULibzU+wtCw5IbFfX3WSG8mWW5KaQbUQezwj2fDEpRZ6E1rA
+	 iLUabkG5U1cdfdr7kYbm/umIR+ly6wFAqOoAbTHP/+ii4MHV2kFtD2vrbg7IQBSrr+g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF826606A692
-	for <linux-nfs@vger.kernel.org>; Wed,  9 Dec 2026 16:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF826606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwxaKbcg
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c84abcb549so974977f8f.1
-        for <linux-nfs@vger.kernel.org>; Wed, 09 Dec 2026 08:23:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796833438; x=1797438238; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2k9pJSe6wUL9gUhTYLLW0cUoAKx3Mjo7B0ga3z/8y2c=;
-        b=xwxaKbcgNsdoV0ttnCYPuE+P4Y0lDLzVVUmwzEu5xuej0dG2HXPyt+ut8AFBHvB6gX
-         1Dp27AVUQUkKjevE+hMpftOjZR9Z5L0K7kGsQYYIkq7x7aTha4cBfd2kN5zavFBB4Qg3
-         0s5LsiNSSPRomppjv0RNU8k8qz433LZCSpr/SBNVlSnbZ0LU8rVtjKLH/j/UaVdqbS56
-         WDePJwsuaArLrRXj/kl0Z24mwF+dnujDStrtsVlaSaYOFznZeTJbEi6YYztovJrhPEP2
-         bR7noIDbSC3+8KOdhIbsOdUNZQ1cj1RS2SfhHzx9uIK6UQ1lhw3YAHV2IC2iI/u+lXDO
-         8PYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796833438; x=1797438238;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2k9pJSe6wUL9gUhTYLLW0cUoAKx3Mjo7B0ga3z/8y2c=;
-        b=AfU6aBNGVJSbQUrFbVWJ2DdHtXatOQ9fnP2uN6CHFYlVwTDqyrWvXNVknYuJMtwNI9
-         ZoBH0ZJkScnXYd58TdBgoXdtuqBtU2Oa8kLgwdXaIHrlRV6ArxKfG4ISW5jDZ8U8pdqo
-         z/u3oDCqgYBZ1lWl7QFZkq0V+UoqWg/YDrEKqbaMsgXXWtsQieJ+AbAlYO3AaM5ZyWGw
-         B5+EvLkgZJ4sXg6rknWlG1C0WsgxcJIAMZHsw7jiQ5kgWnrIfLwClBQ77s0LC25ErH4w
-         lYeuQVwMvG+rZa2MTXdrJs99/vkrS14itpvY4uKk4s3ncPjIOTUc3Np1oImaGnOWgZKT
-         vJCA==
-X-Forwarded-Encrypted: i=1; AL+hErF7uIzamUOKIw715PuxsBbl7olZzEjhaw7/sgervLD74JNbXKxryGChlV5LpgPaBtMi8sy+pOhRhFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiFW+8idvp/iZUHgJtaifsZpBT2Ylzjl+BFPO51jLmZdYmrGHk
-	bdNFCX2SVfmJ7P3WyygoP8GRXSv59o8GmTYovTEkug+ncm0jkEFeFZ+L
-X-Gm-Gg: AZFdTZegK+xWMQyqBps3wBGJ7pfIx3R5iguEhmYNJuD35I8M5Vu2uJ0rxH4SIq/CybL
-	iSh7Ap4NToiFXQZ9oUiSlQZ3B8HtLf0rXVuN+rkiMaL6TRT5DGhFUx6rZpnDAISIWhEOHRH4dyF
-	rrg4vcnHwUkAQPYhU0LD3DQwtUfQ3Zlr/68XbocrlWeTP7tRkwk91CIgoPHKYcSkwOWXVJfjQ7j
-	0AgHwCGalZoFSNIsseY2h8d+up5WcnO1JOSGNCrz6nUuwYoT/K2qkXjaHbJWOE+pM7bX5dMka7X
-	EFeiaa5Kot5tslL3Qd/zPfP5p2BZPvL0SD0epJ1aE1ChZ1iVmXq6/cRqjrAHHKpVwC5z7kI3vMf
-	CL0W5jY3OZ33qSCUOSbUizUmJhoTry4DGxd2AtDRb/M8DLcKq2rSooWrPHoI2cvkqdsrQE5SEc5
-	fvDUg9M2EmM4Q0Un8MugZoN+egGgjd5DQH8KImr2/oLS8dkvCwmb/Nf9Oeuh9I/K34/45wN0bK9
-	I/VE5B0IMUBM+KYRUyjCBXf6LMIa+qfcY8Te2Sn4mcxTtTMgX1y2i3IK/kySlRzxAfu4hxvr1DX
-	1fxiTeq9jllJ7SXElHB0nDxxUb1B1XJsXaVI2iocv/hv5IN1
-X-Received: by 2002:a05:6000:2c13:b0:4c1:4d45:f5e6 with SMTP id ffacd0b85a97d-4e04adeb5a1mr5922464f8f.12.1796833438001;
-        Wed, 09 Dec 2026 08:23:58 -0800 (PST)
-Received: from localhost ([130.192.98.149])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad703sm7056162f8f.47.2026.12.09.08.23.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:23:57 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D59F41F00A11;
+	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834582;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=N0JDxkk+sOAcqrT8Gkjoh/gfsfUxwcgYQOvB/xPixtTyNkZxutEDPmzCKnuzYtuJf
+	 eNTr8FbR4rglcHpuyQH9nIYJMT/w3YFTFnAETWxQF2WlPRJrvLK2Yll7eVYh3qEHF7
+	 vUa5BuSRKT8/IVQfb/PRbLtXwsaJ6sK79bZtih036nlIgLvLxNqpfrQzHiCHJgHPPp
+	 XLyrw9u1D4wuklI9hg0sDkBkjD59RtsGKY2LLRlhK6CnxbP/N2zTD8jKDQXx8cQlLf
+	 7PQ0GPGeEdO6/TAtwuIPXWZYSOJbJ6qe2P4wAzIxSECgx9dxIYK5UHxLAXTIw/zCdK
+	 MRmtqoJkcrESg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6132151A69;
+	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
+From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
+Date: Wed, 09 Dec 2026 08:38:44 -0800
+Subject: [PATCH v2 4/9] selftests: harness: Add test_harness_exit() helper
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -86,117 +81,212 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=a41f656d99443a4f28365f10aa50161e9f38d4a5a06dc8ab9a07fc66fd7d;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Wed, 09 Dec 2026 17:23:52 +0100
-Message-Id: <DNGCAJF95Z8V.20AQS0J7XWI04@gmail.com>
-To: "Chuck Lever" <cel@kernel.org>, "koraynilay" <koray.fra@gmail.com>,
- "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee" <hyc.lee@gmail.com>,
- "Paulo Alcantara" <pc@manguebit.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner"
- <brauner@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>, "Miklos
- Szeredi" <miklos@szeredi.hu>
-Cc: "Eric Biggers" <ebiggers@kernel.org>, "Theodore Tso" <tytso@mit.edu>,
- "Jaegeuk Kim" <jaegeuk@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Jeff
- Layton" <jlayton@kernel.org>, "Jan Kara" <jack@suse.cz>, "Alexander Aring"
- <alex.aring@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, "Andrey
- Albershteyn" <aalbersh@kernel.org>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>, <linux-cifs@vger.kernel.org>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the
- fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261209143951.211723-1-koray.fra@gmail.com>
- <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+ Davidlohr Bueso <dave@stgolabs.net>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, 
+ David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Ackerley Tng <ackerleytng@google.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=6313;
+ i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
+ bh=0s2ctJzj1Okdh9onVHewnoLtoCF3afpVifXbzyRZme4=;
+ b=3yl9zCoSqqVfXKFqVjK2qyYdRHD4gFgpM0rwg/iPAoRJud5z5A23hX4eMmUUMw45osZaukxdy
+ /iP/nOtF1Q/DnCFck/mLEjZwM2Zj0TNqiv4EXfy2pftRWfYESyuQdaB
+X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
+ pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
+X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
+ auth_id=649
+X-Original-From: Ackerley Tng <ackerleytng@google.com>
+Reply-To: ackerleytng@google.com
+Content-Transfer-Encoding: 7bit
 
---a41f656d99443a4f28365f10aa50161e9f38d4a5a06dc8ab9a07fc66fd7d
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: Ackerley Tng <ackerleytng@google.com>
 
-On Wed Dec 9, 2026 at 5:11 PM CET, Chuck Lever wrote:
->
->
-> On Wed, Dec 9, 2026, at 9:39 AM, koraynilay wrote:
->
->> (NOTE: the v8 and v7 changes are just copy-pasted from the individual
->> patches, so please read them there)
-[...]
->> - put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
->>   in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
->> - update ntfs_fileattr_set() to apply only bits selected in
->>   fsx_xflags_rw_mask;
->
-> These posts are getting to be a nuisance.
->
-> The size of the change logs above suggest this series is not
-> ready to be merged, let alone reviewed.
->
->
->> 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to th=
-e fileattr API koraynilay
->> 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to th=
-e fileattr API koraynilay
->> 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to th=
-e fileattr API koraynilay
->> 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to th=
-e fileattr API koraynilay
->
-> We have a standing policy on linux-nfs@ that states new series
-> versions should be posted at least 24 hours after the previous
-> version to avoid overloading our reviewers.
->
-> Each time your series is posted, it triggers a bunch of LLM
-> reviewing agents that consume tokens someone has to pay for.
->
->
->> Documentation/filesystems/fileattr.rst | 496 +++++++++++++++++++++++++
->> Documentation/filesystems/index.rst    |   1 +
->> Documentation/filesystems/vfs.rst      |  20 +-
->> fs/ecryptfs/inode.c                    |  13 +-
->> fs/file_attr.c                         | 392 ++++++++++++++++---
->> fs/ntfs/file.c                         |  98 ++---
->> fs/overlayfs/copy_up.c                 |   2 +-
->> fs/overlayfs/inode.c                   |   7 +-
->> fs/smb/client/cifsfs.c                 |   4 +-
->> include/linux/fileattr.h               | 136 ++++++-
->> include/uapi/linux/fcntl.h             |   6 +
->> include/uapi/linux/fs.h                |  38 +-
->> 12 files changed, 1090 insertions(+), 123 deletions(-)
->> create mode 100644 Documentation/filesystems/fileattr.rst
->
-> It's not clear to me why linux-nfs@ is Cc'd on this series. I
-> encourage you to trim your To: and Cc: list to include only
-> those who truly need to review the proposed changes.
->
-> Please be courteous.
+In-child fixture teardown currently runs only when a test returns
+normally or fails a harness assertion. Tests or shared helper libraries
+that terminate early via exit() skip fixture teardown.
 
-Yes, I'm sorry.
+Introduce an exit helper in the base kselftest header backed by a weak
+function pointer. When a test runs under the selftest harness, the
+harness registers its exit callback so that calling the helper runs the
+active fixture teardown before exiting. When a test does not use the
+harness, the callback remains unset and the helper falls back directly
+to exit().
 
-(I kept nfs because I had it in the first version, but I'll remove it and
-trim the cc/to list.)
+Add harness selftest cases verifying that exiting via the helper runs
+fixture teardown in the test process and does not run it from a forked
+child.
 
-Thanks,
-koraynilay
+Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+---
+ tools/testing/selftests/kselftest.h                | 21 +++++++++++++++++
+ tools/testing/selftests/kselftest_harness.h        |  8 +++++++
+ .../selftests/kselftest_harness/harness-selftest.c | 18 +++++++++++++++
+ .../kselftest_harness/harness-selftest.expected    | 26 +++++++++++++++++-----
+ 4 files changed, 67 insertions(+), 6 deletions(-)
 
---a41f656d99443a4f28365f10aa50161e9f38d4a5a06dc8ab9a07fc66fd7d
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
+index 09f799605001f..093f6c2648f4e 100644
+--- a/tools/testing/selftests/kselftest.h
++++ b/tools/testing/selftests/kselftest.h
+@@ -373,6 +373,27 @@ void ksft_test_result_code(int exit_code, const char *test_name,
+ 		break;						\
+ 	} } while (0)
+ 
++/*
++ * Set by kselftest_harness.h while a test is running so test_harness_exit()
++ * can invoke active fixture teardown before calling exit().
++ */
++void (*__test_harness_exit_fn)(int exit_code) __weak;
++
++/**
++ * test_harness_exit() - Exit a test, running harness teardown if harness active
++ * @exit_code: exit status to pass to exit()
++ *
++ * Use this function instead of plain exit() if your test or test library
++ * function may be used by a test that uses the kselftest harness to allow
++ * proper teardown of test fixtures.
++ */
++static inline __noreturn void test_harness_exit(int exit_code)
++{
++	if (__test_harness_exit_fn)
++		__test_harness_exit_fn(exit_code);
++	exit(exit_code);
++}
++
+ static inline __noreturn void ksft_exit_pass(void)
+ {
+ 	ksft_print_cnts();
+diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/selftests/kselftest_harness.h
+index b7351c0cd6bdb..6a94b13e8a816 100644
+--- a/tools/testing/selftests/kselftest_harness.h
++++ b/tools/testing/selftests/kselftest_harness.h
+@@ -948,6 +948,12 @@ static inline void __kselftest_teardown(void)
+ 		t->teardown_fn(false, t, t->self, t->variant);
+ }
+ 
++static void __noreturn __test_harness_exit(int exit_code)
++{
++	__kselftest_teardown();
++	exit(exit_code);
++}
++
+ static inline bool __test_passed(struct __test_metadata *metadata)
+ {
+ 	return metadata->exit_code != KSFT_FAIL &&
+@@ -1245,7 +1251,9 @@ static void __run_test(struct __fixture_metadata *f,
+ 		ksft_reset_state();
+ 
+ 		__kselftest_current_metadata = t;
++		__test_harness_exit_fn = __test_harness_exit;
+ 		t->fn(t, variant);
++		__test_harness_exit_fn = NULL;
+ 		__kselftest_current_metadata = NULL;
+ 
+ 		if (__test_passed(t) && (ksft_get_fail_cnt() || ksft_get_error_cnt())) {
+diff --git a/tools/testing/selftests/kselftest_harness/harness-selftest.c b/tools/testing/selftests/kselftest_harness/harness-selftest.c
+index 6b6f70cb1bc7f..c51484c8dd9b1 100644
+--- a/tools/testing/selftests/kselftest_harness/harness-selftest.c
++++ b/tools/testing/selftests/kselftest_harness/harness-selftest.c
+@@ -158,6 +158,24 @@ TEST(test_result_skip) {
+ 	ksft_test_result_skip("");
+ }
+ 
++TEST_F(fixture, exit_fail) {
++	TH_LOG("before");
++	test_harness_exit(KSFT_FAIL);
++}
++
++TEST_F(fixture, child_exit) {
++	pid_t child;
++
++	TH_LOG("before");
++	fflush(stdout);
++	child = fork();
++	if (child == 0)
++		test_harness_exit(0);
++	ASSERT_GT(child, 0);
++	ASSERT_EQ(child, waitpid(child, NULL, 0));
++	TH_LOG("after");
++}
++
+ int main(int argc, char **argv)
+ {
+ 	/*
+diff --git a/tools/testing/selftests/kselftest_harness/harness-selftest.expected b/tools/testing/selftests/kselftest_harness/harness-selftest.expected
+index c0a68ec124f8f..3aa330ec01e30 100644
+--- a/tools/testing/selftests/kselftest_harness/harness-selftest.expected
++++ b/tools/testing/selftests/kselftest_harness/harness-selftest.expected
+@@ -1,6 +1,6 @@
+ TAP version 13
+-1..19
+-# Starting 19 tests from 4 test cases.
++1..21
++# Starting 21 tests from 4 test cases.
+ #  RUN           global.standalone_pass ...
+ # harness-selftest.c:19:standalone_pass:before
+ # harness-selftest.c:23:standalone_pass:after
+@@ -80,19 +80,33 @@ not ok 16 fixture.fail
+ # timeout: Test terminated by timeout
+ #          FAIL  fixture.timeout
+ not ok 17 fixture.timeout
++#  RUN           fixture.exit_fail ...
++# harness-selftest.c:53:exit_fail:setup
++# harness-selftest.c:162:exit_fail:before
++# harness-selftest.c:58:exit_fail:teardown same-process=1
++# exit_fail: Test failed
++#          FAIL  fixture.exit_fail
++not ok 18 fixture.exit_fail
++#  RUN           fixture.child_exit ...
++# harness-selftest.c:53:child_exit:setup
++# harness-selftest.c:169:child_exit:before
++# harness-selftest.c:176:child_exit:after
++# harness-selftest.c:58:child_exit:teardown same-process=1
++#            OK  fixture.child_exit
++ok 19 fixture.child_exit
+ #  RUN           fixture_parent.pass ...
+ # harness-selftest.c:87:pass:setup
+ # harness-selftest.c:96:pass:before
+ # harness-selftest.c:98:pass:after
+ # harness-selftest.c:92:pass:teardown same-process=0
+ #            OK  fixture_parent.pass
+-ok 18 fixture_parent.pass
++ok 20 fixture_parent.pass
+ #  RUN           fixture_setup_failure.pass ...
+ # harness-selftest.c:106:pass:setup
+ # harness-selftest.c:108:pass:Expected 0 (0) == 1 (1)
+ # pass: Test terminated by assertion
+ #          FAIL  fixture_setup_failure.pass
+-not ok 19 fixture_setup_failure.pass
+-# FAILED: 12 / 19 tests passed.
++not ok 21 fixture_setup_failure.pass
++# FAILED: 13 / 21 tests passed.
+ # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+-# Totals: pass:9 fail:7 xfail:1 xpass:1 skip:1 error:0
++# Totals: pass:10 fail:8 xfail:1 xpass:1 skip:1 error:0
 
------BEGIN PGP SIGNATURE-----
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-iHUEABYKAB0WIQRJ2XvJtXGwULYEerQ0bnTtJTDoOAUCaxmAmAAKCRA0bnTtJTDo
-ODDZAP0X1/n3LPhU5i1r8F+74bdO+yONlTFnULzzcH0aNAEe2QEAz4+aAa6C0x48
-gApHXuTfusafbbzyi2ytXq0vWmYYMAI=
-=TPi/
------END PGP SIGNATURE-----
 
---a41f656d99443a4f28365f10aa50161e9f38d4a5a06dc8ab9a07fc66fd7d--
