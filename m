@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834583;
-	b=E2cNehCFMReBiK+5eqIkht8Rymcwd1rN42tyla6zWninMBIebm35Kd/rrtdtQHl+3Oib
-	 DbPBJKJCZOxJ7pN175WPZeMUlic+YplHN9g3kYaxyZ+wa9LnyzzLOVVcEFYT9blA0wjWm
-	 BiIxE3FF75sxdi8NXewMTtv0J40CTJA12vIXbMUi/2sG3/d6w3j+FGbuGlauMA8YjMpxr
-	 8H6jmyazz0zoo5o6fHWiEBi4xHoS31mCRazCYoaczjMH2/QgqxlQnQk6XUxDyeoeu6hiC
-	 Wv0W1AtViGz7FtsbzCgN2gPFnLs7NYGRJ/l39PhBsKeLqXNZQVXwS1SkRJG1lOAC+Cg==
+	t=1796834584;
+	b=zwiGc9+fnLj1bH6bRjk8jFY1M3kqgr+PmNqSyOvAcHnyfpYrv1586IcNigkcyr+14nz8
+	 AuP97+9tYXFDPJ+X1y20TqrAfGTqv+dmZf0QRUkT6dn6pgAtbQ+Eaq5ByEIBOtQ/T6CME
+	 7S4fqPnw69Ad40ZqrsSImJofahKu80atsVcmyneiDMGoYXpSuPDlR+h4F6gmWb0LO1gvR
+	 zrTs3+z70lEpbbR8Fb9QLLVlpseTil325e1T1XH1L61rOSHwgjaKfg27p6ZITUcfDebdk
+	 G+Xul6IGL13NwH2u/R4qb8UC0W6azMHqkM02DJ/Zv3ZlLR/lF+x18bcd5udTOqeLdog==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834584;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
-	b=YpF1qIOhuqc0KCRx1MHkLiPRVL9B2miDw83RrJ7uuldprL+94/JDPg5p5eb2GCLnjJ1Q
-	 VSQFSW3E+WGTpYr5SFLuMEN6tX49Fu160j7UBSlNozXjEDgTGvT0PDKHR6re+kPkfr7a2
-	 L5FcCYn2FgG+NRd6H7DNY3Bn2u5PoRgZv59GMGSEOcquDdwe9MngxQEwcZMs2bJBXdPYY
-	 nkDWewj4RKcHhd7fPZQGL/NHU81UN0mUddwyy1EQIdK9Y1O7tN/OTPdYRkG+04rrUUu9k
-	 YU9Wpr1H121nJ+KRIrmX+RWY1i/vH/u/mwgOMDIkTKIqQRuUU/XS/y+Ls/hDoSMgHLw==
+	bh=jJqdWtUgpterwF8ivanQDxdrhmfAH95irQCdGfAFAv4=;
+	b=4mQ6tAJqseSmnx94JfN5aTRzGfHvOZOTlIWv66GX7q4aY+04uGvt83zTb1Cn2tsNA/sJ
+	 Xi83Brw4WvSjhpn/jpaGXNftJeb0reP4WfT6WtwnfyTbO3gZhhXkJ2aKg8SPoMc7AG1qQ
+	 8h9Kmt5+KiKe7DK0+32GRy3EwxB+798gXimHghsKdPwowVN8hGNGa4V67nj5hjWAe5/kV
+	 uaNYJWoLHrtVn/qL0iAxeDtIolFMeWPhCEJW9M12F+SN6ujJDKGUd0U24pPrELQBnPq5k
+	 KFv/mq4qgpI61FQ7ddh8lSMb3I6ZlcwFsV8ZOW8VDrxIAcO89X5gN0ONbxzq5ucx7Gw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gv/G36DB";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B996606A6A6;
-	Wed,  9 Dec 2026 16:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB94F60A3814;
+	Wed,  9 Dec 2026 16:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gv/G36DB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834583;
-	b=n6VIPi0vdUwGSn+SvCUfVu9IW0m0Mn10JeZerU68ZwvRg9cDrTS2uloIIbNVj0ygZYZk
-	 lftgDsO+R4Bf0D7xunWvFvTikRquoEpfgZem45S+T/5Xjx+Z8G7/TgXUR0/J/huuDfqIh
-	 AjpQyB5iE/DajDRdcNyRWtHucPw4TTAVabADCaI3R2VD+uRQ/RSo89A1EIAiqhl4XlcVB
-	 4ArFGw5N0XJ8XVIHVltcmVGlY3Ygs5SNLgcGlIOYmaRq3rcHjE3ob/FgQWW21clh9OFy/
-	 toqpVgHTzsbLQHWAS+8hhKPbYPIhxEtR53Fo0pTohA32dwvubScPmMCIi5pLXFiJSfw==
+	t=1796834584;
+	b=PEGIVtbxQ0hRwEoxIlmOFQ5TWvE5AKKZDXJnwt6bt42STQvWLvXc4Tlf97Ls3+jkUAFc
+	 LrtkHe3YRy3jxUbSSjkh00GuXGba+hsIibnvzZ74jJaEUEzfPnBCoMz9RDu3XCevkHZmE
+	 6swAmp0QGdYtQVr5rFIM4wVQxjl3pEiwlAOicz3xUqtSKDM5kmOkFHGK/x6Zpa8Bj2TCz
+	 lOKpkqj29DyjiPm/+YtVEhg583O+YCItsly0zY8cZpnAe9RtY0ir3ZyXb6T0qyRaQC6iC
+	 28AFI2azPWBH288JePxtVWgLD7+OrjULInOW8vTBLSDnEYwviBgeoVGoT4btT/KA+ww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834583;
+	c=relaxed/relaxed; t=1796834584;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
-	b=y53HTWSlqH70dzfOpLHrcCSEpoUmjAUZMEroQwR2F4MJWq4sUrR3AvvQpU2o8If5+K3z
-	 FVpiUS5aPiGDbxEyXhAepuC2EiCtoIIUcC+99XWIxF3HLVJEMRno6oREWM5pXFi8ZuCCJ
-	 f+g9S6qIqRJTSNYx1qKEF3gAWhO/SEuBNNVy71mZk4b5bXG2ZWJVsnEFMCAJ4hifMJ9JU
-	 exNfVXhqy+VulHhxmX30N6WAwrN1n/1GVOwqxWxdR59JdHwNRUB9/b6HZUc9i3oZPvrwG
-	 u4bNpZAV4Vvk8C2/OyIDZlTN/r0TxZdNnDSlFB6kn54j6+fXbRx5tNRGhXYH4Ab5yrA==
+	bh=jJqdWtUgpterwF8ivanQDxdrhmfAH95irQCdGfAFAv4=;
+	b=NNBcOJRpeq0o+MytH9jAF5M38gBnjq7URMFtgWcsiUXut/iRA46a00InsRwvXwNesyaZ
+	 m8+Oq6FiWNUUIfnSDmjOg7VPSP5YCjuOGhm3/Db4wRGje07s4qO3jCdkBYqWXpA7zQbvH
+	 PYDHgTl3xsMBD2xj2s27gXmVniF+M7dNrDYBckF7yJLSGEc7IXRSJe0sUa++1lhlImRQ0
+	 VdWXO5F5LqCoZcJAWxH4mNM6hNHDDac2A2dezayMA+JdGrLnfKG+E6j6V8vkRHfNST832
+	 Asnpr8lccqj3CFoKZiwSDt6/h2G2Ad+bSjMr+nEkyrr3zZAXrvt9MMN9jWr82n9mjZA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 532311F0092B;
-	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 178EC1F00A06;
+	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834583;
-	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	s=k20260515; t=1796834584;
+	bh=jJqdWtUgpterwF8ivanQDxdrhmfAH95irQCdGfAFAv4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i8ZJwou+985uGS1H6G4O3fXPmioMNl/qTTrmoQRVoeUbdVYDSr76hbGEcgyr+U0s3
-	 9DpyowAAbXwWzZw3eBCXEV/u0K4Ox1R+J6cYYcOYCeVMlPZEkizZxih4hNN49CxxlJ
-	 xY0u96ZNpyG3bCCbV+7ol74y0zKRyCC0efs28N71BDP/PM2NlqdtFR+nGzsmosyrBp
-	 dM2mWV8lRDyrCdux2MQeLbKvkS2VLyu1+DL70P5M8tp7r3d4JAJ2Cgrq7ciTTHqQlo
-	 mzU/E5IoH/0uCQzrIVlLvYk8MDzFxfIacP18LnlOAxyteMa28fHDbWUUQv6pN2gxXS
-	 avO14xUeAiN1g==
+	b=Gv/G36DBT+i88QFORyh5481unslcA6ltmFkU4zusVNq1C6DaIFdqk2FqkChnk+D75
+	 7OY/MFv4sLkZOwuCM1uUf/ZI/sKRZbcRwtJ7o8dycYyq4CAZGAzJrs7vYw23TcLfCb
+	 wdL3BrN/6dIFbA8VUNpqg2rnl9EBkJGcSrmF7FpV2tLx+uMeGv+4/WzeuN1rQCNWTM
+	 IL8ySav5KrcnznvloXCt+7x17Aprv638qfehKkNzp50po1n3fylzIQjZQFWpabk5u+
+	 uTBBq4AZZBFThvFhwg6jdeBQtcMR0juziFbkLYYV58Q6DeDO4igBR5LdkdpUMIk8CH
+	 kI94zeDMAYF1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90F6651A6D;
+	by lkml.kernel.org (Postfix) with ESMTP id 3184C51A65;
 	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:38:45 -0800
-Subject: [PATCH v2 5/9] selftests: kselftest: Run harness teardown on
- ksft_exit_*()
+Date: Wed, 09 Dec 2026 08:38:43 -0800
+Subject: [PATCH v2 3/9] selftests: futex: Drop test metadata plumbing
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-5-fa01689bdf1a@google.com>
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-3-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -109,11 +108,11 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=2213;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=28550;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=2fNsBNPcdJUCaJ1nrZzLqC/2AD9x3Dk3TUPV7/+0h7M=;
- b=/G+Mq6lG0hpYqvw7Z2XY7A113H7M4FbIiyFNWNWbLJvDvwVd7TOgzSxC/eCSlenPLCV75ADat
- /USqfOpuojbAFvuySTLDGkbv08NioBw4Idgy1rFaU4wYpFo+mRGV5UX
+ bh=q4VuBjYtkfv3Rsswgscwu1iQed5hXK2blbMKbe53aJY=;
+ b=Kl50qhNHJfLGDqZQ5F2woMVFZ7tFc3CArLWRZfH1yWbTmPpJFKOIn5f1JHvVqEu+AWyXu30Le
+ bRQJDTIxqRDC1lE7n3V8TiITle6pZELgkqWa0exUjDof0tisEY/z8mz
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -124,73 +123,834 @@ Content-Transfer-Encoding: 7bit
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-Some harness tests call the low-level kselftest exit helpers inside
-fixture test bodies or requirement checks. Calling exit() directly from
-those helpers bypasses in-child fixture teardown.
+Now that the selftest harness tracks the active test metadata globally,
+futex test helpers and worker threads no longer need the test metadata
+pointer passed through function parameters or bundled into thread
+argument structures.
 
-Route the low-level exit helpers through the harness exit helper so
-that active fixture teardown runs when a test is executing under the
-selftest harness, while non-harness tests continue to exit directly.
+Remove the now-unused local metadata variables (which otherwise trigger
+unused variable warnings under -Wall), drop the unnecessary metadata
+fields and parameters across the futex tests, and remove the heap
+allocated child argument wrapper that only existed to carry the
+metadata pointer alongside the thread argument.
+
+No functional change intended.
 
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
- tools/testing/selftests/kselftest.h | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../selftests/futex/functional/futex_numa_mpol.c   | 26 ++++-----
+ .../selftests/futex/functional/futex_priv_hash.c   | 50 ++++++++--------
+ .../selftests/futex/functional/futex_requeue.c     | 12 ++--
+ .../selftests/futex/functional/futex_requeue_pi.c  | 18 ++----
+ .../functional/futex_requeue_pi_mismatched_ops.c   |  4 +-
+ .../functional/futex_requeue_pi_signal_restart.c   |  5 +-
+ .../selftests/futex/functional/futex_wait.c        |  5 --
+ .../functional/futex_wait_private_mapped_file.c    |  3 +-
+ .../futex/functional/futex_wait_timeout.c          |  3 +-
+ .../functional/futex_wait_uninitialized_heap.c     |  3 +-
+ .../selftests/futex/functional/futex_waitv.c       |  5 +-
+ .../selftests/futex/functional/robust_list.c       | 68 +++++-----------------
+ .../testing/selftests/futex/include/futex_thread.h |  7 +--
+ 13 files changed, 73 insertions(+), 136 deletions(-)
 
-diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
-index 093f6c2648f4e..3428c2543f127 100644
---- a/tools/testing/selftests/kselftest.h
-+++ b/tools/testing/selftests/kselftest.h
-@@ -397,13 +397,13 @@ static inline __noreturn void test_harness_exit(int exit_code)
- static inline __noreturn void ksft_exit_pass(void)
+diff --git a/tools/testing/selftests/futex/functional/futex_numa_mpol.c b/tools/testing/selftests/futex/functional/futex_numa_mpol.c
+index 4ffcf41efe1ff..3109338f8bbf8 100644
+--- a/tools/testing/selftests/futex/functional/futex_numa_mpol.c
++++ b/tools/testing/selftests/futex/functional/futex_numa_mpol.c
+@@ -55,7 +55,7 @@ static void *thread_lock_fn(void *arg)
+ 	return NULL;
+ }
+ 
+-static void create_max_threads(struct __test_metadata *_metadata, void *futex_ptr)
++static void create_max_threads(void *futex_ptr)
  {
- 	ksft_print_cnts();
--	exit(KSFT_PASS);
-+	test_harness_exit(KSFT_PASS);
- }
+ 	int i, ret;
  
- static inline __noreturn void ksft_exit_fail(void)
- {
- 	ksft_print_cnts();
--	exit(KSFT_FAIL);
-+	test_harness_exit(KSFT_FAIL);
- }
- 
- /**
-@@ -440,7 +440,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_fail_msg(const char *msg,
- 	va_end(args);
- 
- 	ksft_print_cnts();
--	exit(KSFT_FAIL);
-+	test_harness_exit(KSFT_FAIL);
- }
- 
- static inline __noreturn void ksft_exit_fail_perror(const char *msg)
-@@ -451,13 +451,13 @@ static inline __noreturn void ksft_exit_fail_perror(const char *msg)
- static inline __noreturn void ksft_exit_xfail(void)
- {
- 	ksft_print_cnts();
--	exit(KSFT_XFAIL);
-+	test_harness_exit(KSFT_XFAIL);
- }
- 
- static inline __noreturn void ksft_exit_xpass(void)
- {
- 	ksft_print_cnts();
--	exit(KSFT_XPASS);
-+	test_harness_exit(KSFT_XPASS);
- }
- 
- static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...)
-@@ -486,7 +486,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...
+@@ -69,7 +69,7 @@ static void create_max_threads(struct __test_metadata *_metadata, void *futex_pt
  	}
- 	if (ksft_test_num())
- 		ksft_print_cnts();
--	exit(KSFT_SKIP);
-+	test_harness_exit(KSFT_SKIP);
  }
  
- static inline int ksft_min_kernel_version(unsigned int min_major,
+-static void join_max_threads(struct __test_metadata *_metadata)
++static void join_max_threads(void)
+ {
+ 	int i, ret;
+ 
+@@ -80,13 +80,13 @@ static void join_max_threads(struct __test_metadata *_metadata)
+ 	}
+ }
+ 
+-static void __test_futex(struct __test_metadata *_metadata, void *futex_ptr, int err_value,
++static void __test_futex(void *futex_ptr, int err_value,
+ 			 unsigned int futex_flags)
+ {
+ 	int to_wake, ret, i;
+ 
+ 	pthread_barrier_init(&barrier_main, NULL, MAX_THREADS + 1);
+-	create_max_threads(_metadata, futex_ptr);
++	create_max_threads(futex_ptr);
+ 	pthread_barrier_wait(&barrier_main);
+ 	to_wake = MAX_THREADS;
+ 
+@@ -120,7 +120,7 @@ static void __test_futex(struct __test_metadata *_metadata, void *futex_ptr, int
+ 		to_wake -= ret;
+ 
+ 	} while (to_wake);
+-	join_max_threads(_metadata);
++	join_max_threads();
+ 
+ 	for (i = 0; i < MAX_THREADS; i++) {
+ 		if (err_value) {
+@@ -135,9 +135,9 @@ static void __test_futex(struct __test_metadata *_metadata, void *futex_ptr, int
+ 	}
+ }
+ 
+-static void test_futex(struct __test_metadata *_metadata, void *futex_ptr, int err_value)
++static void test_futex(void *futex_ptr, int err_value)
+ {
+-	__test_futex(_metadata, futex_ptr, err_value, FUTEX2_SIZE_U32 | FUTEX_PRIVATE_FLAG | FUTEX2_NUMA);
++	__test_futex(futex_ptr, err_value, FUTEX2_SIZE_U32 | FUTEX_PRIVATE_FLAG | FUTEX2_NUMA);
+ }
+ 
+ TEST(futex_numa_mpol)
+@@ -159,30 +159,30 @@ TEST(futex_numa_mpol)
+ 	TH_LOG("Regular test");
+ 	futex_numa->futex = 0;
+ 	futex_numa->numa = FUTEX_NO_NODE;
+-	test_futex(_metadata, futex_ptr, 0);
++	test_futex(futex_ptr, 0);
+ 
+ 	EXPECT_NE(futex_numa->numa, FUTEX_NO_NODE)
+ 		TH_LOG("NUMA node is left uninitialized");
+ 
+ 	/* FUTEX2_NUMA futex must be 8-byte aligned */
+ 	TH_LOG("Mis-aligned futex");
+-	test_futex(_metadata, futex_ptr + mem_size - 4, EINVAL);
++	test_futex(futex_ptr + mem_size - 4, EINVAL);
+ 
+ 	TH_LOG("Memory out of range");
+-	test_futex(_metadata, futex_ptr + mem_size, EFAULT);
++	test_futex(futex_ptr + mem_size, EFAULT);
+ 
+ 	futex_numa->numa = FUTEX_NO_NODE;
+ 	mprotect(futex_ptr, mem_size, PROT_READ);
+ 	TH_LOG("Memory, RO");
+-	test_futex(_metadata, futex_ptr, EFAULT);
++	test_futex(futex_ptr, EFAULT);
+ 
+ 	mprotect(futex_ptr, mem_size, PROT_NONE);
+ 	TH_LOG("Memory, no access");
+-	test_futex(_metadata, futex_ptr, EFAULT);
++	test_futex(futex_ptr, EFAULT);
+ 
+ 	mprotect(futex_ptr, mem_size, PROT_READ | PROT_WRITE);
+ 	TH_LOG("Memory back to RW");
+-	test_futex(_metadata, futex_ptr, 0);
++	test_futex(futex_ptr, 0);
+ 
+ 	/* MPOL test. Does not work as expected */
+ #ifdef LIBNUMA_VER_SUFFICIENT
+diff --git a/tools/testing/selftests/futex/functional/futex_priv_hash.c b/tools/testing/selftests/futex/functional/futex_priv_hash.c
+index a8742e2045402..8aad648061f08 100644
+--- a/tools/testing/selftests/futex/functional/futex_priv_hash.c
++++ b/tools/testing/selftests/futex/functional/futex_priv_hash.c
+@@ -40,7 +40,7 @@ static int futex_hash_slots_get(void)
+ 	return prctl(PR_FUTEX_HASH, PR_FUTEX_HASH_GET_SLOTS);
+ }
+ 
+-static void futex_hash_slots_set_verify(struct __test_metadata *_metadata, int slots)
++static void futex_hash_slots_set_verify(int slots)
+ {
+ 	int ret;
+ 
+@@ -55,7 +55,7 @@ static void futex_hash_slots_set_verify(struct __test_metadata *_metadata, int s
+ 	}
+ }
+ 
+-static void futex_hash_slots_set_must_fail(struct __test_metadata *_metadata, int slots)
++static void futex_hash_slots_set_must_fail(int slots)
+ {
+ 	int ret;
+ 
+@@ -80,7 +80,7 @@ static void *thread_lock_fn(void *arg)
+ 	return NULL;
+ }
+ 
+-static void create_max_threads(struct __test_metadata *_metadata, void *(*thread_fn)(void *))
++static void create_max_threads(void *(*thread_fn)(void *))
+ {
+ 	int i, ret;
+ 
+@@ -91,7 +91,7 @@ static void create_max_threads(struct __test_metadata *_metadata, void *(*thread
+ 	}
+ }
+ 
+-static void join_max_threads(struct __test_metadata *_metadata)
++static void join_max_threads(void)
+ {
+ 	int i, ret;
+ 
+@@ -105,7 +105,7 @@ static void join_max_threads(struct __test_metadata *_metadata)
+ #define SEC_IN_NSEC	1000000000
+ #define MSEC_IN_NSEC	1000000
+ 
+-static void futex_dummy_op(struct __test_metadata *_metadata)
++static void futex_dummy_op(void)
+ {
+ 	pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+ 	struct timespec timeout;
+@@ -172,7 +172,7 @@ TEST(priv_hash)
+ 		TH_LOG("pthread_mutex_lock failed: %s", strerror(errno));
+ 
+ 	counter = 0;
+-	create_max_threads(_metadata, thread_lock_fn);
++	create_max_threads(thread_lock_fn);
+ 	pthread_barrier_wait(&barrier_main);
+ 
+ 	/*
+@@ -196,7 +196,7 @@ TEST(priv_hash)
+ 			 * sleep for 100ms and issue a futex operation.
+ 			 */
+ 			if (retry > 0) {
+-				futex_dummy_op(_metadata);
++				futex_dummy_op();
+ 				goto retry_getslots;
+ 			}
+ 			EXPECT_NE(futex_slots1, futex_slotsn) {
+@@ -210,18 +210,18 @@ TEST(priv_hash)
+ 	ret = pthread_mutex_unlock(&global_lock);
+ 
+ 	/* Once the user changes it, it has to be what is set */
+-	futex_hash_slots_set_verify(_metadata, 2);
+-	futex_hash_slots_set_verify(_metadata, 4);
+-	futex_hash_slots_set_verify(_metadata, 8);
+-	futex_hash_slots_set_verify(_metadata, 32);
+-	futex_hash_slots_set_verify(_metadata, 16);
++	futex_hash_slots_set_verify(2);
++	futex_hash_slots_set_verify(4);
++	futex_hash_slots_set_verify(8);
++	futex_hash_slots_set_verify(32);
++	futex_hash_slots_set_verify(16);
+ 
+ 	ret = futex_hash_slots_set(15);
+ 	EXPECT_LT(ret, 0)
+ 		TH_LOG("Use 15 slots should fail but succeeded");
+ 
+-	futex_hash_slots_set_verify(_metadata, 2);
+-	join_max_threads(_metadata);
++	futex_hash_slots_set_verify(2);
++	join_max_threads();
+ 
+ 	EXPECT_EQ(counter, MAX_THREADS)
+ 		TH_LOG("Created and waited for %d of %d threads", counter, MAX_THREADS);
+@@ -232,15 +232,15 @@ TEST(priv_hash)
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("pthread_barrier_init failed: %s", strerror(errno));
+ 
+-	create_max_threads(_metadata, thread_lock_fn);
+-	join_max_threads(_metadata);
++	create_max_threads(thread_lock_fn);
++	join_max_threads();
+ 
+ 	ret = futex_hash_slots_get();
+ 	EXPECT_EQ(ret, 2)
+ 		TH_LOG("No more auto-resize after manual setting, got %d", ret);
+ 
+-	futex_hash_slots_set_must_fail(_metadata, 1 << 29);
+-	futex_hash_slots_set_verify(_metadata, 4);
++	futex_hash_slots_set_must_fail(1 << 29);
++	futex_hash_slots_set_verify(4);
+ 
+ 	/*
+ 	 * Once the global hash has been requested, then this requested can not
+@@ -250,18 +250,18 @@ TEST(priv_hash)
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("Global hash request failed: %s", strerror(errno));
+ 
+-	futex_hash_slots_set_must_fail(_metadata, 4);
+-	futex_hash_slots_set_must_fail(_metadata, 8);
+-	futex_hash_slots_set_must_fail(_metadata, 8);
+-	futex_hash_slots_set_must_fail(_metadata, 0);
+-	futex_hash_slots_set_must_fail(_metadata, 6);
++	futex_hash_slots_set_must_fail(4);
++	futex_hash_slots_set_must_fail(8);
++	futex_hash_slots_set_must_fail(8);
++	futex_hash_slots_set_must_fail(0);
++	futex_hash_slots_set_must_fail(6);
+ 
+ 	ret = pthread_barrier_init(&barrier_main, NULL, MAX_THREADS);
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("pthread_barrier_init failed: %s", strerror(errno));
+ 
+-	create_max_threads(_metadata, thread_lock_fn);
+-	join_max_threads(_metadata);
++	create_max_threads(thread_lock_fn);
++	join_max_threads();
+ 
+ 	ret = futex_hash_slots_get();
+ 	EXPECT_EQ(ret, 0)
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue.c b/tools/testing/selftests/futex/functional/futex_requeue.c
+index cc31f051765d6..070ee92912d98 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue.c
+@@ -14,7 +14,6 @@
+ #include "kselftest_harness.h"
+ 
+ struct waiter_args {
+-	struct __test_metadata	*_metadata;
+ 	unsigned int		n_threads;
+ };
+ 
+@@ -22,12 +21,9 @@ volatile futex_t *f1;
+ 
+ static int waiterfn(void *arg)
+ {
+-	struct __test_metadata *_metadata;
+ 	struct waiter_args *wargs = arg;
+ 	struct timespec to = { };
+ 	int res;
+-
+-	_metadata = wargs->_metadata;
+ 	to.tv_sec = (wargs->n_threads + 1) * WAIT_FOR_THREAD_SECS;
+ 
+ 	res = futex_wait(f1, *f1, &to, 0);
+@@ -41,7 +37,7 @@ static int waiterfn(void *arg)
+ 
+ TEST(requeue_single)
+ {
+-	struct waiter_args wargs = { ._metadata = _metadata, .n_threads = 1 };
++	struct waiter_args wargs = { .n_threads = 1 };
+ 	struct futex_thread waiter;
+ 	volatile futex_t _f1 = 0;
+ 	volatile futex_t f2 = 0;
+@@ -54,7 +50,7 @@ TEST(requeue_single)
+ 	ASSERT_EQ(futex_thread_create(&waiter, waiterfn, &wargs), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	ASSERT_EQ(futex_wait_for_thread(&waiter, _metadata), 0)
++	ASSERT_EQ(futex_wait_for_thread(&waiter), 0)
+ 		TH_LOG("Wait for thread failed");
+ 
+ 	EXPECT_EQ(futex_cmp_requeue(f1, 0, &f2, 0, 1, 0), 1);
+@@ -65,7 +61,7 @@ TEST(requeue_single)
+ 
+ TEST(requeue_multiple)
+ {
+-	struct waiter_args wargs = { ._metadata = _metadata, .n_threads = 10 };
++	struct waiter_args wargs = { .n_threads = 10 };
+ 	struct futex_thread waiter[10];
+ 	volatile futex_t _f1 = 0;
+ 	volatile futex_t f2 = 0;
+@@ -82,7 +78,7 @@ TEST(requeue_multiple)
+ 	}
+ 
+ 	for (int i = 0; i < 10; i++) {
+-		ASSERT_EQ(futex_wait_for_thread(&waiter[i], _metadata), 0)
++		ASSERT_EQ(futex_wait_for_thread(&waiter[i]), 0)
+ 			TH_LOG("Wait for waiter thread %d failed", i);
+ 	}
+ 
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue_pi.c b/tools/testing/selftests/futex/functional/futex_requeue_pi.c
+index 65326cbef3a44..775514c55c67c 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue_pi.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue_pi.c
+@@ -43,13 +43,12 @@ futex_t f2 = FUTEX_INITIALIZER;
+ futex_t wake_complete = FUTEX_INITIALIZER;
+ 
+ struct thread_arg {
+-	struct __test_metadata	*_metadata;
+ 	long			id;
+ 	struct timespec		*timeout;
+ 	int			lock;
+ 	int			ret;
+ };
+-#define THREAD_ARG_INITIALIZER { NULL, 0, NULL, 0, 0 }
++#define THREAD_ARG_INITIALIZER { 0, NULL, 0, 0 }
+ 
+ FIXTURE(args)
+ {
+@@ -119,7 +118,7 @@ FIXTURE_VARIANT_ADD_TIMEOUT(5000);
+ FIXTURE_VARIANT_ADD_TIMEOUT(500000);
+ FIXTURE_VARIANT_ADD_TIMEOUT(2000000000);
+ 
+-int create_rt_thread(struct __test_metadata *_metadata, pthread_t *pth, void*(*func)(void *), void *arg,
++int create_rt_thread(pthread_t *pth, void*(*func)(void *), void *arg,
+ 		     int policy, int prio)
+ {
+ 	int ret;
+@@ -153,7 +152,6 @@ int create_rt_thread(struct __test_metadata *_metadata, pthread_t *pth, void*(*f
+ void *waiterfn(void *arg)
+ {
+ 	struct thread_arg *args = (struct thread_arg *)arg;
+-	struct __test_metadata *_metadata = args->_metadata;
+ 	futex_t old_val;
+ 
+ 	TH_LOG("Waiter %ld: running", args->id);
+@@ -190,7 +188,6 @@ void *waiterfn(void *arg)
+ void *broadcast_wakerfn(void *arg)
+ {
+ 	struct thread_arg *args = (struct thread_arg *)arg;
+-	struct __test_metadata *_metadata = args->_metadata;
+ 	int nr_requeue = INT_MAX;
+ 	int task_count = 0;
+ 	futex_t old_val;
+@@ -240,7 +237,6 @@ void *broadcast_wakerfn(void *arg)
+ void *signal_wakerfn(void *arg)
+ {
+ 	struct thread_arg *args = (struct thread_arg *)arg;
+-	struct __test_metadata *_metadata = args->_metadata;
+ 	unsigned int old_val;
+ 	int nr_requeue = 0;
+ 	int task_count = 0;
+@@ -304,7 +300,6 @@ void *signal_wakerfn(void *arg)
+ void *third_party_blocker(void *arg)
+ {
+ 	struct thread_arg *args = (struct thread_arg *)arg;
+-	struct __test_metadata *_metadata = args->_metadata;
+ 	int ret2 = 0;
+ 
+ 	args->ret = futex_lock_pi(&f2, NULL, 0, FUTEX_PRIVATE_FLAG);
+@@ -357,23 +352,20 @@ TEST_F(args, futex_requeue_pi)
+ 		wakerfn = broadcast_wakerfn;
+ 
+ 	if (third_party_owner) {
+-		blocker_arg._metadata = _metadata;
+-		create_rt_thread(_metadata, &blocker, third_party_blocker,
++		create_rt_thread(&blocker, third_party_blocker,
+ 				 (void *)&blocker_arg, SCHED_FIFO, 1);
+ 	}
+ 
+ 	atomic_set(&waiters_woken, 0);
+ 	for (i = 0; i < THREAD_MAX; i++) {
+-		args[i]._metadata = _metadata;
+ 		args[i].id = i;
+ 		args[i].timeout = tsp;
+ 		TH_LOG("Starting thread %d", i);
+-		create_rt_thread(_metadata, &waiter[i], waiterfn, (void *)&args[i],
++		create_rt_thread(&waiter[i], waiterfn, (void *)&args[i],
+ 				 SCHED_FIFO, 1);
+ 	}
+-	waker_arg._metadata = _metadata;
+ 	waker_arg.lock = lock;
+-	create_rt_thread(_metadata, &waker, wakerfn, (void *)&waker_arg, SCHED_FIFO, 1);
++	create_rt_thread(&waker, wakerfn, (void *)&waker_arg, SCHED_FIFO, 1);
+ 
+ 	/* Wait for threads to finish */
+ 	/* Store the first error or failure encountered in waiter_ret */
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue_pi_mismatched_ops.c b/tools/testing/selftests/futex/functional/futex_requeue_pi_mismatched_ops.c
+index 35bb8a807bb9c..30f1344b7a8c8 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue_pi_mismatched_ops.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue_pi_mismatched_ops.c
+@@ -33,8 +33,6 @@ int child_ret;
+ 
+ void *blocking_child(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+-
+ 	child_ret = futex_wait(&f1, f1, NULL, FUTEX_PRIVATE_FLAG);
+ 	if (child_ret < 0) {
+ 		child_ret = -errno;
+@@ -49,7 +47,7 @@ TEST(requeue_pi_mismatched_ops)
+ 	pthread_t child;
+ 	int ret;
+ 
+-	ASSERT_EQ(pthread_create(&child, NULL, blocking_child, _metadata), 0)
++	ASSERT_EQ(pthread_create(&child, NULL, blocking_child, NULL), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+ 	/* Allow the child to block in the kernel. */
+diff --git a/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restart.c b/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restart.c
+index 4933612a7b55c..2c67dd8a46e35 100644
+--- a/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restart.c
++++ b/tools/testing/selftests/futex/functional/futex_requeue_pi_signal_restart.c
+@@ -37,7 +37,7 @@ atomic_t requeued = ATOMIC_INITIALIZER;
+ 
+ int waiter_ret;
+ 
+-int create_rt_thread(struct __test_metadata *_metadata, pthread_t *pth, void*(*func)(void *),
++int create_rt_thread(pthread_t *pth, void*(*func)(void *),
+ 		     void *arg, int policy, int prio)
+ {
+ 	struct sched_param schedp;
+@@ -74,7 +74,6 @@ void handle_signal(int signo)
+ 
+ void *waiterfn(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+ 	unsigned int old_val;
+ 	int res;
+ 
+@@ -111,7 +110,7 @@ TEST(futex_requeue_pi_signal_restart)
+ 
+ 	TH_LOG("m1:f2: %x", f2);
+ 	TH_LOG("Creating waiter");
+-	create_rt_thread(_metadata, &waiter, waiterfn, _metadata, SCHED_FIFO, 1);
++	create_rt_thread(&waiter, waiterfn, NULL, SCHED_FIFO, 1);
+ 
+ 	TH_LOG("Calling FUTEX_LOCK_PI on f2=%x @ %p", f2, &f2);
+ 	TH_LOG("m2:f2: %x", f2);
+diff --git a/tools/testing/selftests/futex/functional/futex_wait.c b/tools/testing/selftests/futex/functional/futex_wait.c
+index 5292f5d2c3b58..1e38b94916f4b 100644
+--- a/tools/testing/selftests/futex/functional/futex_wait.c
++++ b/tools/testing/selftests/futex/functional/futex_wait.c
+@@ -21,14 +21,12 @@
+ void *futex;
+ 
+ struct waiter_args {
+-	struct __test_metadata	*_metadata;
+ 	unsigned int		flags;
+ };
+ 
+ static void *waiterfn(void *arg)
+ {
+ 	struct waiter_args *args = (struct waiter_args *)arg;
+-	struct __test_metadata *_metadata = args->_metadata;
+ 	struct timespec to;
+ 	int res;
+ 
+@@ -52,7 +50,6 @@ TEST(private_futex)
+ 	pthread_t waiter;
+ 	int res;
+ 
+-	args->_metadata = _metadata;
+ 	args->flags = FUTEX_PRIVATE_FLAG;
+ 	futex = &f_private;
+ 
+@@ -78,7 +75,6 @@ TEST(anon_page)
+ 	pthread_t waiter;
+ 	int res, shm_id;
+ 
+-	args->_metadata = _metadata;
+ 	args->flags = 0;
+ 
+ 	/* Testing an anon page shared memory */
+@@ -127,7 +123,6 @@ TEST(file_backed)
+ 	int res, fd;
+ 	void *shm;
+ 
+-	args->_metadata = _metadata;
+ 	args->flags = 0;
+ 
+ 	/* Testing a file backed shared memory */
+diff --git a/tools/testing/selftests/futex/functional/futex_wait_private_mapped_file.c b/tools/testing/selftests/futex/functional/futex_wait_private_mapped_file.c
+index a9f7a02e3a0b7..79096db216f0f 100644
+--- a/tools/testing/selftests/futex/functional/futex_wait_private_mapped_file.c
++++ b/tools/testing/selftests/futex/functional/futex_wait_private_mapped_file.c
+@@ -42,7 +42,6 @@ struct timespec wait_timeout = { .tv_sec = 5, .tv_nsec = 0};
+ 
+ void *thr_futex_wait(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+ 	int ret;
+ 
+ 	TH_LOG("futex wait");
+@@ -67,7 +66,7 @@ TEST(wait_private_mapped_file)
+ 	pthread_t thr;
+ 	int res;
+ 
+-	res = pthread_create(&thr, NULL, thr_futex_wait, _metadata);
++	res = pthread_create(&thr, NULL, thr_futex_wait, NULL);
+ 	ASSERT_EQ(res, 0)
+ 		TH_LOG("pthread_create error");
+ 
+diff --git a/tools/testing/selftests/futex/functional/futex_wait_timeout.c b/tools/testing/selftests/futex/functional/futex_wait_timeout.c
+index 6e6e770fe96ad..a9ff140c283bc 100644
+--- a/tools/testing/selftests/futex/functional/futex_wait_timeout.c
++++ b/tools/testing/selftests/futex/functional/futex_wait_timeout.c
+@@ -31,7 +31,6 @@ static pthread_barrier_t barrier;
+  */
+ void *get_pi_lock(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+ 	int ret;
+ 	volatile futex_t lock = 0;
+ 
+@@ -122,7 +121,7 @@ TEST(lock_pi)
+ 
+ 	/* Create a thread that will lock forever so any waiter will timeout */
+ 	pthread_barrier_init(&barrier, NULL, 2);
+-	ASSERT_EQ(pthread_create(&thread, NULL, get_pi_lock, _metadata), 0)
++	ASSERT_EQ(pthread_create(&thread, NULL, get_pi_lock, NULL), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+ 	/* Wait until the other thread calls futex_lock_pi() */
+diff --git a/tools/testing/selftests/futex/functional/futex_wait_uninitialized_heap.c b/tools/testing/selftests/futex/functional/futex_wait_uninitialized_heap.c
+index bbffc23e0006a..959f276bd18c4 100644
+--- a/tools/testing/selftests/futex/functional/futex_wait_uninitialized_heap.c
++++ b/tools/testing/selftests/futex/functional/futex_wait_uninitialized_heap.c
+@@ -41,7 +41,6 @@ void *buf;
+ 
+ void *wait_thread(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+ 	int res;
+ 
+ 	child_ret = true;
+@@ -69,7 +68,7 @@ TEST(futex_wait_uninitialized_heap)
+ 	ASSERT_NE(buf, MAP_FAILED)
+ 		TH_LOG("mmap failed: %s", strerror(errno));
+ 
+-	ret = pthread_create(&thr, NULL, wait_thread, _metadata);
++	ret = pthread_create(&thr, NULL, wait_thread, NULL);
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("pthread_create failed");
+ 
+diff --git a/tools/testing/selftests/futex/functional/futex_waitv.c b/tools/testing/selftests/futex/functional/futex_waitv.c
+index 4858d5faeecfc..37b27e5809aa0 100644
+--- a/tools/testing/selftests/futex/functional/futex_waitv.c
++++ b/tools/testing/selftests/futex/functional/futex_waitv.c
+@@ -28,7 +28,6 @@ u_int32_t futexes[NR_FUTEXES] = {0};
+ 
+ void *waiterfn(void *arg)
+ {
+-	struct __test_metadata *_metadata = (struct __test_metadata *)arg;
+ 	struct timespec to;
+ 	int res;
+ 
+@@ -66,7 +65,7 @@ TEST(private_waitv)
+ 	}
+ 
+ 	/* Private waitv */
+-	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
++	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, NULL), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+ 	usleep(WAKE_WAIT_US);
+@@ -104,7 +103,7 @@ TEST(shared_waitv)
+ 		waitv[i].__reserved = 0;
+ 	}
+ 
+-	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
++	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, NULL), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+ 	usleep(WAKE_WAIT_US);
+diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
+index 87217c5493619..26ac7cc2accd9 100644
+--- a/tools/testing/selftests/futex/functional/robust_list.c
++++ b/tools/testing/selftests/futex/functional/robust_list.c
+@@ -78,39 +78,24 @@ struct lock_struct {
+ 	struct robust_list	list;
+ };
+ 
+-struct child_args {
+-	struct __test_metadata	*_metadata;
+-	void			*arg;
+-};
+-
+ /*
+  * Helper function to spawn a child thread. Returns -1 on error, pid on success
+  */
+-static int create_child(struct __test_metadata *_metadata, int (*fn)(void *arg), void *arg)
++static int create_child(int (*fn)(void *arg), void *arg)
+ {
+-	struct child_args *cargs = malloc(sizeof(*cargs));
+ 	char *stack;
+ 	pid_t pid;
+ 
+-	if (!cargs)
+-		return -1;
+-	cargs->_metadata = _metadata;
+-	cargs->arg = arg;
+-
+ 	stack = mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
+ 		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
+-	if (stack == MAP_FAILED) {
+-		free(cargs);
++	if (stack == MAP_FAILED)
+ 		return -1;
+-	}
+ 
+ 	stack += STACK_SIZE;
+ 
+-	pid = clone(fn, stack, CLONE_VM | SIGCHLD, cargs);
+-	if (pid == -1) {
+-		free(cargs);
++	pid = clone(fn, stack, CLONE_VM | SIGCHLD, arg);
++	if (pid == -1)
+ 		return -1;
+-	}
+ 
+ 	return pid;
+ }
+@@ -199,14 +184,10 @@ static int mutex_lock(struct lock_struct *lock, struct robust_list_head *head, b
+  */
+ static int child_fn_lock(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct __test_metadata *_metadata = cargs->_metadata;
+-	struct lock_struct *lock = cargs->arg;
++	struct lock_struct *lock = arg;
+ 	struct robust_list_head head;
+ 	int ret;
+ 
+-	free(cargs);
+-
+ 	ret = set_list(&head);
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("set_robust_list error");
+@@ -250,7 +231,7 @@ TEST(test_robustness)
+ 	ret = pthread_barrier_init(&barrier, NULL, 2);
+ 	ASSERT_EQ(ret, 0);
+ 
+-	pid = create_child(_metadata, &child_fn_lock, &lock);
++	pid = create_child(&child_fn_lock, &lock);
+ 	ASSERT_NE(pid, -1);
+ 
+ 	pthread_barrier_wait(&barrier);
+@@ -324,13 +305,9 @@ TEST(test_get_robust_list_self)
+ 
+ static int child_list(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct __test_metadata *_metadata = cargs->_metadata;
+-	struct robust_list_head *head = cargs->arg;
++	struct robust_list_head *head = arg;
+ 	int ret;
+ 
+-	free(cargs);
+-
+ 	ret = set_robust_list(head, sizeof(*head));
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("set_robust_list error");
+@@ -363,7 +340,7 @@ TEST(test_get_robust_list_child)
+ 	ret = pthread_barrier_init(&barrier2, NULL, 2);
+ 	ASSERT_EQ(ret, 0);
+ 
+-	tid = create_child(_metadata, &child_list, &head);
++	tid = create_child(&child_list, &head);
+ 	ASSERT_NE(tid, -1);
+ 
+ 	pthread_barrier_wait(&barrier);
+@@ -384,14 +361,10 @@ TEST(test_get_robust_list_child)
+ 
+ static int child_fn_lock_with_error(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct __test_metadata *_metadata = cargs->_metadata;
+-	struct lock_struct *lock = cargs->arg;
++	struct lock_struct *lock = arg;
+ 	struct robust_list_head head;
+ 	int ret;
+ 
+-	free(cargs);
+-
+ 	ret = set_list(&head);
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("set_robust_list error");
+@@ -426,7 +399,7 @@ TEST(test_set_list_op_pending)
+ 	ret = pthread_barrier_init(&barrier, NULL, 2);
+ 	ASSERT_EQ(ret, 0);
+ 
+-	ret = create_child(_metadata, &child_fn_lock_with_error, &lock);
++	ret = create_child(&child_fn_lock_with_error, &lock);
+ 	ASSERT_NE(ret, -1);
+ 
+ 	pthread_barrier_wait(&barrier);
+@@ -447,13 +420,10 @@ TEST(test_set_list_op_pending)
+ 
+ static int child_lock_holder(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct lock_struct *locks = cargs->arg;
++	struct lock_struct *locks = arg;
+ 	struct robust_list_head head;
+ 	int i;
+ 
+-	free(cargs);
+-
+ 	set_list(&head);
+ 
+ 	for (i = 0; i < CHILD_NR; i++) {
+@@ -472,14 +442,10 @@ static int child_lock_holder(void *arg)
+ 
+ static int child_wait_lock(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct __test_metadata *_metadata = cargs->_metadata;
+-	struct lock_struct *lock = cargs->arg;
++	struct lock_struct *lock = arg;
+ 	struct robust_list_head head;
+ 	int ret;
+ 
+-	free(cargs);
+-
+ 	pthread_barrier_wait(&barrier2);
+ 	ret = mutex_lock(lock, &head, false);
+ 	ASSERT_EQ(ret, 0)
+@@ -506,14 +472,14 @@ TEST(test_robust_list_multiple_elements)
+ 	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
+ 	ASSERT_EQ(ret, 0);
+ 
+-	pids[0] = create_child(_metadata, &child_lock_holder, &locks);
++	pids[0] = create_child(&child_lock_holder, &locks);
+ 	ASSERT_NE(pids[0], -1);
+ 
+ 	/* Wait until the locker thread takes the look */
+ 	pthread_barrier_wait(&barrier);
+ 
+ 	for (i = 0; i < CHILD_NR; i++) {
+-		pids[i+1] = create_child(_metadata, &child_wait_lock, &locks[i]);
++		pids[i+1] = create_child(&child_wait_lock, &locks[i]);
+ 		ASSERT_NE(pids[i+1], -1);
+ 	}
+ 
+@@ -534,14 +500,10 @@ TEST(test_robust_list_multiple_elements)
+ 
+ static int child_circular_list(void *arg)
+ {
+-	struct child_args *cargs = arg;
+-	struct __test_metadata *_metadata = cargs->_metadata;
+ 	static struct lock_struct a, b, c;
+ 	struct robust_list_head head;
+ 	int ret;
+ 
+-	free(cargs);
+-
+ 	ret = set_list(&head);
+ 	ASSERT_EQ(ret, 0)
+ 		TH_LOG("set_list error");
+@@ -568,7 +530,7 @@ TEST(test_circular_list)
+ 	int wstatus;
+ 	pid_t pid;
+ 
+-	pid = create_child(_metadata, child_circular_list, NULL);
++	pid = create_child(child_circular_list, NULL);
+ 	ASSERT_NE(pid, -1);
+ 
+ 	wait(&wstatus);
+diff --git a/tools/testing/selftests/futex/include/futex_thread.h b/tools/testing/selftests/futex/include/futex_thread.h
+index a908829602646..ef2de9988519a 100644
+--- a/tools/testing/selftests/futex/include/futex_thread.h
++++ b/tools/testing/selftests/futex/include/futex_thread.h
+@@ -24,7 +24,7 @@ struct futex_thread {
+ 	int			retval;
+ };
+ 
+-static inline int __wait_for_thread(FILE *fp, struct __test_metadata *_metadata)
++static inline int __wait_for_thread(FILE *fp)
+ {
+ 	unsigned int sleep_time_us = WAIT_FOR_THREAD_USECS / WAIT_THREAD_RETRIES;
+ 	char buf[80] = "";
+@@ -55,9 +55,8 @@ static void *__futex_thread_fn(void *arg)
+ /**
+  * futex_wait_for_thread - Wait for the child thread to sleep in the futex context
+  * @t:          Thread handle.
+- * @_metadata:	Test metadata for TH_LOG() context
+  */
+-static inline int futex_wait_for_thread(struct futex_thread *t, struct __test_metadata *_metadata)
++static inline int futex_wait_for_thread(struct futex_thread *t)
+ {
+ 	char fname[80];
+ 	FILE *fp;
+@@ -74,7 +73,7 @@ static inline int futex_wait_for_thread(struct futex_thread *t, struct __test_me
+ 		return 0;
+ 	}
+ 
+-	res = __wait_for_thread(fp, _metadata);
++	res = __wait_for_thread(fp);
+ 	fclose(fp);
+ 	return res;
+ }
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
