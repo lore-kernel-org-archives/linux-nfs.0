@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853696;
-	b=pKmBRANISBp100qqjGUS6ucH/nsaPdghEsX0XtkBBkO/5i6fF6S5K9GoA07U+Ia0hrVc
-	 2Sq/dNiIV6HC7QdOGgzmqCdNKnJt7tFVNnZaz7aXrblZl/4O353EG+YnxkgjXYRjW4lyi
-	 6YKlf+Tl0bz+cFO+QinqqSboJ7+6vLj4jXZZUsnDJWP88Qgu8AThLV319kGqn91c55z5Y
-	 dHunPoJR7vK0GyREkbOjGJVDsIST11l+Jw6QSgXYBcDGB3/fB2KLFPXVUNBUbFF4AZe6J
-	 gmLL2R6CNfAMEK1H/J4Ed9XiZIqXSiAAENYITTe45H5xnEhDv++E77cranlRHq4QbTQ==
+	t=1796853969;
+	b=nfYPTOh1PzlGHsW9g1aEPA421/RtQ3BZX8zIS4tZ3J9Pjg4SoOGVLiq8WWpCnVn3S5c3
+	 PqfoXm2O9iRAvxy/JktuUB3JFHHz6yIrev6HuJghgPWHFDS9ROuqTbxWivKJna3uihTLI
+	 O9rLafIk3bH/ZyoSLyHUQ4ZSpa7VCb8ouxSIfLoPvzrXUyQS1AH/kfGZFOEYdq97DRic1
+	 bqla/EB9VSZCvUbis9/Jto4WAWjNW1CAtGuwLntrT0PTaLKY1laUQlhEgQ7i0hWuMJ794
+	 ZFVutCjlMsLGwR3MrbZzJBZA5cZ/RtLgYdjv+5g1qbiZpzikBPkyxn+igWfvsDBlUfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853696;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=iLiNZQb/rt3lyINUVF2TK3BCb+9rjnvP7HjXWo9Nf7w=;
-	b=BCY4vrQKf2b5BWfTGtw9A7RHeNt2l97aU5AWSzOeYX5Y0Wl+G1kQBARaH1nvS8EyInrj
-	 lq5FdAtYLFyeSfXgdHGWs7CtDazSL/rwohf3F3aj1O7rfeQ1LNJkdptmJMR2TSrwr0Q5j
-	 G4wJY1XFhBvYZMZVxruGKqq9HGwjXUM1Zi8QyFuDQCcxv7sbkKuGxaDF3EFspJrn7u7F9
-	 c5qdI/Fem6+4iwTZUkoEFhqLgd0Qf1q/KBDYiIVLjY7wegklK7vhkynNLPOGVGMXqxehR
-	 44hqieia5ejUq5+GgdDbiCzdUrHDHVc8JUpb38z1LGM4NsFTBKMQosgZCyadRUdVxDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853969;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m6gM/RazIdLf5PrxFqx16hfpaJXwAVm+hza52bKcH0M=;
+	b=KxYpgWOsUg0mfd9EirmkQI+Kr7lWuXjIgxpp6YlFCm+Q0gkXdw+zuY1D7dhIFJUrReM3
+	 ZJg7UvZwI0G59c7f4J0BahYBLnmCXhIBBi42BTBlvmaTalFjbDlE3mwo9ByaP9JUs2L5L
+	 7vr405MVfl5H21iyXV+yeqh7/ioIQKdbn7NwlRaULg1ec5HUzS4HWHG0vUS/Ate3ZAkLq
+	 hpProRyCPeGPVuUlugJhcsUKrhAR0JPrZDdmd235JrJjRymlizwUNc10UDOiKzFShsaUM
+	 ZYrGalY2jxbI60RZDg6jxx2F9stuGRdo6GJzikR+nh+GAWR3T3L2T0h1GZBjJToXYQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9fB5dQ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhWQCCSY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662A7606A330;
-	Wed,  9 Dec 2026 22:01:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32875606A31A;
+	Wed,  9 Dec 2026 22:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9fB5dQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786C51F00936;
-	Wed,  9 Dec 2026 22:01:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhWQCCSY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C19D1F0092B;
+	Wed,  9 Dec 2026 22:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853695;
-	bh=iLiNZQb/rt3lyINUVF2TK3BCb+9rjnvP7HjXWo9Nf7w=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=S9fB5dQ5gehkV+XExoa9KA1BVxfZYoY8QaR6vhdbCcy6PjwZIVniaD9VjvJmH1c8p
-	 ySaEKfT/Up73m5zcHe1r5jQ0zF10ltFLTk3OOuLCDz+RiowBYiDnZykmHCNwx5jWM5
-	 OK+/XsGS0/OBwYAWl3JsQxJmKDO4Ao4cErzqGchdJjZTv5V1LW/WuKq6h0PWN4I9S0
-	 bRJqcH0lMsDkid0gUDHTkxpF5RI7NNYsY/GtNCZAtOAP6P8RChv+uaAYarHaE9bXMQ
-	 9A7M89kmGvjArK5CHgXCOiK4tAqj9o0nSu/1NV9S7JL03MlB13TNK1dxRZioglSOJS
-	 LpZQyFkWgLd4w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 4BFB9380A96C;
-	Wed,  9 Dec 2026 22:01:35 +0000 (UTC)
-Subject: Re: [GIT PULL] One last NFSD fix for v7.4-rc
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261209215103.707765-1-cel@kernel.org>
-References: <20261209215103.707765-1-cel@kernel.org>
-X-PR-Tracked-List-Id: <linux-nfs.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261209215103.707765-1-cel@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux.git tags/nfsd-7.4-3
-X-PR-Tracked-Commit-Id: 2d775f3bede520b963e0321c89f8d2a63465d42d
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: e844957d87c06463e4a63eae5a2544b9fec88b31
-Message-Id: <179685369393.2650997.13527850471612544199.pr-tracker-bot@kernel.org>
-Date: Wed, 09 Dec 2026 22:01:33 +0000
-To: Chuck Lever <cel@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
+	s=k20260515; t=1796853969;
+	bh=m6gM/RazIdLf5PrxFqx16hfpaJXwAVm+hza52bKcH0M=;
+	h=From:To:Cc:Subject:Date;
+	b=XhWQCCSYoT/L8N5uyxcVL0j9FZVmtx/I+VN/r7yEE7RIpI6u5cpevCGsdtccZcVcy
+	 Xm6ZHcygrYEqBKpKDtPk4ta+iUlCYWydd1YRhWfFCziinTRVjy32HHpndHxdld0HsX
+	 zhBXMl0CdDQSoU5k1AhqItcFUtCZ4OVvoMmDiwmkzdEuqF+CW/YZHLSEBO/nvcEnbA
+	 i56axQbcfciWdXMbzTPy5YB+OuhKBOSjmutJhD1UMpa0xd3lF0Hm4tKLQMOlXEB0cD
+	 HCkloSPRHwJVRpv0qEFG2OP1253hGbVS/WiO4m/dpe3aj+qFTxpDgSgYer+d9NRjnp
+	 m8t/B7mG+D6gg==
+From: Chuck Lever <cel@kernel.org>
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-nfs@vger.kernel.org>,
+	<linux-rdma@vger.kernel.org>
+Subject: [PATCH] svcrdma: Sync Receive buffers for the device before posting
+Date: Wed,  9 Dec 2026 17:06:07 -0500
+Message-ID: <20261209220607.708220-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -67,16 +59,46 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Wed,  9 Dec 2026 16:51:03 -0500:
+Since commit 3316f0631139 ("svcrdma: Persistently allocate and
+DMA-map Receive buffers"), each Receive buffer stays DMA-mapped for
+the life of the connection. svc_rdma_recvfrom() syncs the buffer for
+the CPU before decoding it, but svc_rdma_refresh_recvs() posts it
+again without syncing it back for the device. The buffer can be
+dirty at that point: svcauth_gss_unwrap_priv() decrypts a krb5p Call
+in place in rq_arg.head[0], which is the Receive buffer when the
+Call arrives inline. On a platform without cache-coherent DMA, cache
+lines left dirty by the unwrap can be written back over a later
+message that the device has placed in the same buffer.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux.git tags/nfsd-7.4-3
+Sync each Receive buffer for the device before posting it.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/e844957d87c06463e4a63eae5a2544b9fec88b31
+Fixes: 3316f0631139 ("svcrdma: Persistently allocate and DMA-map Receive buffers")
+Signed-off-by: Chuck Lever <cel@kernel.org>
+---
+ net/sunrpc/xprtrdma/svc_rdma_recvfrom.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Thank you!
-
+diff --git a/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c b/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
+index 0cdc994e037c..38c2f2115484 100644
+--- a/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
++++ b/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
+@@ -294,6 +294,13 @@ static bool svc_rdma_refresh_recvs(struct svcxprt_rdma *rdma,
+ 		if (!ctxt)
+ 			break;
+ 
++		/* Upper layers can write a Receive buffer in place, as krb5p
++		 * unwrap does.
++		 */
++		ib_dma_sync_single_for_device(rdma->sc_cm_id->device,
++					      ctxt->rc_recv_sge.addr,
++					      ctxt->rc_recv_sge.length,
++					      DMA_FROM_DEVICE);
+ 		trace_svcrdma_post_recv(&ctxt->rc_cid);
+ 		ctxt->rc_recv_wr.next = recv_chain;
+ 		recv_chain = &ctxt->rc_recv_wr;
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.56.0
+
