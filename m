@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829667;
-	b=wOlXrw87Oa/nm1+PZz3a17VFkKzrDn0NqUy0nWT1dec7iMS75CKur1010y2FP87l1uBi
-	 xQKqXP2Xewi9ig2kPf2BpXv1V8mVG4ni+Yl76zPYPCe/MkY2Lc18lYxWhNmkJ3Zi9Iiok
-	 kY4SwA+2qlyQIxcgDHp3dyscQ5cFwqGdeS6T04JEhvwWY4Wmn3xCPEvKuJHW2FOrjLF5T
-	 XVMt/16UNB7pjnrKBvnpZ87Ey2dmDAcBlow5JUtW6gU89tvlbQ3jMPIRHz3u/JxW2VefI
-	 uv1mWX/f5D7aSQUeb+LhUlInecMCHAIdYLaZ9zfsbaXkh/I4Mrs9aTaashKS3CisxEg==
+	t=1796829668;
+	b=r2elaO6XrKMW7Nxk7/XO9QouDLQBgtcbqBYR9O3OwUkgMDrmf/rwwrlj1Jgyp+b7MhZL
+	 Q6xSxlI/E2ngrsrJRvIzda5liIaGlnNIiYkaoLrozcpoXrfiUGJctpWul31gzfib9oYPP
+	 xDKqTcIszbRt/BKZIPGvmv0enCpVJJlp42jewgSOreGAUC5CyxEY/avzwoArvCDtOc1uk
+	 SWYEfrQPx7GOtVvXAZaJdn6bA6GFLhCRCZhU5nxPpfj8JXLs+WjhlB1Erw4r7H9XFbTd1
+	 S222xgbhDEZbqBPaDcQwTJlQNYDkpTf9rnn8XSr3q8OP1e4UNYgOFnnbil7CovHQZ+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829667;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=yfZtyB+FXkOuv33Gq9pigEBok+sdT2o+eybUWi4Vi7k=;
-	b=olXdJuzPOpIGER57l5F8bXGkMOS4CkP/tmqhm51UWhL1vAY0dlfvzCV7Td7YxGr4ydul
-	 +iniBLHQpax2i38FeW2VYb5fKcdEKNjzOzNmcxZpGotlRUyeKfqtqBw20R1vPwSGWJWKL
-	 sbPvVmGVx2ivFy23ookstg7ZogYAz31S8jXS0X3gLMKQnEueAdR9KDzkymanQlpOYD3+k
-	 P2vt/CFXU1v+VOJs8Wrx1iCyRO8//Rwvw+dBH8TBDZ5mQtLMAnoqGCS0mbxbRRBUqZeRi
-	 2OQUCPXd5bMysFWNb/UFlXiucgbEsWCFuS0ICKSeuX+lRf8g/Tu2zWneFvrVmihjxyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829668;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HnuzJHJIOwN8wxawEh0tTM++EikqSr4CLNb98CnHecY=;
+	b=s9UVClQeSre4Uj6tcC2kGHylw8CgN0zQkB3LFfO8wFvbZeD4Z2+NZhfzhGotzxMpb5yJ
+	 Ffy1ywX7DZxV/jlYY9M4E+fFo8of+7sUNp2ezw6m/8PBOmg7TY5oga2Ylhuxqhwd9ad5D
+	 9ch2GCV2CDhilLX3QdAXnZgVM6+MEGUbWKE7KnZjsOYC899evXWwoXwMnWXFyJw8yoo39
+	 GqnuxQvZhJywlTYwOfXQVsBaH7ChIrCzJoI68fNlCZzD1vzeuC351DJZeq9Iu5SNyW/Lk
+	 dTzVatGN9ZVfRehaNzy9FiwWxSDq8LpATikXb6oWZojIdTUxzIP6QG/oepIHc3SpmVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7Vd4QPK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fol+2LwC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE14606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC250606A680
 	for <linux-nfs@vger.kernel.org>; Wed,  9 Dec 2026 15:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7Vd4QPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6666E1F00A04;
-	Wed,  9 Dec 2026 15:21:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fol+2LwC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357791F00A15;
+	Wed,  9 Dec 2026 15:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796829667;
-	bh=yfZtyB+FXkOuv33Gq9pigEBok+sdT2o+eybUWi4Vi7k=;
-	h=From:Subject:Date:To:Cc;
-	b=B7Vd4QPKT8e0uRCRFYjgXvIa6xWZ7RmyMecmYOrfLhrSAk46srUgQhWeOBcGECvH6
-	 mqyf8KL4adjsPyf3YPAa76B0pObhJBn120PyyZlKlM4dnja4hG25nT1arZVvr/sb/i
-	 WGimLVrhUh06S96dguvz91KWs5aFjzmg1jFhX7DvUhkEAeoHBDjtHOz8HAf+G6BJPG
-	 cGOGea7K5Y5eILSXmue4/57o999jAdUODF+KMgSI8u8Yr2aiqrLEmERl1DsV5LQtcX
-	 iIACt9lUuUiLvRBqqkbmc4VBC/jRaEI+gNLNHYI5Oqg+VIxArIRSgKpISYaPX00whY
-	 w1kN1IuK+wB9w==
+	bh=HnuzJHJIOwN8wxawEh0tTM++EikqSr4CLNb98CnHecY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=fol+2LwCOIliiTfHaz1e9H4YxJ99f85LjJMQi70D7TeQseQU4jYsjwF7PuOzP3o6e
+	 9FhQdzWadNKrwN3XoKqE5UheMuqgcWf3xkFKUPHv2r/fBAxG/Ivztq7Sbk6AnHVeaK
+	 ++N7c3VPRWRrz0WwvozZcifZzGalF6V3Aaj5Crehtu1e8BLmFTcxpC5Z/lNUAS30bR
+	 vX3SgEGW80+g7sQ+TFJdea+DVcul3iqauB29TdtrILv4hQAPxJ62tnB6sS7ybenqcr
+	 2qYJJqzJr5mo1KjqSeDihBVng5oa1LPQH61CJWPz+D92YwocUvAEyo6TZknVZ4GorJ
+	 3VxDhUb2Xk5Nw==
 From: Chuck Lever <cel@kernel.org>
-Subject: [PATCH v4 0/3] SUNRPC: Reduce send-side lock contention for NFSD
- TCP sockets
-Date: Wed, 09 Dec 2026 10:20:56 -0500
-Message-Id: <20261209-svctcp-next-v4-0-0b62c56c01ef@kernel.org>
+Date: Wed, 09 Dec 2026 10:20:57 -0500
+Subject: [PATCH v4 1/3] SUNRPC: Send backchannel Calls through the server's
+ TCP send path
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -56,117 +55,431 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPwW6DMBBEfyXyuaa7SzAmp/5HlAOYBdxGJrJdK
- 1XEv9emUtUcettZzZvZfYjA3nIQp8NDeE422NVlcXw5CLP0bmZpx6wFASlEamVIJpqbdHyPciJ
- QSjMAjSgycfM82fuedr786PA5vLOJJaI4hj6wHHzvzFJWhq+vbgqjjByidXOxLDbE1X/tFyUsU
- Xs5EDTYNC11ldJHlCgz/PbB3vG1Wv0sSmGiP34EVHlqKqobVevuH6T+RZDg+b9US5Bdq2nQHYI
- m8wRv2/YNdcg4KT8BAAA=
-X-Change-ID: 20261127-svctcp-next-f20668e002d1
+Message-Id: <20261209-svctcp-next-v4-1-0b62c56c01ef@kernel.org>
+References: <20261209-svctcp-next-v4-0-0b62c56c01ef@kernel.org>
+In-Reply-To: <20261209-svctcp-next-v4-0-0b62c56c01ef@kernel.org>
 To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
  NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
  Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3977; i=cel@kernel.org;
- h=from:subject:message-id; bh=2mjM27cRW+ySFoxDpQnGDZ8WDQwDIAhVKV5BpIkOigY=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrGXHb0lHE4Ts8JO4eQO8PiGeywhC/olDBQd0ZT
- qtl1beyAx+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxlx2wAKCRAzarMzb2Z/
- l1MzD/91It5LGhiXSkdAqIAm7oIDIVu/+wmVP1gM7dPwxBmM9v3HXdzb9KdMxltRv1T0b0RqsWa
- 4ISsfWAHRyZkAnSqwUelisMvx4lBUdd5cDyzPPqlHxPv4WSFUSUmq4/i+NnHyXqnUUYxGt8JfLy
- qIxMDqwSQRAMoKNeAokzE+yOn94eyWNAa5zYEhHvqWgaS49ubqARWU5BK92ADPA/PIFGeCdN4m5
- U23Ofwndo1iLMpkdnO4nlMBDHpy/nxwz9/hdB0dkpu6zPbhJryf4hSTGpYwBBoxoVWXRFFtdkiO
- YcaNwaYs4zvRO/pSRO6HxGQugkkoBQLBWw/Io7KklVjCjmIj+zOiwq5GVtQf3hBKPldTe41eMM3
- GibJ/+B3BQ0bDfgrEQzKJ9kJ0hfYrFrw0UXDbifvYWDkIdxPKRrGMjOm9Xx/AbIXM8Iv+VP8Aed
- IgCyo7WP9ukoATG9JmgMkz5Cot3/Xs/OZpLwI43zzbu0pRAUk/ovLUw6AmFim2QNH3OP/Ktn7qa
- 4lW1hIqN2Q7Jn6VuWBqtgWTYmh8pXnjUOzAQFVCHOa4njVemX1Hs1ULrOE5f8XHi/bJrz6zm/BQ
- sheljKkBVK6h4ky0gAHpVOcyxgSJEL47pvx6IHY+R1fYdKtiHN8T2MLs2xNKi5myrJdy9TJZBPM
- BhVrMHNw7do841Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14990; i=cel@kernel.org;
+ h=from:subject:message-id; bh=mZoWqSV6HJD09xdCvYC/fwoLlToo2BS10mqhqyQOvXY=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrGXHhj6kpIZirtD+Hl1f0PfdLNRbc/B+J5kenT
+ 2N5RftcBHeJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxlx4QAKCRAzarMzb2Z/
+ l4+CD/0UBYMfUc8tZ8GaYWhKOyCAiRHO4Kg+X01ltKOvsP9Cs9sE04ZShQ92uNq05O4WXztXJcG
+ V6yETw0xEbtQ0YvHES7sRXV8aL711uTndxM05D57IVfgv1JJkbgkdhjzk+OH/osfqA2UBApKFti
+ 9aLM3AAZ9nsX9WQuEJ7i2OpFeuxBb04171/JGbhzKqJgqGz2ExztkTZff8c0Sm+tsPxvjjTkZ56
+ gTTSWteOHJmbI5Lo3ljL6NNANikJGHmWeMNYZHY8f54wYBWGwt/qoDSnoXqFgRjaqhRgm3w9/S/
+ oUCdZOzGByIKvu/B/TfJBms6OCPcFxS8U3Bc2Q6dfKAR9L3rphVK7hDn0UkaUscfOeV89E0XHU4
+ 2OB9cS8n7ttyNATjxNqvZQ2loXE1g+aA5sROC5ubd4NsOOMd3/G0SXuS7biQh5fHAn2lbUlA/eL
+ 4550nW3H8M+e9I4oQi/so94X3bYwh7lZg/y08mpvi54hzgx2/J+Sc1PFZAKC9fCYryBwf5GF3og
+ nRODwn2KYgdsp2bxcBJnEcTH3djKXHlZj0jyqZp4+QtAKFoSg+FcORQDHUc0ysXog4eqKRhtV7R
+ Tcz53pkRe2SXrcxFQh+Gpj9erSD2hHWqzw208P2SSlwxLEXSb3gHrkQgMtyfMD6qdugkoiGOv3i
+ TtdclsM9NnMWcYw==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-When several NFSD threads send replies on one TCP connection, the
-threads serialize on xpt_mutex. A sender that finds the mutex held spins
-while the owner runs, and profiling high-throughput workloads shows
-about 15% of cycles in that spin-wait path.
+An NFSv4.1 backchannel Call goes out on the same TCP socket as the
+fore channel's replies, but through separate code. svc_tcp_sendto()
+sends a reply and bc_sendto() in xprtsock.c sends a Call, and each
+takes xpt_mutex on its own. A change to how senders on that socket
+are serialized has to be made in both functions.
 
-After this series, senders queue their records on an llist, and one
-thread, the combiner, writes every queued record to the socket.
-XPT_SENDING replaces xpt_mutex on the TCP send path. Each record in
-a batch except the last goes out with MSG_MORE, so a batch of small
-replies leaves in fewer segments.
+Add svc_tcp_send(), which sends an xdr_buf as one RPC record under
+xpt_mutex, and call it from bc_send_request() in place of
+bc_sendto(). svc_tcp_sendto() uses the same code with rq_bvec as
+the bio_vec array. A backchannel Call has no svc_rqst, so
+svc_tcp_send() allocates a bio_vec array for each Call, sized from
+the Call's xdr_buf. svc_tcp_send_bvec() also allocates a page
+fragment for the record marker, where bc_sendto() uses a stack
+buffer. Both allocations can run on an rpciod worker, so both take
+their flags from rpc_task_gfp_mask() and fail instead of retrying in
+reclaim. Fore channel sends from NFSD threads still use GFP_KERNEL.
+When the marker allocation for a backchannel Call fails, nothing has
+reached the socket, so svc_tcp_send_bvec() returns -ENOMEM and leaves
+the connection open for call_transmit_status() to retry. A reply
+that fails the same allocation still closes the transport, because
+svc_send() does not retry the reply.
 
-NFSv4.1 backchannel Calls share the connection with fore channel
-replies. Currently bc_sendto() in xprtsock.c sends the Calls and
-takes xpt_mutex on its own. Moving the Calls onto
-the server's TCP send path comes first (patch 1), so the combiner
-serializes both kinds of record. Because an rpciod worker can then
-be the combiner, each combiner sends one batch and hands off to a
-queued sender (patch 2).
+bc_sendto() calls xdr_alloc_bvec() before sending. Backchannel
+rq_snd_buf carries no pages: rpc_xdr_encode() builds it with
+xdr_buf_init() over the buffer bc_malloc() returns, and no NFSD
+callback encoder adds pages. The xdr_alloc_bvec() call is always a
+no-op for backchannel buffers, so its removal here is safe.
 
-Earlier postings also added a receiver kthread per connection on the
-receive side, and a reviewer objected to the kthread. The receive
-path now uses ->read_sock instead, merged in v7.4-rc1, and this
-series now covers only the send side.
+The fore channel sends with MSG_SPLICE_PAGES, so TCP holds a
+reference to the page behind head[0] until the peer acknowledges
+the bytes. With MSG_SPLICE_PAGES on a backchannel send, a
+disconnect would wake the callback task before that ACK arrives,
+and call_encode() would rewrite rq_buffer while TCP still
+references it. Let the caller choose the socket flags:
+svc_tcp_sendto() keeps MSG_SPLICE_PAGES, and bc_send_request()
+passes none, so TCP copies head[0] into the skb as
+xprt_sock_sendmsg() does.
 
-Tested against a Linux NFS client over TCP, with NFSD built with
-KASAN, lockdep, and DEBUG_ATOMIC_SLEEP. cthon04 passed over NFSv3,
-NFSv4.0, NFSv4.1, and NFSv4.2. A stress test ran 64 threads of
-GETATTR, LOOKUP, READDIR, and large READ over one NFSv4.2
-connection. During that load, writes from an NFSv3 mount drove 601
-CB_RECALLs onto the same connection. Every READ payload verified,
-and NFSD logged no warnings.
+bc_sendto() stamps rq_xtime after taking xpt_mutex. svc_tcp_send()
+takes a pointer to rq_xtime and stamps it at the same point.
 
-Tracing tcp_sendmsg() on the NFSD host showed about three records per
-send batch. Backchannel Calls went out in the same batches as
-replies, with both nfsd threads and rpciod workers acting as the
-combiner. The record marker allocation failure paths were not
-exercised.
+After the change, a short or failed backchannel send closes the
+transport, as a fore channel send does. bc_sendto() returns -EAGAIN
+and leaves the connection open.
 
+Closing the svc_xprt does not disconnect the backchannel rpc_xprt,
+which keeps XPRT_CONNECTED until svc_delete_xprt() calls bc_close().
+A Call retried in that window goes from call_connect() straight back
+to call_transmit() and fails again, with no delay between attempts.
+Clear XPRT_CONNECTED in bc_send_request() when the send fails this
+way, so call_connect() ends the RPC_TASK_NOCONNECT Call with -ENOTCONN.
+
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
-Changes in v4:
-- Disconnect the backchannel rpc_xprt on a closing svc_xprt (sashiko).
-- Skip marker allocation once the batch cannot be sent (sashiko).
-- Correct the retry path named in patch 1's message (sashiko).
-- Link to v3: https://patch.msgid.link/20261207-svctcp-next-v3-0-9782b891082c@kernel.org
+ include/linux/sunrpc/svcsock.h |   3 +
+ net/sunrpc/svcsock.c           | 190 ++++++++++++++++++++++++++++-------------
+ net/sunrpc/xprtsock.c          |  69 +++++----------
+ 3 files changed, 157 insertions(+), 105 deletions(-)
 
-Changes in v3:
-- Drop the receive-side patches, superseded by ->read_sock in v7.4.
-- Drop the TCP buffer sizing patch.
-- Drop the datagram usercopy patch from this series.
-- Drop the XPT flag list patch, merged in v7.1.
-- Convert the backchannel send path first, ahead of flat combining.
-- Replace xpt_mutex on the TCP send path with an XPT_SENDING bit.
-- Wait for the combiner without a timeout or a mutex fallback.
-- Limit each combiner to one batch, then hand off to a waiter.
-- Send backchannel Calls without MSG_SPLICE_PAGES.
-- Restore MSG_MORE, with record markers allocated before any write.
-- Link to v2: https://patch.msgid.link/20260210162025.2356389-1-cel@kernel.org
+diff --git a/include/linux/sunrpc/svcsock.h b/include/linux/sunrpc/svcsock.h
+index 7bb7781d038a..b6800708b157 100644
+--- a/include/linux/sunrpc/svcsock.h
++++ b/include/linux/sunrpc/svcsock.h
+@@ -61,6 +61,9 @@ static inline u32 svc_sock_final_rec(struct svc_sock *svsk)
+  */
+ int		svc_recv(struct svc_rqst *rqstp, long timeo);
+ void		svc_send(struct svc_rqst *rqstp);
++int		svc_tcp_send(struct svc_xprt *xprt, struct xdr_buf *xdr,
++			     rpc_fraghdr marker, unsigned int msg_flags,
++			     ktime_t *xtime);
+ int		svc_addsock(struct svc_serv *serv, struct net *net,
+ 			    const int fd, char *name_return, const size_t len,
+ 			    const struct cred *cred);
+diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+index 4dcfeaedc18f..88a32c766784 100644
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -1319,61 +1319,56 @@ static int svc_tcp_recvfrom(struct svc_rqst *rqstp)
+ #define SVC_TCP_MARKER_BVECS	1
+ 
+ /*
+- * MSG_SPLICE_PAGES is used exclusively to reduce the number of
+- * copy operations in this path. Therefore the caller must ensure
+- * that the pages backing rq_res are unchanging.
++ * The stream record marker is copied into a temporary page fragment
++ * buffer so that it can be included in @bvec. sk_frag_cache has no
++ * lock of its own; the caller serializes access to it.
+  */
+-static int svc_tcp_sendmsg(struct svc_sock *svsk, struct svc_rqst *rqstp,
+-			   rpc_fraghdr marker, unsigned int count)
++static void *svc_tcp_set_marker(struct svc_sock *svsk, struct bio_vec *bvec,
++				rpc_fraghdr marker, gfp_t gfp)
+ {
+-	struct msghdr msg = {
+-		.msg_flags	= MSG_SPLICE_PAGES,
+-	};
+ 	void *buf;
+-	int ret;
+ 
+-	/* The stream record marker is copied into a temporary page
+-	 * fragment buffer so that it can be included in rq_bvec.
+-	 */
+-	buf = page_frag_alloc(&svsk->sk_frag_cache, sizeof(marker),
+-			      GFP_KERNEL);
+-	if (!buf)
+-		return -ENOMEM;
+-	memcpy(buf, &marker, sizeof(marker));
+-	bvec_set_virt(rqstp->rq_bvec, buf, sizeof(marker));
+-
+-	iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, rqstp->rq_bvec,
+-		      SVC_TCP_MARKER_BVECS + count,
+-		      sizeof(marker) + rqstp->rq_res.len);
+-	ret = sock_sendmsg(svsk->sk_sock, &msg);
+-	page_frag_free(buf);
+-	return ret;
++	buf = page_frag_alloc(&svsk->sk_frag_cache, sizeof(marker), gfp);
++	if (buf) {
++		memcpy(buf, &marker, sizeof(marker));
++		bvec_set_virt(bvec, buf, sizeof(marker));
++	}
++	return buf;
+ }
+ 
+-/**
+- * svc_tcp_sendto - Send out a reply on a TCP socket
+- * @rqstp: completed svc_rqst
+- *
+- * xpt_mutex ensures @rqstp's whole message is written to the socket
+- * without interruption.
+- *
+- * Returns the number of bytes sent, or a negative errno.
++/*
++ * @bvec holds the record marker ahead of the @count entries describing
++ * the record. With MSG_SPLICE_PAGES, the caller must ensure that the
++ * pages backing the record are unchanging.
+  */
+-static int svc_tcp_sendto(struct svc_rqst *rqstp)
++static int svc_tcp_sendmsg(struct svc_sock *svsk, struct bio_vec *bvec,
++			   unsigned int count, size_t len,
++			   unsigned int msg_flags)
+ {
+-	struct svc_xprt *xprt = rqstp->rq_xprt;
+-	struct svc_sock	*svsk = container_of(xprt, struct svc_sock, sk_xprt);
+-	struct xdr_buf *xdr = &rqstp->rq_res;
+-	rpc_fraghdr marker = cpu_to_be32(RPC_LAST_STREAM_FRAGMENT |
+-					 (u32)xdr->len);
++	struct msghdr msg = {
++		.msg_flags	= msg_flags,
++	};
++
++	iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, bvec,
++		      SVC_TCP_MARKER_BVECS + count, sizeof(rpc_fraghdr) + len);
++	return sock_sendmsg(svsk->sk_sock, &msg);
++}
++
++/*
++ * @bvec has room for SVC_TCP_MARKER_BVECS + @nr entries. @rqstp is NULL
++ * for a backchannel Call, which skips the reply checks for TLS.
++ */
++static int svc_tcp_send_bvec(struct svc_sock *svsk, struct svc_rqst *rqstp,
++			     struct bio_vec *bvec, unsigned int nr,
++			     struct xdr_buf *xdr, rpc_fraghdr marker,
++			     unsigned int msg_flags, ktime_t *xtime)
++{
++	struct svc_xprt *xprt = &svsk->sk_xprt;
+ 	unsigned long xpt_flags;
+ 	int count, sent;
++	void *buf;
+ 
+-	svc_sock_release_ctxt(xprt, rqstp->rq_xprt_ctxt);
+-	rqstp->rq_xprt_ctxt = NULL;
+-
+-	BUILD_BUG_ON(SVC_TCP_MARKER_BVECS > RPCSVC_BVEC_HEADROOM);
+-	count = svc_rqst_res_to_bvec(rqstp, SVC_TCP_MARKER_BVECS);
++	count = xdr_buf_to_bvec(bvec + SVC_TCP_MARKER_BVECS, nr, xdr);
+ 
+ 	mutex_lock(&xprt->xpt_mutex);
+ 	/* RFC 9289 Section 5.1.1: a plaintext reply does not go out once the
+@@ -1385,20 +1380,36 @@ static int svc_tcp_sendto(struct svc_rqst *rqstp)
+ 	xpt_flags = READ_ONCE(xprt->xpt_flags);
+ 	if (xpt_flags & (BIT(XPT_DEAD) | BIT(XPT_CLOSE)))
+ 		goto out_notconn;
+-	if (!test_bit(RQ_TLS_SESSION, &rqstp->rq_flags) &&
+-	    (xpt_flags & BIT(XPT_TLS_SESSION) ||
+-	     (xpt_flags & BIT(XPT_HANDSHAKE) &&
+-	      !test_bit(RQ_TLS_PROBE, &rqstp->rq_flags))))
+-		goto out_spurious;
+-	/* Clear XPT_TLS_PROBE before sending a reply without STARTTLS. The
+-	 * client can send plaintext Calls as soon as the reply arrives.
+-	 */
+-	if (test_bit(RQ_TLS_PROBE_RECV, &rqstp->rq_flags) &&
+-	    !test_bit(RQ_TLS_PROBE, &rqstp->rq_flags))
+-		clear_bit(XPT_TLS_PROBE, &xprt->xpt_flags);
++	if (rqstp) {
++		if (!test_bit(RQ_TLS_SESSION, &rqstp->rq_flags) &&
++		    (xpt_flags & BIT(XPT_TLS_SESSION) ||
++		     (xpt_flags & BIT(XPT_HANDSHAKE) &&
++		      !test_bit(RQ_TLS_PROBE, &rqstp->rq_flags))))
++			goto out_spurious;
++		/* Clear XPT_TLS_PROBE before sending a reply without
++		 * STARTTLS. The client can send plaintext Calls as soon
++		 * as the reply arrives.
++		 */
++		if (test_bit(RQ_TLS_PROBE_RECV, &rqstp->rq_flags) &&
++		    !test_bit(RQ_TLS_PROBE, &rqstp->rq_flags))
++			clear_bit(XPT_TLS_PROBE, &xprt->xpt_flags);
++	}
++	if (xtime)
++		*xtime = ktime_get();
+ 	sent = count;
+-	if (count >= 0)
+-		sent = svc_tcp_sendmsg(svsk, rqstp, marker, count);
++	if (count >= 0) {
++		buf = svc_tcp_set_marker(svsk, bvec, marker,
++					 rpc_task_gfp_mask());
++		/* svc_send() does not retry a reply that fails with -ENOMEM. */
++		if (!buf && !rqstp)
++			goto out_nomem;
++		sent = -ENOMEM;
++		if (buf) {
++			sent = svc_tcp_sendmsg(svsk, bvec, count, xdr->len,
++					       msg_flags);
++			page_frag_free(buf);
++		}
++	}
+ 	trace_svcsock_tcp_send(xprt, sent);
+ 	if (sent < 0 || sent != (xdr->len + sizeof(marker)))
+ 		goto out_close;
+@@ -1413,6 +1424,10 @@ static int svc_tcp_sendto(struct svc_rqst *rqstp)
+ 	svc_xprt_deferred_close(xprt);
+ 	mutex_unlock(&xprt->xpt_mutex);
+ 	return -ENOTCONN;
++out_nomem:
++	/* Nothing reached the socket, so the record stream is intact. */
++	mutex_unlock(&xprt->xpt_mutex);
++	return -ENOMEM;
+ out_close:
+ 	pr_notice("rpc-srv/tcp: %s: %s %d when sending %zu bytes - shutting down socket\n",
+ 		  xprt->xpt_server->sv_name,
+@@ -1423,6 +1438,67 @@ static int svc_tcp_sendto(struct svc_rqst *rqstp)
+ 	return -EAGAIN;
+ }
+ 
++/**
++ * svc_tcp_send - Send an RPC record on a TCP socket
++ * @xprt: the transport to send on
++ * @xdr: the XDR buffer to send
++ * @marker: RPC record marker
++ * @msg_flags: MSG_* flags for the socket write; with MSG_SPLICE_PAGES,
++ *	TCP references the pages behind @xdr until the peer acknowledges
++ *	them, so they stay unchanged until then
++ * @xtime: where to record the time of the socket write, or NULL
++ *
++ * The record is written whole; records from other senders on @xprt
++ * do not interleave with it.
++ *
++ * Context: Process context. May sleep.
++ * Return: the number of bytes sent, or a negative errno.
++ */
++int svc_tcp_send(struct svc_xprt *xprt, struct xdr_buf *xdr,
++		 rpc_fraghdr marker, unsigned int msg_flags, ktime_t *xtime)
++{
++	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
++	/* head, pages, and tail */
++	unsigned int nr = xdr_buf_pagecount(xdr) + 2;
++
++	/* The backchannel has no svc_rqst, so the bvec array is private
++	 * to each record rather than borrowed from rq_bvec.
++	 */
++	struct bio_vec *bvec __free(kfree) =
++		kmalloc_array(SVC_TCP_MARKER_BVECS + nr, sizeof(*bvec),
++			      rpc_task_gfp_mask());
++
++	if (!bvec)
++		return -ENOMEM;
++	return svc_tcp_send_bvec(svsk, NULL, bvec, nr, xdr, marker,
++				 msg_flags, xtime);
++}
++
++/**
++ * svc_tcp_sendto - Send out a reply on a TCP socket
++ * @rqstp: completed svc_rqst
++ *
++ * Returns the number of bytes sent, or a negative errno.
++ */
++static int svc_tcp_sendto(struct svc_rqst *rqstp)
++{
++	struct svc_xprt *xprt = rqstp->rq_xprt;
++	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
++	struct xdr_buf *xdr = &rqstp->rq_res;
++	rpc_fraghdr marker = cpu_to_be32(RPC_LAST_STREAM_FRAGMENT |
++					 (u32)xdr->len);
++
++	BUILD_BUG_ON(SVC_TCP_MARKER_BVECS > RPCSVC_BVEC_HEADROOM);
++
++	svc_sock_release_ctxt(xprt, rqstp->rq_xprt_ctxt);
++	rqstp->rq_xprt_ctxt = NULL;
++
++	return svc_tcp_send_bvec(svsk, rqstp, rqstp->rq_bvec,
++				 rqstp->rq_maxpages + RPCSVC_BVEC_HEADROOM -
++				 SVC_TCP_MARKER_BVECS,
++				 xdr, marker, MSG_SPLICE_PAGES, NULL);
++}
++
+ static struct svc_xprt *svc_tcp_create(struct svc_serv *serv,
+ 				       struct net *net,
+ 				       struct sockaddr *sa, int salen,
+diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
+index 173e3b0fd7a3..91277d194e9a 100644
+--- a/net/sunrpc/xprtsock.c
++++ b/net/sunrpc/xprtsock.c
+@@ -3005,66 +3005,39 @@ static void bc_free(struct rpc_task *task)
+ 	free_page((unsigned long)buf);
+ }
+ 
+-static int bc_sendto(struct rpc_rqst *req)
+-{
+-	struct xdr_buf *xdr = &req->rq_snd_buf;
+-	struct sock_xprt *transport =
+-			container_of(req->rq_xprt, struct sock_xprt, xprt);
+-	struct msghdr msg = {
+-		.msg_flags	= 0,
+-	};
+-	rpc_fraghdr marker = cpu_to_be32(RPC_LAST_STREAM_FRAGMENT |
+-					 (u32)xdr->len);
+-	unsigned int sent = 0;
+-	int err;
+-
+-	req->rq_xtime = ktime_get();
+-	err = xdr_alloc_bvec(xdr, rpc_task_gfp_mask());
+-	if (err < 0)
+-		return err;
+-	err = xprt_sock_sendmsg(transport->sock, &msg, xdr, 0, marker, &sent);
+-	xdr_free_bvec(xdr);
+-	if (err < 0 || sent != (xdr->len + sizeof(marker)))
+-		return -EAGAIN;
+-	return sent;
+-}
+-
+ /**
+  * bc_send_request - Send a backchannel Call on a TCP socket
+  * @req: rpc_rqst containing Call message to be sent
+  *
+- * xpt_mutex ensures @rqstp's whole message is written to the socket
+- * without interruption.
+- *
+  * Return values:
+  *   %0 if the message was sent successfully
+- *   %ENOTCONN if the message was not sent
++ *   a negative errno if the message was not sent
+  */
+ static int bc_send_request(struct rpc_rqst *req)
+ {
+-	struct svc_xprt	*xprt;
+-	int len;
++	struct xdr_buf *xdr = &req->rq_snd_buf;
++	struct svc_xprt *xprt = req->rq_xprt->bc_xprt;
++	rpc_fraghdr marker = cpu_to_be32(RPC_LAST_STREAM_FRAGMENT |
++					 (u32)xdr->len);
++	int ret;
+ 
+ 	/*
+-	 * Get the server socket associated with this callback xprt
++	 * A retry re-encodes into rq_buffer as soon as the task wakes,
++	 * so TCP copies head[0] here rather than referencing it.
+ 	 */
+-	xprt = req->rq_xprt->bc_xprt;
+-
+-	/*
+-	 * Grab the mutex to serialize data as the connection is shared
+-	 * with the fore channel
+-	 */
+-	mutex_lock(&xprt->xpt_mutex);
+-	if (test_bit(XPT_DEAD, &xprt->xpt_flags))
+-		len = -ENOTCONN;
+-	else
+-		len = bc_sendto(req);
+-	mutex_unlock(&xprt->xpt_mutex);
+-
+-	if (len > 0)
+-		len = 0;
+-
+-	return len;
++	ret = svc_tcp_send(xprt, xdr, marker, 0, &req->rq_xtime);
++	if (ret == -EAGAIN || ret == -ENOTCONN) {
++		/*
++		 * The svc_xprt is closing, but XPRT_CONNECTED stays set until
++		 * svc_delete_xprt() calls bc_close(). Clear the bit here so
++		 * call_connect() fails the Call instead of resending it.
++		 */
++		xprt_disconnect_done(req->rq_xprt);
++		return -ENOTCONN;
++	}
++	if (ret < 0)
++		return ret;
++	return 0;
+ }
+ 
+ static void bc_close(struct rpc_xprt *xprt)
 
-Changes in v2:
-- Drop the affinity scope patch
-- Skip user memory hardening for kernel-to-kernel copies
-- Avoid invoking wake_up when the receive is already running
-- Refactor svc_tcp_receiver_thread() for legibility
-- Do not set MSG_MORE during batched sends
-- Link to v1: https://patch.msgid.link/20260205155729.6841-1-cel@kernel.org
-
----
-Chuck Lever (3):
-      SUNRPC: Send backchannel Calls through the server's TCP send path
-      SUNRPC: Implement flat combining for TCP socket sends
-      SUNRPC: Set MSG_MORE on all but the last record in a send batch
-
- include/linux/sunrpc/svc_xprt.h |   3 +-
- include/linux/sunrpc/svcsock.h  |  10 +-
- include/trace/events/sunrpc.h   |   1 +
- net/sunrpc/svcsock.c            | 395 ++++++++++++++++++++++++++++++++--------
- net/sunrpc/xprtsock.c           |  69 +++----
- 5 files changed, 352 insertions(+), 126 deletions(-)
----
-base-commit: 02b8b9287718caa4586b0919d8b95ad86e17fb21
-change-id: 20261127-svctcp-next-f20668e002d1
-
-Best regards,
---  
-Chuck Lever <cel@kernel.org>
+-- 
+2.56.0
 
