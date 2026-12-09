@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834581;
-	b=iPuFEZ0e1uuXUh78Z/L09XCk/9hxdHVKd/Jaxakex8/0VrXT9NJqAsimbqjCz50wmiGR
-	 SpSdOghDJEC6VvOhBmqDhpBZTd0EW4R9RXCKCo9htg1aJ13gr/s4P9BPIl59oYVmCltsC
-	 +8QJSKTz3U78qEQhg9kdBS4GFqU/Wr2RyVswX9AbMd20gBApG6gKF9oH7rp7JAooeiGFc
-	 6OBViZpM5BTi5ai6q7i4Vju5m9rOvOwmTv/qF2ApgCDxUaEsfUI1S2PdhWCwtQv6rHmf4
-	 FwYZCmd5Q/nISGeJyqOoUdYoHRuJY1kSikuaXC8Q+6Y2CGOfX/2IQmR/IAnpG3YwAKw==
+	t=1796834583;
+	b=E7odzTJqzWksT/iTQJjMihZQrelpYpU/W/aZGXuUeibYyaPMEWGeSN/x89gB0vzra7KD
+	 j5K1JSWEUYeeKwSoslBWl5xi4RUWbmCVGIggHS1K0iEy6XPfOxZ4G5SMRB6RZw7Td9GxF
+	 WmTcPtVjlz3QOIlu6vinysRZJvHz9Pg5u0ZhGCTOSzg4JOT+JncDl4bhVMYtGBpc4yAhY
+	 8Jz6kBLXJ6i8k6ZrCR9FW4PqlN5TkDN6hqX+NQFt7Vz869Sf0BalztLMnGlu8ysQcmoUM
+	 fFTfZ6lR/CRx2J3u/cO1AyDe+LJmRlDCGMdGCST99ao0VHzyKnaBBkF8v2JAaPbPVbg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834583;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C0xmlbv3GDDgTTQ0py4C3EHX0uwMXRVZl8GK4WkffMg=;
-	b=15mM/TYKGIeH3L1IUf14TMcttoEDoVMC9GcIpPLYJI7QRQDbWdO1lwXa/nm4XARjtQOk
-	 2z560Cni6H8GaSt+y3EjZxSZaradxniuGMGdtcR6TULq38xV3TlvpT4F3NDypKNrNHWts
-	 3VQdmT2OuTnvwfUq8fyzDM7795Kxdyb4eAjld260D6qY/WN0AjxHLZLEJStoyFi/47veg
-	 oa9QhmD7ZWvlmuB0UByJKnc+yBnkSQ1TNT+J0FtkCwAJN3xqDwWZ0pF5FP94+YXV18K4c
-	 hZCxQvXektaW3gBt+EJMWcUB5gDQ985oR2flo4y/U0zAeteRm+eJRvn808chRGSRcqw==
+	bh=FBHBDxcAZv3tvVyUVCQVuzc9OnD1d/omTSvz+wMsP34=;
+	b=fpD4lCFmBvLsWzKMbZ2BWVOYbAPuEjNTtGJ0CEx2pLRA8+a7arT2m4GTBN3B+0pR7ydS
+	 nhi+tsfzmL4WkEHZvqU3OhxVSrRcGn0nOT2cHw8jj0LSDsc2oWx+bGMAvsemWPeuv/zUU
+	 ZMfS0cV41Ic9OzDiiu6wx6bO4gX6ANA3jeykQsmN3yVjemAaq/x3ixhSkKR9AMJJQXO/8
+	 i79FdNGxuTE0oYpnLZgLJh6iNQe+8aZrPUVxUKOGJnu/+Yl4VTfDMyvxtQWYYdrpw6j2+
+	 HqFq+UyCAq67y9b3xno4xIVjlN/J4zX0voNKdGR57edb9LPaIm3wYDaTF+lspY886Xg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dE4DGd6b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcRhfrK8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF8F606A32F;
-	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A01360A2605;
+	Wed,  9 Dec 2026 16:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dE4DGd6b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcRhfrK8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834580;
-	b=VZoGDDB80BZ7Eumsed9DUVpZ/KXAzg6HY24AWzR5KfIoFCBB2vrFR1r9ttzPFkiFj0x3
-	 lgf8ETVRyBmOUESdEfqIMy8Q3dW3Tdm01MtJP6xTyt96ODZl6wkwj81SybNPQtV3RooJw
-	 EL4+S4nPGdkN3/c35pCePgq9Oo+kEBaPLydO/wzHBG8sdDyF45khLBwzLyqpa1N10WO1K
-	 yXJTzuX3c/v7d7MWsQ/5cCWqnTJMCXhbqc65uFMtnI32uxC5zZwdFpZPlhkXPcmtPd78r
-	 eWQFfBbxemFbQK19BkX7+CGtJxfbNoB2QUIyOr6f5gslhz6eoulAkjRyk64w9fGIBeg==
+	t=1796834583;
+	b=GUPNoXkkpBovGhbs7RmRGFxJi/T+v2WCQ2lF1HgPqnkid8VlNJTbFuK2hE0sJNgPPDRz
+	 B+AsAIkI2JsxfjBHTIlxu9Sfy6stQbMjtSv/db9s3gFYflKff2n9WZV4inqH04cRTSlop
+	 ntcCWYXnPSCjEIoMmuiLpcspjzAf2iuVTdp7zxNGf15Q0iH+tcF9fVKOQCTT/DoknYvcj
+	 625O1JsXjAaXS69D75pBOpHrEHkIA3o3PTlswPeGGQMfIdHZmDyPpHAjIKXdD2RzbVaJE
+	 kd50nimPZBghBsWoT6PRAZ/brYX/tuXSkvk5XU6F7pqKLRJaxtJrKFREK2yI7e3fUWA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834580;
+	c=relaxed/relaxed; t=1796834583;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C0xmlbv3GDDgTTQ0py4C3EHX0uwMXRVZl8GK4WkffMg=;
-	b=fEpvlLbio0vVsz5qKEGODOCq1tu5SviIcqlESiW9eXqHR0vcLouw/4qg4lkG7zMdVXJJ
-	 TLTUVI+i41Mq5qFbBF8JOSXMZftMrwPZ2INXxGpRj0B1/AJmbF9ygrpqtSVHY7fybqW6G
-	 9ZyqdxSsgvruJN3N7oHQzPiep74VYihNXuAN5gAtxBnYrT7JFrhgJKhuLBp1jYb+FFOYQ
-	 CGDrFYaoi51qScR2xGBM9VTY3th7ljlBrdH9u0d/aJH9fUtttuN0pr2esrsnhOBsOi/Gn
-	 oz2liw+qdYiWQx8y5BQwYUaJZcQ39VZw1Og8hpeHg5chRc8AAJQDA034JfuLpIHw2rw==
+	bh=FBHBDxcAZv3tvVyUVCQVuzc9OnD1d/omTSvz+wMsP34=;
+	b=BrHNonj2WeQlenhLOaq1RgJoOFCqo1TdnoRKSmCqV9v2rs573eKiTXUaz8JcrlqYz8Kr
+	 4IVfZACWgb3zV9+BdLNaaG9d5IsaSAnhPmVBcykFE5Ez4QuXTLHg2OerMQtIjWpe9W9Ee
+	 RfFq4rdonEnRHUGzhR6VhYf3zDZJ1E7q3QhtVHMAVixSwr5nku3RlqhNnaJNg19EYxcjV
+	 U+T42/XReRgR7u3qVlODMYT6JNfda4jC3W0XXHAcYJH4OV2eTO99DnwC+a0FKhLzzrGyj
+	 Y6UxxZ4y3XsuEP+AztKoS5Ncm1NVqEg7/35dEAszbZTq5MJM4G8inamZfKfVOC3m+oA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E063B1F00A04;
-	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 58CA21F00A07;
+	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834580;
-	bh=C0xmlbv3GDDgTTQ0py4C3EHX0uwMXRVZl8GK4WkffMg=;
+	s=k20260515; t=1796834583;
+	bh=FBHBDxcAZv3tvVyUVCQVuzc9OnD1d/omTSvz+wMsP34=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dE4DGd6bmi8nocd5+DZfAdvq+AvFAwhBrZ5lHXFqhOKqLtZP7eIHeCnXNWQv4r6yw
-	 PTM+wxRehwOuArlWEmcWVfjyGyqwWM9ulsyKwBccwfUDeKgjKK+Nd/BjQfr193L0VZ
-	 JAuBHOV8QmGjZm/Lu2F6s3KJtTfvRGq6QfbSDWA0qQTYkezD+7bhN7EDfTrhzaFlQ7
-	 W0DVG1HELT+jamTrLruApZZGN6rSgtKOVUfslvRSIOONOmmN/JnMID/Rg3p4q5XJ2L
-	 qEMvV7CDuxM6NRBgQifPVqxZT3tx9a7zGMg6jFqB9oBawJ1OX7xlI7RmaXtO7mgVOn
-	 sQhdAcp/ba+hA==
+	b=UcRhfrK841i9+/uHpQqlyCPc6EFAwPlR0+jGp6oBCWkByjFYHx96Dftqyl/mWxs3p
+	 kcv26ddMJk2sLSuISblah9aXmn6FWWEMLtPKtgA6uqgupX8/mPY6YkmtlIlDyOwCem
+	 btZLxXHcK/0Gt+U9nqKXbPLMAmqN6r3WkKYMBx1FEuN1UOzGOpeAqpQYBXeFatp12d
+	 Hxv5aBIrWisy21GDgECo53uqVYtpyrkAun5BSkkBdeLVWhV20b5LfVNAJhspL3Uf3H
+	 L5RIQy+YQgZMag1cxDKmQpF+DbrLCJAX1/G890Iv8fupaK0c2U4pK2p7lmF0JA6IIk
+	 ym+Ct2PYVmD4w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02F8951A61;
+	by lkml.kernel.org (Postfix) with ESMTP id C22B551A71;
 	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:38:42 -0800
-Subject: [PATCH v2 2/9] selftests: binderfs: Drop test metadata plumbing
+Date: Wed, 09 Dec 2026 08:38:46 -0800
+Subject: [PATCH v2 6/9] selftests: KVM: Run harness teardown on assertion
+ failure
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-2-fa01689bdf1a@google.com>
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-6-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -108,11 +109,11 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=4155;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=1646;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=cjstklsOQ3rvE5AiWpqZWbO0lEAbs7a++SLhbs8WHnI=;
- b=npMj4r8CjDPgb3oeetQioyRRUSiRG855LkSnFswwiE+1i2+gbpKRTuqAM7/gVI1H3Xba4+/9d
- AbySd3FUbSZCfxnOtUqXybKjtaDNmfAtbcVLO+z5brE/qD4ymf/YTkm
+ bh=Q9iYXOj6N7lcGAXi3yhbRxe4i2M8ckqmrMlSiUukyD0=;
+ b=SmMvkfoKYkqlzR8mEVNeeVA7aDcuoLCJ06QF8QRe2NPtpCNSPA4xSt2hHXvpV8FwuEy4tvgpu
+ 2iD4iCvgMGjA1WvvJOhI13DDZ6Hr5N8MH79kHT3ixSJzFSB98rbc798
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -123,136 +124,48 @@ Content-Transfer-Encoding: 7bit
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-Now that the selftest harness tracks the active test metadata globally,
-helper functions and worker threads no longer need the test metadata
-pointer passed through function arguments or stashed in a separate
-global variable.
+KVM selftests that use the kselftest harness currently skip fixture
+teardown when a KVM assertion fails because the assertion handler exits
+directly via exit(). As an example, an assertion failure in
+guest_memfd_conversions_test.c skips fixture teardown and does not free
+the VM through its teardown path.
 
-Remove the now-unused thread metadata workaround (which otherwise
-triggers an unused variable warning under -Wall) and drop the
-unnecessary metadata parameters from the test helpers.
+Use the harness exit helper so that tests linked with the kselftest
+harness run their active fixture teardown before exiting, while
+standalone KVM selftests continue to exit directly.
 
-No functional change intended.
+Verified with a minimal harness test linked against KVM's assert object:
+
+  FIXTURE(kvm_teardown) {};
+  FIXTURE_SETUP(kvm_teardown) {}
+  FIXTURE_TEARDOWN(kvm_teardown) { printf("FIXTURE_TEARDOWN ran\n"); }
+  TEST_F(kvm_teardown, assert_fail) { TEST_ASSERT(false, "forced"); }
+  TEST_HARNESS_MAIN
+
+With this change, "FIXTURE_TEARDOWN ran" is printed right after the
+assertion failure output before the harness reports the test failure.
 
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
- .../selftests/filesystems/binderfs/binderfs_test.c | 27 ++++++++++------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ tools/testing/selftests/kvm/lib/assert.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-index cd82c89f558fd..93619cb2dff3d 100644
---- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-+++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-@@ -36,7 +36,7 @@
- 		fd = -EBADF;        \
+diff --git a/tools/testing/selftests/kvm/lib/assert.c b/tools/testing/selftests/kvm/lib/assert.c
+index 3e353ac39eeb7..79b6dfb103be6 100644
+--- a/tools/testing/selftests/kvm/lib/assert.c
++++ b/tools/testing/selftests/kvm/lib/assert.c
+@@ -89,9 +89,9 @@ test_assert(bool exp, const char *exp_str,
+ 
+ 		if (errno == EACCES) {
+ 			print_skip("Access denied - Exiting");
+-			exit(KSFT_SKIP);
++			test_harness_exit(KSFT_SKIP);
+ 		}
+-		exit(254);
++		test_harness_exit(254);
  	}
  
--static void change_mountns(struct __test_metadata *_metadata)
-+static void change_mountns(void)
- {
- 	int ret;
- 
-@@ -53,7 +53,7 @@ static void change_mountns(struct __test_metadata *_metadata)
- 	}
- }
- 
--static int __do_binderfs_test(struct __test_metadata *_metadata)
-+static int __do_binderfs_test(void)
- {
- 	int fd, ret, saved_errno, result = 1;
- 	size_t len;
-@@ -68,7 +68,7 @@ static int __do_binderfs_test(struct __test_metadata *_metadata)
- 		"transaction_report",
- 	};
- 
--	change_mountns(_metadata);
-+	change_mountns();
- 
- 	EXPECT_NE(mkdtemp(binderfs_mntpt), NULL) {
- 		TH_LOG("%s - Failed to create binderfs mountpoint",
-@@ -292,7 +292,7 @@ static int write_id_mapping(enum idmap_type type, pid_t pid, const char *buf,
- 	return 0;
- }
- 
--static void change_userns(struct __test_metadata *_metadata, int syncfds[2])
-+static void change_userns(int syncfds[2])
- {
- 	int ret;
- 	char buf;
-@@ -322,7 +322,7 @@ static void change_userns(struct __test_metadata *_metadata, int syncfds[2])
- 	}
- }
- 
--static void change_idmaps(struct __test_metadata *_metadata, int syncfds[2], pid_t pid)
-+static void change_idmaps(int syncfds[2], pid_t pid)
- {
- 	int ret;
- 	char buf;
-@@ -355,10 +355,8 @@ static void change_idmaps(struct __test_metadata *_metadata, int syncfds[2], pid
- 	close_prot_errno_disarm(syncfds[1]);
- }
- 
--struct __test_metadata *_thread_metadata;
- static void *binder_version_thread(void *data)
- {
--	struct __test_metadata *_metadata = _thread_metadata;
- 	int fd = PTR_TO_INT(data);
- 	struct binder_version version = { 0 };
- 	int ret;
-@@ -404,8 +402,8 @@ TEST(binderfs_stress)
- 		int i, j, k, nthreads;
- 		pthread_attr_t attr;
- 		pthread_t threads[DEFAULT_THREADS];
--		change_userns(_metadata, syncfds);
--		change_mountns(_metadata);
-+		change_userns(syncfds);
-+		change_mountns();
- 
- 		ASSERT_NE(mkdtemp(binderfs_mntpt), NULL) {
- 			TH_LOG("%s - Failed to create binderfs mountpoint",
-@@ -455,7 +453,6 @@ TEST(binderfs_stress)
- 		if (nthreads > DEFAULT_THREADS)
- 			nthreads = DEFAULT_THREADS;
- 
--		_thread_metadata = _metadata;
- 		pthread_attr_init(&attr);
- 		for (k = 0; k < ARRAY_SIZE(fds); k++) {
- 			for (i = 0; i < nthreads; i++) {
-@@ -484,7 +481,7 @@ TEST(binderfs_stress)
- 		exit(EXIT_SUCCESS);
- 	}
- 
--	change_idmaps(_metadata, syncfds, pid);
-+	change_idmaps(syncfds, pid);
- 
- 	ret = wait_for_pid(pid);
- 	ASSERT_EQ(ret, 0) {
-@@ -497,7 +494,7 @@ TEST(binderfs_test_privileged)
- 	if (geteuid() != 0)
- 		SKIP(return, "Tests are not run as root. Skipping privileged tests");
- 
--	if (__do_binderfs_test(_metadata))
-+	if (__do_binderfs_test())
- 		SKIP(return, "The Android binderfs filesystem is not available");
- }
- 
-@@ -520,13 +517,13 @@ TEST(binderfs_test_unprivileged)
- 	}
- 
- 	if (pid == 0) {
--		change_userns(_metadata, syncfds);
--		if (__do_binderfs_test(_metadata))
-+		change_userns(syncfds);
-+		if (__do_binderfs_test())
- 			exit(2);
- 		exit(EXIT_SUCCESS);
- 	}
- 
--	change_idmaps(_metadata, syncfds, pid);
-+	change_idmaps(syncfds, pid);
- 
- 	ret = wait_for_pid(pid);
- 	if (ret) {
+ 	return;
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
