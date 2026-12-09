@@ -1,96 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798750;
-	b=yAHEtj4PQI2h+On7UF63h3sgGgHuVOcZ6xTJfyDAvKehzgNSXzHnDYYwArsTGvAv1+t6
-	 YjQoSA8vk8ziGe7OVVFzY+p99Tm60Zc4ByYJ21SyqOGtamUKszixEEO4qpWkYLbuywzkY
-	 hRJWpt5M/IviLm6ARtATv8hkuW3gy0PWMVjDAULu3d2umnILyCAApr68c3jrfdKSR5BOu
-	 QoDUL+UAGOs16okjFZHQ38Q/EpzKzt82aHtLd0QdDCB+UfKrzph2p60rAe6HzAzschwia
-	 gPegWvaNKYJU4fG3jcJrXOpvRezsmybshqwbJIOAHYYRJ/oAyNjHXjknr2R4uT4O/XA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798750;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796805079;
+	b=dHaE9tKLA0cxGAOK6IYF/Dscpf1iisGxjxPD9WhUdDdjEbNMgKsA+ZOC1ZiqMYAxOcce
+	 qbUne4FFNvZi9EhdqwK8zJVopfGW0RyEGGVxA5oQ7PEWx/ufw2FxXVU94C0MWelX+KB6k
+	 vXvvAZm1BL0NK9QkTimY3N5BhWXjUhHG+CO9YbzlOBO2GOK/FlhoY8122uVhdJqEfn5Vi
+	 Z7dV23CtDrSv7yTXUkMr/4nmAQakzmek9q4qLjaMFSefo0lO8BZouicLmED4uryMpmrFK
+	 1r70OFV2NlUzZl4xd77zg0C3FykLAVQjDN6QNpSxh0awan3fjJh9i0/+eXHgLEmSzNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805079;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:From:
+	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-	b=eiV87b/So2a6MALl3QUQ4vGlVSvV1kSKW4OtwPaxyzSglUMo68wmvIHJD6w2dzyM7lK+
-	 ldM1jogtJGpLUrls33miZfwiBszHVRUwTcjb/k9lWSkJ0XES0WPFRYRnEAbIfgfsydG0R
-	 7L4iatO02sA7uVoPbSw1ZtTHrdc9fUSZ2Nkss8xEOOppMAIM2t/D2fyNDjCPxEK9Athwj
-	 HDIRGIvn75WsD1d/LiDHkADbmn2r2m2BZ1b0sNjLN1kcFdjXJg8u3xZDXoZ2+XPMW1MJO
-	 sajtI2yMNxzREUuyZrisI+yxFNoq3kHydF7Wp8B6gA3kbP2d3hf9VaChA/eyLqJ6/yQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6S2dtWm;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=7z+ZImd4wkmWyfvgxa1y0n3oPmpjJxnQ8uzfgAZZ398=;
+	b=MhXvUJnumFx4n7cwObpjR/vhJNNt7J2pUccqKvq6qM2TuaTV7lV7lXdJIUpRP87NUFcG
+	 7Kmq36wSQBIBASlCmRwx4VZNJOmBocNSj3WKFXxMLXXbX0072vydeuvAnxmHzMKuWKODj
+	 uGBAo3f0SMmrjY3rTn0Ex8qyOZw780CkhgDYM/VHnpBFb/DSiQH7NKSq6Q6fVULdK1r6/
+	 LVVPB32EM+JnH+R5WVg+WmXPiTJKYT8bfHPF0FOXAvcqB7CoLVxMRwz7fP4h6SWnKlCyt
+	 ap6xKRYvGc7VEG3nWO6qBSioKxxekFrA1uyb8wK3s5Uo/ImdppquA+f0/iy+sSqOQ0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VmUJfNB7;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MY0+hyuy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14336606A32D
-	for <linux-nfs@vger.kernel.org>; Wed,  9 Dec 2026 06:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14336606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104AB606A31D
+	for <linux-nfs@vger.kernel.org>; Wed,  9 Dec 2026 08:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104AB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6S2dtWm
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b877050391so183287a91.0
-        for <linux-nfs@vger.kernel.org>; Tue, 08 Dec 2026 22:45:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VmUJfNB7;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MY0+hyuy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796805077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7z+ZImd4wkmWyfvgxa1y0n3oPmpjJxnQ8uzfgAZZ398=;
+	b=VmUJfNB7gSR7qk2o8iScJdDLIKF03bpTTx7BTCz/2IPWfpqKBGnrJQD/sC+ZcFLSoi/DUe
+	hQYw8ffGAQsRckyn/IXDOqdpnCVXvxPHSqy3beiLmgGahOAjEQ+c4gOLXFtuhDao2Xcok/
+	B5jbFLAB5U9OY4cSgfSBTiv2zTm1iqA=
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-361-5JBzrfiMPx-y7Ps6czbWTg-1; Wed, 9 Dec 2026 08:31:16 +0000
+X-MC-Unique: 5JBzrfiMPx-y7Ps6czbWTg-1
+X-Mimecast-MFC-AGG-ID: 5JBzrfiMPx-y7Ps6czbWTg_1796805075
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9213659143bso15339836d6.0
+        for <linux-nfs@vger.kernel.org>; Wed, 09 Dec 2026 00:31:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796805075; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kIw43g0VzXqs0FU5Fgg8k3S9JpeREvC+xhuZ6DePz1pzG1X+Rbd4NFK+guA2b9E60T
+         /EZqSy49cFlQwo4mkD8o3lw676L4X6Xy9Va8A16GdQzGeFkHJx0LXYfNKd8LUk308LcL
+         ZpbVAgidEUD02Um4woVsFxRvZHdwNxXxcQcUq4zkDTPSC0WhKqOm4kY0YwKaaDb5bZd1
+         XZTBiAHIx6nZXnkk7TTfY6dvkjAnXpf42UV7P6TDKZE8XpJDbocSkKkeZYuGmoVJHOQ7
+         1hYWJ7IBtzHdzvRFWGxpjNhJ6VdwUQScTUVqAJWwI8nzDCUvroCsoJdDt2XEGdk4DM6d
+         LakQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=7z+ZImd4wkmWyfvgxa1y0n3oPmpjJxnQ8uzfgAZZ398=;
+        fh=wCOHZocFD7ezqt89ljrNxlmFHsuCVTBAffUJDyLNFX8=;
+        b=otIE/E3m50RLEj/01tj+Pkiu1J26A+/+6ut78C426lIK97evwL0Unw1VCC9KKiorx7
+         dkxmEpaQP9BstVdYwZxRx7wArKOrTnRDYigx746qZZX4rENiUZrcZmeAuhpyhHZjqnho
+         GGafueZzAToyPO3RU8GsvQ8rz91aGurMfWbP344rXr/YJS+e8NqUU1ZG32SFHzraXCQA
+         udk34ggM4zA9YgsBnCBcJwxXKSLBsDMcAEzwBS7TrRxbKINGHnDKwGN4vlNwtRNq2RZl
+         YRp2nmfo0ChxFWRqt6DD3ClvMr+34eGpOQ1bs0RtMO4fK91/Owxvk+IpPb23iflyG33k
+         UO7Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796798749; x=1797403549; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-        b=v6S2dtWmbUYctsF7SA9Z5xwiwK2edkpl36rP6UJ/8qEhz+x86Cog6JserHGQ0SyBQc
-         xuC+FcP5/ZVFEQW2yp0CAqahdTeOcPSzy+XAHQEOgdIP83sJlHj2p6UrMI4Z0tA46snY
-         twtbfZW4RpyDxGW6dsHxK0k8uM9H0EaOfxpI/e5V4yH05eKqvRt6pNYp5PN5K2bBo957
-         KTHCcDVuQ6DPDOFIDMnNKEnt1d/jv7spPE3uLKPzRl0+KVPQi+ShoKr8z+gP8u7BGvqZ
-         acTa08lLU8JGzNIiFfqE5D1/KlEv6GJpIOiLU8608tk7ctKUYK7rTozo0usxajcsWhWY
-         XvKA==
+        d=redhat.com; s=google; t=1796805075; x=1797409875; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7z+ZImd4wkmWyfvgxa1y0n3oPmpjJxnQ8uzfgAZZ398=;
+        b=MY0+hyuyIc3/oeux4oY4xTpPgnbT0GhaPWEAngTsG0rl2Z1yVeWuidjb2ZH6N4MK/G
+         lNUFrL1U5HYUQO1dFySbUIW1x2nuOerfixij/hdJir7J8Ch+Prd9BgjIpC7eO+2H4eLe
+         av9QZ6oPWHySdJ26assFY+/K8LimKtpwI6aa9lZqw28jJz1HWy5v+WJyg9pOmFCzU6MS
+         OG2OuhbPURCAx+egFMCpNNJeXjw29nTutpEFhcDuG5waqS/VrnNMoOtkw38o8/zrrtLb
+         TSWbpPY0mXDuStmGPIw9ss2GHkfv/gk75sdj3NXE0lON57hUKCCoc0sfVJrw8Z2PbZwC
+         XuNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798749; x=1797403549;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHikxH4iI9JBcAjrdUn8Rjv0AjbwfYWHcpT58bdcV0s=;
-        b=bRMIxt/4Z+xG4ZFJ8lqeQkDkoBBsjl7/pREd9JogbnReA6nFZrISbdwWxDeEGQghuZ
-         2/FoM4BMc38JCVEk1LSxB3u4EWqbk0ALa6ZWd8Uqgo2em8ck/ixoNId+rpvTdzVnhO9C
-         WwoO5lYtgu7XfCtMDGQYM/XXFZwPollH9LPZPaw+HipM5MZCUnvRD1JKBI463GFZyEFr
-         feyzpk1WNWsYh/lIAdgLFt3rI9rZ0Or51sli59+RNnoBFaIAmiQ5GmRCo3gydtv4zHHS
-         tbJ4Do69GrzriJmbHDMKX3dJZTi6NNNWXM6Oku7UTETZ9PFyWK0W/08P9d5w73RNBJ4y
-         3ULw==
-X-Forwarded-Encrypted: i=1; AL+hErGgOU4c8PX5A1txVK0xJzzySMd40uIg91Va14TuOSHdMrnx7cda3XCVArmBg2A+vRHVksSyWCQA0zk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/z7cgC8jrBoqaS5rz9EviSy32UDygPvAacPfUKWOx4kBR6Gaz
-	LPZBLENPZ9X7Bw+lD4D9vAxgPVaiSqLIoqtV7WUSnsCSyXafwsIEnte+
-X-Gm-Gg: AZFdTZfFcXQO1mJVn7P+jJ0UhR8vrzcURrEwCfdqDwmHUs9OJsISTPlWMMU2ECoVEbp
-	RvofQeLs0ZSQ8Q1M8sbm551GtPPcs92e9yqkLYBv1rGDPClFfRtjPfHM1wC97LTofNkWT+sNwWR
-	1j73NB0sf/PxUfAxYC8WKL9KoHc+OgTM3MNm+HiO6K2PowmI0zb0FMWY8ciwkfwFDqgGU5ZNjMA
-	uTm3K0muuQNU9Y6J19u5u6udl8KeJW+K/ufeR2Q2IQOGebUXoDKiR6oXwohL+z6oiUhyzTvFpS5
-	6NxR39KxYwcAZM9udjaYrDPEvB6EmhvwyJqyY39FvmNCJxiTy3N+Snfe2Ek4G0An3/soz0JT8Xt
-	gpUuYy+ivLZAc+mVqRP8DivmnCOP6zcB0S5khNhRCDX6mjEjHaTJorZCXVAtl0xaXrzQXjxsop2
-	WxJJCLZM861ol5LhrHtRqa5oiNNcdSWz9sg/xVRQG+w4vGMsrrujtjO8q7DO4ma9IzX4fHJ4JxW
-	etq2MyRtO6sOg0IBfYfxfo+eYAUOHKsNYhbzo6uYUnAMYoDXNx8TjkFeD2nSVGApXEVO85l1nRL
-	5X1i6hOJ/pCZNSlt0qPYwNnJWs9S
-X-Received: by 2002:a17:90b:514c:b0:3b3:b142:e1cf with SMTP id 98e67ed59e1d1-3b84bf94b61mr4153289a91.29.1796798749395;
-        Tue, 08 Dec 2026 22:45:49 -0800 (PST)
-Received: from Mac ([123.215.20.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3319d2sm9416085ad.10.2026.12.08.22.45.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 22:45:49 -0800 (PST)
-From: Jiwoong Wi <dwdnlzj@gmail.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	stable@vger.kernel.org,
-	bobtobabz@gmail.com
-Subject: [PATCH] nfsd: reject size changes on append-only files
-Date: Wed,  9 Dec 2026 15:45:29 +0900
-Message-ID: <20261209064529.5592-1-dwdnlzj@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1796805075; x=1797409875;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7z+ZImd4wkmWyfvgxa1y0n3oPmpjJxnQ8uzfgAZZ398=;
+        b=KtNvLzvrrLwzCAKugGxcHwBZF00vVkiokplzl+7S3ANa2kMyRRVX7zw/BrCsp32FPH
+         9P0px7AK9GGW1ZUERBjzGpkb7ZeRhbpJJRRTjDl5h55CSc0OZ+WhQ+vEVfM1zjvs4U6k
+         QzrI1ddCN5uqAgieivkeByOZiJt+u4XOe+CmB8FChQaUbvp+8txzwAsayWNgz3EuVoq/
+         w00v/0UoVJH6T6Gpym7e3yq1WKHoT4D0ARYdc79pOpU3a8sO2LJBsegHReHrWEVlukuE
+         Ieljj4qJoaofhCZ68ykIDACcZyWZNsZ194jl0qteMpvZIZOqbTsC3NqQFH6LBtftn56f
+         swBw==
+X-Gm-Message-State: AB4q+uEcRQXVSjx7uPynRyzwXRjz2KhWlb/m7JEP8hG0IXGxsGtOic6q
+	1zYGh2dY4Cdx99+Ehd/dEDDGD4ba7u12z0hWHEz4ZTxswhofHlDjlAXyDlrWDeLTZNNxUsbtXes
+	SCjagKva2+oEZcu1duxRYVUIGQjdQVPIup9uNGfsyfeOuY5t+QJLQU+kyk06dKVsjUeBBPzU9g4
+	/I4hMpddJq8JpzfYmCy58m4WSRmHLzAeNtTDr4JcUrglqjiDk=
+X-Gm-Gg: AZFdTZcU0ev5YKcEuXHaPpynLIwyWfpWhImpCeEDnU/xhQyDIhAs5w16GeqRgrj7R7X
+	7+yGvApMOr10V169jyepKKefwLt+043pUmzoHUFrC6bWvolIqnOjWJ7erxnY4D1elhN5rpjLFKu
+	708htY94GWjAXrqm0A6nL9NldIpKy6CYSkqwczJ5UJrmKjNoAB7pKXlVI3v6s=
+X-Received: by 2002:a05:6214:428d:b0:921:7815:2632 with SMTP id 6a1803df08f44-923c372c128mr26297296d6.57.1796805075382;
+        Wed, 09 Dec 2026 00:31:15 -0800 (PST)
+X-Received: by 2002:a05:6214:428d:b0:921:7815:2632 with SMTP id
+ 6a1803df08f44-923c372c128mr26296956d6.57.1796805074820; Wed, 09 Dec 2026
+ 00:31:14 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,55 +120,55 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Suhas Athani <sathani@redhat.com>
+Date: Wed, 9 Dec 2026 14:01:03 +0530
+X-Gm-Features: Aa3M54p5jhg6tXZN3Uo36pEgwg4p_aC17nGB2ij088o6Qz1PDgQbEyuvzAwOKDQ
+Message-ID: <CAHZzugapKzH3JRs+uegvsUoWmQvegWwi8Yyq5A79-7B_OL0drg@mail.gmail.com>
+Subject: NFSv4.2 client: DELEGRETURN before dirty WRITE on write-delegation recall?
+To: linux-nfs@vger.kernel.org
+Cc: Frank Filz <ffilz@redhat.com>, Kaleb Keithley <kkeithle@redhat.com>, 
+	Venky Shankar <vshankar@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-nfsd_may_truncate() skips NFSD_MAY_TRUNC when the requested size is not
-smaller than the current size. This also skips nfsd_permission()'s
-IS_APPEND check. nfsd_setattr() then passes ATTR_SIZE to notify_change(),
-allowing an NFS client with write access to extend an append-only file.
-At the ext4 size limit, subsequent local appends fail with EFBIG, so
-legitimate writers cannot append new data until the size is repaired.
+Hi,
 
-Check truncate permission for append-only files regardless of the
-requested size. This uses the existing IS_APPEND rejection while
-retaining the fast path for ordinary file growth.
+I have a question about the Linux NFSv4.2 client=E2=80=99s ordering when a
+write delegation is recalled and the file still has dirty data in the
+page cache.
 
-On nfsd-testing bed1fe55298316db40f7c1fa94fd638a398427e7, an
-x86-64 kernel built with GCC 13.3 was booted under QEMU with an ext4
-export. Before the change, NFSv4.1 SETATTR extended a 4,096-byte
-append-only file to 1 TiB; a non-owner writer extended another to
-17,592,186,040,320 bytes. A local UID 1000 O_APPEND write of one byte
-to the latter returned EFBIG, while the same write to an append-only
-control file succeeded. After the change, both SETATTR requests returned
-NFS4ERR_PERM and both sizes stayed at 4,096 bytes. A subsequent local
-O_APPEND write to the non-owner file succeeded. Ordinary file extension
-succeeded, and NFSv4.0 and NFSv4.1 mount, write, read, and unmount tests
-passed.
+RFC 8881 section 10.4.4 -
+https://www.rfc-editor.org/rfc/rfc8881.html#name-recall-of-open-delegation
+-
+says that on recall of an OPEN_DELEGATE_WRITE delegation, the client
+should flush modified data to the server (and commit as needed) and
+only then return the delegation with DELEGRETURN.
 
-The vulnerability research and validation were conducted by members of
-the Tobabz team as part of the Best of the Best 15th program.
+In testing against an NFSv4.1/4.2 server, I am seeing the opposite
+order when the holder still has unflushed dirty data:
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
----
- fs/nfsd/vfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+1)Server sends CB_RECALL
+2)Client returns the recall successfully
+3)Client sends DELEGRETURN
+4)Later the client sends WRITE (and sometimes COMMIT)
 
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index a990c76dce..1768ee1597 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -460,7 +460,7 @@ nfsd_may_truncate(struct svc_rqst *rqstp, struct svc_fh *fhp,
- {
- 	struct inode *inode = d_inode(fhp->fh_dentry);
- 
--	if (iap->ia_size >= i_size_read(inode))
-+	if (iap->ia_size >= i_size_read(inode) && !IS_APPEND(inode))
- 		return nfs_ok;
- 
- 	return nfsd_permission(&rqstp->rq_cred, fhp->fh_export, fhp->fh_dentry,
+This showed up in two setups:
 
-base-commit: bed1fe55298316db40f7c1fa94fd638a398427e7
--- 
-2.50.1 (Apple Git-155)
+1)Two Linux NFS clients: one holds a write delegation with dirty data;
+the other opens the same file and triggers the recall. The conflicting
+client often sees an empty file (size 0 / no READ), and WRITE/COMMIT
+from the holder arrive after DELEGRETURN.
 
+2)Linux NFS client vs a CephFS/fuse reader of the same file: same
+DELEGRETURN-then-WRITE order; the conflicting reader sees empty
+content.
+
+The server appears to process the compounds in the order they arrive;
+this does not look like server-side reordering. The NFS client in use
+is a real Linux NFSv4.2 kernel client (not pynfs).
+
+Is DELEGRETURN-before-flush-WRITE the intended client behavior on
+write-delegation recall when dirty data is still only in page cache?
+
+Thanks,
+Suhas
