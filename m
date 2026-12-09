@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834582;
-	b=tVd9c9VsY2YqmT/GQKFiZU3DMVOXvuBJu6odBfpeg1rK3NoTqOgPJlq60OKFuNUr/krC
-	 cAiNQc8LjXh6E383di/YkBxohljrKaas0yMLn1WNkb2dnEhtNPs/3hF9f9TzHulFdyj0b
-	 l4HerMwBQbCuIA2V6w741Rs41LH5drhVd1tXLcIBeCGAHnR2bITC4aj7z9FAs/yw7S6Iw
-	 plcBkV+aKNG4Sc5PbiSmICZZMbrE+ATduHFKbbSMpkIKDwFwyo/XWk/PsZBRU9AXIWxQ7
-	 IsRdRAWjgRI2rOsT70ypwya7OXwixC3Y3UMgYZZHSw03liteIC9/GCdu1tBA2ZsTFqQ==
+	t=1796834583;
+	b=1WHFoXcdgfUp3GTXLNDGUfb+es1u3hCYrwAbMKJhyBcBgdHXmQbQmJ5g9IaAFpVmFyYS
+	 ZaUmE0WtdM/wTp71R9vSlQmfI3Lu56fH7DeNDSnbuXuDTjEhw03WZeDIx91q7fnn0HMVS
+	 /ra2GLG2Hwsjd5DyXj/nzExmcPlnv80EKt+QmGXXzaS0jEYsp/wmwADAB46ngtCEsPbyc
+	 LERg+ep5P12Xpb8sZqm41sJinZTy0g60Fv68iVPVzDOrQdO2rqv5AjAXAz4gQEUVFE/6g
+	 Bn7DfyyleQjr94E2m/gEmCycu1MbvbBbCsBn6VogyU6UdIRHwND60cULIcWevx1YN6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834583;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zlLNeoedIH0maTnojzVplGPVHljulP9r1FDc0bzpzuU=;
-	b=RTX7NxwYewBfRhwhcI77jTVLHOKzQxIlpN3nYBqThYPoYmU4Bk5G//CqLax9KM6IjG7c
-	 0RGpfKO5foGLz6JJEUOz3ITtOlwiwERdzJsKiTU7S0HXVxTXtfvgybif4XXLh1m7gm9UB
-	 DSL38gWdYWWc9YZgibpE2R2pJSqGHT7KOoRsVqHMRMrWUTowC+pU3klrfd6mTvJ0rk+oD
-	 2Eow2L9ZeB0a36phecsXqevEWGX6qkQB4mFMhb+kawhxeZYmC4+ByM6BYbQYdQNxQGp05
-	 QtIlh1KVwM+2E9Pi1CqtTh/SUq3jzTW38DGR5IEFr7NJFtCD6ybZEpf49jpJBAYRV2Q==
+	bh=GddJSKm4oqRliFi6oeP8i80P+HAzBKBv6tUrvuqy0b4=;
+	b=RNC5LaX+Z8WpDdjVjZCHsL7+Ieqnc1BiJTW5APa+jrxge8qWabl4tSR05/dNLweRC+Wp
+	 W/mKOIqypXlUzJnl/F+ksuZmbduacx8NrnuOcHkwCrT9uhfBsvtZgWqWdv0x+5tiM/7wN
+	 bCsIgXyO/JtoK7giTCsBNAyqtMyKRrzEDIOy1Gx6ym9PADzwKTIkvxqxVq6OyG2IHZLud
+	 Ojuc3cjQCuBCY9cxKoo8BeYfOiMifAzxK5f6ylix2nzhd9a4tMeYoGu0wjkeB0m3IrJDp
+	 DE3QuPjFNDyCkY6qQClUhmg4YdMuZS7e7MibW9VQVut9+leThTchXPwZo9Rw9L2Errg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gP+cH8z5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejufSaig;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4D4606A687;
-	Wed,  9 Dec 2026 16:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C32606A682;
+	Wed,  9 Dec 2026 16:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gP+cH8z5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejufSaig
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834582;
-	b=TIaIiAnXcQZ8/y4k5C1BksLSn4YX+ZxR4Z6i9JeM7qBWtnG2Hq1WJcBPZzMHbiXlJPwm
-	 OwyAKv+QW+hiLGUVh07N8yMWEiU8AlWv0UDjy5aXL2Ps/KuANO4/jeVGuD1eMkIB+M/um
-	 apoS8PPOQ6k4YJueC4UKa4AocycwpZdJKjoCVaadclJPJGSjiGvmA9393AgG5153BaY4z
-	 Z3D6iWHcsaHf1FsK3Khuc2remQWLhVK3HU9xQlppffiscXwXHwriogSS17mlzBn+rG2BA
-	 hFaIWqwFdtDKDkA46bOC3+hntLvKv0CnuUnnlG57k1E33WYK73XLWbr+qrg6YtfK9iA==
+	t=1796834583;
+	b=rOjwq+jeZGZOW6oVc+osiLq3VbSCROVG7Vt5ghYT8o43lxj4p3FagC6NivrgizVCle9t
+	 7RFE77oZT5nZ4dsiqwTVBZx5SrlFpFSsAavZkp+K64LkdV6oI1kZfKXAj89dKMt1edUev
+	 bSfpCroNmybNrg9fSkVVbqaZWl6IQXablYXs9yVQtUpMJPnFK2TfTplKsE3HOM5yt70Eo
+	 Bc3sG2wUktTchs7j93/TanfQiwceDJEMvRdWt8jXX9eYaMfuLB+XdtPRennbgScSaISa3
+	 B4fAXIK4cQQxlIE/+j878URik2CG13Xdj63vu49+DLVf/sVJbNZ0qxfLzKYTYAWTGTQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834582;
+	c=relaxed/relaxed; t=1796834583;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zlLNeoedIH0maTnojzVplGPVHljulP9r1FDc0bzpzuU=;
-	b=T4RoWrH6UbmWSWaqQ/OmWQPBhsXHivrqfIo3jwTppY9tcru+2FzkVjjxaNOZ4x1m0uQy
-	 EMnb+gwBGbrxzZcyM+0BXf63aYycvHayEt4qDeaNE3J3EQw61qIRiLp1/eDyPJCJIwgdJ
-	 QubG/qJywM82t5MUA5KgTWN4h2zCvKZwxe/t+/+wsyGMfdMjOLEOlAMGqnMcJdPFqE3HQ
-	 a8CC4JdNL6wxVbTr2VItacz3WvrVzBQITROcx6yYwtULvSEB1jENOTbpbGbrd/alTTiT1
-	 X1XuL9n98r7pkD8iBpN5pWkghd+cM8PZggPlSC3znXdibk5FuNzY1p9Wv6Qo73bPHfQ==
+	bh=GddJSKm4oqRliFi6oeP8i80P+HAzBKBv6tUrvuqy0b4=;
+	b=kEMCA0N+v1a7HXHocVW0YEAA6vXH9+eFUjttahDbS5HgXeYUtC3q6w9kij7dgTuEnSQ2
+	 g+fIGVdTJC6TxFppxYeAv/bsHJRc0IwKTfa3iJ2shiqiXne0kWgIQgoUeU9XH+eGgQMaH
+	 mcwB9Bk7awIZuzZqv8qTixjEMUPsoNrdSqkKIpA7rT0RvpL3w6h+6K/ikx4PyC691QT7L
+	 fvbtfaBkpzSpFsm1Xqud4AUIuxKqBxCG+YqWK+xqcYNykBFm4zDVgm8E/euTdtW2zQzSU
+	 VoLHNhlXcFEqXx5mwtpt4Uj94GX1gKBYwKNYB1WhbEKx5/tVU3KbVnQHh3g2Q69iHmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4CB1F1F00936;
-	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 846651F00A12;
+	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834582;
-	bh=zlLNeoedIH0maTnojzVplGPVHljulP9r1FDc0bzpzuU=;
+	s=k20260515; t=1796834583;
+	bh=GddJSKm4oqRliFi6oeP8i80P+HAzBKBv6tUrvuqy0b4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gP+cH8z59v56i0q0H1sLTqUaPA/I5XhpfKXRML1CjelcXF4zDho+UkJATuGxRMU+9
-	 8DC9GZOCTUEIgQDM1akAcvNJV+BexZGmT/NGgic/fuwXDSYQ8rV/1lQyuGUEY4Keqi
-	 uPrxVSgWsWlBClSerF9TktYld2PIu2C38jA19A/9Ltn8EkPdg5pOh2iuEaAGJYRQzg
-	 82JOvzbTwiJ5T35tZK2cTykznacQfn1w6WT1KxAq1VP08hKkp+5ZOVFgnQ0Po4MllC
-	 fJ7iI/N/WojwXc1LKgAwYRqUydyae5jUi2ODGBkz0HuaK7Mk9B++rkgcHYbETNSr6K
-	 iDbrnoqjLOrTA==
+	b=ejufSaigCpv1E9vRoghHe+didTG8+dFmhj+GSNNdyQqpAHWdg4M+FYOERgx358qMx
+	 s6PJ5vBFoVaVO6fNlrbB5LKhZIKiZcBN7UUWkTaez+1Sq8TRWKMOegV5EvaxknxqUf
+	 fJx9Ix0YTy5p+DncENQYdAVy3KnJZ7LNrNDUNupSwCo0uuMqknd1aYXvJOmDg4L174
+	 1JhCxiSytB5R1fsWQpYiUjCCnzfMVdlvgm3DXJ/kx+/fdopw6bW3gQZ4eu16sgCMAn
+	 Ov/DRahohToYRpj3k1jmHT3JHGIlblSP469SL5/xbmcLiYoAD4LBdvbt9bmc2djcSI
+	 4yPtPQEgtWdpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C75A551A5F;
-	Wed,  9 Dec 2026 16:42:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C45051A79;
+	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:38:41 -0800
-Subject: [PATCH v2 1/9] selftests: harness: Track current test metadata
- globally
+Date: Wed, 09 Dec 2026 08:38:48 -0800
+Subject: [PATCH v2 8/9] selftests: net: af_unix: Run fixture teardown on
+ early XFAIL exit
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-1-fa01689bdf1a@google.com>
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-8-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -109,11 +109,11 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=8266;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=1161;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=lyF2hPM9Bs/CH1qC0+RD2avWHDRgoTabwCw1ixwJ898=;
- b=zIELg7UCnIPWFx27NB6k0SzfFd6ludFW/ksqSxFkQ6gxsDNVRsh9lRSF9V1CPzx5kLWyU4JTl
- SubKhr42W90BAzGIOsbEk/i8NHWsc2B6h6DfnACrc5uwJO1X0RV74Jk
+ bh=YgHmtdxzXHwBZ96zfJawrXB44SlXtWGhp9MvWd8SDRk=;
+ b=YTy0VIVpzGks5Pg/yMFuaYLY7/rU2C2C10HYImWXhKGKRn82aBCXvwl2dzXVaQD897M95Im0f
+ wlStQEJVwktBZH/vLeUrZHCv5+aw+WHeAsPoUGDtKqIQKz/gyzTmf08
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -124,220 +124,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-Assertion, expectation, logging, and skip macros in the selftest harness
-currently require a local test metadata pointer to be in scope. Because
-of this, any helper function that wants to use those macros must accept
-the test metadata pointer as a parameter and plumb it through every
-intermediate call site.
+Calling exit() directly inside a fixture test bypasses in-child fixture
+teardown. As an example, in unix_connreset.c, the datagram variant
+always takes the early XFAIL exit path, skipping fixture teardown and
+leaking the temporary Unix socket file on disk.
 
-Since each test executes in its own forked process and tests do not run
-in parallel, there is at most one active test metadata object per
-process. Store a pointer to the currently running test metadata in a
-weak process-global symbol, initialize it in the forked test process
-before invoking the test, and have the harness macros reference it
-directly.
-
-Using a weak symbol allows multi-translation-unit tests that include the
-harness header to share the same pointer without duplicate symbol
-errors, while keeping existing test and helper signatures intact for
-backwards compatibility.
-
-Also record the owning process ID after fixture setup completes and
-extract a shared in-child teardown helper for assertion failures so that
-forked children failing an assertion do not prematurely tear down the
-parent test fixture.
-
-Update the harness selftest helper to exercise assertions without
-passing the test metadata pointer.
+Use the harness exit helper so the socket fixture is torn down before
+exiting with XFAIL.
 
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
- tools/testing/selftests/kselftest.h                |  4 ++
- tools/testing/selftests/kselftest_harness.h        | 46 +++++++++++++++-------
- .../selftests/kselftest_harness/harness-selftest.c |  6 +--
- 3 files changed, 38 insertions(+), 18 deletions(-)
+ tools/testing/selftests/net/af_unix/unix_connreset.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
-index ae18c491ae533..09f799605001f 100644
---- a/tools/testing/selftests/kselftest.h
-+++ b/tools/testing/selftests/kselftest.h
-@@ -101,6 +101,10 @@
- #define __maybe_unused __attribute__((__unused__))
- #endif
- 
-+#ifndef __weak
-+#define __weak __attribute__((__weak__))
-+#endif
-+
- /* counters */
- struct ksft_count {
- 	unsigned int ksft_pass;
-diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/selftests/kselftest_harness.h
-index 29a19bc870846..b7351c0cd6bdb 100644
---- a/tools/testing/selftests/kselftest_harness.h
-+++ b/tools/testing/selftests/kselftest_harness.h
-@@ -114,7 +114,8 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
- /* Unconditional logger for internal use. */
- #define __TH_LOG(fmt, ...) \
- 		fprintf(TH_LOG_STREAM, "# %s:%d:%s:" fmt "\n", \
--			__FILE__, __LINE__, _metadata->name, ##__VA_ARGS__)
-+			__FILE__, __LINE__, \
-+			__kselftest_current_metadata->name, ##__VA_ARGS__)
- 
- /**
-  * SKIP()
-@@ -131,14 +132,15 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
-  * and runs "statement", which is usually "return" or "goto skip".
-  */
- #define SKIP(statement, fmt, ...) do { \
--	snprintf(_metadata->results->reason, \
--		 sizeof(_metadata->results->reason), fmt, ##__VA_ARGS__); \
-+	snprintf(__kselftest_current_metadata->results->reason, \
-+		 sizeof(__kselftest_current_metadata->results->reason), \
-+		 fmt, ##__VA_ARGS__); \
- 	if (TH_LOG_ENABLED) { \
- 		fprintf(TH_LOG_STREAM, "#      SKIP      %s\n", \
--			_metadata->results->reason); \
-+			__kselftest_current_metadata->results->reason); \
- 	} \
--	_metadata->exit_code = KSFT_SKIP; \
--	_metadata->trigger = 0; \
-+	__kselftest_current_metadata->exit_code = KSFT_SKIP; \
-+	__kselftest_current_metadata->trigger = 0; \
- 	statement; \
- } while (0)
- 
-@@ -439,6 +441,7 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
- 			if (_metadata->exit_code) \
- 				_exit(0); \
- 			*_metadata->no_teardown = false; \
-+			_metadata->teardown_pid = getpid(); \
- 			fixture_name##_##test_name(_metadata, self, variant->data); \
- 			_metadata->teardown_fn(false, _metadata, self, variant->data); \
- 			_exit(0); \
-@@ -757,8 +760,8 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
-  * return while still providing an optional block to the API consumer.
-  */
- #define OPTIONAL_HANDLER(_assert) \
--	for (; _metadata->trigger; _metadata->trigger = \
--			__bail(_assert, _metadata))
-+	for (; __kselftest_current_metadata->trigger; \
-+	     __kselftest_current_metadata->trigger = __bail(_assert))
- 
- #define is_signed_var(var)	(!!(((__typeof__(var))(-1)) < (__typeof__(var))1))
- 
-@@ -802,9 +805,9 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
- 			break; \
- 			} \
- 		} \
--		_metadata->exit_code = KSFT_FAIL; \
-+		__kselftest_current_metadata->exit_code = KSFT_FAIL; \
- 		/* Ensure the optional handler is triggered */ \
--		_metadata->trigger = 1; \
-+		__kselftest_current_metadata->trigger = 1; \
- 	} \
- } while (0); OPTIONAL_HANDLER(_assert)
- 
-@@ -813,8 +816,8 @@ static inline void __kselftest_memset_safe(void *s, int c, size_t n)
- 	const char *__seen = (_seen); \
- 	if (!(strcmp(__exp, __seen) _t 0))  { \
- 		__TH_LOG("Expected '%s' %s '%s'.", __exp, #_t, __seen); \
--		_metadata->exit_code = KSFT_FAIL; \
--		_metadata->trigger = 1; \
-+		__kselftest_current_metadata->exit_code = KSFT_FAIL; \
-+		__kselftest_current_metadata->trigger = 1; \
- 	} \
- } while (0); OPTIONAL_HANDLER(_assert)
- 
-@@ -919,6 +922,7 @@ struct __test_metadata {
- 	void (*fn)(struct __test_metadata *,
- 		   struct __fixture_variant_metadata *);
- 	pid_t pid;	/* pid of test when being run */
-+	pid_t teardown_pid;	/* pid of process owning fixture teardown */
- 	struct __fixture_metadata *fixture;
- 	void (*teardown_fn)(bool in_parent, struct __test_metadata *_metadata,
- 			    void *self, const void *variant);
-@@ -934,6 +938,16 @@ struct __test_metadata {
- 	struct __test_metadata *prev, *next;
- };
- 
-+struct __test_metadata *__kselftest_current_metadata __weak;
-+
-+static inline void __kselftest_teardown(void)
-+{
-+	struct __test_metadata *t = __kselftest_current_metadata;
-+
-+	if (t && t->teardown_fn && getpid() == t->teardown_pid)
-+		t->teardown_fn(false, t, t->self, t->variant);
-+}
-+
- static inline bool __test_passed(struct __test_metadata *metadata)
- {
- 	return metadata->exit_code != KSFT_FAIL &&
-@@ -959,12 +973,11 @@ static inline void __register_xfail(struct __test_xfail *xf)
- 	__LIST_APPEND(xf->variant->xfails, xf);
- }
- 
--static inline int __bail(int for_realz, struct __test_metadata *t)
-+static inline int __bail(int for_realz)
- {
- 	/* if this is ASSERT, return immediately. */
- 	if (for_realz) {
--		if (t->teardown_fn)
--			t->teardown_fn(false, t, t->self, t->variant);
-+		__kselftest_teardown();
- 		abort();
+diff --git a/tools/testing/selftests/net/af_unix/unix_connreset.c b/tools/testing/selftests/net/af_unix/unix_connreset.c
+index 08c1de8f5a98f..2f37157448a48 100644
+--- a/tools/testing/selftests/net/af_unix/unix_connreset.c
++++ b/tools/testing/selftests/net/af_unix/unix_connreset.c
+@@ -164,7 +164,7 @@ TEST_F(unix_sock, reset_closed_embryo)
+ 		snprintf(_metadata->results->reason,
+ 			 sizeof(_metadata->results->reason),
+ 			 "Test only applies to SOCK_STREAM and SOCK_SEQPACKET");
+-		exit(KSFT_XFAIL);
++		test_harness_exit(KSFT_XFAIL);
  	}
- 	/* otherwise, end the for loop and continue. */
-@@ -1209,6 +1222,7 @@ static void __run_test(struct __fixture_metadata *f,
- 	t->trigger = 0;
- 	t->aborted = false;
- 	t->no_teardown = NULL;
-+	t->teardown_pid = 0;
- 	memset(t->results->reason, 0, sizeof(t->results->reason));
  
- 	snprintf(test_name, sizeof(test_name), "%s%s%s.%s",
-@@ -1230,7 +1244,9 @@ static void __run_test(struct __fixture_metadata *f,
- 		/* Reset state inherited from the harness */
- 		ksft_reset_state();
- 
-+		__kselftest_current_metadata = t;
- 		t->fn(t, variant);
-+		__kselftest_current_metadata = NULL;
- 
- 		if (__test_passed(t) && (ksft_get_fail_cnt() || ksft_get_error_cnt())) {
- 			ksft_print_msg("Illegal usage of low-level ksft APIs in harness test\n");
-diff --git a/tools/testing/selftests/kselftest_harness/harness-selftest.c b/tools/testing/selftests/kselftest_harness/harness-selftest.c
-index 3e3033d2745a5..6b6f70cb1bc7f 100644
---- a/tools/testing/selftests/kselftest_harness/harness-selftest.c
-+++ b/tools/testing/selftests/kselftest_harness/harness-selftest.c
-@@ -10,7 +10,7 @@
- 
- #include "kselftest_harness.h"
- 
--static void test_helper(struct __test_metadata *_metadata)
-+static void test_helper(void)
- {
- 	ASSERT_EQ(0, 0);
- }
-@@ -19,7 +19,7 @@ TEST(standalone_pass) {
- 	TH_LOG("before");
- 	ASSERT_EQ(0, 0);
- 	EXPECT_EQ(0, 0);
--	test_helper(_metadata);
-+	test_helper();
- 	TH_LOG("after");
- }
- 
-@@ -61,7 +61,7 @@ FIXTURE_TEARDOWN(fixture) {
- TEST_F(fixture, pass) {
- 	TH_LOG("before");
- 	ASSERT_EQ(0, 0);
--	test_helper(_metadata);
-+	test_helper();
- 	standalone_pass(_metadata);
- 	TH_LOG("after");
- }
+ 	/* Close server without accept()ing */
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
