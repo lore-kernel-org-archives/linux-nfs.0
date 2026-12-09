@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839347;
-	b=xBXmZmd5bPTMlFqU461WQr7MNYzbC34Tlgpjl1HkQ5OwdVXQFSukxceX9B2yhxtGKtM8
-	 kF0AXwMGHkBLL0fwNZ47EtNbya6afxL/EjPS4onXjD1auvS3s1iFgnV0/nIXPovbtpIw2
-	 srBqLghfmDNZc6KX7sHeqc4XGFdrZ3Fs+s4GazXJFym853v3UbF+e1lxVp1Dbsizybw3+
-	 0/OugndGI4bybbwUR3jByboj81VGxZBsE0AhBjflA0Zmq3V6emZT/kW7EKIO5awv0vXWd
-	 2e4Jg6owBge+CqFN/dFco3OeXrc6ZreUEz2EkZRhtaA/Ti4vj8eyjBLFS9rykETnW6w==
+	t=1796840720;
+	b=hdGbMtfAenRe29SsF8yetHzPIXAGU8mTdusQOH1ztqTinkTxk1ydAqICD0RPRjPTwbW6
+	 zY4kn+dZJ5vmMmT2h0ZXWmSYyneuBoI9ZMgd3ygxOLKASskkjzNBImaS7olwRi31lzH8+
+	 VGLAGzC90QY8gELJzox2bFaWXK4B8O3M2Ck+L3vTmhyLDC55sH8ZoN8JZj5jw1qd1N/+q
+	 GZb8++mA0aOG4uxAOwwIZ1922Um8VYQJNXv3ME8769QxZuxLB8NU3i+r7tAmYahwdobpi
+	 ErcmAlHajVQVMMAxBGgIsq6JvhKKoA7ljqAPEZOBUE+TSo6pO/qA0hN0W4g1/PgXWfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840720;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hjPHWR2q0xHZ7zXWydeBfmmjigXBIDRtjNgayJ09W/o=;
-	b=C855o7lfsc4mnuF+TVMSZTxSJxev9zkFdT/uuDYp2tV5ZqW6ZFjzShrlpxIwWPKC6r6i
-	 qSswHoWVH0b1h1LX7O5i6wy3DM9WtoyUfC3kujCnfAvlT/OGMIiiXgHiTe5JIKK/GdJge
-	 oJN+FOaemJkoZPmHz4Q2x1gsmeQi0R0lfFEAkDMWcRs08CU5u7nt5l0iiP9r93Dq+r/YO
-	 QeMdvUg9FmgYHCgOMdcN0TU4yM6nii99ynn1+uanGJshYjrNG99Q0k1NTeyllpi2xqecn
-	 jGld7ZJvTIGXDQAuAnpoRkF6plZQ6mzB4gk81/TaI3RbJa5ZFV2U9/JvQm7klRKsjuw==
+	bh=7DN1ubjUDf92euFTASt4Xf12Ixtz0gQKukTk0I89CZE=;
+	b=U8b30XPtnk4yQiQ/HK3xUZl0qJaI1416OYoW3Nt9svQMM3TbPrU8h0jJ21l+lNXrpbSl
+	 MHwkmk+yj3suSddxsJDvxAy3sd6TUdHEdTNm28hlAe9voYJAEjNvNHbhyAb6ElOgCzffA
+	 +NW4wbGyQLdVh9nHlWeQ0OELcwcXd5dsW5BpR5mRpbu49ridCAiK2j+vFQx+9p/maYNNs
+	 MfXA3txo6BN/fga3QZffYvAML32MX0FdVeXun3XhQI6sOPTWM85ZpfQ5ldhPeuYDsQ8sz
+	 ZFAF4yT/OXRdeonbPKMA9yyb2ZtI1yucneGRSmWHZQm40n8jah334TVAFZxi9ArmwMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdGLfDF7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gm3C0RpI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACA8606A31A;
-	Wed,  9 Dec 2026 18:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C902606A31A;
+	Wed,  9 Dec 2026 18:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdGLfDF7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80EAC1F00A04;
-	Wed,  9 Dec 2026 18:02:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gm3C0RpI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D421F0092B;
+	Wed,  9 Dec 2026 18:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839347;
-	bh=hjPHWR2q0xHZ7zXWydeBfmmjigXBIDRtjNgayJ09W/o=;
+	s=k20260515; t=1796840719;
+	bh=7DN1ubjUDf92euFTASt4Xf12Ixtz0gQKukTk0I89CZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RdGLfDF7zMcTlQmdmbcszcCqzQByZ3jQu8x1rYaU7ZX5YgRQzTM/7sKqnpyvXhwU8
-	 ugJjW2wyT0Cqyasg7P5h5Qli7f8N4MXW0JmtjRflbH1IpZAjeWU9g1Vyt/as45i+ul
-	 k0qfMpQp9ZbLuBuBSpdK9a67gafVxOoMJPjsd2oKkLZZTXHxOg1Nu5LV9Wb+FskPsa
-	 RethsR6JY3uE4x6YyKsMD48gAg5+R0Yuof2lzbUjJ/VKjDPnS/iFTMAuCopRBNt3Mg
-	 qokMBfotzjRQYSkSo7wxvJw3lUkQRymLlg9k3qA0RltbeUNDYigmp7LUFDwVHSt4nH
-	 wm50XTzPQILZA==
+	b=Gm3C0RpIjcYZEvpG5QIkZ3NiEk89sY78lkJFRk7eBkeBvy1enn+tu7uJtFXERe21Y
+	 hnVehJaBdcWVD7FkOhKHgD3zQUz0acKMY5lHWplO7sXlbEa7AZOZzt6kKWw7QqWlK1
+	 1HOfP/3P9hzI2lD7d4TH81FsXhAx95UReSskZ7YvTkIQny6YWRYTX/1OzsVnQuJNp2
+	 HlPmnotzsKZ5Qudznp9aN3eOcRpcpoLLiVM7rq56Zk81RZmUNJHPShPRcPGoE6fM/f
+	 Z+Ll7sqZnNUpiog/UPzPQYdFehsJ0CyxAri+8Fd3sPsqdZZ+9mwoUBXURWytOtjqhg
+	 kAm0nkTZDpxqw==
 From: Chuck Lever <cel@kernel.org>
 To: Jeff Layton <jlayton@kernel.org>,
 	Jiwoong Wi <dwdnlzj@gmail.com>
@@ -50,12 +50,12 @@ Cc: NeilBrown <neil@brown.name>,
 	linux-nfs@vger.kernel.org,
 	stable@vger.kernel.org,
 	bobtobabz@gmail.com
-Subject: Re: [PATCH] nfsd: commit XDR scratch data in NFSv4.0 replay replies
-Date: Wed,  9 Dec 2026 13:02:23 -0500
-Message-ID: <179683933742.633029.9108109506595084097.b4-ty@b4>
+Subject: Re: [PATCH] nfsd: reject size changes on append-only files
+Date: Wed,  9 Dec 2026 13:25:15 -0500
+Message-ID: <179684070826.639092.16582172595793716926.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261209053555.91329-1-dwdnlzj@gmail.com>
-References: <20261209053555.91329-1-dwdnlzj@gmail.com>
+In-Reply-To: <20261209064529.5592-1-dwdnlzj@gmail.com>
+References: <20261209064529.5592-1-dwdnlzj@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -68,24 +68,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 14:35:55 +0900, Jiwoong Wi wrote:
-> NFSv4.0 stateowner replay calls nfsd4_encode_replay() directly, bypassing
-> the xdr_commit_encode() in nfsd4_encode_operation(). When a cached result
-> crosses the response head/page boundary, the XDR stream uses scratch
-> space for the head fragment. Without a commit, the wire reply can
-> contain stale data from an earlier response.
-> 
-> A targeted test on an unpatched kernel disclosed a 1,052-byte fragment
-> of a previous reply through an NFSv4.0 LOCK replay. In a separate
-> two-boot, matched-build QEMU test, a leaked kernel-image pointer
-> revealed the KASLR base.
+On Wed, 09 Dec 2026 15:45:29 +0900, Jiwoong Wi wrote:
+> nfsd_may_truncate() skips NFSD_MAY_TRUNC when the requested size is not
+> smaller than the current size. This also skips nfsd_permission()'s
+> IS_APPEND check. nfsd_setattr() then passes ATTR_SIZE to notify_change(),
+> allowing an NFS client with write access to extend an append-only file.
+> At the ext4 size limit, subsequent local appends fail with EFBIG, so
+> legitimate writers cannot append new data until the size is repaired.
 > 
 > [...]
 
 Applied to nfsd-testing, thanks!
 
-[1/1] nfsd: commit XDR scratch data in NFSv4.0 replay replies
-      commit: ee9ca9e375fd430628e061090b43a378bcd7ff42
+[1/1] nfsd: reject size changes on append-only files
+      commit: 29cb1906e55c58f6ef65e1b7d8288bad812df418
 
 --
 Chuck Lever <cel@kernel.org>
