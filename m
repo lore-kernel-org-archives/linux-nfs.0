@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896395;
-	b=LEZB47XcNQlMZ9aRTSX23t0OtlZysxyMIQoxVmhi9oYP23J1Uq2LgT/T0EfHRxsATHr+
-	 4HPuXDsvI+ChiF/iuj6Ja8RDOSfDTy7R9AT163riW4f2pyjxw3PF0+WnZFI/UX/G58mYe
-	 iJIKeGaQ+aJwbaMx2F+FdaYRAriFWjzTr63s7i0XjAcQ0i5M+kX7rg8xtEMcYaqkIFXml
-	 DkMBClnlNLFtY8TfqjZhipEPedumoHMoctR8od6GZASJ7RJcp8zBlu+9UNNYm6GRyxGOm
-	 QDP3oENfM6darue9LPj+jjDYYca42txkeA8+vUn1SjhGZRKDfJJI8MHk4wNgrjnlcoQ==
+	t=1796908236;
+	b=Yzg5QngiV0TqfqqMBglzO5128VjPJqn/Ojddsq2Q3rtWK4gtTwfkv69detdma5nQTl2k
+	 NxZRSvQITyE2ICvq2jp6fim73q1neKmvqB7dGy05RR2HnPfwUtaEV8T7PjkkxQTRNDTFL
+	 pKOav+gOodONymUVZnelZP9GbIgy4yvHOHrtVxX/4vfaGyIGh0cze2sh7wM/NTFAl1gbq
+	 tQNQlvQsVlJFO6mCZbKK+iCr2lIC3EtAqdoEMacKQb/DIiUJuEG3fre42VAeN//j5OOZW
+	 DixqG2XYVfs0NeWDKtwMHG3cfnKwnMB+eGbkwTKa39cI+z5T6Xt0SSIiOYodhNZ7l3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MGHTkefIZxK0JWKzTqyFIp7iZPV2DlxcP6IiboTEK/M=;
-	b=OMUXwziLANkb5DU+97WdK0WuMe/lxo7h4e8zqS0t+7gBTXvqeqtGAsLKxUnHhLb76XFG
-	 /yRfsv5s91FH+Mzd81aBibTSGLoDLFuPk2fEsj+L5w5p2M1J7QJNjQ+Ct8t4LYg5ByKE0
-	 BGP4jJhG+Xd8qXgD4lVurR1IeTo+fNg+tZTAYQc8AbUenvrN+gQxCHdgea/HhfPWhqVAm
-	 QaiSxxasxZMHsxh0RssvAxgxfkvzuGLSsCVDk8c37L3z+GvE01NYEH4rp8YTD01QhzjkK
-	 W4lW58jIv+hms/b/FQA2D9AF80IYfbwsEJsjuwJocjgzNOR4NqQZGS9lCkgFx4hd/HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908236;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=DCTL9BbBtV4oang7q/ukdbtyqzAuEVORirVrEAHXAyM=;
+	b=DrWzCwHkk31c2XE100X2CeK03RNguuvjPNxj2L7PBdI6Si+MO4OQ/LVC90CC2H/MfkSi
+	 qX8sK4eloirgcIkQm7+Wjb3imwwkyOEyw67ma0C1aIVJ6WCz7gFCxNrelpIu5qkDuQLho
+	 DNX1ovdCzaCR3xwjUvBplGCtuCpeFpzG/zlMcWU5Jo64Rx+rU/eT4knHzopuj7CcMGaNm
+	 GlRP/wgPYaIP4mEvpRgZexZFVLjXdMIN2fPGYVLgkcpI97Iz+UAypvACJ4RByvmTAkZ5M
+	 KzRMXyfc69sZLxWLCpjlVoDmpDcuon0hjcc0lKVUux46poDXJ/BuN46voK5sJ30PO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AuuCWNK;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nr4KpM/T";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D28C606A31A
-	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 09:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D28C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FE7606A31A
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 13:10:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AuuCWNK
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1055256f8f.0
-        for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 01:53:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796896393; x=1797501193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MGHTkefIZxK0JWKzTqyFIp7iZPV2DlxcP6IiboTEK/M=;
-        b=0AuuCWNKyB7j3lkalxXe4skN221rYF4rWvMsXQUKZ+bPO2A/awVoAA23KalDrxiIFB
-         W4sjAPO/qVK95dDadv1L4LIE0iyaBqiG/Dk/j/VesQDQSfrV+SOLNmmSK6MVoVJ2zSyc
-         67lEW/0tQJE7G5/MgFr0xcvOO5l5R3Xy1GHDu0MHL6cooV07IZaoElYZ0V3jDWxIyRBd
-         4R0xhxR4PZQTMZtHZYE8uxVwQIxdPDufEPVvxKO52vzhaCJ0fpQVhl17mBuPnkyv+AeR
-         mMDXc55gF9xEIfol5wUGqRGNVxzcIXQlG5kanCA9fP5xX8N/G9FX4MnG1o9z2gTwiE9V
-         g6cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896393; x=1797501193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MGHTkefIZxK0JWKzTqyFIp7iZPV2DlxcP6IiboTEK/M=;
-        b=LiPJWgLtnDe4W2CECCm4yZGMJve8qL5PI2T7BfLFo2UDXAbUJEAYfdgKc+5Auof9g6
-         szexsngbSW3phXvhQfWOCcixVWdq5Hc8SgRBemWbMX8q+yl7c8J/d4BNrhhHuapsE1Y0
-         W1+Q30XrhbScjN9Cq8ThV3i42ZE1uhD4sbD8YLRABwRXSMyHUscwL7In8V91IkERvNcy
-         CRAhuf1VVkfCluQGJNMpaAx0HJNPvoDjKlqVLpNNCPxj4Uql7rKHoJ0WMioWuTesNwok
-         iKFrBer+8qh4ULIuLXwyQJCw3vXeS9CLbt76D4BlchdHH3mb+yPJThKLJqabWvL13nAL
-         0x1g==
-X-Forwarded-Encrypted: i=1; AL+hErHC6qzNa0YXG0Qi5lws9EDm/SkkFgtIHAvWAPCPWdsXS11uUxuTcCB7VNC0W0m06gAv9K+epjijw7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEG7DCupqUW9bILBtyZoPcAGeBpr88xtvQ7N+zU5CJCu+3cr+iA
-	jKiNV4Bly2SRg7ef4vLxKNvydvTnq+x3QkqgAu9qsXxQe0b0TVjwKb6S
-X-Gm-Gg: AZFdTZcNHIYDjsjjt/mqi/Wd7VGA3S4vh0wqG3DQJ6ozuus5bswZYfJZOLzI4wPjYVU
-	oDC1h4MpG8f5epKpVEdz0nIEFRQ6sjokPPK65R6zwBIRQ+NLO1Sz6XV8tcQLLXDRjqtJE4Npc5o
-	TKCIbLoHtADrzIRH0LErk3FC5wDxemhsCkgwzq0h2cIKjMJbVSlGZsrktiC5FmdhzYyPUAMkW5b
-	cVDkENAFuzIYiNEsPK3WjneCELf+6hrH79QRGLvwpQqHVxOJEIKZTE2sNp8xcRoY3xafBotpnQB
-	YkEW44aDlXRJKg3ohZl/kov8uUAkdyA7et5jT2XPHK/4UA+2Px59DkCmTixmOQsfrU4iu3Z4x8T
-	N3+4G0Ct9LzPyCkJ+7OnNQg8Mk4jXgNekN2Wy+r1iZvfRxAsUIKyphgISIfFD83AYPUf70lkS8u
-	o0mJpyX6hVRdjhj8P04Hrr8C32+3CnQS8RnMT5ds2TMw1RcXv0/fc9ztsNeV12G8NWcgnaKWSeA
-	32jQHMYYiaGw6hm689F7Wc0j8sH9L7vVmVHloQTXSXPyS+aLN4ei7OUblYL5DMbTeBGX5kV+17z
-	9/CUYd970v17FJbSVBL0CLIM1HMcjHrxRbWCb1fam00GS2XOv0msJ77cE0jkkHgXrW4snaiOBLs
-	f+Om9AP9MJZs=
-X-Received: by 2002:a05:6000:1789:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4e040bf6df5mr9254940f8f.2.1796896392931;
-        Thu, 10 Dec 2026 01:53:12 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm11094169f8f.20.2026.12.10.01.53.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:53:12 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Chuck Lever <chuck.lever@oracle.com>,
-	stable@vger.kernel.org
-Cc: Jeff Layton <jlayton@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	Benjamin Coddington <bcodding@redhat.com>
-Subject: [PATCH 6.12.y] SUNRPC: Cleanup/fix initial rq_pages allocation
-Date: Thu, 10 Dec 2026 10:53:11 +0100
-Message-ID: <20261210095311.1612463-1-amir73il@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nr4KpM/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CEEA1F0092B;
+	Thu, 10 Dec 2026 13:10:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908236;
+	bh=DCTL9BbBtV4oang7q/ukdbtyqzAuEVORirVrEAHXAyM=;
+	h=From:Subject:Date:To:Cc;
+	b=Nr4KpM/Ta19J7ZpM1qo6jGYQ8ZL/L1Pf5GiXmX/sIc0lLW+jCr8RYAWokdhFDP8CW
+	 PRUVEHD9y129ehsHkkZ6Xf83q4qnUDVCaIbmOvPnTAFiDa3FuSxNmLX+AWZJ4lwjht
+	 vrVaZQAl5BkcdRCXPRyTtng9/j1oSOQQUUyEjNPx1hYU6ZES8kAj2LUQEb1TJw+L73
+	 1OdHt4NhfBuvWzII6WVckknxTIejH9QfkeTcwVm7uFlzOQrALK4+mGtsh2SaccvjyN
+	 pGkOoJ3FnWeVuu9O79UK9vwhEmroVp4giPFZOJw0YctHjEtGoNUGn7PUV6TZXYqinR
+	 ZmGfsn4TkrVtQ==
+From: Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH v3 0/3] LOCALIO: don't recall a localio client's own
+ delegations
+Date: Thu, 10 Dec 2026 08:10:23 -0500
+Message-Id: <20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -97,104 +54,102 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XM0QrCIBjF8VcJrzPcpyXrqveILpYeN0lmaEgx9
+ u65XVXQ5Tnw+08sI3lkdtxMLKH47ONYh9xumBm6sQf3tm5Ggg4NCcVDNF3wkVsE9NwKbRU00Er
+ NqrknOP9ce+dL3YPPj5hea740y/uvVBoueGvNVVtSULQ/3ZBGhF1MPVtShT65/uVUuSQYJwE41
+ 3zxeZ7f4Rp1x+oAAAA=
+X-Change-ID: 20261204-localio-deleg-d07d4e7ee937
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
+ Anna Schumaker <anna@kernel.org>, 
+ Weston Andros Adamson <dros@primarydata.com>, 
+ Mike Snitzer <snitzer@kernel.org>
+Cc: Anna Schumaker <anna.schumaker@oracle.com>, linux-nfs@vger.kernel.org, 
+ Trond Myklebust <trond.myklebust@hammerspace.com>, 
+ Jeff Layton <jlayton@kernel.org>, 
+ Anna Schumaker <anna.schumaker@hammerspace.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2900; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=F5oKQyXBkX7AaQ4vFV+Wh78ibUbzCc+dD1uqioYaTQg=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrGqTGNuSzxuI4RVFmqkbk7T6MkwauNR+PG9SzQ
+ v244iGHNieJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxqkxgAKCRAADmhBGVaC
+ FfviD/9BQRSyfN+enORKGdPKSBua2vTEcuZZHJ6XvEfKGDARBL/qm9kYVmrX7UH6qmIdlkI02AK
+ KCgcLton8kLGYew8+w++JoiIbyMl0iNHYvOXrRsmQE35QxrbS+opNjmTDYYV4bXMOU7q37DKDgF
+ llvGenC9QAk8pwpay7JZFKvljWie85tEFqxSPvF70zdfalQ0zvnvKp3Q4MZ2AsK3pBqyfV6ZTvh
+ YiYCijEU7k9noGOds2hFAWcmu9BvsV+7k8UpFtjin1/4OJZZONI6cxLBvsKXcJQi5dtEg3u+h+o
+ 2gGEpqPiOGdueeHXus+Fkfoc4wJ82U2k2p8D+pPjhViTdnSiJ3pSOui8GvEeuTmiAg4b2yqPzhk
+ YOYvqrIkfiqamQozQL7ooeloertytxx+E3E6a7f9LHmkrnQnGk4n4Gyw4yt1eAqbbS2f4VmxrL8
+ Pr6dRwZUcT+K5cBdM1XBGlt8rT1mqD+DSDL3gofB+dGxC/0j9VPzPKtveqZ8Bo/wwuriPGkAP37
+ vizqbMN8yW5pClx+nsXpyyRAxSMwWft9QAiZVj9Oik3KgaxmzzS8S/s+sOcD6tSW4ct7FI5BBG7
+ h2fcILAXji7wNtTIOcJ6csFSuHCX2EF/LHkW7FbhbSJDXU/TTeoViC7cNQfLUz50RE6k8AIYOJ6
+ TSyeV2NJV3wmwYg==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-commit 8b3ac9fabaa825b7bae850ee7b4580c5cba32699 upstream.
+v3 just fixes up some issues that Chuck and Sashiko pointed out.
 
-While investigating some reports of memory-constrained NUMA machines
-failing to mount v3 and v4.0 nfs mounts, we found that svc_init_buffer()
-was not attempting to retry allocations from the bulk page allocator.
-Typically, this results in a single page allocation being returned and
-the mount attempt fails with -ENOMEM.  A retry would have allowed the mount
-to succeed.
+This patchset fixes an issue with localio: namely that localio opens
+break the client's own lease. Because that open is done from the
+client's context, we can't rely on looking at whether it's an nfsd
+thread.
 
-Additionally, it seems that the bulk allocation in svc_init_buffer() is
-redundant because svc_alloc_arg() will perform the required allocation and
-does the correct thing to retry the allocations.
+Thus we need to do a bit of extra tracking in the server to keep track
+of tasks in localio. The first patch adds this. The second and third
+patches make the localio callers in the client pass in the right info to
+vet the lease holder and breaker.
 
-The call to allocate memory in svc_alloc_arg() drops the preferred node
-argument, but I expect we'll still allocate on the preferred node because
-the allocation call happens within the svc thread context, which chooses
-the node with memory closest to the current thread's execution.
+This is a combined client and server patchset, but most of the changes
+are in nfsd, so this should probably go in via Chuck's tree.
 
-This patch cleans out the bulk allocation in svc_init_buffer() to allow
-svc_alloc_arg() to handle the allocation/retry logic for rq_pages.
+Please consider for v7.6!
 
-Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Fixes: ed603bcf4fea ("sunrpc: Replace the rq_pages array with dynamically-allocated memory")
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Fixes: 88e4d41a264d ("SUNRPC: Use __alloc_bulk_pages() in svc_init_buffer()")
-Cc: stable@vger.kernel.org # 6.5+
-[ Amir: kernels < v6.16 have the same bug but have no dynamic rq_pages.
-  Keep svc_init_buffer() but drop its bulk allocation and add the more
-  accurate Fixes: reference ]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
-Hi,
+Changes in v3:
+- nfsd: record LOCALIO opens with a client ID of 0 too, and make the
+  hash global instead of per-net, so an open nested in another one by
+  reclaim doesn't spare the outer open's client
+- nfsd: mark a WRITE_ATTRS_DELEG delegation written when a LOCALIO open
+  for writing spares it, since LOCALIO writes bypass nfsd4_write()
+- nfsd: no unlocked hlist_bl_unhashed() in nfsd4_localio_breaker_end()
+- nfsd: retitle the first patch, which spares nothing on its own, and
+  drop its Fixes: tag (the NFS client patches carry them)
+- Link to v2: https://lore.kernel.org/r/20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org
 
-Upstream commit 8b3ac9fabaa8 fixes a bug introduced in v6.5 by commit
-88e4d41a264d ("SUNRPC: Use __alloc_bulk_pages() in svc_init_buffer()"):
-svc_init_buffer() does a single bulk page allocation without retry, so
-under memory pressure starting nfsd threads can fail with -ENOMEM. We hit
-this on 6.12.
+Changes in v2:
+- nfsd: track LOCALIO opens in a per-net hash keyed by task, with
+  per-bucket locks, instead of one list under a spinlock
+- nfsd: give the hash its own cachelines at the end of struct nfsd_net
+- nfsd: LOCALIO opens done by nfsd threads (re-exporting a local NFS
+  mount) override the request's client, even when no client ID is passed
+- Link to v1: https://lore.kernel.org/r/20261204-localio-deleg-v1-0-9dcb7d24e425@kernel.org
 
-The fix was not picked up for stable because its Fixes: tag points to
-ed603bcf4fea ("sunrpc: Replace the rq_pages array with dynamically-allocated
-memory"), which is v6.16 only. The bulk allocation was added by
-88e4d41a264d, so 6.6.y and 6.12.y are affected (6.1.y is not).
+---
+Jeff Layton (3):
+      NFSD: let a LOCALIO open name the client whose delegations it spares
+      NFS: tell nfsd which client a LOCALIO open is for
+      pNFS/flexfiles: tell nfsd which client a LOCALIO data server open is for
 
-The upstream diff does not apply, because it is on top of the dynamic
-rq_pages rework. In 6.6.y and 6.12.y, svc_alloc_arg() already allocates
-rq_pages on the first svc_recv() and retries partial bulk allocations.
+ fs/nfs/flexfilelayout/flexfilelayout.c |  10 +-
+ fs/nfs/internal.h                      |   7 +-
+ fs/nfs/localio.c                       |  39 ++++++--
+ fs/nfs/pagelist.c                      |   2 +-
+ fs/nfs/write.c                         |   3 +-
+ fs/nfs_common/nfslocalio.c             |  13 ++-
+ fs/nfsd/localio.c                      |  12 ++-
+ fs/nfsd/nfs4state.c                    | 169 ++++++++++++++++++++++++++++++++-
+ fs/nfsd/nfsd.h                         |   4 +
+ fs/nfsd/state.h                        |  30 ++++++
+ include/linux/nfslocalio.h             |   5 +-
+ 11 files changed, 274 insertions(+), 20 deletions(-)
+---
+base-commit: da690fd5a3355094a20e385ed08a294906277ffc
+change-id: 20261204-localio-deleg-d07d4e7ee937
 
-To keep the backport small and close to the upstream fix, we keep
-svc_init_buffer() as a no-op that returns true. Like upstream, this
-leaves the rq_pages allocation to svc_alloc_arg().
-
-The same patch applies cleanly to 6.6.y and 6.12.y.
-
-Chuck, could you ack this backport?
-
-Thanks,
-Amir.
-
- net/sunrpc/svc.c | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
-
-diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
-index 46a95877d2deb..538ba612059d8 100644
---- a/net/sunrpc/svc.c
-+++ b/net/sunrpc/svc.c
-@@ -638,22 +638,12 @@ EXPORT_SYMBOL_GPL(svc_destroy);
- static bool
- svc_init_buffer(struct svc_rqst *rqstp, unsigned int size, int node)
- {
--	unsigned long pages, ret;
--
--	/* bc_xprt uses fore channel allocated buffers */
--	if (svc_is_backchannel(rqstp))
--		return true;
--
--	pages = size / PAGE_SIZE + 1; /* extra page as we hold both request and reply.
--				       * We assume one is at most one page
--				       */
--	WARN_ON_ONCE(pages > RPCSVC_MAXPAGES);
--	if (pages > RPCSVC_MAXPAGES)
--		pages = RPCSVC_MAXPAGES;
--
--	ret = alloc_pages_bulk_array_node(GFP_KERNEL, node, pages,
--					  rqstp->rq_pages);
--	return ret == pages;
-+	/*
-+	 * rq_pages are allocated by svc_alloc_arg() on the first svc_recv(),
-+	 * which retries partial bulk allocations (bc_xprt uses fore channel
-+	 * allocated buffers).
-+	 */
-+	return true;
- }
- 
- /*
+Best regards,
 -- 
-2.52.0
+Jeff Layton <jlayton@kernel.org>
 
