@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932456;
-	b=t71GagA3XW10FydkpKPC2Qs+5HoEPfcde8y/7bMhoT9UiAK8GBsNGBgvNsxxEBh0e0Xt
-	 00CMB+QvJMkpT8Kqq6t8V0W21OuXJW4l9qgWukNXv2+5j5c1iCRde8dJtRbIB3PX1WOXP
-	 /NOGsYfUQjGUrOp46KL6vhgW3zAFQfgH5KnzjC49rhJGqh7cxZfGNKLjkKRxw468X3l7/
-	 SYOvqjWDPe/DyPMsxYPLz7BsOB0YEFuDdZ4eiDdfTGA02pbDkm80jTbDmeZwT9UkQ4XQE
-	 1VtC8N35FEOUxD6IHWbfU5dgJoareCSm7vEzbjT8ojm3QPmKgmvh7SRrIuA6+0Psz9A==
+	t=1796935641;
+	b=cjtjR0IOwz3D4B5IHJY4uDIF184NZ4HzF92P2aBQu9l38gZ9/5hB+RLK73CUhusOH4IY
+	 ghDsCBFvk9ErSF96KtMzUICMUo25RqdoWT9j+2zBlOlBb6BSDfSsiGUd/wZ7/oTvmc5GR
+	 XlvrBhCYuNfPoPwmrnBoZE/uTHqynNNSMa++a30QhD8n84Bn7aMvpV+CY/tU8vHvQYqJC
+	 4FAggWVgzBMVIpChqaEJYCsbg8bPpcAhjvkoUj6YB+Cny4/5oJsMhMW80YKKvF+JKiwXs
+	 viJ7hJoe0fYx0DrBAFyOwXBzURavvzypgX4dQT4owJllsDv/rY10UQmdQEAI5XKn0cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932456;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=HsHO/KVAmWlEvrqwZ5ZksTiVwjEe5GX3gmyZnWJObgo=;
-	b=PjBwwRrxa8aImWk+rMmQZ7Wta0D1hUut2IouFDBO8ivW4gUwY8s5FqUqIf850AYQK+8M
-	 LRf+zj+gO+SCiDaqFaPkrXzJuA76LfuhtRpbuAyJ93i8MSgaNAh3fUBdhDm9RdE03jMMs
-	 u85P7FXWhtSfB65yhw8qOXZEc99OvyuMN0gw1zj486koT7RR42arqm0vJv375vBPdcydz
-	 mVTkA/LEyBl3jEa3wujdmUlpv0Le+li2zJih/3Q3jsFTcjxLaokT9DALAZYvXCZZVrsrA
-	 H6w4DyTrXgcuW352y9qs/v6p7nwdnUusL6CMZoO7c4CkKVDd1ShmGUBRYla8hvglV8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935641;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
+	b=YBfllDD6Yj/It4y3AjETo/+6TeZBFw9WbFu5QKFjqGVpi0H2mJMP1m6RzJqrUaLxnVib
+	 ic+khiANUo+nvvBdZxPx8U0Mx4gvC1ttC/YPBj4UdFvl+fFVXONxXzmSNdvJ6dY58KUPD
+	 egfQtaPWlloWR9kSm3RTrbO9QbGFus12+z8lPYEkyekz6BYENrq4zLpklXrXPzUtK8LS0
+	 gCwCB4bZvA6MLnWnmg6+L9b2y86miN3AldgPS562ikWHrDafB2aLaUsahQrp2bcgqZSHx
+	 m9hTBgQT6OsvKFj58dXPBF1GcoW8yeWCMZEHFmzr6Lmxqp6Db6bgZub3Oq1nFdaM87A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="t/t4Bp8F";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67027606A31A;
-	Thu, 10 Dec 2026 19:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67027606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Z5UI6rIw;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF41A606A31A
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 20:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF41A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t/t4Bp8F
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A5F0B1476;
-	Thu, 10 Dec 2026 11:54:11 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2AD8C3F7B4;
-	Thu, 10 Dec 2026 11:54:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796932454; bh=YYpsp9MKFNRvEUktYSHvdOUD0gCacQ0heDVgEsXRmXM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=t/t4Bp8Fs9otuYTttxnM9dIolgIUB46TVkOiGRL9eXHJbr21jFLXLrcpc0SXhRClq
-	 cpPiUPISSBUYIbqVY8RPNikpcu6yLyfrmQL88I75K9GwyNES/DRq1SmrPbFooI0Y0g
-	 lP+/Btbz0tmPcFjFDiRsT5gjzpcFLMmSHlrMhiT4=
-Date: Thu, 10 Dec 2026 19:54:09 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Byungchul Park <byungchul@sk.com>
-Cc: chuck.lever@oracle.com, jlayton@kernel.org, neil@brown.name,
-	okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com,
-	trondmy@kernel.org, anna@kernel.org, linux-nfs@vger.kernel.org,
-	max.byungchul.park@gmail.com, ysk@kzalloc.com, yeoreum.yun@arm.com,
-	kernel_team@skhynix.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] SUNRPC: relocate struct rcu_head to the first field of
- struct rpc_xprt
-Message-ID: <axsDYYDhds_qkJtc@e129823.arm.com>
-References: <20261210043318.67781-1-byungchul@sk.com>
+	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Z5UI6rIw
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce1897021easo264201a12.1
+        for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 12:47:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1796935640; x=1797540440; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
+        b=Z5UI6rIwJXmyD0rc8GueTOVdevQRdd7bGB0Lfx3zxdo4+YDbtIrcBc/9XjoFrvQ63t
+         DmlQiAYXBufIQGe7lMb1ykLzr62Dg3qPiJfpOnZPWrW4Do0jx1EcNnKh3ljkdFOhn4P2
+         fd+cdfPoXqUY+do4eqsajf9qPMYRnw/B0gCD8ePZE61bqsBeKMBohBX5sk9CB+GSN0ub
+         r4CW0UXsQieLL4HqJVxpvPs6OQcuXDMyhkjK7vH4nbutdCFJQxxmYRQfMHwEYJtbUS/X
+         GDzVNxUl8/+oq7fKQUEdm+WH6yXi1MygE9/4cAJb7uHrS6hjaRix4sXSztiUdEq7gQiz
+         VfXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796935640; x=1797540440;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
+        b=wxGSrzAkjZK3YDuaptFRfsYDsmW50j77p9YIDqhGgFmowPTlkZgElgEmKCe/2vsEd/
+         +Jfci5IMekhjBxDUb+qzsiBPxBOYn/1ONZVk7qOXs00vpKxyQVIT0/FOpOkITXMbqwql
+         FKUUN9k1fkX3w0/Ve+FHyUNWZUmrTmNOn8wBoHDCqVYWAmZhxhMWBw4IRue39JiZWEkk
+         irNVuMPM9102iqQDD0XVEvHCRNDP7cr1y0+PmKoNEYcAL/xmwNAmol5J+PGgLGC//3rV
+         9dklX+wbwTE1OV4+By549T6htPUDcalHXHPjnXtG5mkZWEyRn3bEZODqHWrwAcsq0llA
+         6OfQ==
+X-Gm-Message-State: AB4q+uGJCmGqcLt1J5bbFaYyz6KTBb816uWHc0pS9GtFCe6QuV6ebTkd
+	WbonquFlEAFNMoN2l2YUq33k3Iqez5QNFiQO4Cz3joeQ/33IfUPQaHTW7PUa6qTTu3hx3+0BfB0
+	QxQELBMN4gB2ZD+9baPhe87jJVb7s7AT0dfdf
+X-Gm-Gg: AZFdTZcpl33t5eh5SfQF3pE51oD2APiOKne7TSnZ6n+8rIHmYbK9pbVSEucj4i4IYWi
+	iRMXCJ5dvNnEkz1Qs4SCQ95sImYR7ltbLrpqz2zSiwhfDVziiBuJ1jV317bmMxddxFyQRLJR9Wc
+	pqMJtzXXs+zlSQzVnzxXdbg5Rgc+2CCEAnzqgT+OxF9aEEvAN8n7ieszsXXl5rb5fKWp5RYvRut
+	FcJEFaCbincIFclCaV7PFPLTHPqluuThikL+Ll87uEX3wDjmoNFsmLmmGgb4FxvtsxLSDmuCvKw
+	zQtIJeVjjnycqDPFBd6//wYEiMk1xJRyAgQraBfOc8tRnh52BCw4NA/ewlBEgY+SoGDS6c6dcI3
+	FP4txmtg75k9vQClvACtj9P45GxB0qvHvUo6HRxU=
+X-Received: by 2002:a17:90a:d884:b0:3a4:f75d:d194 with SMTP id 98e67ed59e1d1-3b8ba800d0amr236481a91.36.1796935640132;
+        Thu, 10 Dec 2026 12:47:20 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e79e9sm39093a91.2.2026.12.10.12.47.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:47:20 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 6B55E340648;
+	Thu, 10 Dec 2026 12:46:48 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: jcurley@purestorage.com
+Cc: linux-nfs@vger.kernel.org,
+	trondmy@kernel.org
+Subject: Re: NFS close does not block when server is unavailable
+Date: Thu, 10 Dec 2026 20:46:48 +0000
+Message-ID: <20261210204648.219067-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHeb9+=3d+yErB+a0rhW0v+n1kV348E+8veznYszXzkkbOMVJg@mail.gmail.com>
+References: <CAHeb9+=3d+yErB+a0rhW0v+n1kV348E+8veznYszXzkkbOMVJg@mail.gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -63,78 +98,52 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210043318.67781-1-byungchul@sk.com>
 
-LGTM.
+Hi Jon, Trond,
 
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+On Mon, Apr 6, 2026 at 3:49 PM Jon Curley <jcurley@purestorage.com> wrote:
+> On Mon, Apr 6, 2026 at 1:58 PM Trond Myklebust <trondmy@kernel.org> wrote:
+> > close() does not need to guarantee that the data is on storage, because
+> > POSIX doesn't require it to.
 
-On Thu, Dec 10, 2026 at 01:33:18PM +0900, Byungchul Park wrote:
-> While compiling Linux kernel with dept on, the following error was
-> observed:
-> 
->    ./include/linux/rcupdate.h:1084:17: note: in expansion of macro
->    ‘BUILD_BUG_ON’
->    1084 | BUILD_BUG_ON(offsetof(typeof(*(ptr)), rhf) >= 4096);	\
->         | ^~~~~~~~~~~~
->    ./include/linux/rcupdate.h:1047:29: note: in expansion of macro
->    'kvfree_rcu_arg_2'
->    1047 | #define kfree_rcu(ptr, rhf) kvfree_rcu_arg_2(ptr, rhf)
->         |                             ^~~~~~~~~~~~~~~~
->    net/sunrpc/xprt.c:1856:9: note: in expansion of macro 'kfree_rcu'
->    1856 | kfree_rcu(xprt, rcu);
->         | ^~~~~~~~~
->     CC net/kcm/kcmproc.o
->    make[4]: *** [scripts/Makefile.build:203: net/sunrpc/xprt.o] Error 1
-> 
-> Since kfree_rcu() assumes 'offset of struct rcu_head in a rcu-managed
-> struct < 4096', the offest of struct rcu_head in struct rpc_xprt should
-> not exceed 4096 but does, due to the debug information added by dept.
-> 
-> Relocate struct rcu_head to the first field of struct rpc_xprt from an
-> arbitrary location to avoid the issue and meet the assumption.
-> 
-> Reported-by: Yunseong Kim <ysk@kzalloc.com>
-> Signed-off-by: Byungchul Park <byungchul@sk.com>
-> Reviewed-by: Jeff Layton <jlayton@kernel.org>
-> ---
->  include/linux/sunrpc/xprt.h | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/sunrpc/xprt.h b/include/linux/sunrpc/xprt.h
-> index f46d1fb8f71a..666e42a17a31 100644
-> --- a/include/linux/sunrpc/xprt.h
-> +++ b/include/linux/sunrpc/xprt.h
-> @@ -211,6 +211,14 @@ enum xprt_transports {
->  
->  struct rpc_sysfs_xprt;
->  struct rpc_xprt {
-> +	/*
-> +	 * Place struct rcu_head within the first 4096 bytes of struct
-> +	 * rpc_xprt if sizeof(struct rpc_xprt) > 4096, so that
-> +	 * kfree_rcu() can simply work assuming that.  See the comment
-> +	 * in kfree_rcu().
-> +	 */
-> +	struct rcu_head		rcu;
-> +
->  	struct kref		kref;		/* Reference count */
->  	const struct rpc_xprt_ops *ops;		/* transport methods */
->  	unsigned int		id;		/* transport id */
-> @@ -317,7 +325,6 @@ struct rpc_xprt {
->  #if IS_ENABLED(CONFIG_SUNRPC_DEBUG)
->  	struct dentry		*debugfs;		/* debugfs directory */
->  #endif
-> -	struct rcu_head		rcu;
->  	const struct xprt_class	*xprt_class;
->  	struct rpc_sysfs_xprt	*xprt_sysfs;
->  	bool			main; /*mark if this is the 1st transport */
-> -- 
-> 2.17.1
-> 
+Agreed, but this is about what the next opener sees, not durability.
+I reproduced the problem Jon described with two clients. The second
+client opens the file only after the writer's close() returns 0, but
+still sees old data.
 
--- 
-Sincerely,
-Yeoreum Yun
+Both clients used NFSv4.1 hard mounts of the same flexfiles export, with
+buffered I/O and no delegations. On A (unpatched v7.4-rc6), I injected
+NFS3ERR_ACCES into DS WRITE completions for five seconds. The injection
+changes the status A sees, not whether the DS accepted the data.
+
+  1. A overwrites an existing 8 MiB file and close() returns 0.
+  2. B opens the file and reads the old contents. B then opens it
+     again, truncates it to 5 MiB, and closes it successfully.
+  3. The injection ends and A resends. B reopens and sees 8 MiB of A's
+     new data. The delayed write undid B's truncate.
+
+Commit aded8d7b54f2 ("NFS: Don't inadvertently clear writeback errors")
+switched close() from vfs_fsync() to nfs_wb_all() to avoid consuming
+writeback errors. That also removed the resend loop from the close
+path.
+
+What worked for me locally was retrying the flush in nfs4_file_flush()
+while redirtied_pages changes and checking for writeback errors after
+each pass without consuming them. With that, A's close() waits until
+the resent writes succeed, B sees the new data, and the truncate
+sticks. It doesn't change DS recovery or LAYOUTCOMMIT handling, and it
+leaves the other callers of nfs_wb_all() alone.
+
+> > The problem is that a system
+> > that relies on resends, and that doesn't block new writes from
+> > occurring is inherently prone to live locks.
+
+This uses the same retry criterion as fsync(), repeating if a pass
+redirties requests rather than waiting for the inode to become clean.
+Repeated redirtying can still keep a hard-mount close() waiting.
+
+If that sounds like the right direction, I can send it as a patch.
+
+Thanks,
+Tim
