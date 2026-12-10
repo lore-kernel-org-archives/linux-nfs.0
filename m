@@ -1,49 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908240;
-	b=Tg8EoBawS/a0Ka0KQDYucHQQc9XRDGQuiCjx8TxYuzcTmWkF+iEaWJvMsEae4S0bn5Um
-	 fAsGzMJyg6WksDGXMDB8JTbzap0YaBH+ssZCKykHDU01yh4bXgLZdq1c4XTF9VFf6XHtD
-	 6CUqZpV5/MdVlvijb1UVN06eZny3wQ8L5uGXUN0PlgLI8qVPUHzFWTgpFE+hjH03oFD6g
-	 EnKXQMIMkqCw8FUZjLX0ud+30nBwoSfhP/ARwew6oQhZxFrHt6jkFdPoD+TbL7JP/0gwT
-	 J5OVV/UBw1gUH4DfoE/WfBPh9KAJ/wjhII8WDdC34SnARboTp5hh2J766zuazM9Bx4Q==
+	t=1796909724;
+	b=5Ky7uadYb/StjuxQiD0R9FS73ParF4a1cv0muaxaJAvqcucwCYURK+yFzdMRMWENe8Lh
+	 r5YwD9gjPn2HL2NNuPOGtu44kcPO34WhlhH9ToBO6pc3J4i1E75bVaPswfGtOvyNG14gc
+	 xB+FT06OeD/WdI79Bdv0mieLm7obit9Ha8Hmv0ZLyaA/1QKBZBOoHVnfKuBxGXcCjxopg
+	 +VZ0D2DkmiSWNnQ/ZbAsVrZp3A8HAc1+TDWv4L1b9824jQh4tkZRoUL7FWz50d72AVGPP
+	 PN+1IoH6XliD6Kj9oB72wjxs8whaa7UjV4MMM6Ky/8aXH8AdH4l8ZXyd2S7zT1h+9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908240;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0/Nvk45YnrTLKlhk3kP5Na3aCat3gtIXz3Vwce16XY8=;
-	b=nkeqRGxswR1/XXkVS5nqFq+79JdNF4H8IXb7uVd/FiMCePrUzk7JiuksG2/nKMV7hzly
-	 v7QRNym3H3wqS0R2Gnrskx5qh3ZJKWiUPrB0g8djWCwUpNUWAB5tDW5rX7a2vKQWVayr4
-	 1PBcGClwOrhh/ROUIH/y6xDginbgoVAg05EkXBZUxT8NPmRWuAi6TOf3Yf321oihStgXM
-	 rL0uF7p2KoDF+z5NmrC7VnF+9P7QmFMxgmMtCnBIHhS+pM4K2wPif6BPaFogSd2nXu+av
-	 Lb9qCErT+5hnVs3LH93Jf4zmkdvK9sv6mkgP9JfE7n/YYsbcfkyrd9D2lPFJKwhjc+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
+	b=F2G4NGysriXVNt23cwRLVmKW8U6L6zq1J+LWK1gy0c2PAnuI+E5DFzGFR+HihV9Y1o+j
+	 g0DDIM/kgSx8Rc8ToDOE8HrLN2gTelrj7DFdA/TuF0QTkZuqR+hgk341Ia5FAL2b4g+ug
+	 pq9pTeZr/7k4lUcLfUOh9O4yxtW4Vw3vZ5PqpXgbtUaI+st44gTTkHoAlpUxEEq7JfEfF
+	 k4APoClcaPtmSbYhbU5Ut/AyO+a8zXkZe9oDA2CNgOPaRVZH5U1ZjdCIo5oHECa8+QsNw
+	 MyF5QM//3Cb56mEeoS7/EiqAUabHkC6PQex7xzVy8B5ACA3CmedIozaAOeBsfw+XqTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPfwkwXI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B596606A329
-	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 13:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2DD606A33B;
+	Thu, 10 Dec 2026 13:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPfwkwXI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5ED1F00A06;
-	Thu, 10 Dec 2026 13:10:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DC271F0092B;
+	Thu, 10 Dec 2026 13:35:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908240;
-	bh=0/Nvk45YnrTLKlhk3kP5Na3aCat3gtIXz3Vwce16XY8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VPfwkwXIO1DOCT8wX5O81CxOUk1/0DQscL/oj99oxXIbWG4blV7QVwRfW0t1lc/10
-	 h/HFuwycIehJPiDzQVZ7RVYp1Aev+HVwTGtayRFXFaHbQIsxj18hNJWulUU+YQpcrc
-	 1boih33WNgLzcxFA65t4T6AYJxRnek3XAsxilGZKUzzHudlbk0T6AxAulmqfEnpk4n
-	 fI5Tgb9x93/BUKjBFp8qwDbs6Pn1AwtPL9Dkbhi3qqsJKCSeeMoOOIqTDf46+9yHCK
-	 dTGO5/En5T6BSipE4qzVfeFppJUbY8DQso3VbuH8iLynh3SAMvd5oKd540qh/kG4I2
-	 jQn/IykCx4xcA==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 10 Dec 2026 08:10:26 -0500
-Subject: [PATCH v3 3/3] pNFS/flexfiles: tell nfsd which client a LOCALIO
- data server open is for
+	s=k20260515; t=1796909724;
+	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ahuSj8XlSIrPp8i1d+2AYxurJsWeMjEfY6Vvkgo7lsV/U6miNQh1bhDJANA+rWbcv
+	 4plDyDAOFxHGlckIIMt5i/5s4QWAy/YPksjTPUKzXYzQtHAoETOcV0M0OXlPR8bzp7
+	 0pDEUMRCcrL9WtQZqlxgoeQAeGIO1ybIKwyVvJ+ajRMwdBsQYdr+jj1dOYGnoQdSEV
+	 Ngx4VydEbGHxdzSzhGJBHOt2vdacNOxtkSk1nUhfEafm463qqUOW/D/t2BIqeXKqaS
+	 l+FS7Ze8NR9KlSK0knLEPKkCV0m35ri/Bpq9XjPTvlsH07qsCSXCRNjQpgYV9Ypci8
+	 hKdUVuCxJOecg==
+Date: Thu, 10 Dec 2026 14:35:17 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andrea Parri <parri.andrea@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+	Anton Protopopov <a.s.protopopov@gmail.com>, linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-nfs@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link
+ and on inode_getxattr from nfsd
+Message-ID: <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
+References: <20261205143944.45754-1-parri.andrea@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -53,82 +66,52 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-localio-deleg-v3-3-e5f34f53310b@kernel.org>
-References: <20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org>
-In-Reply-To: <20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
- Anna Schumaker <anna@kernel.org>, 
- Weston Andros Adamson <dros@primarydata.com>, 
- Mike Snitzer <snitzer@kernel.org>
-Cc: Anna Schumaker <anna.schumaker@oracle.com>, linux-nfs@vger.kernel.org, 
- Trond Myklebust <trond.myklebust@hammerspace.com>, 
- Jeff Layton <jlayton@kernel.org>, 
- Anna Schumaker <anna.schumaker@hammerspace.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1890; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=lDsWVdmK5MNNtPwe0teNoK4w1QRUhY6zpF8pFZMne/k=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrGqTKMNgbnRryU1Oc+HhgmpEZ+ABIscAsntj+p
- rtC2Cd2pl+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxqkygAKCRAADmhBGVaC
- Fc25D/91vXZCKORnR8vepkvSEBXaeUZ06A5wTBOCPVa3xpaCxmJ9CMln1rciudHHDPMvjZ970gd
- 1pNCjuPtSYQqe9dKBuSlZvcUtk5x4MkDovnhW0oDFBQC/hoVrNAWpaI4K6Uvd+N6wxcpqN7zSqM
- 0lG0/M5ByND5tibY34Vi1xz/FALBiXtGgGa9h0Tf3a68LH+T7cnUMWGUpBXTAce0VXadB7oSPbv
- iNeOzlkT1kqme9VZNrvQrxkhbI0uaTqIoM+dVCE93p+hrsL1kezmpWHdtvRh+C8yyV9Gh4HZnHi
- FgBJ21+sfr3FKCS2nN7WhkHCulr8kP7aeXopbxcZ+DWlJDG1xf4YW1DGgOn32whS6GOC5kIAKvQ
- jh0ur8hjjdCnf/KukeFEBc6TVoOukTZk3dNaj/QSuY42HiGJHYT0xes286l5I5rVU88M2i8eO6W
- +ek6LBpb245A6mYfxdV0h4drTVfdTOX4yCRhhkLNj70HyytcMqHknu00fFl01QR81pttmwr0+kv
- cs37QZ6niHQ/1gYpngrp3RRJ4DeAUAHDmyGWcoISRux1ALlEY0VRieXvRg3pGBXr/i9Vs2a1TxK
- O8lNQ3Vbi/bl0diX6UIYDgQYy/RXzmqZhIe+KXOpV3qJwhqPFmQMwhoN1GEbA6+hY76Mgs/O9ar
- +Y5aimn2VEVbK9g==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205143944.45754-1-parri.andrea@gmail.com>
 
-A knfsd that hands out flexfiles layouts names itself as the data server,
-with NFSv3 and the same filehandle. When the client does that I/O with
-LOCALIO, the open goes through the NFSv3 data server client, which has no
-NFSv4 client ID, so nfsd recalls the delegation that the client holds on
-the same file from the metadata server.
+On Sat, Dec 05, 2026 at 03:39:43PM +0100, Andrea Parri wrote:
+> On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
+> calls bpf_set_dentry_xattr() hangs the calling task in the two cases
+> below.
 
-The I/O is covered by the open state on the metadata server, so pass
-that client to nfs_local_open_fh(). Its client ID is only sent when the
-metadata server and the data server are the same local nfsd instance,
-since client IDs are only unique within one server; otherwise leases
-are broken as before.
+Yes, that's a known problem. I've been describing that at LSFMM, at LPC
+and on the list multiple times now. We need a generic bpf solution for
+this to annotate locking contexts meaningfully.
 
-Fixes: d488b9d01fbc ("pnfs/flexfiles: enable localio support")
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
- fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+LSM hooks are called from all kinds of contexts. Whether the inode is
+locked when a hook runs isn't a property of the hook. It depends on the
+caller:
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 8ed5f96e9706..055527b9d13d 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -172,9 +172,16 @@ ff_local_open_fh(struct pnfs_layout_segment *lseg, u32 ds_idx, u32 dss_id,
- {
- #if IS_ENABLED(CONFIG_NFS_LOCALIO)
- 	struct nfs4_ff_layout_mirror *mirror = FF_LAYOUT_COMP(lseg, ds_idx);
-+	/*
-+	 * The I/O is covered by open state on the metadata server. When the
-+	 * data server is the same knfsd, opening the file there must not
-+	 * recall that client's own delegation.
-+	 */
-+	struct nfs_client *mds_clp =
-+		NFS_SERVER(lseg->pls_layout->plh_inode)->nfs_client;
- 
--	return nfs_local_open_fh(clp, NULL, cred, fh, &mirror->dss[dss_id].nfl,
--				 mode);
-+	return nfs_local_open_fh(clp, mds_clp, cred, fh,
-+				 &mirror->dss[dss_id].nfl, mode);
- #else
- 	return NULL;
- #endif
+* nfsd calls vfs_getxattr() with the inode lock held shared
+* getxattr(2) calls it without
+* in path_link the source can be the very directory that filename_create() just locked
+* vfs_link() never locks a directory source because it fails with EPERM before that
 
--- 
-2.56.1
+So with a BPF program like this loaded an unprivileged user gets an
+unkillable task that holds the inode lock of a directory forever with a
+single link() call.
 
+I warned about this.
+
+IOW, any kfunc that takes the inode lock from a hook has to know the
+locking context of every caller of that hook. A static list that
+guesses it based on the hook can't do that.
+
+d_inode_locked_hooks was already wrong in the other direction which is
+what 35d442ed1f86 ("bpf: fs/xattr: don't assume the inode is locked in
+path_unlink/path_rmdir") fixed. Fixing up the list for these two cases
+just means the next report will be about the next hook.
+
+I repeat: We need a proper solution for this.
+
+These are kfuncs so we're free to restrict them!
+
+bpf_set_dentry_xattr() and bpf_remove_dentry_xattr() should only be
+callable from an explicit list of hooks where the VFS guarantees the
+locking on every path the same way bpf_fs_kfuncs_filter() already does
+it for bpf_inode_init_xattr().
+
+Everything else gets rejected at load time.
+
+Song, or someone else on the BPF side, can you please take care of this?
