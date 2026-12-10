@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920518;
-	b=NEdmeUGHmzWUHqH9TD22oV0Er2HwlJnuMFpZMF55iECdUiuhfMzzjvXkZehUba8qsiom
-	 FLUpdzj06zLGgJDpvpl/i9pF2soRoEHj+ac56tLmMhMz67g9DSFOnEQIaYtHeeD7T9LeF
-	 p4z7SnL6QIcUUQ+gZm59XXo38n/c4UmwVr0W0XA5hGJ/v0KVwjfYRPsIVo7qYu0+lkvLa
-	 hnA6v12sc3ZxztbgmZYl080ByyVMzVKLiyxMVrDWgz9wBVqYYGUitSCHRQY/Aw6mNY7AM
-	 TSb+Aucm2UzoF7TAeLUXrGQjthYCIDEpzMcfFK/InY6tRJHUbmpEpzugyX6EW3lPZiw==
+	t=1796921258;
+	b=Fa2fo/0UVLaWs+FZgB2oC1mF5FuU2cGIwMXtMYK8XQAH5ywSU+cX82Dnh4PLqkj4oaIS
+	 cwQOAHL0vjvn7v5HY9DCQIJZtDyVUEkwUj4xz8a+sF/1oDkJ/HjEjhzUd6hUqdb7kJsvL
+	 AoVX+HdCZZswZiS2XPbJQrbPW8JskTphVx2hLUIHF7axyXZunerWyVR4w0ZrdrRzC+KNb
+	 +/at+hEm0Sfs/cvFQdAPf94Aow4BRPakDpUfyHjZ97Ean4wlq7xcbo71r6a9Pp1I3aSRy
+	 5zFnZSq9WzV9S7vHK0a0PBs0EINRZxJ0980SQE/Y9FvSm9amRDb5duAFYNvosj9X+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920518;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921258;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:X-Mailer:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hObrOet8ynYQ1/Zn3v+qFatt5psUqjCYTV6lRz26ZBw=;
-	b=A2tFqf1qsAJ0HAiLqfFrdrl7u2LvI9wJ/OMRF20RS9nStwTLVCC6p4joVxWUqk5TLQO5
-	 hF+WxWhhLlRCsofW2LC02znuKwH2GIh8/ud5vY3+x86x+yD2g6FD0vaYYtPLpZQNHOaQJ
-	 UEQrh1tW/U7zpXt6mVtxR9OcCPDtb2N3+nFI3MkED3CiuLLoHhtBMbww5202k2ZNbbPec
-	 OpW6Ite/mAYhv9cQ/4Gyrm+csK470In/7TUihzGquBdOxVVwxtF+huFaAzaq87+7uJJ7M
-	 wOZEuHq76Pk5FdBtT3q4Y1Wm3CTn6+kmflC12wqrt1b4bF4KJLDl1Rbbs4DQk++b86Q==
+	bh=SW56ayE9oMAX5iMvMC4oBzm/Rup93quoHAONuSTNQQM=;
+	b=XrE4hEaAnraF0v8EsIZ7+NCFQk+w/yjFgJiklar/UAuxkr4Z9x8jLIrp/8JlVswgQX2m
+	 Mt2u+fZgXargHrsEMjgrNH3SfbSxtsWnHLcN7oPBBefWs6kh5kjiwFabH05eQX1Qb03Dp
+	 0BxtNR6KmAIizYJlo8P7GYax4jVQ816kNXRWqEPzuae356E+TBwo7bSvXb8x28UwfL5E8
+	 mp6tq8wFNHjn8/9cweYm7K58xSGYqzHDfakWXUzivlYGN+TRCz7pfczMX/AMAI31tcpqr
+	 tLcA1FrB6scYW2H/Mb+Qg+9+KutLRHXaTsABOIxR/qJ4bbU6ZyXMMgjLNdmc4TtvFgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VREREko1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=hammerspace.com;
+	spf=pass smtp.mailfrom=hammerspace.com;
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=I1GZ3RVJ;
+	arc=none smtp.remote-ip=209.85.167.182
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073BA606A31A;
-	Thu, 10 Dec 2026 16:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E191E606A31D
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 16:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E191E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VREREko1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90EF91F00A10;
-	Thu, 10 Dec 2026 16:35:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920517;
-	bh=hObrOet8ynYQ1/Zn3v+qFatt5psUqjCYTV6lRz26ZBw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VREREko1MdYsIpdFPOZ7/jurKAhnCHE1UbNCsIQ3+bROYze9MCh28vkpyrdIXEogD
-	 WZ4CkKjL8pqXTWvRwAXioTiC6PoVlMb7Sdpelp0IwMO81Hbff1LdBsq1jq4mktFP6/
-	 /RZ4DPCi3rRgHG6YC3JXJvVOuI/4oQWz65MmSp3OaWvth5cqwnM80e4XnXaqGlCLZC
-	 NNjjjT3JGqJjh/PWg4K5DnllfcxmAh/4Z6+EUi33nI+eg0VPwpDZ6fkEYlfA9PlvP/
-	 W57tc4OSy0Sq6RUgSBzM07RPSO1pF9EAtXc10MIm9obQ/6R+znYufYFqUhqf7tFOtm
-	 qL+32UB83c6sg==
-From: Sasha Levin <sashal@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Daejun Park <daejun7.park@samsung.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Mark Brown <broonie@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pnfs/blocklayout: include linux/pagemap.h in extent_tree.c
-Date: Thu, 10 Dec 2026 11:35:15 -0500
-Message-ID: <20261210163515.3829656-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210151810.GA8698@lst.de>
-References: <20261208012755.2570332-1-sashal@kernel.org> <20261210151810.GA8698@lst.de>
+	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=I1GZ3RVJ
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-5722bc8ddc5so2005b6e.2
+        for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 08:47:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hammerspace.com; s=google; t=1796921257; x=1797526057; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SW56ayE9oMAX5iMvMC4oBzm/Rup93quoHAONuSTNQQM=;
+        b=I1GZ3RVJutRg8CB/A4s/FbUTMYV/8NYriCGhoqJ7+2+98oImgDBCL8dPfmBeg7g9nh
+         Bol0nY9BA7jad3c40FW7lZIlQfvR+kQRGb2tpPRFnYSptKBfqLrL88H4aIVlovRCSu03
+         Iz1NBaeEiBX2SmO7OJpFPkE/Yq24YvsYahP63QeecP7Gg9pUX9482n7FhP1rFM98v2ai
+         38xy2/NSdUfl4woWWqxDQLdamTnqeg3JP1jdkpA0Pqh2d3WeqGzywY4570j2jXUDTPkW
+         /h3UI62pzt4zTsJHDVqjPnbzLi31fmMin3cSB4nIdwwEcy94qmgwGQ/nlsIhfVItFI7d
+         HnvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921257; x=1797526057;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SW56ayE9oMAX5iMvMC4oBzm/Rup93quoHAONuSTNQQM=;
+        b=kbbBtKXrBt+0G7qy0eOhEDEdEPgM0hThCnhBsX9Gk/dPfFCtOPUa/KEx6WQle+0HGi
+         ArB8oNIoigNghAo8TYino2GREiRtjidLxGJBozyzWXyHyLKWTThJwU2RBxP2CaXaKoRE
+         VbdcIH929Bn1zTN9TkbHe3xAcdSgOMPTmjcAFH64328ZBwTet4QWMRxoUKzs3DQugSO1
+         +bE2Cjaw6GiFbRiGcLPZv6wHufg6Y9/XFPjvtVWDDNw5BOJvmcRO3vFT6tR8U9zZIx8t
+         BqWjYtRdhKFCrYsp+5BZmiAGOXb/ItYXQrcjfJbOeLsi+J+xP7xguQIQPwqU2rEnCFx/
+         wFfQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1gcV+V2jJ9qZRQ2Bl6slcJmDyeuF43NbI9S1qonL7K/vsVuRnVRa76jCjQ0Xl1hqBBargZFz4bwc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvBdM2squFfv5LqqtIXUaBwv/G9yGLcgmUgUKJDlz/1cteI7fA
+	vvTGp9YHTYSiuGvRGaDCgfbZT9nribLsxmGF59EFoIzikTC1gIhC4jxR07nvHEFvQKE=
+X-Gm-Gg: AZFdTZdnE0e8G/iTC9zISs+v5KFg5G9sED3Q24hfHtnytoj9t9Tf1zqtYJC6tuE4JRe
+	Sff/jEtmKE5/H8r3u8pMUtkH0Z+XfiEI2nz76zXM3wqlNG9RS0IQ8XWHoHC8CKWSjyAR+HFnup8
+	JJWu/oyuMhVM/NCkCJK+bBQF3eZjP9A1cr60lmXPqgFxlSEzWcHP4e+1NYgtFR/8QYkMKxychgx
+	qhugQfefVpQrsWX1GKJCXMW/KY6pElnHdH79NObePRsBdr8sv7jwE9gg/CzYTFsnmSIHC4R2tjo
+	PvGSRSI0U+YDFhOC1Rj1OehmDlICgD6q+rB7wDtk09r4zK+P8eH7dkZCBRD3yadTs9JsATCvTv6
+	8doVZSVRQNiYyGb4gXZKlBIVfJwAMPF+s3cRuuIelldFwRC6x9eDqzYvhQGojONcdRQqUYGdlmH
+	NX9QpVreEZ+d5dSAQEh0oFBZ2z50NwhxCy1Kd1OA1ITz1xqJvBYcwfS4phWEjlPg3nVR34D17RP
+	rjxvviO+vvrgoiYMqnTEnuQeyo5ne0APk642A96aPq1VwoVIkpAwYRg6ezjCQMKV4vQwivcym9j
+	L0DqfA/VreA3Nqtofaod4YcDqxXoJvTNHC5nUmnoOAqRwciH
+X-Received: by 2002:a05:6808:13c7:b0:4d6:90f3:74a3 with SMTP id 5614622812f47-57f93efe462mr5934201b6e.46.1796921256741;
+        Thu, 10 Dec 2026 08:47:36 -0800 (PST)
+Received: from [192.168.254.51] ([66.97.168.37])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f96097180sm4072688b6e.13.2026.12.10.08.47.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:47:36 -0800 (PST)
+From: Benjamin Coddington <ben.coddington@hammerspace.com>
+X-Google-Original-From: Benjamin Coddington <bcodding@hammerspace.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Christoph Hellwig <hch@lst.de>, Daejun Park <daejun7.park@samsung.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Mark Brown <broonie@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-next@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pnfs/blocklayout: include linux/pagemap.h in
+ extent_tree.c
+Date: Thu, 10 Dec 2026 11:47:33 -0500
+X-Mailer: MailMate (2.0r6272)
+Message-ID: <02E747F1-4AA2-4357-B31C-88139068564B@hammerspace.com>
+In-Reply-To: <20261208012755.2570332-1-sashal@kernel.org>
+References: <20261208012755.2570332-1-sashal@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -66,20 +104,42 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 04:18:10PM +0100, Christoph Hellwig wrote:
-> I don't remember having seen that pagemap.h removal on any list,
-> btw.
+On 7 Dec 2026, at 20:27, Sasha Levin wrote:
 
-I couldn't find it on lore either. It's 5d5e31b22113 ("nfs: Remove
-pagemap.h from includes") in Willy's pagecache tree. The series only
-went out as a pull request to Linus in August, and has been in
-linux-next since then:
+> Commit f770d34f7112 ("pnfs/blocklayout: report data lost to a failed
+> LAYOUTCOMMIT") made ext_tree_mark_committed() call filemap_set_wb_err()=
+,
+> which is defined in <linux/pagemap.h>. extent_tree.c does not include
+> that header and only gets it through <linux/nfs_fs.h> and
+> <linux/nfs_page.h>.
+>
+> The pagemap-headers tree in linux-next removes the pagemap.h include
+> from both of those headers ("nfs: Remove pagemap.h from includes"). Wit=
+h
+> the two trees merged, the block layout driver fails to build when
+> CONFIG_NFS_FSCACHE is disabled:
+>
+>   fs/nfs/blocklayout/extent_tree.c:756:17: error: implicit declaration =
+of function 'filemap_set_wb_err' [-Wimplicit-function-declaration]
+>
+> With CONFIG_NFS_FSCACHE enabled, <linux/nfs_fs.h> still pulls the heade=
+r
+> in through <linux/netfs.h>, so allmodconfig builds do not show it.
+>
+> Include <linux/pagemap.h> directly.
+>
+> Fixes: f770d34f7112 ("pnfs/blocklayout: report data lost to a failed LA=
+YOUTCOMMIT")
+> Reported-by: kernelci.org bot <bot@kernelci.org>
+> Closes: https://d.kernelci.org/i/maestro:e6c2e817bbb13b4860911e73ce6c66=
+ae2729dd90
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-https://lore.kernel.org/all/apG8g-5krNRUFUuD@casper.infradead.org/
+An easy one:
 
--- 
-Thanks,
-Sasha
+Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
+
+Ben
