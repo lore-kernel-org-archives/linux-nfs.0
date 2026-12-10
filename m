@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908238;
-	b=NCmv3hRDzly8bMnWq5HPmJQUqd4ufQOuk+lp7Bsz+OFsjuYqR3t9z3MraMwecRWMILyi
-	 5aYut3kM7NCyj/qnJKhl+FbfjsYrs5XkPwmoIO4oSkJmvaijXMMe7PtOmuKfbWjTVdMe5
-	 nd5rI+HEoETNtaWO/jbwJHEDk+hmgy6SNXwlzQPltfwvq8Slt/Wg/tu+rMFJLaCUyoXi3
-	 rtFG8gY8FfDw+czggVVA+Q+2P5kWKZTZ7n232QlsBbWt1Mse3tmLHcslai1wlV+qq8/Uc
-	 bKVbFdYOd6RiM4W02aNC+7qgOMjmWPtZb8MXY0CuYv+K3lxKc4sZ9p5zj3NSXtmbIUw==
+	t=1796908239;
+	b=HOgMBqP/DZU5sWKHRWcw+7XwU9YTnbjIrs2zk07joi1Tbp3l+uTDsT7/tWNf1DGf0ngW
+	 2hPdsRminFtLr1+U93bV1zfq//TzYQKyeb2/mxu/jLEkj5wYUvsl19e/OqGVM4zdMdIFq
+	 dqc6JhP8QxIPADg85ARj+kMq1/02RVUU755GzhwW91J+Jvf6YWj5SeVU/ozsSN3XTLSEn
+	 //Wewa3VByeNtu2hBW3/SwT9M+4LYGEFz6KNItGN5kJfxnIXHOuv4NEZz6i04bt1OAGGW
+	 qSZf71TCQ+n7qok5k7hGLvNbBNyXK490Z3o8FRAPajvK6A+UidWnbedGSrSSV+eAlQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908239;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WZkoqGscDsPA/NzWpzEtzJAudlxOhyps2lq83WRRd6I=;
-	b=HwyGnrDrNE9xR4WwpGqRjU00mMI64TKH8O65gCv1s0NIV7DkUv6yaIQFGxCupq/iEtWF
-	 ylA5ujy3OjkAZcZ9GlPVQ468NwD9yvt6UEBYw3Ci628Y+BOkFAGnBrr1rs9NgSmuOCCj2
-	 v5h3ENaFJUZeT2yIbi5s8OZExeNydzo1QrqcvqhO/YH616oc0VOxfjpinRgQrQXZ9xFlG
-	 9laaGp7BQTWAoNu8+Ln8sjg0m3BcqXHQhmZ9MFBkA0D7L8Be63ZWUmWlpa5jZ3+xCaZMh
-	 /lcdtI/rTVsYpf6+BKmBNgOiEwQ//DGAu10EKoBOSbHnB5ClPQfxRJSCJZEp++Ewasw==
+	bh=zyG5uuYiwRgueoYO9AB2v8pnnhky+3yyxapQSFm1u80=;
+	b=CMC7inEBq6hN+GD6d/vRMyB4AOFRDHg5VCM4z6h12DHYt8tImIDyJ5oMVQnk1R4TBrWj
+	 bfsnnUGw30pY4U6TMUJxhV9lGDVnFXUHV/CN5IN1HzSiRHXjr2o3ShLdmDaUNF60i8DLR
+	 Go680vmjvSNng028eSKGgddNoKlF/GiSoRM+IqbJ6bnzEKSvwQboNJJxoI/LFF9SW3RdJ
+	 EepY4VMtUhJrg8jorIk8a4OZkrOZwmiuZKhJtuEz0OIkolg8jJL8F4YcEyNDqBuljZ8wr
+	 DGKOiRGlm6uqrVY+EzdLZxKYcXQdEpVzlecaVVYmpqLk08IDOLpLNgR+wwfiSW7/IiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nJRE1Oqd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXvuRhHg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2FD606A31A
-	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 13:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD4F606A329
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 13:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nJRE1Oqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFCC1F00A07;
-	Thu, 10 Dec 2026 13:10:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXvuRhHg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C861F0092B;
+	Thu, 10 Dec 2026 13:10:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908237;
-	bh=WZkoqGscDsPA/NzWpzEtzJAudlxOhyps2lq83WRRd6I=;
+	s=k20260515; t=1796908238;
+	bh=zyG5uuYiwRgueoYO9AB2v8pnnhky+3yyxapQSFm1u80=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nJRE1Oqdl4SoE0TbJVLaEHJAdug2vfuOjZXq3zCZ+ZADLNf5mlYwF2b2p/ZZC0o7r
-	 EsiEeaLoU4AaA+ICzAY3s8mYjmk42jVMSopmnU6K4NovFLIEfC72KAY10dozoTPbt+
-	 kdgITI9+EXswEzsXjV1UrwJy5DltyL6z4//xDJIKG9PcecXMoaNSSXORPeM6Mc3myD
-	 MpwL6pFmxn9SiOyNOLryBY+HAqhzbS0p1z/Q+hiaBNxSS/BS5eTPLFwoKuCjIBkJdu
-	 z3n2QEx7AHewKqDFTQap2Kaex8gJqK4LgBw5jf0LoWHxzf598bAnrupwgNJqcM15gZ
-	 kG6fSd+GNYevQ==
+	b=OXvuRhHgkKc9PRZAKSmJL2mOTPAJ0hJcrcY31N1r8jwCkizbkZ4X5QkIW0M73JQ1z
+	 CHi5cs3cM/RBQg04dvPXqq/YP8MPKYUAbvSxseSDXiwpExOM7OhchHOKjLWs5I0URo
+	 7S2skefLoo5W4BOacdWbv5HoA6KxRtvhx+MiZfmHydiup9Oy0/vUqWZaHqMvjcOhaa
+	 G9WOHhFf9P7BhMI4bH9vXAPNCyUIl8qLU12zXCsQxYw0trCa/0FCc8AFRL3phAA1Sk
+	 J/rIGgEIJSKE0YipTEZgMeU+/YWDfUjf0A2jx9DHHqsqcO9mfzLXmaZMsxOz6vdWgF
+	 jU7Ce6DXuB+Aw==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 10 Dec 2026 08:10:24 -0500
-Subject: [PATCH v3 1/3] NFSD: let a LOCALIO open name the client whose
- delegations it spares
+Date: Thu, 10 Dec 2026 08:10:25 -0500
+Subject: [PATCH v3 2/3] NFS: tell nfsd which client a LOCALIO open is for
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-localio-deleg-v3-1-e5f34f53310b@kernel.org>
+Message-Id: <20261210-localio-deleg-v3-2-e5f34f53310b@kernel.org>
 References: <20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org>
 In-Reply-To: <20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -69,447 +68,241 @@ Cc: Anna Schumaker <anna.schumaker@oracle.com>, linux-nfs@vger.kernel.org,
  Jeff Layton <jlayton@kernel.org>, 
  Anna Schumaker <anna.schumaker@hammerspace.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16947; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=9Tw6MrIOkazEaNAlQWKNR28ekHR4AEnrTEWvNqAqTHM=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrGqTK/pCadm9NSIAPArGgXezvQ0HumRVYLucX0
- rFPMJV7xIuJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxqkygAKCRAADmhBGVaC
- FedzEACb6Hs/+IOaV9rJY/7GiIwbf2bCRtKc70ovjoE5u/ggpUFysqBPBwQhFAYPi1nt6OGyQ8Z
- yPLNTD3LSEg6KYB39NsNMxQc02ICOQy/YMVqvt5/jtNq6LN9CCVZJgLEqs1XYF8sPCTx797/6ls
- az4UkN2UrjuRa5Np0zXxS0SEmrXPXUv1ggBQJff5rbkKUHBVBkTcm5dWPZ6VM7yRYKmj37+ZlpN
- iLsgoePYVa/Ha19c340jzqz0ctL66guDSYQyvPX2gPUNprrBfCWkrYmHsuIrUIFeglDYJ6D9TkZ
- 0SfXC1ZCXbUPxAGwEkkm/kyh6lWnEkFalGIg/0/6nHyTkYUwDKAL3g00gVHe4BZbgE5mbk3cms3
- e6z1hGTPue7yHPJ8iH9OHIbllFu90252OaRDDdt8xdPwxcWUjX0y/uvQzFkbcurESQzTtdWECHf
- 340pLPTUP7VpyBmdqCwSpraY0s1SVoUMwUsx9kkRFGufQ4vbdDeROeuG4ym81oAy4GuZPBnqPCa
- HFtMlegT60mJL62bT7927pEp0bhUxv/t0ef0KK4jpf+VUr7wCBG3FMAtZd96yKnWOzfhLe//WkR
- Dbp8GuaLc9he6NdL3c7X1CYyK39rlZkbBXzoMYm5o1KjYBujPxSpQNietBKhZf9GD0dFzVAKrVC
- W8q1ADQ/Jv0fmcw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9161; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=xhKRHg9e81gH/kRHqXR9ziUuhNBgcXNP3kP9syZnCMk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrGqTKftsozfoYpO4pGnAEWHAy+JpgT79td2zVx
+ mCTsKjtmKaJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxqkygAKCRAADmhBGVaC
+ FR1qEACWWgtbMsihbnxNQmSZtNuI5DHft+VZGJGh2IjkvTeG2bULysWl0VFP+mMn4MbBC2pDgku
+ 8iTd+6qgkPtio8esbTys0Br0WjXRoS4X+EOnEOV3Q3BmuOdvMea0FzDkyXpUUuz6Mbcr5GAzNmV
+ hgQWMnAqC9Z7lnF3cLZ2IFluXJ1XX2iryuCICgqqPMG2pOXPk4iFilGuXa/WjJwKPvOgErlPCrZ
+ 7pQI/W/etkVQYrz1Pk8ZkHAPL+2QdUUFefjfGOxJgnl4+I9wZPI5k+oVEKbZRlVo8HjlDxogy1+
+ KIDkWxA9lQiEAm3BshG0iTlk3M745hhnNk+ftnSLp83mu529Wqpzsv+zBVSOksa5HBoQoH+HKQ7
+ UkQcOzp97oYqxzB0wduEymFDuXKVoAgBtgF7fck2U1GWtdw0uBzDPIg690a84XQnbGEAg62/LY9
+ HBgjZDQobN5tX6wpdL+HTfrXNxjrFUdkpVhhWBL4HiV51QO0HPpgg+R3Be8Ao/jVkYsOlKwEPQT
+ c4ocLKNGhNPnUajGtQcZWClc5XXiAu+JX4zlM1KEyNXqELgEhYKdhWgWaR2fgVilLb5WLPgtx/H
+ dVr+9tX0uLv1IbSkHLe32x+O3+ShBaw3HrX6x34jyBGg515dhc36CYmz7h6i2CxWYl9pe0SX5vO
+ 3d2R4MzPfH4dWgw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-Opening a file for LOCALIO breaks leases like any other nfsd open, but
-it runs in the NFS client's task, not in an nfsd thread.
-nfsd_breaker_owns_lease() identifies the breaker through the svc_rqst
-of the current nfsd thread, finds none, and treats the client's own
-delegation as a conflict. So the client's first LOCALIO read or write
-recalls its own delegation:
+Pass nfsd the NFSv4 client ID of the client whose open state covers a
+LOCALIO read, write or commit, so that opening the file doesn't recall
+that client's own delegations. nfs_local_open_fh() gets a second client
+argument for this. For ordinary I/O it is the client the I/O goes
+through; for NFSv3 mounts it yields no client ID, and nothing changes.
+nfs_open_local_fh() only passes the ID on if that client talks to the
+nfsd instance it has pinned for the open, since client IDs are only
+unique within a server.
 
-  nfsd_cb_recall <- nfsd_break_deleg_cb <- __break_lease
-    <- nfsd_file_do_acquire <- nfsd_file_acquire_local
-    <- nfsd_open_local_fh <- nfs_open_local_fh <- nfs_local_open_fh
+flexfilelayout passes NULL for now.
 
-The open fails with NFS4ERR_DELAY, that I/O goes over the wire, and the
-client returns the delegation. A LOCALIO client never keeps a write
-delegation past its first I/O. When the open misses the nfsd_file
-cache, do_dentry_open() breaks leases again, and since that break can
-block, the open would also wait for the recall to complete.
-
-Let the caller of nfsd_open_local_fh() pass the NFSv4 client ID of the
-client whose open state covers the I/O. While nfsd opens the file, it
-records that client ID and the server's network namespace against the
-current task, in a hash keyed by task. When there is no svc_rqst,
-nfsd_breaker_owns_lease() finds the task's record and compares it with
-the client holding the delegation. This covers nfsd's own lease break
-and the one in do_dentry_open(). Other clients' delegations are still
-recalled, and so is every delegation when the client ID is 0 or doesn't
-name the client holding it. The hash is written on every LOCALIO
-nfsd_file cache miss, so it gets cachelines of its own.
-
-LOCALIO opens can nest: reclaim during nfsd_file_acquire_local() can
-write back NFS pages and do another LOCALIO open in the same task, for
-no client ID or for a client of another server. The nested open must
-not spare the outer open's client. So every LOCALIO open is recorded,
-even with a client ID of 0, the newest record of a task is the one
-found, and the hash is not per network namespace.
-
-An nfsd thread can do LOCALIO opens too, when it re-exports an NFS mount
-of a local server and reads from or flushes it. Such an open isn't for
-the client of the request being served, so nfsd records it in the
-thread's nfsd_thread_local_info instead, even with a client ID of 0, and
-nfsd_breaker_owns_lease() checks that before the svc_rqst.
-
-LOCALIO writes go to the file directly, not through nfsd4_write(), so
-nothing marks a WRITE_ATTRS_DELEG delegation written when they happen.
-If the delegation is then revoked, or returned without the client's
-times, nfsd4_finalize_deleg_timestamps() leaves the times stale. So when
-a LOCALIO open for writing spares such a delegation, mark it written.
-
-The client itself isn't looked up or pinned. nfsd shutdown destroys
-clients and frees the client tables without waiting for LOCALIO opens
-in progress, and the delegation being broken pins its client anyway.
-
-The client ID can't be inferred from the LOCALIO handshake: the I/O may
-come from an NFSv3 nfs_client, as with flexfiles data servers, while the
-delegation belongs to the NFSv4 client of the metadata server.
-
-Nothing passes a client ID yet, so LOCALIO opens still recall their
-client's own delegations; the NFS client changes that follow fix that.
-
+Fixes: fa4983862e50 ("nfsd: add LOCALIO support")
 Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs_common/nfslocalio.c |   2 +-
- fs/nfsd/localio.c          |  12 +++-
- fs/nfsd/nfs4state.c        | 169 ++++++++++++++++++++++++++++++++++++++++++++-
- fs/nfsd/nfsd.h             |   4 ++
- fs/nfsd/state.h            |  30 ++++++++
- include/linux/nfslocalio.h |   2 +-
- 6 files changed, 215 insertions(+), 4 deletions(-)
+ fs/nfs/flexfilelayout/flexfilelayout.c |  3 ++-
+ fs/nfs/internal.h                      |  7 +++---
+ fs/nfs/localio.c                       | 39 +++++++++++++++++++++++++++-------
+ fs/nfs/pagelist.c                      |  2 +-
+ fs/nfs/write.c                         |  3 ++-
+ fs/nfs_common/nfslocalio.c             | 13 ++++++++++--
+ include/linux/nfslocalio.h             |  3 ++-
+ 7 files changed, 53 insertions(+), 17 deletions(-)
 
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c289737366f..8ed5f96e9706 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -173,7 +173,8 @@ ff_local_open_fh(struct pnfs_layout_segment *lseg, u32 ds_idx, u32 dss_id,
+ #if IS_ENABLED(CONFIG_NFS_LOCALIO)
+ 	struct nfs4_ff_layout_mirror *mirror = FF_LAYOUT_COMP(lseg, ds_idx);
+ 
+-	return nfs_local_open_fh(clp, cred, fh, &mirror->dss[dss_id].nfl, mode);
++	return nfs_local_open_fh(clp, NULL, cred, fh, &mirror->dss[dss_id].nfl,
++				 mode);
+ #else
+ 	return NULL;
+ #endif
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index 5af6a032f145..415c5c4d0d8f 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -474,6 +474,7 @@ struct nfs_local_dio {
+ extern void nfs_local_probe_async(struct nfs_client *);
+ extern void nfs_local_probe_async_work(struct work_struct *);
+ extern struct nfsd_file *nfs_local_open_fh(struct nfs_client *,
++					   const struct nfs_client *,
+ 					   const struct cred *,
+ 					   struct nfs_fh *,
+ 					   struct nfs_file_localio *,
+@@ -491,9 +492,9 @@ extern bool nfs_server_is_local(const struct nfs_client *clp);
+ static inline void nfs_local_probe(struct nfs_client *clp) {}
+ static inline void nfs_local_probe_async(struct nfs_client *clp) {}
+ static inline struct nfsd_file *
+-nfs_local_open_fh(struct nfs_client *clp, const struct cred *cred,
+-		  struct nfs_fh *fh, struct nfs_file_localio *nfl,
+-		  const fmode_t mode)
++nfs_local_open_fh(struct nfs_client *clp, const struct nfs_client *state_clp,
++		  const struct cred *cred, struct nfs_fh *fh,
++		  struct nfs_file_localio *nfl, const fmode_t mode)
+ {
+ 	return NULL;
+ }
+diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
+index 7f8d794581a3..c38476d1a8c8 100644
+--- a/fs/nfs/localio.c
++++ b/fs/nfs/localio.c
+@@ -334,6 +334,23 @@ static inline void nfs_local_file_put(struct nfsd_file *localio)
+ 	nfs_to_nfsd_file_put_local(&nf);
+ }
+ 
++/*
++ * The NFSv4 client ID of @state_clp, so that nfsd doesn't recall that
++ * client's own delegations, or 0 if there is none. nfs_open_local_fh()
++ * only passes it on if @state_clp talks to the server it opens the file
++ * on, since client IDs are only unique within one server.
++ */
++static u64 nfs_local_clientid(const struct nfs_client *state_clp)
++{
++#if IS_ENABLED(CONFIG_NFS_V4)
++	if (!state_clp || state_clp->rpc_ops->version != 4)
++		return 0;
++	return state_clp->cl_clientid;
++#else
++	return 0;
++#endif
++}
++
+ /*
+  * __nfs_local_open_fh - open a local filehandle in terms of nfsd_file.
+  *
+@@ -341,16 +358,18 @@ static inline void nfs_local_file_put(struct nfsd_file *localio)
+  * Caller must release returned nfsd_file with nfs_to_nfsd_file_put_local().
+  */
+ static struct nfsd_file *
+-__nfs_local_open_fh(struct nfs_client *clp, const struct cred *cred,
+-		    struct nfs_fh *fh, struct nfs_file_localio *nfl,
+-		    struct nfsd_file __rcu **pnf,
++__nfs_local_open_fh(struct nfs_client *clp, const struct nfs_client *state_clp,
++		    const struct cred *cred, struct nfs_fh *fh,
++		    struct nfs_file_localio *nfl, struct nfsd_file __rcu **pnf,
+ 		    const fmode_t mode)
+ {
+ 	int status = 0;
+ 	struct nfsd_file *localio;
+ 
+ 	localio = nfs_open_local_fh(&clp->cl_uuid, clp->cl_rpcclient,
+-				    cred, fh, nfl, pnf, mode);
++				    cred, fh, nfl, pnf, mode,
++				    state_clp ? &state_clp->cl_uuid : NULL,
++				    nfs_local_clientid(state_clp));
+ 	if (IS_ERR(localio)) {
+ 		status = PTR_ERR(localio);
+ 		switch (status) {
+@@ -371,12 +390,16 @@ __nfs_local_open_fh(struct nfs_client *clp, const struct cred *cred,
+  * First checking if the open nfsd_file is already cached, otherwise
+  * must __nfs_local_open_fh and insert the nfsd_file in nfs_file_localio.
+  *
++ * @clp is the client the I/O is done through. @state_clp is the NFSv4
++ * client whose open state covers it, if any: the same client for NFSv4
++ * I/O, the metadata server's client for pNFS I/O to a data server.
++ *
+  * Returns a pointer to a struct nfsd_file or NULL.
+  */
+ struct nfsd_file *
+-nfs_local_open_fh(struct nfs_client *clp, const struct cred *cred,
+-		  struct nfs_fh *fh, struct nfs_file_localio *nfl,
+-		  const fmode_t mode)
++nfs_local_open_fh(struct nfs_client *clp, const struct nfs_client *state_clp,
++		  const struct cred *cred, struct nfs_fh *fh,
++		  struct nfs_file_localio *nfl, const fmode_t mode)
+ {
+ 	struct nfsd_file *nf, __rcu **pnf;
+ 
+@@ -390,7 +413,7 @@ nfs_local_open_fh(struct nfs_client *clp, const struct cred *cred,
+ 	else
+ 		pnf = &nfl->ro_file;
+ 
+-	nf = __nfs_local_open_fh(clp, cred, fh, nfl, pnf, mode);
++	nf = __nfs_local_open_fh(clp, state_clp, cred, fh, nfl, pnf, mode);
+ 	if (IS_ERR(nf))
+ 		return NULL;
+ 	return nf;
+diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
+index 71f0ce2bc4ea..2219c0595083 100644
+--- a/fs/nfs/pagelist.c
++++ b/fs/nfs/pagelist.c
+@@ -1009,7 +1009,7 @@ static int nfs_generic_pg_pgios(struct nfs_pageio_descriptor *desc)
+ 		struct nfs_client *clp = NFS_SERVER(hdr->inode)->nfs_client;
+ 
+ 		struct nfsd_file *localio =
+-			nfs_local_open_fh(clp, hdr->cred, hdr->args.fh,
++			nfs_local_open_fh(clp, clp, hdr->cred, hdr->args.fh,
+ 					  &hdr->args.context->nfl,
+ 					  hdr->args.context->mode);
+ 
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 0b42d31f7a75..6f70bcb6775e 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -1782,7 +1782,8 @@ nfs_commit_list(struct inode *inode, struct list_head *head, int how,
+ 	if (NFS_SERVER(inode)->nfs_client->cl_minorversion)
+ 		task_flags = RPC_TASK_MOVEABLE;
+ 
+-	localio = nfs_local_open_fh(NFS_SERVER(inode)->nfs_client, data->cred,
++	localio = nfs_local_open_fh(NFS_SERVER(inode)->nfs_client,
++				    NFS_SERVER(inode)->nfs_client, data->cred,
+ 				    data->args.fh, &data->context->nfl,
+ 				    data->context->mode);
+ 	return nfs_initiate_commit(NFS_CLIENT(inode), data, NFS_PROTO(inode),
 diff --git a/fs/nfs_common/nfslocalio.c b/fs/nfs_common/nfslocalio.c
-index b2b8d7c3d93e..e77e42c2d567 100644
+index e77e42c2d567..676cd350a82b 100644
 --- a/fs/nfs_common/nfslocalio.c
 +++ b/fs/nfs_common/nfslocalio.c
-@@ -365,7 +365,7 @@ struct nfsd_file *nfs_open_local_fh(nfs_uuid_t *uuid,
+@@ -335,7 +335,8 @@ struct nfsd_file *nfs_open_local_fh(nfs_uuid_t *uuid,
+ 		   struct rpc_clnt *rpc_clnt, const struct cred *cred,
+ 		   const struct nfs_fh *nfs_fh, struct nfs_file_localio *nfl,
+ 		   struct nfsd_file __rcu **pnf,
+-		   const fmode_t fmode)
++		   const fmode_t fmode, const nfs_uuid_t *state_uuid,
++		   u64 clientid)
+ {
+ 	struct net *net;
+ 	struct auth_domain *dom;
+@@ -362,10 +363,18 @@ struct nfsd_file *nfs_open_local_fh(nfs_uuid_t *uuid,
+ 	dom = uuid->dom;
+ 	kref_get(&dom->ref);
+ 	spin_unlock(&uuid->lock);
++	/*
++	 * @clientid belongs to the client that @state_uuid is for. Client IDs
++	 * are only unique within one server, so drop it unless that client
++	 * talks to the server just pinned.
++	 */
++	if (state_uuid != uuid &&
++	    (!state_uuid || rcu_access_pointer(state_uuid->net) != net))
++		clientid = 0;
  	rcu_read_unlock();
  	/* We have an implied reference to net thanks to nfsd_net_try_get */
  	localio = nfs_to->nfsd_open_local_fh(net, dom, rpc_clnt, cred,
--					     nfs_fh, pnf, fmode);
-+					     nfs_fh, pnf, fmode, 0);
+-					     nfs_fh, pnf, fmode, 0);
++					     nfs_fh, pnf, fmode, clientid);
  	if (!IS_ERR(localio) && nfs_uuid_add_file(uuid, nfl) < 0) {
  		/*
  		 * Delete the cached file when racing with nfs_uuid_put().
-diff --git a/fs/nfsd/localio.c b/fs/nfsd/localio.c
-index 33b56d1b3f44..ae3d4ae3cdf1 100644
---- a/fs/nfsd/localio.c
-+++ b/fs/nfsd/localio.c
-@@ -21,6 +21,7 @@
- #include "netns.h"
- #include "filecache.h"
- #include "cache.h"
-+#include "state.h"
- 
- /**
-  * nfsd_open_local_fh - lookup a local filehandle @nfs_fh and map to nfsd_file
-@@ -32,6 +33,8 @@
-  * @nfs_fh: filehandle to lookup
-  * @pnf: place to find the nfsd_file, or store it if it was non-NULL
-  * @fmode: fmode_t to use for open
-+ * @clientid: NFSv4 client ID of the NFS client whose open state covers the
-+ *	I/O, or 0. Its delegations aren't recalled by this open.
-  *
-  * This function maps a local fh to a path on a local filesystem.
-  * This is useful when the nfs client has the local server mounted - it can
-@@ -45,9 +48,10 @@ static struct nfsd_file *
- nfsd_open_local_fh(struct net *net, struct auth_domain *dom,
- 		   struct rpc_clnt *rpc_clnt, const struct cred *cred,
- 		   const struct nfs_fh *nfs_fh, struct nfsd_file __rcu **pnf,
--		   const fmode_t fmode)
-+		   const fmode_t fmode, u64 clientid)
- {
- 	int mayflags = NFSD_MAY_LOCALIO;
-+	struct nfsd_localio_breaker breaker;
- 	struct svc_cred rq_cred;
- 	struct svc_fh fh;
- 	struct nfsd_file *localio;
-@@ -77,8 +81,14 @@ nfsd_open_local_fh(struct net *net, struct auth_domain *dom,
- 
- 	svcauth_map_clnt_to_svc_cred_local(rpc_clnt, cred, &rq_cred);
- 
-+	/*
-+	 * Opening the file breaks leases, both in nfsd and in the VFS, from
-+	 * this task. Tell nfsd_breaker_owns_lease() which client that is.
-+	 */
-+	nfsd4_localio_breaker_begin(net, clientid, fmode, &breaker);
- 	beres = nfsd_file_acquire_local(net, &rq_cred, dom,
- 					&fh, mayflags, &localio);
-+	nfsd4_localio_breaker_end(&breaker);
- 	if (beres)
- 		localio = ERR_PTR(nfs_stat_to_errno(be32_to_cpu(beres)));
- 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 45c105a1fd2b..7b54a1bc29c7 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -42,6 +42,7 @@
- #include <linux/sunrpc/svcauth_gss.h>
- #include <linux/sunrpc/addr.h>
- #include <linux/jhash.h>
-+#include <linux/hash.h>
- #include <linux/string_helpers.h>
- #include <linux/fsnotify.h>
- #include <linux/rhashtable.h>
-@@ -4150,6 +4151,163 @@ find_confirmed_client(clientid_t *clid, bool sessions, struct nfsd_net *nn)
- 	return find_client_in_id_table(tbl, clid, sessions);
- }
- 
-+#if IS_ENABLED(CONFIG_NFS_LOCALIO)
-+/* Buckets in the hash of LOCALIO opens in progress, as a power of 2 */
-+#define NFSD4_LOCALIO_BREAKER_HASH_BITS	6
-+
-+/*
-+ * LOCALIO opens in progress outside nfsd threads, hashed by task: struct
-+ * nfsd_localio_breaker. It's not per net, since an open nested in another
-+ * one may be for another server and must still hide the outer one. Written
-+ * on each LOCALIO nfsd_file cache miss, so kept on cachelines of its own.
-+ */
-+static struct hlist_bl_head
-+nfsd4_localio_breakers[1 << NFSD4_LOCALIO_BREAKER_HASH_BITS]
-+	__cacheline_aligned_in_smp;
-+
-+/* Bucket of the LOCALIO breaker hash that the current task's records are in */
-+static struct hlist_bl_head *nfsd4_localio_breaker_head(void)
-+{
-+	return &nfsd4_localio_breakers[hash_ptr(current,
-+						NFSD4_LOCALIO_BREAKER_HASH_BITS)];
-+}
-+
-+/**
-+ * nfsd4_localio_breaker_begin - say which client a LOCALIO open is for
-+ * @net: network namespace of the server
-+ * @clientid: client ID as the NFS client decoded it, as a big-endian hyper,
-+ *	or 0 for none
-+ * @fmode: mode of the open
-+ * @b: record to fill in, valid until nfsd4_localio_breaker_end()
-+ *
-+ * The NFS client passes the client ID that SETCLIENTID or EXCHANGE_ID gave
-+ * it. Until nfsd4_localio_breaker_end(), lease breaks from the current task
-+ * spare that client's delegations, as they would for its own requests. An
-+ * ID that names no client of @net spares nothing.
-+ *
-+ * Outside nfsd threads, @b goes in a hash keyed by task, which is only
-+ * looked up when a lease is broken outside an nfsd thread. An nfsd thread
-+ * can also open files for LOCALIO, when it re-exports an NFS mount of a
-+ * local server. Then @b overrides the client of the request being served,
-+ * even when @clientid is 0, since the open is not for that client.
-+ *
-+ * Reclaim during a LOCALIO open can write back NFS pages and do another
-+ * LOCALIO open in the same task. @b overrides any record that the current
-+ * task already has until nfsd4_localio_breaker_end(), even when @clientid
-+ * is 0, since the nested open is not for the outer open's client either.
-+ *
-+ * Only the ID is recorded. The client isn't looked up or pinned: nfsd
-+ * shutdown destroys clients while LOCALIO opens may still be in progress.
-+ * A delegation pins its client, so nfsd_breaker_owns_lease() compares the
-+ * ID with the client of the delegation being broken instead.
-+ */
-+void nfsd4_localio_breaker_begin(struct net *net, u64 clientid, fmode_t fmode,
-+				 struct nfsd_localio_breaker *b)
-+{
-+	struct svc_rqst *rqstp = nfsd_current_rqst();
-+	__be64 raw = cpu_to_be64(clientid);
-+	struct hlist_bl_head *head;
-+
-+	BUILD_BUG_ON(sizeof(b->clid) != sizeof(raw));
-+	/* The clientid4 goes on the wire as the raw bytes of a clientid_t */
-+	memcpy(&b->clid, &raw, sizeof(b->clid));
-+	/* No client is in a NULL net: an ID of 0 matches no client */
-+	b->net = clientid ? net : NULL;
-+	b->fmode = fmode;
-+	b->task = current;
-+
-+	if (rqstp) {
-+		struct nfsd_thread_local_info *ntli = rqstp->rq_private;
-+
-+		b->prev = ntli->ntli_localio;
-+		ntli->ntli_localio = b;
-+		return;
-+	}
-+	/* Added at the head, so found before any record it is nested in */
-+	head = nfsd4_localio_breaker_head();
-+	hlist_bl_lock(head);
-+	hlist_bl_add_head(&b->node, head);
-+	hlist_bl_unlock(head);
-+}
-+
-+/**
-+ * nfsd4_localio_breaker_end - end a nfsd4_localio_breaker_begin() section
-+ * @b: record set up by nfsd4_localio_breaker_begin()
-+ */
-+void nfsd4_localio_breaker_end(struct nfsd_localio_breaker *b)
-+{
-+	struct svc_rqst *rqstp = nfsd_current_rqst();
-+	struct hlist_bl_head *head;
-+
-+	if (rqstp) {
-+		struct nfsd_thread_local_info *ntli = rqstp->rq_private;
-+
-+		ntli->ntli_localio = b->prev;
-+		return;
-+	}
-+	head = nfsd4_localio_breaker_head();
-+	hlist_bl_lock(head);
-+	hlist_bl_del(&b->node);
-+	hlist_bl_unlock(head);
-+}
-+
-+/*
-+ * Innermost LOCALIO open in progress in the current task, which is not an
-+ * nfsd thread, or NULL. The record stays valid until the task ends it.
-+ */
-+static struct nfsd_localio_breaker *nfsd4_localio_breaker_find(void)
-+{
-+	struct hlist_bl_head *head = nfsd4_localio_breaker_head();
-+	struct nfsd_localio_breaker *b, *found = NULL;
-+	struct hlist_bl_node *pos;
-+
-+	/* The current task's own records, if any, were added by this task */
-+	if (hlist_bl_empty(head))
-+		return NULL;
-+	hlist_bl_lock(head);
-+	hlist_bl_for_each_entry(b, pos, head, node) {
-+		if (b->task == current) {
-+			found = b;
-+			break;
-+		}
-+	}
-+	hlist_bl_unlock(head);
-+	return found;
-+}
-+
-+/* Does LOCALIO open record @b spare delegation @dp from a lease break? */
-+static bool nfsd4_localio_breaker_spares(struct nfsd_localio_breaker *b,
-+					 struct nfs4_delegation *dp)
-+{
-+	struct nfs4_client *clp = dp->dl_stid.sc_client;
-+
-+	/* Client IDs are only unique within one server */
-+	if (b->net != clp->net || !same_clid(&b->clid, &clp->cl_clientid))
-+		return false;
-+	/*
-+	 * LOCALIO writes go to the file directly, not through nfsd4_write(),
-+	 * so nothing marks the delegation written when they happen. Mark it
-+	 * now, when its client opens the file for writing, so that the times
-+	 * are set when the delegation is revoked or returned without them.
-+	 */
-+	if ((b->fmode & FMODE_WRITE) &&
-+	    dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
-+		dp->dl_written = true;
-+	return true;
-+}
-+#else
-+static struct nfsd_localio_breaker *nfsd4_localio_breaker_find(void)
-+{
-+	return NULL;
-+}
-+
-+static bool nfsd4_localio_breaker_spares(struct nfsd_localio_breaker *b,
-+					 struct nfs4_delegation *dp)
-+{
-+	return false;
-+}
-+#endif
-+
- static struct nfs4_client *
- find_unconfirmed_client(clientid_t *clid, bool sessions, struct nfsd_net *nn)
- {
-@@ -6543,6 +6701,7 @@ static bool nfsd_breaker_owns_lease(struct file_lease *fl)
- {
- 	struct nfs4_delegation *dl = fl->c.flc_owner;
- 	struct nfsd_thread_local_info *ntli;
-+	struct nfsd_localio_breaker *b;
- 	struct svc_rqst *rqst;
- 	struct nfs4_client *clp;
- 
-@@ -6551,9 +6710,17 @@ static bool nfsd_breaker_owns_lease(struct file_lease *fl)
- 		return false;
- 
- 	rqst = nfsd_current_rqst();
-+	if (!rqst) {
-+		/* Not an nfsd thread: maybe a LOCALIO open */
-+		b = nfsd4_localio_breaker_find();
-+		return b && nfsd4_localio_breaker_spares(b, dl);
-+	}
-+	ntli = rqst->rq_private;
-+	/* A LOCALIO open by this nfsd thread isn't for the request's client */
-+	if (ntli->ntli_localio)
-+		return nfsd4_localio_breaker_spares(ntli->ntli_localio, dl);
- 	if (!nfsd_v4client(rqst))
- 		return false;
--	ntli = rqst->rq_private;
- 	clp = *ntli->ntli_lease_breaker;
- 	return dl->dl_stid.sc_client == clp;
- }
-diff --git a/fs/nfsd/nfsd.h b/fs/nfsd/nfsd.h
-index 8b4bed37b46b..3ece031a91bb 100644
---- a/fs/nfsd/nfsd.h
-+++ b/fs/nfsd/nfsd.h
-@@ -52,8 +52,12 @@ extern atomic_t			nfsd_th_cnt;		/* number of available threads */
- 
- extern const struct seq_operations nfs_exports_op;
- 
-+struct nfsd_localio_breaker;
-+
- struct nfsd_thread_local_info {
- 	struct nfs4_client	**ntli_lease_breaker;
-+	/* LOCALIO open in progress in this thread, see nfsd_open_local_fh() */
-+	struct nfsd_localio_breaker *ntli_localio;
- 	int			ntli_cachetype;
- };
- 
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 7afdf6ef6727..bbd30dfd9909 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -38,6 +38,7 @@
- 
- #include <linux/filelock.h>
- #include <linux/idr.h>
-+#include <linux/list_bl.h>
- #include <linux/refcount.h>
- #include <linux/sunrpc/svc_xprt.h>
- 
-@@ -997,12 +998,33 @@ static inline void get_nfs4_file(struct nfs4_file *fi)
- }
- struct nfsd_file *find_any_file(struct nfs4_file *f);
- 
-+/*
-+ * A LOCALIO open runs in the NFS client's task, not in an nfsd thread, so
-+ * the lease breaks it causes can't be tied to an NFSv4 client through the
-+ * svc_rqst. This records which client the task is opening the file for.
-+ * An nfsd thread that re-exports an NFS mount can do LOCALIO opens too;
-+ * then the record overrides the client of the request being served.
-+ * LOCALIO opens can nest, when reclaim during one does another; the
-+ * innermost record is the one that counts.
-+ */
-+struct nfsd_localio_breaker {
-+	struct hlist_bl_node	node;	/* in the hash by task, not in nfsd */
-+	struct nfsd_localio_breaker *prev; /* in nfsd: one being overridden */
-+	struct task_struct	*task;
-+	const struct net	*net;	/* NULL when for no client */
-+	clientid_t		clid;
-+	fmode_t			fmode;	/* of the open */
-+};
-+
- #ifdef CONFIG_NFSD_V4
- void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
- void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
- void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
- int nfsd_net_cb_init(struct nfsd_net *nn);
- void nfsd_net_cb_shutdown(struct nfsd_net *nn);
-+void nfsd4_localio_breaker_begin(struct net *net, u64 clientid,
-+				 fmode_t fmode, struct nfsd_localio_breaker *b);
-+void nfsd4_localio_breaker_end(struct nfsd_localio_breaker *b);
- #else
- static inline void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- {
-@@ -1021,6 +1043,14 @@ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
- static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
- {
- }
-+static inline void nfsd4_localio_breaker_begin(struct net *net, u64 clientid,
-+					       fmode_t fmode,
-+					       struct nfsd_localio_breaker *b)
-+{
-+}
-+static inline void nfsd4_localio_breaker_end(struct nfsd_localio_breaker *b)
-+{
-+}
- #endif
- 
- /* grace period management */
 diff --git a/include/linux/nfslocalio.h b/include/linux/nfslocalio.h
-index 914246e3f342..6b4746dde88a 100644
+index 6b4746dde88a..5a92a0ca955b 100644
 --- a/include/linux/nfslocalio.h
 +++ b/include/linux/nfslocalio.h
-@@ -78,7 +78,7 @@ struct nfsd_localio_operations {
- 						const struct cred *,
- 						const struct nfs_fh *,
- 						struct nfsd_file __rcu **pnf,
--						const fmode_t);
-+						const fmode_t, u64 clientid);
- 	struct net *(*nfsd_file_put_local)(struct nfsd_file __rcu **);
- 	struct file *(*nfsd_file_file)(struct nfsd_file *);
- 	void (*nfsd_file_dio_alignment)(struct nfsd_file *,
+@@ -92,7 +92,8 @@ struct nfsd_file *nfs_open_local_fh(nfs_uuid_t *,
+ 		   struct rpc_clnt *, const struct cred *,
+ 		   const struct nfs_fh *, struct nfs_file_localio *,
+ 		   struct nfsd_file __rcu **pnf,
+-		   const fmode_t);
++		   const fmode_t, const nfs_uuid_t *state_uuid,
++		   u64 clientid);
+ 
+ static inline void nfs_to_nfsd_net_put(struct net *net)
+ {
 
 -- 
 2.56.1
