@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796887049;
-	b=jDHQDiz6TQca0v0AhYvSd0rOlqegp/QsI87ens+dgqeHpcr3ERtDRMlmnVoMxNR/qdm5
-	 xNgYRVzkye2pAWNn2v/SzWJLdBB+AQoJ7cHwLkiPAt0nEmss9I8FXA2a77FsHKr+cMnqu
-	 kjelYvYS9EndCPVrJokOREtiz6+2WgHHkp/2yLxJ3P73JxewfRVi0Fig/IYZZy9xe5geU
-	 mDy++v/wPlOZnyCI5EeESQzjxjTdK12mtKo35kdA0q0zxkG1G9Nq9VYUWbZv1ayWsZ/Ao
-	 jeLewab/JCKxJ8lMRW6G9h39+EfriMORhrhnpPz8C6wM1wLdtbJCP80xgsB1/G6JCaA==
+	t=1796892735;
+	b=O2L43D8JNvctYpM9fQ42O2PZ/nO1YcQQ/iD8wjkOfQPWhj7Ly5g5DcIrc4N6xM2IJ4fj
+	 khrqWD3VheVeJwfZe8ndOnsnUgKYRKOUsP9zFLZ3oyQP3wC76ZpGitNq13NLWwfxUawpE
+	 iN0GSpcQtQAj5c3ie0GKuIFF5LEzTy1TV9uL1NHKDOfqQ7tpc6lVm/zZ4Cg4CFvqKvIHU
+	 9QzUrI8fxHru/lmfaVgX4rh7Wxg3zOwgaHLSMjmgoqkkBKWegMbZH8BgJbjb2qkV0Ftfg
+	 OhyOIjw5rYHSpHsGWKONCQfK0kHaBLcu3Xs/CpFANptFuqnfaU2L+nxKFHtaAN5bQlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887049;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=L4+BUPBK8V5ny8kQzPNr+XHfQ+uucal/EcEK9GlhkJQ=;
-	b=EOs9a+ZYDG02mjGi4DO+WX5UfYgJCoPSnHAIA3pjNCZcGPxt9wNO6z4CRV3BVnJ3zwB2
-	 iaKC99BqQEvKE9Kpr5/WYxL8JwWNI9hig/mEXB0qvKSLmL4Wj5e+dTSyd81d5CLLfBIia
-	 eXNhYtg3Mhz5hDGF09Ss3GmrIEfujCuEGXXd62MCAJfVs3ugKgROch6u3HVK6KeYg03dm
-	 dY0E8luP004jfWM5lI8KOjYGmE2KZyYNWuxHIz4jyuWQw9xT9ACLMXF9ktk4E1Wvqa2tM
-	 pSAbJKbHdC4h7VcqQUET8hTOh66Rw4govPv+A/w9FJxN9bcvs3Kt/y/nNMUGNTunDBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892735;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=myvYIc1Zqb4smWgmiJ3WnYLB/yoJeCsPCL22FpPzxdMxyBMBK1a9sD6NIX3oFKGA7Qvz
+	 Dxam1kU7xF9uctbZQ3naNsphHf045DfYf683vdlxUFDYSuabWMYFDJbmO7he7UzOY/GdY
+	 pSUGPhIw7KoSlr17T9eVZKTPce/HthP/IvbcyfXaJEZ0fm48NIODMfl6f1HgYm9xr9N1T
+	 CZfgzL+xH2u8604IMbEvinCZk/lG6zi5xHXbqlTbR/S0DqnxmKfBFTjVs7h3KddM4sorQ
+	 ccXTXbsAN+Ioj5hQMto6wXyF5vd6+yHICE/WeSDzUjGIqJ0vZkcCYbesDBtvTPgUdkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DpQc2gMl;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=JjvvRy0Z;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=PuaoO0rY;
+	arc=none smtp.remote-ip=23.251.234.100
+Received: from e234-100.smtp-out.ap-northeast-1.amazonses.com (e234-100.smtp-out.ap-northeast-1.amazonses.com [23.251.234.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6486606A31A;
-	Thu, 10 Dec 2026 07:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6486606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A649606A31D
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 08:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A649606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DpQc2gMl
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jlPD52LGbzMm4q;
-	Thu, 10 Dec 2026 08:17:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796887045;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=L4+BUPBK8V5ny8kQzPNr+XHfQ+uucal/EcEK9GlhkJQ=;
-	b=DpQc2gMl1Oqaqj4wAJCdbaLsBDUaLlruRpqEVW70ibaIDrU9GnI/tKj5nHyAXO38/G8+5Z
-	5izu49ADjlytTNDjoH1QoPYGs7cfpGkYOr19YLLiV4HTvKF+VfWu4cHaeRt85Nt8EmZNuk
-	d9pKcEcT9HaIaQbRD5Ad0luUj2Au5AiBBafoTJUSrS2pbRdDvLLoNlgEuScbFeFU0NbLrT
-	/4PrMAY7tCnGj9jlhmbBxLbwI02eCpo6XMjOMdg8UnHYDqHSTcOKiBzdbzy2/x4Y3hICHc
-	k5Q2Zjlz8xgFDCRzMW+Kgqt/sNw/x5NyaXggqFzBMNOnRrAuIkthnMnSRupO6g==
-Date: Thu, 10 Dec 2026 15:17:24 +0800 (CST)
-From: Ming Qing <a0yami@mailbox.org>
-To: Trond Myklebust <trondmy@kernel.org>, anna@kernel.org
-Cc: olga.kornievskaia@gmail.com, linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"ben.coddington@hammerspace.com" <ben.coddington@hammerspace.com>
-Message-ID: <1128347891.444581.1796887044673@app.mailbox.org>
-In-Reply-To: <da5c8e0939d3faea3c6a415f7d61a1977f8a4b1a.camel@kernel.org>
-References: <20261208132521.1098556-1-a0yami@mailbox.org>
- <da5c8e0939d3faea3c6a415f7d61a1977f8a4b1a.camel@kernel.org>
-Subject: Re: [PATCH] nfs4: only remove switch members in
- nfs4_test_session_trunk
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=JjvvRy0Z;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=PuaoO0rY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796892734;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=JjvvRy0ZIFXhTARrrmusYKVtXOkG7SOkYULtvpiNiiDJUbV6/G3KfDk/Z/ezKuo0
+	ZfbCZ/JBeNhXp2XrgrtDMEGzBuwcoAxYOf4E8ahKcGM8QbTfEyfXiuQ4457pjxPSk4u
+	/GY4NrLgoQWhposWNU6Eo8vJH7CelWZhJK1OYSzcqjj8ZecQZcZ4AkG8aTlkAvVmL9b
+	kmG8ZZgWXwdbBS/rXT4zkNjElCdcQODJDg/ANGg63ieShdqnUFnL1kFjsNJGWAGATeY
+	yfexx8byrL9IwoXRMYtt9jRJ5Ow2/0QWjWLVfaPmTqB9tPHrFYOxrIpZbOIhVRO+DVW
+	uzFCe0n5hw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796892734;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=PuaoO0rY043DV7uQn+DLtZ5pvL3F9OjK1RC5AhVI/FYC+fcmlqwkJIX22WVONgaR
+	ijQL40nUHWz0FeEpeq8Wn11mNX/ANjCyqpPQ2UMz29ErYuduOpE5EK/jS49fZcC6dgO
+	byD7kMIL88Tw6oBx424/NAQq2PXWk5MRWEEFQAsI=
+From: Customer Care <care@chinamailservice.com>
+To: linux-nfs@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8C?=
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -74,32 +66,23 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: com.openexchange.ox.gui.dhtml
-X-MBO-RS-ID: 8e59ceb5133e26ea33c
-X-MBO-RS-META: p8ybk9c1w8jw6t4xm4i9imuu44ibi8e7
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f273313-8d320f02-fea3-4796-be75-67429349367e-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 08:52:14 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.100
 
+Hello,
 
-> On 12/09/2026 10:47 PM CST Trond Myklebust <trondmy@kernel.org> wrote:
-> 
-> Sorry, but 'malicious or compromised server' is not a threat that
-> clients can defend against.
-> If this is an issue that can be met when using an ordinary server and
-> that should be fixed on the client regardless, then please reformulate
-> your commit log entry.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-Thanks Trond, and Ben.
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-The KASAN trace came from a wire-legal stub server emulating the 
-overlapping-device topology. I have no access to commercial 
-multi-address pNFS hardware.  I tried a stock FreeBSD pNFS setup instead, 
-but the trigger does not fire there.
+Kind regards,
+Customer Care
 
-If anyone with a suitable rig is willing to test, I can share the
-reproducer.
-
-Regards,
-Qing Ming
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8C=E2=80=8C
