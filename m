@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854761;
-	b=HXzqoXmt3e0g/DeY9I4cnglN0V/sz4UOSpGetFYqJOG+SJfbz4Jm2/k4GM1EP8K87E0N
-	 D7nRwgxk9FexBVDLuDswBGQeYnU/cUVqMLi3EMnjDAMsdA7QBIVRcuStcboTa/Lel/o5Y
-	 s/PfHhSVcUGXWkHsET2+ZvDzQhYYLl5Cz5p1V1BjH4lVTN6KWgFppLKWHYONSxKQpOjk7
-	 Pb6QWfQLPYz8E+xxD5h5Mp84n8Jf0MHYRMXJyQEFGB0ZOEhApFNbMX13jlZwlZLD3B0h6
-	 EJhKw2gO3qIokPjU+VRnnKXK3QYQoaPDiSIww/n6zZ7kBJpvCbfoufFzNRRXnBQe9dg==
+	t=1796867107;
+	b=FqNTo82yDNskS5mX4LhHoeOXMHsrq/G7dDDjRnBKp94HDVtD2ZXMF2/6EEEynUaO150l
+	 NBvgdlmGjOIxFUfKFTPFZFUSRXF+mtRei3IyGIADdTzez23NidN89FZDSQmV8WC5CqbQG
+	 co4NGwzpTD4FOdoC5dQSt+QY4zeJgiBhvtk0hQFrK2WELcznq2MIC26sdesvui8d5MWRI
+	 LFMHLzXzsAwINixXUuqGxfvdoKjy/RKdTorVTMGTCfcagd4txsR6mrBe0i64Yej9HtnMN
+	 krQpvVW1PsY25K2MsGJHPBQMWO/SrizEGqDN8AGGlmHKzxu/dESgeLp3mTCz0L4sLVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854761;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=v7STrrjejo+ayzuNYHyxXcUxXTIfa3f2dT/Y9KsNCIA=;
-	b=Dr8ir8cGRLRMWGzH2LlN6bVUUhcV+VlSL9ZKqH3zNIN/tK65zTbXRxNhnQgkYaDIsK+N
-	 wU58j1QM3IHUXBmQPTbczO7zU8KF2mxsuFUL+WKPARQDZ2LQ6k3No8F8jPWgGijnn0h11
-	 5zLzyiEHjqWH7Toe5K57thW/99fnM7+hTxjD8Xf0muidBxwp3dGRHeNBVGygjccLy8pTD
-	 SRfKBGTI0UZqEPtqoMJLf6LVj8/ly+msQ03bSaz6QUA0Zs2OqykRlcdVfdZJxaPTqnXeB
-	 wO9dkMMCWTjYTtrripqmO5s9yxs2XeUbJ6xWSWvPgxDhmeXEnSR98wkJ45QVmoEuHSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867107;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
+	b=KE2GpjzaN+IQRBsEUeKWhpF0PIiBQazHCLEGSNKNz4nTrNYluOlrooo25BcHL9Ay2tKM
+	 0haWtukP3FWJweXuLzm3RO+QPwDamrzNLB+7j/gbG0Q8Mf0ejeSakCvTJMO9VPMkjsKRn
+	 L4MAJouBk5qBxAhiVxNDZjTgKdIDYBBEQkc3D2fN0WRUPz2LRN32W3uUlyFfVwWfP1Bmj
+	 sDM9w5/sI/cku7Lk7QuECOEgu9LxBK47g8OQrUk5eD+q6gFPYSPe6bcBHku9kUw07Y7uq
+	 nzldibkYA8sc2XUUH7WAyNMImlUgEVKfpg9B0XEbJlgkAw4dCSgw9AU0N/C0YP7G5vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8pJblM6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6eNSmVT;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28858606A31A
-	for <linux-nfs@vger.kernel.org>; Wed,  9 Dec 2026 22:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA51D606A323
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 01:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA51D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8pJblM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8BF1F00936;
-	Wed,  9 Dec 2026 22:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796854760;
-	bh=v7STrrjejo+ayzuNYHyxXcUxXTIfa3f2dT/Y9KsNCIA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=a8pJblM6nis6f8ihOoVheBA+TP3gRuDBzLAn6hhAFkgwyA5MfESXel7KXARqR5yYe
-	 PxFt73AEi727vnE98X4Or5D4j2mPtED+H1TQCX5vBCytfsolVaATGtSOCBU9Q4nSe1
-	 StftUzaaDO5g+7RhNP4C0gu5e12o2lcLO5zxKU9HmCUpinsEjEommk8tkJ0d5EJi/G
-	 uE3ygZfLDPWMuFkrnafq7EGYVBvQ4wZpHAengMveLaTbCL2f3BqI3C/FS7DHi8FZ3J
-	 6yE3bOciRYHcum0eHxNPbYR7yfNQQXXpujPkvAcLH/gxNwxYs1I7DLjzpMBF32qBc2
-	 XcpR6653l99+g==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id C20FAF40066;
-	Wed,  9 Dec 2026 17:19:19 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 17:19:19 -0500
-X-ME-Sender: <xms:59MZa78UEOiKuo-QMoPbXRvOfdEjiVGW03Pt26E_S4Rc5zIINGDWmA>
-    <xme:59MZayhDH983_0tpNG5Xw3XW-4zPEjvlayPasslOu-FItOuBtVToQJpaVGIQoRuTq
-    SPDlMgMsP9qvyIcqc4wsVy9bwqxykvqjd0Y-XeWpaPV4OVTjJmBB1DA>
-X-ME-Proxy-Cause: dmFkZTGngZKrb22XsPQF8QvjW5Id6cI6SQniBAximC/Pp4c4fW+lReRQDSt8VtUCTBrbyK
-    uBKu75uYtkUQRE25Ig5vd6whCy5bHglCbxXwD4P71GmSsMaEFKHhI9YjIZUQ6jOP/2pBZQ
-    W1ZB8Gc6ESWQBVHyNaVm3YLhl/2Dl+KXPn15b2UUkm9vWoHAqNeARwZwFmGBBaWPJJ0+Ny
-    m4geHCrle26egoMjNg5FzSd7zm7K2pIuXn8uYKpQJEvrMFbcmDHHouHRRyu+EioVn3uNPY
-    10E4pfUwp0cQsNBUoHeeP/z8U46+4Mhgka7e1aTw39KhKIB6jEKQ+Fs0uSxAB6WmLn8qM/
-    EkhylKnrdC0ypzczxpW+iVrofH1Nf/T0A5krnVQU2Y+rX56jf8EG6fAEt8yGgzOdLBw6ou
-    tnbiyoGahDSdZpS+bDvOFXwzmI1HWitWTM6dnkC8X1xxivtw6fm6lWiwJlNYEhooVOiVS9
-    /NMS6TAG9Tp1Sg2VhtCSKoH2UDOxHu1N0FmoBQumY3V8Q699aYNnid4JSYrIXz8Hc8vDvO
-    ybXW/EeAgVJ5dVu5o7geArdA+cKlbERYOPAEZ2jrXhuasPvyjxJNCXRTHsG9U+i2+ntUmt
-    bcOmK7lWCZcJeE/wp5ILrkgEEtrf5lwjiowrO5xAqr8OW49MWaTNFxpyk79g
-X-ME-Proxy: <xmx:59MZa_k_op-nlcpCv3Dt8CXwYuHzEUHPvr3gFs3bzYN_yVqOOfNv_A>
-    <xmx:59MZawoBO34iP9CBqPCtR4INoKMDPKZfmXylGk0k8173j1PKOKP_Ww>
-    <xmx:59MZawGjhxAvr832BClXqwU1svE8x7gZjawLURz7wyWrYpldAhJ1pw>
-    <xmx:59MZa0ybtVfe529D-uFtEtjt_s0HbBWnKm7HNCpGdwq-IpSuuwJNUw>
-    <xmx:59MZa9p61Bue_2EQRFJJ2f_qiNgoZPIejj7c1szHGtcy_wVJLLtRJaZZ>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A6CFE780075; Wed,  9 Dec 2026 17:19:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6eNSmVT
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949b0d32315so9011285a.1
+        for <linux-nfs@vger.kernel.org>; Wed, 09 Dec 2026 17:45:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796867105; x=1797471905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
+        b=w6eNSmVTBx1nlXIwIKZe/Wc/47MBfNtJ1amEW2v50c/kikNZ3+CpRT7O/8/X936T1W
+         ol+DSQi4bdXQSM6yvddR5g79iQprvFXUuilxe46m3dj2tdwCMoGoqsDT1RnjBUzM9R3C
+         e7K+x+KAGbNN6zC6A00tg1tuBdOljQOPVgeyoCUjs6YwG7fLQSpwcIZVkfuuMa87EV/v
+         YskVGzElQPhXJT90fTgW+B/fNaOjdJe/XQzoBXWETtNVs4lybaXtRLMmmS49KzgLxzp1
+         fL1qnspleCjO2qsa3K6IaGVvs11fVPB9nHupgOwg7w10ytgS11aagmH8CRpRcW4I9pnd
+         7XhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867105; x=1797471905;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
+        b=SEQKf/o6gM34B2A2vVPL+BtKOxWRCYBJdWZ7F6huZGIdL9dGbMTY1yjDjctms4HNFg
+         /E7HlccxO18G6k+ZmDxZtEwPS0t2+S68/c3pGKaOXcGQAD/tTrd30U993bEDvsW8kT1j
+         +Y+DuH8zH0IMqsiaz4lzJKKbwHSG26mOZ8YYCpdhmvdYR2l+hLR2rWh8T5jc/Hl69MkN
+         rT0bCD6e1GBPmNuqZ0d0NI/cHpQO7etDF1pq5CgwU5RceDyp/wpMttuvMqGqcpJvd9SC
+         Fw1InB42+qCKoWkIcUqTqPo+faKJVbFd97b78jbot32GL4IvswpVI7ARmZ/B0M21+piK
+         hhrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmnTMRZ6QdZktHvlM05NwE3qP+oVN1m4uK7aCkn2JWPDInDDPpEr0RwGPJPZGcvAJEQTeHeLND27w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NvfQGTBYuaZDqNZdqGP52xHwFZ/rnuHoRsHFytfKzk4oUmxHU
+	r6wcitt5lSzPwX4GHE3N8zVc4QbiS10j1WTWN8PWLcgPV+h3I9tWmLBD
+X-Gm-Gg: AZFdTZdYtMauaecB9LD8+BAa8zbhyds+OKGzoTLlULaoD6CShYLMJJZfLPrYnYBIEoa
+	Ofl+gGVgsr9nNuKibBKp79tbexJAlPBD07Ww3iYI5ZVJjoiWlqqf9Kd/eLNJ7sCX1N4MsLnCA+L
+	xMwTlTT3j66B1T5ley+5OT1cgnzVLg4uL/GplZZpa4KIGe8427Iy/G8hEhkdfU1bBCexSgoAxM8
+	nxCo+reRjZKklmnGaRgtSFqw/ygnaJz9uNPmhgU9JVSzEFaGisZ1PMVsVMLzJZxAKRSmKjkVL5g
+	Bt6qy58WcLcdOxtM/BqsU3F8lDMpr2YWVKi0V0DRfKji3XNyKQkoQ20wncztVKBQDXtil6Hp96u
+	a5eFLCmmqy9Ub01WMILGd6nMe+O5yRXKjhPxu1REXFvx1Ir1r/+6e4cx1CKBP5vOPIBe3kBkz/E
+	uVbOtJwp8U3Rme4L7DqEIb6+ZkNgEsNKx82OgUjy6dLyiIXEuTIQgLBX/HP514+mJBEeKwQ6brg
+	zuieMFJcS5ldFNCj+6g4LMmOC0Dzk6c2IHe5bWb2JsUCnG0qmsz4d7WzSm95FxpMkTQOs/q3FDP
+	txcsz2i33+L2YA2cN3HGeqM/LUCr2/ccR6E+MIZbJPiBAg3ibkeqJ59yaPnt+jX6HOpWiYC1L08
+	ybcoy0vNLkgSlx2jShktwoJLd62WQJQ+SrIAA3uIFeDu+3kdaAd3QrXcFtNw=
+X-Received: by 2002:a05:620a:2a08:b0:949:bb71:ad83 with SMTP id af79cd13be357-94ac2e7108fmr822729785a.30.1796867105462;
+        Wed, 09 Dec 2026 17:45:05 -0800 (PST)
+Received: from princess.lan (pool-71-174-70-84.bstnma.fios.verizon.net. [71.174.70.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac444e900sm313473885a.32.2026.12.09.17.45.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:45:05 -0800 (PST)
+From: Achilles Gaikwad <achillesgaikwad@gmail.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: Dai Ngo <Dai.Ngo@oracle.com>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH] SUNRPC: Fix RCU dereference of cl_xprt in rpc_show_header and tasks_stop
+Date: Wed,  9 Dec 2026 20:44:26 -0500
+Message-ID: <20261210014426.29854-1-achillesgaikwad@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,38 +102,69 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AD6dK41N-r9c
-Date: Wed, 09 Dec 2026 17:18:59 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Benjamin Coddington" <ben.coddington@hammerspace.com>
-Cc: "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, linux-nfs@vger.kernel.org
-Message-Id: <db668c4d-f700-4af3-a948-288bb34f85d0@app.fastmail.com>
-In-Reply-To: <B03E4CFE-9162-4AA1-AE10-98ABA5098278@hammerspace.com>
-References: <20261208-gss-seq-span-v1-0-9bf00a000368@kernel.org>
- <B03E4CFE-9162-4AA1-AE10-98ABA5098278@hammerspace.com>
-Subject: Re: [PATCH RFC 0/2] SUNRPC: Hold GSS Calls until the sequence window has room
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+clnt->cl_xprt is an __rcu pointer. rpc_show_header() and tasks_stop()
+read clnt->cl_xprt directly, so sparse reports two warnings:
 
+  net/sunrpc/clnt.c:3433:9: warning: cast removes address space '__rcu' of expression
+  net/sunrpc/debugfs.c:78:21: warning: cast removes address space '__rcu' of expression
 
-On Wed, Dec 9, 2026, at 5:14 PM, Benjamin Coddington wrote:
+Read clnt->cl_xprt with rcu_dereference() under rcu_read_lock() in both
+functions.
 
-> Pretty nice - I sent these two patches through the wash with agents, and
-> thought about some alternatives, but I think its a good idea to do this.
->
-> I can't see any major problems with this approach, though there might be
-> other things we can do to help.
+Fixes: bb504321b965 ("SUNRPC: display total RPC tasks for RPC client")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202411270142.dpt7kOPF-lkp@intel.com/
+Signed-off-by: Achilles Gaikwad <achillesgaikwad@gmail.com>
+---
+ net/sunrpc/clnt.c    | 7 ++++++-
+ net/sunrpc/debugfs.c | 7 ++++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-Yes. I'm still looking for more.
+diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
+index 2f076b4bfd54..a9e25fb15d15 100644
+--- a/net/sunrpc/clnt.c
++++ b/net/sunrpc/clnt.c
+@@ -3430,9 +3430,14 @@ EXPORT_SYMBOL_GPL(rpc_clnt_xprt_switch_has_addr);
+ #if IS_ENABLED(CONFIG_SUNRPC_DEBUG)
+ static void rpc_show_header(struct rpc_clnt *clnt)
+ {
++	struct rpc_xprt *xprt;
++
++	rcu_read_lock();
++	xprt = rcu_dereference(clnt->cl_xprt);
+ 	printk(KERN_INFO "clnt[%pISpc] RPC tasks[%d]\n",
+-	       (struct sockaddr *)&clnt->cl_xprt->addr,
++	       (struct sockaddr *)&xprt->addr,
+ 	       atomic_read(&clnt->cl_task_count));
++	rcu_read_unlock();
+ 	printk(KERN_INFO "-pid- flgs status -client- --rqstp- "
+ 		"-timeout ---ops--\n");
+ }
+diff --git a/net/sunrpc/debugfs.c b/net/sunrpc/debugfs.c
+index 32417db340de..87453360e9d3 100644
+--- a/net/sunrpc/debugfs.c
++++ b/net/sunrpc/debugfs.c
+@@ -73,10 +73,15 @@ tasks_stop(struct seq_file *f, void *v)
+ 	__releases(&clnt->cl_lock)
+ {
+ 	struct rpc_clnt *clnt = f->private;
++	struct rpc_xprt *xprt;
++
+ 	spin_unlock(&clnt->cl_lock);
++	rcu_read_lock();
++	xprt = rcu_dereference(clnt->cl_xprt);
+ 	seq_printf(f, "clnt[%pISpc] RPC tasks[%d]\n",
+-		   (struct sockaddr *)&clnt->cl_xprt->addr,
++		   (struct sockaddr *)&xprt->addr,
+ 		   atomic_read(&clnt->cl_task_count));
++	rcu_read_unlock();
+ }
+ 
+ static const struct seq_operations tasks_seq_operations = {
 
-
-> For both:
-> Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
-
-Thanks for the careful scrutiny!
-
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-Chuck Lever
+2.56.1
+
