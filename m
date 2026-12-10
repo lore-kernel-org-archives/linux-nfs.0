@@ -1,98 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.125.252.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867107;
-	b=FqNTo82yDNskS5mX4LhHoeOXMHsrq/G7dDDjRnBKp94HDVtD2ZXMF2/6EEEynUaO150l
-	 NBvgdlmGjOIxFUfKFTPFZFUSRXF+mtRei3IyGIADdTzez23NidN89FZDSQmV8WC5CqbQG
-	 co4NGwzpTD4FOdoC5dQSt+QY4zeJgiBhvtk0hQFrK2WELcznq2MIC26sdesvui8d5MWRI
-	 LFMHLzXzsAwINixXUuqGxfvdoKjy/RKdTorVTMGTCfcagd4txsR6mrBe0i64Yej9HtnMN
-	 krQpvVW1PsY25K2MsGJHPBQMWO/SrizEGqDN8AGGlmHKzxu/dESgeLp3mTCz0L4sLVQ==
+	t=1796877205;
+	b=aSA8ck+0F67JOMQASw5BiKR93QMa81mY9uKcXmY7sEW3c2xwRW5NWeI14lOLtbf4i8JB
+	 A0BVPMhxzPFJPlFVN8hfpGv85CssNi0+Uwuz6HBc5luaJ/dk1KmrEx2RBWYGIA22UArqC
+	 iqxl+qY6l0oaem4CkjHh6VirdTaWK2DF69tgUUybOgM6CFQcb6QaPXsoheEiQXYkizwtv
+	 ByNKaM633QmJ/Kx//tC+Oot18T6y0FDYeOcy8fivlmOigg7C/i2tupRPhjlGV3r6uHakS
+	 INhBOEVfXhpuVbtOgifO9FdLRNDyMrpSt68uX8qOiOrdG3SCZto6VsX3BXiA6Jp4QCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867107;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
-	b=KE2GpjzaN+IQRBsEUeKWhpF0PIiBQazHCLEGSNKNz4nTrNYluOlrooo25BcHL9Ay2tKM
-	 0haWtukP3FWJweXuLzm3RO+QPwDamrzNLB+7j/gbG0Q8Mf0ejeSakCvTJMO9VPMkjsKRn
-	 L4MAJouBk5qBxAhiVxNDZjTgKdIDYBBEQkc3D2fN0WRUPz2LRN32W3uUlyFfVwWfP1Bmj
-	 sDM9w5/sI/cku7Lk7QuECOEgu9LxBK47g8OQrUk5eD+q6gFPYSPe6bcBHku9kUw07Y7uq
-	 nzldibkYA8sc2XUUH7WAyNMImlUgEVKfpg9B0XEbJlgkAw4dCSgw9AU0N/C0YP7G5vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877205;
+	h=DMARC-Filter:DKIM-Signature:X-AuditID:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Brightmail-Tracker:X-Brightmail-Tracker:
+	 X-CFilter-Loop;
+	bh=AxBEXPt71zTgD52J0Iik1wLlXeMZ1UcP1JZqJW4xITE=;
+	b=slBUD5GCYo/Qz8xTUKEJnjAiDYIwOfzqdJUF9loYF3AURXDfSIhLUfDUKodukcLU3aZ/
+	 TADSGAXJluSF4VLx2n2iaSQyl/73p1Xlj7BizxKpUB1/oVtMxz/gqOfgRctoFjRt4b9eB
+	 jI50FUu4C/XR+JTMoVOwhIVBrPHnE5jmzqnf+rUzkxWOH3iBB17+nkR85Kbk2graK/7U3
+	 c5ANBn0XtHpVdLkqkN8LtaQLLu2X2tAy99xtLsGWuaQbG0mCnpNXey3i4D3P36JL1ydbO
+	 kbWaNXSIQp7qa6AhwnVISfUvqUviqUs6bFNeYcXZLlCx80QUmFz3l3xXNl5349AfrQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6eNSmVT;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA51D606A323
-	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 01:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA51D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=sk.com;
+	spf=pass smtp.mailfrom=sk.com;
+	dkim=pass header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=dRCYIDb8;
+	arc=none smtp.remote-ip=166.125.252.92
+Received: from invmail4.hynix.com (exvmail4.skhynix.com [166.125.252.92])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CCEFC606A325
+	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 04:33:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCEFC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sk.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sk.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6eNSmVT
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949b0d32315so9011285a.1
-        for <linux-nfs@vger.kernel.org>; Wed, 09 Dec 2026 17:45:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796867105; x=1797471905; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
-        b=w6eNSmVTBx1nlXIwIKZe/Wc/47MBfNtJ1amEW2v50c/kikNZ3+CpRT7O/8/X936T1W
-         ol+DSQi4bdXQSM6yvddR5g79iQprvFXUuilxe46m3dj2tdwCMoGoqsDT1RnjBUzM9R3C
-         e7K+x+KAGbNN6zC6A00tg1tuBdOljQOPVgeyoCUjs6YwG7fLQSpwcIZVkfuuMa87EV/v
-         YskVGzElQPhXJT90fTgW+B/fNaOjdJe/XQzoBXWETtNVs4lybaXtRLMmmS49KzgLxzp1
-         fL1qnspleCjO2qsa3K6IaGVvs11fVPB9nHupgOwg7w10ytgS11aagmH8CRpRcW4I9pnd
-         7XhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867105; x=1797471905;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Oo/5coJLivz1PbYRzxnhmY3yBM/EnuCdJKglWg8T/Hk=;
-        b=SEQKf/o6gM34B2A2vVPL+BtKOxWRCYBJdWZ7F6huZGIdL9dGbMTY1yjDjctms4HNFg
-         /E7HlccxO18G6k+ZmDxZtEwPS0t2+S68/c3pGKaOXcGQAD/tTrd30U993bEDvsW8kT1j
-         +Y+DuH8zH0IMqsiaz4lzJKKbwHSG26mOZ8YYCpdhmvdYR2l+hLR2rWh8T5jc/Hl69MkN
-         rT0bCD6e1GBPmNuqZ0d0NI/cHpQO7etDF1pq5CgwU5RceDyp/wpMttuvMqGqcpJvd9SC
-         Fw1InB42+qCKoWkIcUqTqPo+faKJVbFd97b78jbot32GL4IvswpVI7ARmZ/B0M21+piK
-         hhrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmnTMRZ6QdZktHvlM05NwE3qP+oVN1m4uK7aCkn2JWPDInDDPpEr0RwGPJPZGcvAJEQTeHeLND27w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NvfQGTBYuaZDqNZdqGP52xHwFZ/rnuHoRsHFytfKzk4oUmxHU
-	r6wcitt5lSzPwX4GHE3N8zVc4QbiS10j1WTWN8PWLcgPV+h3I9tWmLBD
-X-Gm-Gg: AZFdTZdYtMauaecB9LD8+BAa8zbhyds+OKGzoTLlULaoD6CShYLMJJZfLPrYnYBIEoa
-	Ofl+gGVgsr9nNuKibBKp79tbexJAlPBD07Ww3iYI5ZVJjoiWlqqf9Kd/eLNJ7sCX1N4MsLnCA+L
-	xMwTlTT3j66B1T5ley+5OT1cgnzVLg4uL/GplZZpa4KIGe8427Iy/G8hEhkdfU1bBCexSgoAxM8
-	nxCo+reRjZKklmnGaRgtSFqw/ygnaJz9uNPmhgU9JVSzEFaGisZ1PMVsVMLzJZxAKRSmKjkVL5g
-	Bt6qy58WcLcdOxtM/BqsU3F8lDMpr2YWVKi0V0DRfKji3XNyKQkoQ20wncztVKBQDXtil6Hp96u
-	a5eFLCmmqy9Ub01WMILGd6nMe+O5yRXKjhPxu1REXFvx1Ir1r/+6e4cx1CKBP5vOPIBe3kBkz/E
-	uVbOtJwp8U3Rme4L7DqEIb6+ZkNgEsNKx82OgUjy6dLyiIXEuTIQgLBX/HP514+mJBEeKwQ6brg
-	zuieMFJcS5ldFNCj+6g4LMmOC0Dzk6c2IHe5bWb2JsUCnG0qmsz4d7WzSm95FxpMkTQOs/q3FDP
-	txcsz2i33+L2YA2cN3HGeqM/LUCr2/ccR6E+MIZbJPiBAg3ibkeqJ59yaPnt+jX6HOpWiYC1L08
-	ybcoy0vNLkgSlx2jShktwoJLd62WQJQ+SrIAA3uIFeDu+3kdaAd3QrXcFtNw=
-X-Received: by 2002:a05:620a:2a08:b0:949:bb71:ad83 with SMTP id af79cd13be357-94ac2e7108fmr822729785a.30.1796867105462;
-        Wed, 09 Dec 2026 17:45:05 -0800 (PST)
-Received: from princess.lan (pool-71-174-70-84.bstnma.fios.verizon.net. [71.174.70.84])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac444e900sm313473885a.32.2026.12.09.17.45.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:45:05 -0800 (PST)
-From: Achilles Gaikwad <achillesgaikwad@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: Dai Ngo <Dai.Ngo@oracle.com>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH] SUNRPC: Fix RCU dereference of cl_xprt in rpc_show_header and tasks_stop
-Date: Wed,  9 Dec 2026 20:44:26 -0500
-Message-ID: <20261210014426.29854-1-achillesgaikwad@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=dRCYIDb8
+DKIM-Signature: v=1; a=rsa-sha256; d=sk.com; s=skhy1; c=relaxed/relaxed;
+	q=dns/txt; i=@sk.com; t=1796877199; x=1799469199;
+	h=From:Sender:Reply-To:Subject:Date:Message-Id:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=AxBEXPt71zTgD52J0Iik1wLlXeMZ1UcP1JZqJW4xITE=;
+	b=dRCYIDb8ApAiUJFwKGU7Bo7qdnkoP/sdaexOLAZCDIkV1N5caGCHVstALbBLMtSG
+	fKJ6AFyE5THoro5DjNTANZFuzU8YKxk8oeG5rSCpooxYymrLxa6xr2Yzn1s8Lkol
+	OMGUDi9lrqRuC3mhMe+AJ7L6zfF/PabM+88k4wx62Vfls1gjHCytqT93jQukxpdq
+	ToNNh4k7tVTZ615upKeouOUVaEjL1LwR/NOnp6S1k0vh1aCrP4QhgHgC2XtZ3biX
+	rktTmwP/Un07ruOoXFejkeZW8Dx2s3SXOsRNTcuJdXoNwG9tg5/5h3Pt2ph8Z41y
+	bgO9KaHWjej2bnTLGdclsw==;
+X-AuditID: a67dfc5b-3ebff70000009fae-67-6b1a2b8f85e7
+From: Byungchul Park <byungchul@sk.com>
+To: chuck.lever@oracle.com,
+	jlayton@kernel.org,
+	neil@brown.name,
+	okorniev@redhat.com,
+	Dai.Ngo@oracle.com,
+	tom@talpey.com,
+	trondmy@kernel.org,
+	anna@kernel.org,
+	linux-nfs@vger.kernel.org
+Cc: max.byungchul.park@gmail.com,
+	ysk@kzalloc.com,
+	yeoreum.yun@arm.com,
+	kernel_team@skhynix.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] SUNRPC: relocate struct rcu_head to the first field of struct rpc_xprt
+Date: Thu, 10 Dec 2026 13:33:18 +0900
+Message-Id: <20261210043318.67781-1-byungchul@sk.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -102,69 +73,92 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFvrALMWRmVeSWpSXmKPExsXC9ZZnkW6/tlS2wfel/BatO/+zWPy/+5zJ
+	Yv6izWwWP5etYre4vGsOm8WFA6dZLS5M7GW1eHa1jcli0rNP7Banfp1isvg09x+rxdwvhhZf
+	Vq9ic+D1WDNvDaNH6wQgsXPWXXaPTas62TwW/n7B7PHx6S0Wj/f7rrJ5XH5yhdHj8ya5AM4o
+	LpuU1JzMstQifbsEroyVS06wFLwRrDj0dRpTA+NMvi5GTg4JAROJ3387WWHsy29Xs4HYbALq
+	Ejdu/GTuYuTiEBE4wSjRdbyRCcRhFmhllLjecoIFpEpYIFzi1NYVYDaLgKrEomkfwCbxCphK
+	zFj4E2qqvMTqDQeYIeKCEidnPgGq5wAapC6xfp4QSJgZqKR562xmiPLbbBIznpdB2JISB1fc
+	YJnAyDcLSfcshO5ZSLoXMDKvYhTKzCvLTczMMdHLqMzLrNBLzs/dxAiMh2W1f6J3MH66EHyI
+	UYCDUYmH98aUX1lCrIllxZW5hxglOJiVRHjNeMWzhXhTEiurUovy44tKc1KLDzFKc7AoifMa
+	fStPERJITyxJzU5NLUgtgskycXBKNTB2fNi0tOnYoz63BoWZmVkHF91iqtvPHPn2lvXabyXX
+	38kVsJ0wsMjNlSy+Id71dO0Hxks3eGp1xDabG85Me5xb+0WB9UFnl9S0R6v6rUy8nvCntGsc
+	3mFT+mbhQQPFVwu2rkjufFIgGHXyzgtOicn7efdVyade9TrOd+bC/d1tJ/sdptjZGL5QYinO
+	SDTUYi4qTgQATc+YiYMCAAA=
+X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFrrBLMWRmVeSWpSXmKPExsXC5WfdrNuvLZVt0LmF0aJ1538Wi/93nzNZ
+	zF+0mc3i57JV7BaH555ktbi8aw6bxYUDp1ktLkzsZbV4drWNyWLSs0/sFqd+nWKy+DT3H6vF
+	3C+GFl9Wr2Jz4PNYM28No0frBCCxc9Zddo9NqzrZPBb+fsHs8fHpLRaP9/uusnksfvGByePy
+	kyuMHp83yQVwRXHZpKTmZJalFunbJXBlrFxygqXgjWDFoa/TmBoYZ/J1MXJySAiYSFx+u5oN
+	xGYTUJe4ceMncxcjF4eIwAlGia7jjUwgDrNAK6PE9ZYTLCBVwgLhEqe2rgCzWQRUJRZN+8AK
+	YvMKmErMWPiTFWKqvMTqDQeYIeKCEidnPgGq5wAapC6xfp4QSJgZqKR562zmCYzcs5BUzUKo
+	moWkagEj8ypGkcy8stzEzBxTveLsjMq8zAq95PzcTYzA8F5W+2fiDsYvl90PMQpwMCrx8Dr4
+	iWYLsSaWFVfmHmKU4GBWEuE14xXPFuJNSaysSi3Kjy8qzUktPsQozcGiJM47p/RflpBAemJJ
+	anZqakFqEUyWiYNTqoFxm/Sk+9rK/yuYbcscfE50bVu3MmwZR6hXYYZSM5NL7fQkjZ27O64l
+	WUxkc0qNvpHkGul/fN3/CzM9yndy8ohN89wePTN+dePaP9Omzl1qdUn2t0dL29npDEZrd2dM
+	5mrrVFM/eXSHPkvrPNe9ZpsZHy77bPp5+V0XpnUHF5nlboiYc3ilWYSvEktxRqKhFnNRcSIA
+	zjMgH2sCAAA=
+X-CFilter-Loop: Reflected
 
-clnt->cl_xprt is an __rcu pointer. rpc_show_header() and tasks_stop()
-read clnt->cl_xprt directly, so sparse reports two warnings:
+While compiling Linux kernel with dept on, the following error was
+observed:
 
-  net/sunrpc/clnt.c:3433:9: warning: cast removes address space '__rcu' of expression
-  net/sunrpc/debugfs.c:78:21: warning: cast removes address space '__rcu' of expression
+   ./include/linux/rcupdate.h:1084:17: note: in expansion of macro
+   ‘BUILD_BUG_ON’
+   1084 | BUILD_BUG_ON(offsetof(typeof(*(ptr)), rhf) >= 4096);	\
+        | ^~~~~~~~~~~~
+   ./include/linux/rcupdate.h:1047:29: note: in expansion of macro
+   'kvfree_rcu_arg_2'
+   1047 | #define kfree_rcu(ptr, rhf) kvfree_rcu_arg_2(ptr, rhf)
+        |                             ^~~~~~~~~~~~~~~~
+   net/sunrpc/xprt.c:1856:9: note: in expansion of macro 'kfree_rcu'
+   1856 | kfree_rcu(xprt, rcu);
+        | ^~~~~~~~~
+    CC net/kcm/kcmproc.o
+   make[4]: *** [scripts/Makefile.build:203: net/sunrpc/xprt.o] Error 1
 
-Read clnt->cl_xprt with rcu_dereference() under rcu_read_lock() in both
-functions.
+Since kfree_rcu() assumes 'offset of struct rcu_head in a rcu-managed
+struct < 4096', the offest of struct rcu_head in struct rpc_xprt should
+not exceed 4096 but does, due to the debug information added by dept.
 
-Fixes: bb504321b965 ("SUNRPC: display total RPC tasks for RPC client")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202411270142.dpt7kOPF-lkp@intel.com/
-Signed-off-by: Achilles Gaikwad <achillesgaikwad@gmail.com>
+Relocate struct rcu_head to the first field of struct rpc_xprt from an
+arbitrary location to avoid the issue and meet the assumption.
+
+Reported-by: Yunseong Kim <ysk@kzalloc.com>
+Signed-off-by: Byungchul Park <byungchul@sk.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
 ---
- net/sunrpc/clnt.c    | 7 ++++++-
- net/sunrpc/debugfs.c | 7 ++++++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ include/linux/sunrpc/xprt.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 2f076b4bfd54..a9e25fb15d15 100644
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -3430,9 +3430,14 @@ EXPORT_SYMBOL_GPL(rpc_clnt_xprt_switch_has_addr);
- #if IS_ENABLED(CONFIG_SUNRPC_DEBUG)
- static void rpc_show_header(struct rpc_clnt *clnt)
- {
-+	struct rpc_xprt *xprt;
-+
-+	rcu_read_lock();
-+	xprt = rcu_dereference(clnt->cl_xprt);
- 	printk(KERN_INFO "clnt[%pISpc] RPC tasks[%d]\n",
--	       (struct sockaddr *)&clnt->cl_xprt->addr,
-+	       (struct sockaddr *)&xprt->addr,
- 	       atomic_read(&clnt->cl_task_count));
-+	rcu_read_unlock();
- 	printk(KERN_INFO "-pid- flgs status -client- --rqstp- "
- 		"-timeout ---ops--\n");
- }
-diff --git a/net/sunrpc/debugfs.c b/net/sunrpc/debugfs.c
-index 32417db340de..87453360e9d3 100644
---- a/net/sunrpc/debugfs.c
-+++ b/net/sunrpc/debugfs.c
-@@ -73,10 +73,15 @@ tasks_stop(struct seq_file *f, void *v)
- 	__releases(&clnt->cl_lock)
- {
- 	struct rpc_clnt *clnt = f->private;
-+	struct rpc_xprt *xprt;
-+
- 	spin_unlock(&clnt->cl_lock);
-+	rcu_read_lock();
-+	xprt = rcu_dereference(clnt->cl_xprt);
- 	seq_printf(f, "clnt[%pISpc] RPC tasks[%d]\n",
--		   (struct sockaddr *)&clnt->cl_xprt->addr,
-+		   (struct sockaddr *)&xprt->addr,
- 		   atomic_read(&clnt->cl_task_count));
-+	rcu_read_unlock();
- }
+diff --git a/include/linux/sunrpc/xprt.h b/include/linux/sunrpc/xprt.h
+index f46d1fb8f71a..666e42a17a31 100644
+--- a/include/linux/sunrpc/xprt.h
++++ b/include/linux/sunrpc/xprt.h
+@@ -211,6 +211,14 @@ enum xprt_transports {
  
- static const struct seq_operations tasks_seq_operations = {
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+ struct rpc_sysfs_xprt;
+ struct rpc_xprt {
++	/*
++	 * Place struct rcu_head within the first 4096 bytes of struct
++	 * rpc_xprt if sizeof(struct rpc_xprt) > 4096, so that
++	 * kfree_rcu() can simply work assuming that.  See the comment
++	 * in kfree_rcu().
++	 */
++	struct rcu_head		rcu;
++
+ 	struct kref		kref;		/* Reference count */
+ 	const struct rpc_xprt_ops *ops;		/* transport methods */
+ 	unsigned int		id;		/* transport id */
+@@ -317,7 +325,6 @@ struct rpc_xprt {
+ #if IS_ENABLED(CONFIG_SUNRPC_DEBUG)
+ 	struct dentry		*debugfs;		/* debugfs directory */
+ #endif
+-	struct rcu_head		rcu;
+ 	const struct xprt_class	*xprt_class;
+ 	struct rpc_sysfs_xprt	*xprt_sysfs;
+ 	bool			main; /*mark if this is the 1st transport */
 -- 
-2.56.1
+2.17.1
 
