@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796991532;
-	b=MjgYKW5cZyFRRQywvCRFsGu9MeOtKojoL5Ex2xcZvuj+GvhVsrM53RM8YiCHR1Nw/UIh
-	 +DGV1kWRT2ZY4/nqR9hZhCSbFvV6BYTCyQjdVnUtbBHT6hYbNjEBTouMEe1xIEpX1NfxZ
-	 oIh91G9xaU9CeJKHvmzO4Z0os4MN1z26qnK9pqIjoEM/TonkkL/6tAuSROL6Y2FHpuh2J
-	 Evm1r6l1hYSqPvD7RezCkdBbkY5dMg0Y7EPk1IaH2tfWGw/mJAY3qkVNsMAJOVQx2y2ia
-	 BVAX3sPL/CTbTpuNCbYl94PITtZ4SenEdS3UYzZp6xEV0+Tn5CK1cMy94kJVfDN6uaw==
+	b=wjw+AavDY141VGrtS+NWZnJbRl133g6KJ5smWwYgqJGs/I0HhC+8wfXEOMm/6PDigldw
+	 x6klGWfwumDm9NnzIsv9Ta++zEPy110qsDxrtPquPA83+utfjkdTQa1ST91/Dc2GRlsxd
+	 D6T9C8qy6gy/fNSr2HLYqWak44hPI4d1cGIM+T8XT9iGk3+qUArQhHnddJcX2d9prV4A5
+	 ufIWkGWk1HZcV2Rw6yO81HFcLfNSz+Y9HE2Z6AC8D3kkdMJE5sM9ZwWnk0VWqhKL4zu7t
+	 GyO0hLAxj2A4Z77ZhuYu+pE6bpOEoVInieAwq70S3MGlNajSn0xkr/QfvdDR3MYKvlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796991532;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XKaNQKX740xL7E2PbE+YPa66ODDAb0B5TBjhEh3LSG8=;
-	b=N1JjdO2FX0b+saihNMy5AHVtGYamyXR9WRLPnzXtuMaGTLMxvV7Q/KSllDO7LxRVRrxO
-	 DwMbyOBUzlKVeuLZYI7N9oShq7GtW1cN8SrJtKS+6oxEzDEpqt8BLGz1s0LdT6g7cgVOz
-	 vYnJ0P4JhzBPPV5UfbNump0U8LL5ANL8ZA8PTST8sCp101B7fOdIOf2CWrvHLAtmIXAG+
-	 KGE54k+zLS+hZs80iwmVadu7MgSedQaaPhG/VfK1wS9VjvzuJGqK3aqh0eF75zyBEstrX
-	 6M0Ni98VQaJOswkfYdgXbLL8ZJfO/oRxTTBz1yfkibkUUmkeJsVaCnGsZriJzY8g0eQ==
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=M9i6iFyYgA8tuUKYXwyaa6N3BXShPTn9VTnCpYVKImU=;
+	b=Am0uq9U/9H6I0CWutxgTiUFSOwZwVFCY1/7UzCkFhIt/3TaW/CVFYQkaACsnWyL//1CX
+	 o/ajbHvvU4HrbY88T+XmYWNJzNz0UTO9u9IcWlYaYgcXpKc8evlul2/9xBmwg5BvUoBkw
+	 9+swu7GNJHjErskKOt0icfFE1ay0rkW2cWe7HhbwCK/sMnd8ciJ0oVfgRM6YjOttXnk5o
+	 6RuIM1/poPUOn+qWt5/qYnJJ4UDTD/ZiNa4BM5jC2zij4Nk2ikEGXHQOYGAEQSI33p11S
+	 fSbccNig9fk/3hJxjtZ/s/AYqNzMa077ss167dr780MFF77IHAyjWOVkGpakEJtScIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by7jn9GQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqGKfExp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E923C606A31A
-	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 12:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B51606A32D
+	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 12:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by7jn9GQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF71F0093B;
-	Fri, 11 Dec 2026 12:18:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqGKfExp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A409C1F00A04;
+	Fri, 11 Dec 2026 12:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991531;
-	bh=XKaNQKX740xL7E2PbE+YPa66ODDAb0B5TBjhEh3LSG8=;
-	h=From:Subject:Date:To:Cc;
-	b=by7jn9GQifX/SlFmf3uZJ2ywqGPPY5YVvtHVoK/QAw/i7t13pKqeovFarZOsGvFtb
-	 v78DRBv7xvNx1Zbj0bzCq0WYn/R1blqIPFzsTTd5JeuUm+CFL9BjjNbH+ABGYyftq6
-	 phZOKR7Y0wnLG3u7PPp05bqdLbma0bFq1pO9N8NC13HRK/xuI6ezNyph4S79MvHOhX
-	 JZ1ZsWI6iY6LCJymlq0/US2E7m2ukUJlpLWOj7LKh2L6pdueqHIBeBVfX+t4zyEFqx
-	 bWwDpLChyoar1vHQ2+N9eSWa707ScPLD/wK5a7k50ot4fK5e0McEOTexPt0Py49Bz0
-	 nLBMnfwADE+yw==
+	s=k20260515; t=1796991532;
+	bh=M9i6iFyYgA8tuUKYXwyaa6N3BXShPTn9VTnCpYVKImU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=TqGKfExpYA/Km4xKg7N9QESj9q98vuFlumSJHSDGCm2eFPK1aBIjGr9wvXWwQjxY/
+	 Emu6mQ2rYDgAiKH6wHHGfv9TCcbjWFO6qDXaIkDmirZh/gOxCQDdkQPyjwr0rkElbt
+	 5beYHlbN3bRKB8v7ccDJzo1jVi9/92839a53ie7wPpsTUBjHWnnQv7wVlCj97HfUE+
+	 G2zz0bx1XUDTObHHq2wvU+e31Kz+Sh93/TYjNeY5djDv3EWAlhu8qrbyEh+uuGiUJ2
+	 S9HUZj3Mhuflep/MQYHcgJeKSxYTQpMJGrubzXrj5LUE91rgVFLyJEKYh9xEAysCaP
+	 scSXMtYSF8+PQ==
 From: Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH v4 0/5] LOCALIO: don't recall a localio client's own
- delegations
-Date: Fri, 11 Dec 2026 07:18:37 -0500
-Message-Id: <20261211-localio-deleg-v4-0-6aeec7255516@kernel.org>
+Date: Fri, 11 Dec 2026 07:18:38 -0500
+Subject: [PATCH v4 1/5] NFSD: order the dl_written test after clearing
+ FMODE_NOCMTIME
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -56,112 +55,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMSw6CMBRG4a00d8w1fWEDI/dhHAD9C42EmmKIh
- rB3oyMfcXqS76w0I0fMVIuVMpY4xzRRLWwhqBuaqQdHT7UgLfVeaWl5TF0zxsQeI3r20nkLB1T
- GUSHokhHi7fU7ngpBQ5yvKd9f+0U967/Tolhy5bvWeW1hdXk4I08Ydyn39Fwt+p27b65ZstHog
- gEQgvrh5o0r+c0NS0YZjA2lMUq2H3zbtgcUR4bsKQEAAA==
-X-Change-ID: 20261204-localio-deleg-d07d4e7ee937
+Message-Id: <20261211-localio-deleg-v4-1-6aeec7255516@kernel.org>
+References: <20261211-localio-deleg-v4-0-6aeec7255516@kernel.org>
+In-Reply-To: <20261211-localio-deleg-v4-0-6aeec7255516@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
  Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
  Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
  Anna Schumaker <anna@kernel.org>, Mike Snitzer <snitzer@kernel.org>
-Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
- Anna Schumaker <anna.schumaker@hammerspace.com>
+Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3841; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=e1S9q0O9lU5tnLWckc/tsj7ht9cw+LhKwb4efFfJ3zs=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrG+okJ/NRiPOwyQoRj2MH8TPjm09uiatOCv9nM
- KO5wrncpUGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxvqJAAKCRAADmhBGVaC
- FenfEACpH+ug1r5El/tU+WSIcjNfCj++3HSGr5ecdjhStQlmfEZx6n+UrpBOFbjcfhm3rapA4zu
- l5NSjalRjdyd5OLYkbMhLXWio9Rx6jvuSEbBPYCTcACq3wTnWT6pD4THTS2bUwIKGvY/oL8i2YR
- 3cz2xtcmW3qcoLBKQT0F9BAHdAY2ggBlI+YA6x3nYSbhXOg6tju/2uWEbNzvOxMy4OHMDjyLKRM
- xUwzMzhWWY7S/m3rEtsZzpNYHoJ3pYuoBdb9JUZZyB6ps3fkM8gwfDMoZu4QLvOqxnsy9Cnh1RG
- 6hVQ9cMBiteHG4y80OZG64uKxDj97kmm7h6quwDz07ZSfcc1B9BWu+5n82rj1HnN0ZlfaN3kHlV
- 6Fy59eqwtg9x1Oe6basSFA0Ixu/vmlTlIReM4KbhL3We9dvhms0T/+xuBaJCd8l0GZFa4OmIjwn
- N2RMyKcEirzCaJVTV3dx8siKkMnY9ovYioi9g4YS/tLvrCAEhsGPSQEHkuMx1h5c8vf4yuxGiDn
- pBhqjxfhPumAdzBjUeQOZUJoillBYBCe+VArkPYYhYAWIgt+hDyhbJGnNYb0JSis3RHA7w08aTL
- X5czjA0j1ZJTSFlK0GCWupKFlXGxjkiGcKYqitPy/OBBLf0F56Vwr/4LWSlwrq2IhlJhavX9rK6
- v/5VTmXN5VVr46g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2518; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=FzzjlwSDbaa6WxpZjC1f3EQ8bwkIO9PWwUocORm3ZEU=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrG+opL8fMnRjJ9u7/3dCQ3s2ggMb/6GjubIOjd
+ sDf3f4bl3mJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxvqKQAKCRAADmhBGVaC
+ FSAID/9A7rf5SyyXPAC+3pZmvb5s85trMqy7Yk5t3PqfXoffYaXMgGHgT/G3iNlimIXraSsabmr
+ cX9OZ0W2TMejlGoR+SDJ7zlCMkoqnU6iq0N1vFJ806f7CxC+uHyGvBtXQFt7r0fTHG2tOSIIgzg
+ l6jvA877eQZAcq6/gijQ1uegAJTjvJ80K5Km5zhJD2gLefNZwtY5Xmu8Nwiujaxy3lH1qoOhmHM
+ TfYfSFf551HGGHH6Ozo+A5zWLK6COMD6JBGLgG/WAtQl5GK8bm3g0PhQ+jF9WJV/6HdT3cWGcOa
+ k0uyKhd0qb/xFjjhEG/iBd9eOJ6zLKOPpmgZbW/IsTTjL2/neVkNm3ysqQe0otkeOXAMoWIReSL
+ DJmO12VidP24AtjsoYNFlM91v/MB3/zaAd6usPrOQiFEKmHxeBJ2HB7xLEurAAzkvoMPx1gsggQ
+ HOWAXxjOX6Qyyx/mmrZSl+5Cnq0moWQd7SdQ0U//JqPIPC24wkvCAtbUBdXdjSOi+LRIl92h81K
+ KfZ2/bkXK7mXFzTcnrj/8N/z8hO+C2llc0k8HltWG0inZiHbOehtUnJXYHC4GYdFsJTskdKWmy0
+ 97aUcjkiumCUY2Y25AcRBMOgxOABPjI8VRUQg9dNsGVVVfxnnOoKbxQslceY56AtWCfGUpvm3yI
+ Aoi4qSyGukAoOng==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-v4 just fixes up some more issues that Chuck and Sashiko pointed out.
+nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME and then tests
+dl_written to decide whether to stamp the times. A WRITE under the
+delegation marks it written and then lets the VFS test FMODE_NOCMTIME.
+Each side stores and then loads the other side's variable, and the
+f_lock and fi_lock critical sections around the stores only order them
+as releases. A store followed by a load can be reordered, so the WRITE
+can find FMODE_NOCMTIME still set and skip the times while finalize
+finds dl_written still false and skips them too, leaving them stale.
 
-This patchset fixes an issue with localio: namely that localio opens
-break the client's own lease. Because that open is done from the
-client's context, we can't rely on looking at whether it's an nfsd
-thread.
+Put a full barrier between the store and the load on both sides, and
+use READ_ONCE() and WRITE_ONCE() for dl_written, which is accessed
+under different locks, or none.
 
-Thus we need to do a bit of extra tracking in the server to keep track
-of tasks in localio. The first patch adds this. The second and third
-patches make the localio callers in the client pass in the right info to
-vet the lease holder and breaker.
-
-This is a combined client and server patchset, but most of the changes
-are in nfsd, so this should probably go in via Chuck's tree.
-
-Please consider for v7.6!
-
+Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
-Changes in v4:
-- nfsd: new first patch: order the dl_written test after clearing
-  FMODE_NOCMTIME, which nfsd4_write() needs as well
-- nfsd: drop ntli_localio, and record LOCALIO opens done by nfsd threads
-  in the per-task hash too, since rq_private isn't valid for the whole
-  life of an nfsd thread
-- nfs/nfsd: new patch: mark a WRITE_ATTRS_DELEG delegation written when
-  a LOCALIO write is done, via a new nfsd_file_mark_written op, instead
-  of when a LOCALIO open spares it (that missed writes through a cached
-  file, and marked the delegation on reads through an O_RDWR file)
-- flexfiles: note in the changelog that sparing needs an AUTH_UNIX
-  metadata server client
-- Link to v3: https://lore.kernel.org/r/20261210-localio-deleg-v3-0-e5f34f53310b@kernel.org
+ fs/nfsd/nfs4proc.c  | 11 +++++++++--
+ fs/nfsd/nfs4state.c |  9 ++++++++-
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-Changes in v3:
-- nfsd: record LOCALIO opens with a client ID of 0 too, and make the
-  hash global instead of per-net, so an open nested in another one by
-  reclaim doesn't spare the outer open's client
-- nfsd: mark a WRITE_ATTRS_DELEG delegation written when a LOCALIO open
-  for writing spares it, since LOCALIO writes bypass nfsd4_write()
-- nfsd: no unlocked hlist_bl_unhashed() in nfsd4_localio_breaker_end()
-- nfsd: retitle the first patch, which spares nothing on its own, and
-  drop its Fixes: tag (the NFS client patches carry them)
-- Link to v2: https://lore.kernel.org/r/20261207-localio-deleg-v2-0-32ecf3eeeff1@kernel.org
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 3372b3472ded..efc26fa49427 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1563,8 +1563,15 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ 		struct nfs4_delegation *dp = list_first_entry(&fi->fi_delegations,
+ 							      struct nfs4_delegation, dl_perfile);
+ 
+-		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
+-			dp->dl_written = true;
++		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG) {
++			WRITE_ONCE(dp->dl_written, true);
++			/*
++			 * Order the mark before the write tests
++			 * FMODE_NOCMTIME. Pairs with the smp_mb() in
++			 * nfsd4_finalize_deleg_timestamps().
++			 */
++			smp_mb();
++		}
+ 	}
+ 	spin_unlock(&fi->fi_lock);
+ }
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 45c105a1fd2b..ad9eba6b97bd 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1488,8 +1488,15 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	f->f_mode &= ~FMODE_NOCMTIME;
+ 	spin_unlock(&f->f_lock);
+ 
++	/*
++	 * A write in progress either finds FMODE_NOCMTIME clear and sets
++	 * the times itself, or marked the delegation written before it
++	 * looked. Pairs with the smp_mb() in nfsd4_file_mark_deleg_written().
++	 */
++	smp_mb();
++
+ 	/* was it never written? */
+-	if (!dp->dl_written)
++	if (!READ_ONCE(dp->dl_written))
+ 		return;
+ 
+ 	/* did it get a setattr for the timestamps at some point? */
 
-Changes in v2:
-- nfsd: track LOCALIO opens in a per-net hash keyed by task, with
-  per-bucket locks, instead of one list under a spinlock
-- nfsd: give the hash its own cachelines at the end of struct nfsd_net
-- nfsd: LOCALIO opens done by nfsd threads (re-exporting a local NFS
-  mount) override the request's client, even when no client ID is passed
-- Link to v1: https://lore.kernel.org/r/20261204-localio-deleg-v1-0-9dcb7d24e425@kernel.org
-
----
-Jeff Layton (5):
-      NFSD: order the dl_written test after clearing FMODE_NOCMTIME
-      NFSD: let a LOCALIO open name the client whose delegations it spares
-      NFS/NFSD: mark a WRITE_ATTRS_DELEG delegation written by LOCALIO writes
-      NFS: tell nfsd which client a LOCALIO open is for
-      pNFS/flexfiles: tell nfsd which client a LOCALIO data server open is for
-
- fs/nfs/flexfilelayout/flexfilelayout.c |  10 +-
- fs/nfs/internal.h                      |   7 +-
- fs/nfs/localio.c                       |  47 +++++++--
- fs/nfs/pagelist.c                      |   2 +-
- fs/nfs/write.c                         |   3 +-
- fs/nfs_common/nfslocalio.c             |  13 ++-
- fs/nfsd/localio.c                      |  25 ++++-
- fs/nfsd/nfs4proc.c                     |  11 +-
- fs/nfsd/nfs4state.c                    | 184 ++++++++++++++++++++++++++++++++-
- fs/nfsd/state.h                        |  31 ++++++
- include/linux/nfslocalio.h             |   8 +-
- 11 files changed, 318 insertions(+), 23 deletions(-)
----
-base-commit: da690fd5a3355094a20e385ed08a294906277ffc
-change-id: 20261204-localio-deleg-d07d4e7ee937
-
-Best regards,
 -- 
-Jeff Layton <jlayton@kernel.org>
+2.56.1
 
