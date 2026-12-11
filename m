@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998020;
-	b=XcF3H/gJNJ0z4SW0p8R8+vPPXIy43M4T9pDSucUnFKaa9TAdaFY5c0l1LGQtopDF7FoB
-	 Fn2qCGRVCUs8BZ26C4uj4Tkwxpcfb9aWZslpLpC22iteYWZgqShKm319owZENZaMR+XJ3
-	 qLioh2GNjdSiNZGcMU+tamrkk2TEnZtbAwFbdiOC/XKyAp3y3PvCvAUG5k3eDZRv/HlFr
-	 fkmFyeu0QGwEEWsnXKVfjrPSKZ/wMSRNe4rtwJZPJicRrAtxJASEB1jt1NPiZ9WyoMYDz
-	 Hx1AyFrgHurGQpZ/IJK+SDK8dAKznNfvDePQQ3Z1sIi97xpyqEUlWn6sabumTtiCeJQ==
+	t=1796998021;
+	b=1jslDCbGrW3gWWifD7VxGJ0/AXNpgzlHjlaUPIYXqit+Fd0g5YvpLjsdWNE/6IfomTzj
+	 0N14yZ3Xf5D7nNV+cvscDCp1Jq6bbxQ14QnAaOeHFxtzN38Zf10n4kwJL3c+byVwvYt2t
+	 EcZFKGk1OyyfK7Ich7FUTUPxBD+dxJx+hi4MUCTGKSfcK7mTOzGPhRNiw3HepPAbUVGTk
+	 t5clBAwfJgVXoXf93k00D4CuwtFdTGXtcgt9ZSgRlKe8GDsna07Ha+GeV8v4WepZs2f6v
+	 v+KrHe1hC9A1meHVS8T97fwiQKopGXvUlmML3jhgC0eyzyfJ+dWNbc4eugR6LQfGiWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998021;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iKlIWErmhydVF25rmDJsRKsPEq8jJU4a4IeWqn4Vmjk=;
-	b=ysVT42yT5pSZJqyrBp4BRHCW75ny4cQbLwgUqc3gfqDj4QKl8KEeKL1jtbRARZdEP3O2
-	 7ctZ3jToQsyKrhBhoNZ57Uu5qNQ3JEO5wgputcoxOn2heeqZqb4NiFb1S7NCW/07k+qJt
-	 14x9q24dsDtC/sYBlCX03Y/8yCQ2CslP5D9kdZcdxLQSMpM2pzIdwNI0L3ZbfG2tgPYmT
-	 M3o2CimnviB8e9Xs6hQW6aE9pCUFi3h2qCpprj28Ucx4w5FmbN7WP84nPGFRBk/HxNk0x
-	 ipYLw3bN3LIOQuYWVLqXovO62Qw7Nby4oQnZg1VQBrL2oURKMGqtF03hQHGWAOj8sDQ==
+	bh=jBU8laQW6HE78WBlvDbYCZrjhf1683k2m2wasQA/2U4=;
+	b=0vhSyJMqad+6KSS40xw+OLWOIqHt80LJEmN6dlcEqV/QA1IBceP+H0e4ScnD/gHt2VHa
+	 JN/TU3TohFeySNRTsFcypT9JwrajByYTlkoUc3CPGfLIYUwQNdEKZmMNrBbOfQSolVi0v
+	 8z3Uld8OJwol9hse6+LCaKZ5HNwgp3cZn9lICff2RlfliLqQjEb52/3Qpyo7F9cyNxsj6
+	 5vd2DBHGMRJiuHSgwZ6TzIPWXVoPwUk3aCGZb9vKxYrQsG+kUsDC4LAvOlShkqFqJoLcJ
+	 dhV6wvgZ7mYkcu+bJhbNL5b83DNgvexSrV4cFlij36OoJYBtF7TBgATp0JEfrNbXAPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsTXcx66;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlmr2zGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60890606A330;
-	Fri, 11 Dec 2026 14:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D472606A330;
+	Fri, 11 Dec 2026 14:07:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsTXcx66
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9F7A1F00A13;
-	Fri, 11 Dec 2026 14:06:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlmr2zGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031711F0093B;
+	Fri, 11 Dec 2026 14:06:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998019;
-	bh=iKlIWErmhydVF25rmDJsRKsPEq8jJU4a4IeWqn4Vmjk=;
+	s=k20260515; t=1796998020;
+	bh=jBU8laQW6HE78WBlvDbYCZrjhf1683k2m2wasQA/2U4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CsTXcx66oU34FNfuYHhJz6WKMkwbnuySnnMSMjIlhkW2Q1SiT6+kI6PAvqc9tWmmz
-	 jEV1TKrdwPHLkADvfcHr94NhDnSV+6D0WMf8TGtvW+OqyGsiBajfuKjO/QUFd8g0X3
-	 f1pYCx5EO7klluMSsPud8s7afwfe2LTbJjP7mQDNO3l5KP2G9AVudh+mJCSa9V0D6q
-	 rcWPhr3sdRCHfnNIokJpwurLtc+jfwJYsjbzDgHhscEZr6MKqH8RVWSSfkLwACFH/j
-	 hMkwTwwcvlY0ATvX8kVgakd6i3U6khqzyKAVrwtDM2ZWHGsT4N/1vobn/biaZxz7NG
-	 XjUrgJxi0ygWg==
+	b=jlmr2zGupJRpDQSiW9AfIi4jD1yy7i8IvhXmav6XvMb9OBB/eHRqwqZVEc9IUlWAo
+	 7SXmbZam8cmFi+GJSwLQPF7FFGGIbfgaSO9D4o5X2qkcKO7nDSnCVFTPlO4yrgx8GL
+	 2EEYt+ZoixDpCyZXRR8349llTdMi3IwLvDo24AhpV95lezYbEVLy2pDMrDcbRuFijL
+	 buJ9jTgqxtUK84q8WeCwpipYU2Bs0ZZHyuYMsdLdv50tcIQ9NWxmBIUwykAHPQ+moW
+	 PMh1aFzPnVp2IWLAtxvlNhYfLiVfiVN4bVASCAqhaHRv6P5l/TXp5Dh28zteX5ZNXu
+	 ByLcl63/RZuJw==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 11 Dec 2026 09:06:09 -0500
-Subject: [PATCH v2 03/23] NFS: add tracepoints for write congestion
+Date: Fri, 11 Dec 2026 09:06:10 -0500
+Subject: [PATCH v2 04/23] NFS: fall back to RPC when LOCALIO can't start an
+ I/O
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nfs-write-congestion-v2-3-decc926ca54e@kernel.org>
+Message-Id: <20261211-nfs-write-congestion-v2-4-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 In-Reply-To: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -65,205 +66,136 @@ Cc: Jan Kara <jack@suse.cz>, Sagi Grimberg <sagi@grimberg.me>,
  Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6565; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=7P1jEN2T497dwtUBSNrbHBJsHSxsIgcYVdT64POG19A=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN6ZtNT8rW+KjLvOrtaX4i42L5lbuiYhs6vr
- 8QBuS1jSfiJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDegAKCRAADmhBGVaC
- FZ+qD/4scMSh8Q6ZpkPqixFKsvmGpDzSNo2k9vq2jrAYAhFp5LmSX3ylAEohM13hco0USdFvFXd
- TzCuQCfia9KWF1qlZEHg/2rNrunpN+FfP6BKsuxpBccGpY6blSXwf37GmuJmpCbI2RpUKIRADSz
- TzA/zCf/o3WImKYKXAqB77T3h8mAZiGMBM2tZ29S1StnLffic/3pJ/Qhb9DzUWXlYH7m7LiTD3S
- dcUWNKvLV9GgKQAtnN11lqRsJoT37b0uqswxvgXViwcDIMqYAywHRgZ688+xpcv8QU96yPNYkYj
- Xbpl3b0W8vszY3lHYK9/1AoiHSqp5cInNTIiaMrHwM8TXZVvoA4TgGEQOvOyefnS7bgm/dN4MVE
- g6GtLcBP2A3FyjUiYxSzJjJARvkFEv6dT4BJ0Mo07ZbQhmd0kybac9z0iFri51hkigFF1kRIsec
- G2MzpAavdYa/nLkimQJBDgb4xZ/e3mvSM1RHQTBy/luH4D2rtLxsGl3OJPTIJydPPmXsLcGG032
- Okx4Z8N6vNP1qSiK9JlrywvJ0GI60dc1b8iqs1qtiuoFpvG1wKMIqUI5mwfwvEC2oLIVFFVOOh2
- rYo8MX7ga1MgGXdsTv5vQo4e6NBDk9cEgQl1MWeCmQ+zIxDlor78sN6JDNWFcYCN8ggZDV+1C0s
- aahOQY0AT7SpFzQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4494; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=cMd/eJWKogi+h5PTsB6UOypRCGwHaW6c3oIwI1BBNdQ=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN741OJtVmjOvjV7qfbCBs/3NUGII/d8szBm
+ 07RbsUsREiJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDewAKCRAADmhBGVaC
+ FUHvEACJ7XiTkb1CrnccaEON53E1zCGwE9jjdyZhlLe48R6qqJ0UUOtfqhuhTM34KZ9I8vDVli5
+ jjThcFfiH92guyAqlQRKyR8wPH4BPf8TMGYEXyXd1pwGkLZYTx0LTOj0d/rAUAbu3VviOHxGqTz
+ /PFJixUDWXa+rh4DFP95EikBYZCh+FyYpGpV+l1AqmG9VYAINethGDZ/BXWakk9zdUOej+DuozG
+ bDSsYRLjJqtZhzf8iiYVkLXqBdizvNXTJGb7SyEghlzp3j5doNib6u2WVYY06e6j5gHyDR39z3d
+ Bn68Dd8oejz2ce5IvqIjyEwz9UaO9jEpnLuY/KRAaEUm6XNinAt25aac3nN8CWzUHRNcRBAEa6t
+ XxBngAJZyuTCvjtahuFtYmFCEtsjd9rV/m7Kx/eHEw9gIPEIj/0MAFq6fMMd5Zh9OzZQxBE/3w5
+ rjCWDu0xgOKSNGep5FcYSnVQO+QRueDInSTLBfvP2SGB5FJ0I1Lrec7PMGf2p7xBwP4NgE4bUVS
+ xDVxGq6aqrhBmJZ8fsEXYw2xgPGIfkGv14ePioOYVk6j2ZrpywZ7jqLuOGtt+u9n/6SRty3FDZA
+ PeP4+/8lyrdMH7LIuH7l67S5u3dWXKpdWBr1HJijkgrs6zlaX3sMTbs8gGt0t9qZ4fPAYc52APF
+ d2SQBtBTw23CXeA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-The NFS client throttles buffered writeback once too much data is
-under writeback to a server, but nothing reports when that happens.
-That makes it hard to tell whether the throttle is doing anything, or
-to compare its behaviour across changes.
+When nfs_local_iocb_init() fails, nfs_local_doio() returns the error
+without completing the header or putting the nfsd_file. Since commit
+e43e9a3a3d66 ("nfs/localio: refactor iocb initialization"), that
+happens on a GFP_NOIO allocation failure for a WRITE, or when the local
+file has no read_iter or write_iter.
 
-Add three tracepoints:
+nfs_generic_pg_pgios() records the error in pg_error, but by then
+nfs_generic_pgio() has moved the requests to hdr->pages, so error
+cleanup finds nothing to clean up. The flexfiles layout caller ignores
+the return value. Either way the header leaks, with its requests still
+locked and its folios under writeback, and anything that waits on that
+writeback hangs. A header with a zero byte count leaks in the same way
+through the early "return 0".
 
-- nfs_write_congestion_on: the in-flight count rose above the ON
-  threshold and the congested flag was set
-- nfs_write_congestion_off: the count fell below the OFF threshold and
-  the flag was cleared
-- nfs_write_congestion_wait: a writer found the server congested and
-  waits for the flag to clear. If it has cleared in the meantime, the
-  writer doesn't sleep, so this counts waits started, not sleeps.
+The RPC path is still available, and nfs_initiate_pgio() has already
+set up the RPC task. Have nfs_local_doio() put the nfsd_file and return
+-EAGAIN when it can't start the I/O, and have nfs_initiate_pgio() send
+the header over the wire in that case. This covers the MDS path and the
+flexfiles layout. The files layout never uses LOCALIO.
 
-Each reports the server (the nfs_client's hostname, and whether it is
-a pNFS data server), the in-flight count and the threshold that
-applied. NFSv4.1 data server clients aren't marked NFS_CS_DS, so add
-nfs_client_is_ds(), which also checks the role the server reported in
-EXCHANGE_ID with is_ds_client(), which now takes a const pointer. Set
-and clear the congested flag with xchg() so that only the transitions
-are traced. The wakeups and the flag's meaning are unchanged. The flag
-change and its event are not done atomically, so two transitions very
-close together can be traced in the opposite order.
+Make such a WRITE NFS_FILE_SYNC. The COMMIT that follows an UNSTABLE
+WRITE decides on its own whether to use LOCALIO, and it usually still
+can. A LOCALIO COMMIT returns the client's boot verifier, not the
+verifier that nfsd gave the WRITE, so the client would redirty the
+pages and write them again. A stable WRITE needs no COMMIT, and costs
+less than an UNSTABLE WRITE, a COMMIT and a second write.
 
-For now the count is per nfs_server and in folios, and the client
-hostname does not distinguish two mounts of one server. Later patches
-move the count to the nfs_client and switch it to bytes; the events
-keep their names and report the new count.
-
+Fixes: e43e9a3a3d66 ("nfs/localio: refactor iocb initialization")
+Fixes: 70ba381e1a43 ("nfs: add LOCALIO support")
+Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/internal.h | 18 ++++++++++++++++++
- fs/nfs/nfs4_fs.h  |  2 +-
- fs/nfs/nfstrace.h | 43 +++++++++++++++++++++++++++++++++++++++++++
- fs/nfs/write.c    | 21 ++++++++++++++++-----
- 4 files changed, 78 insertions(+), 6 deletions(-)
+ fs/nfs/localio.c  | 27 +++++++++++++++++++++++++--
+ fs/nfs/pagelist.c | 11 ++++++++---
+ 2 files changed, 33 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
-index f3ca9be5e08a..3c491c8a9c96 100644
---- a/fs/nfs/internal.h
-+++ b/fs/nfs/internal.h
-@@ -226,6 +226,24 @@ void nfs_server_copy_userdata(struct nfs_server *, struct nfs_server *);
+diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
+index 68b24872f752..fbaebf9cc580 100644
+--- a/fs/nfs/localio.c
++++ b/fs/nfs/localio.c
+@@ -1115,6 +1115,18 @@ nfs_local_iocb_init(struct nfs_pgio_header *hdr, struct nfsd_file *localio)
+ 	return iocb;
+ }
  
- extern void nfs_put_client(struct nfs_client *);
- extern void nfs_free_client(struct nfs_client *);
-+
-+/*
-+ * Is @clp used to reach a pNFS data server? NFSv3 data server clients are
-+ * marked NFS_CS_DS. NFSv4.1 ones are not, and may be shared with a
-+ * metadata server mount, so go by the role the server reported in
-+ * EXCHANGE_ID.
++/**
++ * nfs_local_doio - start a READ or WRITE through the local server
++ * @clp: client the I/O is for
++ * @localio: local file, whose reference passes to this function
++ * @hdr: the I/O to start
++ * @call_ops: completion callbacks for @hdr
++ *
++ * Return: 0 if the I/O was started, or -EAGAIN if it could not be. In the
++ * latter case @localio has been released, and @hdr is ready for the caller
++ * to send over the wire instead (a WRITE is made NFS_FILE_SYNC). Any other
++ * error means that @hdr has already been completed with that error.
 + */
-+static inline bool nfs_client_is_ds(const struct nfs_client *clp)
-+{
-+	if (test_bit(NFS_CS_DS, &clp->cl_flags))
-+		return true;
-+#if IS_ENABLED(CONFIG_NFS_V4)
-+	return is_ds_client(clp);
-+#else
-+	return false;
-+#endif
-+}
-+
- void nfs_cb_idr_remove(struct nfs_client *clp);
- extern struct nfs_client *nfs4_find_client_ident(struct net *, int);
- extern struct nfs_client *
-diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
-index 2ad2efc43bb9..1bf0b38f7f58 100644
---- a/fs/nfs/nfs4_fs.h
-+++ b/fs/nfs/nfs4_fs.h
-@@ -398,7 +398,7 @@ is_ds_only_client(struct nfs_client *clp)
- }
+ int nfs_local_doio(struct nfs_client *clp, struct nfsd_file *localio,
+ 		   struct nfs_pgio_header *hdr,
+ 		   const struct rpc_call_ops *call_ops)
+@@ -1123,11 +1135,11 @@ int nfs_local_doio(struct nfs_client *clp, struct nfsd_file *localio,
+ 	int status = 0;
  
- static inline bool
--is_ds_client(struct nfs_client *clp)
-+is_ds_client(const struct nfs_client *clp)
- {
- 	return clp->cl_exchange_flags & EXCHGID4_FLAG_USE_PNFS_DS;
- }
-diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
-index a32c76df72db..b49f75b615be 100644
---- a/fs/nfs/nfstrace.h
-+++ b/fs/nfs/nfstrace.h
-@@ -1087,6 +1087,49 @@ DEFINE_NFS_FOLIO_EVENT_DONE(nfs_write_end_done);
- DEFINE_NFS_FOLIO_EVENT(nfs_writepages);
- DEFINE_NFS_FOLIO_EVENT_DONE(nfs_writepages_done);
+ 	if (!hdr->args.count)
+-		return 0;
++		goto out_fallback;
  
-+DECLARE_EVENT_CLASS(nfs_write_congestion_event,
-+		TP_PROTO(
-+			const struct nfs_client *clp,
-+			long inflight,
-+			long limit
-+		),
-+
-+		TP_ARGS(clp, inflight, limit),
-+
-+		TP_STRUCT__entry(
-+			__field(long, inflight)
-+			__field(long, limit)
-+			__string(dstaddr, clp->cl_hostname)
-+			__field(bool, ds)
-+		),
-+
-+		TP_fast_assign(
-+			__entry->inflight = inflight;
-+			__entry->limit = limit;
-+			__assign_str(dstaddr);
-+			__entry->ds = nfs_client_is_ds(clp);
-+		),
-+
-+		TP_printk(
-+			"dstaddr=%s%s inflight=%ld limit=%ld",
-+			__get_str(dstaddr), __entry->ds ? " (DS)" : "",
-+			__entry->inflight, __entry->limit
-+		)
-+);
-+
-+#define DEFINE_NFS_WRITE_CONGESTION_EVENT(name) \
-+	DEFINE_EVENT(nfs_write_congestion_event, name, \
-+			TP_PROTO( \
-+				const struct nfs_client *clp, \
-+				long inflight, \
-+				long limit \
-+			), \
-+			TP_ARGS(clp, inflight, limit))
-+
-+DEFINE_NFS_WRITE_CONGESTION_EVENT(nfs_write_congestion_on);
-+DEFINE_NFS_WRITE_CONGESTION_EVENT(nfs_write_congestion_off);
-+DEFINE_NFS_WRITE_CONGESTION_EVENT(nfs_write_congestion_wait);
-+
- DECLARE_EVENT_CLASS(nfs_kiocb_event,
- 		TP_PROTO(
- 			const struct kiocb *iocb,
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index af8735d0d67f..354ef195995a 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -286,20 +286,28 @@ int nfs_congestion_kb;
- static void nfs_folio_set_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long writeback;
+ 	iocb = nfs_local_iocb_init(hdr, localio);
+ 	if (IS_ERR(iocb))
+-		return PTR_ERR(iocb);
++		goto out_fallback;
  
- 	folio_start_writeback(folio);
--	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
--		nfss->write_congested = 1;
-+	writeback = atomic_long_inc_return(&nfss->writeback);
-+	if (writeback > NFS_CONGESTION_ON_THRESH &&
-+	    !xchg(&nfss->write_congested, 1))
-+		trace_nfs_write_congestion_on(nfss->nfs_client, writeback,
-+					      NFS_CONGESTION_ON_THRESH);
- }
- 
- static void nfs_folio_end_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long writeback;
- 
- 	folio_end_writeback_no_dropbehind(folio);
--	if (atomic_long_dec_return(&nfss->writeback) <
--	    NFS_CONGESTION_OFF_THRESH) {
--		nfss->write_congested = 0;
-+	writeback = atomic_long_dec_return(&nfss->writeback);
-+	if (writeback < NFS_CONGESTION_OFF_THRESH) {
-+		if (xchg(&nfss->write_congested, 0))
-+			trace_nfs_write_congestion_off(nfss->nfs_client,
-+						       writeback,
-+						       NFS_CONGESTION_OFF_THRESH);
- 		wake_up_all(&nfss->write_congestion_wait);
+ 	switch (hdr->rw_mode) {
+ 	case FMODE_READ:
+@@ -1148,6 +1160,17 @@ int nfs_local_doio(struct nfs_client *clp, struct nfsd_file *localio,
+ 		nfs_local_hdr_release(hdr, call_ops);
  	}
+ 	return status;
++
++out_fallback:
++	nfs_local_file_put(localio);
++	/*
++	 * A COMMIT may still go through LOCALIO, and would return the
++	 * client's boot verifier rather than the one nfsd gives this WRITE.
++	 * Make the WRITE stable so that it doesn't need a COMMIT.
++	 */
++	if (hdr->rw_mode == FMODE_WRITE)
++		hdr->args.stable = NFS_FILE_SYNC;
++	return -EAGAIN;
  }
-@@ -666,6 +674,9 @@ int nfs_writepages(struct address_space *mapping, struct writeback_control *wbc)
  
- 	/* Wait with writeback until write congestion eases */
- 	if (wbc->sync_mode == WB_SYNC_NONE && nfss->write_congested) {
-+		trace_nfs_write_congestion_wait(nfss->nfs_client,
-+						atomic_long_read(&nfss->writeback),
-+						NFS_CONGESTION_OFF_THRESH);
- 		err = wait_event_killable(nfss->write_congestion_wait,
- 					  nfss->write_congested == 0);
- 		if (err)
+ static void
+diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
+index c76c32a33be5..88944a210bec 100644
+--- a/fs/nfs/pagelist.c
++++ b/fs/nfs/pagelist.c
+@@ -809,9 +809,14 @@ int nfs_initiate_pgio(struct rpc_clnt *clnt, struct nfs_pgio_header *hdr,
+ 		hdr->args.count,
+ 		(unsigned long long)hdr->args.offset);
+ 
+-	if (localio)
+-		return nfs_local_doio(NFS_SERVER(hdr->inode)->nfs_client,
+-				      localio, hdr, call_ops);
++	if (localio) {
++		int ret = nfs_local_doio(NFS_SERVER(hdr->inode)->nfs_client,
++					 localio, hdr, call_ops);
++
++		/* Not started locally: send it over the wire instead */
++		if (ret != -EAGAIN)
++			return ret;
++	}
+ 
+ 	task = rpc_run_task(&task_setup_data);
+ 	if (IS_ERR(task))
 
 -- 
 2.56.1
