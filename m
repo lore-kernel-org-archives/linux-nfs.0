@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015427;
-	b=tiUP2N2yAU9xcos3eYKJP9l22L7je6e7dzbxvZYGDMraNzirFPlqoDw99qxFPkA4p9Nj
-	 ksU3yuq44hYXiG2vyn2KBendKI0czt5Kl88IQyJKWaUy9qxkF7adiHVl3iHH1kSlOdlhj
-	 +6TdF7DNJEtvq3+19sesOFK8m0g9hoGU8H1D4Ezd7A/WhQ2PDhl5w0xE8ibH2wSm8aamo
-	 14dBkkTg/O9Hw1Hz9HzYN/9fHBoiNW4KQdVQ7HDmS3d4ZeW6gCBo/jsg16RVuaZy7LHm1
-	 ifMUbgY77LVp5eTlpWdHmAaCsOvNugrTzu0reakzSRetDApqiSfWhJbiWiZvzaVHflQ==
+	t=1797017095;
+	b=Moz26teKInnMagsM0nFGeDTiacRoaTp4gYyNgjL2jc855htxF09xEkKKZcaP38AXgrNH
+	 WKM1XCIBcdPVz+bKlH2YizkxzYKWMS/0yFcAuo0an4MVUNMDEn9NVeIXKEc9YKhfdRQ+b
+	 5pE7NGOEJyMMYiCNkdliVUitYiV5U7p2gMKCkOWDZx4Xq0SSmhXG4X/YJpxMyjYu0IO7y
+	 4YTE98USXQ29EIt6ZI/e/Vkr1q7wsIqPK1MjaleEA5e4QJuurlHJ422dEGvn29HNQ7YiQ
+	 +NK8ECZw7d/kZg3aY3Np1Sbsd5hxraOgaZKE/Pm5b2GOG0f19Aw/imddZRc+5teDflg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Q0ySjc9iLBRGpXzcqyrnQsGoLjTmbhI6rK/zuFfPTn8=;
-	b=hJxo8ceSQQ+yNHEvMQGWpLVHZBFuDaanr4UQ1ZNctQ83HLXIv4o1HeV+ylzJcPirTGwH
-	 gSULPIIgXwxfv01imKWwJSpqqpV4jPPCl5ecqyXWoAePk88/iGEDDaTlLMdjb0tJvCcD2
-	 UTK7rLrvP8NDMnlwyOd7nNJW8ETlYxTD8sMCXP6pGmAT/rcmVCL4jEE0kpTbbSr/qscNB
-	 8eBl7VKoRwTRcKuShntVjDB42FHLhUjWZCa9ObqSnKcaEiqHrGSgyP0nZIb383TEKqoml
-	 qN2Sn0Tir+1hI6r69EYadLjOwOwTZBCk2b2Sr+4lilzzxXwPmoPrQm/8r1mAnofFFwA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lon993Wbb1/pnFpzWEjHTptIJmnS/ciUbt+XXXU0J4M=;
+	b=uL5JZtGVgA1lyDjTQXYCVeCGrta6MEayqC/1MKOFu+2VDtvjZjbEVYkC8radIyafD0rA
+	 UNZ4BVfbTO6b/GhJpjvrhIQyezy3ssh6X45zOpvkXZ+t1YJxFhFu57LRoolGCPq7ZFjvV
+	 jyDB1E7M25YlLHzUnhqvLfHwuVD1S9qkJjYzv65JInQUxgRSxg/qY/9O6H0W6/feI2Qf2
+	 8nYAYh+kNJc6st4xtHu/emjfoppEtvLNrYl6UoAyRx0wlAJIaxPuopqHsCiZr+r078z4B
+	 VPhsgkFqkEMfdjJ9hebGoSpQhIjJwLD7lbjV2QkD/9sTg/ukmxUirLMB2jjX5Vx2lMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lml6Vn1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9VOY1kX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23197606A31A;
-	Fri, 11 Dec 2026 18:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D1606A31A;
+	Fri, 11 Dec 2026 19:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lml6Vn1W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056621F01567;
-	Fri, 11 Dec 2026 18:57:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9VOY1kX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40CC81F01563;
+	Fri, 11 Dec 2026 19:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015426;
-	bh=Q0ySjc9iLBRGpXzcqyrnQsGoLjTmbhI6rK/zuFfPTn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lml6Vn1WeE24Vz6Rs8Wx/dqhsnCzwNEhP7tvT/NBIZjWPpJLW2Tb50BefuNVpXSmc
-	 Lwh+CJItjo+xp5e9BhQyRhaPcI7i9sFUFA2S+Kgz+FZpnf2Mpp8jNHVU8XSedmtoLk
-	 3dSSRuGUOaAX+e96vYuDxZHOKd9c9U+VYP8c/Y6xmi4MAze9r92y8s/wb76bteSFuI
-	 BkTYhbJxInyEiNJAYLvYvE9y/aXrGlm+eS+bZ8ZEnVtrced4odT6WghQeWbVbaa1MA
-	 /QMatyVG0GZdydZBLvJPnK6i8Tk7xXr8NKSTag5e7aTTBp3HyHuZxIDCJOyp93wQeD
-	 Vd4/DJkVYfK5A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Chris Mason <clm@meta.com>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	linux-nfs@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux1394-devel@lists.sourceforge.net,
-	linux-wpan@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
-Date: Fri, 11 Dec 2026 13:56:35 -0500
-Message-ID: <2026-12-11-1-daily-reply-0021@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
-References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
+	s=k20260515; t=1797017095;
+	bh=lon993Wbb1/pnFpzWEjHTptIJmnS/ciUbt+XXXU0J4M=;
+	h=From:To:Cc:Subject:Date;
+	b=H9VOY1kXeHyh/iRryuVHTMBP9T9PFfkaRUlGvn60vQQneFunaapKx1YX3m1Iltwr2
+	 zrvmrl6x5Wo8iPwkH8EoTlC+xuVnC5TBJ1kPWf1DXTQ7vYfrAbnEXritJeSuRLbdfq
+	 8sycdk2mXoD5VjL+eAEMPDktDHHjPsWjrBHCyxB5/gEJHQMR6rkIfuahSHqkm9PPnh
+	 wEbacx65nnadPo8VRHO1axYuWhivipoa4DRZUx40C/FjmiX89wmuhljcE7jcIvBHYk
+	 5MwztCGBibncP8fSIvDLFYiGKjm0imy4iosrm9UgbWA5qSMsNX3vF89829dDJQ1v2X
+	 M9WdIamjarvmw==
+From: Chuck Lever <cel@kernel.org>
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-rdma@vger.kernel.org>,
+	<linux-nfs@vger.kernel.org>
+Subject: [PATCH v2] svcrdma: Sync Receive buffers for the device before posting
+Date: Fri, 11 Dec 2026 14:24:53 -0500
+Message-ID: <20261211192453.1114773-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -74,12 +62,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> 1. xprtrdma: Fix ep kref imbalance on ADDR_CHANGE (CVE-2026-72469)
-> 2. bonding: prevent potential infinite loop in bond_header_parse()
->    (CVE-2026-23451).
+Since commit 3316f0631139 ("svcrdma: Persistently allocate and
+DMA-map Receive buffers"), each Receive buffer stays DMA-mapped for
+the life of the connection. svc_rdma_recvfrom() syncs the buffer for
+the CPU before decoding it, but svc_rdma_refresh_recvs() posts it
+again without syncing it back for the device. The buffer can be
+dirty at that point: svcauth_gss_unwrap_priv() decrypts a krb5p Call
+in place in rq_arg.head[0], which is the Receive buffer when the
+Call arrives inline. On a platform without cache-coherent DMA, cache
+lines left dirty by the unwrap can be written back over a later
+message that the device has placed in the same buffer.
 
-Queued the series for 6.1, thanks.
+Sync each Receive buffer for the device in svc_rdma_recv_ctxt_put(),
+before the buffer returns to the free list. Upper layers see only
+the rc_byte_len bytes the device wrote, so only those bytes are
+synced. svc_rdma_recv_ctxt_put() normally runs in nfsd thread
+context. Syncing there keeps the work off the single-threaded
+Receive completion handler, as commit dd2d055b278b ("svcrdma:
+DMA-sync the receive buffer in svc_rdma_recvfrom()") did for the
+sync to the CPU.
 
+Fixes: 3316f0631139 ("svcrdma: Persistently allocate and DMA-map Receive buffers")
+Signed-off-by: Chuck Lever <cel@kernel.org>
+---
+ net/sunrpc/xprtrdma/svc_rdma_recvfrom.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+Changes in v2:
+- Move the DMA sync out of the completion handler (sashiko)
+
+diff --git a/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c b/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
+index 0cdc994e037c..8b573179aff3 100644
+--- a/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
++++ b/net/sunrpc/xprtrdma/svc_rdma_recvfrom.c
+@@ -219,6 +219,17 @@ struct svc_rdma_recv_ctxt *svc_rdma_recv_ctxt_get(struct svcxprt_rdma *rdma)
+ void svc_rdma_recv_ctxt_put(struct svcxprt_rdma *rdma,
+ 			    struct svc_rdma_recv_ctxt *ctxt)
+ {
++	/* Upper layers can modify a Receive buffer after receipt (see
++	 * krb5p unwrap).
++	 */
++	if (ctxt->rc_byte_len) {
++		ib_dma_sync_single_for_device(rdma->sc_cm_id->device,
++					      ctxt->rc_recv_sge.addr,
++					      ctxt->rc_byte_len,
++					      DMA_FROM_DEVICE);
++		ctxt->rc_byte_len = 0;
++	}
++
+ 	svc_rdma_cc_release(rdma, &ctxt->rc_cc, DMA_FROM_DEVICE);
+ 
+ 	/* @rc_page_count is normally zero here, but error flows
 -- 
-Thanks,
-Sasha
+2.56.0
+
