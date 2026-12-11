@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000506;
-	b=fV7FLgXxZqiwIiXUx/zsirlv6hP3vCT9XW2v0s9ikvr3RJlHzWmoKA/hTFqHLlXDj9Wb
-	 VqyusL2fT16+VY1QUdGMy4YyfrURdoYxcaY44t+1RoYxhrnYbK4akmE6o2iKEVkg4C4Lj
-	 9DYKRy5XiZ9Jy/88nN51a0nsULgCw/e1w+LFHOlg8PKNGk+7ZvepnMBGhLHIhXHvRhhK8
-	 T86+Exox1PYLai0177jUJNoCkiPLibO55XW0lzoHcXl654ZoOpU/sqJfslVyfHMLBAVEh
-	 2HpEDYwTRFse/PVByOrQPpYjUt4W4tfBQ0vW5BWrCdkfnuiDKPrtuTCmEt8et9qjliw==
+	t=1797000512;
+	b=W4DAaRZ0bwpQVlI2LtbrpNfcdHMYLTUR69dyfTEPLFwQQaCyeO1JgHXS8yhZyaMgMNI7
+	 XIRjqAc1k6RY8UZ25vj6CGPIODz2PPnCUQHc3esWXjUuwzwjEBtqiPJLqoXI2izdbd5Ji
+	 fxuPS9fum89lglTOuXYVhfsu4egTID9LjOO3xJsgRnexMTMRIL9S6lv+gtE8x7xixCuUl
+	 FqBQicoqAgQsN0Kn9xnYbU1jGvhtYSPDOTjIpYiQnLofEkVMz+L9jRPFFmmOcpt2DKJ04
+	 7vnhUNG/OEkTTZW5BvtMcWhszA4hSZqRRLgpGtNE9hZk9iW8x5Ct53m8mBm67L9CX9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000512;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=;
-	b=n/QJZtVO73fFWgDbydZ7nGd/3mD+KUc7uhBFGDmLocezWqx9YWM65wl1RmvvY/DDjdaC
-	 KU9swz0Q+fS+Avti0BPKC4RD7LcsAO9hWcsgih7m5eNSrA4kwJ/nQzEFMxZB5ARmVPt03
-	 bpwY44ShBUZ2VLmBEAbhtSJNk9ZX0XkhU3oi4TDGH8iSO8vjAzIX+BdngHRCot0+7ZGrD
-	 07Lf6QUmGqqgyzd7TYMfFS9hpF5U0SA0u1PuIns8l8vY1C8t+j/JFrQ1gHAxnbqsCw0SC
-	 6q12wvQvm8Ep9o1Y05cxU+Cl1IterZviOlJeRBZf1ZE5xdrl3XlIqJZHqK/MSXjyMDQ==
+	bh=ZdXQli/1ZGGo65s3cBOr6ebhNZgUGeT/qi1nHaUwx20=;
+	b=zWfeaKfrxho8JI8FR5OZuNPwlb0ETU5e7Sq4v0JeLdLZi2z16EeV6kyLbn1myJQLMgil
+	 AiYLPV64OCQwpGh/GEwcMntYu1DyZ5E6ILLMoKbVJDjv8PAmCoBkkWXmbMEkJp9CIOevJ
+	 MI5I3lcGgkkpkFGiVmMONqHdUjNjuup0RRaPWChD/l4rujvtG4XMz7lDSypBKsy7hMKe+
+	 Wmj+JSUijbyB5MetZ55je/KMip1wJczcHulSrYzmnMshTt5ZaeLttZcTSInsyiJyTaZ4W
+	 tyPJ3oI7QCWTjz7k/JlXMKTFKbHhP4tNyF+n05lkdv7WgHEiOWzf7j4XfGzB+Ps8r9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ruxe82m0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHHMsB+v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60AF606A33F;
-	Fri, 11 Dec 2026 14:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E509606A325;
+	Fri, 11 Dec 2026 14:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ruxe82m0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046081F0156B;
-	Fri, 11 Dec 2026 14:48:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHHMsB+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1801F01570;
+	Fri, 11 Dec 2026 14:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000506;
-	bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=;
+	s=k20260515; t=1797000512;
+	bh=ZdXQli/1ZGGo65s3cBOr6ebhNZgUGeT/qi1nHaUwx20=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ruxe82m0B+ULnZgXGZZ5zjXoOEw/WrIINrUTE5oqaup0bvlbCcs+cZiQwFm6NiD5c
-	 PY0dcIfsi/4prgVCN3dy6oae1TPRH7OSgyB8uNJx30AsNEv2+ygPrgQL64qiyS/+Wd
-	 kf0xph4VohMsqKl5QPMYGs4goXDDTMWw4JzWbhqUQz64jgvFyiZ+LzodfIfHq50b9Y
-	 ENw2n1STcmd0nbtSFE/liyCb2Crpdm4psPUvtl+0UGAR34M+Ex2w9LSP0TJYCpxQ5m
-	 OhFUilUDG7EKmrGjiE6LNOKkEe1TTFCNjdmDORw0cnmjcvAgV6Ck2i5OkqbD73aLCj
-	 +fkR2q/9ZkhOw==
+	b=PHHMsB+vwE5UTih06PYVtDemxVLLS3mLXPZsrVUkY79OV2iUX15vluccTVs1PFyp0
+	 D7G75wIlIiV+Ci9dg42ngWJjsWi2hqOUP6Ii2JT9ZQ5LqBvKg75haw4oIUYHvHDpfR
+	 y2wn2a7T01FpVkjZolHGzQ7Y3ID2IBIfsPQ3ZhmUG1jpuoDOicUuDvpSaNRl30C5iR
+	 vXJ5UMs8ehU+QQrIg/xQ8kWt6q9SQmSshOXOzXb6nIYnOzkBULsr6zufFatrT76luB
+	 b5FH92LvHhFVXZqS5IzFMBRm09g8zxApstpSRg6ctirpfNVWqFpCU9AO4VYvOKQP7U
+	 DruuyMtsluq/g==
 From: Chuck Lever <cel@kernel.org>
-Date: Fri, 11 Dec 2026 09:48:05 -0500
-Subject: [PATCH net-next v4 04/10] handshake: Add a session-tags argument
- to the TLS done callback
+Date: Fri, 11 Dec 2026 09:48:07 -0500
+Subject: [PATCH net-next v4 06/10] handshake: Add a kunit test for the
+ completion gate
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tls-session-tags-v4-4-849356f6c73c@kernel.org>
+Message-Id: <20261211-tls-session-tags-v4-6-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
@@ -73,183 +73,171 @@ Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
  linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6425; i=cel@kernel.org;
- h=from:subject:message-id; bh=D7lg0uXEmGJ0Bjws+udfFbNj6fZ94HvrdHd02GTHBXA=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rt8K+sOhvfxAIZhtcSZV+biVEsfA/snwHe
- V2RlD8Go1iJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
- l+9SEACXaPYxbC+BLzUJ5hvcLrHRvOn1AhrrF1ioIwrq+CeTxYnfdOlu0fW6uqjpmGgpRmsqv5q
- OeXa72slHUtzTFZFW+4wO50boFuQuuJKevnvLUoTKFaFL3gWq1NfDUpA5R3TVOs+1C1xSaPn9XQ
- EH0h7y7Bp+Axl/rg2h3vIUG2X1b1kzhUOnXQjbm1Xstfqs2NarrkQbOBQNrRQN49RF8LATpuavZ
- Cipu6APWuBcH5sYT59nD1cEKu4Blar2GIaGC6fsrib/NIh6KAl7bQ2U7rWBREZyMSfOf0gfOb+y
- G45o4qEwuq4AMC9KEucuYlcnZe3txZAUdvNh2QyFlzsmNgkuxgVmjdgnRVHBPgws9M1US0I7OE2
- wF707v3p4EfRBy4C76opW/UVgkmBSSc2m7KQped4E4Va8wxMGDqiFTfjVIUNHU7bZfYPGfNdvtJ
- QoXev+IOgrJv90ClfdjiylH8qsHcyBIREILPe8SdVnah0RxGhAJiueXZMnHC4ae0CzZ9k2Ppj0y
- EwhHTIGeWSw5lBXqRN8zKEKz81flIdYlPKq+djcJINX9kWCAW+i2Mi++mBNO0g3YvfJx9CBrz1c
- zbPuAL9PIowPxAun/sVI/1ovMGJoPbgb/gqb5aOHfIEUSO2fszdR78ABfT6GRb16HpVS6ytLEk1
- qUf9VGGzVpNk/Cg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5251; i=cel@kernel.org;
+ h=from:subject:message-id; bh=3stAy0Dpg293WsiCKaA7k2zE3z91ksbEczikHQoEOmo=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0r8T2GGCGkpgGmYFNf5fHfkt4U4gZUCULqA
+ 7dVLQOHmMKJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ l4ITEAC/ZSVc097V1jPvD5BMBoTJoCFwFIAXqEoWJkAUDV/pkoQ/evJbtqP4GOwnFvY0BiVl1EW
+ lEN0q0/aWsw7Ft3bEZqUcA0j751o0gXIwxtdTXxO00Qtkt1wrDW8BMLFVxY8nl/NY60xyEZhwqI
+ 4Vd+kA5F32uLXLHKsHw2me/fvYWIt35nO+Q1won8hWTHLIXNRTvCubgaeiT8YFrzVgxshPwJAyK
+ FH1d2ZFQ8FghHcZ933I57P8pwKFfWnH+2294Z5I5rWmGbT5KG655TwBxoIVGTyVzUHO4p2j1xkT
+ S3lyz3JktQC4XylpVWYKKskiiTEHoKf2GJEBWqAG9qKKiy13bKh+5mtDGS2okeetClW3hRit/D7
+ NIGFofEZ26ekmIZsLCjgwEGuVOA8EqFeZ/nrjBlg6F13DKKsXO3cOpXA50Rl3D7tpmZ8j5fG988
+ yEaJMCVqKrHLPNHw+s5D0yS0kxXTYVMafssnYzMLdndUJGr/yzAwzmp0nLzZPgOlaSDFUHFQgqP
+ 52s/ThO9338vAM6alfC4vcH/yyVH+ZlB2JBrkrCSM8iVS5UUf5H0QQ0qdEiMCKYsiPX9ToR0cvP
+ 9jSaggaWSiscb37DWbUN2u2DP+26EwnuyC2VpAh+BZI3+0AWflXrP4TbE+LYPfFM0Z+8AWTdavV
+ jI/Lijdp6rWiEBg==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-Session tags arriving in the DONE downcall have to reach handshake
-consumers for authorization decisions. The completion callback is
-the only path to a consumer, so carrying the tags there requires a
-new argument on tls_done_func_t. That signature change ripples
-through every existing TLS handshake consumer in the tree.
+The genl family runs DONE with parallel_ops, so duplicate or
+concurrent DONE downcalls for the same socket can both reach the
+same handshake_req. The split try/finish pair guarantees that
+exactly one caller drives completion to the consumer's hp_done
+callback. Ownership of the collected session tags can then pass to
+the request.
 
-Add the @tags parameter ahead of the functional change. No consumer
-reads it yet and the handshake core passes NULL, so behavior is
-unchanged. Isolating the mechanical signature churn confines the
-tag-collection patch that follows to the handshake core.
+Exercise the gate's exclusivity with a kunit case: only the first
+handshake_try_complete() wins, and a later handshake_complete() on
+the same request leaves hp_done fired exactly once. The winner
+passes a populated tag set to handshake_finish_complete(), and the
+case checks that hp_done finds those tags on the request.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- Documentation/networking/tls-handshake.rst |  3 ++-
- drivers/nvme/host/tcp.c                    |  3 ++-
- drivers/nvme/target/tcp.c                  |  3 ++-
- include/net/handshake.h                    | 16 +++++++++++++++-
- net/handshake/tlshd.c                      |  5 +++--
- net/sunrpc/svcsock.c                       |  4 +++-
- net/sunrpc/xprtsock.c                      |  4 +++-
- 7 files changed, 30 insertions(+), 8 deletions(-)
+ net/handshake/handshake-test.c | 91 ++++++++++++++++++++++++++++++++++++++++++
+ net/handshake/request.c        |  2 +
+ 2 files changed, 93 insertions(+)
 
-diff --git a/Documentation/networking/tls-handshake.rst b/Documentation/networking/tls-handshake.rst
-index 4f7bc1087df9..7e9f4bd659b4 100644
---- a/Documentation/networking/tls-handshake.rst
-+++ b/Documentation/networking/tls-handshake.rst
-@@ -169,7 +169,8 @@ The synopsis of this function is:
- .. code-block:: c
- 
-   typedef void	(*tls_done_func_t)(void *data, int status,
--                                   key_serial_t peerid);
-+                                   key_serial_t peerid,
-+                                   const struct stringset *tags);
- 
- The consumer provides a cookie in the @ta_data field of the
- tls_handshake_args structure that is returned in the @data parameter of
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 8a5040b3cb7a..479639b404f7 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -2022,7 +2022,8 @@ static void nvme_tcp_set_queue_io_cpu(struct nvme_tcp_queue *queue)
- 		qid, queue->io_cpu);
+diff --git a/net/handshake/handshake-test.c b/net/handshake/handshake-test.c
+index b4a56c4350bd..d0d42caa6f3d 100644
+--- a/net/handshake/handshake-test.c
++++ b/net/handshake/handshake-test.c
+@@ -465,6 +465,93 @@ static void handshake_req_cancel_test3(struct kunit *test)
+ 	fput(filp);
  }
  
--static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
-+static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid,
-+			      const struct stringset *tags)
- {
- 	struct nvme_tcp_queue *queue = data;
- 	struct nvme_tcp_ctrl *ctrl = queue->ctrl;
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index cfc0e462d81f..28f01a7cdd0c 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -1892,7 +1892,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
- }
- 
- static void nvmet_tcp_tls_handshake_done(void *data, int status,
--					 key_serial_t peerid)
-+					 key_serial_t peerid,
-+					 const struct stringset *tags)
- {
- 	struct nvmet_tcp_queue *queue = data;
- 
-diff --git a/include/net/handshake.h b/include/net/handshake.h
-index 8ebd4f9ed26e..c227d42bd767 100644
---- a/include/net/handshake.h
-+++ b/include/net/handshake.h
-@@ -10,6 +10,8 @@
- #ifndef _NET_HANDSHAKE_H
- #define _NET_HANDSHAKE_H
- 
-+#include <linux/stringset.h>
++static int handshake_try_complete_done_count;
++static bool handshake_try_complete_saw_tag;
 +
- enum {
- 	TLS_NO_KEYRING = 0,
- 	TLS_NO_PEERID = 0,
-@@ -17,8 +19,20 @@ enum {
- 	TLS_NO_PRIVKEY = 0,
- };
++static void test_done_count_func(struct handshake_req *req, int status,
++				 struct genl_info *info)
++{
++	handshake_try_complete_done_count++;
++	if (stringset_is_member(&req->hr_tags, "alpha"))
++		handshake_try_complete_saw_tag = true;
++}
++
++static struct handshake_proto handshake_req_alloc_proto_count = {
++	.hp_handler_class	= HANDSHAKE_HANDLER_CLASS_TLSHD,
++	.hp_accept		= test_accept_func,
++	.hp_done		= test_done_count_func,
++};
++
++static void handshake_try_complete_test1(struct kunit *test)
++{
++	unsigned long fcount_before;
++	struct handshake_req *req, *next;
++	struct handshake_net *hn;
++	struct socket *sock;
++	struct file *filp;
++	struct net *net;
++	DEFINE_STRINGSET(tags);
++	bool first, second;
++	int err;
++
++	/* Arrange */
++	handshake_try_complete_done_count = 0;
++	handshake_try_complete_saw_tag = false;
++
++	KUNIT_ASSERT_TRUE(test, stringset_alloc(&tags, 1, GFP_KERNEL));
++	KUNIT_ASSERT_TRUE(test, stringset_add_dup(&tags, "alpha", GFP_KERNEL));
++
++	req = handshake_req_alloc(&handshake_req_alloc_proto_count, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, req);
++
++	err = __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
++			    &sock, 1);
++	KUNIT_ASSERT_EQ(test, err, 0);
++
++	filp = sock_alloc_file(sock, O_NONBLOCK, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, filp);
++	KUNIT_ASSERT_NOT_NULL(test, sock->sk);
++	sock->file = filp;
++
++	fcount_before = file_count(filp);
++	err = handshake_req_submit(sock, req, GFP_KERNEL);
++	KUNIT_ASSERT_EQ(test, err, 0);
++	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before + 1);
++
++	net = sock_net(sock->sk);
++	hn = handshake_pernet(net);
++	KUNIT_ASSERT_NOT_NULL(test, hn);
++
++	/* Pretend to accept this request */
++	next = handshake_req_next(hn, HANDSHAKE_HANDLER_CLASS_TLSHD);
++	KUNIT_ASSERT_PTR_EQ(test, req, next);
++	/* Simulate FD_PREPARE() consuming the file reference handed
++	 * off by handshake_req_next(); see handshake_nl_accept_doit().
++	 */
++	fput(filp);
++
++	/* Act */
++	first = handshake_try_complete(req);
++	second = handshake_try_complete(req);
++	handshake_finish_complete(req, 0, NULL, &tags);
++	/* handshake_finish_complete() drops the request's pin on the file. */
++	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
++	/* handshake_complete() re-enters the gate via
++	 * handshake_try_complete(). With the gate already taken,
++	 * hp_done must not fire a second time.
++	 */
++	handshake_complete(req, 0, NULL);
++
++	/* Assert */
++	KUNIT_EXPECT_TRUE(test, first);
++	KUNIT_EXPECT_FALSE(test, second);
++	KUNIT_EXPECT_EQ(test, handshake_try_complete_done_count, 1);
++	KUNIT_EXPECT_TRUE(test, handshake_try_complete_saw_tag);
++	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
++
++	fput(filp);
++}
++
+ static struct handshake_req *handshake_req_destroy_test;
  
-+/**
-+ * typedef tls_done_func_t - TLS handshake completion callback
-+ * @data: opaque context pointer set via tls_handshake_args.ta_data
-+ * @status: zero on success, otherwise a negative errno
-+ * @peerid: serial number of peer identity key, or TLS_NO_PEERID
-+ * @tags: session tags assigned by the handshake agent
-+ *
-+ * The @tags pointer is valid only for the duration of this callback.
-+ * A consumer requiring persistent access must copy the set with
-+ * stringset_copy().
-+ */
- typedef void	(*tls_done_func_t)(void *data, int status,
--				   key_serial_t peerid);
-+				   key_serial_t peerid,
-+				   const struct stringset *tags);
- 
- struct tls_handshake_args {
- 	struct socket		*ta_sock;
-diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-index 7567150c2a4f..997edc3fe31c 100644
---- a/net/handshake/tlshd.c
-+++ b/net/handshake/tlshd.c
-@@ -26,7 +26,8 @@
- 
- struct tls_handshake_req {
- 	void			(*th_consumer_done)(void *data, int status,
--						    key_serial_t peerid);
-+						    key_serial_t peerid,
-+						    const struct stringset *tags);
- 	void			*th_consumer_data;
- 
- 	int			th_type;
-@@ -105,7 +106,7 @@ static void tls_handshake_done(struct handshake_req *req,
- 		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
- 
- 	treq->th_consumer_done(treq->th_consumer_data, status,
--			       treq->th_peerid[0]);
-+			       treq->th_peerid[0], NULL);
+ static void test_destroy_func(struct handshake_req *req)
+@@ -751,6 +838,10 @@ static struct kunit_case handshake_api_test_cases[] = {
+ 		.name			= "req_cancel after done",
+ 		.run_case		= handshake_req_cancel_test3,
+ 	},
++	{
++		.name			= "try_complete gate is exclusive",
++		.run_case		= handshake_try_complete_test1,
++	},
+ 	{
+ 		.name			= "req_destroy works",
+ 		.run_case		= handshake_req_destroy_test1,
+diff --git a/net/handshake/request.c b/net/handshake/request.c
+index 72515e5e8cc2..31a81b7cb7e9 100644
+--- a/net/handshake/request.c
++++ b/net/handshake/request.c
+@@ -340,6 +340,7 @@ bool handshake_try_complete(struct handshake_req *req)
+ {
+ 	return !test_and_set_bit(HANDSHAKE_F_REQ_COMPLETED, &req->hr_flags);
  }
++EXPORT_SYMBOL_IF_KUNIT(handshake_try_complete);
  
- #if IS_ENABLED(CONFIG_KEYS)
-diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index 498c5096eef9..f21522dd51f2 100644
---- a/net/sunrpc/svcsock.c
-+++ b/net/sunrpc/svcsock.c
-@@ -414,13 +414,15 @@ static void svc_tcp_kill_temp_xprt(struct svc_xprt *xprt)
-  * @data: address of xprt to wake
-  * @status: status of handshake
-  * @peerid: serial number of key containing the remote peer's identity
-+ * @tags: session tags assigned by the handshake agent
-  *
-  * If a security policy is specified as an export option, we don't
-  * have a specific export here to check. So we set a "TLS session
-  * is present" flag on the xprt and let an upper layer enforce local
-  * security policy.
-  */
--static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid)
-+static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
-+				   const struct stringset *tags)
- {
- 	struct svc_xprt *xprt = data;
- 	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
-diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
-index 173e3b0fd7a3..06a1817eb42b 100644
---- a/net/sunrpc/xprtsock.c
-+++ b/net/sunrpc/xprtsock.c
-@@ -2593,9 +2593,11 @@ static int xs_tcp_tls_finish_connecting(struct rpc_xprt *lower_xprt,
-  * @data: address of xprt to wake
-  * @status: status of handshake
-  * @peerid: serial number of key containing the remote's identity
-+ * @tags: session tags assigned by the handshake agent
-  *
-  */
--static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid)
-+static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid,
-+				  const struct stringset *tags)
- {
- 	struct rpc_xprt *lower_xprt = data;
- 	struct sock_xprt *lower_transport =
+ /**
+  * handshake_finish_complete - Deliver completion to the consumer
+@@ -372,6 +373,7 @@ void handshake_finish_complete(struct handshake_req *req, int status,
+ 
+ 	fput(file);
+ }
++EXPORT_SYMBOL_IF_KUNIT(handshake_finish_complete);
+ 
+ void handshake_complete(struct handshake_req *req, int status,
+ 			struct genl_info *info)
 
 -- 
 2.56.0
