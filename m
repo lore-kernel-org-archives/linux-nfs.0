@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998030;
-	b=Mg6EEw2xMhTnr9oQ/CEuTEAd0T3+MtpwBeuF63V4Z625G859Hr6PMOuI1gj99LXOY+oX
-	 2IVWZ38H+6WtBJvUSHZiIK9bxOhtKXucKuMPgIGtQwn005pXrBfPn2pyjUoSkCYkh+u/W
-	 U4VL7Uo4vu9ShlDRWAQymnGa24xqU37TcDwoGusy5Cu1hAXuv49y35Y45Yi0k37zA2y2J
-	 RNd9zah89g95ca6azOgN6O6XEvFJB9PMeHabcrPxHMC4imliQrBZSDt5AIJZRahG1Cepn
-	 2kBMSeL9onznm4xWls+txVTwe5r0j/LHWTc0CNBMdMD7vq2mow7xR4VUxCVWUp8OIAw==
+	t=1796998036;
+	b=AD1aOjsh3jca2IQJwiu8PITmYYWtU1S4N3jz/cPtS2YhSdaIXLtZ7rf77qgiJpVy0fvK
+	 t/s6dLm3iT1lm24o42hW8aT15qHQjJ+cNdiRSppm+K/b2BgXOheo0ntwJxskHLxnCPVPT
+	 +e6yH/cVhEhquuYwzhylL491L2amXjtZVim/Ud4s82z3p6ykkN/S0ZCSDOhcODHviFtiF
+	 3Fv07yEAVGgFsDKoZr94JBcGrtfRt37HimlLMNiW4c0RJ8mAD5YV2qm2P0SZogXvi+3yt
+	 A+xhwILBJm657HNJ/gmteGcrzpD+nX6Va1JL3SU0+/PPMFXaKiP30alnKC2XRxD73Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998036;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eHm5iuZcfxpBkne6IX0AIov9FbldqWtssIGKOFmtXXM=;
-	b=gkG7xwx8Yjtq2uTWbkz8WQXHZqbbqXaQlJ6o3QDNnkczft0Gdwpcl8J0OR/DduPn0ViL
-	 Ie+fmbxgeAAivQKGmbMVAEr9DNkmdneUjjJPfulbCfKqiR9OgNhDE3qcGyZP0n3CevMQq
-	 oC6Eah34bDJHpfdlBw9irWV6c5Htt8WN3mx6MJQwB3bTxbPCnfLNzZWpM2pDx5s46ogYZ
-	 gqUz1CLrd+HwQrKdPaQb91aoOc2HyEZuHHh5sqMhLLfSF95oLuSlgbrZY3ppLcHPrlDig
-	 SFoajOURuiRj+JxV7oUS0bPdtsigk866kHsUbzuUm8roI5mrAxNHrhZ+DTC4YQ2NhGQ==
+	bh=xnUiGtj53FN12hXhToTqXd/mxq3nf53gNpGP9/gRt2k=;
+	b=dboU42Kp9Ps7rSJw+79/B90VY0opk/zFFCEp8NFoPw615WSaUTjtVBZScsqzoUzwUudY
+	 exyAbfdaDZyidhJiiGgQ2rfPsX1WG7zhhplXO/7gxBfNvdNwQxTfJGZJaJHqca48iR0Sw
+	 /Om5rStPmRwstv2n/GqKaDixGAEgrToHsUa0RrwPeCY2tC6ob5Ub4Nq23dWzM5pQDCCCv
+	 yiw7P2u/NnMs8KbW6tfdP/T/AA9f3R4mw7XvTOXXANXhyhFsqjNtBIs6fWACPuNvZyOqd
+	 QFJw/Yl3DU4zBtGU3TzQPJWjEDCOU83ukGXvgtP7rLDKU10GyCBM9vdU7TeRQGqlqpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhVwoqYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL2lrBZ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA54E606A31A;
-	Fri, 11 Dec 2026 14:07:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7956606A32D;
+	Fri, 11 Dec 2026 14:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhVwoqYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CECA1F0092B;
-	Fri, 11 Dec 2026 14:07:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL2lrBZ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34771F00A14;
+	Fri, 11 Dec 2026 14:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998030;
-	bh=eHm5iuZcfxpBkne6IX0AIov9FbldqWtssIGKOFmtXXM=;
+	s=k20260515; t=1796998036;
+	bh=xnUiGtj53FN12hXhToTqXd/mxq3nf53gNpGP9/gRt2k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LhVwoqYHSdOEgf45XDTyn0P43Vj1n6JU0SGH/n0VBXR/bbsYgpEXghZUX7jS0IvJD
-	 nz130XCSTuTob3wLXxmWi95+hnkJ2u/mDlXjvkqyvwPH+zI01GEqS4S0W1abWN7BqA
-	 6gRyjOItgedPeLohig188NWmzfJFy16EkeWEKSoJS03zCirj0rncdrg3g9JzehzYCW
-	 YVNULJbc/L0Ij8itXW6XL4HOMNYVNyBTk0NxWqkcuWmrcGFIrtDDMW5OZmwvrRVZsN
-	 YI8rIlEsfjMiNm39Zr9V4RMV6U1Ljfx7W1yczZOvShG1ALHhSziBYvs9LokXc1Fb5m
-	 7ml/nYB6kvQKA==
+	b=VL2lrBZ3kOVNSFH2ovhtDWlv9y42AbLnR4L2sDDEw9EeSo7eEfN7JMU00NE4OUoku
+	 FT1XaxmXSxzlzUJpPO6HkqOqO0EAsUji5KCVpxiyWlc6jz059HN/gBr41UKyPmeUj2
+	 YTOCqvvsXYUBur7DFGuhCnhHl15zv6aW2r4ZdAGmYGgOua4/gXG1VLVrJtdqK321Ir
+	 +aaF6RXZF4I/DU7JqByw0yF36q4bHnUp/0iOS62T+tjb6jinr3uBFvQNYOtp8hC0et
+	 4dPbpzncz8o15Z0mPXNDDw3ZxecosYOy++HzFkIfyo8RCndSuZO2LKodB09UqXTq19
+	 a1MkpOTcSL57A==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 11 Dec 2026 09:06:19 -0500
-Subject: [PATCH v2 13/23] NFSv4: allow a write delegation to be held across
- a REMOVE or RENAME
+Date: Fri, 11 Dec 2026 09:06:25 -0500
+Subject: [PATCH v2 19/23] NFS: add nfs_flush_notify()
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nfs-write-congestion-v2-13-decc926ca54e@kernel.org>
+Message-Id: <20261211-nfs-write-congestion-v2-19-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 In-Reply-To: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -66,401 +65,263 @@ Cc: Jan Kara <jack@suse.cz>, Sagi Grimberg <sagi@grimberg.me>,
  Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15093; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=12pcW4bi2+XZ3pmxQqSJ9rhJGEigsEZW19LjqYPT1Qw=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN9G7AzBupBIvOmDKisC56csTC7rlN54zUM7
- Xw/7WDCdg2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfQAKCRAADmhBGVaC
- FbkED/0VkkqZ1V1czYT9gBwrE6N8nE9Keh0IYvwnTRtaYdghhERQh5MqdP/L0OJQGpDT4lD1ZCj
- X6pZ9/IZuA9qAb2bGazlXqYSnfNXQ1/E0qDHIrmxKFYIokSE3xum8AB2ghcboaLqeoMXPkC/cv+
- WJl3guH01qrf5GDyv7qCF9HI+S6qB3KaLKGuiEgbXtJ8rAqPhZAPZ/dzX2ted0ZL8uWrzf2Da2z
- 6wi6cucnUN9qD/ver15fPPTGNcQZZfCyzjv1E2c3/SAPH4U8Y3MWRAnQC3BRo2dxd5PKjUzfTC5
- Hobp8EZfKtrOeNSbVtySWxqq2c/Jo1c5tdmhrifN4VHsTKQr7zy3PbJfDBas97ee5aSYMRacnfB
- cVBtsKrcLTtMU0thGIVFydAiKYQyjJJqm+MdvRB6cEreQNgWOALxLM23EvEPGdDN7B/eCPOnYbQ
- Hcc9vpiNvmZe43R6AHNviQh8wjbZedqR+850B0LuYx32bhctbHwB/BPig1EYI2KI578y7jzUeDt
- 3Ys7lFuJBnZRd3XWlp7ZnSHB24ipcJy+ZM4RKJM6f4AOFuPAV32h0w9YRJZxIF2Z+2+Fgj/D3ts
- HRbRnn8/RdVUilCh+ta8E7z9K4aavXX0QetO6OkfQOVeeGiPRqOdRk5GitmmcboX+iVJHWJJaCs
- DKsO3bzK4+ztOgw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9973; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=Ao4h6RY63+vljw4Zzsg8PvCCn289HMfY3Rw43DQTcjQ=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN+yqcYRPJqgitKK9RsxUuXqH8eWsEVHBHza
+ 3xoXKZLFlKJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfgAKCRAADmhBGVaC
+ FYUmD/wNh+Zxe33MdE09kf+h8No8Fei1k6s5VR7Apl9on/prAlnbxPh2T0Uvuladu/2wpek2Sv2
+ Bmso/7HrtT88DPak2tsSjYDgdVR6xsBD1JWnSCLxexuELS7wV2K/cfKeN/dX0uouFuz30IqWH4N
+ R4KYovymbZ4GmgSrMc/w6UDJk8nubd/9sDUQ46yRQoXrV8MBxVJSst3sSVfBi27y/vLPnCroamZ
+ ZzF040/XVV7WbCm7Tlu4ymRSJoMXvSwvX/K6bxfusnHqDBI+LvgnXftRno7zQOvoPGr4osQzaoR
+ 9dBvocrhlcCNK5kyjGtiAa+QmRogO193lycWgGr9l9tEsx+FQBxdiAulqByR9MrwhehVqgbf66F
+ iZn4en3OpUTFZjXzbDnUNCvEODKJHssqmpLrLz/z9Ami3Hz+tbSyhXpqYrGPUMfXVi9LgKH7urS
+ Xhsq6QOnNAUCJtS3zJzN9YNwagT1w+kVYp0g8sPBP20JZZgUmPPuAysytHpQgjIp3BiQOIv75rs
+ c85L2Clp6STDArAWwMlgx2L76dN1I4tZ2eZkLp4wsoXbfl2eYtS2Ycs8IAv1ZGWwoGtL1/ohW3J
+ w2pSQPOKpALh0XkhQ9bVfGFB61xlyDpN6/Od7W0p6wM8CZleB7LDJ2apldhGiIaHP7GleuV3+Uj
+ ElgcqBVhU9N/FJg==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-A client that holds a write delegation knows that no other client can
-add or remove a link to the file without recalling it, so the cached
-i_nlink is reliable. To act on that, a caller that removes what it
-thinks is the file's last link must keep the delegation until the
-REMOVE, or the RENAME over the file, is done. If the delegation went
-back first, another client could add a link in between.
+The next patch makes the return of a write delegation wait until the
+data written before the last close() under the delegation is on the
+server, without making anything sleep for it: not the state manager,
+which handles the recovery of every other file of the client, and not
+a worker, which an unreachable server could tie up.
 
-Add a way to do that:
+Add nfs_flush_notify() for that. It starts writeback of the file from
+the nfs_flush_async() work item, as nfs_flush_async_start() does, and
+sets NFS_INO_WB_NOTIFY on the inode. Once nfs_requests_before_close()
+reaches 0, so all the data written before the last close() is on the
+server, written FILE_SYNC or committed, a new ->writeback_done() rpc op
+is called, once. That may happen before nfs_flush_notify() returns, if
+the data is on the server already, and it happens wherever the last such
+request goes, so ->writeback_done() mustn't sleep.
 
-- nfs4_inode_hold_delegation() takes over the return of the write
-  delegation without returning it, by setting NFS_DELEGATION_RETURNING
-  along with a new NFS_DELEGATION_HELD flag. No other return of it can
-  start, so if a LINK from another client recalls it, the LINK waits
-  until the REMOVE is done and then fails, as the file has no links
-  left. The REMOVE or RENAME's own return of the delegation finds the
-  return taken and does nothing, so it doesn't write back. Taking over
-  the return is split out of nfs_start_delegation_return() into
-  nfs_delegation_take_return(), so that both share it.
+The writeback has to keep moving with nobody waiting for it. When a
+WRITE or a COMMIT completes, nothing is under writeback any more and
+such requests are left, the completion starts another flush if data is
+dirty, as when it was dirtied again under writeback, which WB_SYNC_NONE
+writeback skips, and otherwise sends the COMMITs. So the writeback stays
+throttled, and the COMMITs go out without fsync() or the flusher to
+send them. The nfs_flush_async() work item checks too when it ends, but
+doesn't kick: if its pass left data dirty, a WRITE completion kicks,
+and if it failed, flushing again at once would just spin. A resend that
+fails redirties its requests, so the WRITE completion checks then as
+well.
 
-- nfs4_inode_return_held_delegation() ends the hold. If @discard is
-  set (the last link is gone), it returns the delegation without
-  writing back and without waiting for the I/O in flight, which
-  finishes on its own under the open stateid. It then drops the file's
-  cached writes with nfs_discard_folios(), but only if the server took
-  the DELEGRETURN with NFS4_OK, and no file has been opened on the
-  inode meanwhile, as one can be by filehandle. Otherwise the file
-  keeps its data, and the state manager returns the delegation as it
-  does any other.
+The existing nfs_io_completion isn't enough to tell when this is done:
+it covers the WRITEs of one writepages pass, while the return has to
+wait for all the data written before the close(), whoever started its
+writeback, and for the COMMITs. Nor are the page cache tags: they don't
+show the COMMITs that are still owed, and a file that is still open for
+write may never be clean.
 
-A CB_RECALL of a held delegation gets NFS4_OK, and starts no other
-return. Otherwise it would get NFS4ERR_BAD_STATEID, as a recall does
-while any return is in progress, and RFC 8881 Section 20.2.4 says that
-a reply other than NFS4_OK or NFS4ERR_DELAY completes the recall: the
-server could then let the LINK go ahead. With NFS4_OK, the recall stays
-pending until the DELEGRETURN that ends the hold. If that return fails,
-the state manager retries it.
-
-The server can still revoke a held delegation, if the hold lasts longer
-than the lease (for example, when the REMOVE waits behind many WRITEs on
-a slow link). It can then let the other client's LINK go ahead, and the
-REMOVE no longer removes the last link. The client learns of the
-revocation only later, from the SEQUENCE status flags, so checking
-NFS_DELEGATION_REVOKED before the discard is not enough. But a
-DELEGRETURN that gets NFS4_OK after the REMOVE shows that the delegation
-was still valid when the REMOVE was done. nfs4_delegreturn_done()
-reports NFS4ERR_DELEG_REVOKED and similar errors as success, so
-_nfs4_proc_delegreturn() now records an NFS4_OK reply in a new
-NFS_DELEGATION_RETURN_OK flag.
-
-The return then comes after the name is gone, so the client must
-reclaim any open state by filehandle: holding the delegation needs
-NFS_CAP_ATOMIC_OPEN_V1, which rules out NFSv4.0.
-
-Both are exposed as new nfs_rpc_ops, so that the generic code in dir.c
-can use them. There are no callers yet.
+Nothing calls nfs_flush_notify() yet, and no rpc_ops sets
+->writeback_done().
 
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/callback_proc.c  |  12 +++-
- fs/nfs/delegation.c     | 178 +++++++++++++++++++++++++++++++++++++++++++++---
- fs/nfs/delegation.h     |   5 ++
- fs/nfs/nfs4proc.c       |  11 +++
- include/linux/nfs_xdr.h |   2 +
- 5 files changed, 198 insertions(+), 10 deletions(-)
+ fs/nfs/internal.h       |  1 +
+ fs/nfs/nfstrace.h       |  3 +-
+ fs/nfs/write.c          | 87 +++++++++++++++++++++++++++++++++++++++++++++++--
+ include/linux/nfs_fs.h  |  1 +
+ include/linux/nfs_xdr.h |  1 +
+ 5 files changed, 90 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
-index f9362f7409d1..1e0d192d16d9 100644
---- a/fs/nfs/callback_proc.c
-+++ b/fs/nfs/callback_proc.c
-@@ -90,6 +90,7 @@ __be32 nfs4_callback_recall(void *argp, void *resp,
- 	struct cb_recallargs *args = argp;
- 	struct inode *inode;
- 	__be32 res;
-+	int err;
- 	
- 	res = htonl(NFS4ERR_OP_NOT_IN_SESSION);
- 	if (!cps->clp) /* Always set for v4.0. Set in cb_sequence for v4.1 */
-@@ -107,8 +108,15 @@ __be32 nfs4_callback_recall(void *argp, void *resp,
- 				&args->stateid, -ntohl(res));
- 		goto out;
- 	}
--	/* Set up a helper thread to actually return the delegation */
--	switch (nfs_async_inode_return_delegation(inode, &args->stateid)) {
-+	/*
-+	 * A held delegation is returned when its REMOVE or RENAME is done.
-+	 * Otherwise, set up a helper thread to actually return it.
-+	 */
-+	if (nfs4_delegation_held(inode, &args->stateid))
-+		err = 0;
-+	else
-+		err = nfs_async_inode_return_delegation(inode, &args->stateid);
-+	switch (err) {
- 	case 0:
- 		res = 0;
- 		break;
-diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index 3a3a6c45d157..57008aaad896 100644
---- a/fs/nfs/delegation.c
-+++ b/fs/nfs/delegation.c
-@@ -334,11 +334,23 @@ static struct inode *nfs_delegation_grab_inode(struct nfs_delegation *delegation
- 	return inode;
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index ab9c13ceeb08..50f167977990 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -648,6 +648,7 @@ void nfs_write_congestion_uncharge(struct nfs_pgio_header *hdr);
+ int nfs_flush_nowait(struct address_space *mapping);
+ void nfs_flush_async_init(struct nfs_inode *nfsi);
+ void nfs_flush_async_start(struct inode *inode);
++void nfs_flush_notify(struct inode *inode);
+ void nfs_request_count(struct inode *inode, struct nfs_page *req);
+ void nfs_requests_mark_closed(struct inode *inode);
+ unsigned long nfs_requests_before_close(struct inode *inode);
+diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
+index 616c0e0b4ac5..faf83e8a075d 100644
+--- a/fs/nfs/nfstrace.h
++++ b/fs/nfs/nfstrace.h
+@@ -46,7 +46,8 @@
+ 			{ BIT(NFS_INO_LAYOUTSTATS), "LAYOUTSTATS" }, \
+ 			{ BIT(NFS_INO_ODIRECT), "ODIRECT" }, \
+ 			{ BIT(NFS_INO_FLUSH_ASYNC), "FLUSH_ASYNC" }, \
+-			{ BIT(NFS_INO_FLUSH_ASYNC_AGAIN), "FLUSH_ASYNC_AGAIN" })
++			{ BIT(NFS_INO_FLUSH_ASYNC_AGAIN), "FLUSH_ASYNC_AGAIN" }, \
++			{ BIT(NFS_INO_WB_NOTIFY), "WB_NOTIFY" })
+ 
+ #define nfs_show_wb_flags(v) \
+ 	__print_flags(v, "|", \
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 0e3501e26a8e..7d87f28dfbf4 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -144,6 +144,8 @@ static void nfs_io_completion_put(struct nfs_io_completion *ioc)
+ 		kref_put(&ioc->refcount, nfs_io_completion_release);
  }
  
-+/* Take over the return of @delegation, unless another return has started */
-+static bool nfs_delegation_take_return(struct nfs_delegation *delegation)
-+{
-+	bool ret = false;
++static void nfs_flush_notify_done(struct inode *inode);
 +
-+	spin_lock(&delegation->lock);
-+	if (delegation->inode &&
-+	    !test_and_set_bit(NFS_DELEGATION_RETURNING, &delegation->flags))
-+		ret = true;
-+	spin_unlock(&delegation->lock);
-+	return ret;
-+}
-+
- static struct nfs_delegation *
- nfs_start_delegation_return(struct nfs_inode *nfsi)
+ /*
+  * The requests that an inode holds, which nrequests counts, are also
+  * counted in two parts: those made before the last close() under a write
+@@ -170,15 +172,20 @@ void nfs_request_count(struct inode *inode, struct nfs_page *req)
+ static void nfs_request_uncount(struct inode *inode, struct nfs_page *req)
  {
- 	struct nfs_delegation *delegation;
--	bool return_now = false;
+ 	struct nfs_inode *nfsi = NFS_I(inode);
++	bool drained = false;
  
- 	rcu_read_lock();
- 	delegation = rcu_dereference(nfsi->delegation);
-@@ -348,13 +360,7 @@ nfs_start_delegation_return(struct nfs_inode *nfsi)
- 	}
- 	rcu_read_unlock();
- 
--	spin_lock(&delegation->lock);
--	if (delegation->inode &&
--	    !test_and_set_bit(NFS_DELEGATION_RETURNING, &delegation->flags))
--		return_now = true;
--	spin_unlock(&delegation->lock);
--
--	if (!return_now) {
-+	if (!nfs_delegation_take_return(delegation)) {
- 		nfs_put_delegation(delegation);
- 		return NULL;
- 	}
-@@ -841,6 +847,162 @@ void nfs4_inode_return_delegation(struct inode *inode)
- 	nfs_put_delegation(delegation);
+ 	atomic_long_dec(&nfsi->nrequests);
+ 	spin_lock(&inode->i_mapping->i_private_lock);
+-	if (req->wb_gen == nfsi->req_gen)
++	if (req->wb_gen == nfsi->req_gen) {
+ 		nfsi->nreq_since_close--;
+-	else
++	} else {
+ 		WRITE_ONCE(nfsi->nreq_before_close,
+ 			   nfsi->nreq_before_close - 1);
++		drained = !nfsi->nreq_before_close;
++	}
+ 	spin_unlock(&inode->i_mapping->i_private_lock);
++	if (drained)
++		nfs_flush_notify_done(inode);
  }
  
-+/**
-+ * nfs4_inode_hold_delegation - keep a write delegation over a REMOVE or RENAME
-+ * @inode: inode of a file whose last link is about to be removed
-+ *
-+ * Take over the return of @inode's write delegation without returning it
-+ * yet. While the delegation is held this way, no other return of it can
-+ * start: one that a CB_RECALL asks for has to wait for the caller, and so
-+ * does the operation of the other client that caused the recall. If the
-+ * caller then removes the file's last link, no other client can have added
-+ * a link in the meantime, unless the server revoked the delegation, and the
-+ * file's cached writes can be discarded (see
-+ * nfs4_inode_return_held_delegation()).
-+ *
-+ * The caller must end the hold with nfs4_inode_return_held_delegation().
-+ *
-+ * This needs a server that reclaims opens by filehandle, since the return
-+ * comes after the file's name is gone.
-+ *
-+ * Return: true if the delegation is now held.
-+ */
-+bool nfs4_inode_hold_delegation(struct inode *inode)
-+{
-+	struct nfs_delegation *delegation;
-+	bool ret = false;
+ static void
+@@ -1073,6 +1080,8 @@ static bool nfs_flush_async_park(struct nfs_flush_async *fa,
+ 	return false;
+ }
+ 
++static void nfs_flush_notify_check(struct inode *inode, bool kick);
 +
-+	if (!(NFS_SERVER(inode)->caps & NFS_CAP_ATOMIC_OPEN_V1))
-+		return false;
-+
-+	delegation = nfs4_get_valid_delegation(inode);
-+	if (!delegation)
-+		return false;
-+	if ((delegation->type & FMODE_WRITE) &&
-+	    nfs_delegation_take_return(delegation)) {
-+		set_bit(NFS_DELEGATION_HELD, &delegation->flags);
-+		ret = true;
-+	}
-+	nfs_put_delegation(delegation);
-+	return ret;
-+}
-+
-+static struct nfs_delegation *nfs4_get_held_delegation(struct inode *inode)
-+{
-+	struct nfs_delegation *delegation;
-+
-+	rcu_read_lock();
-+	delegation = rcu_dereference(NFS_I(inode)->delegation);
-+	if (delegation && !refcount_inc_not_zero(&delegation->refcount))
-+		delegation = NULL;
-+	rcu_read_unlock();
-+	if (delegation &&
-+	    !test_and_clear_bit(NFS_DELEGATION_HELD, &delegation->flags)) {
-+		nfs_put_delegation(delegation);
-+		delegation = NULL;
-+	}
-+	return delegation;
-+}
-+
-+/* Is a file open on @inode? Contexts stay on open_files after a release. */
-+static bool nfs_inode_is_open(struct inode *inode)
-+{
-+	struct nfs_open_context *ctx;
-+	bool ret = false;
-+
-+	rcu_read_lock();
-+	list_for_each_entry_rcu(ctx, &NFS_I(inode)->open_files, list) {
-+		if (test_bit(NFS_CONTEXT_FILE_OPEN, &ctx->flags)) {
-+			ret = true;
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+	return ret;
-+}
-+
-+/**
-+ * nfs4_inode_return_held_delegation - end a hold and return the delegation
-+ * @inode: inode passed to nfs4_inode_hold_delegation()
-+ * @discard: the last link is gone; drop the file's cached writes
-+ *
-+ * Does nothing if the hold has already ended, as it does when a REMOVE or
-+ * RENAME had to give the delegation back to make progress.
-+ *
-+ * If @discard is set, return the delegation without writing back and
-+ * without waiting for WRITE or COMMIT requests in flight: what is in
-+ * flight finishes on its own, under the open stateid once the delegation
-+ * is gone. Then drop the file's cached writes, but only if the server took
-+ * the DELEGRETURN with NFS4_OK. That tells the client that the server did
-+ * not revoke the delegation before the last link was removed, so that no
-+ * other client can have added a link in the meantime. A client can't
-+ * otherwise tell in time: it learns of a revocation only later, from the
-+ * SEQUENCE status flags. Nor drop them if a file has been opened on the
-+ * inode since the caller checked, for example by filehandle.
-+ *
-+ * If @discard is not set, the file keeps its data, so let the state
-+ * manager return the delegation, as it does any other. This doesn't wait,
-+ * so it can be called from rpc callbacks.
-+ */
-+void nfs4_inode_return_held_delegation(struct inode *inode, bool discard)
-+{
-+	struct nfs_server *server = NFS_SERVER(inode);
-+	struct nfs_delegation *delegation;
-+
-+	delegation = nfs4_get_held_delegation(inode);
-+	if (!delegation)
-+		return;
-+	if (!discard) {
-+		clear_bit(NFS_DELEGATION_RETURNING, &delegation->flags);
-+		goto out_return_later;
-+	}
-+	nfs_clear_verifier_delegated(inode);
+ static void nfs_flush_async_work(struct work_struct *work)
+ {
+ 	struct nfs_flush_async *fa =
+@@ -1123,6 +1132,11 @@ static void nfs_flush_async_work(struct work_struct *work)
+ 		    test_and_set_bit(NFS_INO_FLUSH_ASYNC, flags))
+ 			break;
+ 	}
 +	/*
-+	 * The hold must end in a DELEGRETURN, which a recall accepted during
-+	 * it may be waiting for: if this one fails, let the state manager
-+	 * retry.
++	 * Don't kick: if this pass left data dirty, a WRITE completion
++	 * kicks, and if it failed, flushing again at once would just spin.
 +	 */
-+	if (nfs_end_delegation_return(inode, delegation, true))
-+		goto out_return_later;
-+	if (test_bit(NFS_DELEGATION_RETURN_OK, &delegation->flags) &&
-+	    !nfs_inode_is_open(inode))
-+		nfs_discard_folios(inode);
-+	nfs_put_delegation(delegation);
-+	return;
++	nfs_flush_notify_check(inode, false);
+ 	/*
+ 	 * @fa may be gone after the iput(). If NFS_INO_FLUSH_ASYNC has been
+ 	 * taken again, the new owner holds its own reference, and its run
+@@ -1260,6 +1274,72 @@ unsigned long nfs_requests_before_close(struct inode *inode)
+ }
+ EXPORT_SYMBOL_GPL(nfs_requests_before_close);
+ 
++/* Tell whoever set NFS_INO_WB_NOTIFY, once */
++static void nfs_flush_notify_done(struct inode *inode)
++{
++	unsigned long *flags = &NFS_I(inode)->flags;
 +
-+out_return_later:
-+	nfs_mark_return_delegation(server, delegation);
-+	nfs_put_delegation(delegation);
-+	nfs4_schedule_state_manager(server->nfs_client);
++	/*
++	 * Pairs with smp_mb__after_atomic() in nfs_flush_notify(): either
++	 * it sees the count at 0, or we see the bit set.
++	 */
++	smp_mb();
++	if (test_bit(NFS_INO_WB_NOTIFY, flags) &&
++	    test_and_clear_bit(NFS_INO_WB_NOTIFY, flags) &&
++	    NFS_PROTO(inode)->writeback_done)
++		NFS_PROTO(inode)->writeback_done(inode);
++}
++
++/*
++ * If someone asked to hear when the data written before the last close()
++ * is on the server (NFS_INO_WB_NOTIFY), and it is, tell them. Otherwise,
++ * with @kick set, and nothing under writeback, move it along: start
++ * another flush if data is dirty, as when it was dirtied again under
++ * writeback, which WB_SYNC_NONE writeback skips, or else send the COMMITs
++ * that are left. Called when WRITEs and COMMITs complete, and when an
++ * nfs_flush_async() work item is done.
++ */
++static void nfs_flush_notify_check(struct inode *inode, bool kick)
++{
++	struct address_space *mapping = inode->i_mapping;
++
++	/* Pairs with smp_mb__after_atomic() in nfs_flush_notify() */
++	smp_mb();
++	if (!test_bit(NFS_INO_WB_NOTIFY, &NFS_I(inode)->flags))
++		return;
++	if (!nfs_requests_before_close(inode)) {
++		nfs_flush_notify_done(inode);
++		return;
++	}
++	if (!kick || mapping_tagged(mapping, PAGECACHE_TAG_WRITEBACK))
++		return;
++	if (mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
++		nfs_flush_async(inode, NULL);
++	else
++		nfs_commit_inode(inode, 0);
 +}
 +
 +/**
-+ * nfs4_delegation_held - check whether a recalled delegation is held
-+ * @inode: inode that the CB_RECALL names
-+ * @stateid: delegation stateid that the CB_RECALL names
++ * nfs_flush_notify - write back a file, and report when it is done
++ * @inode: inode to write back
 + *
-+ * A delegation held over a REMOVE or RENAME (see
-+ * nfs4_inode_hold_delegation()) is returned when the hold ends, so a
-+ * recall of it can be accepted without starting another return. RFC 8881
-+ * Section 20.2.4: the DELEGRETURN, not the reply, completes the recall.
-+ *
-+ * Return: true if @stateid is @inode's delegation and it is held.
++ * Start writeback of @inode as nfs_flush_async_start() does, and once all
++ * data written before the last close() under a write delegation is on the
++ * server, written FILE_SYNC or committed, call ->writeback_done(). That
++ * may be before this returns. Nothing waits: the WRITE and COMMIT
++ * completions check. Data written since that close() isn't waited for.
++ * The caller must hold a reference to @inode.
 + */
-+bool nfs4_delegation_held(struct inode *inode, const nfs4_stateid *stateid)
++void nfs_flush_notify(struct inode *inode)
 +{
-+	struct nfs_client *clp = NFS_SERVER(inode)->nfs_client;
-+	struct nfs_delegation *delegation;
-+	bool ret;
-+
-+	rcu_read_lock();
-+	delegation = rcu_dereference(NFS_I(inode)->delegation);
-+	ret = delegation &&
-+	      test_bit(NFS_DELEGATION_HELD, &delegation->flags) &&
-+	      clp->cl_mvops->match_stateid(&delegation->stateid, stateid);
-+	rcu_read_unlock();
-+	return ret;
++	set_bit(NFS_INO_WB_NOTIFY, &NFS_I(inode)->flags);
++	/* Pairs with smp_mb() in nfs_flush_notify_check() and _done() */
++	smp_mb__after_atomic();
++	nfs_flush_async(inode, NULL);
++	nfs_flush_notify_check(inode, true);
 +}
++EXPORT_SYMBOL_GPL(nfs_flush_notify);
 +
  /**
-  * nfs4_inode_set_return_delegation_on_close - asynchronously return a delegation
-  * @inode: inode to process
-diff --git a/fs/nfs/delegation.h b/fs/nfs/delegation.h
-index cd6142939d34..79d094894dc4 100644
---- a/fs/nfs/delegation.h
-+++ b/fs/nfs/delegation.h
-@@ -38,6 +38,8 @@ enum {
- 	NFS_DELEGATION_REVOKED,
- 	NFS_DELEGATION_TEST_EXPIRED,
- 	NFS_DELEGATION_DELEGTIME,
-+	NFS_DELEGATION_HELD,
-+	NFS_DELEGATION_RETURN_OK,
- };
- 
- int nfs_inode_set_delegation(struct inode *inode, const struct cred *cred,
-@@ -47,6 +49,9 @@ void nfs_inode_reclaim_delegation(struct inode *inode, const struct cred *cred,
- 				  fmode_t type, const nfs4_stateid *stateid,
- 				  unsigned long pagemod_limit, u32 deleg_type);
- void nfs4_inode_return_delegation(struct inode *inode);
-+bool nfs4_inode_hold_delegation(struct inode *inode);
-+void nfs4_inode_return_held_delegation(struct inode *inode, bool discard);
-+bool nfs4_delegation_held(struct inode *inode, const nfs4_stateid *stateid);
- void nfs4_inode_return_delegation_on_close(struct inode *inode);
- void nfs4_inode_set_return_delegation_on_close(struct inode *inode);
- int nfs_async_inode_return_delegation(struct inode *inode, const nfs4_stateid *stateid);
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 13f4e2570b73..ffd9cc370844 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -6740,6 +6740,7 @@ struct nfs4_delegreturndata {
- 	struct nfs4_delegattr sattr;
- 	struct nfs_fattr fattr;
- 	int rpc_status;
-+	bool returned_ok;
- 	struct inode *inode;
- };
- 
-@@ -6790,6 +6791,7 @@ static void nfs4_delegreturn_done(struct rpc_task *task, void *calldata)
- 	switch (task->tk_status) {
- 	case 0:
- 		renew_lease(data->res.server, data->timestamp);
-+		data->returned_ok = true;
- 		break;
- 	case -NFS4ERR_ADMIN_REVOKED:
- 	case -NFS4ERR_DELEG_REVOKED:
-@@ -6965,6 +6967,13 @@ static int _nfs4_proc_delegreturn(struct inode *inode, const struct cred *cred,
- 	if (status != 0)
- 		goto out;
- 	status = data->rpc_status;
-+	/*
-+	 * nfs4_delegreturn_done() reports success also when the server
-+	 * says that it had already revoked the delegation. Record whether
-+	 * the server took the DELEGRETURN with NFS4_OK.
-+	 */
-+	if (delegation && data->returned_ok)
-+		set_bit(NFS_DELEGATION_RETURN_OK, &delegation->flags);
+  * nfs_flush_async_start - write back a file from a work item
+  * @inode: inode to write back
+@@ -1520,6 +1600,8 @@ static void nfs_write_completion(struct nfs_pgio_header *hdr)
+ 		nfs_release_request(req);
+ 	}
  out:
- 	rpc_put_task(task);
- 	return status;
-@@ -10972,6 +10981,8 @@ const struct nfs_rpc_ops nfs_v4_clientops = {
- 	.open_context	= nfs4_atomic_open,
- 	.have_delegation = nfs4_have_delegation,
- 	.return_delegation = nfs4_inode_return_delegation,
-+	.hold_delegation = nfs4_inode_hold_delegation,
-+	.return_held_delegation = nfs4_inode_return_held_delegation,
- 	.alloc_client	= nfs4_alloc_client,
- 	.init_client	= nfs4_init_client,
- 	.free_client	= nfs4_free_client,
++	/* Even after a resend failed, which redirties the requests */
++	nfs_flush_notify_check(hdr->inode, true);
+ 	nfs_io_completion_put(hdr->io_completion);
+ 	hdr->release(hdr);
+ }
+@@ -2429,6 +2511,7 @@ static void nfs_commit_release_pages(struct nfs_commit_data *data)
+ 		cond_resched();
+ 	}
+ 
++	nfs_flush_notify_check(data->inode, true);
+ 	nfs_init_cinfo(&cinfo, data->inode, data->dreq);
+ 	nfs_commit_end(cinfo.mds);
+ }
+diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
+index 834d6d64d367..060a32fdcf8a 100644
+--- a/include/linux/nfs_fs.h
++++ b/include/linux/nfs_fs.h
+@@ -367,6 +367,7 @@ struct nfs4_copy_state {
+ #define NFS_INO_REQ_DIR_DELEG	(13)		/* Request a directory delegation */
+ #define NFS_INO_FLUSH_ASYNC	(14)		/* async flush queued or running */
+ #define NFS_INO_FLUSH_ASYNC_AGAIN (15)		/* async flush requested again */
++#define NFS_INO_WB_NOTIFY	(16)		/* report when writeback ends */
+ 
+ static inline struct nfs_inode *NFS_I(const struct inode *inode)
+ {
 diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
-index e000b6ad569b..3112935c3111 100644
+index 3112935c3111..6288580aacbd 100644
 --- a/include/linux/nfs_xdr.h
 +++ b/include/linux/nfs_xdr.h
-@@ -1861,6 +1861,8 @@ struct nfs_rpc_ops {
- 				int *);
- 	int (*have_delegation)(struct inode *, fmode_t, int);
+@@ -1863,6 +1863,7 @@ struct nfs_rpc_ops {
  	void (*return_delegation)(struct inode *);
-+	bool (*hold_delegation)(struct inode *inode);
-+	void (*return_held_delegation)(struct inode *inode, bool discard);
+ 	bool (*hold_delegation)(struct inode *inode);
+ 	void (*return_held_delegation)(struct inode *inode, bool discard);
++	void (*writeback_done)(struct inode *inode);
  	struct nfs_client *(*alloc_client) (const struct nfs_client_initdata *);
  	struct nfs_client *(*init_client) (struct nfs_client *,
  				const struct nfs_client_initdata *);
