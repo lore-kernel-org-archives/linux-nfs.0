@@ -1,39 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014145;
-	b=AJLxNMLeLgMYrZaUd/65m0jdhkEdQwlPu7Es9r1b+e3tqn47MiHYJpcnfhVK7OPStpAy
-	 8ymf+Vn8SSgpgp/KubBWYlZdpzblOUJ2Wgm8j7EloAZ2++sFZFOV3abAOCb/LdiAHZbsV
-	 U9Yz3ywR2lUCYOM/Y1WvEvH15aFp5q/m06+pkDE+UknH4h496b54q48Aj5RfdNcAb8IEq
-	 BXW4tcKn+pj1o5Lapj8X1ReMLQXR+lqU/mM1uiF18M7U237K/QJLucobZFFrr47dRVH5j
-	 y+AtxxiUf5SUSl+nuqBrJbS2QS4nqUy88A+2WicW5rv/ztr/dOwOI/hNUu9DfVqIZ2w==
+	t=1797015427;
+	b=tiUP2N2yAU9xcos3eYKJP9l22L7je6e7dzbxvZYGDMraNzirFPlqoDw99qxFPkA4p9Nj
+	 ksU3yuq44hYXiG2vyn2KBendKI0czt5Kl88IQyJKWaUy9qxkF7adiHVl3iHH1kSlOdlhj
+	 +6TdF7DNJEtvq3+19sesOFK8m0g9hoGU8H1D4Ezd7A/WhQ2PDhl5w0xE8ibH2wSm8aamo
+	 14dBkkTg/O9Hw1Hz9HzYN/9fHBoiNW4KQdVQ7HDmS3d4ZeW6gCBo/jsg16RVuaZy7LHm1
+	 ifMUbgY77LVp5eTlpWdHmAaCsOvNugrTzu0reakzSRetDApqiSfWhJbiWiZvzaVHflQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014145;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:Date;
-	bh=U9qIzvMTZ/G4+mPWHp8NCLcAofJdWoISQ/zIAB7htI0=;
-	b=PqSZcB07u7tpr4/ktXGPdRoeabFKz1Yg/QfVQ/jaup+ceCyuGoBppCNNJ4G6hu6I5dAa
-	 utKAac49FjEQ7gT3USGobPPsBP14PrSSRlNvXXqsd1YxjPycMj7RXJAjhC5RkPskd25hI
-	 g3ItB0q0fGS/0juYjMF/AWnC2Skhnqj1ghpkX7W0a1UzzyDbze+qoZvaO7w5Sg1Qd97gx
-	 yfwqGUuaPshUAklECcowIUr93t3gN/YSD8gWMYYNxOfvTGLhhEmxQbki5vX9m3jx8QRsA
-	 HJoLhDFunLeKUp2RnPRcxR3LSgJfLa/bPU2iQURE8KV9TcR7PlvYXvQBNC7aPS6TIXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015427;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Q0ySjc9iLBRGpXzcqyrnQsGoLjTmbhI6rK/zuFfPTn8=;
+	b=hJxo8ceSQQ+yNHEvMQGWpLVHZBFuDaanr4UQ1ZNctQ83HLXIv4o1HeV+ylzJcPirTGwH
+	 gSULPIIgXwxfv01imKWwJSpqqpV4jPPCl5ecqyXWoAePk88/iGEDDaTlLMdjb0tJvCcD2
+	 UTK7rLrvP8NDMnlwyOd7nNJW8ETlYxTD8sMCXP6pGmAT/rcmVCL4jEE0kpTbbSr/qscNB
+	 8eBl7VKoRwTRcKuShntVjDB42FHLhUjWZCa9ObqSnKcaEiqHrGSgyP0nZIb383TEKqoml
+	 qN2Sn0Tir+1hI6r69EYadLjOwOwTZBCk2b2Sr+4lilzzxXwPmoPrQm/8r1mAnofFFwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF96B606A31A
-	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 18:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF96B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id D6EDEC92FA; Sat, 12 Dec 2026 03:35:36 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
- linux-nfs@vger.kernel.org, zakinko@snowrabbit.org
-Subject: [PATCH] NFSD: Leave room for a third bitmap word in (N)VERIFY
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lml6Vn1W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23197606A31A;
+	Fri, 11 Dec 2026 18:57:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lml6Vn1W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056621F01567;
+	Fri, 11 Dec 2026 18:57:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797015426;
+	bh=Q0ySjc9iLBRGpXzcqyrnQsGoLjTmbhI6rK/zuFfPTn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lml6Vn1WeE24Vz6Rs8Wx/dqhsnCzwNEhP7tvT/NBIZjWPpJLW2Tb50BefuNVpXSmc
+	 Lwh+CJItjo+xp5e9BhQyRhaPcI7i9sFUFA2S+Kgz+FZpnf2Mpp8jNHVU8XSedmtoLk
+	 3dSSRuGUOaAX+e96vYuDxZHOKd9c9U+VYP8c/Y6xmi4MAze9r92y8s/wb76bteSFuI
+	 BkTYhbJxInyEiNJAYLvYvE9y/aXrGlm+eS+bZ8ZEnVtrced4odT6WghQeWbVbaa1MA
+	 /QMatyVG0GZdydZBLvJPnK6i8Tk7xXr8NKSTag5e7aTTBp3HyHuZxIDCJOyp93wQeD
+	 Vd4/DJkVYfK5A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Chris Mason <clm@meta.com>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	linux-nfs@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux1394-devel@lists.sourceforge.net,
+	linux-wpan@vger.kernel.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+Date: Fri, 11 Dec 2026 13:56:35 -0500
+Message-ID: <2026-12-11-1-daily-reply-0021@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
+References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -43,63 +72,14 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211183536.D6EDEC92FA@bambi.snowrabbit.org>
-Date: Sat, 12 Dec 2026 03:35:36 +0900 (JST)
 
-_nfsd4_verify() sizes the buffer it encodes the current attributes
-into for a two-word bitmap.  nfsd4_encode_bitmap4() writes three words
-whenever an attribute in word 2 is asked for, so the encode runs out
-of space, nfserr_resource is taken to mean the values differ, and a
-VERIFY of any word 2 attribute returns NFS4ERR_NOT_SAME and an NVERIFY
-NFS4_OK, whatever the value.
+> 1. xprtrdma: Fix ep kref imbalance on ADDR_CHANGE (CVE-2026-72469)
+> 2. bonding: prevent potential infinite loop in bond_header_parse()
+>    (CVE-2026-23451).
 
-Fixes: 8c18f2052e75 ("nfsd41: SUPPATTR_EXCLCREAT attribute")
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-I ran into this while adding an attribute in word 2 to nfsd for
-testing: pynfs's VERIFY of it always came back NOT_SAME.  The same
-happens on mainline with the word 2 attributes already there.  A small
-pynfs test that hands GETATTR's answer straight back to VERIFY and
-NVERIFY, against b3b75d4f18c4 on tmpfs, gives
+Queued the series for 6.1, thanks.
 
-  GETATTR 75 -> {75: 2417851640355373004623888}
-  VERIFY  75 -> NFS4ERR_NOT_SAME
-  NVERIFY 75 -> NFS4_OK
-  GETATTR 82 -> {82: True}
-  VERIFY  82 -> NFS4ERR_NOT_SAME
-  NVERIFY 82 -> NFS4_OK
-
-while type (1) and mode (33) give NFS4_OK and NFS4ERR_SAME.  With this
-patch all four give NFS4_OK and NFS4ERR_SAME.
-
-I picked the Fixes: commit by reading: it is the one that first made
-a word 2 attribute supported, and the encoder already wrote a third
-bitmap word for it then.
-
- fs/nfsd/nfs4proc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 3372b34..1551028 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -2869,9 +2869,12 @@ _nfsd4_verify(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		return nfserr_inval;
- 
- 	/* count in words:
--	 *   bitmap_len(1) + bitmap(2) + attr_len(1) = 4
-+	 *   bitmap_len(1) + bitmap(3) + attr_len(1) = 5
-+	 *
-+	 * nfsd4_encode_bitmap4() writes three bitmap words whenever an
-+	 * attribute in word 2 is asked for.
- 	 */
--	count = 4 + (verify->ve_attrlen >> 2);
-+	count = 5 + (verify->ve_attrlen >> 2);
- 	buf = kmalloc(count << 2, GFP_KERNEL);
- 	if (!buf)
- 		return nfserr_jukebox;
 -- 
-2.55.0
-
+Thanks,
+Sasha
