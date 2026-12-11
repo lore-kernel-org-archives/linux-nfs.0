@@ -1,93 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026658;
-	b=re1sfQwBonT0NZSvZXofn/P9axGCG/iCxdDYN5kwL/b0T8qyWskCLa3LPX16c2TboNDX
-	 Yg8VSGEtz+dW09H9amfXg+LAhrznFT3ctqzjWqs2RwVJZyfaUIpIi85m/puqR4rb+D9HP
-	 HTBBYD6DQQAhBY2MXXB0Q2+2P4AsP27NUcooNITQCvVXVq5Lp77Lehf6MUCxXhX3d7+6x
-	 SeZ36DY718nlLh/7WvAQCwhromr19cOQk1v1nP1IuaJUWh8Hmp+drpZ929KoKfFfWR+Yc
-	 nOyrxTVf4v7CWIzORrl/+zxBJxRP2gSc0mIrcWc6PcPL3iLOP6KZtbf+rc0GqcC2JBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026658;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797027997;
+	b=pWc14EkOMp0GLzU/omkNVZSMaTi7cGAqRaymBPYn/6qSPt1YDjI71s/qsvnKAO0wOviq
+	 qy68JzRFpyP2XW35eF1gPHEPrnwE08KbypbUPIwPi444CkfmFt+dKYJvHYnybEoTS6GU3
+	 RR+/wmiXhFxDP4skC6D2mqTWBQEsubdWa6mWZprz4xMt9XXiq6ZKGBbAxWo7+yfYWlCB4
+	 qsMDQoLU0MGjuZPyQxIsEHS0CN4WuejCZ4FQ9cKgtggXnZXl368kXxl1oCCVT9gbhD6cp
+	 rKUOvfJmFFa0V1W9rm01OLUzhgZZjpMWKg8JFARmrm7iyGa0R8LW2xLkGVgCFdlKHWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027997;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2Xb87ZNpWYZBhSnufqCNIel9SX8OCbsG1bK10Mv4lcE=;
-	b=JRmors13yTVs01cNE4kIbVNOHkHDRLrsr5UMorquyOYvhlEL37XrryKzyW47QOUlte1M
-	 nHPZIY+BzY2r9BL8fZofIfG8LTmXxcbhFZsf38dsVGwBOcOFoqESSb4Glw6Y5CRmySFnN
-	 D9xuGxgVVFeh6VOzZWkxKpW8qH1SEKrl4YfszkQwdb10yVP1/6X4IDaV8YRR/ra3UdVUs
-	 ktjmpLArroBg4XPUjG1csg6ak/ryrUwyp59sBRyWIfIHsI33Oe38LWNELGdMIG+Wgj5lE
-	 CeuhnDg+eF9wXuNplJR+ZS/H3AQZE4ZBBumv0w66RhRJ+IUGPmlEngDcbB8FfqJGitw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoFUyJta;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9TUYhQuWzHrn8XExlVdQogswlArNOGSeCRB/OIEB5ok=;
+	b=Gyf8ZhUImiqaFFOEbT3UjWM1KDtlPSvcQ6l3OMwFxaCiXUpAWlncMw/hJ+J1LP4goW87
+	 ioInXEuiX/04ARmpFTFY4D3epfnAQqJp1IGTkaa2uPqWHBa4syVyyj90vD4bcbb7gsCU7
+	 ii1xqOA4/ROzcmkSBJuWk1NQysdN3j7nJFhdIGkKRwaTpcCiJu2ClXA0syUVEx2w8Nyow
+	 lFt9j7odROp09Wa4NB9ROU+J/msMmgr6QmtALe4SGYjXvybIftf3CGZI2nv5ikXnA2VRD
+	 HkenLzvjLUKlPgx4K6E+1xZG6SKiEX/S4NHWBS2Bk/NT0v49bk0Mx6rvzSGwNenx1LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kJjnDUFA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612AB606A325
-	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 22:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612AB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E9E606A325
+	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 22:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E9E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoFUyJta
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f47b6d9f93so9631305ad.1
-        for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 14:04:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kJjnDUFA
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55e97f091c8so11136241cf.0
+        for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 14:26:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797027996; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MWtwlFIFW3urc76J9nCeCoOPfOVS0sTA/c9KX5hoZXesmvBgdC/aMJ/UQfqeS1uKNh
+         tlWLBEcZObXQum+may5EUdnMjoFmb7bbQUTUuHEcJmBBRx/GWccUv5evvLBcaAsR3VhB
+         LlMQ6XBcrf1RrXux6ZIgr3MPRY3cyl0DXZSjgqWzMq6LojYkOo8Sdq0/Qn20dBAwA1aw
+         fQAPcOQW6+viS+h+16iif+rrQezsgezM/lHf74l8FnT6PHX2ngB8i6R+kXblplLfJ7AN
+         iYRSURWSOXXlBw7Cr7Wf1XeCVD8oyxPiEbKTDn5nefvNLXa+5XnC4ycM9skTvAgcI6n2
+         cVDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=9TUYhQuWzHrn8XExlVdQogswlArNOGSeCRB/OIEB5ok=;
+        fh=pGTAx4nhMNssPlwPOdJ1edo9ys9HoMVsPNO0G9F4CnA=;
+        b=sH/XITAjcY1okS6jn1wuedRNBfAGrRkpgPVUTCoDSoIJDwaGjEoO8/FbGsJxpXn8wt
+         VyJRk01hrbAYvNxccW9bgAlJDNps4sWzh29ECRfAGtMErFc/JzbpC1Pmh6rK6+WQpFZ4
+         sgOVrqmUnWAyjfMK5qvmZtY2suY2HXDyQs4IX/0+kMik54Iu8CgVO8MINU9KHwwhKRnm
+         WcJ2u3neKlA6vgfdabbGs5VOU6VSYtLR3SkRcIRnJWziST4OyJmg1rXxIMjVzzighwxk
+         8Ycm12SHJJXwZoFsj8xI9LPCTZvsskFjQUaWtikkMAM6fMFl6jx72nFAe+MZxYC67GTT
+         vSiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797026658; x=1797631458; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Xb87ZNpWYZBhSnufqCNIel9SX8OCbsG1bK10Mv4lcE=;
-        b=qoFUyJtaOIYg8oYBj08E1bsI3RFuiu5bwXlfvynrqfsw+PeAn7VkFaJ5grzbhuUtNN
-         LjsNVmUKwUeNrbRcSOr8MI0HEtqCfk8LRvBwsV99Xx9DyQftxDgjXO+ppoVyzCPy4222
-         7KhzVovfA4aksz5WOUBtBCQJ0/kqXqDuUI1sanGQz1HhelXeXxzuOAMUzy6ykS1M1556
-         MLM2mIt3pFaUAwCUX+Xva7HxNd+y9WUZKpAuPyxy504QmWtVgiNYWZKj2/TBC4BlLCqm
-         Bbl3RqIYbUhjon9GQlZfHw88C4jOsUpb5WDkiquTbNXoiIcWw2tgyfdhubgyhCthgvUm
-         Rqbw==
+        d=google.com; s=20260707; t=1797027996; x=1797632796; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9TUYhQuWzHrn8XExlVdQogswlArNOGSeCRB/OIEB5ok=;
+        b=kJjnDUFADsI5VixlS8eKvXdaEOgTpg2JOcLpUMCVG0l7K1Pw9QISF5b/KSj3UrI5pV
+         qgLQp1vM2RmKl6b1W7kvLJNjRS8ZlVrLNK7E8A1P8YVshYDzWx1m0Ug+rJZEwHSrKAlN
+         h6uxRZ42eb9Uoc2rc/cuRojMViol23LrICv77kc22RjzllmYdFKw5f3Z7gRGnBReCOQc
+         ZpysL1tXuS+V/s3+kDXEGr0VoL0q6CWpRO7SI/2NQ7lnMzX+zwDXrfAfeuIvOcj2ostK
+         aGgR2Qg3M895ql1QSrWVNoFWCjjnhpcFUaEnqhQPbOMmi/wxCIsNGFIdO20UTl5BYE+N
+         RWFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026658; x=1797631458;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797027996; x=1797632796;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Xb87ZNpWYZBhSnufqCNIel9SX8OCbsG1bK10Mv4lcE=;
-        b=sqgQAdKfc50EicNYTTnBZWPMCRxmC+JB+bGqn6xdASguN1p8+cz3XEXaZu4YvJC59t
-         DO64WR82akJ6oTdUoj1qPJNh5gC9p19guDPQ8Gmc08CH4JuhVvwAIm58q0S2+a9D94rm
-         JcfWnf9EESDjeLna7pGS0rqZ+HwexBYNKn5mSD/3Fpx8ocyNCh3f1qY2sDYp2ddBaByE
-         cDUbk6lZtRNF8o8XeF9fxEPquTYzWyfbBhLHjva5FMht4oCddgqTgPe+RVTDDOOWXBPP
-         kPWt7vYDtdp4Y7iLZR7e+cEg+9XBv9tYQ1S7yNw8ttQxPWiYUJIpbrt9aMyQNcwNXS+8
-         N0cw==
-X-Forwarded-Encrypted: i=1; AL+hErGxUQt9ZUH3yWJ0Y9MHskxW/hLQeM3+thxnDciACQRhknIC8BDBY+2He12RKSw7vnbnIvVSgfYNBlM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOrqCX1eX/2752NAatIiPi4Cox4nCqOLlmU3bokjuihOPIhS1s
-	F9oo9NYY6CGrtyGL3L0k08iTw1vNuqna2MSh8v3RYo+p2mu7lpcMk3XN
-X-Gm-Gg: AZFdTZeDt4Kp/d/VoqH75iEqEPWQPyyJjxI+qyRvZ5Air37Jm807nnPZ1t2CowUFR1p
-	QsfEM8g3GHKitjVbA9Ls/YBSEJB+dcfBrKq3D0Z1T0nyb8PY+T+B8qFCE8SW/f1NS4h23YLEb5y
-	z6AqSH5TVl7+upVetccAHS1WX9Yda4i7+r/b9YjRlpmLHtHCQJtJGzGwfvmsrOU19QMq8lAixc4
-	U9jZA343iaZMw2z65EfqWgHMzT8BjrBKegU4fccnSM44adFWa/cmDNGSsIwpOdI+tG0y1NrwvkI
-	TLEFwQGl7yquPOtoQRx+orovueEw7jntioPxFb/d2q9DClOxlOn/FBsRAN5ZutAoMwvTAUC0d0Z
-	ppPLHhaTHcLQgr+J7gO0eRAhwV9qY/Dtik1uyKDe9yj4D9zPDb+TUM5QnmrZJFnbIVs2EYiI5zO
-	UdSBq8yk9DFJ5adxBGqg1SMm48SLK8Q5zSOp0MjOIs/wz+0AKPHGOPQDVZ/2X2XmpKmx/xiWlc0
-	oq3xIi5214qLx9WopIMGJjbihg9m+IocMAjPiJXRbh8DjNabI1xeSodSL8RFj+ZNZZHkL61bftS
-	YzfytmkdC6FO2USQubC54kW3JpBYhNyfZnyLSDZNKCKBeIieSxTSCURPoUrJM7dqf9SfAArhcTI
-	BJM/0AzVd
-X-Received: by 2002:a17:903:2b0e:b0:2f3:feb7:1cf8 with SMTP id d9443c01a7336-2f47ba0c5admr38535835ad.52.1797026657537;
-        Fri, 11 Dec 2026 14:04:17 -0800 (PST)
-Received: from nfs.example.com ([167.220.110.4])
-        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f47d9763c5sm26655865ad.22.2026.12.11.14.04.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:04:17 -0800 (PST)
-From: Bharath SM <bharathsm.hsk@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Chuck Lever <cel@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	Bharath SM <bharathsm@microsoft.com>
-Subject: [PATCH] NFSv4.1: reselect session slots after migration
-Date: Sat, 12 Dec 2026 03:33:45 +0530
-Message-ID: <20261211220345.34826-1-bharathsm.hsk@gmail.com>
-X-Mailer: git-send-email 2.48.1
+        bh=9TUYhQuWzHrn8XExlVdQogswlArNOGSeCRB/OIEB5ok=;
+        b=IIdhYlCagXpWuxV4tmU36KAi4thZSbuCInEYKnKvFsxfx8mL4KuTNHzor4TYkzd4B/
+         IjkusTvutQIj+fNyQekcLfQQqQ/9q+ENM3AE5tnNsA6oLHIG8QaW8wf2Q5mn3x7uFvug
+         DQHb3dsca0Ku5zbDzL+AmzIOWFhJkS4e1CgFiTWpy3wu+PtlvT8vie09FZaZZ7pitF+p
+         PVnlUau/Mw2DwK+2+yhxRnRgfvIGsLRMeziqu+TyF5nwqsFnyR5CP8wj7HvnAliQQm6K
+         XnLD0F7XEqh46CHQLWmnZhf0yluHFz6pnQDiUbdiKJrkfV+8GPIGtrw1q+vG3k5o1SHL
+         2UhQ==
+X-Forwarded-Encrypted: i=1; AL+hErHR0T+aXL2FWXr+9HCdKyXF3xFY52nnwtr4efyNM32Yug1gSJplhH11puOF9PhJFPZnr2f6otu5L/k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/7qC6lgN+IDXk72XfAEKFxPtUzi3y7ndSq09LYycObgk2hXGp
+	ujtB6RCYN0/Z0l1Ix4jCMs9G1XKGIUIOs/qrwwkx8V0NM5VnchVGf3IdAd0GkuN3Rb4pum7lMEy
+	6vLhHw7p8nWECcWNOM5mzc+wwjAh2JOCWPcHZQlmC
+X-Gm-Gg: AZFdTZf2f9KCcoHzmXheQ3h5kH9HrLd2/b1i+cE9oiS+nqVr3YLBRl93miIilVMyZuB
+	1IDaxSfCl/GRVdgivFLjcIQg0XMasT2xjxFGLySAEJ+MkcB6Epc19uBrjOrBTHZEohBXO0cUPGL
+	GvOqqqheMPVf0DHuqhx+DZdUbtb3UZCuFCast1Zm+j9crK0Qf7kNUdD/yfqWUFgL4BqjOHVH906
+	9nIPTWiV33zq/06Di9Wa209jz9Bfq6jWdw/+jkCljMUKjqrFe35G1JTZ4wZdQeL1Eo5AEBAoj16
+	PT18d9+/CZt4fiZMcP4Kic6nHJYbwIrf/EX17BZM4hXqrauv7qhRPhN/I9te9BELi1cAKEwX2Py
+	vF2iW3MDmbHGDk/R2X5rsUcSz4h+bMGM8LqMxaPKR0ikrA+P6n187S3fdSB/A8Mo87pMMuPLCr+
+	c6OROYEVZ2GYW7tyPT/M9BufeQbud5W2GZJP1qFJzFNqyC
+X-Received: by 2002:a05:622a:1907:b0:54c:dbe5:7246 with SMTP id
+ d75a77b69052e-55e990b4215mr72480791cf.18.1797027995087; Fri, 11 Dec 2026
+ 14:26:35 -0800 (PST)
+Received: from 176938342045 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 11 Dec 2026 14:26:33 -0800
+From: Ackerley Tng <ackerleytng@google.com>
+In-Reply-To: <DNI6212UBFNK.1BMAD5VGSF2GP@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+ <DNI6212UBFNK.1BMAD5VGSF2GP@google.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -97,122 +110,130 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 14:26:33 -0800
+X-Gm-Features: Aa3M54qcFpbt34C5Yqkhjha2yv2EcuEYRpB4cN8uy2LlUGCrqGivulvhKvePthQ
+Message-ID: <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+To: David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+	Davidlohr Bueso <dave@stgolabs.net>, =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
+	Alex Williamson <alex@shazbot.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
+	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Bharath SM <bharathsm@microsoft.com>
+"David Matlack" <dmatlack@google.com> writes:
 
-During filesystem migration, nfs4_begin_drain_session() waits for
-already-allocated slots to finish, but tasks that arrive while
-NFS4_SLOT_TBL_DRAINING is set sleep on the source forechannel's
-slot_tbl_waitq with res->sr_slot == NULL.
+> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+>> Hi,
+>>
+>> In an earlier RFC [1], I proposed having the kselftest harness expose a
+>> global pointer to the current test's _metadata so KVM selftests could run
+>> fixture teardown when an assertion fails inside shared library code.
+>>
+>> In that discussion, Kees welcomed tracking _metadata globally to avoid
+>> having to pass it down into deep helper functions [2].
+>>
+>> Since the kselftest harness runs each test sequentially in its own forked
+>> process, there is at most one active _metadata per process. Tracking it in
+>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
+>> SKIP() to work from any helper function or thread without needing _metadata
+>> in scope.
+>>
+>> To allow clean fixture teardown on early exits from anywhere, this series
+>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+>> registered by kselftest_harness.h while a test is running. Tests that do
+>> not use the harness leave the hook unset and fall back directly to exit().
+>> Because forked children should not tear down the parent test's fixture, the
+>> harness also records the owning PID after fixture setup completes.
+>
+> Could you clarify the motivating use-case for test_harness_exit()?
+>
+> Since each TEST_F() runs in its own forked child process:
+>
+>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
+>    VFIO devices) are already cleaned up by the kernel on exit().
+>
+>  - For host-wide / persistent state that survives child exit (like
+>    temporary files, netns/daemons, sysfs state, etc.),
+>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+>    timeouts.
+>
 
-After nfs4_update_server() switches the mount to the replacement
-nfs_client and drops the mount's reference to the source client,
-nfs4_end_drain_slot_table() calls nfs41_wake_slot_table(), which
-preassigns slots from the source session to those queued waiters.
-When a woken task re-enters nfs4_setup_sequence(), a non-NULL
-res->sr_slot bypasses slot selection from the mount's current session
-and sends SEQUENCE using the retired source session ID over the
-destination transport.
+TIL about FIXTURE_TEARDOWN_PARENT!
 
-The destination server responds with NFS4ERR_BADSESSION, causing
-nfs41_sequence_process() -> nfs4_schedule_session_recovery() ->
-nfs4_schedule_state_manager() to run against the retired source
-nfs_client whose refcount has already dropped to zero:
+The motivation for this entire series was [1]. The test injects memory
+failures to test the memory failure path, and we need to teardown so
+that the test host doesn't keep thinking that there's a memory failure.
 
-  refcount_t: addition on 0; use-after-free.
-  WARNING: lib/refcount.c:34 at refcount_warn_saturate+0x7e/0xb0
-  ...
-  nfs4_schedule_state_manager+0x17d/0x190 [nfsv4]
-  nfs4_schedule_session_recovery+0x25/0x50 [nfsv4]
-  nfs41_sequence_process+0x1c5/0x3f0 [nfsv4]
+For that test,
 
-Session recovery on the torn-down client then dereferences a NULL
-transport during CREATE_SESSION and panics the kernel:
+  * FIXTURE_SETUP creates KVM and guest_memfd
+  * Test injects memory failure
+  * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
+    memory failure
 
-  BUG: kernel NULL pointer dereference, address: 00000000000004d8
-  RIP: 0010:xprt_release+0x167/0x200 [sunrpc]
-  ...
-  _nfs4_proc_create_session+0x1a0/0x320 [nfsv4]
-  nfs4_proc_create_session+0x66/0xe0 [nfsv4]
-  nfs4_reset_session+0x107/0x160 [nfsv4]
-  nfs4_state_manager+0x2f3/0x980 [nfsv4]
+FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
 
-Add a one-shot NFS4_SLOT_TBL_RESELECT flag and set it on the source
-forechannel slot table in nfs4_update_server() before dropping the
-source client reference. In nfs4_end_drain_slot_table(), hold
-slot_tbl_lock across clearing NFS4_SLOT_TBL_DRAINING and testing
-NFS4_SLOT_TBL_RESELECT; when set, wake waiters with rpc_wake_up()
-without preassigning slots so each woken RPC re-runs prepare and
-selects a slot from its mount's current session.
+Perhaps the second half of this series should have a different focus
+then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
+mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
+manually closing those at the end of every test in the child, or just
+always rely on process exit to clean it up for us.
 
-Ordinary drains preserve direct slot handoff, and mounts that remain
-on the source client simply reacquire slots from the source table when
-woken.
+What do you think of always calling FIXTURE_TEARDOWN in the child and
+then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
+exclusive)?
 
-Fixes: 32e62b7c3ef0 ("NFS: Add nfs4_update_server")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bharath SM <bharathsm@microsoft.com>
----
- fs/nfs/nfs4client.c  |  5 +++++
- fs/nfs/nfs4session.h |  1 +
- fs/nfs/nfs4state.c   | 13 ++++++++++---
- 3 files changed, 16 insertions(+), 3 deletions(-)
+We can't always do FIXTURE_SETUP in the parent since stuff like KVM
+tests would break, the kvm created in the parent can't be used from the
+child.
 
-diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
-index 440f8496b717..a4b697a6c5db 100644
---- a/fs/nfs/nfs4client.c
-+++ b/fs/nfs/nfs4client.c
-@@ -1211,6 +1211,11 @@ int nfs4_update_server(struct nfs_server *server, const char *hostname,
- 		nfs_server_insert_lists(server);
- 		return error;
- 	}
-+
-+	/* Waiters for the moved mount must select its replacement session. */
-+	if (clp->cl_session)
-+		set_bit(NFS4_SLOT_TBL_RESELECT,
-+			&clp->cl_session->fc_slot_table.slot_tbl_state);
- 	nfs_put_client(clp);
- 
- 	if (server->nfs_client->cl_hostname == NULL) {
-diff --git a/fs/nfs/nfs4session.h b/fs/nfs/nfs4session.h
-index ee2f4baf16a1..8bc0e8baf1a5 100644
---- a/fs/nfs/nfs4session.h
-+++ b/fs/nfs/nfs4session.h
-@@ -33,6 +33,7 @@ struct nfs4_slot {
- /* Sessions */
- enum nfs4_slot_tbl_state {
- 	NFS4_SLOT_TBL_DRAINING,
-+	NFS4_SLOT_TBL_RESELECT,
- };
- 
- #define SLOT_TABLE_SZ DIV_ROUND_UP(NFS4_MAX_SLOT_TABLE, BITS_PER_LONG)
-diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index 8cd178f1da4c..c8a7cbf96239 100644
---- a/fs/nfs/nfs4state.c
-+++ b/fs/nfs/nfs4state.c
-@@ -208,11 +208,18 @@ const struct cred *nfs4_get_renew_cred(struct nfs_client *clp)
- 
- static void nfs4_end_drain_slot_table(struct nfs4_slot_table *tbl)
- {
-+	if (!nfs4_slot_tbl_draining(tbl))
-+		return;
-+
-+	spin_lock(&tbl->slot_tbl_lock);
- 	if (test_and_clear_bit(NFS4_SLOT_TBL_DRAINING, &tbl->slot_tbl_state)) {
--		spin_lock(&tbl->slot_tbl_lock);
--		nfs41_wake_slot_table(tbl);
--		spin_unlock(&tbl->slot_tbl_lock);
-+		if (test_and_clear_bit(NFS4_SLOT_TBL_RESELECT,
-+				       &tbl->slot_tbl_state))
-+			rpc_wake_up(&tbl->slot_tbl_waitq);
-+		else
-+			nfs41_wake_slot_table(tbl);
- 	}
-+	spin_unlock(&tbl->slot_tbl_lock);
- }
- 
- static void nfs4_end_drain_session(struct nfs_client *clp)
--- 
-2.48.1
+nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
+terminated on test failure. Chuck requested a cleanup on Jeff's patch in
+[2]. We would want some kind of cleanup from the child (which started
+the listener) on test failure. Or we could have a new
+FIXTURE_SETUP_PARENT that starts the listener and
+FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
 
+Let me know if you still see value in patches 0-3 independently of the
+later 5 patches. Thanks!
+
+[1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4-6-a5bc7db5a9b2@google.com/
+[2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.fastmail.com/
+
+> I also have two concerns with running FIXTURE_TEARDOWN() during library
+> asserts (TEST_ASSERT() and VFIO_ASSERT()):
+>
+>  1. Multi-threading: Running FIXTURE_TEARDOWN() in-child while other
+>     threads are still active races with sibling threads accessing
+>     fixture state.
+>
+>     For example, in vfio_pci_device_init_perf_test, worker pthreads
+>     share the same PID as the main thread (getpid() == t->teardown_pid),
+>     so a VFIO_ASSERT_*() failure in one worker runs FIXTURE_TEARDOWN()
+>     and frees self->iommu / self->thread_args out from under sibling
+>     threads.
+>
+>  2. Cascading failures: Library assertions often fire mid-operation
+>     while state invariants are temporarily broken, so running
+>     FIXTURE_TEARDOWN() can trigger confusing secondary failures.
+>
+>     For example, in vfio_pci_driver_test, if a VFIO_ASSERT_*() /
+>     VFIO_FAIL() fires inside vfio_pci_driver_memcpy_wait() or
+>     vfio_pci_driver_init(), FIXTURE_TEARDOWN() unconditionally calls
+>     vfio_pci_driver_remove(), which immediately trips
+>     VFIO_CHECK_DRIVER_OP() (driver->memcpy_in_progress is still true or
+>     driver->initialized is false) and prints a spurious second assertion
+>     failure instead of completing teardown.
