@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998039;
-	b=hH/okYMIZxld1RAC+uw25kd7VutbCY5eISbSmvg5BB7dJlFVnhNfT2puaqzRjHW1gp82
-	 afkPN/X575U2ccNQUotZ8dFRIXqlSvznas0cz126RxaoqQ/WpzRwByn5ageZZWoDUCeqN
-	 YzAqRFm+PxzrQlWQhSL4wJwdzz8lypwuriSH9Mjvov4AZsyum1w8KFHfQUiRFoD5EXrQx
-	 nuilwbBxarV8acQhqbQA7zRTR/0OqZMEz7+WnJIO6kn2x/dr2fIdYV/PGjKxY8rZIuvXt
-	 pPKyB/bZFGlBJnEXg34XL+XP5xxuZGR2b+rBEI86/eF1BbzPLrle6PLJKJMi6Ml48pg==
+	t=1796998040;
+	b=uhH58p7EQlZo7NGklk96Ec9MjZSam2hL82uPMu4VFXs+nYNK8N7nrLmwUwDtIxaqW1U7
+	 R+sE7KxjB08h+Qu79wBc6WdRwaxmrVDQLrU+vCilDkkYCopMcy0V7rM9+RdqbSm7E3ERk
+	 FZtXRyhagddjZTmeSfC7kVyhuT4UFSwMDNbA37Jt/VrChRlbZwvb+8fYw16JmSb3q8SaC
+	 Z2Rv010frmjk3xcmwZXd0kaiJGdM4eMiC7MiQBgIRrhmas4biub5I8Za9V12tl37xOL5U
+	 MBeyV6AKNbj3rPksmb+cVRpyWQJKUF0O4MkUu6h4Mr/e0kdt9bP/bpWWyZzspQ0iCNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998040;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7I5mYXQOfPso8B8+maxUbziob7IhQPPxF65kvIDjhTg=;
-	b=IUpqD+w8epvG/M5NzHDkqlZ0XJxouU7RuAenpYt4qaLTYYRGO3f0OvEDwD/qLtUgS00Y
-	 zAypSzK4UsGkrX21OG0tbC546CUXx8XLfmNy9V539WQ6QxqlFXL4oZw3wLIO/pZfsVX8b
-	 rBYg7M2yyREemygbI7keJigXCiVdB0Tyk41GM6Rf76ATJRp9CmqvAFzSZlZL0RVOnwM+k
-	 FnEyP7mSUaOk5LJ2Q5LmoOJ/kiTGCNoEf1NUsDag3Psyn+uTAfUOdC7W5MtoVPeZeAw4P
-	 G/4BP+kE524qz7cGSwhRbq4t7ptwPZOwfNICmTqWJmOTfkcQtSSEhwTjH90J++sJ6sw==
+	bh=xYfwoFrPJ/BECC42TEjH76NQLHk2plOPXdkzqMcdqZI=;
+	b=fN68sgui/qyIPE1Ty/JdTLQK9chQMrALh07dPy8FMEHOAElDIkVX50BJbDKkZvr3O8xv
+	 917a62zhE5M+TkGNnjzXsRs0pb5aN91ZkL0ezD3FDy9L7N4LKF7Da3SMcL/chZsMnv/pB
+	 gg3Noi6yGH2p91Muo0YnvTdDptn6+v6mOO8+ELC3LfRVvHDLmyaESXDrceUmKfgm6ljTE
+	 YGx23LoLyyMLCwS3LEDs55uSqkcYpzAA2XNZ1p5LZAbxF7dhxI0gXYqlUvage1S5RAsMX
+	 bOxdSakkLvkncs0H9sGsVbAK2AyFyDQy+cpNJjRyK6jZetnjQmlXTSNbqENExqJLNtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jy28jy7U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onLqhKNZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3C9606A329;
-	Fri, 11 Dec 2026 14:07:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D71606A329;
+	Fri, 11 Dec 2026 14:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jy28jy7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94211F00A17;
-	Fri, 11 Dec 2026 14:07:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onLqhKNZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38D31F00A1A;
+	Fri, 11 Dec 2026 14:07:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998038;
-	bh=7I5mYXQOfPso8B8+maxUbziob7IhQPPxF65kvIDjhTg=;
+	s=k20260515; t=1796998039;
+	bh=xYfwoFrPJ/BECC42TEjH76NQLHk2plOPXdkzqMcdqZI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jy28jy7Uh5PBZ/uiZiNcj5AH7TSwh7ssIlcjAS5fhMXjvtMj68maPSiIFxGmZCVcj
-	 bL363EuOfhUZVtZG1//f9YuMJfzk/YW7c8OCSvHHBGy96Nkjr6tGCKKSAkSBsrAk7F
-	 0EbTsXLWyADl2MVIHSk8U/vXD6kzktztZsoQZvjzNW1Vgy7a0FmzZrFrXndlBq7/Jf
-	 tMq0cpoCvx/S/LzHa/QjBWzkgFcTdHMFBgPJm3E8RT51aJ+OzU90NIgqaQUYexy6rW
-	 632YAyyFp6zZzNttk4AndyOBt3RCOmvfpJ1KZYWNEpBvCydXyqqnmrlEGxDmFvO8BZ
-	 XBWo4YNEhkMdg==
+	b=onLqhKNZ+JORFko/0dbUGvyZbUbDLv7868EQIG0Hi2e63uCYzu2txvI1FFUfr1qhz
+	 iLxSxO6GU/FLjN7tdo6O03/DwjwVgSALYbTCEee02Jsvw4NVEhXdl/Fw6UfquwDZv7
+	 2fAuaYOJIyxoOU/ysx7YTxkDCiRew9NQ5BoJ4VtDtU/gHR9W+Uoqr7nhahXNlTKI1k
+	 q4H25wH1qQx8SAvASNppA1S0iUcmwr7DqKIXcmNpkP7CD4LC+7dME5hGxSilxDBNRn
+	 eq/oFLXfyaDa9hfIRlrJp1crPzXi9xccClV7wRGSB4OAyTkzJas4jWo5KUYJPNtxgk
+	 C7wQZwH/gC/UA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 11 Dec 2026 09:06:27 -0500
-Subject: [PATCH v2 21/23] NFS: don't throttle the writeback that a recall
- waits for
+Date: Fri, 11 Dec 2026 09:06:28 -0500
+Subject: [PATCH v2 22/23] NFS: add tracepoints for delegation returns that
+ wait for writeback
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nfs-write-congestion-v2-21-decc926ca54e@kernel.org>
+Message-Id: <20261211-nfs-write-congestion-v2-22-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 In-Reply-To: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -66,248 +66,185 @@ Cc: Jan Kara <jack@suse.cz>, Sagi Grimberg <sagi@grimberg.me>,
  Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10859; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=n0OTRX3KiRzdunQXMw8yoJSsoTdrEqOBgbd1om14auc=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN++gL7hhDDRXA9BJrrR6V7mGuiAXDDK4fFl
- RACHjV6N1uJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfgAKCRAADmhBGVaC
- FddWEADQLPRotPnhdpfRg++xWP0jOUurGok5CjTXlVDO7PVV8k4450QttKwalKvnVtyvfbfZ9Y3
- PyIJ33c+OvbmZb/elDJH5c2GNoJbv0QjVAGea9i9GBTPDk+ubzGozMUpfbCvZY+WvZR3P96Wmmx
- F3G1t5rzJraZX86GktTpUL02D+tQlc0v9yavwdX8PikWjn9PZz2zjz9lyTqcrgiFLJ3Ykng9FPw
- 2J4jzJYpMovz3/RdGYlV6W4hRDe8nTiVrmcFc947c6RT9cPswnbfeI4bxL+qBmxKpy3sbVl3h/Z
- E8p0F5vxxpiiuz/tIFI/9ohDEnHY+WAPkjUDhn3zVA+yXXEYDKWVgpxmt09iUPGkOI3a4OeDJoA
- JvSmUbuB/PWojWUbk6CfBlE+mjgBrlt3vAF7bumD1lZGGp9jjNWPR+d5hTWnMp6Cx+FFvV8g6jx
- YPS7rqrvJMETkzhxB3QzKySyyhVRR+onuX3rTmHLOIh12StfShXtKGXNJkjgHCb8g93aXTaAW15
- HdKPc+iHEuRyqC+nUKfW+CtsqSPYaKZ+u62dgxAJV9i/g3k3gFetcQ4PhZwLqsh4Hrk4M+cet9t
- CXYmoekcVb4Qs14UaJRs4K1S9P7CU1aD7QtcOzLeydYzhiaCF8JD7LYEHsIXLsTaLv50GYc5aWn
- Yk50kEOQa2q0yuw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5997; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=ISgVUaVzIvvlWJie4EbbdHq/09Jh9wp2IH/t/kNqLcs=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN/3DYp0IBoMTB0SlbA45e+JoJHi6sBAiEW4
+ qjC6ERnXgCJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfwAKCRAADmhBGVaC
+ Fa5lD/9jtDR3EhHbcmE2I6A4LH30HR1A6+/37FTaguI4KjIwLpHt2R7cdSIw8XN/40K8sTtHHa6
+ baUpqjD3R3NKqcf+oAB4HxLJW8weUt3L7a5XApzLeek8Zt3U6bLvnbYq8LkDcbWswHCMW/IsMAf
+ xYSKmDzq6bsqcJTyn4trBqZTCGN9v+THTiijJW3XEF6+RPxjuR4eNNCnUpuy5jyEus061VuYgE9
+ ADuVbqNgwcyAWOYsK73B+cEPkZ74xXEF1sMkcJnb0QHrNkGsodqGALNNbt33t5PCNlASGcFODhC
+ Ay7dqftbdZ4q7xDZ+BkeEfN3FZqhzmVrFVJXiGlCCm2aelgDwiY3LDYMg+WHfbpvN960G8EBMLv
+ LqfJU24RA5xCEtBEQjp2kFDA6PwblClYjG03X84oNenmT8bej2CK3DWBNQlImTfDgW7OXoorUKJ
+ ZQ2tJuPqrlXebfGgicknjfVR1Mj90Dleu3DWdcERgdE09p5B91e7/3P0u4eDQu0tseF8BtKX8Vk
+ G8TrJxN1zccotA69x1xzpfjGKXodcKWhqPUYFyOpdtUW/MXxfL9t9JV7+znlApkltZYVK1RIALq
+ 4Zvsr0b7hZf6nfO+g8eaixAFvVWL+aIMEYk+1BNawQNH4cIexdw5q6XQjwG1kryf5aJ9UDQlbsq
+ DquML1fs7/SXCzQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-When the server recalls a write delegation, the other client's OPEN is
-held off with NFS4ERR_DELAY until the DELEGRETURN, which now waits for
-the file's writeback. That writeback is throttled like any other, so a
-client that writes to the same server keeps it congested, and the
-recalling client waits behind every other file's data.
+Add three tracepoints for returns of write delegations held back until
+writeback completes: nfs4_delegreturn_writeback_defer when the return
+is deferred, nfs4_delegreturn_writeback_done when the writeback has
+completed and the return is queued, and
+nfs4_delegreturn_writeback_timeout when the return goes ahead because
+two thirds of a lease period have passed. The last one marks a file for
+which close-to-open consistency may have been broken, so it fires at
+most once per delegation.
 
-So once a recalled delegation's return is deferred, have the
-nfs_flush_async() work item write the file back without throttling: a
-flush context marked unthrottled makes nfs_writepages() neither wait
-nor stop at congestion. Its WRITEs are still charged to the client, so
-other writers wait for them instead. NFS_INO_FLUSH_UNTHROTTLED on the
-inode asks the work item for this, and each pass looks at it; the
-delegation code clears it when the return goes ahead. A pass that is
-waiting for congestion to clear when a recall comes in carries on once
-it has.
-
-NFS_DELEGATION_RECALLED marks a delegation that the server asked for,
-set by nfs_async_inode_return_delegation(), which CB_RECALL and the
-do_recall paths in nfs4proc.c use, and by nfs4_delegation_held() when a
-CB_RECALL finds the delegation held over a REMOVE or RENAME. Returns
-that nobody waits for, from the LRU, the watermark or CB_RECALL_ANY,
-stay throttled, so that a burst of them can't push the data in flight
-past the congestion limit. If a recall comes in while such a return is
-pending, its writeback is switched over.
+Each reports the file, the delegation stateid, the time since the
+return clock started, the lease period, the number of outstanding
+write requests, and how many of them hold data written before the last
+close(), which the return waits for.
 
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- Documentation/admin-guide/nfs/nfs-client.rst | 28 +++++++++++-----------
- fs/nfs/delegation.c                          | 35 ++++++++++++++++++++++++++--
- fs/nfs/delegation.h                          |  1 +
- fs/nfs/nfstrace.h                            |  3 ++-
- fs/nfs/write.c                               |  8 +++++--
- include/linux/nfs_fs.h                       |  1 +
- 6 files changed, 58 insertions(+), 18 deletions(-)
+ fs/nfs/delegation.c | 22 +++++++++++++++++--
+ fs/nfs/delegation.h |  1 +
+ fs/nfs/nfs4trace.h  | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 83 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/admin-guide/nfs/nfs-client.rst b/Documentation/admin-guide/nfs/nfs-client.rst
-index 0a5a94df2b1c..28cc078aa8f4 100644
---- a/Documentation/admin-guide/nfs/nfs-client.rst
-+++ b/Documentation/admin-guide/nfs/nfs-client.rst
-@@ -82,19 +82,21 @@ and once the server is congested it hands the remaining dirty data to a
- background work item, which is throttled as usual. When the delegation
- is returned, the data written before the last such close() is written
- back and committed before the delegation goes, so that other clients
--opening the file afterwards see it. On a mount with nocto, the
--delegation is returned without waiting. Data that the client is still
--gathering into a WRITE is not counted, and O_DIRECT writes are neither
--counted nor throttled. Writeback of a single page that the client starts
--itself, for example before it reads the page, writes to it through
--another open file, or releases it, is counted but never waits. A value
--of 0 makes each writer wait after every WRITE until all WRITEs in flight
--to that server have completed. If one folio of the page cache needs
--several WRITEs, because it is larger than wsize, the writer waits only
--after the last of them. fsync(), close() and sync() don't wait after the
--last WRITE they send, since they go on to wait for their own WRITEs
--instead, but they can wait just before it, if that WRITE finishes a
--folio whose earlier WRITEs found the server congested.
-+opening the file afterwards see it. If the server recalled the
-+delegation, so that another client is waiting for it, that writeback is
-+not throttled. On a mount with nocto, the delegation is returned without
-+waiting. Data that the client is still gathering into a WRITE is not
-+counted, and O_DIRECT writes are neither counted nor throttled.
-+Writeback of a single page that the client starts itself, for example
-+before it reads the page, writes to it through another open file, or
-+releases it, is counted but never waits. A value of 0 makes each writer
-+wait after every WRITE until all WRITEs in flight to that server have
-+completed. If one folio of the page cache needs several WRITEs, because
-+it is larger than wsize, the writer waits only after the last of them.
-+fsync(), close() and sync() don't wait after the last WRITE they send,
-+since they go on to wait for their own WRITEs instead, but they can wait
-+just before it, if that WRITE finishes a folio whose earlier WRITEs
-+found the server congested.
- 
- All mounts of one server that use the same server address, NFS version
- and minor version, transport protocol, network namespace and transport
 diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index df2251cd2251..3ef467ed33a4 100644
+index 3ef467ed33a4..0b5278c14e86 100644
 --- a/fs/nfs/delegation.c
 +++ b/fs/nfs/delegation.c
-@@ -672,6 +672,7 @@ static void nfs_delegation_wb_work(struct work_struct *work)
- 	spin_lock(&delegation->lock);
- 	delegation->return_wb = NULL;
- 	clear_bit(NFS_DELEGATION_RETURN_PENDING, &delegation->flags);
-+	clear_bit(NFS_INO_FLUSH_UNTHROTTLED, &NFS_I(inode)->flags);
- 	done = wb->done;
- 	detached = !delegation->inode;
- 	spin_unlock(&delegation->lock);
-@@ -740,11 +741,32 @@ nfs_delegation_start_return_clock(struct nfs_server *server,
- 	return deadline;
+@@ -659,6 +659,15 @@ static int nfs_end_delegation_return(struct inode *inode,
+ 	return err;
  }
  
--/* A CB_RECALL came in: the server's clock for revoking it is running */
-+/*
-+ * A CB_RECALL came in: the server's clock for revoking it is running, and
-+ * another client is waiting for the return.
-+ */
- static void nfs_delegation_recalled(struct nfs_server *server,
- 				    struct nfs_delegation *delegation)
- {
- 	nfs_delegation_start_return_clock(server, delegation);
-+	set_bit(NFS_DELEGATION_RECALLED, &delegation->flags);
++/* The return stopped waiting for writeback: close-to-open may be broken */
++static void nfs_delegation_return_timed_out(struct inode *inode,
++					    struct nfs_delegation *delegation)
++{
++	if (!test_and_set_bit(NFS_DELEGATION_RETURN_TIMED_OUT,
++			      &delegation->flags))
++		trace_nfs4_delegreturn_writeback_timeout(inode, delegation);
 +}
 +
-+/*
-+ * A recalled delegation's return has a client waiting for it, so don't
-+ * throttle the writeback that the return waits for. If a recall comes in
-+ * while an LRU return is pending, switch its writeback over. A pass that
-+ * is waiting for congestion to clear when that happens carries on once it
-+ * has. Called with delegation->lock held, and return_wb set.
-+ */
-+static bool nfs_delegation_unthrottle(struct inode *inode,
-+				      struct nfs_delegation *delegation)
-+{
-+	lockdep_assert_held(&delegation->lock);
-+	if (!test_bit(NFS_DELEGATION_RECALLED, &delegation->flags))
-+		return false;
-+	return !test_and_set_bit(NFS_INO_FLUSH_UNTHROTTLED,
-+				 &NFS_I(inode)->flags);
- }
- 
- /*
-@@ -760,9 +782,17 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
+ static void nfs_delegation_wb_work(struct work_struct *work)
  {
- 	struct nfs_delegation_wb *wb;
- 	unsigned long deadline, now;
-+	bool start = false;
- 
--	if (test_bit(NFS_DELEGATION_RETURN_PENDING, &delegation->flags))
-+	if (test_bit(NFS_DELEGATION_RETURN_PENDING, &delegation->flags)) {
-+		spin_lock(&delegation->lock);
-+		if (delegation->return_wb)
-+			start = nfs_delegation_unthrottle(inode, delegation);
-+		spin_unlock(&delegation->lock);
-+		if (start)
-+			nfs_flush_async_start(inode);
- 		return true;
+ 	struct nfs_delegation_wb *wb = container_of(to_delayed_work(work),
+@@ -681,8 +690,14 @@ static void nfs_delegation_wb_work(struct work_struct *work)
+ 	 * in now that return_wb is clear, so cancel that one.
+ 	 */
+ 	cancel_delayed_work(&wb->work);
+-	if (!done)
++	if (done) {
++		if (!detached)
++			trace_nfs4_delegreturn_writeback_done(inode, delegation);
++	} else {
+ 		clear_bit(NFS_INO_WB_NOTIFY, &NFS_I(inode)->flags);
++		if (!detached)
++			nfs_delegation_return_timed_out(inode, delegation);
 +	}
+ 
+ 	if (!detached && !test_bit(NFS_DELEGATION_REVOKED, &delegation->flags)) {
+ 		nfs_mark_return_delegation(server, delegation);
+@@ -795,8 +810,10 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
+ 	}
  	deadline = nfs_delegation_start_return_clock(server, delegation);
  	now = jiffies;
- 	if (time_after_eq(now, deadline))
-@@ -797,6 +827,7 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
- 	delegation->return_wb = wb;
- 	/* No new opens under this delegation: it would collect more data */
- 	set_bit(NFS_DELEGATION_RETURN_PENDING, &delegation->flags);
-+	nfs_delegation_unthrottle(inode, delegation);
- 	/* The allocation may have slept */
- 	now = jiffies;
- 	queue_delayed_work(nfsiod_workqueue, &wb->work,
+-	if (time_after_eq(now, deadline))
++	if (time_after_eq(now, deadline)) {
++		nfs_delegation_return_timed_out(inode, delegation);
+ 		return false;
++	}
+ 
+ 	wb = kmalloc_obj(*wb, GFP_NOFS);
+ 	if (!wb)
+@@ -834,6 +851,7 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
+ 			   time_before(now, deadline) ? deadline - now : 0);
+ 	spin_unlock(&delegation->lock);
+ 
++	trace_nfs4_delegreturn_writeback_defer(inode, delegation);
+ 	nfs_flush_notify(inode);
+ 	return true;
+ }
 diff --git a/fs/nfs/delegation.h b/fs/nfs/delegation.h
-index fab88b136309..91924a266b79 100644
+index 91924a266b79..f4fd9925cbbc 100644
 --- a/fs/nfs/delegation.h
 +++ b/fs/nfs/delegation.h
-@@ -47,6 +47,7 @@ enum {
- 	NFS_DELEGATION_RETURN_OK,
+@@ -48,6 +48,7 @@ enum {
  	NFS_DELEGATION_RETURN_PENDING,
  	NFS_DELEGATION_RETURN_DEADLINE,
-+	NFS_DELEGATION_RECALLED,
+ 	NFS_DELEGATION_RECALLED,
++	NFS_DELEGATION_RETURN_TIMED_OUT,
  };
  
  int nfs_inode_set_delegation(struct inode *inode, const struct cred *cred,
-diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
-index faf83e8a075d..7d444ac8c7d3 100644
---- a/fs/nfs/nfstrace.h
-+++ b/fs/nfs/nfstrace.h
-@@ -47,7 +47,8 @@
- 			{ BIT(NFS_INO_ODIRECT), "ODIRECT" }, \
- 			{ BIT(NFS_INO_FLUSH_ASYNC), "FLUSH_ASYNC" }, \
- 			{ BIT(NFS_INO_FLUSH_ASYNC_AGAIN), "FLUSH_ASYNC_AGAIN" }, \
--			{ BIT(NFS_INO_WB_NOTIFY), "WB_NOTIFY" })
-+			{ BIT(NFS_INO_WB_NOTIFY), "WB_NOTIFY" }, \
-+			{ BIT(NFS_INO_FLUSH_UNTHROTTLED), "FLUSH_UNTHROTTLED" })
+diff --git a/fs/nfs/nfs4trace.h b/fs/nfs/nfs4trace.h
+index de26df04da09..3353449543ea 100644
+--- a/fs/nfs/nfs4trace.h
++++ b/fs/nfs/nfs4trace.h
+@@ -1300,6 +1300,68 @@ DECLARE_EVENT_CLASS(nfs4_inode_stateid_event,
  
- #define nfs_show_wb_flags(v) \
- 	__print_flags(v, "|", \
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 7d87f28dfbf4..689087016ce2 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -843,7 +843,8 @@ static void nfs_io_completion_commit(void *inode)
- 
- /*
-  * A flush that stops at write congestion instead of waiting for it:
-- * nfs_flush_nowait(), and the work items that finish what it leaves.
-+ * nfs_flush_nowait(), and the work items that finish what it leaves. With
-+ * @unthrottled, it neither waits nor stops.
-  * Writeback has to go through do_writepages(), which maintains the bdi's
-  * bandwidth estimate, so nfs_flush_mapping() can only hand this to
-  * nfs_writepages() through the inode. It is found by task.
-@@ -852,6 +853,7 @@ struct nfs_flush_ctx {
- 	struct list_head	list;		/* on nfs_inode->flush_ctxs */
- 	struct task_struct	*task;		/* task doing the flush */
- 	int			how;		/* FLUSH_* flags to add, as wb_priority() */
-+	bool			unthrottled;	/* ignore congestion */
- 	struct nfs_client	*congested_clp;	/* set if the flush stopped */
- };
- 
-@@ -930,7 +932,7 @@ int nfs_writepages(struct address_space *mapping, struct writeback_control *wbc)
- 		nfs_pageio_init_write(&pgio, inode, priority, false,
- 				      &nfs_async_write_completion_ops);
- 		pgio.pg_io_completion = ioc;
--		pgio.pg_throttle = 1;
-+		pgio.pg_throttle = !(ctx && ctx->unthrottled);
- 		while ((folio = writeback_iter(mapping, wbc, folio, &err))) {
- 			err = nfs_do_writepage(folio, wbc, &pgio);
- 			folio_unlock(folio);
-@@ -1106,6 +1108,8 @@ static void nfs_flush_async_work(struct work_struct *work)
- 		 * lookup is seen by the check below.
- 		 */
- 		smp_mb__after_atomic();
-+		/* A recalled delegation's return waits for this */
-+		ctx.unthrottled = test_bit(NFS_INO_FLUSH_UNTHROTTLED, flags);
- 		ret = nfs_flush_mapping(inode->i_mapping, &ctx);
- 		trace_nfs_flush_async_done(inode, ret);
- 		/*
-diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
-index 060a32fdcf8a..114298d5203a 100644
---- a/include/linux/nfs_fs.h
-+++ b/include/linux/nfs_fs.h
-@@ -368,6 +368,7 @@ struct nfs4_copy_state {
- #define NFS_INO_FLUSH_ASYNC	(14)		/* async flush queued or running */
- #define NFS_INO_FLUSH_ASYNC_AGAIN (15)		/* async flush requested again */
- #define NFS_INO_WB_NOTIFY	(16)		/* report when writeback ends */
-+#define NFS_INO_FLUSH_UNTHROTTLED (17)		/* async flush ignores congestion */
- 
- static inline struct nfs_inode *NFS_I(const struct inode *inode)
- {
+ DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_setattr);
+ DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_delegreturn);
++
++DECLARE_EVENT_CLASS(nfs4_delegreturn_writeback_event,
++		TP_PROTO(
++			const struct inode *inode,
++			const struct nfs_delegation *delegation
++		),
++
++		TP_ARGS(inode, delegation),
++
++		TP_STRUCT__entry(
++			__field(dev_t, dev)
++			__field(u32, fhandle)
++			__field(u64, fileid)
++			__field(int, stateid_seq)
++			__field(u32, stateid_hash)
++			__field(unsigned int, elapsed_ms)
++			__field(unsigned int, lease_ms)
++			__field(unsigned long, nrequests)
++			__field(unsigned long, owed)
++		),
++
++		TP_fast_assign(
++			__entry->dev = inode->i_sb->s_dev;
++			__entry->fileid = inode->i_ino;
++			__entry->fhandle = nfs_fhandle_hash(NFS_FH(inode));
++			__entry->stateid_seq =
++				be32_to_cpu(delegation->stateid.seqid);
++			__entry->stateid_hash =
++				nfs_stateid_hash(&delegation->stateid);
++			__entry->elapsed_ms = jiffies_to_msecs(jiffies -
++					READ_ONCE(delegation->return_start));
++			__entry->lease_ms = jiffies_to_msecs(NFS_SERVER(inode)->
++					nfs_client->cl_lease_time);
++			__entry->nrequests =
++				atomic_long_read(&NFS_I(inode)->nrequests);
++			__entry->owed =
++				READ_ONCE(NFS_I(inode)->nreq_before_close);
++		),
++
++		TP_printk(
++			"fileid=%02x:%02x:%llu fhandle=0x%08x stateid=%d:0x%08x "
++			"elapsed_ms=%u lease_ms=%u nrequests=%lu owed=%lu",
++			MAJOR(__entry->dev), MINOR(__entry->dev),
++			(unsigned long long)__entry->fileid,
++			__entry->fhandle,
++			__entry->stateid_seq, __entry->stateid_hash,
++			__entry->elapsed_ms, __entry->lease_ms,
++			__entry->nrequests, __entry->owed
++		)
++);
++
++#define DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(name) \
++	DEFINE_EVENT(nfs4_delegreturn_writeback_event, name, \
++			TP_PROTO( \
++				const struct inode *inode, \
++				const struct nfs_delegation *delegation \
++			), \
++			TP_ARGS(inode, delegation))
++
++DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_defer);
++DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_done);
++DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_timeout);
+ DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update);
+ DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update_wait);
+ DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update_skip);
 
 -- 
 2.56.1
