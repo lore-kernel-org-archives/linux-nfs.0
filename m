@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935641;
-	b=cjtjR0IOwz3D4B5IHJY4uDIF184NZ4HzF92P2aBQu9l38gZ9/5hB+RLK73CUhusOH4IY
-	 ghDsCBFvk9ErSF96KtMzUICMUo25RqdoWT9j+2zBlOlBb6BSDfSsiGUd/wZ7/oTvmc5GR
-	 XlvrBhCYuNfPoPwmrnBoZE/uTHqynNNSMa++a30QhD8n84Bn7aMvpV+CY/tU8vHvQYqJC
-	 4FAggWVgzBMVIpChqaEJYCsbg8bPpcAhjvkoUj6YB+Cny4/5oJsMhMW80YKKvF+JKiwXs
-	 viJ7hJoe0fYx0DrBAFyOwXBzURavvzypgX4dQT4owJllsDv/rY10UQmdQEAI5XKn0cQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935641;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
-	b=YBfllDD6Yj/It4y3AjETo/+6TeZBFw9WbFu5QKFjqGVpi0H2mJMP1m6RzJqrUaLxnVib
-	 ic+khiANUo+nvvBdZxPx8U0Mx4gvC1ttC/YPBj4UdFvl+fFVXONxXzmSNdvJ6dY58KUPD
-	 egfQtaPWlloWR9kSm3RTrbO9QbGFus12+z8lPYEkyekz6BYENrq4zLpklXrXPzUtK8LS0
-	 gCwCB4bZvA6MLnWnmg6+L9b2y86miN3AldgPS562ikWHrDafB2aLaUsahQrp2bcgqZSHx
-	 m9hTBgQT6OsvKFj58dXPBF1GcoW8yeWCMZEHFmzr6Lmxqp6Db6bgZub3Oq1nFdaM87A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Z5UI6rIw;
-	arc=none smtp.remote-ip=209.85.215.225
-Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796971516;
+	b=dVuJccy4oj9mo1hcQ/8N2/vwobGnpP9AS2MQRQZwqsOjucshXaJsHrXEZq8t8vxS6sx9
+	 CGYguBi6FlCSt98Z9QAKneEUHh53oJ6QeK6+rIOYHtPpyvjgK1Bw6DSosEfTS674DUfhY
+	 KEFWF0HH4ehDHFfUaPqhsAc/XoT47XDyj/OTqLtdk7nP81WrnBdB2WG+iVuIwDLBIQBk+
+	 BZdXAtG5b0EjmMQOiP7VOOK0VIceJIP/bxXQFFPvhKYEIfFGJ4dluWJH3JMl2gFz8HnsT
+	 oeO28KFUCZrLsKmxkFZO0i5+1JpLHbc7dwk8roexxh2f0nAG1P6G7dIYf6mr6sahAhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971516;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
+	b=OVr6oRburCnqlzGUqnSrS94bIOtvDot5cFto4TIIRMnHrE0+RFMTQP+w6QxT9Q6zQrTG
+	 cy3mVGB0LXp81aDjAZvFlb3sLWDJSQLReInfd1U9MF2CUPWllZPEcJ3M/Jjw4x8N7tCZq
+	 ay0z/vfZ6fPW9d17CVXTbDrLixrix+JK6kz8hhBnRb4rnh4Eil05CNe8Zxdp6FB8fxSdw
+	 os+FeR4pbODRBchIFiumIWpOzfL8ynRwXneqaWvGD865JRJT4p86OX3jXEAKikJvxtpzV
+	 LtdsKJOSM6X/kZjDqWtNv2KlE3JV42l6zdkJvpIO4bC5FjTdzI+gHIIv19U3t9PTvzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7522606A31A;
+	Fri, 11 Dec 2026 06:45:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796971516;
+	b=A5n1Z0aPtM74UaRGwqqh0DTN6GHGcnXU/tLVPMOkQXhWwS7pAhTVkKbUbpMZrtc/suDV
+	 FlYFzp00mZjIzykT4p/YCdcyV61yhQK58VA/RjxTQ4j15gVBb+vD7vImGYHRsaj9LarHL
+	 Rffl1IlbTD1likEAW213RSV6tTaudUpVwrpViCJ+YGpsFQztpRuuADMdIOe/npocv/7T2
+	 y6qfdnxucmktbs9DEueqORuu7hB3AMHMMi37K4U40fiAga2Aa/nfohG42y+tg6qxFiT9O
+	 6lhPddQ85FKRNOWzdP5S3hqW7YHkNvf23N9Qa4Sri81xkvF9dzjuN9eaHghTeEX0v6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796971516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
+	b=YcrNlQV0Ivhoy4BcbE6kPPkW5Rw75KBv8dtZ17sRXeOtemwYobdiTmsJKURWI2xGshQU
+	 zwgLNbifCVH+g6i7pXMbNL3iAHlcYiL41aBN+J4ESyl2o5OalewZdkisy6kRq3ooDziDV
+	 XHqRfqfHOW8Y/rneLKvBQaEDdW7DEYWpaxa7bljkzRiRa3LGVCapuEUNm7vs/ZZAAS+T+
+	 MqK1aEOVIuFdhkLyfJeT5cRQq87QqZ/SP1hLs6rvKfZamdlLJqca867gdS4wNHMVI1wmF
+	 Js6e4QTrdt9Nz7cQ8FGE8QIuIaj0y+TiQ2wipIqRKUUxx67fWReUqV6wczfvRlEEKIw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF41A606A31A
-	for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 20:47:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF41A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Z5UI6rIw
-Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce1897021easo264201a12.1
-        for <linux-nfs@vger.kernel.org>; Thu, 10 Dec 2026 12:47:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796935640; x=1797540440; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
-        b=Z5UI6rIwJXmyD0rc8GueTOVdevQRdd7bGB0Lfx3zxdo4+YDbtIrcBc/9XjoFrvQ63t
-         DmlQiAYXBufIQGe7lMb1ykLzr62Dg3qPiJfpOnZPWrW4Do0jx1EcNnKh3ljkdFOhn4P2
-         fd+cdfPoXqUY+do4eqsajf9qPMYRnw/B0gCD8ePZE61bqsBeKMBohBX5sk9CB+GSN0ub
-         r4CW0UXsQieLL4HqJVxpvPs6OQcuXDMyhkjK7vH4nbutdCFJQxxmYRQfMHwEYJtbUS/X
-         GDzVNxUl8/+oq7fKQUEdm+WH6yXi1MygE9/4cAJb7uHrS6hjaRix4sXSztiUdEq7gQiz
-         VfXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935640; x=1797540440;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qN0Ka6WyYCOfFNZGbQxqf7P7I7lpt4/9ujWD3Yww1v4=;
-        b=wxGSrzAkjZK3YDuaptFRfsYDsmW50j77p9YIDqhGgFmowPTlkZgElgEmKCe/2vsEd/
-         +Jfci5IMekhjBxDUb+qzsiBPxBOYn/1ONZVk7qOXs00vpKxyQVIT0/FOpOkITXMbqwql
-         FKUUN9k1fkX3w0/Ve+FHyUNWZUmrTmNOn8wBoHDCqVYWAmZhxhMWBw4IRue39JiZWEkk
-         irNVuMPM9102iqQDD0XVEvHCRNDP7cr1y0+PmKoNEYcAL/xmwNAmol5J+PGgLGC//3rV
-         9dklX+wbwTE1OV4+By549T6htPUDcalHXHPjnXtG5mkZWEyRn3bEZODqHWrwAcsq0llA
-         6OfQ==
-X-Gm-Message-State: AB4q+uGJCmGqcLt1J5bbFaYyz6KTBb816uWHc0pS9GtFCe6QuV6ebTkd
-	WbonquFlEAFNMoN2l2YUq33k3Iqez5QNFiQO4Cz3joeQ/33IfUPQaHTW7PUa6qTTu3hx3+0BfB0
-	QxQELBMN4gB2ZD+9baPhe87jJVb7s7AT0dfdf
-X-Gm-Gg: AZFdTZcpl33t5eh5SfQF3pE51oD2APiOKne7TSnZ6n+8rIHmYbK9pbVSEucj4i4IYWi
-	iRMXCJ5dvNnEkz1Qs4SCQ95sImYR7ltbLrpqz2zSiwhfDVziiBuJ1jV317bmMxddxFyQRLJR9Wc
-	pqMJtzXXs+zlSQzVnzxXdbg5Rgc+2CCEAnzqgT+OxF9aEEvAN8n7ieszsXXl5rb5fKWp5RYvRut
-	FcJEFaCbincIFclCaV7PFPLTHPqluuThikL+Ll87uEX3wDjmoNFsmLmmGgb4FxvtsxLSDmuCvKw
-	zQtIJeVjjnycqDPFBd6//wYEiMk1xJRyAgQraBfOc8tRnh52BCw4NA/ewlBEgY+SoGDS6c6dcI3
-	FP4txmtg75k9vQClvACtj9P45GxB0qvHvUo6HRxU=
-X-Received: by 2002:a17:90a:d884:b0:3a4:f75d:d194 with SMTP id 98e67ed59e1d1-3b8ba800d0amr236481a91.36.1796935640132;
-        Thu, 10 Dec 2026 12:47:20 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e79e9sm39093a91.2.2026.12.10.12.47.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:47:20 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 6B55E340648;
-	Thu, 10 Dec 2026 12:46:48 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: jcurley@purestorage.com
-Cc: linux-nfs@vger.kernel.org,
-	trondmy@kernel.org
-Subject: Re: NFS close does not block when server is unavailable
-Date: Thu, 10 Dec 2026 20:46:48 +0000
-Message-ID: <20261210204648.219067-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAHeb9+=3d+yErB+a0rhW0v+n1kV348E+8veznYszXzkkbOMVJg@mail.gmail.com>
-References: <CAHeb9+=3d+yErB+a0rhW0v+n1kV348E+8veznYszXzkkbOMVJg@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id DF0BA1F00A07;
+	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796971516;
+	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fnpM+wZD/feh4sveno1jcwrQ0UhPajuCCGpjIyF+gM2vkbvaNtplsGCgBbxyHYKIH
+	 mq6JuBoa2ZxEBbM835tvU0rS48YvkQIW0pMhC14QZixiPvshkYBlSE/S2dlNwmZS7i
+	 eKn6BYvQAm1BFMs+aV+u2IE6wdiOQO9OZtrht7dEij4Aub69dTuuCGuoeMSIzLDe1u
+	 9nPmr/kKzXdHLSaPjaITGkGKR2dw6sbXUgL/H+cpqeZAB6akQP7mBo6ys5+iRR1sJo
+	 RHhl6BePLoXz0yalrEADmIg0ZXuz9LLecHUxAeB3BPna3FTbsQDWorzB27MRdCvJYn
+	 RNuXEfJMsFPrg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7310652584;
+	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 06:43:09 +0000
+Subject: [PATCH 6.1.y 1/2] xprtrdma: Fix ep kref imbalance on ADDR_CHANGE
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,52 +82,115 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-rdma-bond-61-v1-1-8ef750bfa8b9@certik.com>
+References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
+In-Reply-To: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
+To: stable@vger.kernel.org
+Cc: Chris Mason <clm@meta.com>, Chuck Lever <chuck.lever@oracle.com>, 
+ Anna Schumaker <anna.schumaker@hammerspace.com>, linux-nfs@vger.kernel.org, 
+ linux-rdma@vger.kernel.org, Eric Dumazet <edumazet@google.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Jay Vosburgh <jv@jvosburgh.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, 
+ linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
+ linux-wpan@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971388; l=3459;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=CKkXO8DUab79YT1Fhrs51LBDVVFAb9UHRJlMZPff69c=;
+ b=X6qIjSI+Cl9I0b/xwgbc8jb2YSFgR/Mclva8mwq/IvyADeKsxozeR3VEIoFzo5jh3ZaGORUFj
+ Om3JAjmqtXzBBYGxEAJyOpJgxF1EecLfIglfwmDJHD1bu82kDlpx7Pq
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Hi Jon, Trond,
+From: Chris Mason <clm@meta.com>
 
-On Mon, Apr 6, 2026 at 3:49 PM Jon Curley <jcurley@purestorage.com> wrote:
-> On Mon, Apr 6, 2026 at 1:58 PM Trond Myklebust <trondmy@kernel.org> wrote:
-> > close() does not need to guarantee that the data is on storage, because
-> > POSIX doesn't require it to.
+commit af9b65b29af341932625c4283dc7a23cdb62688a upstream.
 
-Agreed, but this is about what the next opener sees, not durability.
-I reproduced the problem Jon described with two clients. The second
-client opens the file only after the writer's close() returns 0, but
-still sees old data.
+rpcrdma_cm_event_handler() falls through to the disconnected: label
+on RDMA_CM_EVENT_ADDR_CHANGE and calls rpcrdma_ep_put() with no
+matching get when the event arrives before RDMA_CM_EVENT_ESTABLISHED.
+The kref then underflows during connect teardown and
+rpcrdma_xprt_disconnect() operates on a freed ep.
 
-Both clients used NFSv4.1 hard mounts of the same flexfiles export, with
-buffered I/O and no delegations. On A (unpatched v7.4-rc6), I injected
-NFS3ERR_ACCES into DS WRITE completions for five seconds. The injection
-changes the status A sees, not whether the DS accepted the data.
+Reference counts across a normal connection lifecycle:
 
-  1. A overwrites an existing 8 MiB file and close() returns 0.
-  2. B opens the file and reads the old contents. B then opens it
-     again, truncates it to 5 MiB, and closes it successfully.
-  3. The injection ends and A resends. B reopens and sees 8 MiB of A's
-     new data. The delayed write undid B's truncate.
+    rpcrdma_ep_create()             kref_init     ->1
+    rpcrdma_xprt_connect()          ep_get        ->2  (before post_recvs)
+    RDMA_CM_EVENT_ESTABLISHED       ep_get        ->3
+    RDMA_CM_EVENT_DISCONNECTED      ep_put        ->2
+    rpcrdma_xprt_drain()            ep_put        ->1
+    rpcrdma_xprt_disconnect() tail  ep_put        ->0  (ep_destroy)
 
-Commit aded8d7b54f2 ("NFS: Don't inadvertently clear writeback errors")
-switched close() from vfs_fsync() to nfs_wb_all() to avoid consuming
-writeback errors. That also removed the resend loop from the close
-path.
+The connect-time get in rpcrdma_xprt_connect(), taken just before
+rpcrdma_post_recvs() "while there are outstanding Receives," is
+balanced by rpcrdma_xprt_drain. ADDR_CHANGE before ESTABLISHED has
+no get to consume, so its put drops the count to 1 and the drain
+put then frees the ep while rpcrdma_xprt_disconnect() still holds a
+pointer to it.
 
-What worked for me locally was retrying the flush in nfs4_file_flush()
-while redirtied_pages changes and checking for writeback errors after
-each pass without consuming them. With that, A's close() waits until
-the resent writes succeed, B sees the new data, and the truncate
-sticks. It doesn't change DS recovery or LAYOUTCOMMIT handling, and it
-leaves the other callers of nfs_wb_all() alone.
+Fix by dispatching on the prior re_connect_status via xchg(): for
+prev == 0 (pre-ESTABLISHED) wake the connect waiter and return with
+no put; for prev == 1 call rpcrdma_force_disconnect() and return.
+The case-1 arm relies on the subsequent RDMA_CM_EVENT_DISCONNECTED
+event -- reliably delivered when rdma_disconnect() is called on a
+still-connected cm_id -- to balance the ESTABLISHED get;
+rpcrdma_xprt_drain() continues to balance only that connect-time
+get. Any other prior value means teardown is already in flight.
 
-> > The problem is that a system
-> > that relies on resends, and that doesn't block new writes from
-> > occurring is inherently prone to live locks.
+Fixes: 2acc5cae2923 ("xprtrdma: Prevent dereferencing r_xprt->rx_ep after it is freed")
+Assisted-by: kres:claude-opus-4-7
+Signed-off-by: Chris Mason <clm@meta.com>
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ adapted to 6.1.y: retain DEVICE_REMOVAL's disconnect label ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.1.y still needs the disconnected: label for its DEVICE_REMOVAL
+case, so it stays; the ADDR_CHANGE handling is the upstream one.
 
-This uses the same retry criterion as fsync(), repeating if a pass
-redirties requests rather than waiting for the inode to become clean.
-Repeated redirtying can still keep a hard-mount close() waiting.
+Tested on v6.1.194: x86_64 W=1 build of net/sunrpc/xprtrdma/verbs.o,
+base vs patched, no new warnings; base and patched kernels boot under
+QEMU/KVM. A live ADDR_CHANGE event was not exercised.
 
-If that sounds like the right direction, I can send it as a patch.
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-Thanks,
-Tim
+ net/sunrpc/xprtrdma/verbs.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
+index 650798c02c1e..056c3c7f6efe 100644
+--- a/net/sunrpc/xprtrdma/verbs.c
++++ b/net/sunrpc/xprtrdma/verbs.c
+@@ -256,8 +256,17 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id, struct rdma_cm_event *event)
+ 		}
+ 		return 0;
+ 	case RDMA_CM_EVENT_ADDR_CHANGE:
+-		ep->re_connect_status = -ENODEV;
+-		goto disconnected;
++		switch (xchg(&ep->re_connect_status, -ENODEV)) {
++		case 0:
++			goto wake_connect_worker;
++		case 1:
++			/* The later DISCONNECTED event balances the
++			 * ESTABLISHED get; do not put here.
++			 */
++			rpcrdma_force_disconnect(ep);
++			return 0;
++		}
++		return 0;
+ 	case RDMA_CM_EVENT_ESTABLISHED:
+ 		rpcrdma_ep_get(ep);
+ 		ep->re_connect_status = 1;
+
+-- 
+2.43.0
+
+
