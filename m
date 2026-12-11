@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991536;
-	b=bekyrs9o+3Y+IlzsLdxHzMBK3AwRrAEeIVNw8IQIa3G6eyguFdA68fTX1PU6vtZO1b4V
-	 7YGkJtUrGBGkSJ+cu1+EDxpMM3Ndn3jyNpP2lP5xmYERdpqa3xPYyVyZZWwu0CkpMvuv7
-	 hcCBRqQSCzHMBIiaeGFpyhx7+mfkNjWq800VFZxkFsLjUMn7MPI/Jy+u/SvoOHfapQ+Vs
-	 yqBiCUhTg5+w8/r0eim3Ae3LHZ7Kj2MtZaUlE+lGhwGdbH2z9Tf0C4vwKy2VxMnGT8rMc
-	 ZW2lJfcE823WS0JuhmQcMTdkg637ljO8xiAroYxwqDc5Css/H3lk0CIVl3qZmFYzHjw==
+	t=1796998018;
+	b=xU+SiUOf/CcGxxQ/ptzJydVSQl6Edd9hex0V/ZEWBr5bX9w61cC/ywY2GQcrvVsF6F25
+	 haC/0hthEyZc0+8HWi8GDxGoEyFEbx4SfrLvyoAX3MJLuRf98O+EiTj/vFCYFTIm+0Rx1
+	 Ofgw+jHEC2lhFq/uK9eX2bpMeDwJ57WAEJ/rdEMyc7MqpVfxFms/D3RCRBT7EPtiWlTDI
+	 TLJSNHxAGVkTIu0LH+5yfYlUA7qkBKnA1dwU7zFDPwsqWR3ZDRi6yk03mEqdUwZq6UZsE
+	 3LYFISaXtL6cDADp55wLG1Z9xjO3wC14077ky8JMftiSZpNkqhwzj5rXtZHdDTyVt9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998018;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mdSYECbTS/qdzaUtsNoKEtXF3qjbSKHW1t+/2abWnJU=;
-	b=hUT8PpQjq1mJWL2CeoYzQBwolwnBUHPb+wtt46luh7DhSN2MI/6pYR0Mi44macuFiVQx
-	 KlRxi4eafsg5rbKPK37IPW+mZOKAUjtB3WjG+gBq7hlYsMZ1ZjNAbYNPTriTBf3ZAFuFB
-	 8T7gvLjXbXaHOUT3tLWTwL7YCyaGUPxO163KvWhcDDRWo8Zc31kuySOAwdXea0JQsJsvm
-	 7i2UQTh6C8fEEtob7620FCo/wxOEHrd5G0JI3Z9oJTOV/EWRQKyrmZnX14fcW4r2PVUMS
-	 q+1yIYCKGjqKG7Eh3xnGnzdqr9BKIwcZhkEJUM2MsVqDU/ztKmT8V3O+Laz4TFZ9hwg==
+	bh=222l7wETc0C//k6rv3g+77sghhdnD+WSRL3xgtXnZRM=;
+	b=XL7yPu3gEoy/EIpdEXWmsT0wRoiQLdxUwExy4SueqSHeuF9mj6PbsqUbsaFhVht1/JgF
+	 jt84e51bitBz0njzqPcFZAeJHe0bjsCwTrI5BgMiguwHVl4//ZWPbGAn51gjCLVw0LpwP
+	 4DnahSRp79/gK2BpgrlVOz31YH8zzfdyt2ssASoJQquelLT2KnylheBr/IDExa6o2Q8f6
+	 TayFAeAS2dNx/RksHfac3unGqiCh/qWMik3ruQXAoIUkft8K007qofkMY2mk3LjzBytbg
+	 anOojYjUlZ5cf60fMQaCZlPe4OSC5OxnSXlzLgIeCXyLhZDoLxhE2vxcSBqr6yVEISw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSI2uQ3x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJhoN3p3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BB2606A325
-	for <linux-nfs@vger.kernel.org>; Fri, 11 Dec 2026 12:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A40606A69A;
+	Fri, 11 Dec 2026 14:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSI2uQ3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7DC1F00A11;
-	Fri, 11 Dec 2026 12:18:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJhoN3p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DDB1F0093B;
+	Fri, 11 Dec 2026 14:06:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991536;
-	bh=mdSYECbTS/qdzaUtsNoKEtXF3qjbSKHW1t+/2abWnJU=;
+	s=k20260515; t=1796998017;
+	bh=222l7wETc0C//k6rv3g+77sghhdnD+WSRL3xgtXnZRM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LSI2uQ3xn9tuWdFVrGBBg0V8magOwzgicvjC1scI16TthScF6IDttzf0Vzw7hAW1e
-	 q/6Vw8KI8B3rznZfmEmPUg2SfKRYvjegZRIs9zSGfsAuxBDh5vwYfeYhlJ9h+/PnOD
-	 PWWACgzZ/ky5GlI9Nr7re9xWweAllo2AOkcUWMzsaQt0zog+/pXiTnoVMFN82Zxq03
-	 15fdzLC0CdNm1rgwalGMyqxjz1WRgQWhQlW0UxYsi0/L2C+rr8SvkkE9DyX0dQRVzT
-	 cehzhP2RZSryt54M7m86HLxedv3pZGhX4LhCGbsUB+3MgrT+2/70xXxlv8C6m7CQau
-	 vhUc6TLrt78mA==
+	b=LJhoN3p3m8JpDZXg3et7sI1rLrQy6Z6PkY3SzW4xH50iQ+2pUA3s2HQes2SLMSE4e
+	 ski0Qn+yp220xyuaSkNuQfdRG31EPUco4yAovyEM8Wz0iuU6FV4kLcNUTchTscF9hk
+	 yZBsypjBM9j/GKNmZ0hVMDFBq83pOqOR4B8+POc1dXxbprciL+4MuzAXGHxrjTqgPB
+	 GKSvFPUkwVWW5nptJZ7mW5GHdIQ9FqM9E1MidB1S06zQhhD+zwzlkvObwcLBs2GZxr
+	 HUARkgzpASWso7dXNagUtEaOVtfpcsYgKWlSIKb0BO82EIHLCAqMY9fD9C/5QE71tW
+	 XAM5oUAB/Ej4g==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 11 Dec 2026 07:18:42 -0500
-Subject: [PATCH v4 5/5] pNFS/flexfiles: tell nfsd which client a LOCALIO
- data server open is for
+Date: Fri, 11 Dec 2026 09:06:07 -0500
+Subject: [PATCH v2 01/23] NFSv4.2: keep the attribute barrier when applying
+ a CLONE reply
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,82 +55,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-localio-deleg-v4-5-6aeec7255516@kernel.org>
-References: <20261211-localio-deleg-v4-0-6aeec7255516@kernel.org>
-In-Reply-To: <20261211-localio-deleg-v4-0-6aeec7255516@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Trond Myklebust <trondmy@kernel.org>, 
- Anna Schumaker <anna@kernel.org>, Mike Snitzer <snitzer@kernel.org>
-Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
- Anna Schumaker <anna.schumaker@hammerspace.com>
+Message-Id: <20261211-nfs-write-congestion-v2-1-decc926ca54e@kernel.org>
+References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
+In-Reply-To: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Benjamin Coddington <bcodding@hammerspace.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Jan Kara <jack@suse.cz>, Sagi Grimberg <sagi@grimberg.me>, 
+ Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
+ linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2252; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=0YrjR727SIqWKUFoURsOScYNb2RQX88gU4oSZevvLGk=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrG+oq3Oy8LP7GUskGx+LrJw5ta862tu8WhIYma
- I+EgwA2o4WJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxvqKgAKCRAADmhBGVaC
- FeTgEACIg54h1RB9QhO2epXBE9IhP+RLvD6Diqwe8yoYGbiESgfQWrA5ZnX3lokRf+OdJgtAgMd
- WqH8OQL6t3CobHcqK22lwV6hW8XgIqOvr5IFReA9lzGGdL980W4zqrIZD0NilR9lutP0a+INdzN
- RCHcLDpfGcNC9uBDiE7Q7p4e9b36x6qXocvdIxrW+1v6xy4KmW2qv1CDPmtA+pyIW9xgUUNNDZ1
- hEHlX3wKkUUD//YHbt7FxM8NW3e3gbMeSiucZMBeGkVzQ0uWi9p8KSct0HJPYRgISCoitO6A5Ke
- uMSE194t4pFToQKwFJL2+PZVFflw9Aecgzkssbd3HlXklIJ5hyUkyL0qTx251fQRsydEgUc1ceW
- pCgbcCWyGCq1SvkXC1HXXynX2tKKEz1UetaNVN/iDqacAGp0iXas6JuFDrFT3Xa50ajjdKxxTzq
- NP/82IJp8qQLXLTFVBfiN0sbBIuVHxTBwQvr1gomc0VVrM3/WaxXCkpfsNPXQ4F4vL1MHBWPeOK
- GvsptVHt95ppmjQeXZI55pa8DiErT3g0aZe+LpTE3sLdB4RFJTFK0N85iK5+OKnwo9zwPir4wqJ
- g+Ywfpw28g20Hs9mtYdhh01MAy09sTvAU7W/6ZtjEtA7D+Z71AqiQ2f3H9b82ZifqyKHqpKxScC
- bIN7GciSaW6XXEA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2500; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=rXcDlD9eH2FLTX9Y/9Cu/n5tmjHIOKZV9/81762jIag=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN6/6SJCfy8DOR5b02D9nvWhPxBgIvE3IP6g
+ /njWR2nWlCJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDegAKCRAADmhBGVaC
+ FUd2D/wN8EpvjyJW1/9EmGPp6oREQSuPQxjK+5WYl7tb6S+PfT4veru8nHZVfdHB5M9XoVngNpA
+ 6UlanLXnaFam/A5BQ3GN9CGvrxRyuctgdHbrZW+ez7UkAVpfbJVVuqplGihoCtUTE7m2RAityTo
+ voTn0HWZxLHzSDIrh5sumqMqFYkQGJg/EGeaSOc1hIoL1EZZ0Ee6TtkSbDZ3Ck77xZiPi6JKQym
+ pCTxUVVuVUwCIb/dB9fv/yjO22ISfmwTcTOrH20rkp/uNO11wE730R4aONk2n5Varhxk5Zx6coy
+ 6TJpwM2gFrNrPprAfg9E8GYQ1pMZhAChuWwa2+/zv/MN+00HZLf7HqmWh6+NS8Apfs5f6gIX/m5
+ Lp36bx4hlue1OBEp+ysuhxAGc2qpVVV537yZh9ou3wp4d3l6VAYPOIHUof1D0d/1+B/Y5/Bz2u8
+ kyjzgDabxXnNJ+xKBR8fFCfsSLsBNgjsUW74bO141XQGIcGSvOWtPMZxd4EchP+s2zU9nO6tEs/
+ jUD7WNJz4vZMyPvDD5zkimCGaU4gc2gjwgoHbbRwqwMkNnM414mBRE3g52kVmNWtJSaRnuGceX8
+ mOD2lDPKETd0v9OzGeEj74vo1kkta7G+AJxyal436iASgrvIJ3jBCu2buTpvSzUlKm9MK27jE9f
+ oJw5/j9WVZtQVfQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-A knfsd that hands out flexfiles layouts names itself as the data server,
-with NFSv3 and the same filehandle. When the client does that I/O with
-LOCALIO, the open goes through the NFSv3 data server client, which has no
-NFSv4 client ID, so nfsd recalls the delegation that the client holds on
-the same file from the metadata server.
+Commit 23b9cf773211 ("NFS: stamp after the server's ctime following a
+CLONE") applies the CLONE reply with nfs_refresh_inode() instead of
+nfs_post_op_update_inode() when the client holds delegated timestamps,
+so that the reply's ctime doesn't overwrite the client's stamp. But
+nfs_post_op_update_inode() also sets an attribute barrier on the reply,
+and nfs_refresh_inode() doesn't.
 
-The I/O is covered by the open state on the metadata server, so pass
-that client to nfs_local_open_fh(). Its client ID is only sent when the
-metadata server and the data server are the same local nfsd instance,
-since client IDs are only unique within one server; otherwise leases
-are broken as before.
+Without it, the reply keeps the generation count it got when it was
+allocated, before the CLONE was sent, and a GETATTR sent while the CLONE
+is in flight gets a newer one. If that GETATTR's reply comes after the
+CLONE's, it overwrites the CLONE's attributes, such as the size after
+the clone, with older ones. If it comes first, nfs_refresh_inode() can
+judge the CLONE's attributes older and not apply them, unless the change
+attribute shows otherwise.
 
-That check needs the metadata server's client to have been LOCALIO
-probed, and nfs_local_probe() only probes AUTH_UNIX clients. When the
-NFSv4 client uses krb5i for its lease (the default when machine
-credentials work) the NFSv3 data server client can still do LOCALIO,
-but the client ID is dropped and the delegation is recalled, as before
-this change.
+Set the barrier before nfs_refresh_inode(), as
+nfs_post_op_update_inode() does. nfs42proc.c is in the nfsv4 module, so
+export nfs_fattr_set_barrier().
 
-Fixes: d488b9d01fbc ("pnfs/flexfiles: enable localio support")
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Fixes: 23b9cf773211 ("NFS: stamp after the server's ctime following a CLONE")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ fs/nfs/inode.c     | 1 +
+ fs/nfs/nfs42proc.c | 9 ++++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 8ed5f96e9706..055527b9d13d 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -172,9 +172,16 @@ ff_local_open_fh(struct pnfs_layout_segment *lseg, u32 ds_idx, u32 dss_id,
+diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
+index 1d79ee0ce3e3..ad44b7d77291 100644
+--- a/fs/nfs/inode.c
++++ b/fs/nfs/inode.c
+@@ -1832,6 +1832,7 @@ void nfs_fattr_set_barrier(struct nfs_fattr *fattr)
  {
- #if IS_ENABLED(CONFIG_NFS_LOCALIO)
- 	struct nfs4_ff_layout_mirror *mirror = FF_LAYOUT_COMP(lseg, ds_idx);
-+	/*
-+	 * The I/O is covered by open state on the metadata server. When the
-+	 * data server is the same knfsd, opening the file there must not
-+	 * recall that client's own delegation.
-+	 */
-+	struct nfs_client *mds_clp =
-+		NFS_SERVER(lseg->pls_layout->plh_inode)->nfs_client;
+ 	fattr->gencount = nfs_inc_attr_generation_counter();
+ }
++EXPORT_SYMBOL_GPL(nfs_fattr_set_barrier);
  
--	return nfs_local_open_fh(clp, NULL, cred, fh, &mirror->dss[dss_id].nfl,
--				 mode);
-+	return nfs_local_open_fh(clp, mds_clp, cred, fh,
-+				 &mirror->dss[dss_id].nfl, mode);
- #else
- 	return NULL;
- #endif
+ struct nfs_fattr *nfs_alloc_fattr(void)
+ {
+diff --git a/fs/nfs/nfs42proc.c b/fs/nfs/nfs42proc.c
+index c0c4d99d354b..587cdd009d1e 100644
+--- a/fs/nfs/nfs42proc.c
++++ b/fs/nfs/nfs42proc.c
+@@ -1323,13 +1323,16 @@ static int _nfs42_proc_clone(struct rpc_message *msg, struct file *src_f,
+ 				     res.dst_fattr);
+ 		/*
+ 		 * nfs_post_op_update_inode() would mark ctime invalid, so the
+-		 * reply's ctime would overwrite the delegated stamp.
++		 * reply's ctime would overwrite the delegated stamp. Keep its
++		 * barrier against older GETATTR replies, though.
+ 		 */
+-		if (nfs_have_delegated_mtime(dst_inode))
++		if (nfs_have_delegated_mtime(dst_inode)) {
++			nfs_fattr_set_barrier(res.dst_fattr);
+ 			status = nfs_refresh_inode(dst_inode, res.dst_fattr);
+-		else
++		} else {
+ 			status = nfs_post_op_update_inode(dst_inode,
+ 							  res.dst_fattr);
++		}
+ 	}
+ 
+ 	kfree(res.dst_fattr);
 
 -- 
 2.56.1
