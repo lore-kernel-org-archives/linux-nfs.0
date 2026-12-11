@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998036;
-	b=AD1aOjsh3jca2IQJwiu8PITmYYWtU1S4N3jz/cPtS2YhSdaIXLtZ7rf77qgiJpVy0fvK
-	 t/s6dLm3iT1lm24o42hW8aT15qHQjJ+cNdiRSppm+K/b2BgXOheo0ntwJxskHLxnCPVPT
-	 +e6yH/cVhEhquuYwzhylL491L2amXjtZVim/Ud4s82z3p6ykkN/S0ZCSDOhcODHviFtiF
-	 3Fv07yEAVGgFsDKoZr94JBcGrtfRt37HimlLMNiW4c0RJ8mAD5YV2qm2P0SZogXvi+3yt
-	 A+xhwILBJm657HNJ/gmteGcrzpD+nX6Va1JL3SU0+/PPMFXaKiP30alnKC2XRxD73Lg==
+	t=1796998033;
+	b=fBTAy9TmrHu2mUwaHC/dTZtTDuzw26Vozsx/t/ul6CaPxQewlPNpZeAKz0QXmfnb2/7n
+	 GBS+FKUyhDO72J+P3yKCKP9BT1BTUe6xszxR8OHCF2LI7FVM4VeDZui3tHbdw2BsVuWd9
+	 07pFKFFEs6kfpGDoZ6AgooQHcmgV4svVS9CrZKJVdiQ5jKZbnTKGv4lSbnVnG8yhRfvSd
+	 abTyqrRvqNU46rEUE6oREEMvJGCpE9bUTxLyfuwxS9VtxeS0iyDgudSDJ8tiGCfDCK+sW
+	 /9JGq0/p8iGhPF9et7LNJ/j+5Hg/f3kHO2dMPNnksnk4ORMKyjRXHa1kAm2Au9Vk/Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998033;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xnUiGtj53FN12hXhToTqXd/mxq3nf53gNpGP9/gRt2k=;
-	b=dboU42Kp9Ps7rSJw+79/B90VY0opk/zFFCEp8NFoPw615WSaUTjtVBZScsqzoUzwUudY
-	 exyAbfdaDZyidhJiiGgQ2rfPsX1WG7zhhplXO/7gxBfNvdNwQxTfJGZJaJHqca48iR0Sw
-	 /Om5rStPmRwstv2n/GqKaDixGAEgrToHsUa0RrwPeCY2tC6ob5Ub4Nq23dWzM5pQDCCCv
-	 yiw7P2u/NnMs8KbW6tfdP/T/AA9f3R4mw7XvTOXXANXhyhFsqjNtBIs6fWACPuNvZyOqd
-	 QFJw/Yl3DU4zBtGU3TzQPJWjEDCOU83ukGXvgtP7rLDKU10GyCBM9vdU7TeRQGqlqpg==
+	bh=ProX/G1OxJZLROtuMeHAQywE6wFWgr4n9XKPOyblyhg=;
+	b=WL7j9mQCZTof+eo6DkYR6ohfc95QGiPozsWDYfHSur5rYB+DXG7WpFlVfTlAlfr4zD72
+	 kbWNJWEsSN4lI7jAcwrx0ch5fZmESfFjRgCBaf4lXcFJachCd9gjaCpyRK7lcLDAvSHC/
+	 roYXQ9QSCYA0MSIdaQG4CxwGNVwe/Ds+JWROc7vy7K9A+/xSl4CE/lXx6CJOR58vaTNhF
+	 HCdgiTFwoAo/yi8zrIef/toP07tkmczLP0FYuPtm6jbK28gJKaO3cGCfX1yAxr9XX5GQp
+	 KnyZCXl/uWS0P+cUHaXMmfs4j1GJikz8qw0sAoJE9BI6cYf5jABBMqijBxSROtyVS9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL2lrBZ3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VM6whAZc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7956606A32D;
-	Fri, 11 Dec 2026 14:07:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA480606A33C;
+	Fri, 11 Dec 2026 14:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL2lrBZ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34771F00A14;
-	Fri, 11 Dec 2026 14:07:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VM6whAZc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64B71F00A13;
+	Fri, 11 Dec 2026 14:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998036;
-	bh=xnUiGtj53FN12hXhToTqXd/mxq3nf53gNpGP9/gRt2k=;
+	s=k20260515; t=1796998032;
+	bh=ProX/G1OxJZLROtuMeHAQywE6wFWgr4n9XKPOyblyhg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VL2lrBZ3kOVNSFH2ovhtDWlv9y42AbLnR4L2sDDEw9EeSo7eEfN7JMU00NE4OUoku
-	 FT1XaxmXSxzlzUJpPO6HkqOqO0EAsUji5KCVpxiyWlc6jz059HN/gBr41UKyPmeUj2
-	 YTOCqvvsXYUBur7DFGuhCnhHl15zv6aW2r4ZdAGmYGgOua4/gXG1VLVrJtdqK321Ir
-	 +aaF6RXZF4I/DU7JqByw0yF36q4bHnUp/0iOS62T+tjb6jinr3uBFvQNYOtp8hC0et
-	 4dPbpzncz8o15Z0mPXNDDw3ZxecosYOy++HzFkIfyo8RCndSuZO2LKodB09UqXTq19
-	 a1MkpOTcSL57A==
+	b=VM6whAZcqcgE8Z9vtiQ8hZoKaQM9C1ktdBLAPmT4Yd30S2WTWhpE+QFb6J17HhCoX
+	 xsvcO+k9L4fO8RIB287dYS9cfswDLaewYEFHIEGlY3tjSLKGErCmP4NppyWLMVgMqB
+	 j2mTBEox92/Cqa2g0+hBjaELElNXH34VkDXP1TulNZKJMhCJCd12fkOzgIzDTcqPRr
+	 I1tHepCosIV9Kbk8bdKzrv6TZrRrbW0o/Br9Gm4qxA1fIYojlHExaI8lcr0LCaEXa5
+	 020XChd+gbPSkm2xbOFmBgDOzYx0ebHTbycGk/gjOTMtotYXEhd6iFshMZ0OMzJtHX
+	 aULv97AsXOFag==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 11 Dec 2026 09:06:25 -0500
-Subject: [PATCH v2 19/23] NFS: add nfs_flush_notify()
+Date: Fri, 11 Dec 2026 09:06:21 -0500
+Subject: [PATCH v2 15/23] NFS: discard the data of an unlinked file instead
+ of silly-renaming it
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nfs-write-congestion-v2-19-decc926ca54e@kernel.org>
+Message-Id: <20261211-nfs-write-congestion-v2-15-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 In-Reply-To: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -65,266 +66,209 @@ Cc: Jan Kara <jack@suse.cz>, Sagi Grimberg <sagi@grimberg.me>,
  Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9973; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=Ao4h6RY63+vljw4Zzsg8PvCCn289HMfY3Rw43DQTcjQ=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN+yqcYRPJqgitKK9RsxUuXqH8eWsEVHBHza
- 3xoXKZLFlKJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfgAKCRAADmhBGVaC
- FYUmD/wNh+Zxe33MdE09kf+h8No8Fei1k6s5VR7Apl9on/prAlnbxPh2T0Uvuladu/2wpek2Sv2
- Bmso/7HrtT88DPak2tsSjYDgdVR6xsBD1JWnSCLxexuELS7wV2K/cfKeN/dX0uouFuz30IqWH4N
- R4KYovymbZ4GmgSrMc/w6UDJk8nubd/9sDUQ46yRQoXrV8MBxVJSst3sSVfBi27y/vLPnCroamZ
- ZzF040/XVV7WbCm7Tlu4ymRSJoMXvSwvX/K6bxfusnHqDBI+LvgnXftRno7zQOvoPGr4osQzaoR
- 9dBvocrhlcCNK5kyjGtiAa+QmRogO193lycWgGr9l9tEsx+FQBxdiAulqByR9MrwhehVqgbf66F
- iZn4en3OpUTFZjXzbDnUNCvEODKJHssqmpLrLz/z9Ami3Hz+tbSyhXpqYrGPUMfXVi9LgKH7urS
- Xhsq6QOnNAUCJtS3zJzN9YNwagT1w+kVYp0g8sPBP20JZZgUmPPuAysytHpQgjIp3BiQOIv75rs
- c85L2Clp6STDArAWwMlgx2L76dN1I4tZ2eZkLp4wsoXbfl2eYtS2Ycs8IAv1ZGWwoGtL1/ohW3J
- w2pSQPOKpALh0XkhQ9bVfGFB61xlyDpN6/Od7W0p6wM8CZleB7LDJ2apldhGiIaHP7GleuV3+Uj
- ElgcqBVhU9N/FJg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7781; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=p+5cGxlaIMMENscKejpirAJF/AC6bGKBd8/A2m263Eo=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrHAN9HXA/9E6TwvQLw/DUVjWJfHanvaUvVUHHh
+ o/SHN2mZOSJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaxwDfQAKCRAADmhBGVaC
+ FcL6D/wMfyhSxYbNIgfi4tPXR1CkUrxe0IKXRQPX3qv5T4/00AeDexwVSe3V2l/OODL+KVCPqh8
+ 8LFmOTG3mfR/ewK1KPtjP4jDiCa+FHWB9w121oHv6AgAfnvSW0/H4XfzABUYJZSQQZv1WFdxUPs
+ 67OS+jHtU4y7t2Mf2VcBLV5UCMkgTLTOqbJ9kj/mWmOAdXDTaUvk1vkF+SF4I31+Q9UD84TrdAl
+ XFgQ0P8IO18Cmkj4Eks8P6IeZaLC2iV/lf0pyRZLvvOQ4ie3xr2xnM1XSOm+uQKLhOLhsPS0Bp1
+ DlBF3BFnBvuehFTSJu1LFRneq4UTn2NHs5ucv6tPhuwcfml5FKSnJJUMvXsSJdfoymgkpL4Zw1q
+ TdPGPhXwGEe0lpj5RRtINj3bETJl9Fm/s6JBvCUW9r2i9qeQfG0Ks/hJRsaJx4nhxOZtGS0PQ5E
+ fznZv99RHFci1QjNs2ioUSrnpydRWcu2rq6wmhztY/JxkuJ/zrq9JkUUPOxt1ofHE/B9LhxtHBg
+ HWyuw0Rj/6ttUcOjHu/aib8A5x/3Rb4NolZTrHOKF33PgsFxCqKpl9wNubvs/6NWo1PokylDjdK
+ tNJqKhaozcWwbCLiQsOAeBLYkEBm/sZmILxyz3+ffdaY4PulkDwZL8WkBkxCYsUUTarUM5OzDFI
+ sAsoEiT9SdhTL3w==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-The next patch makes the return of a write delegation wait until the
-data written before the last close() under the delegation is on the
-server, without making anything sleep for it: not the state manager,
-which handles the recovery of every other file of the client, and not
-a worker, which an unreachable server could tie up.
+close() under a write delegation whose space_limit lets the client keep
+the data cached starts writeback but doesn't wait for it, so after the
+last close() the file's WRITE and COMMIT requests may still be queued or
+in flight. Each request pins an open context, which holds a reference to
+the dentry. unlink() sees the extra references, takes the file for open
+and silly-renames it. The .nfsXXXX file goes away once writeback
+finishes, but until then rmdir() of the directory fails with ENOTEMPTY,
+so "rm -rf" right after writing the files fails. A later patch in this
+series makes close() skip the wait under any write delegation, which
+extends this to knfsd; generic/154 and generic/155 then fail this way.
 
-Add nfs_flush_notify() for that. It starts writeback of the file from
-the nfs_flush_async() work item, as nfs_flush_async_start() does, and
-sets NFS_INO_WB_NOTIFY on the inode. Once nfs_requests_before_close()
-reaches 0, so all the data written before the last close() is on the
-server, written FILE_SYNC or committed, a new ->writeback_done() rpc op
-is called, once. That may happen before nfs_flush_notify() returns, if
-the data is on the server already, and it happens wherever the last such
-request goes, so ->writeback_done() mustn't sleep.
+If the name being removed is the file's last link and no file is open on
+it, nothing can read that data again. Discard it instead, as a local
+filesystem does. A file is taken as unopened if every reference to the
+dentry, other than the caller's own, comes from an open context with
+NFS_CONTEXT_FILE_OPEN clear. A reference from anyone else, such as an
+open() that has looked up the dentry but not attached its context yet,
+makes the counts differ, and the file is silly-renamed as before.
 
-The writeback has to keep moving with nobody waiting for it. When a
-WRITE or a COMMIT completes, nothing is under writeback any more and
-such requests are left, the completion starts another flush if data is
-dirty, as when it was dirtied again under writeback, which WB_SYNC_NONE
-writeback skips, and otherwise sends the COMMITs. So the writeback stays
-throttled, and the COMMITs go out without fsync() or the flusher to
-send them. The nfs_flush_async() work item checks too when it ends, but
-doesn't kick: if its pass left data dirty, a WRITE completion kicks,
-and if it failed, flushing again at once would just spin. A resend that
-fails redirties its requests, so the WRITE completion checks then as
-well.
+The cached i_nlink is reliable only while the client holds a write
+delegation, so nfs_unlink() now:
 
-The existing nfs_io_completion isn't enough to tell when this is done:
-it covers the WRITEs of one writepages pass, while the return has to
-wait for all the data written before the close(), whoever started its
-writeback, and for the COMMITs. Nor are the page cache tags: they don't
-show the COMMITs that are still owed, and a file that is still open for
-write may never be clean.
+- checks under d_lock that the file is a regular file with one link,
+  that the client holds a write delegation, and that only unopened
+  contexts hold the dentry (nfs_can_discard_unlinked());
+- holds the delegation with the new hold_delegation rpc op, and
+  silly-renames as before if that fails;
+- sends the REMOVE, which doesn't return the held delegation and so
+  doesn't write back;
+- ends the hold with return_held_delegation, which returns the
+  delegation, and then discards the cached writes if the REMOVE
+  succeeded and the server took the DELEGRETURN with NFS4_OK.
 
-Nothing calls nfs_flush_notify() yet, and no rpc_ops sets
-->writeback_done().
+Neither the discard nor the return waits for the I/O already in flight.
+It finishes on its own and releases the open contexts it pins. knfsd
+keeps an unlinked file reachable while an open stateid holds it; a
+server that doesn't can fail those requests, which affects only data
+nobody can read.
 
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/internal.h       |  1 +
- fs/nfs/nfstrace.h       |  3 +-
- fs/nfs/write.c          | 87 +++++++++++++++++++++++++++++++++++++++++++++++--
- include/linux/nfs_fs.h  |  1 +
- include/linux/nfs_xdr.h |  1 +
- 5 files changed, 90 insertions(+), 3 deletions(-)
+ fs/nfs/dir.c | 109 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 104 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
-index ab9c13ceeb08..50f167977990 100644
---- a/fs/nfs/internal.h
-+++ b/fs/nfs/internal.h
-@@ -648,6 +648,7 @@ void nfs_write_congestion_uncharge(struct nfs_pgio_header *hdr);
- int nfs_flush_nowait(struct address_space *mapping);
- void nfs_flush_async_init(struct nfs_inode *nfsi);
- void nfs_flush_async_start(struct inode *inode);
-+void nfs_flush_notify(struct inode *inode);
- void nfs_request_count(struct inode *inode, struct nfs_page *req);
- void nfs_requests_mark_closed(struct inode *inode);
- unsigned long nfs_requests_before_close(struct inode *inode);
-diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
-index 616c0e0b4ac5..faf83e8a075d 100644
---- a/fs/nfs/nfstrace.h
-+++ b/fs/nfs/nfstrace.h
-@@ -46,7 +46,8 @@
- 			{ BIT(NFS_INO_LAYOUTSTATS), "LAYOUTSTATS" }, \
- 			{ BIT(NFS_INO_ODIRECT), "ODIRECT" }, \
- 			{ BIT(NFS_INO_FLUSH_ASYNC), "FLUSH_ASYNC" }, \
--			{ BIT(NFS_INO_FLUSH_ASYNC_AGAIN), "FLUSH_ASYNC_AGAIN" })
-+			{ BIT(NFS_INO_FLUSH_ASYNC_AGAIN), "FLUSH_ASYNC_AGAIN" }, \
-+			{ BIT(NFS_INO_WB_NOTIFY), "WB_NOTIFY" })
- 
- #define nfs_show_wb_flags(v) \
- 	__print_flags(v, "|", \
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 0e3501e26a8e..7d87f28dfbf4 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -144,6 +144,8 @@ static void nfs_io_completion_put(struct nfs_io_completion *ioc)
- 		kref_put(&ioc->refcount, nfs_io_completion_release);
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 49437037f948..a13ca04b02d9 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -2578,6 +2578,88 @@ static int nfs_safe_remove(struct dentry *dentry)
+ 	return error;
  }
  
-+static void nfs_flush_notify_done(struct inode *inode);
-+
- /*
-  * The requests that an inode holds, which nrequests counts, are also
-  * counted in two parts: those made before the last close() under a write
-@@ -170,15 +172,20 @@ void nfs_request_count(struct inode *inode, struct nfs_page *req)
- static void nfs_request_uncount(struct inode *inode, struct nfs_page *req)
- {
- 	struct nfs_inode *nfsi = NFS_I(inode);
-+	bool drained = false;
- 
- 	atomic_long_dec(&nfsi->nrequests);
- 	spin_lock(&inode->i_mapping->i_private_lock);
--	if (req->wb_gen == nfsi->req_gen)
-+	if (req->wb_gen == nfsi->req_gen) {
- 		nfsi->nreq_since_close--;
--	else
-+	} else {
- 		WRITE_ONCE(nfsi->nreq_before_close,
- 			   nfsi->nreq_before_close - 1);
-+		drained = !nfsi->nreq_before_close;
-+	}
- 	spin_unlock(&inode->i_mapping->i_private_lock);
-+	if (drained)
-+		nfs_flush_notify_done(inode);
- }
- 
- static void
-@@ -1073,6 +1080,8 @@ static bool nfs_flush_async_park(struct nfs_flush_async *fa,
- 	return false;
- }
- 
-+static void nfs_flush_notify_check(struct inode *inode, bool kick);
-+
- static void nfs_flush_async_work(struct work_struct *work)
- {
- 	struct nfs_flush_async *fa =
-@@ -1123,6 +1132,11 @@ static void nfs_flush_async_work(struct work_struct *work)
- 		    test_and_set_bit(NFS_INO_FLUSH_ASYNC, flags))
- 			break;
- 	}
-+	/*
-+	 * Don't kick: if this pass left data dirty, a WRITE completion
-+	 * kicks, and if it failed, flushing again at once would just spin.
-+	 */
-+	nfs_flush_notify_check(inode, false);
- 	/*
- 	 * @fa may be gone after the iput(). If NFS_INO_FLUSH_ASYNC has been
- 	 * taken again, the new owner holds its own reference, and its run
-@@ -1260,6 +1274,72 @@ unsigned long nfs_requests_before_close(struct inode *inode)
- }
- EXPORT_SYMBOL_GPL(nfs_requests_before_close);
- 
-+/* Tell whoever set NFS_INO_WB_NOTIFY, once */
-+static void nfs_flush_notify_done(struct inode *inode)
++/**
++ * nfs_can_discard_unlinked - check whether a busy file's data can be dropped
++ * @dentry: dentry of the file that is about to lose its last link
++ * @base: references that the caller itself holds on @dentry
++ *
++ * close() under a write delegation may return before writeback is done, so
++ * after the last close() the file's WRITE and COMMIT requests may still be
++ * queued or in flight. Each request pins an open context, which holds a
++ * reference to the dentry, so the dentry looks busy to unlink(), which would
++ * then silly-rename it.
++ *
++ * If removing this name drops the file's last link and no file is open on
++ * it, nothing can read that data again, so it can be discarded instead, as
++ * a local filesystem does. A write delegation makes the cached i_nlink
++ * reliable, since another client can't add or remove a link without
++ * recalling it, and the caller keeps the delegation until the REMOVE is done
++ * (see nfs_hold_for_discard()).
++ *
++ * Return: true if every reference to @dentry beyond @base comes from an open
++ * context that no file holds. A reference from anyone else, such as an open()
++ * that has looked up the dentry but not attached its context yet, makes the
++ * counts differ, and the caller falls back to a silly-rename.
++ *
++ * The caller must hold @dentry->d_lock.
++ */
++static bool nfs_can_discard_unlinked(struct dentry *dentry, unsigned int base)
 +{
-+	unsigned long *flags = &NFS_I(inode)->flags;
++	struct inode *inode = d_inode(dentry);
++	struct nfs_inode *nfsi = NFS_I(inode);
++	struct nfs_open_context *ctx;
++	unsigned int nctx = 0;
++	bool ret = false;
 +
-+	/*
-+	 * Pairs with smp_mb__after_atomic() in nfs_flush_notify(): either
-+	 * it sees the count at 0, or we see the bit set.
-+	 */
-+	smp_mb();
-+	if (test_bit(NFS_INO_WB_NOTIFY, flags) &&
-+	    test_and_clear_bit(NFS_INO_WB_NOTIFY, flags) &&
-+	    NFS_PROTO(inode)->writeback_done)
-+		NFS_PROTO(inode)->writeback_done(inode);
++	lockdep_assert_held(&dentry->d_lock);
++
++	if (!S_ISREG(inode->i_mode) || inode->i_nlink != 1 ||
++	    (READ_ONCE(nfsi->cache_validity) & NFS_INO_INVALID_NLINK))
++		return false;
++	if (!NFS_PROTO(inode)->have_delegation(inode, FMODE_WRITE, 0))
++		return false;
++
++	rcu_read_lock();
++	list_for_each_entry_rcu(ctx, &nfsi->open_files, list) {
++		if (ctx->dentry != dentry ||
++		    test_bit(NFS_CONTEXT_FILE_OPEN, &ctx->flags))
++			goto out;
++		nctx++;
++	}
++	ret = d_count(dentry) == base + nctx;
++out:
++	rcu_read_unlock();
++	return ret;
 +}
 +
 +/*
-+ * If someone asked to hear when the data written before the last close()
-+ * is on the server (NFS_INO_WB_NOTIFY), and it is, tell them. Otherwise,
-+ * with @kick set, and nothing under writeback, move it along: start
-+ * another flush if data is dirty, as when it was dirtied again under
-+ * writeback, which WB_SYNC_NONE writeback skips, or else send the COMMITs
-+ * that are left. Called when WRITEs and COMMITs complete, and when an
-+ * nfs_flush_async() work item is done.
-+ */
-+static void nfs_flush_notify_check(struct inode *inode, bool kick)
-+{
-+	struct address_space *mapping = inode->i_mapping;
-+
-+	/* Pairs with smp_mb__after_atomic() in nfs_flush_notify() */
-+	smp_mb();
-+	if (!test_bit(NFS_INO_WB_NOTIFY, &NFS_I(inode)->flags))
-+		return;
-+	if (!nfs_requests_before_close(inode)) {
-+		nfs_flush_notify_done(inode);
-+		return;
-+	}
-+	if (!kick || mapping_tagged(mapping, PAGECACHE_TAG_WRITEBACK))
-+		return;
-+	if (mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
-+		nfs_flush_async(inode, NULL);
-+	else
-+		nfs_commit_inode(inode, 0);
-+}
-+
-+/**
-+ * nfs_flush_notify - write back a file, and report when it is done
-+ * @inode: inode to write back
++ * Hold the write delegation of a file that nfs_can_discard_unlinked()
++ * approved until its REMOVE is done. Returning it first would let
++ * another client link the file before the last name goes, and the file
++ * would live on without the discarded data. Holding it also keeps the
++ * REMOVE from returning it with a flush.
 + *
-+ * Start writeback of @inode as nfs_flush_async_start() does, and once all
-+ * data written before the last close() under a write delegation is on the
-+ * server, written FILE_SYNC or committed, call ->writeback_done(). That
-+ * may be before this returns. Nothing waits: the WRITE and COMMIT
-+ * completions check. Data written since that close() isn't waited for.
-+ * The caller must hold a reference to @inode.
++ * Return false if the delegation can't be held, and the caller must
++ * silly-rename instead.
 + */
-+void nfs_flush_notify(struct inode *inode)
++static bool nfs_hold_for_discard(struct inode *inode)
 +{
-+	set_bit(NFS_INO_WB_NOTIFY, &NFS_I(inode)->flags);
-+	/* Pairs with smp_mb() in nfs_flush_notify_check() and _done() */
-+	smp_mb__after_atomic();
-+	nfs_flush_async(inode, NULL);
-+	nfs_flush_notify_check(inode, true);
++	return NFS_PROTO(inode)->hold_delegation &&
++	       NFS_PROTO(inode)->hold_delegation(inode);
 +}
-+EXPORT_SYMBOL_GPL(nfs_flush_notify);
 +
- /**
-  * nfs_flush_async_start - write back a file from a work item
-  * @inode: inode to write back
-@@ -1520,6 +1600,8 @@ static void nfs_write_completion(struct nfs_pgio_header *hdr)
- 		nfs_release_request(req);
- 	}
- out:
-+	/* Even after a resend failed, which redirties the requests */
-+	nfs_flush_notify_check(hdr->inode, true);
- 	nfs_io_completion_put(hdr->io_completion);
- 	hdr->release(hdr);
- }
-@@ -2429,6 +2511,7 @@ static void nfs_commit_release_pages(struct nfs_commit_data *data)
- 		cond_resched();
- 	}
- 
-+	nfs_flush_notify_check(data->inode, true);
- 	nfs_init_cinfo(&cinfo, data->inode, data->dreq);
- 	nfs_commit_end(cinfo.mds);
- }
-diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
-index 834d6d64d367..060a32fdcf8a 100644
---- a/include/linux/nfs_fs.h
-+++ b/include/linux/nfs_fs.h
-@@ -367,6 +367,7 @@ struct nfs4_copy_state {
- #define NFS_INO_REQ_DIR_DELEG	(13)		/* Request a directory delegation */
- #define NFS_INO_FLUSH_ASYNC	(14)		/* async flush queued or running */
- #define NFS_INO_FLUSH_ASYNC_AGAIN (15)		/* async flush requested again */
-+#define NFS_INO_WB_NOTIFY	(16)		/* report when writeback ends */
- 
- static inline struct nfs_inode *NFS_I(const struct inode *inode)
++/*
++ * Return a delegation that nfs_hold_for_discard() held. If the last link is
++ * gone and the server confirms that it hadn't revoked the delegation, then
++ * drop the file's cached writes, without waiting for WRITE or COMMIT
++ * requests already in flight: they finish on their own, and the open
++ * contexts they pin go with them.
++ */
++static void nfs_return_held(struct inode *inode, bool removed)
++{
++	NFS_PROTO(inode)->return_held_delegation(inode, removed);
++}
++
+ /*  We do silly rename. In case sillyrename() returns -EBUSY, the inode
+  *  belongs to an active ".nfs..." file and we return -EBUSY.
+  *
+@@ -2585,6 +2667,8 @@ static int nfs_safe_remove(struct dentry *dentry)
+  */
+ int nfs_unlink(struct inode *dir, struct dentry *dentry)
  {
-diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
-index 3112935c3111..6288580aacbd 100644
---- a/include/linux/nfs_xdr.h
-+++ b/include/linux/nfs_xdr.h
-@@ -1863,6 +1863,7 @@ struct nfs_rpc_ops {
- 	void (*return_delegation)(struct inode *);
- 	bool (*hold_delegation)(struct inode *inode);
- 	void (*return_held_delegation)(struct inode *inode, bool discard);
-+	void (*writeback_done)(struct inode *inode);
- 	struct nfs_client *(*alloc_client) (const struct nfs_client_initdata *);
- 	struct nfs_client *(*init_client) (struct nfs_client *,
- 				const struct nfs_client_initdata *);
++	struct inode *inode = d_inode(dentry);
++	bool discard = false;
+ 	int error;
+ 
+ 	dfprintk(VFS, "NFS: unlink(%s/%llu, %pd)\n", dir->i_sb->s_id,
+@@ -2594,11 +2678,14 @@ int nfs_unlink(struct inode *dir, struct dentry *dentry)
+ 	spin_lock(&dentry->d_lock);
+ 	if (d_count(dentry) > 1 && !test_bit(NFS_INO_PRESERVE_UNLINKED,
+ 					     &NFS_I(d_inode(dentry))->flags)) {
+-		spin_unlock(&dentry->d_lock);
+-		/* Start asynchronous writeout of the inode */
+-		write_inode_now(d_inode(dentry), 0);
+-		error = nfs_sillyrename(dir, dentry);
+-		goto out;
++		discard = nfs_can_discard_unlinked(dentry, 1);
++		if (!discard) {
++			spin_unlock(&dentry->d_lock);
++			/* Start asynchronous writeout of the inode */
++			write_inode_now(d_inode(dentry), 0);
++			error = nfs_sillyrename(dir, dentry);
++			goto out;
++		}
+ 	}
+ 	/* We must prevent any concurrent open until the unlink
+ 	 * completes.  ->d_revalidate will wait for ->d_fsdata
+@@ -2614,7 +2701,19 @@ int nfs_unlink(struct inode *dir, struct dentry *dentry)
+ 	block_revalidate(dentry);
+ 
+ 	spin_unlock(&dentry->d_lock);
++	if (discard && !nfs_hold_for_discard(inode)) {
++		unblock_revalidate(dentry);
++		write_inode_now(inode, 0);
++		error = nfs_sillyrename(dir, dentry);
++		goto out;
++	}
++	/*
++	 * Once the open contexts let go of @dentry, an ENOENT reply makes
++	 * nfs_safe_remove() detach @inode from it, so use @inode after.
++	 */
+ 	error = nfs_safe_remove(dentry);
++	if (discard)
++		nfs_return_held(inode, error == 0);
+ 	nfs_dentry_remove_handle_error(dir, dentry, error);
+ 	unblock_revalidate(dentry);
+ out:
 
 -- 
 2.56.1
