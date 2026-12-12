@@ -1,84 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118399;
-	b=KTuD6O7krcSJE8INhnF6DkMFAs6o2W1eE9Mp20qgsLvL7SbP1376LAEKJDEXihNo0zBM
-	 HHJCR981PeP+eEumQ5VUXTAAi0QpFv6epwO4+4cojt+sgzqtJH+ZWixfMCSxY7Sq3bMj3
-	 xEJL7MfIxRd6xKFSEgaOufAi7ZP16NSpOWJqLJgxSUUw7ltNPQb+Bv+2ynoR8dHeRuX9b
-	 lP/Ovj9e6tyoY6f4fkjvwc1My7XiYDpSTlueHbCa8q/UKdl57x2Mp0EA0sHTcTSb2RUxF
-	 89EcF+0Ar+Gbop8aUvVUwUz1Wb9Ykl1Wp8kKxd7iGth6qeD2D8AJJkJ62F0Qv4moc5Q==
+	t=1797119654;
+	b=mlM9RA3/03XU3ttMEBC/V7OD7ODWlpQqS4SocACXe/Et2yQXFTej7WHpDmpE9QgK0mm9
+	 Yi971RoJRsz2cq/dwliNvOTr55NTmBo6alZVU5YDUYS3FWLyT4jO2/dCmzrvkOFhwe9Q3
+	 o2SR6312lN3NvRcpXJgN665y2MhiyvvOJskEFetAUJ2sBQe/j10Ij6yHICbp6mxWPYUnb
+	 hvJVCRrMd9p4Yic2vqR/OWRCsATqny/8SlwHAlBd0H6DIiiO9HdDgBoq8Wr8Bs9oENYCh
+	 +qwWqdf3nKzavF7GHKsMK/mM3jEOtsqoq17GDoxhl/Rw0djySHA7Z/GisfnBCch7zPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	b=taaMTe5iWy2gUunXphziOJZegYUbPxnmC0YcbvefaMHRZHuEIbAkBclOEllGaMKmCiYV
-	 9CztAyLGhkjgsoT1iGFxh0CxEv/zy8UxuD3NUbLdlUmMRdR9giC63IDglPuRPESybv3r1
-	 A04/jDx9lSvqmfbj7WD8ShhFCHGzr8WOgobooPzcm6zf7538athC086aDFUS3WSnlX9F6
-	 UP9lwlCtxcfSFZ7H7dKSfg63KJrDXdg4DG6CR685ju7oUA68j99p/fwLuhlQmMTPOglQt
-	 /pPoo5gDEEiDwhK4D3QesAstZyolcnmheUMO388P6YoPeYwn0Y/JxwO/08wsyq3g38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Va15A5E8QOppZC2qMdRCenPc2RGt6b6d6nkddG2b2k0=;
+	b=Ajx6cprbSE0q2QFElCr6FEvvLFdOE4TJEUCIxhjGHxty/kYx11loSeG5s12ehwsibXo0
+	 sT6qgUNzEry97jB+td37MjbDDxe30AHeK/shcVXbfsLr6y/Z5EjWl0c+KNHT41i/WXzah
+	 j6H5E8v+nBDmdArQwsAtliFMW2CPvrH5TN8V7glk9syftA7xenKALqI/7CR3PvPNtOU74
+	 PC3l17l9aUZrOAvnH6hCmJnPeott31Z28WrT4UdcIeFthTTlSCWJMgSK6MCe0WD6WI3Ml
+	 hcHDlXW/mMEsbFMQJOhB2i6FhvW2V91VXebL+bjDnu2DvBWqj7ChAABwvnheb3YEivA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxuVAWLG;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6A79606A31A;
-	Sat, 12 Dec 2026 23:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D432B606A325
+	for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 23:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D432B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A36E71F00936;
-	Sat, 12 Dec 2026 23:33:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118399;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HGcboMgsQO8n2pl6fVejK9EvgKFg0AjikVVccXXk1EMKyfU4weAYDzaURisKnYXm/
-	 ghGff09K6ZtzNhAi8/l8FPQszXZYpAvlXJPnabaXPm9iLUyqYjSV9wfsNJxYTu1G6c
-	 P0aDgm8HpOPu0e/CWItwCMA7nyic7wYUrfWM7XqxSzboB/+I5RX/7bqfkjBmw0LJpR
-	 +JKV0dVJ76pVet6sLfkWMxKu69jICJ0SO/jRsGPpzpdbkIfWEiu6UfB+opbOyA1SNf
-	 QML41J7MgJnOfyPdcmCloLMTmcrydeceQSzeWU5auxCUx2XHi3NwCROHLGGaWLRhe+
-	 CnFBEsnzqMGig==
-Date: Sun, 13 Dec 2026 01:30:35 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ax3ZG8D_fQjmP_ui@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxuVAWLG
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c3441515fso4732785a.0
+        for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 15:54:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797119653; x=1797724453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Va15A5E8QOppZC2qMdRCenPc2RGt6b6d6nkddG2b2k0=;
+        b=pxuVAWLGj+2mOf/QJTZ0Ae2ymyPvzjIY+TkC9nPjwssOHmTu4BMOBxf4JsU9nVtOQI
+         A21oOfFjq71D8u+4UySh5ddyIyUPiD7n5fGqDmxQGhFGNdGhlVRBdjCAizyL7SSAMEmd
+         VjwKOAdhZxuzJGu/+KZXYpOuq4/K4h9aeWWgau8ixXGIIS+oytVUc85KIUDrWshU35LJ
+         a1huPZijiqzIqVVmstOYr7oRxIBympjw0kRaXdDzBphVDr9ERKLXpT6jbcTREK8Uf+pI
+         /T8QoJL2+u+UBUV4asJoEJu0Mm6GrGvp6JeH8j6r3CVTMgOzsJr2psbh/l/5cwjrQCsz
+         PQfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797119653; x=1797724453;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Va15A5E8QOppZC2qMdRCenPc2RGt6b6d6nkddG2b2k0=;
+        b=RI51VKuCWra+9T9Yu9PrpzcdZPcaaB0UUC1R0y7JcvUUczlkvHYWGr358WzhpYP+dO
+         Gh7kSLkU/shtuI1zUM8ffGe3GEYxaj1o6EIkZdjsKypFZtXi0n6lvOQvBZzZpJV/WsJO
+         eWd9rkyyFa0FoxU1I5d8pSxuvEHyRI9xNwZIfaEVlPswJQ2Mhgu80KqLlP+LB93uAd39
+         YgvFmG/SscuLf0qHEqa03zDmkVLRa/3fpuK0FcSgz6L3XjPMog8u1cUxlZsVL673z0gV
+         z9G3DXu3pYH2azhAjzMGitlwAb2XLEZDvp3Dwo2OLWUgglelXhWVBo81+MFWzmIYCmDq
+         jEiw==
+X-Gm-Message-State: APuU4Z+4W6VgcV9YOm6ERPPCbFUBV3i141h6FF7VN0nrrZWjAbkn2i7J
+	oYmWFfBzlV5OcFe217/9fyaOL2+yEbKeLUBQyJsly18VeGBKpL1zp9ajxuhtDoE4/Fw=
+X-Gm-Gg: AZFdTZdYl3vDe8blMW918U4LQR71uoJYHc9TNE7nvySNIH7Vg0FwtRAfMDmZdqaYMoD
+	N0ds2GDwAJjdOVtAt2VaseduLLN05NyaHX12oFcwMC8MLcd7HqO8Kzs3LLNcCWpz+uAWVY5yWYY
+	T7EUDh5XAr5tBDPEHTnYBWNm7ZOnBAqxW8pun9yr6RJ1277yRHHmg8lfIYWFCqZkU+ACfuZhW/a
+	tl/fzZEaEt4byGy/8AWnhpouNPDkMzQZeQKXDXJ5OC1zRS1nlOYDAcHqIUgZo1XElf9JeK4LS2L
+	foR2PU5xDV4/te6kZCWkGs669T5X/sw79bU21T1gvi/T9y3IU91xI4Opu2hZjJSDF7nix744SdJ
+	0fpPBEUlLeyqFrm6gB7tRVHDR++XzgLYLkIn7RAkyn+pHAAQNTQl8afl2kJc3LvZEa8+aamrFD6
+	q7UBxOh4qsxIVmyAvknLoIZwU26Na283TysPOpskkHQ6Bpv+6p8NrN0DEn2WxcMtcVLMnTp49jM
+	x61jFPbN76GCKpWvcYNvbviJmS3U0Tr3X9Dz+m+zUXye/lGo20vlCv9oI0vNbDUL5kYhhHtn5dh
+	TsszvYrQ/4b9gJARhnTzMTOgtjl64HcBAQhZbWGvN5Owvij6KdZmyquAQvR1YoLTGUIulJqkv2r
+	tqsNdHlb9ICCdieliroPJlXNIpO7+toErWYs6
+X-Received: by 2002:a05:620a:2941:b0:949:7015:7968 with SMTP id af79cd13be357-94af877f639mr555129285a.18.1797119652813;
+        Sat, 12 Dec 2026 15:54:12 -0800 (PST)
+Received: from princess.lan (pool-71-174-70-84.bstnma.fios.verizon.net. [71.174.70.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2e4c0828sm16934585a.30.2026.12.12.15.54.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 15:54:12 -0800 (PST)
+From: Achilles Gaikwad <achillesgaikwad@gmail.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org
+Subject: [PATCH] NFSD: Don't pass pr_ops status codes to nfserrno()
+Date: Sat, 12 Dec 2026 18:53:54 -0500
+Message-ID: <20261212235354.30385-1-achillesgaikwad@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -88,30 +98,57 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> When an LKM unregisters a key type, the garbage collector makes multiple
-> passes over the serial tree for collecting live keys of that type, changes
-> their type to key_type_dead and destroy the payloads.
-> 
-> Let  keys and keyring restrictions pin the module that provides their key
-> type until the garbage collector releases them. This removes the need for
-> key_type_dead and its multi-pass teardown. The user-visible change is that
-> rmmod fails while keys or restrictions still pin to the module.
-> 
-> Subsystems caching their keys need to release them before module unload.
-> For keys that can outlive their users, move the key type into a disjoint
-> LKM so that the keys do not pin the client module. Reviews of the
-> individual subsystem changes would be particularly helpful.
+ops->pr_register() and ops->pr_reserve() return zero on success, a
+negative errno on local errors (such as -ENOTTY from dm_call_pr()),
+or a positive enum pr_status code (such as PR_STS_IOERR).
 
-I went through Sashiko issues and they are mostly. I'll update this
-probably couple of weeks from now.
+Commit 8c6aabd1c72b ("nfsd/blocklayout: use ->get_unique_id instead of
+sending SCSI commands") refactored nfsd4_block_get_device_info_scsi()
+to jump to out_free_dev and return ret directly instead of -EINVAL.
+nfsd4_scsi_proc_getdeviceinfo() passes that return value straight to
+nfserrno(), which triggers a warning on positive PR_STS_* values or
+unmapped errnos such as -ENOTTY:
 
-No need for separate review better to fix those issues first. It's
-important this is now rebased and they are visible (and totally
-fixable).
+  nfsd: non-standard errno: 2
+  WARNING: fs/nfsd/vfs.c:118 at nfserrno+0x3a/0x50 [nfsd]
 
-Br, Jarkko
+Reproduced on a pNFS SCSI export backed by an LIO iSCSI target when
+/etc/target/pr was missing, causing ops->pr_register() to return
+PR_STS_IOERR (2). nfserrno() then falls back to nfserr_io
+(NFS4ERR_IO), which RFC 8881 Section 15.2 does not permit for
+GETDEVICEINFO.
+
+Restore returning -EINVAL on pr_register() and pr_reserve() failure
+in nfsd4_block_get_device_info_scsi().
+
+Fixes: 8c6aabd1c72b ("nfsd/blocklayout: use ->get_unique_id instead of sending SCSI commands")
+Signed-off-by: Achilles Gaikwad <achillesgaikwad@gmail.com>
+---
+ fs/nfsd/blocklayout.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/nfsd/blocklayout.c b/fs/nfsd/blocklayout.c
+index a1490881a4dc..f52b758838c3 100644
+--- a/fs/nfsd/blocklayout.c
++++ b/fs/nfsd/blocklayout.c
+@@ -433,6 +433,7 @@ nfsd4_block_get_device_info_scsi(struct super_block *sb,
+ 	if (ret) {
+ 		pr_err("pNFS: failed to register key for device %s.\n",
+ 			sb->s_id);
++		ret = -EINVAL;
+ 		goto out_free_dev;
+ 	}
+ 
+@@ -441,6 +442,7 @@ nfsd4_block_get_device_info_scsi(struct super_block *sb,
+ 	if (ret) {
+ 		pr_err("pNFS: failed to reserve device %s.\n",
+ 			sb->s_id);
++		ret = -EINVAL;
+ 		goto out_free_dev;
+ 	}
+ 
+-- 
+2.56.1
+
