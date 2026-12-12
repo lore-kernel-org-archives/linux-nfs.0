@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116935;
-	b=eoz3XcgPUB9CzJZ9vUCn7hF50YwL1hfaMcafivWwHs8uFWZivsMoOKqK4Yu79pk4DacA
-	 K+mrGKgQb5LPI6vCwD7ft1BhIL+2JrAFJH/Pmigh6eKL7eST+eA5j4zF5ipx2cO9jDYnG
-	 xRqENl1ohTb9G6DaiZmAZcke1AwnjfL7R3+NkEXzfyXIRT85iYYu5QJl08pgdry2+Stey
-	 rDH4oT7rjgUxgxY6jCNq7tCexjaxBJ6RaF3usSTBmyiMat+ZFZQ9+y27BI5pi2geyq1IU
-	 55gz1hh9vGi27/KrA7wGcRB7cMMrQYtsfQh36iz3j0tnl2ZHhKv3+6x9jhItxq8OXWw==
+	t=1797118399;
+	b=KTuD6O7krcSJE8INhnF6DkMFAs6o2W1eE9Mp20qgsLvL7SbP1376LAEKJDEXihNo0zBM
+	 HHJCR981PeP+eEumQ5VUXTAAi0QpFv6epwO4+4cojt+sgzqtJH+ZWixfMCSxY7Sq3bMj3
+	 xEJL7MfIxRd6xKFSEgaOufAi7ZP16NSpOWJqLJgxSUUw7ltNPQb+Bv+2ynoR8dHeRuX9b
+	 lP/Ovj9e6tyoY6f4fkjvwc1My7XiYDpSTlueHbCa8q/UKdl57x2Mp0EA0sHTcTSb2RUxF
+	 89EcF+0Ar+Gbop8aUvVUwUz1Wb9Ykl1Wp8kKxd7iGth6qeD2D8AJJkJ62F0Qv4moc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118399;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
-	b=e39g/GzZ5uAl/1mz6rsDxvrapAg89iAJDZz3xD6aDlBdTwMdtsmeNVh5aXrXUwhzsqC2
-	 v+btLCB3tDD44oHnI1iR9noIBQqGp64vKoNj2U8Ui/hoV0oR8zyKKOGS/EYU6IrZFd69P
-	 jQgLIAZOXgnNMHHgZJ8A6FPFkgdOykK01UeVLCMwhS9qDmxGaudZM8xYm6Y75R+bNRkJC
-	 D09MXkT2isQYlyEX6BjaXJA7A1kxAKRQycU9VrsSMNhM4oz5miOtwSh2Wqo/NGyoUvswr
-	 ALtVRoFkSsOL9OT5SdC3u2p4ZKCrGr3UlHRjEMY8ECOc8gLU/+8SZpcOOaI1O7/qokQ==
+	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
+	b=taaMTe5iWy2gUunXphziOJZegYUbPxnmC0YcbvefaMHRZHuEIbAkBclOEllGaMKmCiYV
+	 9CztAyLGhkjgsoT1iGFxh0CxEv/zy8UxuD3NUbLdlUmMRdR9giC63IDglPuRPESybv3r1
+	 A04/jDx9lSvqmfbj7WD8ShhFCHGzr8WOgobooPzcm6zf7538athC086aDFUS3WSnlX9F6
+	 UP9lwlCtxcfSFZ7H7dKSfg63KJrDXdg4DG6CR685ju7oUA68j99p/fwLuhlQmMTPOglQt
+	 /pPoo5gDEEiDwhK4D3QesAstZyolcnmheUMO388P6YoPeYwn0Y/JxwO/08wsyq3g38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C77D9606A31A;
-	Sat, 12 Dec 2026 23:08:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6A79606A31A;
+	Sat, 12 Dec 2026 23:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 994C61F00936;
-	Sat, 12 Dec 2026 23:08:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A36E71F00936;
+	Sat, 12 Dec 2026 23:33:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116935;
-	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
+	s=k20260515; t=1797118399;
+	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JMCER+NKnm/Vv7GS4cgwDj2RjPsxUEMS2aTkBt5GMGrXuBY0KTMbhW6i29jlIi9Xo
-	 eCPjak/yszl4/pwXMLxdUvwuwdRkWblFeXQEzlkL378lsXU0LUP2A1gFFNLnZC9VX7
-	 GxDVbLXBcGNvYCcizHcLodQuclxvFqcR23ErV/X0mSHz/9rIxPTnFVA/DbJg+vdmDD
-	 hi9Yk/2FdUj4xldzekFqSIb7kRxRpbuP2553uT3PsrEodsofKo/AXTpsJ8qxfIhWYw
-	 3hdHoPaMNaoX7roQv1qvxzSnT4NgDptYoub2oBbkGZfzx+iOIaLJFGHMBMTg+APpUK
-	 w1kX+7L41iUjg==
-Date: Sun, 13 Dec 2026 01:06:10 +0200
+	b=HGcboMgsQO8n2pl6fVejK9EvgKFg0AjikVVccXXk1EMKyfU4weAYDzaURisKnYXm/
+	 ghGff09K6ZtzNhAi8/l8FPQszXZYpAvlXJPnabaXPm9iLUyqYjSV9wfsNJxYTu1G6c
+	 P0aDgm8HpOPu0e/CWItwCMA7nyic7wYUrfWM7XqxSzboB/+I5RX/7bqfkjBmw0LJpR
+	 +JKV0dVJ76pVet6sLfkWMxKu69jICJ0SO/jRsGPpzpdbkIfWEiu6UfB+opbOyA1SNf
+	 QML41J7MgJnOfyPdcmCloLMTmcrydeceQSzeWU5auxCUx2XHi3NwCROHLGGaWLRhe+
+	 CnFBEsnzqMGig==
+Date: Sun, 13 Dec 2026 01:30:35 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
@@ -75,12 +75,10 @@ Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
 	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: Re: [PATCH v8 02/14] KEYS: key_garbage_collector(): process in chunks
-Message-ID: <ax3TYjli7KkRP-TC@kernel.org>
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ax3ZG8D_fQjmP_ui@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
- <20261212225653.4053928-3-jarkko@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -92,46 +90,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212225653.4053928-3-jarkko@kernel.org>
+In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 
-On Sun, Dec 13, 2026 at 12:56:40AM +0200, Jarkko Sakkinen wrote:
-> key_garbage_collector() scans the entire serial tree and destroys all
-> unused keys in one work item. As the tree grows, a single invocation
-> can occupy a worker for seconds and trigger workqueue lockup warnings.
+On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> When an LKM unregisters a key type, the garbage collector makes multiple
+> passes over the serial tree for collecting live keys of that type, changes
+> their type to key_type_dead and destroy the payloads.
 > 
-> Limit each scan and destruction batch to 64 keys. Save the cursor and
-> the collection state in key_gc_work and requeue the work to continue.
-> Resume destruction without waiting for another RCU grace period, and
-> remember requests for a new pass that arrive during collection.
+> Let  keys and keyring restrictions pin the module that provides their key
+> type until the garbage collector releases them. This removes the need for
+> key_type_dead and its multi-pass teardown. The user-visible change is that
+> rmmod fails while keys or restrictions still pin to the module.
 > 
-> A previous sweep of chunk sizes from 1 to 1024, with three runs per
-> size, found that processing one key at a time reduced variance by 97%
-> relative to 64 keys but increased total task time by 133%.
-> 
-> With identical kernel configurations and default key quotas, keygcbench
-> on x86-64 KVM with two vCPUs measured the following GC work item times
-> in ms (variance in ms^2):
-> 
->                   min       avg       max        variance
-> Before
->   unused      111.998   372.831   811.786       97481.035
->   expired       0.001  1374.340  2450.068     1045055.435
->   combined      0.001   873.585  2450.068      822023.313
-> After
->   unused        0.007     0.023     6.187           0.019
->   expired       0.002     0.289   700.700          83.489
->   combined      0.002     0.101   700.700          24.504
-> 
-> Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
+> Subsystems caching their keys need to release them before module unload.
+> For keys that can outlive their users, move the key type into a disjoint
+> LKM so that the keys do not pin the client module. Reviews of the
+> individual subsystem changes would be particularly helpful.
 
-Will drop (mishap).
+I went through Sashiko issues and they are mostly. I'll update this
+probably couple of weeks from now.
 
-> Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/tree/br2-external/package/keygcbench
-> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-> Tested-by: Guicai Ma <maguicai@kylinos.cn>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-Other than that it makes sense to do also this change in order to have a
-more stable teardown when draining cached keys.
+No need for separate review better to fix those issues first. It's
+important this is now rebased and they are visible (and totally
+fixable).
 
 Br, Jarkko
