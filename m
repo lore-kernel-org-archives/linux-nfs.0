@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030224;
-	b=vRXqHLZwZrrkxvxJplXEFoMYA+DaaQXq0mx99aD0zCL0/pE5ta/m5AtClYATeOtn76OL
-	 y+LiuidtC/9oVVyQLT/ZtZGBIOT18A5uoYCcbfK3yw8wEuOuPq+kwBed/32oZLjhxl1xU
-	 FH/tAO7NUBTdmIF7nqaYd5KqNjEgnQ964bobwvjKvYBxWzwQy7bw2apzO34cUdZwpZwL7
-	 Bf4eZwu3SsmT2HvnRTYrokwtrCb9Dxtq/MzjJDTvN7ACS0FSehLKQt9R+TBu4smWppDP2
-	 nKKHzXBivIp2fgcUSv570mHpQFnGFi4qRnQqXolv1XuRyN8zy8VzrtXgKu0F9b/rfbw==
+	t=1797035098;
+	b=zlWT0Ql/LAtoZCvXMxJcgpt8mbul6HIyJWQLp+up8xeChcjDWc3ePOf7wZGLBo4xhKZW
+	 5SE15IWhCpE5+5zOiFzyONFfHVbUFEgfFgolefxEwRxdscdXwLq6P1eOZ5Irj0k0dKo4D
+	 7GpJx8udZy2QVUc/W+mnSjH9hgC3L1kd48117hQBQXh9xKxOJsHuy99GuQgEjG7x9fEYQ
+	 LE6kveDgppYwJAZnPTN6Kw4pYkwc+Gwo8qmlX1wXiEpR9y0G0IhAEvkZZEvykOuAX2uj2
+	 QDQ1gZuqV7udDwnA/S1KckD3OJorB1C11RUWOwwQSrs6w4xkOJzE6OVOiktuH8/eoYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035098;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=i7PeauPNbVVcOitW/VsXahAKdeePTOFQSyhIYSey4jY=;
-	b=meL85uxdbCRdUN5RMlHIWg61HR9pCHK+a8EPLZXsIGRTgEc/Q7MbW8utDCRteR0qt9cD
-	 6cQKe6d+pn5XowtkhrdnFahydsLB28ytgDHmPWnqRxQVj7MB/UNhVZdq3uYk8lX3Fv3xR
-	 /Vxi1NInpMsNLGHEkJmvUTW8WLrD76PMO7o/l0c3N4N/pr94aG9ipOyVcz9chYEYHpPrn
-	 WFctZ5C3WSuKhhmIG6e9L8NryR04doKMnT/Ustirwtz3S/X6HsvpbQeIHEiFvo2RyQfK7
-	 YjyizQ2AVcj2bLhZiYH6Tvis08TCXkHBBQHZM0wer7n9Tpdj96hn7P+1d0/9/OfJSLQ==
+	bh=tmT3QIhB8I7Yq4rd74AhxSQT33v/jaqq1eFUuhDSlvg=;
+	b=chSoCyLRUKDPJ+dYLCm4HqfGXv1Ih4QutEyI8wmi5nU3cgSoIfxyOB4Pc9SMtVbkhp0+
+	 dpVeQZ4pQybWN5g3FZ4n6lc5p9j8Bf6giVpQzDVx81rFujtI5ZseVTEQXDcajO0vSPnLJ
+	 qSQRxGN2EHai2T4c8g7HRmd5DFlWIhf4SpovCKhuOQnMOIKA5tA/aSidd3nX0lcs09ZUS
+	 N013Z0BnsVlAtz7Cu84agHrlObHzJxHGBLamOTCsweFe7f+FWoRHtoJvLYI9CiWjRapQ9
+	 MFZYPitRCHykkguBjZy432GDXZ8eZNFyyriQL4hAORujjng5vxDAag0nrcYpS+uq+fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWoq77Qq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L82zXKVu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E447606A31A;
-	Fri, 11 Dec 2026 23:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D39606A31D
+	for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 00:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWoq77Qq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3421F01562;
-	Fri, 11 Dec 2026 23:03:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L82zXKVu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230F61F00936;
+	Sat, 12 Dec 2026 00:24:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797030224;
-	bh=i7PeauPNbVVcOitW/VsXahAKdeePTOFQSyhIYSey4jY=;
+	s=k20260515; t=1797035097;
+	bh=tmT3QIhB8I7Yq4rd74AhxSQT33v/jaqq1eFUuhDSlvg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aWoq77Qq3fDSEP8vnjKJsUmCIJDYhtfuLqAn5gN3LiU/Ak6qF5DB7S/d7HgK0ShcO
-	 9SkeXMXLsriV1szV+2p1mhr+VwgY8B9KzHk3W2gK5BVbYHIqzA7hZGGMp8NMONdT/U
-	 o8Q62ZxrbS1SFoqkHFzYxcmq5Eq1FUrenCFAYDm4gpW5CqvcGvWh/FFeSWNnx9pHHy
-	 icSsGCx6Uz8IVPCENWZwtNN+thAafWpqSAUZM5aZ6VyH4Zo5RIaseHP8i0iPzK/kCg
-	 6FceEMS4aTsA+4ZWyZCvZXHVjT0mqGB9pjrWGQCRpoSuUAJ1poO8fQl6nDWWPvhImI
-	 qa2aGbIF0lJJg==
-Message-ID: <d22c19de7ff052a5aee41d2ed534a9df546dc75a.camel@kernel.org>
-Subject: Re: [PATCH] NFS: count write congestion in pages, not folios
+	b=L82zXKVuOWmZNsNZwtMqjjQC0h/LFrzMqmRnBObki7e3ZHIC3Emk5yL4sVeQLWa2h
+	 SylaRbEgYbmqQ/Lv2L/9cpYaMDH/t/2S5ZQXA5GPkDSnjGs+gUkblYWbc9vAESel1S
+	 9V/wBdzXQG0GxYI9eoAyPMi3lHoZEN7L1zi9ajh1A4izmVUQKjlvTxYMOw9cVYcwV3
+	 F9yd2NKtwNekgAbydAPfb4AFZw+U+yP6ZCkS3/Eizy/l58acxQJYKhdvAS9bI2OlVf
+	 5qapFXC4vOBIDY/MfiJNiFrcRfTdU3zUvBA485C9Y5FOmVYYN9cc9s0MY4MAQ1SQ+A
+	 gefcl85m6pygA==
+Message-ID: <4bbab6112d8761469f129179da01781b9879f1b7.camel@kernel.org>
+Subject: Re: [PATCH v5 0/3] SUNRPC: Reduce send-side lock contention for
+ NFSD TCP sockets
 From: Jeff Layton <jlayton@kernel.org>
-To: Tim Menninger <tmenninger@everpuredata.com>, Trond Myklebust
-	 <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, Christoph Hellwig <hch@lst.de>, Eric Badger
-	 <ebadger@everpuredata.com>, Jon Curley <jcurley@everpuredata.com>, Shiva
- Lingappa <slingappa@everpuredata.com>, stable@vger.kernel.org
-Date: Fri, 11 Dec 2026 18:03:41 -0500
-In-Reply-To: <20261211212633.859216-1-tmenninger@everpuredata.com>
-References: <20261211212633.859216-1-tmenninger@everpuredata.com>
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, Olga
+ Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom
+ Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org
+Date: Fri, 11 Dec 2026 19:24:55 -0500
+In-Reply-To: <20261211-svctcp-next-v5-0-32365cbd2127@kernel.org>
+References: <20261211-svctcp-next-v5-0-32365cbd2127@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -138,62 +138,104 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 2026-12-11 at 21:26 +0000, Tim Menninger wrote:
-> nfs_folio_set_writeback() and nfs_folio_end_writeback() account
-> writeback in folios, but the congestion thresholds are expressed in base
-> pages. Since the introduction of large folio support, this undercounts
-> the number of pages under writeback, delaying congestion control.
+On Fri, 2026-12-11 at 15:05 -0500, Chuck Lever wrote:
+> When several NFSD threads send replies on one TCP connection, the
+> threads serialize on xpt_mutex. A sender that finds the mutex held spins
+> while the owner runs, and profiling high-throughput workloads shows
+> about 15% of cycles in that spin-wait path.
 >=20
-> Account folio_nr_pages() instead of counting each folio as a single
-> page.
+> After this series, senders queue their records on an llist, and one
+> thread, the combiner, writes every queued record to the socket.
+> XPT_SENDING replaces xpt_mutex on the TCP send path. Each record in
+> a batch except the last goes out with MSG_MORE, so a batch of small
+> replies leaves in fewer segments.
 >=20
-> Fixes: 49b29a573da8 ("nfs: add support for large folios")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+> NFSv4.1 backchannel Calls share the connection with fore channel
+> replies. Currently bc_sendto() in xprtsock.c sends the Calls and
+> takes xpt_mutex on its own. Moving the Calls onto
+> the server's TCP send path comes first (patch 1), so the combiner
+> serializes both kinds of record. Because an rpciod worker can then
+> be the combiner, each combiner sends one batch and hands off to a
+> queued sender (patch 2).
+>=20
+> Earlier postings also added a receiver kthread per connection on the
+> receive side, and a reviewer objected to the kthread. The receive
+> path now uses ->read_sock instead, merged in v7.4-rc1, and this
+> series now covers only the send side.
+>=20
+> Tested against a Linux NFS client over TCP, with NFSD built with
+> KASAN, lockdep, and DEBUG_ATOMIC_SLEEP. cthon04 passed over NFSv3,
+> NFSv4.0, NFSv4.1, and NFSv4.2. A stress test ran 64 threads of
+> GETATTR, LOOKUP, READDIR, and large READ over one NFSv4.2
+> connection. During that load, writes from an NFSv3 mount drove 601
+> CB_RECALLs onto the same connection. Every READ payload verified,
+> and NFSD logged no warnings.
+>=20
+> Tracing tcp_sendmsg() on the NFSD host showed about three records per
+> send batch. Backchannel Calls went out in the same batches as
+> replies, with both nfsd threads and rpciod workers acting as the
+> combiner. The record marker allocation failure paths were not
+> exercised.
+>=20
 > ---
->  fs/nfs/write.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+> Changes in v5:
+> - Hold Calls on a closing transport until bc_close() (sashiko).
+> - Skip markers behind a record xdr_buf_to_bvec() rejects (sashiko).
+> - Link to v4: https://patch.msgid.link/20261209-svctcp-next-v4-0-0b62c56c=
+01ef@kernel.org
 >=20
-> diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-> index 0b42d31f7a75..a8d5a657fab4 100644
-> --- a/fs/nfs/write.c
-> +++ b/fs/nfs/write.c
-> @@ -288,16 +288,18 @@ static void nfs_folio_set_writeback(struct folio *f=
-olio)
->  =09struct nfs_server *nfss =3D NFS_SERVER(folio->mapping->host);
-> =20
->  =09folio_start_writeback(folio);
-> -=09if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRE=
-SH)
-> +=09if (atomic_long_add_return(folio_nr_pages(folio), &nfss->writeback) >
-> +=09    NFS_CONGESTION_ON_THRESH)
->  =09=09nfss->write_congested =3D 1;
->  }
-> =20
->  static void nfs_folio_end_writeback(struct folio *folio)
->  {
->  =09struct nfs_server *nfss =3D NFS_SERVER(folio->mapping->host);
-> +=09long nr_pages =3D folio_nr_pages(folio);
-> =20
->  =09folio_end_writeback_no_dropbehind(folio);
-> -=09if (atomic_long_dec_return(&nfss->writeback) <
-> +=09if (atomic_long_sub_return(nr_pages, &nfss->writeback) <
->  =09    NFS_CONGESTION_OFF_THRESH) {
->  =09=09nfss->write_congested =3D 0;
->  =09=09wake_up_all(&nfss->write_congestion_wait);
+> Changes in v4:
+> - Disconnect the backchannel rpc_xprt on a closing svc_xprt (sashiko).
+> - Skip marker allocation once the batch cannot be sent (sashiko).
+> - Correct the retry path named in patch 1's message (sashiko).
+> - Link to v3: https://patch.msgid.link/20261207-svctcp-next-v3-0-9782b891=
+082c@kernel.org
 >=20
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> Changes in v3:
+> - Drop the receive-side patches, superseded by ->read_sock in v7.4.
+> - Drop the TCP buffer sizing patch.
+> - Drop the datagram usercopy patch from this series.
+> - Drop the XPT flag list patch, merged in v7.1.
+> - Convert the backchannel send path first, ahead of flat combining.
+> - Replace xpt_mutex on the TCP send path with an XPT_SENDING bit.
+> - Wait for the combiner without a timeout or a mutex fallback.
+> - Limit each combiner to one batch, then hand off to a waiter.
+> - Send backchannel Calls without MSG_SPLICE_PAGES.
+> - Restore MSG_MORE, with record markers allocated before any write.
+> - Link to v2: https://patch.msgid.link/20260210162025.2356389-1-cel@kerne=
+l.org
+>=20
+> Changes in v2:
+> - Drop the affinity scope patch
+> - Skip user memory hardening for kernel-to-kernel copies
+> - Avoid invoking wake_up when the receive is already running
+> - Refactor svc_tcp_receiver_thread() for legibility
+> - Do not set MSG_MORE during batched sends
+> - Link to v1: https://patch.msgid.link/20260205155729.6841-1-cel@kernel.o=
+rg
+>=20
+> ---
+> Chuck Lever (3):
+>       SUNRPC: Send backchannel Calls through the server's TCP send path
+>       SUNRPC: Implement flat combining for TCP socket sends
+>       SUNRPC: Set MSG_MORE on all but the last record in a send batch
+>=20
+>  include/linux/sunrpc/svc_xprt.h |   3 +-
+>  include/linux/sunrpc/svcsock.h  |  10 +-
+>  include/trace/events/sunrpc.h   |   1 +
+>  net/sunrpc/svcsock.c            | 398 ++++++++++++++++++++++++++++++++--=
+------
+>  net/sunrpc/xprtsock.c           |  73 +++-----
+>  5 files changed, 363 insertions(+), 122 deletions(-)
+> ---
+> base-commit: 02b8b9287718caa4586b0919d8b95ad86e17fb21
+> change-id: 20261127-svctcp-next-f20668e002d1
+>=20
+> Best regards,
+> -- =20
+> Chuck Lever <cel@kernel.org>
 
-You may want to take a look at the patchset I sent earlier today. It
-fixes several problems with congestion handling, including this one.
+Sashiko has some comments around performance on patch #2, but I'm
+assuming you've decided to waive those off.
 
-See:
-
-    https://lore.kernel.org/linux-nfs/20261211-nfs-write-congestion-v2-0-de=
-cc926ca54e@kernel.org/
-
-Review is definitely welcome!
-
-Cheers,
---=20
-Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
