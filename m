@@ -1,62 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181240;
-	b=VKQmnGu5LjWLg02cnICHu26D7KzXD2dP4xjnsM/JVlkCa+kuTMoxpiO4oE8Li+CeMEDb
-	 nmojeo+EUH/WedG4zTlschxqFghUh8/KHOTJmWOgWIGUbOar6jxU14tyz8StzXOU0/2vL
-	 ZP/RQAQYwmPlqUdSwauDgvDtBtYsp3BUKKWegaZ4POCHhlTX2hRGqpOMMMGeLhshEGI3l
-	 q5FpBS+OvpXyLGirFffh6AY01oUOdCXtFYiahcVrWirMcSGys4TlbXixInsRxKezlh7MB
-	 xAEOZzFnXmNYCVeuUeqaUMEkWbR5/AszABztjE2IpbmxU6zG9a+TXCMMxvvl5YR9f+w==
+	t=1797197138;
+	b=xtlVwNOtSuxBeaCY7CVQg1tHW/nW1VXz04dzuFoEXRswy3+dAWRRuj8u7zCUoJ8rND8l
+	 fFQqXO05peZJR4jkPcoz0TfrdeaXzZgwHl4mMxbPOLds8mCijiz4MGcdbfnkFVyJrrLjd
+	 tuPdwT5N9SvF/cOTSgRmpEbtcY17di1nMhw9I7STR6C88c1f0IzlVNjTSNaHSUYKwbljr
+	 LJ5FRXH+Q8itzjxNEOUOtNMq4c4Yfz45nufxCOkE0uPELflXhZ45lLYFhrJyifT/re9/Y
+	 k74ecUarI9AJn4Fd3tKNpMFHNeKFjcXxClcrNUZ2OzJK8tmyjX65LWzhPeoMN1TNYYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181240;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jcriWT7vjqX4B7A+8DrSJMGOQQ0kkBUnBtTXpB251dY=;
-	b=rdH8LK08NBCnXmGnskPYkiI7T6hC4wwZQAtC0B+kgpvHHHAbKRkxPQaobhyH8e5xNQBe
-	 RIGkTwvIQVJ68aY19KYaR5AGezDel9wYb+lsWy3YABK32rn8+GxAUoQMGZdv/EYyo/xDZ
-	 ZawmW/xMDueMigTlLPaaflWG1dAWc5HGQwT4VqlA7lYyTJLNlAe6NEdqulJ8GehOl2uWz
-	 iMPpOdAmrnu6CNOmYnuBbCrOnHAidvZcmNBXa147yyHN0rBps07RWZv7GNnpiUvVIYWJL
-	 wzWxgmWDR4L2WtP65BSA5FcDf4OjEpsWbrbELQEmm6rL8OItXz9LMvGCJ0uxBl4q1Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197138;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	b=2RB11W76BknuJcKwmhczR9KfLAcxDrCsFwVWdY5pGSMfERUWSoW1bNSU97YxlTGS6Eol
+	 c5wLiYOHe5hV8uMhBoRvcNHb5FsOBjQJ4MBuLu3IhSD3Df+6h8oa7V/sBeRJPAutOH3UR
+	 EcxqjcngAUBbvw3WtFJ0gempI0sWsTvQA5JpfMQxSI/RU59LdV/MaBuulBv7YBOm4WyH8
+	 KFxKpPsiY1nz9ZtMCkr+uNvOOUeXMhEbNj7vuYaZs8xhLMgaj8UijlXzNu2UjwAV2DUmZ
+	 BlnDYylqfUcgcMiPqieuIjHH1tRNP4i8GTRl8DsegAdHV+w4aE+fcLWoG3ZZX6NnEUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxg/QNHr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1YN/Uq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE76C606A31D;
-	Sun, 13 Dec 2026 17:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 75633606A327;
+	Sun, 13 Dec 2026 21:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxg/QNHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21C61F01563;
-	Sun, 13 Dec 2026 17:00:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1YN/Uq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95E941F00936;
+	Sun, 13 Dec 2026 21:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181240;
-	bh=jcriWT7vjqX4B7A+8DrSJMGOQQ0kkBUnBtTXpB251dY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxg/QNHr8tu1z8Sg1tsseOsa4thA5IzaXHDkkLWlpIdv3sOvri1Fjolg2RHabgZYl
-	 24TmWqhGrHj7cbjg+7XWIZGLg+8KCVEQflI3AzUgpdc4cKGR4kpGRZUFazs5dfPlzp
-	 qcJ2HBgNdbuANVY4/jpmFbx2MZusq2FboNomZOna60zFB82A5VCrt3eYUY279SBS8z
-	 u9PUGUEoXxvmRfoEPf7qFfKLCi0nDqUvWc7m5ANRQ4SJCz85YbIwtEDQ5DUGzIlWIk
-	 8oCHzZK6mUUOYNEntka3Zh+gNrlaHIFgv7HVSd0FU7QOrG2QVqmMBJQFkRUhmp7mwi
-	 yEc/0C7gof/cA==
-From: Chuck Lever <cel@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>,
-	Andrew Stellman <bugs@stellman-greene.com>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	s=k20260515; t=1797197138;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AT1YN/Uq/QeAsfhgQLRpPiQkd/nkH13ztGvLVB8NK9y6ywUkALRfQSLtrtJsF/d1u
+	 oW0157+v+XRIx0+UC+XrzxvBaQJ0KDPIeNY3rp0+rXHGu1qBNbQQerZOodQ/u53MSC
+	 lkjGf/k/RaREd/OjxcbKIcyS5DxnUYoMNs+HS/vlGaeuli9Akk1M9flj7UOwumFP3w
+	 rzk3vkiH2/FbNmtNN6ValWAHY3qMZjJzHWYbechLkJPCSzL0OiROnilj1Ai2azLGet
+	 +yFmkgJJsX8/bVT+CLnSEC3xjyKqdBywUnPf8FDY/7ZfVSJoIsH2f0Coc82W6MM1uN
+	 o6GGi0pXvGl9w==
+Date: Sun, 13 Dec 2026 23:23:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
 	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Subject: Re: [PATCH nfsd-next] SUNRPC: Consume the integrity header on deferred GSS Calls
-Date: Sun, 13 Dec 2026 12:00:36 -0500
-Message-ID: <179718118794.83750.6558944634470221504.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261213141321.97279-1-bugs@stellman-greene.com>
-References: <20261213141321.97279-1-bugs@stellman-greene.com>
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ax8M1BdQYIepnxeh@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <ax3ZG8D_fQjmP_ui@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -66,23 +89,36 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax3ZG8D_fQjmP_ui@kernel.org>
 
-On Sun, 13 Dec 2026 09:13:21 -0500, Andrew Stellman wrote:
-> Commit 2192a56b0686 ("SUNRPC: Copy the deferred RPC Call from the head
-> buffer") changed deferred RPC Calls to replay from the beginning of the
-> Call. When svcauth_gss_unwrap_integ() returns early on replay, it leaves
-> the integrity length and sequence number undecoded, so the NFS argument
-> decoder starts at the length word. Decode both words on replay and fail
-> the Call if the sequence number doesn't match.
+On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> > When an LKM unregisters a key type, the garbage collector makes multiple
+> > passes over the serial tree for collecting live keys of that type, changes
+> > their type to key_type_dead and destroy the payloads.
+> > 
+> > Let  keys and keyring restrictions pin the module that provides their key
+> > type until the garbage collector releases them. This removes the need for
+> > key_type_dead and its multi-pass teardown. The user-visible change is that
+> > rmmod fails while keys or restrictions still pin to the module.
+> > 
+> > Subsystems caching their keys need to release them before module unload.
+> > For keys that can outlive their users, move the key type into a disjoint
+> > LKM so that the keys do not pin the client module. Reviews of the
+> > individual subsystem changes would be particularly helpful.
 > 
-> [...]
+> I went through Sashiko issues and they are mostly. I'll update this
+> probably couple of weeks from now.
+> 
+> No need for separate review better to fix those issues first. It's
+> important this is now rebased and they are visible (and totally
+> fixable).
 
-Applied to nfsd-testing, thanks!
+I got the issues fixed I think. Surpsingly much had happened since last
+rebase and this caused many mishaps but there were also mistakes of my
+very own. I think I'll send an update after I have cross-checked the
+issues one more time.
 
-[1/1] SUNRPC: Consume the integrity header on deferred GSS Calls
-      commit: af10466d5ad65b2db6a0b4c6d7a6fa33e30dca92
-
---
-Chuck Lever <cel@kernel.org>
+Br, Jarkko
