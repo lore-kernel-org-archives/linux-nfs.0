@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199680;
-	b=vIzOYqaPcnza6B7c8kLX3o3aTAe65y5UCfqnJF1+SXAAD7dlgDYQqIXL0+dqA/67GdDm
-	 5wOHJXH4eH+b/S9ONpjjv0D/Lw9yATbTLWGblNJ5vvwAvbMAxyvID6YZRRgnyKFQFTcV3
-	 R+LEUfzYq+6pQ1AXVmHqYY0AKoBVExMUQQoNIQhZfW5tikYwkoxpfkLvLyX1+Bxw3pLM+
-	 kt/TzhseblK0HxGkwxdt1/rSdfG4QLD0cvmsXVdPeamwRspCZi3j6wb8SR6eZSkq3fV8H
-	 v95KHqsqTPsrNrth/LBp+UbWtFqQ62a4HyqbW0B+LkB/5gJl9OSRntCSbblDv+Eu0ZA==
+	t=1797199683;
+	b=UUOTeZPh1onz4LMsz8hhI3xw0Tx7oQ/hj8CYrXyMYnOlbAPThCSTQSwqFdrLzfTxpyRf
+	 zbbBnSPA+Yp12f8vvughM8ajkkFqQy95OscfNwasmC6y9MnM4jZKspwapIy7vMFZN7dcb
+	 aXXNLsAS6c2inV6lM/deXtB30khjyVOx9AV8Yp7RAqtKAAnkusrjMhT7WApy6iE5ERENe
+	 dzRwHgr7Of3up0VoRyX06Ja3q0bFC20heB19pvD8ryszl4tZ0p1KpT2nSSqzraZgpbyV9
+	 dMPGzTTBtozzuKNTjbmYiyrZ2YwyiQURjATfWILdD4kOiAKO2LDMU+FZUWF9J+FqZ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SSGrqbSvfJ5n1WQ9OD3zLrh4XznFtx6IBL8avWL0FKE=;
-	b=427F0+Yzj3QP7HVBRGGaxWlukGoKFq5sCvNU9p/Q4Bgghw75yuiLQAEFmEWOrWHqNTwb
-	 hb3BGYmYQIP04JqW19wyrDxtDfXb0soO/F7HKhriOEp0EwU5fJsUIIUMkWJYEKKd4/iLd
-	 KciM3xOVtAkRWHVOqyGPX/mkvpTDKCRuy/+xZW1KAo36PvhG0FlM/GruD55OMaFiqKhLH
-	 jZnO3hwbLRu4QTaJWohabycn7Uk1XDv1PfKhGrvhkslKjXI85Jrh3tEWw/eQW10clS7nQ
-	 YBtEfv294KL9/S5tgHlDffqgVhoQJDKP/cSDi3CxQT1D6vS8nIgMqI3+DttWGcmgxnA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
+	b=wEmlqtz0eFpP0ghc2Rj+nFm7Ft5EZtywm5sy5TgAdP5EMdznBvmG1dSptmSUKWLS+UEj
+	 r7w3nMduWlnD0XFYfDJrawiAHsnHQ8vWOi7EEVylNFYxoWDh5LruKRAJfDAKG4SdWypmd
+	 lJ6Qu1ILp4yrOp3s96+Irvjh0a/dkRrFVILILsZdLXUQmNPINfwvTVaDzk+Mg24Ra8XOm
+	 +NHxy42MntGVPqjw0Uly2z4lLVOphyTre1826jx1ESZzUsophRf1CZoCEpR/8SVvr9/El
+	 szZ+lcnW94T6GNpjk8DhG9ReeY4HRf1BGQBc+irzcyaSafOL/FxOim4CGjqX4Uh+nSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdrfzHWf;
-	arc=none smtp.remote-ip=74.125.229.132
-Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9bpzhqL;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31F3606A31D
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31F3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B61A606A31D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B61A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdrfzHWf
-Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b5b37994deso42844c88.1
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:07:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9bpzhqL
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-139b659a45eso595613c88.1
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199679; x=1797804479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SSGrqbSvfJ5n1WQ9OD3zLrh4XznFtx6IBL8avWL0FKE=;
-        b=kdrfzHWfD/tBSV4bRR9xEJEDgz+f10NMoICTDovzjtEHQvbVKr/1Fw/kWLkDq82J9V
-         S9KGj88SWzdnNzDD883Qpm0YlEBo5NZKBLktyMIlN8ywNdONz1pbY+DcUyPRqoKLPrgG
-         rK2sz8lWCJ/gxm7F/+eBBylM3VWmQqHPuZBW79W81AocT+XZLqvIJDY7yTFBQi/FCuWJ
-         EJBstEMzJ9dfpdbOs2mguAhLsnzfe7ka80YwBsMp67ZG4+VWLsZ6/trE+vYagsF8E7qr
-         ND5S9DPzbH+1oVyfd6+HPiiT8viwMzoVmHnTyWx4xRwGZmBfavPmuvVkC8MzFDSXdSDJ
-         J81g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199679; x=1797804479;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797199682; x=1797804482; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SSGrqbSvfJ5n1WQ9OD3zLrh4XznFtx6IBL8avWL0FKE=;
-        b=stgfhSg2KUZYyCB0Qnsv8QzS159UHXD1gqk38eiP/F1luxfeCTPBoKbEKaXShL3BmU
-         xA443aE0MmDUYtiBnEkVowk3BFMjQ/DPzkc1/56047xa9OUtdZ7nwgQ/i69vGa9XvntJ
-         QNxOHtwNmkbPpi/V2PJ5zahJMvmizcTx3R8n+rPo3/NnXTQ12c6/uDAPaLIxbf7DGdfd
-         0HOvoQSokM34iml0G6QtXQC6Wsz8BsM98w9bP9QwfyXokTRqCkeSaeSYS+j87fl0sGzB
-         c9NUJr2X89g8T5Ooc7+6NtgxzOrvZeYZyzBNOLlKOqqh2g+lzwWmKHcHtBvEzNWki2Kg
-         9JSA==
-X-Gm-Message-State: APuU4Z+mJAgDrAtKt3PyXpiwEiCCu2CqOiw/IYpjq+4sQQXDYHiuCn2R
-	OgGaZ7NH6KcCbqcJRqE2EXgbCYg3kCqarJ5vpjOQvTDRg5nX9o3dWcCG
-X-Gm-Gg: AZFdTZczFNnIu4MBSWWGJMFScLAkPkaHNz8pM/xe5WjG8wgSanqgbfKeyODQw9N+Do9
-	nrAKs92UTf3kBIu58hoxsfDlgI5dZf18hrhTML7SKlJY3mavDXysZXnsMiqbl1KMgmSSN/3572H
-	f6YktB3gB5+764MrOUWwSFzXiCXgYzu+lgDBmxrmxPN/EKCkS1aDvBsTR69SFtLu6I/M1w8As6V
-	u/vMtOvFjmQAPktFrirWi2Gbv4AOvRb34d52IbwvN9pNI/HnbzkQyYAs59pfRNdG0vA4J1CrsVk
-	zmmNbhYNb0HgDAU1AL5aZyVYFatPOIkIhv6bst5ZGml1avok8semlgUNoxHQA0GASbACaIl+B3V
-	3q489xNOjjU8NVtnG50HnpoRilubwG2UkIYGDndAzDOB+FZCEWoEiFpP7N+HC89aTqG2A8URc96
-	gmLSZ2f8m3tqiEE95jR4exlOnWkYsPTuNd+z0yzYiEJkgUS3bNFTmLYuIyu2lrFT3OPvGTb5Wwr
-	QVqV36vafgePsuT3RCuLHYK9nWMbw/tkObB22FO2Fr6m7uCM2OcYL8tSYFSK6lRfNeaf3RnfbvL
-	w6CIC7n39uAdeSHbhWpbdguGd6Ene9uv53sYcQOwU45/PMzgk8QtpSP7zpdsqcmtXB2ehEHxteQ
-	pWjiA/lPov0TXl/32pG101RFop3m9Vi3RjmFdRAUdha7kuR5emlOc76+ONJTFz6ecfZG72zTT/U
-	RhHqMQjJlTTWAFxQ==
-X-Received: by 2002:a05:7023:c9c3:20b0:147:8a40:cdf3 with SMTP id a92af1059eb24-1b625341a2fmr3033847c88.24.1797199678665;
-        Sun, 13 Dec 2026 14:07:58 -0800 (PST)
+        bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
+        b=a9bpzhqLFM/z2uWuBgL/001F6Zk3VKdN+wPHdGVLNW/kaJXZVsNYB8JdUPTV8KoWlN
+         RT0J9Ammwo+SIc2+UvC0d0pe+OZiZlgE1Qnmb4wsJ11H/k99/ekCD3XPoft7OsQOJulb
+         YE8PduAraLflSRQtdlmyLx2cf3zwSW/MyIP/xQpmxMuJOJCBtTuzwev59UmMJlyqIsOL
+         ZPbzvsi2x4iox80MWO8aAMKMqN3paWL2vPy+3cj2rjbEBCl9iX8IGEkyRh7jA7Qmezc5
+         nqX0IcaVKTqyDW44uVDG+jZ8D7biLLISibHNq1A47ztPM/j2GbmhpFNjM4RlYydyF/F8
+         VdaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797199682; x=1797804482;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
+        b=cJ2KzoQID4Q6ajSG5BfRJYWjhNMxaJ20u1dQDj78LK0TOGAgsEEC+nRi/f0Rv3o2Tg
+         R9nKBZqdsokho63S47QzilGd/Vx5+nho4kHlEr+SKNkRrW/lYsQ6s2uVu6OQhVcLO2am
+         V48tFfKWf+pXbn1HShRAG6xIOh5clXQPej8mIWM3KkSn3x9uHLh3AizROXsQdBE8ATO2
+         uvf8ND/oRYDSldzF8YfNEUczNENbGBlqw0n8xVEWu+5AZH+Nuse30hiIqyj3vkOLgJj1
+         PClCi7TVbXZNoeECE0Rl504M/ZRnC7BdfDeOWyEsbpJF4t0y1UKQGo9AIdz3UYAe2uXD
+         1q/w==
+X-Gm-Message-State: APuU4Z+vMeOFIsIbj+it0CmI6Oi2ORy1KNRjq+eEWVTdx0ExGKcSt/2s
+	LjCgiAzNxYrBbXqPJOOQaTETsMqHjasC/AuhJVZ1Poi+iGdqAZpF1bTy
+X-Gm-Gg: AZFdTZcVQEghm/qMS/3PPxP/Ho97RqcD0rzqMoTiOFTK1/R8ga5RLNkAUZF+NBfnwb6
+	4edilczm10tgKylDc2Mpf1wZn3U9fq1W+mp3Kh8h0H1zeVQfvmU7xmCSpY8x5wcM1ESm+kms5iw
+	+YQSHx3Br/XwSEHUraihXcXLU+Pbe8dsB6Lp+uFehwdt7a8L8IPN6XcWlcim12IAcgaPWGQz1xm
+	QPAABk9cx566MWEH0ps5YYtT/q2GEkETRiko2GPbJPb1BrBlr8tpfDwhYy4QGiHp2pasEeOi0Ld
+	fE/rVt+1EoiyWOTh9v5ATfCWGERgj5A3uLIZ58wHQSO7qNY2ZGAl8RG017fsJnmw2eKX2nNnuwc
+	Fgx/S7kq+MWZwxR5J5Uu+vdyp8aOHSO6Hl1GvkO/0oRAYnndbmMu1blj3LzDA8G9hjEfF6qvW3Q
+	/1Yubks8lCePDQW0kTGyNxmRM4l3Q4O+ma05KDGlhwkiDeD/SU5FfeMYMrik7cNtDh+68PrbyvL
+	m1+sCw6z8bv5G/3HbZiQ5a54ExFb1E0AMotOZWLQLSnIvwemTNgSrmO3mc1GUZTF359HGF6yEV0
+	3TbzK1KsPQ97+BsZW0u3ZbUc6rqs9m/VEJE7+o0Suj5AYPWQyiV89hlVeoDO1qi1QCN8Z6HsBCZ
+	aODi5C3BqPru52um+RUPrR6trvVMGo6EXGlQfgg0sK+piQiuCjJ0UUUOBHeL6aiL7r97uxd89pi
+	uoVrXa2UtU34kNYQ==
+X-Received: by 2002:a05:701a:cbdf:20b0:1b5:8672:bf99 with SMTP id a92af1059eb24-1b621b2b134mr3595904c88.19.1797199682031;
+        Sun, 13 Dec 2026 14:08:02 -0800 (PST)
 Received: from localhost.localdomain (2400-ec40-1112-5b00-744b-c6c7-7c9b-d0d0.ip6.pentanet.network. [2400:ec40:1112:5b00:744b:c6c7:7c9b:d0d0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.07.55
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.07.59
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 14:07:58 -0800 (PST)
+        Sun, 13 Dec 2026 14:08:01 -0800 (PST)
 From: Evan Champion <evan.champion31@gmail.com>
 To: calum.mackay@cdmnet.org,
 	jlayton@kernel.org,
 	cel@kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Evan Champion <evan.champion31@gmail.com>
-Subject: [PATCH 00/12] server41tests: port the NFSv4.0 server tests to NFSv4.1
-Date: Mon, 14 Dec 2026 06:07:25 +0800
-Message-ID: <20261213220737.5175-1-evan.champion31@gmail.com>
+Subject: [PATCH 01/12] server41tests: add compat40 for tests ported from the 4.0 suite
+Date: Mon, 14 Dec 2026 06:07:26 +0800
+Message-ID: <20261213220737.5175-2-evan.champion31@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261213220737.5175-1-evan.champion31@gmail.com>
+References: <20261213220737.5175-1-evan.champion31@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,97 +102,477 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series runs the NFSv4.0 server tests against an NFSv4.1 session. The
-first patch adds compat40, a decorator that hands a ported test the 4.0
-NFS4Client methods it uses, implemented over an NFSv4.1 session. The other
-patches port the 4.0 tests by area: VERIFY and NVERIFY, attributes,
-filehandle operations, namespace, data, open state, delegations, locks,
-reboot, st_spoof.py and COMPOUND, and SECINFO. The ported tests keep the
-codes of the 4.0 originals. This adds 557 test codes.
+The ported40 decorator hands a test the 4.0 NFS4Client methods it uses,
+implemented over an NFSv4.1 session. The ported tests keep the codes of the 4.0
+originals. The module header lists what differs under NFSv4.1.
 
-The series depends on "server41tests: tests for NFSv4.1 defects found in
-NFS-Ganesha" (3 patches). It is based on those patches on the testing
-branch (f684216).
-
-Evan Champion (12):
-  server41tests: add compat40 for tests ported from the 4.0 suite
-  server41tests: port the VERIFY and NVERIFY tests from the 4.0 suite
-  server41tests: port the attribute tests from the 4.0 suite
-  server41tests: port the filehandle operation tests from the 4.0 suite
-  server41tests: port the namespace tests from the 4.0 suite
-  server41tests: port the data tests from the 4.0 suite
-  server41tests: port the open state tests from the 4.0 suite
-  server41tests: port the delegation tests from the 4.0 suite
-  server41tests: port the lock tests from the 4.0 suite
-  server41tests: port the reboot tests from the 4.0 suite
-  server41tests: port st_spoof.py and the COMPOUND tests from the 4.0
-    suite
-  server41tests: port the missing SECINFO tests from the 4.0 suite
-
- nfs4.1/server41tests/__init__.py         |   27 +-
- nfs4.1/server41tests/compat40.py         |  455 ++++++
- nfs4.1/server41tests/environment.py      |   16 +
- nfs4.1/server41tests/st_access.py        |  293 ++++
- nfs4.1/server41tests/st_acl.py           |   74 +
- nfs4.1/server41tests/st_close.py         |  180 +++
- nfs4.1/server41tests/st_commit.py        |  203 +++
- nfs4.1/server41tests/st_compound.py      |   52 +
- nfs4.1/server41tests/st_create.py        |  320 +++++
- nfs4.1/server41tests/st_delegation.py    | 1121 ++++++++++++++-
- nfs4.1/server41tests/st_fslocations.py   |  253 ++++
- nfs4.1/server41tests/st_getattr.py       |  802 +++++++++++
- nfs4.1/server41tests/st_getfh.py         |   91 ++
- nfs4.1/server41tests/st_link.py          |  279 ++++
- nfs4.1/server41tests/st_lock.py          |  893 ++++++++++++
- nfs4.1/server41tests/st_lockt.py         |  237 ++++
- nfs4.1/server41tests/st_locku.py         |  252 ++++
- nfs4.1/server41tests/st_lookup.py        |  638 ++++-----
- nfs4.1/server41tests/st_nverify.py       |  339 +++++
- nfs4.1/server41tests/st_open.py          |  672 +++++++++
- nfs4.1/server41tests/st_opendowngrade.py |  213 +++
- nfs4.1/server41tests/st_putfh.py         |   32 +
- nfs4.1/server41tests/st_putpubfh.py      |   49 +
- nfs4.1/server41tests/st_putrootfh.py     |   20 +
- nfs4.1/server41tests/st_read.py          |  336 +++++
- nfs4.1/server41tests/st_readdir.py       |  316 +++++
- nfs4.1/server41tests/st_readlink.py      |  116 ++
- nfs4.1/server41tests/st_reboot.py        |  312 +++++
- nfs4.1/server41tests/st_remove.py        |  302 ++++
- nfs4.1/server41tests/st_restorefh.py     |  118 ++
- nfs4.1/server41tests/st_savefh.py        |   20 +
- nfs4.1/server41tests/st_secinfo.py       |  134 ++
- nfs4.1/server41tests/st_setattr.py       | 1615 ++++++++++++++++++++++
- nfs4.1/server41tests/st_spoof.py         |   76 +
- nfs4.1/server41tests/st_verify.py        |  850 ++++++------
- nfs4.1/server41tests/st_write.py         |  617 +++++++++
- 36 files changed, 11590 insertions(+), 733 deletions(-)
+Signed-off-by: Evan Champion <evan.champion31@gmail.com>
+---
+ nfs4.1/server41tests/compat40.py | 455 +++++++++++++++++++++++++++++++
+ 1 file changed, 455 insertions(+)
  create mode 100644 nfs4.1/server41tests/compat40.py
- create mode 100644 nfs4.1/server41tests/st_access.py
- create mode 100644 nfs4.1/server41tests/st_acl.py
- create mode 100644 nfs4.1/server41tests/st_close.py
- create mode 100644 nfs4.1/server41tests/st_commit.py
- create mode 100644 nfs4.1/server41tests/st_create.py
- create mode 100644 nfs4.1/server41tests/st_fslocations.py
- create mode 100644 nfs4.1/server41tests/st_getattr.py
- create mode 100644 nfs4.1/server41tests/st_getfh.py
- create mode 100644 nfs4.1/server41tests/st_link.py
- create mode 100644 nfs4.1/server41tests/st_lock.py
- create mode 100644 nfs4.1/server41tests/st_lockt.py
- create mode 100644 nfs4.1/server41tests/st_locku.py
- create mode 100644 nfs4.1/server41tests/st_nverify.py
- create mode 100644 nfs4.1/server41tests/st_opendowngrade.py
- create mode 100644 nfs4.1/server41tests/st_putpubfh.py
- create mode 100644 nfs4.1/server41tests/st_putrootfh.py
- create mode 100644 nfs4.1/server41tests/st_read.py
- create mode 100644 nfs4.1/server41tests/st_readdir.py
- create mode 100644 nfs4.1/server41tests/st_readlink.py
- create mode 100644 nfs4.1/server41tests/st_remove.py
- create mode 100644 nfs4.1/server41tests/st_restorefh.py
- create mode 100644 nfs4.1/server41tests/st_savefh.py
- create mode 100644 nfs4.1/server41tests/st_setattr.py
- create mode 100644 nfs4.1/server41tests/st_spoof.py
- create mode 100644 nfs4.1/server41tests/st_write.py
 
+diff --git a/nfs4.1/server41tests/compat40.py b/nfs4.1/server41tests/compat40.py
+new file mode 100644
+index 0000000..25f7e81
+--- /dev/null
++++ b/nfs4.1/server41tests/compat40.py
+@@ -0,0 +1,455 @@
++#
++# compat40.py
++#
++# Run tests ported from the NFSv4.0 suite (nfs4.0/servertests) over
++# NFSv4.1 sessions.
++#
++# The ported tests keep the code of the 4.0 originals.  The @ported40
++# decorator hands each test an environment whose c1 and c2 offer the 4.0
++# NFS4Client methods the tests use (init_connection, create_confirm,
++# lock_file, ...), implemented over an NFSv4.1 session.  A ported test
++# then differs from its 4.0 original only where NFSv4.1 differs.
++#
++# What changes under NFSv4.1 (RFC 8881):
++# - Every COMPOUND starts with SEQUENCE.  init_connection() does
++#   EXCHANGE_ID, CREATE_SESSION and RECLAIM_COMPLETE in place of
++#   SETCLIENTID and SETCLIENTID_CONFIRM, and compound() creates the
++#   session on first use.
++# - Servers ignore the seqid in OPEN, CLOSE, LOCK, LOCKU and
++#   OPEN_DOWNGRADE (section 8.8), so get_seqid() returns 0 and
++#   advance_seqid() does nothing.
++# - There is no OPEN_CONFIRM (section 18.16.3 forbids
++#   OPEN4_RESULT_CONFIRM), so confirm() only checks the OPEN result.
++# - OPEN asks for no delegation (OPEN4_SHARE_ACCESS_WANT_NO_DELEG,
++#   section 18.16.3), as the 4.1 suite's open helpers do, unless the
++#   test sets want_deleg on the client.  Most 4.0 tests never expect a
++#   delegation; the delegation tests set want_deleg.
++#
++# The ported tests tag their dependencies XDEPEND instead of DEPEND.
++# The 4.1 suite loads only DEPEND, so these lines document the 4.0
++# dependency and are not enforced.
++#
++
++import functools
++import time
++from xdrdef.nfs4_const import *
++from xdrdef.nfs4_type import *
++from nfs4lib import list2bitmap
++from rpc.security import AuthSys
++from .environment import check, fail, use_obj
++import nfs_ops
++op = nfs_ops.NFS4ops()
++
++def ported40(test):
++    """Decorator for a test ported from the NFSv4.0 suite"""
++    @functools.wraps(test)
++    def wrapper(t, env):
++        return test(t, Env40(env, t))
++    return wrapper
++
++class _Opts40(object):
++    """env.opts as the 4.0 suite sees it: opts.path is the test directory"""
++    def __init__(self, opts):
++        self._opts = opts
++        self.path = opts.home
++
++    def __getattr__(self, attr):
++        return getattr(self._opts, attr)
++
++class Env40(object):
++    """The 4.0 suite's environment, over NFSv4.1 sessions"""
++    longname = b"a" * 512
++
++    def __init__(self, env, t):
++        self._env = env
++        self.opts = _Opts40(env.opts)
++        name = env.testname(t)
++        self.c1 = Client40(env, name + b"_1")
++        opts = env.opts
++        cred2 = AuthSys().init_cred(uid=opts.uid + 1, gid=opts.gid + 1,
++                                    name=opts.machinename)
++        self.c2 = Client40(env, name + b"_2", cred=cred2)
++
++    def __getattr__(self, attr):
++        return getattr(self._env, attr)
++
++class Client40(object):
++    """The NFSv4.0 suite's NFS4Client methods, over an NFSv4.1 session"""
++
++    def __init__(self, env, name, cred=None):
++        self.env = env
++        self.c = env.c1
++        self.id = name
++        self.cred = cred
++        self.homedir = env.opts.home
++        self.verifier = env.new_verifier()
++        self.sess = None
++        self.clientid = 0
++        self._count = 0
++        self.want_deleg = False
++
++    # Client ID and session
++
++    def init_connection(self, id=None, verifier=None, cb_ident=None):
++        """Get a client ID and a session (EXCHANGE_ID, CREATE_SESSION and
++        RECLAIM_COMPLETE in place of SETCLIENTID/SETCLIENTID_CONFIRM)"""
++        if id is None:
++            id = self.id
++            if self._count:
++                id += b"_%d" % self._count
++            self._count += 1
++        if verifier is None:
++            verifier = self.verifier
++        client = self.c.new_client(id, verf=verifier, cred=self.cred)
++        # Ask for the largest request and reply sizes.  The 4.0 tests
++        # assume no COMPOUND size limit, and the server may lower them
++        # (RFC 8881 section 18.36.3).
++        fore = channel_attrs4(0, 0x7fffffff, 0x7fffffff, 8192, 128, 8, [])
++        self.sess = client.create_session(fore_attrs=fore)
++        res = self.sess.compound([op.reclaim_complete(FALSE)])
++        check(res, msg="RECLAIM_COMPLETE")
++        self.clientid = client.clientid
++        return self.clientid, None
++
++    def compound(self, ops, tag=None, **kwargs):
++        if tag is not None:
++            kwargs["tag"] = tag
++        if self.sess is None:
++            self.init_connection()
++        return self.sess.compound(ops, **kwargs)
++
++    def null(self):
++        self.c.null()
++
++    def get_seqid(self, owner):
++        return 0
++
++    def advance_seqid(self, owner, res):
++        pass
++
++    # Operation builders
++
++    def getattr(self, attrlist=[]):
++        return op.getattr(list2bitmap(attrlist))
++
++    def readdir(self, cookie=0, cookieverf=b'', dircount=0, maxcount=4096,
++                attr_request=[]):
++        return op.readdir(cookie, cookieverf, dircount, maxcount,
++                          list2bitmap(attr_request))
++
++    def read(self, offset=0, count=2048, stateid=stateid4(0, b'')):
++        return op.read(stateid, offset, count)
++
++    def setattr(self, attrdict, stateid=None):
++        if stateid is None:
++            stateid = stateid4(0, b"")
++        return op.setattr(stateid, attrdict)
++
++    def open(self, owner, name=None, type=OPEN4_NOCREATE,
++             mode=UNCHECKED4, attrs={FATTR4_MODE: 0o644}, verf=None,
++             access=OPEN4_SHARE_ACCESS_READ,
++             deny=OPEN4_SHARE_DENY_WRITE,
++             claim_type=CLAIM_NULL, deleg_type=None, deleg_cur_info=None):
++        if name is None:
++            name = owner
++        openowner = open_owner4(self.clientid, owner)
++        if type == OPEN4_NOCREATE:
++            openhow = openflag4(type)
++        elif type == OPEN4_CREATE:
++            if mode in [EXCLUSIVE4, EXCLUSIVE4_1] and verf is None:
++                verf = self.verifier
++            openhow = openflag4(type, createhow4(mode, attrs, verf,
++                                                 creatverfattr(verf, attrs)))
++        claim = open_claim4(claim_type, name, deleg_type, deleg_cur_info)
++        if not self.want_deleg and \
++           (access & OPEN4_SHARE_ACCESS_WANT_DELEG_MASK) == 0:
++            access |= OPEN4_SHARE_ACCESS_WANT_NO_DELEG
++        return op.open(0, access, deny, openowner, openhow, claim)
++
++    def lookup_path(self, dir):
++        return [op.lookup(comp) for comp in dir]
++
++    def lookupp_path(self, dir):
++        return [op.lookupp() for comp in dir]
++
++    def go_home(self):
++        return [op.putrootfh()] + self.lookup_path(self.homedir)
++
++    def use_obj(self, file):
++        return use_obj(file)
++
++    # Helpers that send a COMPOUND
++
++    def link(self, old, new):
++        ops = self.use_obj(old) + [op.savefh()]
++        ops += self.use_obj(new[:-1])
++        ops += [op.link(new[-1])]
++        return self.compound(ops)
++
++    def do_getattrdict(self, file, attrlist):
++        ops = self.use_obj(file) + [self.getattr(attrlist)]
++        res = self.compound(ops)
++        check(res)
++        return res.resarray[-1].obj_attributes
++
++    def do_getattr(self, attr, file=None):
++        if file is None:
++            file = self.homedir
++        d = self.do_getattrdict(file, [attr])
++        return d.get(attr)
++
++    def do_getfh(self, path):
++        res = self.compound(self.use_obj(path) + [op.getfh()])
++        check(res)
++        return res.resarray[-1].object
++
++    def do_readdir(self, file, cookie=0, cookieverf=b'', attr_request=[],
++                   dircount=4096, maxcount=4096):
++        attrs = list2bitmap(attr_request)
++        cookie = 0
++        cookieverf = b''
++        entries = []
++        baseops = self.use_obj(file)
++        count = 0
++        while 1:
++            count += 1
++            readdirop = op.readdir(cookie, cookieverf, dircount, maxcount,
++                                   attrs)
++            res = self.compound(baseops + [readdirop])
++            check(res, msg="READDIR with cookie=%i, maxcount=%i" %
++                  (cookie, maxcount))
++            reply = res.resarray[-1].reply
++            if not reply.entries:
++                if not reply.eof:
++                    fail("READDIR had no entries")
++                break
++            # The 4.1 XDR code returns the entry4 list as a Python list.
++            for entry in reply.entries:
++                entry.attrdict = entry.attrs
++                entry.count = count
++                entries.append(entry)
++            if reply.eof:
++                break
++            cookie = entry.cookie
++            cookieverf = res.resarray[-1].cookieverf
++        return entries
++
++    def clean_dir(self, path):
++        stateid = stateid4(0, b"")
++        fh = self.do_getfh(path)
++        for e in self.do_readdir(fh):
++            ops = [op.putfh(fh), op.lookup(e.name),
++                   op.setattr(stateid, {FATTR4_MODE: 0o755})]
++            res = self.compound(ops)
++            check(res, msg="Making sure %s is writable" % repr(e.name))
++            ops = [op.putfh(fh), op.remove(e.name)]
++            res = self.compound(ops)
++            if res.status == NFS4ERR_NOTEMPTY:
++                self.clean_dir(path + [e.name])
++                res = self.compound(ops)
++            check(res, msg="Trying to remove %s" % repr(e.name))
++
++    def supportedAttrs(self, path=None):
++        if not path:
++            path = self.homedir
++        d = self.do_getattrdict(path, [FATTR4_SUPPORTED_ATTRS])
++        return d[FATTR4_SUPPORTED_ATTRS]
++
++    def getLeaseTime(self):
++        d = self.do_getattrdict([], [FATTR4_LEASE_TIME])
++        return d[FATTR4_LEASE_TIME]
++
++    def create_obj(self, path, type=NF4DIR, attrs={FATTR4_MODE: 0o755},
++                   linkdata=b"/etc/X11"):
++        if isinstance(path, bytes):
++            path = self.homedir + [path]
++        ops = [op.putrootfh()] + self.lookup_path(path[:-1])
++        if type in [NF4DIR, NF4SOCK, NF4FIFO, NF4REG]:
++            objtype = createtype4(type)
++        elif type == NF4LNK:
++            objtype = createtype4(NF4LNK, linkdata)
++        elif type in [NF4BLK, NF4CHR]:
++            objtype = createtype4(type, devdata=specdata4(1, 2))
++        ops += [op.create(objtype, path[-1], attrs)]
++        return self.compound(ops)
++
++    def rename_obj(self, oldpath, newpath):
++        ops = self.use_obj(oldpath[:-1]) + [op.savefh()]
++        ops += self.use_obj(newpath[:-1])
++        ops += [op.rename(oldpath[-1], newpath[-1])]
++        return self.compound(ops)
++
++    def create_file(self, owner, path=None, attrs={FATTR4_MODE: 0o644},
++                    access=OPEN4_SHARE_ACCESS_BOTH,
++                    deny=OPEN4_SHARE_DENY_WRITE,
++                    mode=UNCHECKED4, verifier=None,
++                    set_recall=0, recall_funct=None, recall_return=NFS4_OK):
++        if set_recall:
++            raise NotImplementedError("4.0 callbacks are not available; "
++                                      "use the 4.1 callback hooks")
++        if path is None:
++            dir = self.homedir
++            name = owner
++        else:
++            dir = path[:-1]
++            name = path[-1]
++        ops = self.use_obj(dir)
++        ops += [self.open(owner, name, OPEN4_CREATE, mode, attrs, verifier,
++                          access, deny)]
++        ops += [op.getfh()]
++        return self.compound(ops)
++
++    def open_file(self, owner, path=None,
++                  access=OPEN4_SHARE_ACCESS_READ,
++                  deny=OPEN4_SHARE_DENY_WRITE,
++                  claim_type=CLAIM_NULL, deleg_type=None, deleg_stateid=None,
++                  set_recall=False, recall_funct=None, recall_return=NFS4_OK):
++        if set_recall:
++            raise NotImplementedError("4.0 callbacks are not available; "
++                                      "use the 4.1 callback hooks")
++        if path is None:
++            dir = self.homedir
++            name = owner
++        else:
++            dir = path[:-1]
++            name = path[-1]
++        deleg_cur_info = None
++        if claim_type == CLAIM_NULL:
++            ops = self.use_obj(dir)
++        elif claim_type == CLAIM_PREVIOUS:
++            ops = [op.putfh(path)]
++        elif claim_type == CLAIM_DELEGATE_CUR:
++            ops = self.use_obj(dir)
++            deleg_cur_info = open_claim_delegate_cur4(deleg_stateid, name)
++        else:
++            ops = self.use_obj(dir)
++        ops += [self.open(owner, name, access=access, deny=deny,
++                          claim_type=claim_type, deleg_type=deleg_type,
++                          deleg_cur_info=deleg_cur_info)]
++        ops += [op.getfh()]
++        return self.compound(ops)
++
++    def confirm(self, owner, res):
++        """Return the filehandle and stateid from an OPEN result.
++
++        NFSv4.1 has no OPEN_CONFIRM, and RFC 8881 section 18.16.3 forbids
++        OPEN4_RESULT_CONFIRM."""
++        check(res)
++        fhandle = res.resarray[-1].object
++        stateid = res.resarray[-2].stateid
++        if res.resarray[-2].rflags & OPEN4_RESULT_CONFIRM:
++            fail("OPEN returned OPEN4_RESULT_CONFIRM, which NFSv4.1 forbids")
++        return (fhandle, stateid)
++
++    def create_confirm(self, owner, path=None, attrs={FATTR4_MODE: 0o644},
++                       access=OPEN4_SHARE_ACCESS_BOTH,
++                       deny=OPEN4_SHARE_DENY_WRITE,
++                       mode=GUARDED4):
++        res = self.create_file(owner, path, attrs, access, deny, mode)
++        check(res, msg="Creating file %s" % _getname(owner, path))
++        return self.confirm(owner, res)
++
++    def open_confirm(self, owner, path=None,
++                     access=OPEN4_SHARE_ACCESS_READ,
++                     deny=OPEN4_SHARE_DENY_WRITE):
++        res = self.open_file(owner, path, access, deny)
++        check(res, msg="Opening file %s" % _getname(owner, path))
++        return self.confirm(owner, res)
++
++    def downgrade_file(self, owner, file, stateid,
++                       access=OPEN4_SHARE_ACCESS_READ,
++                       deny=OPEN4_SHARE_DENY_WRITE,
++                       seqid=None):
++        ops = self.use_obj(file)
++        ops += [op.open_downgrade(stateid, 0, access, deny)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.stateid = res.resarray[-1].open_stateid
++        return res
++
++    def write_file(self, file, data, offset=0, stateid=stateid4(0, b''),
++                   how=FILE_SYNC4):
++        ops = self.use_obj(file) + [op.write(stateid, offset, how, data)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.count = res.resarray[-1].count
++            res.committed = res.resarray[-1].committed
++        return res
++
++    def read_file(self, file, offset=0, count=2048, stateid=stateid4(0, b'')):
++        ops = self.use_obj(file) + [self.read(offset, count, stateid)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.eof = res.resarray[-1].eof
++            res.data = res.resarray[-1].data
++        return res
++
++    def lock_file(self, openowner, file, openstateid,
++                  offset=0, len=0xffffffffffffffff, type=WRITE_LT,
++                  lockseqid=0, openseqid=None, lockowner=None):
++        if lockowner is None:
++            lockowner = b"lockowner_%f" % time.time()
++        ops = self.use_obj(file)
++        nfs4_lock_owner = lock_owner4(self.clientid, lockowner)
++        nfs4_open_owner = open_to_lock_owner4(0, openstateid, 0,
++                                              nfs4_lock_owner)
++        locker = locker4(TRUE, open_owner=nfs4_open_owner)
++        ops += [op.lock(type, FALSE, offset, len, locker)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.lockid = res.resarray[-1].lock_stateid
++        return res
++
++    def relock_file(self, seqid, fh, stateid,
++                    offset=0, len=0xffffffffffffffff, type=WRITE_LT):
++        ops = [op.putfh(fh)]
++        locker = locker4(FALSE, lock_owner=exist_lock_owner4(stateid, 0))
++        ops += [op.lock(type, FALSE, offset, len, locker)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.lockid = res.resarray[-1].lock_stateid
++        return res
++
++    def unlock_file(self, seqid, file, stateid,
++                    offset=0, len=0xffffffffffffffff):
++        ops = self.use_obj(file)
++        ops += [op.locku(READ_LT, 0, stateid, offset, len)]
++        res = self.compound(ops)
++        if res.status == NFS4_OK:
++            res.lockid = res.resarray[-1].lock_stateid
++        return res
++
++    def lock_test(self, file, offset=0, len=0xffffffffffffffff, type=WRITE_LT,
++                  tester=b"tester"):
++        ops = self.use_obj(file)
++        ops += [op.lockt(type, offset, len, lock_owner4(self.clientid, tester))]
++        return self.compound(ops)
++
++    def close_file(self, owner, fh, stateid, seqid=None):
++        ops = [] if fh is None else [op.putfh(fh)]
++        ops += [op.close(0, stateid)]
++        return self.compound(ops)
++
++    def commit_file(self, file, offset=0, count=0):
++        return self.compound(self.use_obj(file) + [op.commit(offset, count)])
++
++    def maketree(self, tree, root=None, owner=None):
++        if owner is None:
++            owner = tree[0]
++            if type(owner) is list:
++                owner = owner[0]
++        if root is None:
++            root = self.homedir
++            tree = [tree]
++        for obj in tree:
++            if type(obj) is list:
++                res = self.create_obj(root + [obj[0]])
++                check(res)
++                self.maketree(obj[1:], root + [obj[0]], owner)
++            else:
++                self.create_confirm(owner, root + [obj])
++
++def _getname(owner, path):
++    if path is None:
++        return owner
++    return b'/' + b'/'.join(path)
 -- 
 2.54.0 (Apple Git-157)
 
