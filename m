@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197416;
-	b=t4SGGMqBTzJFakDMLBv36TSLN/+ToOyaGiJfS3t6ZZzD3iH8Df/1syHFbpuCsvmrZ7mO
-	 7ZPDgo/6Bgv+9t+HVMkkWpi/GSJGqKWqoBtyYv0ca3V/0CJMrClORbkY5lX9z0Y0rvLFt
-	 QbNvi1qBSi9u7KqTbGerswBtFsPZcoduQtEnlWckNllFZNGFT6GFNUdu2hMieOHeLwRVh
-	 tA0NzHKmY0ndsWEJ8n5DOQeyO8Ae61+uZDNjnmZzJx1zxPv5v+wvaa93pcu70P3Y2Hj3p
-	 FpYWZkm+gY3Fm1yqEWKa+KRYzgbu+N12k8E9LpysJmStIqT1/J39WTlIysl1NMnlxfw==
+	t=1797197429;
+	b=ey1W3kUwJGStgu4LxCZ+/t0xJ/Jv1hYRoYwBzcdLVmYxK4o+HfUb+ZWJTMxb2KcvuOc9
+	 QAwe6xbPshLJXf4B/FOWduGe82uq1m1yFJrnwR7IXPz3p3clxNv6Bdj/okUCm9i+wNy+q
+	 90w7/Moy2SdFmX9QMm+LqwQ7vtk0KhgIISBGnVRu3UJSpN2IFU3m8MEpXYkrFBRnTPsCZ
+	 iQq2r12vK+8GCDZ1im8VcPLCTg6kL+jXXJhWBg5Q8Rch0GVGBs31RiHXKcGo6lpFe3uB7
+	 oFvHJJ9Nj7gIK/2S2E+OfA7Uj+QiM4bFSGo8k4KqO81MHKf38/SMN9t/5GSW3zAXADA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VO1ALT59/T4NbAK0AsOf+kgRfYWzGuMC29XmMaJtWvc=;
-	b=ZeeBL07FGKDKu1979fZlwXeC3p/BmHH0dQRjnxPGwjYa3xTVYpVF4L2y8YItwlWl+vBl
-	 J753e96rNNPqpRM6xwNfUIL+XYQaCH0F+xrLAAdHZhW0qFc9ASGsqdul3taheYKoqKyoL
-	 t46AcW3b3KgSxGZdr2VcLvijYfersBB6MFvHTPTtJ8xXclkFoTdyDaWbpMjhxbBuYIp83
-	 2oIcOmjt2R77FR32n9qk16EYhk7yYjqtKM2uC3GNoJIoeWOfZI2boa7TKGO1Bdteud5dY
-	 6KmccX9WcDAgTOnnd2gCVS+XIJ79R7UIgtKnWOW5wltS9BP/7+M7fetTAjlGU2NIqVQ==
+	bh=W0DbCMKWGL7GyeVTO+dFCIbFKtA00ToD7ReYRJG4pHI=;
+	b=1Ni/FLz93uqLYjFM7RmVgl9Rtxv2MiXM5YFev49L/F0nV3do5nTch0ytaj2Yt0Ku7vns
+	 MF69w4Sa+px5W2uFAbK/zZFUNnD87xJAxBK2DsARLIZdnoXgxrRrMHcjBjCSVthuatBVC
+	 GbGrP8W8T4dgwG0K+SIS6e3tkkZTt/d+wNBVe7kd8RSb/iNx6gkWVUWbEU7a7kaRn008u
+	 GLX8dJjmxt66cvFrR9iUNIg14UWfkTgiMM3XMYhfMiAeCrkxgpXjnS17l6B8PBx9Ffg+w
+	 oRffsX61QoJ3bv/vS0uatYEKP4/5FEyfaS+PRSXBehlptFVugbRDlSJ0E95t1GHQFXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI1FdjQd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4qISkny;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE838606A336;
-	Sun, 13 Dec 2026 21:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8219F606A680;
+	Sun, 13 Dec 2026 21:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI1FdjQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C6D1F0156E;
-	Sun, 13 Dec 2026 21:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4qISkny
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35AD91F01562;
+	Sun, 13 Dec 2026 21:30:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197416;
-	bh=VO1ALT59/T4NbAK0AsOf+kgRfYWzGuMC29XmMaJtWvc=;
+	s=k20260515; t=1797197429;
+	bh=W0DbCMKWGL7GyeVTO+dFCIbFKtA00ToD7ReYRJG4pHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MI1FdjQdiisE2s9wHYoqS9CD6MLkj5loxNQ+tZJ5pTmGvFldBYyilXQ0PDhUK88YX
-	 zFC7YAlRC6f3X9rba5951Q+GAX1x07HiODV0p7tBIz3yKOq0kLGsMxdc6l6jKsYLKk
-	 c9PJLK5px5/o5bubJdY9QGcSJl6EzCC9MZ2i/E5htSoz5LZJuY+0LXr6+JAMMkPhJu
-	 awm6ZHisgU6Kp+eZG0vPPAfEURKmMIkTSttPZ8hKkcjrwnpJxkXP3QEO99v0xYuBtK
-	 d5+YuQT1ejdQWsFs28IvNySQjXo1paoDdfiCebCl7RM86EbldWykqFjY+zBe23MpJm
-	 b5rDGUnSIzl4A==
+	b=O4qISknycRTVeskVRfvVQaGFpSb0Rj9n+cZDyqhuT2koM84FXhddgWDC8j7ZLZmwM
+	 b4nMK5zIYRsCvrqsrQvtyQLxSMpoap4LPIB52tXWEBMzKkKagDMw1GXd157aCKi8kH
+	 x38481+2fO42RBgukYOqwqFqQiz9q/u0nAAUx7b+609fqw6OxUo/WKWNYQfwcQa4GI
+	 DAl3Y9JyUb1RFSewJxjKxbzUvfA8KfscHrpMnOmY9jyUldvHFtLT2/RwSRiP5baVLh
+	 Zz6JB9TzaWi8erl9qqiouo+9Rx38lESphwwdVHpOBSyy+2kGQpleo7BwN3Ups37/Ja
+	 cdjLgjMn4LsOw==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 8/8] common/config,rc: move BASE_FSTYP handling out of overlay helpers
-Date: Mon, 14 Dec 2026 05:29:42 +0800
-Message-ID: <20261213212955.3854161-8-zlang@kernel.org>
+Subject: [PATCHSET 2/3] fstests: converge base fs runtime paths on the mode helpers
+Date: Mon, 14 Dec 2026 05:30:11 +0800
+Message-ID: <20261214053017.3854084-2-zlang@kernel.org>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261214052942.3854084-1-zlang@kernel.org>
-References: <20261214052929.3854084-0-zlang@kernel.org> <20261214052942.3854084-1-zlang@kernel.org>
+In-Reply-To: <20261214052929.3854084-0-zlang@kernel.org>
+References: <20261214052929.3854084-0-zlang@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -62,104 +62,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Keep FSTYP and BASE_FSTYP management strictly in the generic upper-fs
-entry points rather than duplicating it in the overlay specific
-helpers:
+Series 1 generalized the base fs configuration model and introduced
+the mode helpers (_is_upper_fs, _base_fs_mode, _is_base_fs_managed).
+Runtime consumers in common/rc still gate base fs special cases on
+FSTYP=overlay checks, which cannot distinguish between config modes.
 
-  - Drop the redundant FSTYP/BASE_FSTYP assignments from
-    _overlay_config_override(), as _upper_config_override() already
-    derives BASE_FSTYP and applies the requested FSTYP.
-  - Move the FSTYP=$BASE_FSTYP restoration from
-    _overlay_config_restore() into _upper_config_restore() before
-    clearing BASE_*.
-  - Fail early in _upper_config_override() if an upper fs is
-    configured with a block device TEST_DEV but no BASE_FSTYP could
-    be determined.
-  - Switch _has_metadata_journaling() in common/rc to use
-    _upper_config_{restore,override}().
+This series converts those consumers to the generic helpers under one
+rule: fstests operates on the base fs only when it owns it, and
+legacy mode treats the upper fs as a local fs.
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
----
- common/config | 17 ++++++++++-------
- common/rc     | 12 ++++++------
- 2 files changed, 16 insertions(+), 13 deletions(-)
+- Patches 1-2: Switch the tmpfs base cycle mount pair (1) and the
+  shutdown family (2) from FSTYP=overlay checks to
+  _is_base_fs_managed().  Patch 2 also introduces _is_base_fs_owned()
+  and its test/scratch variants so fstests does not touch foreign
+  mounts pointed to by legacy directory sources.
 
-diff --git a/common/config b/common/config
-index 5d23f3c2..f28bde9e 100644
---- a/common/config
-+++ b/common/config
-@@ -864,6 +864,13 @@ _upper_config_override()
- 		mode=`_base_fs_mode`
- 	fi
- 
-+	# An upper fs on a block device needs a base fs type to manage
-+	# the base fs; fail early if neither the config nor the blkid
-+	# probing provided one.
-+	if _is_upper_fs && [ -b "$TEST_DEV" ] && [ -z "$BASE_FSTYP" ]; then
-+		_fatal "FSTYP=$FSTYP with a block device TEST_DEV requires a base fs type - set FSTYP to the base fs type in the config or environment"
-+	fi
-+
- 	case "$mode" in
- 	modern|legacy)
- 		# Fail early, before any test is run, if the determined
-@@ -889,8 +896,9 @@ _upper_config_restore()
- 		;;
- 	esac
- 
--	# The restore above consumed the BASE_* vars.  Clear them so the
--	# next config section does not see stale values.
-+	# Restore FSTYP to the base fs type and clear the consumed BASE_*
-+	# vars, so the next config section starts from a clean state.
-+	[ -z "$BASE_FSTYP" ] || export FSTYP=$BASE_FSTYP
- 	unset BASE_FSTYP BASE_TEST_DEV BASE_TEST_DIR BASE_SCRATCH_DEV \
- 	      BASE_SCRATCH_MNT BASE_MOUNT_OPTIONS
- }
-@@ -917,10 +925,6 @@ _overlay_config_override()
- 	[ ! -d "$TEST_DEV" ] || export BASE_TEST_DIR="$TEST_DEV"
- 	[ ! -d "$SCRATCH_DEV" ] || export BASE_SCRATCH_MNT="$SCRATCH_DEV"
- 
--	# Config file may specify base fs type, but we obay --fs overlay flag
--	[ "$FSTYP" == overlay ] || export BASE_FSTYP="$FSTYP"
--	export FSTYP=overlay
--
- 	# 2. SCRATCH/TEST_DEV point to the base fs partitions.  In this case,
- 	#    the new BASE_SCRATCH/TEST_DEV/MNT vars are set to the values
- 	#    of the configured base fs and SCRATCH/TEST_DEV vars are set to the
-@@ -959,7 +963,6 @@ _overlay_config_override()
- 
- _overlay_config_restore()
- {
--	[ -z "$BASE_FSTYP" ] || export FSTYP=$BASE_FSTYP
- 	[ -z "$BASE_TEST_DEV" ] || export TEST_DEV=$BASE_TEST_DEV
- 	[ -z "$BASE_TEST_DIR" ] || export TEST_DIR=$BASE_TEST_DIR
- 	[ -z "$BASE_SCRATCH_DEV" ] || export SCRATCH_DEV=$BASE_SCRATCH_DEV
-diff --git a/common/rc b/common/rc
-index 8f812abc..3edeece1 100644
---- a/common/rc
-+++ b/common/rc
-@@ -4404,16 +4404,16 @@ _has_metadata_journaling()
- 		fi
- 		;;
- 	overlay)
--		# metadata journaling check is based on base filesystem configurations
--		# and  because --fs overlay option saves those configurations to BASE_*,
--		# adding restore/override the configurations before/after the check.
--		if [ ! -z $BASE_FSTYP -a $BASE_FSTYP != "overlay" ]; then
-+		# The metadata journaling check is based on the base fs
-+		# configuration: restore it for the check and override it
-+		# back afterwards.
-+		if [ -n "$BASE_FSTYP" ] && [ "$BASE_FSTYP" != "overlay" ]; then
- 			local ret
- 
--			_overlay_config_restore
-+			_upper_config_restore
- 			_has_metadata_journaling
- 			ret=$?
--			_overlay_config_override
-+			_upper_config_override
- 			return $ret
- 		else
- 			echo "No metadata journaling support for legacy overlay setup"
+- Patch 3: Gate upper fs source validation in
+  _require_scratch_nocheck() and _require_test() on _is_upper_fs()
+  so it applies in both modes, and have _scratch_cleanup_files() fall
+  back to the standard mount-and-clean path in legacy mode.
+
+- Patches 4-5: Gate capability queries (timestamp range, non-default
+  seek-hole behavior, metadata journaling) and base fs repair on the
+  ownership helpers (4).  In legacy mode, the upper fs falls through
+  to its per-fs case, and overlay now reports no metadata journaling.
+  Convert generic/009's ext4 base fs zeroout quirk to the same
+  helper (5).
+
+- Patch 6: Refuse to mount overlay in managed mode when its base fs
+  is not mounted, preventing tests from writing into the underlying
+  filesystem (e.g. root fs).  Legacy setups are unaffected.
+
+For overlayfs, modern mode behavior is unchanged while legacy mode
+consistently treats the upper fs as a local fs.  Because the gates
+use generic predicates, future upper filesystems (nfs, cifs) will
+inherit the same runtime behavior once wired into the config model.
+
+For more details, the full branch is available at:
+  https://github.com/zorrolang/xfstests/tree/for-nfs
+
+Feel free to pull and try it out.  Any review comments or feedback
+are welcome.
+
+Zorro Lang (6):
+  common/rc: use _is_base_fs_managed() for tmpfs base cycle mounts
+  common/rc: use _is_base_fs_managed() in shutdown helpers
+  common/rc: pull upper fs checks out of per-fs case statements
+  common/rc: delegate base fs capability queries via ownership helpers
+  generic/009: use _is_base_test_owned() for ext4 base fs zeroout quirk
+  common/overlay: refuse to mount overlay without its base fs
+
+ common/config     |  20 +++++
+ common/overlay    |  18 +++++
+ common/rc         | 182 +++++++++++++++++++---------------------------
+ tests/generic/009 |   2 +-
+ 4 files changed, 113 insertions(+), 109 deletions(-)
+
 -- 
 2.56.0
 
