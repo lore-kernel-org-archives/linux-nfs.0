@@ -1,98 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143459;
-	b=Qz0WRMMswiu+b+p49fSoM8O5X4ngLhMN7hnTCwbwu+wHvH2/Z5JaTCXJgEzQnngoVtuo
-	 opaXiU/404mK5ESnE5bVoQHSPNuy6d2KkKISHLxmzQk6KAvhnfUu+I1xR4qwpSSr4GCNg
-	 3iLgtjtXLr1h7zo/E6rUDQQThtVR6vflVWarKrl3bV5uL+syT8pAwAejgZ3PXhiT8kLd4
-	 WhLsi4v0dWrSSSvEGrwZkByTpro4PmdufKDKnoa/UMIh1kw4WW76jWaTlhWfPPIkdC4KO
-	 Q9S/bN2pwNjIjTEyA1xbaOVGmF/d+egQtyM4LbLOIPnTxbzJd7GhbH2s1Sw5hweo05g==
+	t=1797165678;
+	b=NEOY7XqETku4PrvD3E1jEfwJU8GBZBflqWnlAjq1dIN369UB8nj40QpbS1/RXv8pD+eA
+	 /y73dEj8ll8sfdYd+J3Zt6QOHjcNPjQzVSE43ZtAz8qJojLeUDq2E8zqe7lvJI8kYbmWD
+	 MybNbkwlFZupE8kkb4SstUpTrO54tEGow4gX3FGhO6ucI8irOP0kPkHN591hnAMICXUEo
+	 wCWXe7leYoN4LHz73KNShCzIeirbcWmmqABK0ntiIm4K/7UTK/lpHQtEgeVS6WgMWnwI2
+	 QdXJ6RKIVWQSsiQpQeQ2VUozv1YyKQN0WyEj1u+MjD4Me0lZ60Q25/bm6BqeQup3dUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-	b=ayjzsTMkdRIAwR6MellaPxQtuvJ8APB507MTeHxNaqu21hhjSnpe5I30aNbxA4qeBJSD
-	 AcpjxD0DZNROpPe32gdjuDT2dqVqe6rAakDEvlEvFZktAeZpPK3JQBuxTGJ9Zb7p9jz7U
-	 pR/V9u0W21FiLpOf8utszy27DqQwSnGwyYbQJdEPCinnfPYNKzm1E121fDWXEVWtN0yba
-	 /yxHphdiW8BLiDDEzX+J6W8SM6sjKDvboc7N5BHtnvjo2lCZKY0G5Jn1IM709cCHfurPr
-	 1/hIUc50o/CcyKT/eAib2jIYAyDbRY1iehFxSiIcaR3Db/Dj0/rSe5v84LYcKA5xc8A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
+	b=jf/ihYtq+737Ge2tfuRvVxYYUW3K+15q6zkcYyWKt6cDXGs2LEELVLcTlq+EWoMGd8G7
+	 /781iZXK8liHT/Xcrru3ZYJTSajdGkbUgQFMOpaLuB3w/4EJW0s1eG9fihsENW9D01PnP
+	 KVmlDUx3NjZcEyOZzdjqAQ7PbBwy1rCJBjncysSbaA/aqLUdz8lo5CDHZ1+dfJINVGDVd
+	 UcI2z4MX2bTK3iiK26H4EkfJfDXVtMPpun9f1feZBzinJs0CKAzR0zjziKEBDBZbieaPM
+	 ZY4B1Try7Wjgpe6GQjT3wHYN+JLaBv20uogPSJXGzDvnN0TzLRZpZtvPVnTVNUuX5rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dmarc=pass header.from=vastdata.com;
+	spf=pass smtp.mailfrom=vastdata.com;
+	dkim=pass header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b=VyWF1o01;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9046606A33B
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 06:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9046606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D99E606A31D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 12:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D99E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vastdata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vastdata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9496317b730so294229985a.1
-        for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 22:30:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b=VyWF1o01
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1319160f8f.1
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 04:41:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797143457; x=1797748257; darn=vger.kernel.org;
+        d=vastdata.com; s=google; t=1797165676; x=1797770476; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-        b=Xa6kYa1aoFSLripOImkEBKCSFe2nIEvBIVkda+t2PcdBG8I92oJ0+emxZMQEo9XmgS
-         5qopmj7kumlrQv0cMGRY7YmsXmhTD5VoC0vSONIQTR4oIuJTTlM5V40AHhmu9X9XGf64
-         WQ3/E6975WVB95NcYbLhS29hnrzB28OBrIfri7xcYduNtzWicrNtVyoWIBvho7khMXZn
-         pQDVXZ+3udvLTTrGd4NFr2+tB7xrIJbyqje2R1PYGN++0ZOvVt74AHIynwVdkYHGglJm
-         Sk25UT+CKALPRT3UCIhGOzXosYWQ9a3IwHaRW/PGsiSXTreMt9XfTNKvCUEuRLxpr2rd
-         OfZg==
+        bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
+        b=VyWF1o01+rF4IMpaBqTXvvV7Vaxc396iX6kSQ0hN8gxks6h87Pj2ofY7hsBZgwMt2U
+         1+OhtQ2d6dgyUv39GoKlb1Z6hma+WTq+u1eciW1a30GUjPR35fr3qtTmfM2x6/+jmKXH
+         NoIrjhufUeVs3Gma1+txYyE4+meQyvcrv8kieUtWmnz9lC7VulkiGKLWsqKR9lm/TkaY
+         tuRGzdgX88fmBzGV9G8UkAtEIyNk8DLUO2JmLabeflt/EKEpDHn8GALateNtPw10fyM1
+         lTv21VaLCNcwgAEbPmTHb/UEmn+cBq07ULWjuNBnyb4DfRb4gIfzjWuIqBEDK5mM0WFW
+         qC2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143457; x=1797748257;
+        d=1e100.net; s=20260707; t=1797165676; x=1797770476;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-        b=2FpuLR4Onw9lkFr1GaiSk+I722htyJsAWmVwAnpTpLuSSfuVoMzZ6FC/mFlj6dnAND
-         lcAzXFl5ouRXWTxHOwlUKMaaY7h27x1sqsnz1h813IrzrV2RsAtGeCxgGvkRld3XANrB
-         2mJbwUP+zdCgeFyIxBAyMsATSxLiBbMMTt36npqlNhnpEuVnaRlSoeIVVQgoGQsGSln+
-         V6z4vyW7vyFRvcf3DIMHZ+u8fwFDLqtUXEaOAD0acRLoxC80u0dfVEB6Qik+GXWpmMDw
-         MybTdFMW38Q7fy3tf9TU49eOyeSx7TdsgiU5fGMA1J59SAEfCioTyyK7tHc05J8IrV3F
-         g2+Q==
-X-Forwarded-Encrypted: i=1; AL+hErF/yvWbOt/Ms1AprVJioFyU4UoqTNX63MdseDy5eFZuib0WsNYDCCZoQFTRlktvvMezInpKCtzx2Hs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+fn0L/HyTDn2GgybzTMa8YQyp+9kf61HXV+9+J/qfg+E83omS
-	YgpDY2d5xTEpYE2CF2bsyjkdpl0scTyu9onZML5uVjnOi7i1fJ7isd0B3nOK/tCrYpw=
-X-Gm-Gg: AZFdTZcCzXVznqQjT3RTmRJyHpv5ciACiW45iJA56x6gdOVJMf3ux8h6+jwT5Fqz7Cj
-	qTg6deM1qn7eHvkviU1TxRc1Xmxthjpbk6k5NhC2CChP8cPqyVQlDjHpdTReFf0dWp0NtqCX3Qv
-	XxX03XZQc7zmOLdH7TFcQMn/ASukg3nUatxsxCCuSjUjuQLF+2eyMWij6/V0wMPaQAtowrLSH/Y
-	UZJ8iBNRnS5b0u+V7HvmsEGyWmdHRuzcZSoYe/71BGOVt/nbHGd/lPPHpTqTB4J24u/5KrcLLdJ
-	1RcE4o8RHCjVhFZxoO/sgk3BMtqSIBX4TsUiviTsSZAZEnSamaSjImOKFC00ohAR6EzrlsYjiSl
-	AGKc+c1qZu+FSxj4uu6Y8CnYgZUeB4hipWCH5QgwgEMSxAMwEoJVBZ9D38iYjWe5VeFGGK4lEhx
-	Rz2RQwVWgLPeRc0o6WaZpJ4DAOMst35U2sg3tYn9SCb9xlSc/1cdBE8DDHg//dQIuNOnHpHPpJJ
-	/5/V2RMaF1hNsmq1lwX1DrxHZ5DaTSnwmlHqZcsUN8S+lckSo9h85010S1Txh+V25Rhd4NNYa9V
-	M1u//Dc33TYu6TCp9V2sIx8DVZcSUrwjH7YI62shaA4xaKyiTAbctfN75tuIvx0Dy0R2O9QX8aZ
-	TLvRHK0KSovT6Js5BhVBFBBU=
-X-Received: by 2002:a05:620a:3181:b0:93e:fa30:f1da with SMTP id af79cd13be357-94b0035c132mr585509985a.45.1797143457512;
-        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c1efb8sm7384386d6.26.2026.12.12.22.30.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Subject: [PATCH] SUNRPC: Advance cache readers past oversized upcalls
-Date: Sun, 13 Dec 2026 01:30:56 -0500
-Message-ID: <20261213063056.29646-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
+        b=Um0bND/6UdtJQrkvy7fxEHMbuln4n2bwx5IX6bUJH/PcpCsz1HW3AcARixM2fuQ/5Q
+         PQi4mt4D0ciG5jNK2N92WyTvFFDTH6khUot2t0Fe0svdvQU/JV+v5F+w5tztgkIsuUiR
+         IsYaG2mq9tU0vDIMleaJIyJljbOUWQmC06W/gkAaRFfad1iGiorKCvSpClo1mBT1kq5n
+         PmxcxjBlEfnbC0gz483XG/xs+ZmQHMW2IoItkqeKkSzpUx9YWGsmyeiQNJGtY38bwVR/
+         mcY7wQFk4ryDqhqftN8uljFxzJ1W1sQVh0902ft/CMkIvL0lx5Lapx7SSvVHEalMVd3H
+         KlSg==
+X-Gm-Message-State: AB4q+uEWdlctptUN3aplIRqhkd0FtyEyhyz0iZ0FgZuhxnMJ8mDeDLLj
+	cZ6KeNQLtRJBUmWJxqlZKVtdXOESEg8sf6mdtyPA6xC3hfMaYyjQ85AsA5lvN9Cmgz5cuxwiEbK
+	eLmuIegQ=
+X-Gm-Gg: AZFdTZeQBz3Wz8w0Fclo055TWmGWYmXQssvvgl1cCayxL2j/QbE/Gm6aadpVXFApFaj
+	+JyoPUlXTBqo55P5YyTx/ojO5cFT7FUlfD1awROQhdRjFXKKiMw761pxzKyRSbyanGCqPbaF5jp
+	R9tjubKwKHN4pHkDB56dEXcZoQpNGo9Po1/EjZyS943e7oNBg/9XF1lXc9lh8PM7BFxwtneTGIy
+	c0IEPDFmv+6cRdjOKTtEUiBETVDbnP3Hw7Vpm5kDr1vecWKR3tqOf++amg9vRBzFvQSYU1x66AV
+	JkFdu5WleW6IXizIaWgB1vL5LmKIhILbIuVl149qCK4l2FLO2KfkrCScEITcWzHcd93q4SAzLyW
+	AVeM4dRFC68gxQNjRqfVHeEcOUqT6geG+6lAkOa/zCA6d3+dnr0eu+M+M1nY48ISj91OiC4/uFS
+	IfS38lvcuAZO26aTQzisvDDkeXplLvySVqKCpJKVTNVawzX9enHKho00Og2+l9IHA6YDhrn8wkD
+	FCiAWLsIiqjwl04LOhVlPmnjKvtDtxIUHgLPwWMh2UZXSOQWVKhLA3nK4qpjqhzByOsGP8TZtCp
+	DKl2hOO27W1EFW6zssVO16KEp6zZDeCN5SsIS2wBn4JicEwPekAunhsodF8OOC5fVs+Px3RFaON
+	92xbWQhY+CKS9X2U=
+X-Received: by 2002:a5d:5f49:0:b0:4af:e519:ccce with SMTP id ffacd0b85a97d-4e4e3405ce1mr7380864f8f.6.1797165676430;
+        Sun, 13 Dec 2026 04:41:16 -0800 (PST)
+Received: from jupiter.vstd.int ([192.116.95.190])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73add5sm3591354f8f.57.2026.12.13.04.41.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:41:15 -0800 (PST)
+From: Dan Aloni <dan.aloni@vastdata.com>
+To: trond.myklebust@hammerspace.com,
+	anna.schumaker@hammerspace.com
+Cc: linux-nfs@vger.kernel.org
+Subject: [PATCH] NFS: prevent matching against uninitialised dentry->d_time
+Date: Sun, 13 Dec 2026 14:41:14 +0200
+Message-ID: <20261213124114.1468192-1-dan.aloni@vastdata.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -104,47 +96,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+We saw an issue where an NFSv3 open or stat kept returning a stale answer for a
+name whose parent directory changed: the file that used to have that name, or
+ENOENT for a name that now exists.  The answer sticks until the directory
+changes again.  Most uninitialized values fail the comparison, so the next open
+or stat looks the name up and returns the current file.
 
-When cache_request() returns -E2BIG for an oversized RPCSEC_GSS INIT
-token, cache_read() returns the error without advancing rp->next_seqno.
-Subsequent reads keep returning the same error even if there are other
-upcalls waiting on the channel. Advance rp->next_seqno before returning
--E2BIG, as cache_read() already does for -EAGAIN.
+NFSv3 lookup of a name whose parent directory changed on the server:
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
+  nfs_lookup()
+    dir_verifier = nfs_save_change_attribute()     cookie = N
+    NFS_PROTO(dir)->lookup()
+      __nfs3_proc_lookup()
+        nfs_refresh_inode()
+          nfs_update_inode()
+            nfs_force_lookup_revalidate()          cookie = N+2
+    nfs_set_verifier(dentry, dir_verifier)
+      nfs_set_verifier_locked()
+        nfs_verify_change_attribute()              N != N+2
+        return                                     d_time was uninitialised
+    d_splice_alias()                               dentry hashed
 
-Fixes: 0c217d5066c8 ("SUNRPC: improve error response to over-size gss credential")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+The next lookup of that name reads the uninitialised word.  On a positive
+dentry, bit 0 set makes nfs_verifier_is_delegated() succeed, so the client
+skips the directory-change check, stores the current cookie, and keeps the
+raced name-to-inode binding until the directory changes again.  A full-word
+match in nfs_check_verifier() does the same.  Any other value fails the
+comparison, drops the dentry, and costs another lookup.  That is the common
+case.  A negative dentry does not call nfs_verifier_is_delegated().  It is kept
+only when the whole leftover value matches the cookie, so it almost always
+takes the extra lookup.
+
+This change initialise d_time to 0 from ->d_init, which __d_alloc() runs before
+the dentry is published.  Too many paths allocate a dentry for a store at each
+of them to be reliable: lookup, the mount root, readdir priming, open, and
+sillyrename.  So it fits to initialize than to change all these sites. The VFS
+also links a child into its parent before ->lookup runs.
+
+cec08f452a68 ("NFS: Fix dentry verifier races") introduced that return.  Before
+it, a cookie mismatch took a goto that still assigned d_time, so the next
+lookup compared the old cookie and dropped the dentry.  The commit correctly
+stopped that assignment from clobbering a newer verifier stored by a parallel
+revalidation.  The same return also skips the first store, which is what leaves
+d_time uninitialised.
+
+Assisted-by: Grok 4.7 xhigh
+Fixes: cec08f452a68 ("NFS: Fix dentry verifier races")
 ---
-Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: after a
-2300-byte token, the next read returned E2BIG before the fix and the
-queued upcall after it.
+ fs/nfs/dir.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-A reproducer is available on request.
-
- net/sunrpc/cache.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
-index 871ba9562684..f51eb8485045 100644
---- a/net/sunrpc/cache.c
-+++ b/net/sunrpc/cache.c
-@@ -867,8 +867,10 @@ static ssize_t cache_read(struct file *filp, char __user *buf, size_t count,
- 
- 	if (rq->len == 0) {
- 		err = cache_request(cd, rq);
--		if (err < 0)
-+		if (err < 0) {
-+			rp->next_seqno = rq->seqno + 1;
- 			goto out;
-+		}
- 		rq->len = err;
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 49437037f948d..b1177ed711564 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -1978,10 +1978,17 @@ static void nfs_d_release(struct dentry *dentry)
  	}
+ }
  
++static int nfs_dentry_init(struct dentry *dentry)
++{
++	dentry->d_time = 0;
++	return 0;
++}
++
+ const struct dentry_operations nfs_dentry_operations = {
+ 	.d_revalidate	= nfs_lookup_revalidate,
+ 	.d_weak_revalidate	= nfs_weak_revalidate,
+ 	.d_delete	= nfs_dentry_delete,
++	.d_init		= nfs_dentry_init,
+ 	.d_iput		= nfs_dentry_iput,
+ 	.d_automount	= nfs_d_automount,
+ 	.d_release	= nfs_d_release,
+@@ -2070,6 +2077,7 @@ const struct dentry_operations nfs4_dentry_operations = {
+ 	.d_revalidate	= nfs4_lookup_revalidate,
+ 	.d_weak_revalidate	= nfs_weak_revalidate,
+ 	.d_delete	= nfs_dentry_delete,
++	.d_init		= nfs_dentry_init,
+ 	.d_iput		= nfs_dentry_iput,
+ 	.d_automount	= nfs_d_automount,
+ 	.d_release	= nfs_d_release,
 -- 
-2.53.0
+2.52.0
 
