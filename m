@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197434;
-	b=C1zJ8Mz1iZtaYUC9fQjqPd5PZzBT+6y3LxLhKb8IA1f2j3PdPhWWArHKbkGbPIXRkD26
-	 TvdMUB2ziN5+GxpEQRMkdjdUJjUyhs2d40FF6Kn5W34WdlqM2gHAFPDi+WLB77LzM8JYZ
-	 3V2AzzKf80OAeja4MY4xlV2eZO1H6u/FVGC7+tWyPbJOdik7fgx0+v5JganGWcAeznkCJ
-	 XJgq1nKvanO7lLaRiOAPrKQONFhIkAM0dYc4t7takWSrgPJ9Ks9cqC/RSqo9lXgbMMbHJ
-	 0XXKYRMlseVBzUwoNU7YL5w3z4N/tAcPx5pS2c+c5vPneZk3Y6+PlsckU8jFYDWLJzw==
+	t=1797197437;
+	b=B3fgGW82c4shWhLYrNEqZZHWqKoVUHqFNaLGrxKY4I3NeYEZTeEWlGHUcd8ES9fknH4+
+	 h/R9m1HSSo0x2aI4qHZvzaoHE8dOfBgIOGKVF7A/JL6Cn40C3lLXCj7lPf/CjyR1ZIYQN
+	 GKwDBqDrYlYCXmRVRMPeOPBH0Kvxn+HaisyQBMCzLH09/81Pa7pmNL0FXcIke/mAIb0u5
+	 krc99R/DL08eOgS/+jgME6p56dLXE0AqnYkokuH7nQASzdMZ0OtsQTGxYZYej1ZQlYNhH
+	 zZwh7YM71cjCYP0uUnnN/tIeP6XoBAzssCyFkjYK3PF3MrfvR7sU2T+oO7i9r0PWCCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197437;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=it2Kldm9LSC+DaADsuPMhYVLsFmxhixQoCJ66W72KUY=;
-	b=ouArHw1whRoaKVsqdgrORKTFFKuFl4K6NgUajx8fas/LNUDTt6Lj0wYBo0uLSqzfE3aG
-	 qNQtT826lBLeQa1Ida8N2FpypVO0aaL8gxN/bdccuzb/l8+Kc2qm00ZI7slprRJTQl5KO
-	 287pvvouwWjxNWKCir2rbCBQSPp1ZoTQ+PD9IlRCiUld1SXODDFa55FtqQHT9PQFetJYl
-	 2NnCGZPbgBO8d+DdFRIxn+ryZFMsGJj85ZhnHIumSstGXnXLrRHjFQdwxD0fN3mBCyPIX
-	 bt7gpX/OeM4iOUpezUQt51JlZQfz2w4bOtu1rAqX0GRo+JCwhKXV8iIRnlXle5X6ZmQ==
+	bh=1RYMEisXlm01sbxKsBe3MeyUgx+ita0lGeQNjgzX9cc=;
+	b=tcS9JvZhmovZZt7ggnKSCL00XKCcZ8qkWuIMjZJx3to2m6aKQC50zvyWo5zLVEeWgZtF
+	 wequnT1TGmi/MXszrADLeYWSsmhtXzujgVqy2nl5LIEMaL/iq1KxJE+7wfeYG8WGG8N4H
+	 RXlgKwwpr3jrTxlPJdXI58MwicK3lPoUV+fZS5u1y4BSGUz3HSjGmi8LxSnkOK+cbjBht
+	 T98qPMXSK+rb2QKScujbL2ZGMnBMq5MRAnh1eUD+0kp64QYBnA0tGdyzHSC529rACbhbp
+	 JkpxJ2QeftnT65NApDJOPwNBXCSoLJ94/2CNhI4gJxoMQbpZ2BymuyKFBPnpVgkZo2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGAVc+mT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7E4mNOf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E97C606A68C;
-	Sun, 13 Dec 2026 21:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C05606A32E;
+	Sun, 13 Dec 2026 21:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGAVc+mT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208841F01563;
-	Sun, 13 Dec 2026 21:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7E4mNOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBACA1F00936;
+	Sun, 13 Dec 2026 21:30:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197434;
-	bh=it2Kldm9LSC+DaADsuPMhYVLsFmxhixQoCJ66W72KUY=;
+	s=k20260515; t=1797197436;
+	bh=1RYMEisXlm01sbxKsBe3MeyUgx+ita0lGeQNjgzX9cc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DGAVc+mTcicrS2FwXsUkGGkRF8Fh2z3Ja0V85vQCVn7zmMDHzy7upfBxtCOMZzjiY
-	 wR5zSxrF5Jo/v/wxIC/m7Q1pwzycSjh+LKto9N23gaP1iEHLykL+vKtTei/nSH8qMQ
-	 w6DmglftbJoq398TqKeVaH64IBHVZeuqFNcEkGaLdZ03/mJadnkTdn142eVftPuYp4
-	 SxmS5Md0IVaNt97uc4bwKtVMAdbHsUxxpo3DnFeSA0ko2e45fdfcxzpwFmTRaCc22B
-	 UyLvoB65q3SyHEapk2ltzd9YfgCxQje5aYcThssz5s9ccE18SoG+PPRV5MiwTW70+S
-	 xFc/Bmo90A10w==
+	b=T7E4mNOfFMRCclM17j+obLHNI7m/w1PhFwlX4AJe2GPG0VYw7IGT4ZazP5b82jeaH
+	 ff+8IAggO5neSrsoIlDZWt3h/PLe+Mj+G5ubppIJFatrG9atO9WhNWih603b/xzFtC
+	 o1mFlby+jM68CQ7J0UYeJ0xgULymKTOP0lLr52hsMfgcFhV1VSOHH6rjJ7PbY4uZYq
+	 CbzvgbcLQHbVkrFaPPqE3/TUuL5kkJMdUdOlKU2hGwH7XbkuE6gSpzKWfOaRpsEuKo
+	 bnHKkBZ1GsRuIhJRQG84YY9zLPMma0vDvcRGR5Ff5PIbSQveHPgMRKHGiYoK2Ui2rf
+	 sFgZrgodx1IDA==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 2/6] common/rc: use _is_base_fs_managed() in shutdown helpers
-Date: Mon, 14 Dec 2026 05:30:13 +0800
-Message-ID: <20261213213029.3854311-2-zlang@kernel.org>
+Subject: [PATCH 3/6] common/rc: pull upper fs checks out of per-fs case statements
+Date: Mon, 14 Dec 2026 05:30:14 +0800
+Message-ID: <20261213213029.3854311-3-zlang@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261214053017.3854084-2-zlang@kernel.org>
 References: <20261214052929.3854084-0-zlang@kernel.org> <20261214053017.3854084-2-zlang@kernel.org>
@@ -62,124 +62,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_require_scratch_shutdown() and the _scratch_shutdown*() helpers
-operate on the base fs mount only when fstests manages the base fs.
-Gate them on _is_base_fs_managed() instead of FSTYP=overlay checks:
-in legacy mode there is no managed base fs, so shutdown falls back to
-the upper fs mount and fails naturally, matching the "treat the upper
-fs as a local fs in legacy mode" rule.  Drop the legacy
-BASE_SCRATCH_DEV guards.
+_require_scratch_nocheck() and _require_test() validate the upper fs
+source dirs, which exist in both base fs modes.  Pull their overlay
+branches out before the per-fs case statements and gate them on
+_is_upper_fs().
+
+_scratch_cleanup_files() cleans the managed base fs only in modern
+mode; in legacy mode there is no base fs to manage, so it falls back
+to the usual mount-and-clean scratch path.  For overlay, this only
+changes the legacy cleanup path.
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
- common/config | 20 ++++++++++++++++++++
- common/rc     | 41 +++++++++--------------------------------
- 2 files changed, 29 insertions(+), 32 deletions(-)
+ common/rc | 58 +++++++++++++++++++++++++++----------------------------
+ 1 file changed, 29 insertions(+), 29 deletions(-)
 
-diff --git a/common/config b/common/config
-index f28bde9e..d1c57367 100644
---- a/common/config
-+++ b/common/config
-@@ -753,6 +753,26 @@ _is_base_fs_managed()
- 	[ "$(_base_fs_mode)" == "modern" ]
- }
- 
-+# The managed mode label alone does not guarantee that fstests itself
-+# mounts the base fs: with legacy dir sources the override points the
-+# base layer at foreign mounts, which fstests must not operate on
-+# (e.g. shut down).  These check that the base fs is backed by a real
-+# device.
-+_is_base_fs_owned()
-+{
-+	_is_base_fs_managed && { [ -n "$BASE_TEST_DEV" ] || [ -n "$BASE_SCRATCH_DEV" ]; }
-+}
-+
-+_is_base_test_owned()
-+{
-+	_is_base_fs_managed && [ -n "$BASE_TEST_DEV" ]
-+}
-+
-+_is_base_scratch_owned()
-+{
-+	_is_base_fs_managed && [ -n "$BASE_SCRATCH_DEV" ]
-+}
-+
- # The per-fs config override dispatch table, keyed by the base fs
- # mode.
- #
 diff --git a/common/rc b/common/rc
-index 505068e1..f9f1c191 100644
+index f9f1c191..a7af9c5b 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -592,16 +592,8 @@ _scratch_cycle_mount()
- 
- _scratch_shutdown()
+@@ -974,22 +974,20 @@ _mkfs_dev()
+ # remove all files in $SCRATCH_MNT, useful when testing on NFS/AFS/CIFS
+ _scratch_cleanup_files()
  {
--	if [ $FSTYP = "overlay" ]; then
--		# In lagacy overlay usage, it may specify directory as
--		# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--		# will be null, so check BASE_SCRATCH_DEV before
--		# running shutdown to avoid shutting down base fs accidently.
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			_fail "_scratch_shutdown: call _require_scratch_shutdown first in test"
--		else
--			$here/src/godown $* $BASE_SCRATCH_MNT
--		fi
-+	if _is_base_scratch_owned; then
-+		$here/src/godown $* $BASE_SCRATCH_MNT
- 	else
- 		$here/src/godown $* $SCRATCH_MNT
- 	fi
-@@ -611,7 +603,7 @@ _scratch_shutdown()
- # Caller should _require_scratch_shutdown before using this.
- _scratch_shutdown_handle()
- {
--	if [ $FSTYP = "overlay" ]; then
-+	if _is_base_scratch_owned; then
- 		echo $BASE_SCRATCH_MNT
- 	else
- 		echo $SCRATCH_MNT
-@@ -620,16 +612,9 @@ _scratch_shutdown_handle()
+-	case $FSTYP in
+-	overlay)
++	if _is_base_fs_managed; then
+ 		# Avoid rm -rf /* if we messed up
+ 		[ -n "$BASE_SCRATCH_MNT" ] || return 1
+ 		_overlay_base_scratch_mount || return 1
+ 		rm -rf $BASE_SCRATCH_MNT/* || return 1
+ 		_overlay_mkdirs $BASE_SCRATCH_MNT
+ 		# leave base fs mouted so tests can setup lower/upper dir files
+-		;;
+-	*)
+-		[ -n "$SCRATCH_MNT" ] || return 1
+-		_scratch_mount
+-		rm -rf $SCRATCH_MNT/*
+-		_scratch_unmount
+-		;;
+-	esac
++		return
++	fi
++
++	[ -n "$SCRATCH_MNT" ] || return 1
++	_scratch_mount
++	rm -rf $SCRATCH_MNT/*
++	_scratch_unmount
+ }
  
- _scratch_shutdown_and_syncfs()
+ _scratch_mkfs()
+@@ -2001,6 +1999,17 @@ _check_mounted_on()
+ # finishes the test with the filesystem in a corrupt state
+ _require_scratch_nocheck()
  {
--	if [ $FSTYP = "overlay" ]; then
--		# In legacy overlay usage, it may specify directory as
--		# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--		# will be null, so check BASE_SCRATCH_DEV before
--		# running shutdown to avoid shutting down base fs accidently.
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			_fail "_scratch_shutdown: call _require_scratch_shutdown first in test"
++	if _is_upper_fs; then
++		if [ -z "$BASE_SCRATCH_MNT" -o ! -d "$BASE_SCRATCH_MNT" ]; then
++			_notrun "this test requires a valid \$BASE_SCRATCH_MNT as $FSTYP base dir"
++		fi
++		# if $SCRATCH_MNT is derived from $BASE_SCRATCH_MNT then
++		# don't check $SCRATCH_MNT dir here because base fs may not be mounted
++		# and we will create the mount point anyway on _overlay_mount
++		if [ "$SCRATCH_MNT" != "$BASE_SCRATCH_MNT/$OVL_MNT" -a ! -d "$SCRATCH_MNT" ]; then
++			_notrun "this test requires a valid \$SCRATCH_MNT"
++		fi
++	else
+     case "$FSTYP" in
+ 	glusterfs)
+ 		echo $SCRATCH_DEV | grep -E -q ":/?" > /dev/null 2>&1
+@@ -2066,17 +2075,6 @@ _require_scratch_nocheck()
+ 		     _notrun "this test requires a valid \$SCRATCH_MNT"
+ 		fi
+ 		;;
+-	overlay)
+-		if [ -z "$BASE_SCRATCH_MNT" -o ! -d "$BASE_SCRATCH_MNT" ]; then
+-			_notrun "this test requires a valid \$BASE_SCRATCH_MNT as ovl base dir"
 -		fi
--		# This command is complicated a bit because in the case of overlayfs the
--		# syncfs fd needs to be opened before shutdown and it is different from the
-+	if _is_base_scratch_owned; then
-+		# This command is complicated a bit because the syncfs fd needs
-+		# to be opened before shutdown and it is different from the
- 		# shutdown fd, so we cannot use the _scratch_shutdown() helper.
- 		# Filter out xfs_io output of active fds.
- 		$XFS_IO_PROG -x -c "open $(_scratch_shutdown_handle)" -c 'shutdown -f ' \
-@@ -4199,17 +4184,9 @@ _require_scratch_shutdown()
- 	_scratch_mkfs > /dev/null 2>&1 || _notrun "_scratch_mkfs failed on $SCRATCH_DEV"
- 	_scratch_mount
+-		# if $SCRATCH_MNT is derived from $BASE_SCRATCH_MNT then
+-		# don't check $SCRATCH_MNT dir here because base fs may not be mounted
+-		# and we will create the mount point anyway on _overlay_mount
+-		if [ "$SCRATCH_MNT" != "$BASE_SCRATCH_MNT/$OVL_MNT" -a ! -d "$SCRATCH_MNT" ]; then
+-			_notrun "this test requires a valid \$SCRATCH_MNT"
+-		fi
+-		;;
+ 	tmpfs)
+ 		if [ -z "$SCRATCH_DEV" -o ! -d "$SCRATCH_MNT" ];
+ 		then
+@@ -2107,6 +2105,7 @@ _require_scratch_nocheck()
+ 		fi
+ 		 ;;
+     esac
++	fi
  
--	if [ $FSTYP = "overlay" ]; then
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			# In legacy overlay usage, it may specify directory as
--			# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--			# will be null, so check BASE_SCRATCH_DEV before
--			# running shutdown to avoid shutting down base fs accidently.
--			_notrun "This test requires a valid \$BASE_SCRATCH_DEV as ovl base fs"
--		else
--			$here/src/godown -f $BASE_SCRATCH_MNT 2>&1 \
--			|| _notrun "Underlying filesystem does not support shutdown"
+     _check_mounted_on SCRATCH_DEV $SCRATCH_DEV SCRATCH_MNT $SCRATCH_MNT
+     local err=$?
+@@ -2226,6 +2225,14 @@ _require_test_delalloc()
+ #
+ _require_test()
+ {
++	if _is_upper_fs; then
++		if [ -z "$BASE_TEST_DIR" -o ! -d "$BASE_TEST_DIR" ]; then
++			_notrun "this test requires a valid \$BASE_TEST_DIR as $FSTYP base dir"
++		fi
++		if [ ! -d "$TEST_DIR" ]; then
++			_notrun "this test requires a valid \$TEST_DIR"
++		fi
++	else
+     case "$FSTYP" in
+ 	glusterfs)
+ 		echo $TEST_DEV | grep -E -q ":/?" > /dev/null 2>&1
+@@ -2293,14 +2300,6 @@ _require_test()
+ 			_notrun "this test requires a valid \$TEST_DIR"
+ 		fi
+ 		;;
+-	overlay)
+-		if [ -z "$BASE_TEST_DIR" -o ! -d "$BASE_TEST_DIR" ]; then
+-			_notrun "this test requires a valid \$TEST_DIR as ovl base dir"
 -		fi
-+	if _is_base_scratch_owned; then
-+		$here/src/godown -f $BASE_SCRATCH_MNT 2>&1 \
-+		|| _notrun "base fs $BASE_FSTYP does not support shutdown"
- 	else
- 		$here/src/godown -f $SCRATCH_MNT 2>&1 \
- 			|| _notrun "$FSTYP does not support shutdown"
+-		if [ ! -d "$TEST_DIR" ]; then
+-			_notrun "this test requires a valid \$TEST_DIR"
+-		fi
+-		;;
+ 	tmpfs)
+ 		if [ -z "$TEST_DEV" -o ! -d "$TEST_DIR" ];
+ 		then
+@@ -2331,6 +2330,7 @@ _require_test()
+ 		fi
+ 		 ;;
+     esac
++	fi
+ 
+     _check_mounted_on TEST_DEV $TEST_DEV TEST_DIR $TEST_DIR
+     local err=$?
 -- 
 2.56.0
 
