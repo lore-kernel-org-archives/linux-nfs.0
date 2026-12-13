@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199713;
-	b=IKU6Jwbn4Sd8EMRnXDsgkAgNdNjrZaEzg/yqwdTnMFzI97860NOeT61D7ubl7P/kw3jr
-	 CuIMVTIskqtTKJoj8dJksUP/VTA4IOaEhe0lAsgVEYYaS326U7giYdlbzOyiF12IdLPlg
-	 b+lsjpo5mcaKzlkbPUQglDtvbJIMvzjklUViQrL5g1iRntad6p0foBLhrqj1Mo57QzWMm
-	 u1zEAFDd6Kk1pPVd7NxgWjhrNxz+LvItuniHzxmCPvIyuZWhkWJAsoV1X9/0KvcK5qw1s
-	 +10Vyj0bZh1uVVAHr4lzWOWWPeGqh2Kz0vBsZyPlYZhyPd1ZoeH0Mg0SSaQsOgQehrQ==
+	t=1797199716;
+	b=SDVECo3HCbcFzty3FcExVk5q8JMQ44eFmhbY5LQRRY5mZ/qohzOVLEMjBUyp6aiwhAGC
+	 7laDnutW2rxgXkEtQoUqrv1ciIK9YQeY3N2L/67br5HLz8gC9UEtOV7i0usQRBH2sKtqd
+	 4yhMJ8ibgeOdyrejcksytXNl/MJReP9RcSKybqonGaOqqeFejGw6hicLJE3rvMaMnshTS
+	 p0wnzmmf8kI5bRTbiGoITvpAir/8Dav95m/UBIPyZA1kTs/7VjR3a0oGCNfuGAtl2IMtz
+	 sy+jyB+k2AJyERN3Afg7+vpmwCU6HH8M/Sm75EdEG71Matp2WdIUumh5X+xAIZhpe8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xk6sOQO+FSjVr+C098zlfm3bkwKFAM7i2vM1fzINH5s=;
-	b=h9uloiQrBstrqeTnd+Fr6JX3gCPNIhjv35uugVufRHQwaqiPyP8yeKPmczsDmqWxNXxp
-	 9n51qSJX28NXuiidi5NjlY7ddJdM8e8L6bslm0LaLJJg6AQiXPFVIw62FxSBjhqLYTz9W
-	 QbXS0gjsFq/9IjJGOfI8dntGLAB6T2bdd/+u81M/DfJiKRcH5pVfiVKE6+epalkc9IB39
-	 c5Xe8clxofqQji4zSdVHmqUgii4NHy3A6K47hJ31+VE1UuH6ul5mExN7KSXzl7ZIo4xo7
-	 dTB3fka7h1Daxjfm7NWhAjhKEQ3nG2VDHKm4EsUJ61x97D2fIUcrN02U4MlR9/1La6g==
+	bh=+2AlMpBeOy0tBG/KJKjN5Hmtt0xE9LEkmaLi8eFSC6w=;
+	b=NqyGEMxoP4dqd/06u2MvN48lRk3eenJCR9hv34JOt5zCRk4gBpgbcfARBerB/WE9+9+T
+	 CwWgzuwm7GzBr1zLT3KHgTfJdr1YVSNSlvSD2rjdJttF1/WdPRgSNNMQOqlwuGycXsKUc
+	 /H6R4ovjBUCUJmEWXqOG49W3M5fVOUdhHUKc7qZvUWRCUA8nvcrYyqvLgUTWhbkY+lYv3
+	 aN8wSLgptjbipzAZpv4PPmPfNnX9AP2hyFAg0pvTFy9df0Vz4DaxSlHLLPsAaqJc+PlCk
+	 BF1nD2c6cPMWqJM55CriHgWLdHn+Bq1MS6A/ccrY2r3knnvyMTpeE/+B9UymcyXTWeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVk0dyR;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ce5Pt2og;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69526606A31D
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69526606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8312A606A32D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8312A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVk0dyR
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38753d0732aso1128510eec.1
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ce5Pt2og
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so1144551c88.1
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199713; x=1797804513; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797199716; x=1797804516; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xk6sOQO+FSjVr+C098zlfm3bkwKFAM7i2vM1fzINH5s=;
-        b=NmVk0dyRoEibGhgaVWm1nLbcvpH+GDXG3uI7699MoM0dmBz8qKDeG/4/rF23wvCxTJ
-         y4HpO3ys4hBEE3bMHz4UOmoVPGfRsWVH/xlkO9QZYaef9bqL5szFP9ndC0lO5Prwd+Jy
-         2MgRklJqSaRyIp/NsfiLNZqk2qjN2OfqtJb4VwMwEd4oeORf98PBbFcL85Ja8tDZezdv
-         T3OtFZEZ3Src/4uJ+U4bD4INlxu3Wm1fo1jx9mOrenEAKJ1uFP8tsDxqW8jGUpwUlvSz
-         ftP+fcbYXxJlcJwc6kV1cU9ndsKIDmBHCrtE9rEI9e9xc0tM8gK+NnZl1iOp8gdytU7Q
-         6QeQ==
+        bh=+2AlMpBeOy0tBG/KJKjN5Hmtt0xE9LEkmaLi8eFSC6w=;
+        b=Ce5Pt2ogbDDJEXHklBJ0qTfK4wt8hks3kQKyz6I8gqVPTqYonjxn0jSK73xTSPSOk/
+         sAKPmgoV6lc209dOBWoDEKZJDgoriawjqFwltydk1++V+hEdU29wWlNlbqN4b1M+4OIv
+         lsNfJ7Odol0mPIgU24JHEFIGNDtGiLxv1Fh0m4e99MbbpkhGr0GUgyn7wcaUJjSuQ0Ih
+         VXAeupDjV75kBig4gr/Gi1MteEpolM7zT6NlXSuR4g7VdZcZLpiUJcK2VhfrNmjN80xt
+         zTFbWiZf/e84tYlhzaBuOr6dtrPXo+ouwGkxG1jIETYmQDgB0iw/rKsOyDaWJK5z76qw
+         8RMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199713; x=1797804513;
+        d=1e100.net; s=20260707; t=1797199716; x=1797804516;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xk6sOQO+FSjVr+C098zlfm3bkwKFAM7i2vM1fzINH5s=;
-        b=srpNfVQPvDczWwcpkzT7jHk4xdVpfQr8D4dOZj5W6Jh6S/SrAEtIUNrb+NcQ93zuRQ
-         Hd+/w+z0/mACw2SfNV8zWg8d8+5kMC9XNvKbp9dNK+3sTckOQ4hi26Knhbr/wQ/cCUzE
-         3nonuM/b3GczbxAlpcGosu6Ac5GT2SpEe7mganbuxQuj5a+Cdz2iyOFw0tMon9rMzDLE
-         vs5cH57D02nWeN9lMEIY3/KK3WjQh/9xwHAvyV4zMMv6k7jHQwxmf0L9C6ffQ7n3xMLh
-         bGxJGkmjDFAH6ZDFb2dVltzL7GjTky4GMeRMYXtaEkplqJM3WIgX3+PJrJQGPyRMIKQ1
-         mXOw==
-X-Gm-Message-State: APuU4Z8Kznzp4pr5PFJxhoiaeHmulluR8NF77pXckGqbI9vFVHnQGcfx
-	NC7JA0btKU3dX/QWTj+CBHRaquSGv5OuA4fOPk8N6i3Q2V6TR53jeXY3
-X-Gm-Gg: AZFdTZfGyqiSqgtNXQMN1gq4er7rL4K6sXx3oWZ/tO/zalJK1aVPe4uaXKO+SeO9X6O
-	FYUyOkDOkXuVSIoMxrxiYCE8jhztHIqIIJst3g6buhp2nciG2a1bHqEgoaTcJl9EsGLpfP/EX2A
-	wToMyC7mMgrybe0TkhsnccEGj9svnaCW5/XnVRvTKlQgEVc/kXTa6R7UnRu1ZkLwEOr1E3/q6QP
-	FpJN/JmfiFg73rYehiL1I9mHb2UGoAFhbhh8nPGYqfOKwkJKrdowK/RX20Ym3wvRqSPMJkvpFeE
-	eqKlVQKpzDIVWs+8Xk142c/ZsYjwBfz6kutpM8Muppes1JibWxsGYicJMDIOEx18WDHLqPBr5r1
-	RSYqmU4IBbX4P3YAxvK/wFsuTlVD6rRhQlYMdD0t/buZusJ3BpxlgkgPjKx7h0sIgeTfk6dgtoj
-	sHUeKwjeQ/nMZP2VxVXljHEw1k30JsJ4Kv4amgrKzTLjKgeUer/D6R42DWlNa9ViD4USTXKSNHt
-	l6vnnvUZklx/CVKNzK2sQaQ2y7z8O9dVy0SbTHgTay7qkLGXIsBlmgALMR+5cWQG8aHx0B+DN8j
-	6m0pQ2UhiSiIjZVNxaKaEp5mlOcoMfTXNyPyFhL3xt5g/l8j4Wo3rNVKyVN2dSFNqBdjuBH6Tsi
-	mM3r7iNGBVpfFAxEhDkCQ5qvu8FNw4Os5NHNBW1iQoBIUCs8KdzIqzydQZpbO/NsnfgWu2jaqIK
-	BvYsHP5W4Kx6ot3Q==
-X-Received: by 2002:a05:701b:428b:20b0:1b5:9f79:cbf5 with SMTP id a92af1059eb24-1b6253732bbmr3270557c88.35.1797199712326;
-        Sun, 13 Dec 2026 14:08:32 -0800 (PST)
+        bh=+2AlMpBeOy0tBG/KJKjN5Hmtt0xE9LEkmaLi8eFSC6w=;
+        b=Ihcnwj5zHsSg313E/Q808dQTk+7pW9IZxxKIMiN5TEwYW5KXIO619aYiAXy5WG5GWf
+         S/tfPhMGbVOgyqEZjOIEhhKtcM4xmfcmDN/GAdxwZlFhzRWcDjwpAEeqecWjki0l53/U
+         tXHz4i+cHRrcJ66FgHkoA1usjmn6Ft6PqW5NEQaxhV4RjwQcxdD/PDKoztuU5xLLlEix
+         xeC7GkUG2Sbph88joOip48ico1DeXRo/PShRfonW+NtqhgqVplPjRZnQKd9EuvzcjhFh
+         ryT+rdnvlzR/NDueHKcE0Cp5I25jJQE3lj7YNzjtW/pZvh8k82WQRBCf/g7f14mHT9xi
+         MpCw==
+X-Gm-Message-State: APuU4Z9HM0+ANfp2K/vh3mjhA7xWG/gDad0/x+PG2xTRuNhoGgoSchgu
+	uy8kaiulDQsgX42shxjgurg6SDyqMpjHhFQzdWq9R5ktZffEQsBttsJn
+X-Gm-Gg: AZFdTZeADS46cK96FM8gl+8ZiTSyMgeY2UZICw3loY20GF6+Tm0I3jz2tVcZvOlVbde
+	cvtVRAcu/yIHMW94u06CQ7wF8WawxHHr2taO3TsBpe253onx0KmJAek5qZ48QjSS2O47xGALi+U
+	47lfJDc/tYFmYXRoVEkjBIn+oXlslo2DxzO14X2JBe0LuBv8r1l1d5rsTz+ea21G44EP6Y7qnG1
+	iYrZEG7jhCdhhj6VexV8qqlIirlWavbYkpnGvdT4prEeF/ROKRcba16BtcSkmX6LcfWS6HOunpB
+	qt9G56ZtzHxY+pBPGUG09wWjd4CtJ487ixvO0JMKi8RVvnXbB2wcNuXoz5TEfJxJlNceGYfi1jq
+	LzZDg53NJuvPHswbAfJy9nCxpA5999lkM6P4sHjac+9NXG3xeP8kexe/mAtVx1abVYxXrme4XpC
+	pb8rIIi5y2rblxOHiEg+Izx7oPGffhJXXHXtKQTilbSeNIJUT+/5X6cDYSMkcrMjcH5DkP9farl
+	mgSeBucS5AJVHB+CEilJ+7KrMTxE6plSn0Er5xMBHb7hi9UhBiolUhrUenAjwPusY2QcF2/7jct
+	rMhXIOLwkGwT0PeoRIvnwV5yM/KAOdE4AUX8CBq8FPtDXly5KXzX2BEfFOuEgVEzCp0mmTTLScY
+	VGHGw8x9XOYFLbfTNYC0s1opdUmDoK+TYouksMhEfp8TFDKHodE5r3ZkIrH5hiB2kbm4jZ9q5Jn
+	/Tn/IZK/jnBfXAOQ==
+X-Received: by 2002:a05:7022:5f1c:b0:1b6:2dc5:d351 with SMTP id a92af1059eb24-1b62dc5d6ffmr2001865c88.21.1797199715517;
+        Sun, 13 Dec 2026 14:08:35 -0800 (PST)
 Received: from localhost.localdomain (2400-ec40-1112-5b00-744b-c6c7-7c9b-d0d0.ip6.pentanet.network. [2400:ec40:1112:5b00:744b:c6c7:7c9b:d0d0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 14:08:32 -0800 (PST)
+        Sun, 13 Dec 2026 14:08:35 -0800 (PST)
 From: Evan Champion <evan.champion31@gmail.com>
 To: calum.mackay@cdmnet.org,
 	jlayton@kernel.org,
 	cel@kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Evan Champion <evan.champion31@gmail.com>
-Subject: [PATCH 10/12] server41tests: port the reboot tests from the 4.0 suite
-Date: Mon, 14 Dec 2026 06:07:35 +0800
-Message-ID: <20261213220737.5175-11-evan.champion31@gmail.com>
+Subject: [PATCH 11/12] server41tests: port st_spoof.py and the COMPOUND tests from the 4.0 suite
+Date: Mon, 14 Dec 2026 06:07:36 +0800
+Message-ID: <20261213220737.5175-12-evan.champion31@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213220737.5175-1-evan.champion31@gmail.com>
 References: <20261213220737.5175-1-evan.champion31@gmail.com>
@@ -104,336 +104,173 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Evan Champion <evan.champion31@gmail.com>
 ---
- nfs4.1/server41tests/st_reboot.py | 312 ++++++++++++++++++++++++++++++
- 1 file changed, 312 insertions(+)
+ nfs4.1/server41tests/__init__.py    |  1 +
+ nfs4.1/server41tests/st_compound.py | 52 ++++++++++++++++++++
+ nfs4.1/server41tests/st_spoof.py    | 76 +++++++++++++++++++++++++++++
+ 3 files changed, 129 insertions(+)
+ create mode 100644 nfs4.1/server41tests/st_spoof.py
 
-diff --git a/nfs4.1/server41tests/st_reboot.py b/nfs4.1/server41tests/st_reboot.py
-index 722f05e..cab9260 100644
---- a/nfs4.1/server41tests/st_reboot.py
-+++ b/nfs4.1/server41tests/st_reboot.py
-@@ -8,6 +8,7 @@ import logging
- import nfs_ops
- op = nfs_ops.NFS4ops()
- from rpc.rpc import RPCTimeout
+diff --git a/nfs4.1/server41tests/__init__.py b/nfs4.1/server41tests/__init__.py
+index 3c48484..f04cc3e 100644
+--- a/nfs4.1/server41tests/__init__.py
++++ b/nfs4.1/server41tests/__init__.py
+@@ -25,6 +25,7 @@ __all__ = ["st_exchange_id.py", # draft 21
+            "st_locku.py",
+            "st_lockt.py",
+            "st_lock.py",
++           "st_spoof.py",
+            "st_readlink.py",
+            "st_remove.py",
+            "st_link.py",
+diff --git a/nfs4.1/server41tests/st_compound.py b/nfs4.1/server41tests/st_compound.py
+index d6bc486..25acf5e 100644
+--- a/nfs4.1/server41tests/st_compound.py
++++ b/nfs4.1/server41tests/st_compound.py
+@@ -4,6 +4,8 @@ op = nfs_ops.NFS4ops()
+ from .environment import check, fail, get_invalid_utf8strings
+ from xdrdef.nfs4_type import *
+ from rpc.rpc import RPCAcceptError, GARBAGE_ARGS, RPCTimeout
++from rpc.rpc import RPCError
 +from .compat40 import ported40
+ from nfs4lib import NFS4Error, hash_oids, encrypt_oids, FancyNFS4Packer
  
- # NOTE - reboot tests are NOT part of the standard test suite
- 
-@@ -325,3 +326,314 @@ def testRebootWithLateReclaim(t, env):
-             close_file(sess, fh[i], stateid[i])
-     finally:
-         env.sleep(lease_time + 5, "Waiting for grace period to end")
+ def _simple_ops(t, env):
+@@ -123,3 +125,53 @@ def testUndefined(t, env):
+                 pass
+             else:
+                 t.fail('RPCError')
 +
-+# Tests ported from nfs4.0/servertests/st_reboot.py.  The tests keep their
++# Tests ported from nfs4.0/servertests/st_compound.py.  The tests keep their
 +# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
 +# through compat40.
-+#
-+# Changes for NFSv4.1 (RFC 8881):
-+# - A restarted server has no sessions, so a request on a session from
-+#   before the restart gets NFS4ERR_BADSESSION from SEQUENCE, where 4.0
-+#   got NFS4ERR_STALE_CLIENTID (section 8.4.2).  The 4.0 RENEW checks
-+#   become a bare SEQUENCE, because RENEW MUST NOT be implemented
-+#   (section 8.8).  A server may also return NFS4ERR_DEADSESSION for such
-+#   a session (section 8.4.2), so the tests accept both errors.
-+# - compat40's init_connection() sends RECLAIM_COMPLETE, after which the
-+#   server returns NFS4ERR_NO_GRACE to reclaims (section 18.51.3).  A
-+#   client that reclaims after the restart uses _reclaim_connection()
-+#   instead, with the client owner it had before the restart.
-+# - _waitForReboot40() reconnects after the restart, as _waitForReboot()
-+#   does, and reads the new lease time over a new session.
 +
-+def _waitForReboot40(c, env):
-+    """Wait for server to reboot.
++@ported40
++def testBadTags40(t, env):
++    """COMPOUND with invalid utf8 tags
 +
-+    Returns an estimate of how long grace period will last.
++    FLAGS: compound utf8 ganesha ported40
++    CODE: COMP3-40
 +    """
-+    oldleasetime = c.getLeaseTime()
-+    env.serverhelper(b"reboot")
-+    # Wait until the server is back up.  connect() blocks until the
-+    # server answers.  Drop the cached sessions and client IDs, which the
-+    # restart destroyed.
-+    nc = c.c # the NFSv4.1 client under compat40
-+    nc.c1 = nc.connect(nc.server_address)
-+    nc.sessions = {}
-+    nc.clients = {}
-+    sess = nc.new_client_session(c.id + b"_lease")
-+    newleasetime = _getleasetime(sess)
-+    return 5 + max(oldleasetime, newleasetime)
++    c = env.c1
++    for tag in get_invalid_utf8strings():
++        res = c.compound([op.putrootfh()], tag)
++        check(res, NFS4ERR_INVAL, "Compound with invalid utf8 tag %s" %
++              repr(tag))
++        if res.tag != tag:
++            t.fail("Returned tag %s does not equal sent tag %s" %
++                   (repr(res.tag), repr(tag)))
 +
-+def _reclaim_connection(c, id=None):
-+    """compat40's init_connection() without RECLAIM_COMPLETE, so the client
-+    can reclaim (RFC 8881 section 18.51.3)"""
-+    if id is None:
-+        id = c.id
-+    client = c.c.new_client(id, verf=c.verifier, cred=c.cred)
-+    c.sess = client.create_session()
-+    c.clientid = client.clientid
-+    return c.clientid, None
++@ported40
++def testLongCompound(t, env):
++    """COMPOUND with very long argarray
 +
-+def _get_deleg(t, c, path, funct=None, response=NFS4_OK, write=False,
-+               deny=OPEN4_SHARE_DENY_NONE):
-+    """_get_deleg() from nfs4.0/servertests/st_delegation.py, without the
-+    4.0 callback server: NFSv4.1 delegations use the session back channel"""
-+    time.sleep(0.5) # Give server time to check callback path
-+    # Unlike the 4.0 original, ask for delegations.  compat40 adds
-+    # OPEN4_SHARE_ACCESS_WANT_NO_DELEG to every OPEN unless want_deleg is
-+    # set (RFC 8881 section 18.16.3).  The flag stays off for the later
-+    # CLAIM_PREVIOUS reclaim OPEN on the same client.
-+    c.want_deleg = True
-+    if write:
-+        access = OPEN4_SHARE_ACCESS_WRITE
-+        deleg = OPEN_DELEGATE_WRITE
-+        name = "write delegation"
-+    else:
-+        access = OPEN4_SHARE_ACCESS_READ
-+        deleg = OPEN_DELEGATE_READ
-+        name = "read delegation"
-+    # Create the file
-+    res = c.create_file(t.word(), path, access=access, deny=deny,
-+                        attrs={FATTR4_MODE: 0o666})
++    FLAGS: compound all ported40
++    CODE: COMP6
++    """
++    c = env.c1
++    baseops = [op.putrootfh(), op.getfh(), c.getattr([FATTR4_SIZE])]
++    step = 50
++    count = 0
++    try:
++        while 1:
++            count += step
++            res = c.compound(baseops * count)
++            # NFSv4.1 has no NFS4ERR_RESOURCE.  A COMPOUND beyond the
++            # session's limits gets NFS4ERR_TOO_MANY_OPS, NFS4ERR_REQ_TOO_BIG
++            # or NFS4ERR_REP_TOO_BIG (RFC 8881 sections 2.10.6.4, 15.1.3.11
++            # and 16.2.3 Table 15).
++            check(res, [NFS4_OK] + _TOO_BIG,
++                      "COMPOUND with len=%i argarry" % (3*count))
++            if res.status in _TOO_BIG:
++                return
++    except RPCError as e:
++        t.fail("COMPOUND with len=%i argarry got %s, "
++               "expected NFS4ERR_TOO_MANY_OPS, NFS4ERR_REQ_TOO_BIG or "
++               "NFS4ERR_REP_TOO_BIG" % (3*count, e))
++
++_TOO_BIG = [NFS4ERR_TOO_MANY_OPS, NFS4ERR_REQ_TOO_BIG, NFS4ERR_REP_TOO_BIG]
+diff --git a/nfs4.1/server41tests/st_spoof.py b/nfs4.1/server41tests/st_spoof.py
+new file mode 100644
+index 0000000..01a2aac
+--- /dev/null
++++ b/nfs4.1/server41tests/st_spoof.py
+@@ -0,0 +1,76 @@
++# Tests ported from nfs4.0/servertests/st_spoof.py.  The tests keep their
++# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
++# through compat40.
++from xdrdef.nfs4_const import *
++from .environment import check
++from .compat40 import ported40
++
++@ported40
++def testSpoofUser(t, env):
++    """SPOOF test, try to spoof user
++    Use options --usefile, --uid, and --gid
++    Indicated file will be read and over-written.
++
++    FLAGS: spoof ported40
++    CODE: SPOOF1
++    """
++
++    c = env.c1
++    path = env.opts.usefile
++    c.init_connection()
++    fh, stateid = c.open_confirm(t.word(), path, access=OPEN4_SHARE_ACCESS_READ)
++    res = c.read_file(fh, 5, 1000, stateid)
++    check(res, msg="Reading file /%s" % '/'.join(path))
++    res = c.close_file(t.word(), fh, stateid)
++    check(res, msg="CLOSE a non-create open")
++    fh, stateid = c.open_confirm(t.word(), path, access=OPEN4_SHARE_ACCESS_WRITE)
++    res = c.write_file(fh, b"random text to write", 50, stateid, FILE_SYNC4)
++    check(res, msg="WRITE with openstateid and FILE_SYNC4")
++    res = c.close_file(t.word(), fh, stateid)
++    check(res, msg="CLOSE a non-create open")
++
++
++@ported40
++def testSpoofFhRead(t, env):
++    r"""SPOOF test, try to spoof fh
++    Use option --usefh="\xhh\xhh\xhh...", where hh is a pair of hex digits.
++
++    FLAGS: spoof ported40
++    CODE: SPOOF2
++    """
++    c = env.c1
++    c.init_connection()
++    if env.opts.usefh is None:
++        t.fail_support("--usefh not set")
++    path = _convert(env.opts.usefh)
++    res = c.read_file(path) # Uses 0 stateid
++    check(res, msg="Reading fh %r" % path)
++
++@ported40
++def testSpoofFhWrite(t, env):
++    """SPOOF test, try to spoof fh
++
++    FLAGS: spoof ported40
++    CODE: SPOOF3
++    """
++    c = env.c1
++    c.init_connection()
++    if env.opts.usefh is None:
++        t.fail_support("--usefh not set")
++    path = _convert(env.opts.usefh)
++    res = c.write_file(path, b"random text to write", 50)
 +    check(res)
-+    fh, stateid = c.confirm(t.word(), res)
-+    # Check for delegation
-+    deleg_info = res.resarray[-2].switch.switch.delegation
-+    if deleg_info.delegation_type == deleg:
-+        return deleg_info, fh, stateid
 +
-+    # Try opening the file again
-+    res = c.open_file(t.word(), path, access=access, deny=deny)
-+    check(res)
-+    fh, stateid = c.confirm(t.word(), res)
-+    deleg_info = res.resarray[-2].switch.switch.delegation
-+    if deleg_info.delegation_type != deleg:
-+        t.pass_warn("Could not get %s" % name)
-+    return deleg_info, fh, stateid
++def _convert(str):
++    out = b""
++    i = 0
 +
-+@ported40
-+def testManyClaims(t, env):
-+    """REBOOT test
-+
-+    FLAGS: reboot ported40
-+    XDEPEND: MKDIR MKFILE
-+    CODE: REBT2
-+    """
-+    c = env.c1
-+    clientcount = 5
-+    pid = str(os.getpid()).encode()
-+    basedir = c.homedir + [t.word()]
-+    res = c.create_obj(basedir)
-+    check(res, msg="Creating test directory %s" % t.word())
-+    # Make lots of client ids
-+    fhdict = {}
-+    idlist = [b'pynfs%s%06i' % (pid, x) for x in range(clientcount)]
-+    badids = [b'badpynfs%s%06i' % (pid, x) for x in range(clientcount)]
-+    for id in idlist:
-+        c.init_connection(id)
-+        fh, stateid = c.create_confirm(t.word(), basedir + [id])
-+        fhdict[id] = fh
-+    sleeptime = _waitForReboot40(c, env)
-+    try:
-+        # Lots of reclaims
-+        badfh = fhdict[idlist[-1]]
-+        for goodid, badid in zip(idlist, badids):
-+            _reclaim_connection(c, goodid)
-+            res = c.open_file(t.word(), fhdict[goodid],
-+                              claim_type=CLAIM_PREVIOUS,
-+                              deleg_type=OPEN_DELEGATE_NONE)
-+            check(res, msg="Reclaim with valid clientid %s" % goodid)
-+            _reclaim_connection(c, badid)
-+            res = c.open_file(t.word(), badfh, claim_type=CLAIM_PREVIOUS,
-+                              deleg_type=OPEN_DELEGATE_NONE)
-+            check(res, [NFS4ERR_NO_GRACE, NFS4ERR_RECLAIM_BAD],
-+                      "Reclaim with bad clientid %s" % badid)
-+    finally:
-+        env.sleep(sleeptime, "Waiting for grace period to end")
-+
-+@ported40
-+def testRebootWait(t, env):
-+    """REBOOT with late CLAIM_PREVIOUS should return NFS4ERR_NO_GRACE
-+
-+    FLAGS: reboot ported40
-+    XDEPEND: MKFILE
-+    CODE: REBT3
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word())
-+    sleeptime = _waitForReboot40(c, env)
-+    try:
-+        env.sleep(sleeptime/2, "Waiting till halfway through grace period")
-+        res = c.open_file(t.word(), fh, claim_type=CLAIM_PREVIOUS,
-+                       deleg_type=OPEN_DELEGATE_NONE)
-+        check(res, [NFS4ERR_BADSESSION, NFS4ERR_DEADSESSION],
-+              "Reclaim using old session")
-+        _reclaim_connection(c)
-+    finally:
-+        env.sleep(sleeptime/2 + 1, "Waiting for grace period to end")
-+    res = c.open_file(t.word(), fh, claim_type=CLAIM_PREVIOUS,
-+                      deleg_type=OPEN_DELEGATE_NONE)
-+    check(res, NFS4ERR_NO_GRACE, "Reclaim after grace period has expired")
-+
-+@ported40
-+def testEdge1(t, env):
-+    """REBOOT with first edge condition from RFC 3530
-+
-+    FLAGS: reboot ported40
-+    XDEPEND: MKFILE
-+    CODE: REBT5-40
-+    """
-+    c1 = env.c1
-+    c1.init_connection()
-+    # Client 1: lock file
-+    fh1, stateid1 = c1.create_confirm(t.word(), attrs={FATTR4_MODE:0o666},
-+                                      access=OPEN4_SHARE_ACCESS_BOTH,
-+                                      deny=OPEN4_SHARE_DENY_NONE)
-+    res1 = c1.lock_file(t.word(), fh1, stateid1)
-+    check(res1, msg="Client 1 locking file")
-+    # Let lease expire
-+    sleeptime = c1.getLeaseTime() * 3 // 2
-+    env.sleep(sleeptime, "Waiting for lock lease to expire")
-+    # Client 2: come in and grab lock
-+    c2 = env.c2
-+    c2.init_connection()
-+    fh2, stateid2 = c2.open_confirm(t.word(),
-+                                    access=OPEN4_SHARE_ACCESS_BOTH,
-+                                    deny=OPEN4_SHARE_DENY_NONE)
-+    res2 = c2.lock_file(t.word(), fh2, stateid2)
-+    check(res2, msg="Client 2 grabbing lock from expired client 1")
-+    # Client2: now unlock and release the file
-+    res2 = c2.unlock_file(1, fh2, res2.lockid)
-+    check(res2, msg="Client 2 releasing lock")
-+    res2 = c2.close_file(t.word(), fh2, stateid2)
-+    check(res2, msg="Client 2 closing file")
-+    # Server reboots
-+    sleeptime = _waitForReboot40(c2, env)
-+    try:
-+        # Client 1: Reclaim lock (should not work, since #2 has interfered)
-+        res1 = c1.compound([])
-+        check(res1, [NFS4ERR_BADSESSION, NFS4ERR_DEADSESSION],
-+              "SEQUENCE after reboot")
-+        _reclaim_connection(c1)
-+        res1 = c1.open_file(t.word(), fh1, claim_type=CLAIM_PREVIOUS,
-+                            deleg_type=OPEN_DELEGATE_NONE)
-+        check(res1, [NFS4ERR_NO_GRACE, NFS4ERR_RECLAIM_BAD],
-+              "Reclaim lock that has been interfered with")
-+    finally:
-+        env.sleep(sleeptime, "Waiting for grace period to end")
-+
-+@ported40
-+def testEdge2(t, env):
-+    """REBOOT with second edge condition from RFC 3530
-+
-+    FLAGS: reboot ported40
-+    XDEPEND: MKFILE
-+    CODE: REBT6
-+    """
-+    c1 = env.c1
-+    c1.init_connection()
-+    # Client 1: lock file
-+    fh1, stateid1 = c1.create_confirm(t.word(), attrs={FATTR4_MODE:0o666},
-+                                      access=OPEN4_SHARE_ACCESS_BOTH,
-+                                      deny=OPEN4_SHARE_DENY_NONE)
-+    res1 = c1.lock_file(t.word(), fh1, stateid1)
-+    check(res1, msg="Client 1 locking file")
-+    # Server reboots
-+    sleeptime = _waitForReboot40(c1, env)
-+    # Let grace period expire
-+    env.sleep(sleeptime, "Waiting for grace period to end")
-+    # Client 2: come in and grab lock
-+    c2 = env.c2
-+    c2.init_connection()
-+    fh2, stateid2 = c2.open_confirm(t.word(),
-+                                    access=OPEN4_SHARE_ACCESS_BOTH,
-+                                    deny=OPEN4_SHARE_DENY_NONE)
-+    res2 = c2.lock_file(t.word(), fh2, stateid2)
-+    check(res2, msg="Client 2 grabbing lock from expired client 1")
-+    # Client2: now unlock and release the file
-+    res2 = c2.unlock_file(1, fh2, res2.lockid)
-+    check(res2, msg="Client 2 releasing lock")
-+    res2 = c2.close_file(t.word(), fh2, stateid2)
-+    check(res2, msg="Client 2 closing file")
-+    # Server reboots
-+    sleeptime = _waitForReboot40(c2, env)
-+    try:
-+        # Client 1: Reclaim lock (should not work, since #2 has interfered)
-+        res1 = c1.compound([])
-+        check(res1, [NFS4ERR_BADSESSION, NFS4ERR_DEADSESSION],
-+              "SEQUENCE after reboot")
-+        _reclaim_connection(c1)
-+        res1 = c1.open_file(t.word(), fh1, claim_type=CLAIM_PREVIOUS,
-+                            deleg_type=OPEN_DELEGATE_NONE)
-+        check(res1, [NFS4ERR_NO_GRACE, NFS4ERR_RECLAIM_BAD],
-+              "Reclaim lock that has been interfered with")
-+    finally:
-+        env.sleep(sleeptime, "Waiting for grace period to end")
-+
-+@ported40
-+def testRootSquash(t, env):
-+    """REBOOT root squash does not work after grace ends?
-+
-+    FLAGS: reboot ported40
-+    XDEPEND: MKFILE MKDIR
-+    CODE: REBT7
-+    """
-+    # Note this assumes we can legally use uid 0...either we are using
-+    # a secure port or an insecure server
-+    if env.opts.security != 'sys' or env.opts.uid != 0:
-+        t.fail_support("Test only works run as root with AUTH_SYS")
-+    c = env.c1
-+    c.init_connection()
-+    c.maketree([t.word()])
-+
-+    # See if we are using root squashing
-+    oldowner = c.do_getattr(FATTR4_OWNER, c.homedir + [t.word()])
-+    oldname = oldowner.split(b'@')[0]
-+    if oldname == b'root':
-+        t.fail_support("No root squashing detected")
-+    print("Detected root squashing: root -> %s" % oldname)
-+
-+    # Wait for grace period to have *just* expired
-+    _waitForReboot40(c, env)
-+    c.init_connection()
-+    while 1:
-+        res = c.create_file(t.word(), c.homedir + [t.word(), b'file'])
-+        check(res, [NFS4_OK, NFS4ERR_GRACE], "Creating file")
-+        if res.status == NFS4ERR_GRACE:
-+            env.sleep(1, "Waiting for grace period to *just* finish")
++    while i < len(str):
++        if str[i] == '\\':
++            c = bytes([int(str[i+2:i+4], 16)])
++            i += 4
 +        else:
-+            break
-+    fh, stateid = c.confirm(t.word(), res)
-+    newowner = c.do_getattr(FATTR4_OWNER, fh)
-+    if newowner != oldowner:
-+        t.fail("Before reboot, root->%s.  After reboot, root->%s." %
-+               (oldowner, newowner))
-+
-+@ported40
-+def testValidDeleg(t, env):
-+    """REBOOT with read delegation and reclaim it
-+
-+    FLAGS: reboot delegations ported40
-+    XDEPEND: MKFILE
-+    CODE: REBT8
-+    """
-+    c = env.c1
-+    id = b'pynfs%i_%s' % (os.getpid(), t.word())
-+    c.init_connection(id, cb_ident=0)
-+    deleg_info, fh, stateid =_get_deleg(t, c, c.homedir + [t.word()],
-+                                        None, NFS4_OK)
-+    sleeptime = _waitForReboot40(c, env)
-+    try:
-+        res = c.open_file(t.word(), fh, claim_type=CLAIM_PREVIOUS,
-+                          deleg_type=OPEN_DELEGATE_NONE)
-+        check(res, [NFS4ERR_BADSESSION, NFS4ERR_DEADSESSION],
-+              "Reclaim using old session")
-+        _reclaim_connection(c, id)
-+        res = c.open_file(t.word(), fh, claim_type=CLAIM_PREVIOUS,
-+                       deleg_type=OPEN_DELEGATE_READ)
-+        check(res, msg="Reclaim using newly created clientid")
-+        deleg_info = res.resarray[-2].switch.switch.delegation
-+        if deleg_info.delegation_type != OPEN_DELEGATE_READ:
-+            t.fail("Could not reclaim read delegation")
-+    finally:
-+        env.sleep(sleeptime, "Waiting for grace period to end")
++            c = str[i].encode()
++            i += 1
++        out += c
++    return out
 -- 
 2.54.0 (Apple Git-157)
 
