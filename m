@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199683;
-	b=UUOTeZPh1onz4LMsz8hhI3xw0Tx7oQ/hj8CYrXyMYnOlbAPThCSTQSwqFdrLzfTxpyRf
-	 zbbBnSPA+Yp12f8vvughM8ajkkFqQy95OscfNwasmC6y9MnM4jZKspwapIy7vMFZN7dcb
-	 aXXNLsAS6c2inV6lM/deXtB30khjyVOx9AV8Yp7RAqtKAAnkusrjMhT7WApy6iE5ERENe
-	 dzRwHgr7Of3up0VoRyX06Ja3q0bFC20heB19pvD8ryszl4tZ0p1KpT2nSSqzraZgpbyV9
-	 dMPGzTTBtozzuKNTjbmYiyrZ2YwyiQURjATfWILdD4kOiAKO2LDMU+FZUWF9J+FqZ7A==
+	t=1797199687;
+	b=0b5F3A3k04pOIgF2hC5A2hgVkAoBSklVGJTnSt/H8EmVnD6fY9rKfJYpXjO6IRz+Z6CT
+	 I4B6phgMB0a20wvvpNMD5Bw2shxRf/sYGwdyx78+e3U6VBqxNK9ajzmEYelWCS60R/SUf
+	 g+f6yIsRnAy/1Of30I/pXeNA1xCF4BFoag7SzCltIuNo32XlZl8C7PtRFZlv14eC18nDb
+	 avjNi5Jcl+gj9WlsMR4uBCEAFWM9sIDCTdcR+J5H2HbzGPERJhQXCD+id853kvIqbf9b2
+	 ByRbndmHmEHqO1poAWQ4iWJ0s2tFR/oiKjZVg5HvbNHMSmnfrDXV/0N3oY1gQ+WdK6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
-	b=wEmlqtz0eFpP0ghc2Rj+nFm7Ft5EZtywm5sy5TgAdP5EMdznBvmG1dSptmSUKWLS+UEj
-	 r7w3nMduWlnD0XFYfDJrawiAHsnHQ8vWOi7EEVylNFYxoWDh5LruKRAJfDAKG4SdWypmd
-	 lJ6Qu1ILp4yrOp3s96+Irvjh0a/dkRrFVILILsZdLXUQmNPINfwvTVaDzk+Mg24Ra8XOm
-	 +NHxy42MntGVPqjw0Uly2z4lLVOphyTre1826jx1ESZzUsophRf1CZoCEpR/8SVvr9/El
-	 szZ+lcnW94T6GNpjk8DhG9ReeY4HRf1BGQBc+irzcyaSafOL/FxOim4CGjqX4Uh+nSg==
+	bh=LSzFCh16VE6+JcJXSObYkm3qThbFShFH2wC8SmumtE0=;
+	b=30bBMc6cauvf6EdZEF5hOGrgUlbdwJae3u3Kol0u5I1MrBcLr5OzQJ1GjVvLZFLGq3y9
+	 oXvhVe4wEl0NEZ6m7TRJZTFHVrvnRT06o09QIqxudOnopbiWIK/WPATPhmYLCe3OfLkzE
+	 lTwFoqiiqRCpI4H3kVDODnWB16hdb6PIxP0rivdM3fIPYUx128fUl9o/AYVTdPRmY2pXZ
+	 fE5s1MCblWgcuLlzZXpc/idoPOuyuMtgO6TXzmV7upOoImr8P5W0+ixo+YRDITdZ7cbGt
+	 /xtEuLnPVoGrB45PkVNm3V2UhMwpxpQIS8eAe3tJV4bsIKnHTQT2CO1sqi8q/G+oOsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9bpzhqL;
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZvuBVJ5;
+	arc=none smtp.remote-ip=74.125.229.137
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B61A606A31D
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B61A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A90D606A31D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A90D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9bpzhqL
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-139b659a45eso595613c88.1
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZvuBVJ5
+Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1397ad3d891so1314371c88.0
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199682; x=1797804482; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797199686; x=1797804486; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
-        b=a9bpzhqLFM/z2uWuBgL/001F6Zk3VKdN+wPHdGVLNW/kaJXZVsNYB8JdUPTV8KoWlN
-         RT0J9Ammwo+SIc2+UvC0d0pe+OZiZlgE1Qnmb4wsJ11H/k99/ekCD3XPoft7OsQOJulb
-         YE8PduAraLflSRQtdlmyLx2cf3zwSW/MyIP/xQpmxMuJOJCBtTuzwev59UmMJlyqIsOL
-         ZPbzvsi2x4iox80MWO8aAMKMqN3paWL2vPy+3cj2rjbEBCl9iX8IGEkyRh7jA7Qmezc5
-         nqX0IcaVKTqyDW44uVDG+jZ8D7biLLISibHNq1A47ztPM/j2GbmhpFNjM4RlYydyF/F8
-         VdaA==
+        bh=LSzFCh16VE6+JcJXSObYkm3qThbFShFH2wC8SmumtE0=;
+        b=VZvuBVJ5dOKlfxC1BzLNRVjmz2Y6acHD1IPntpt8wEska0bWHUx/Zyhb1lDdlZYavr
+         P5EEucfsncTE1ltmxXEsApcEORSNppL3gTxmH3ZhC1RPw4qw/YQvZ1i4DS73f3BCDvu3
+         DGVrAJtnWjtlPtGy8oicBQLQg9FpU+JrguxFFWSSOSSnudW6wbkwmg5aK1PwQNTnUr1q
+         QjsesFeVVfuEeNvL3TWH2ehPk1hD8ImKh/wGrO/A2MxQRXCeXYUzgVTRnPI5I4t/f/Iw
+         w2RsiqRDJV9joxFH7EDjYwWq3VwOrmAjTl1hiP7nLi4CYkUsfJTf5qerDgKwyMP7MLty
+         xDXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199682; x=1797804482;
+        d=1e100.net; s=20260707; t=1797199686; x=1797804486;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JkcoquDVm+vkc7Qdn5rVyy6KC6KDEpzmgZvRZ5YCf6s=;
-        b=cJ2KzoQID4Q6ajSG5BfRJYWjhNMxaJ20u1dQDj78LK0TOGAgsEEC+nRi/f0Rv3o2Tg
-         R9nKBZqdsokho63S47QzilGd/Vx5+nho4kHlEr+SKNkRrW/lYsQ6s2uVu6OQhVcLO2am
-         V48tFfKWf+pXbn1HShRAG6xIOh5clXQPej8mIWM3KkSn3x9uHLh3AizROXsQdBE8ATO2
-         uvf8ND/oRYDSldzF8YfNEUczNENbGBlqw0n8xVEWu+5AZH+Nuse30hiIqyj3vkOLgJj1
-         PClCi7TVbXZNoeECE0Rl504M/ZRnC7BdfDeOWyEsbpJF4t0y1UKQGo9AIdz3UYAe2uXD
-         1q/w==
-X-Gm-Message-State: APuU4Z+vMeOFIsIbj+it0CmI6Oi2ORy1KNRjq+eEWVTdx0ExGKcSt/2s
-	LjCgiAzNxYrBbXqPJOOQaTETsMqHjasC/AuhJVZ1Poi+iGdqAZpF1bTy
-X-Gm-Gg: AZFdTZcVQEghm/qMS/3PPxP/Ho97RqcD0rzqMoTiOFTK1/R8ga5RLNkAUZF+NBfnwb6
-	4edilczm10tgKylDc2Mpf1wZn3U9fq1W+mp3Kh8h0H1zeVQfvmU7xmCSpY8x5wcM1ESm+kms5iw
-	+YQSHx3Br/XwSEHUraihXcXLU+Pbe8dsB6Lp+uFehwdt7a8L8IPN6XcWlcim12IAcgaPWGQz1xm
-	QPAABk9cx566MWEH0ps5YYtT/q2GEkETRiko2GPbJPb1BrBlr8tpfDwhYy4QGiHp2pasEeOi0Ld
-	fE/rVt+1EoiyWOTh9v5ATfCWGERgj5A3uLIZ58wHQSO7qNY2ZGAl8RG017fsJnmw2eKX2nNnuwc
-	Fgx/S7kq+MWZwxR5J5Uu+vdyp8aOHSO6Hl1GvkO/0oRAYnndbmMu1blj3LzDA8G9hjEfF6qvW3Q
-	/1Yubks8lCePDQW0kTGyNxmRM4l3Q4O+ma05KDGlhwkiDeD/SU5FfeMYMrik7cNtDh+68PrbyvL
-	m1+sCw6z8bv5G/3HbZiQ5a54ExFb1E0AMotOZWLQLSnIvwemTNgSrmO3mc1GUZTF359HGF6yEV0
-	3TbzK1KsPQ97+BsZW0u3ZbUc6rqs9m/VEJE7+o0Suj5AYPWQyiV89hlVeoDO1qi1QCN8Z6HsBCZ
-	aODi5C3BqPru52um+RUPrR6trvVMGo6EXGlQfgg0sK+piQiuCjJ0UUUOBHeL6aiL7r97uxd89pi
-	uoVrXa2UtU34kNYQ==
-X-Received: by 2002:a05:701a:cbdf:20b0:1b5:8672:bf99 with SMTP id a92af1059eb24-1b621b2b134mr3595904c88.19.1797199682031;
-        Sun, 13 Dec 2026 14:08:02 -0800 (PST)
+        bh=LSzFCh16VE6+JcJXSObYkm3qThbFShFH2wC8SmumtE0=;
+        b=Pu2InGIu1i7aJeVS/jcAIriKeLTPEY1S3gWO74AcgordjORDLXQOmEoe4fYyEw4tZO
+         OIJsEJL8J1gOGhgizeSQhEmfBA1S83A5TUHzHVm59sRoktbPIvoE37ef85KHb4MM7ZIf
+         AYSN+RhGWQfd5bpnNuaadyDRrlheIdLTq0FsjTNK+XP/cDmsrbkWrPCrJI4Tuv57hYIz
+         +Jfzq7DzZ3xRqdQ0XHyuG6OJ7XkOjsMLiT4WVlzRG6fjpQa/7Ib+EA+vwxijW3XNFDVx
+         em+AP2cwly40DJCphyiebK/J0ru465xOPrsPr6MXa60aylxT5hn0uDQrygy5rm9TCZnb
+         oB6g==
+X-Gm-Message-State: APuU4Z/TCBMg4cIBtCBFB7VeTxR0Hc93JZ3sJ1hfsNTmrDaVRa1TW13b
+	DCQWphFum4W/m63dWy8c/WKOi256yBtuUF1QBCjnK29HaNaE6SnJ+Ou3eBeZEUbz
+X-Gm-Gg: AZFdTZcyjdJO1YIqH7moRBdtzuxzIy8QNNtxvNJt5JwMifk+s9suHKvYaHllaOXLIJn
+	3K0ISZppiNujmvXhMa7FtqrGtY/sZaD5MfPcE5mCX4NwvQnn0Nidp3uUyrc6qA1E4zvnr33J4R0
+	gBpbI+ay2rCL+heaZr5O+fXp7ninhYTW4S/QogR62xjg6Twe8v8tiQ9rLnBMXjNbipaSAl8ByTc
+	UeID3p6fbwfT8DAPxrnCPcOuEHjny0+kIlnC85mdrc6FdmSL0LKIEp9KfZ3//teine1XNMsUg0z
+	zsm/NVVLkW9uUT81ycTi4ob7F/AdNPI5V9uqfcyM32VVz0QicmqF/c0Tvelc8fcj8xNK/srL/SK
+	BZIY0+7aBtOhbWwd+zX+s9Eq89wyXqBnbdVoBIqgqbm++A+7OuOjAKaZxFRW7PINuiuu7V3bEFd
+	DUGZb2am7RicKdrJtdTndhKIIHU3gfSLB1OMtyjr6TbptlZqowhmqTZlFujvpCUASiSBsFWLz+1
+	NqE2KLJhcJNvGrZHSi8MRSdB0v01F+iMQN57YtVG4RiZMvolHr2vRAlWu7ctsMtGFUUXkgR/nOo
+	7eMNzHSnT+XCVmDYm5XpJ9DUoFbwlAeAeS1fNRFkWAJ6j+kM+7Xpbh9Mxz04y4DMgprOTZ+ib8R
+	Zm99sFdBZR0mHAMUurnupxeVWdnAl/FvvALSKpW3SsF9t0O/Uc6YG1Hx9+OU2YnCpoqdhpmujP7
+	YPr37AV0dWBiIEixU=
+X-Received: by 2002:a05:7023:e60:10b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1b62c3aaf66mr2504940c88.12.1797199685329;
+        Sun, 13 Dec 2026 14:08:05 -0800 (PST)
 Received: from localhost.localdomain (2400-ec40-1112-5b00-744b-c6c7-7c9b-d0d0.ip6.pentanet.network. [2400:ec40:1112:5b00:744b:c6c7:7c9b:d0d0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.07.59
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.02
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 14:08:01 -0800 (PST)
+        Sun, 13 Dec 2026 14:08:05 -0800 (PST)
 From: Evan Champion <evan.champion31@gmail.com>
 To: calum.mackay@cdmnet.org,
 	jlayton@kernel.org,
 	cel@kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Evan Champion <evan.champion31@gmail.com>
-Subject: [PATCH 01/12] server41tests: add compat40 for tests ported from the 4.0 suite
-Date: Mon, 14 Dec 2026 06:07:26 +0800
-Message-ID: <20261213220737.5175-2-evan.champion31@gmail.com>
+Subject: [PATCH 02/12] server41tests: port the VERIFY and NVERIFY tests from the 4.0 suite
+Date: Mon, 14 Dec 2026 06:07:27 +0800
+Message-ID: <20261213220737.5175-3-evan.champion31@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213220737.5175-1-evan.champion31@gmail.com>
 References: <20261213220737.5175-1-evan.champion31@gmail.com>
@@ -102,477 +102,1258 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ported40 decorator hands a test the 4.0 NFS4Client methods it uses,
-implemented over an NFSv4.1 session. The ported tests keep the codes of the 4.0
-originals. The module header lists what differs under NFSv4.1.
+Rewrite st_verify.py and add st_nverify.py from the 4.0 tests. VERIFY and
+NVERIFY share their helpers, so each case runs for both operations with
+the opposite results expected (RFC 8881 sections 18.31.3 and 18.15.3). The
+ported tests keep their 4.0 codes (VF1 to VF7, NVF1 to NVF7) and carry the
+ported40 flag.
+
+Add tests that have no 4.0 original. VF8r, VF8d, NVF8r and NVF8d send each
+supported attribute back with the value GETATTR returned. VF9, VF10, NVF9
+and NVF10 compare an ACL against the file's ACL, one that differs from it
+and the file's own ACL and mode.
 
 Signed-off-by: Evan Champion <evan.champion31@gmail.com>
 ---
- nfs4.1/server41tests/compat40.py | 455 +++++++++++++++++++++++++++++++
- 1 file changed, 455 insertions(+)
- create mode 100644 nfs4.1/server41tests/compat40.py
+ nfs4.1/server41tests/__init__.py   |   1 +
+ nfs4.1/server41tests/st_nverify.py | 339 ++++++++++++
+ nfs4.1/server41tests/st_verify.py  | 850 ++++++++++++++++-------------
+ 3 files changed, 805 insertions(+), 385 deletions(-)
+ create mode 100644 nfs4.1/server41tests/st_nverify.py
 
-diff --git a/nfs4.1/server41tests/compat40.py b/nfs4.1/server41tests/compat40.py
+diff --git a/nfs4.1/server41tests/__init__.py b/nfs4.1/server41tests/__init__.py
+index f9756b5..98e35b5 100644
+--- a/nfs4.1/server41tests/__init__.py
++++ b/nfs4.1/server41tests/__init__.py
+@@ -12,6 +12,7 @@ __all__ = ["st_exchange_id.py", # draft 21
+            "st_open.py",
+            "st_delegation.py",
+            "st_verify.py",
++           "st_nverify.py",
+            "st_stateid.py",
+            "st_getdevicelist.py",
+            "st_lookupp.py",
+diff --git a/nfs4.1/server41tests/st_nverify.py b/nfs4.1/server41tests/st_nverify.py
 new file mode 100644
-index 0000000..25f7e81
+index 0000000..29a56c3
 --- /dev/null
-+++ b/nfs4.1/server41tests/compat40.py
-@@ -0,0 +1,455 @@
-+#
-+# compat40.py
-+#
-+# Run tests ported from the NFSv4.0 suite (nfs4.0/servertests) over
-+# NFSv4.1 sessions.
-+#
-+# The ported tests keep the code of the 4.0 originals.  The @ported40
-+# decorator hands each test an environment whose c1 and c2 offer the 4.0
-+# NFS4Client methods the tests use (init_connection, create_confirm,
-+# lock_file, ...), implemented over an NFSv4.1 session.  A ported test
-+# then differs from its 4.0 original only where NFSv4.1 differs.
-+#
-+# What changes under NFSv4.1 (RFC 8881):
-+# - Every COMPOUND starts with SEQUENCE.  init_connection() does
-+#   EXCHANGE_ID, CREATE_SESSION and RECLAIM_COMPLETE in place of
-+#   SETCLIENTID and SETCLIENTID_CONFIRM, and compound() creates the
-+#   session on first use.
-+# - Servers ignore the seqid in OPEN, CLOSE, LOCK, LOCKU and
-+#   OPEN_DOWNGRADE (section 8.8), so get_seqid() returns 0 and
-+#   advance_seqid() does nothing.
-+# - There is no OPEN_CONFIRM (section 18.16.3 forbids
-+#   OPEN4_RESULT_CONFIRM), so confirm() only checks the OPEN result.
-+# - OPEN asks for no delegation (OPEN4_SHARE_ACCESS_WANT_NO_DELEG,
-+#   section 18.16.3), as the 4.1 suite's open helpers do, unless the
-+#   test sets want_deleg on the client.  Most 4.0 tests never expect a
-+#   delegation; the delegation tests set want_deleg.
-+#
-+# The ported tests tag their dependencies XDEPEND instead of DEPEND.
-+# The 4.1 suite loads only DEPEND, so these lines document the 4.0
-+# dependency and are not enforced.
-+#
-+
-+import functools
-+import time
++++ b/nfs4.1/server41tests/st_nverify.py
+@@ -0,0 +1,339 @@
 +from xdrdef.nfs4_const import *
-+from xdrdef.nfs4_type import *
-+from nfs4lib import list2bitmap
-+from rpc.security import AuthSys
-+from .environment import check, fail, use_obj
-+import nfs_ops
-+op = nfs_ops.NFS4ops()
++from .st_verify import _try_mand, _try_type, _try_changed_size, \
++    _try_write_only, _try_unsupported, _try_each_attr, _try_acl_differs, \
++    _try_acl_same, _op
++from .environment import check
 +
-+def ported40(test):
-+    """Decorator for a test ported from the NFSv4.0 suite"""
-+    @functools.wraps(test)
-+    def wrapper(t, env):
-+        return test(t, Env40(env, t))
-+    return wrapper
++# The 4.0 suite has these tests in nfs4.0/servertests/st_nverify.py.  The
++# helpers live in st_verify.py; True selects NVERIFY.
 +
-+class _Opts40(object):
-+    """env.opts as the 4.0 suite sees it: opts.path is the test directory"""
-+    def __init__(self, opts):
-+        self._opts = opts
-+        self.path = opts.home
++def testMandFile(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    def __getattr__(self, attr):
-+        return getattr(self._opts, attr)
++    FLAGS: nverify file all ported40
++    CODE: NVF1r
++    """
++    _try_mand(t, env, env.opts.usefile, True)
 +
-+class Env40(object):
-+    """The 4.0 suite's environment, over NFSv4.1 sessions"""
-+    longname = b"a" * 512
++def testMandDir(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    def __init__(self, env, t):
-+        self._env = env
-+        self.opts = _Opts40(env.opts)
-+        name = env.testname(t)
-+        self.c1 = Client40(env, name + b"_1")
-+        opts = env.opts
-+        cred2 = AuthSys().init_cred(uid=opts.uid + 1, gid=opts.gid + 1,
-+                                    name=opts.machinename)
-+        self.c2 = Client40(env, name + b"_2", cred=cred2)
++    FLAGS: nverify dir all ported40
++    CODE: NVF1d
++    """
++    _try_mand(t, env, env.opts.usedir, True)
 +
-+    def __getattr__(self, attr):
-+        return getattr(self._env, attr)
++def testMandLink(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+class Client40(object):
-+    """The NFSv4.0 suite's NFS4Client methods, over an NFSv4.1 session"""
++    FLAGS: nverify symlink all ported40
++    CODE: NVF1a
++    """
++    _try_mand(t, env, env.opts.uselink, True)
 +
-+    def __init__(self, env, name, cred=None):
-+        self.env = env
-+        self.c = env.c1
-+        self.id = name
-+        self.cred = cred
-+        self.homedir = env.opts.home
-+        self.verifier = env.new_verifier()
-+        self.sess = None
-+        self.clientid = 0
-+        self._count = 0
-+        self.want_deleg = False
++def testMandBlock(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    # Client ID and session
++    FLAGS: nverify block all ported40
++    CODE: NVF1b
++    """
++    _try_mand(t, env, env.opts.useblock, True)
 +
-+    def init_connection(self, id=None, verifier=None, cb_ident=None):
-+        """Get a client ID and a session (EXCHANGE_ID, CREATE_SESSION and
-+        RECLAIM_COMPLETE in place of SETCLIENTID/SETCLIENTID_CONFIRM)"""
-+        if id is None:
-+            id = self.id
-+            if self._count:
-+                id += b"_%d" % self._count
-+            self._count += 1
-+        if verifier is None:
-+            verifier = self.verifier
-+        client = self.c.new_client(id, verf=verifier, cred=self.cred)
-+        # Ask for the largest request and reply sizes.  The 4.0 tests
-+        # assume no COMPOUND size limit, and the server may lower them
-+        # (RFC 8881 section 18.36.3).
-+        fore = channel_attrs4(0, 0x7fffffff, 0x7fffffff, 8192, 128, 8, [])
-+        self.sess = client.create_session(fore_attrs=fore)
-+        res = self.sess.compound([op.reclaim_complete(FALSE)])
-+        check(res, msg="RECLAIM_COMPLETE")
-+        self.clientid = client.clientid
-+        return self.clientid, None
++def testMandChar(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    def compound(self, ops, tag=None, **kwargs):
-+        if tag is not None:
-+            kwargs["tag"] = tag
-+        if self.sess is None:
-+            self.init_connection()
-+        return self.sess.compound(ops, **kwargs)
++    FLAGS: nverify char all ported40
++    CODE: NVF1c
++    """
++    _try_mand(t, env, env.opts.usechar, True)
 +
-+    def null(self):
-+        self.c.null()
++def testMandFifo(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    def get_seqid(self, owner):
-+        return 0
++    FLAGS: nverify fifo all ported40
++    CODE: NVF1f
++    """
++    _try_mand(t, env, env.opts.usefifo, True)
 +
-+    def advance_seqid(self, owner, res):
-+        pass
++def testMandSocket(t, env):
++    """NVERIFY mandatory attributes against getattr
 +
-+    # Operation builders
++    FLAGS: nverify socket all ported40
++    CODE: NVF1s
++    """
++    _try_mand(t, env, env.opts.usesocket, True)
 +
-+    def getattr(self, attrlist=[]):
-+        return op.getattr(list2bitmap(attrlist))
++def testTypeFile(t, env):
++    """NVERIFY type of testtree files
 +
-+    def readdir(self, cookie=0, cookieverf=b'', dircount=0, maxcount=4096,
-+                attr_request=[]):
-+        return op.readdir(cookie, cookieverf, dircount, maxcount,
-+                          list2bitmap(attr_request))
++    FLAGS: nverify file all ported40
++    CODE: NVF2r
++    """
++    _try_type(t, env, env.opts.usefile, NF4REG, True)
 +
-+    def read(self, offset=0, count=2048, stateid=stateid4(0, b'')):
-+        return op.read(stateid, offset, count)
++def testTypeDir(t, env):
++    """NVERIFY type of testtree files
 +
-+    def setattr(self, attrdict, stateid=None):
-+        if stateid is None:
-+            stateid = stateid4(0, b"")
-+        return op.setattr(stateid, attrdict)
++    FLAGS: nverify dir all ported40
++    CODE: NVF2d
++    """
++    _try_type(t, env, env.opts.usedir, NF4DIR, True)
 +
-+    def open(self, owner, name=None, type=OPEN4_NOCREATE,
-+             mode=UNCHECKED4, attrs={FATTR4_MODE: 0o644}, verf=None,
-+             access=OPEN4_SHARE_ACCESS_READ,
-+             deny=OPEN4_SHARE_DENY_WRITE,
-+             claim_type=CLAIM_NULL, deleg_type=None, deleg_cur_info=None):
-+        if name is None:
-+            name = owner
-+        openowner = open_owner4(self.clientid, owner)
-+        if type == OPEN4_NOCREATE:
-+            openhow = openflag4(type)
-+        elif type == OPEN4_CREATE:
-+            if mode in [EXCLUSIVE4, EXCLUSIVE4_1] and verf is None:
-+                verf = self.verifier
-+            openhow = openflag4(type, createhow4(mode, attrs, verf,
-+                                                 creatverfattr(verf, attrs)))
-+        claim = open_claim4(claim_type, name, deleg_type, deleg_cur_info)
-+        if not self.want_deleg and \
-+           (access & OPEN4_SHARE_ACCESS_WANT_DELEG_MASK) == 0:
-+            access |= OPEN4_SHARE_ACCESS_WANT_NO_DELEG
-+        return op.open(0, access, deny, openowner, openhow, claim)
++def testTypeLink(t, env):
++    """NVERIFY type of testtree files
 +
-+    def lookup_path(self, dir):
-+        return [op.lookup(comp) for comp in dir]
++    FLAGS: nverify symlink all ported40
++    CODE: NVF2a
++    """
++    _try_type(t, env, env.opts.uselink, NF4LNK, True)
 +
-+    def lookupp_path(self, dir):
-+        return [op.lookupp() for comp in dir]
++def testTypeBlock(t, env):
++    """NVERIFY type of testtree files
 +
-+    def go_home(self):
-+        return [op.putrootfh()] + self.lookup_path(self.homedir)
++    FLAGS: nverify block all ported40
++    CODE: NVF2b
++    """
++    _try_type(t, env, env.opts.useblock, NF4BLK, True)
 +
-+    def use_obj(self, file):
-+        return use_obj(file)
++def testTypeChar(t, env):
++    """NVERIFY type of testtree files
 +
-+    # Helpers that send a COMPOUND
++    FLAGS: nverify char all ported40
++    CODE: NVF2c
++    """
++    _try_type(t, env, env.opts.usechar, NF4CHR, True)
 +
-+    def link(self, old, new):
-+        ops = self.use_obj(old) + [op.savefh()]
-+        ops += self.use_obj(new[:-1])
-+        ops += [op.link(new[-1])]
-+        return self.compound(ops)
++def testTypeFifo(t, env):
++    """NVERIFY type of testtree files
 +
-+    def do_getattrdict(self, file, attrlist):
-+        ops = self.use_obj(file) + [self.getattr(attrlist)]
-+        res = self.compound(ops)
-+        check(res)
-+        return res.resarray[-1].obj_attributes
++    FLAGS: nverify fifo all ported40
++    CODE: NVF2f
++    """
++    _try_type(t, env, env.opts.usefifo, NF4FIFO, True)
 +
-+    def do_getattr(self, attr, file=None):
-+        if file is None:
-+            file = self.homedir
-+        d = self.do_getattrdict(file, [attr])
-+        return d.get(attr)
++def testTypeSocket(t, env):
++    """NVERIFY type of testtree files
 +
-+    def do_getfh(self, path):
-+        res = self.compound(self.use_obj(path) + [op.getfh()])
-+        check(res)
-+        return res.resarray[-1].object
++    FLAGS: nverify socket all ported40
++    CODE: NVF2s
++    """
++    _try_type(t, env, env.opts.usesocket, NF4SOCK, True)
 +
-+    def do_readdir(self, file, cookie=0, cookieverf=b'', attr_request=[],
-+                   dircount=4096, maxcount=4096):
-+        attrs = list2bitmap(attr_request)
-+        cookie = 0
-+        cookieverf = b''
-+        entries = []
-+        baseops = self.use_obj(file)
-+        count = 0
-+        while 1:
-+            count += 1
-+            readdirop = op.readdir(cookie, cookieverf, dircount, maxcount,
-+                                   attrs)
-+            res = self.compound(baseops + [readdirop])
-+            check(res, msg="READDIR with cookie=%i, maxcount=%i" %
-+                  (cookie, maxcount))
-+            reply = res.resarray[-1].reply
-+            if not reply.entries:
-+                if not reply.eof:
-+                    fail("READDIR had no entries")
-+                break
-+            # The 4.1 XDR code returns the entry4 list as a Python list.
-+            for entry in reply.entries:
-+                entry.attrdict = entry.attrs
-+                entry.count = count
-+                entries.append(entry)
-+            if reply.eof:
-+                break
-+            cookie = entry.cookie
-+            cookieverf = res.resarray[-1].cookieverf
-+        return entries
++def testBadSizeFile(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def clean_dir(self, path):
-+        stateid = stateid4(0, b"")
-+        fh = self.do_getfh(path)
-+        for e in self.do_readdir(fh):
-+            ops = [op.putfh(fh), op.lookup(e.name),
-+                   op.setattr(stateid, {FATTR4_MODE: 0o755})]
-+            res = self.compound(ops)
-+            check(res, msg="Making sure %s is writable" % repr(e.name))
-+            ops = [op.putfh(fh), op.remove(e.name)]
-+            res = self.compound(ops)
-+            if res.status == NFS4ERR_NOTEMPTY:
-+                self.clean_dir(path + [e.name])
-+                res = self.compound(ops)
-+            check(res, msg="Trying to remove %s" % repr(e.name))
++    FLAGS: nverify file all ported40
++    CODE: NVF3r
++    """
++    _try_changed_size(t, env, env.opts.usefile, True)
 +
-+    def supportedAttrs(self, path=None):
-+        if not path:
-+            path = self.homedir
-+        d = self.do_getattrdict(path, [FATTR4_SUPPORTED_ATTRS])
-+        return d[FATTR4_SUPPORTED_ATTRS]
++def testBadSizeDir(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def getLeaseTime(self):
-+        d = self.do_getattrdict([], [FATTR4_LEASE_TIME])
-+        return d[FATTR4_LEASE_TIME]
++    FLAGS: nverify dir all ported40
++    CODE: NVF3d
++    """
++    _try_changed_size(t, env, env.opts.usedir, True)
 +
-+    def create_obj(self, path, type=NF4DIR, attrs={FATTR4_MODE: 0o755},
-+                   linkdata=b"/etc/X11"):
-+        if isinstance(path, bytes):
-+            path = self.homedir + [path]
-+        ops = [op.putrootfh()] + self.lookup_path(path[:-1])
-+        if type in [NF4DIR, NF4SOCK, NF4FIFO, NF4REG]:
-+            objtype = createtype4(type)
-+        elif type == NF4LNK:
-+            objtype = createtype4(NF4LNK, linkdata)
-+        elif type in [NF4BLK, NF4CHR]:
-+            objtype = createtype4(type, devdata=specdata4(1, 2))
-+        ops += [op.create(objtype, path[-1], attrs)]
-+        return self.compound(ops)
++def testBadSizeLink(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def rename_obj(self, oldpath, newpath):
-+        ops = self.use_obj(oldpath[:-1]) + [op.savefh()]
-+        ops += self.use_obj(newpath[:-1])
-+        ops += [op.rename(oldpath[-1], newpath[-1])]
-+        return self.compound(ops)
++    FLAGS: nverify symlink all ported40
++    CODE: NVF3a
++    """
++    _try_changed_size(t, env, env.opts.uselink, True)
 +
-+    def create_file(self, owner, path=None, attrs={FATTR4_MODE: 0o644},
-+                    access=OPEN4_SHARE_ACCESS_BOTH,
-+                    deny=OPEN4_SHARE_DENY_WRITE,
-+                    mode=UNCHECKED4, verifier=None,
-+                    set_recall=0, recall_funct=None, recall_return=NFS4_OK):
-+        if set_recall:
-+            raise NotImplementedError("4.0 callbacks are not available; "
-+                                      "use the 4.1 callback hooks")
-+        if path is None:
-+            dir = self.homedir
-+            name = owner
-+        else:
-+            dir = path[:-1]
-+            name = path[-1]
-+        ops = self.use_obj(dir)
-+        ops += [self.open(owner, name, OPEN4_CREATE, mode, attrs, verifier,
-+                          access, deny)]
-+        ops += [op.getfh()]
-+        return self.compound(ops)
++def testBadSizeBlock(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def open_file(self, owner, path=None,
-+                  access=OPEN4_SHARE_ACCESS_READ,
-+                  deny=OPEN4_SHARE_DENY_WRITE,
-+                  claim_type=CLAIM_NULL, deleg_type=None, deleg_stateid=None,
-+                  set_recall=False, recall_funct=None, recall_return=NFS4_OK):
-+        if set_recall:
-+            raise NotImplementedError("4.0 callbacks are not available; "
-+                                      "use the 4.1 callback hooks")
-+        if path is None:
-+            dir = self.homedir
-+            name = owner
-+        else:
-+            dir = path[:-1]
-+            name = path[-1]
-+        deleg_cur_info = None
-+        if claim_type == CLAIM_NULL:
-+            ops = self.use_obj(dir)
-+        elif claim_type == CLAIM_PREVIOUS:
-+            ops = [op.putfh(path)]
-+        elif claim_type == CLAIM_DELEGATE_CUR:
-+            ops = self.use_obj(dir)
-+            deleg_cur_info = open_claim_delegate_cur4(deleg_stateid, name)
-+        else:
-+            ops = self.use_obj(dir)
-+        ops += [self.open(owner, name, access=access, deny=deny,
-+                          claim_type=claim_type, deleg_type=deleg_type,
-+                          deleg_cur_info=deleg_cur_info)]
-+        ops += [op.getfh()]
-+        return self.compound(ops)
++    FLAGS: nverify block all ported40
++    CODE: NVF3b
++    """
++    _try_changed_size(t, env, env.opts.useblock, True)
 +
-+    def confirm(self, owner, res):
-+        """Return the filehandle and stateid from an OPEN result.
++def testBadSizeChar(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+        NFSv4.1 has no OPEN_CONFIRM, and RFC 8881 section 18.16.3 forbids
-+        OPEN4_RESULT_CONFIRM."""
-+        check(res)
-+        fhandle = res.resarray[-1].object
-+        stateid = res.resarray[-2].stateid
-+        if res.resarray[-2].rflags & OPEN4_RESULT_CONFIRM:
-+            fail("OPEN returned OPEN4_RESULT_CONFIRM, which NFSv4.1 forbids")
-+        return (fhandle, stateid)
++    FLAGS: nverify char all ported40
++    CODE: NVF3c
++    """
++    _try_changed_size(t, env, env.opts.usechar, True)
 +
-+    def create_confirm(self, owner, path=None, attrs={FATTR4_MODE: 0o644},
-+                       access=OPEN4_SHARE_ACCESS_BOTH,
-+                       deny=OPEN4_SHARE_DENY_WRITE,
-+                       mode=GUARDED4):
-+        res = self.create_file(owner, path, attrs, access, deny, mode)
-+        check(res, msg="Creating file %s" % _getname(owner, path))
-+        return self.confirm(owner, res)
++def testBadSizeFifo(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def open_confirm(self, owner, path=None,
-+                     access=OPEN4_SHARE_ACCESS_READ,
-+                     deny=OPEN4_SHARE_DENY_WRITE):
-+        res = self.open_file(owner, path, access, deny)
-+        check(res, msg="Opening file %s" % _getname(owner, path))
-+        return self.confirm(owner, res)
++    FLAGS: nverify fifo all ported40
++    CODE: NVF3f
++    """
++    _try_changed_size(t, env, env.opts.usefifo, True)
 +
-+    def downgrade_file(self, owner, file, stateid,
-+                       access=OPEN4_SHARE_ACCESS_READ,
-+                       deny=OPEN4_SHARE_DENY_WRITE,
-+                       seqid=None):
-+        ops = self.use_obj(file)
-+        ops += [op.open_downgrade(stateid, 0, access, deny)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.stateid = res.resarray[-1].open_stateid
-+        return res
++def testBadSizeSocket(t, env):
++    """NVERIFY with bad size of testtree files
 +
-+    def write_file(self, file, data, offset=0, stateid=stateid4(0, b''),
-+                   how=FILE_SYNC4):
-+        ops = self.use_obj(file) + [op.write(stateid, offset, how, data)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.count = res.resarray[-1].count
-+            res.committed = res.resarray[-1].committed
-+        return res
++    FLAGS: nverify socket all ported40
++    CODE: NVF3s
++    """
++    _try_changed_size(t, env, env.opts.usesocket, True)
 +
-+    def read_file(self, file, offset=0, count=2048, stateid=stateid4(0, b'')):
-+        ops = self.use_obj(file) + [self.read(offset, count, stateid)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.eof = res.resarray[-1].eof
-+            res.data = res.resarray[-1].data
-+        return res
++def testNoFh(t, env):
++    """NVERIFY without (cfh) should return NFS4ERR_NOFILEHANDLE
 +
-+    def lock_file(self, openowner, file, openstateid,
-+                  offset=0, len=0xffffffffffffffff, type=WRITE_LT,
-+                  lockseqid=0, openseqid=None, lockowner=None):
-+        if lockowner is None:
-+            lockowner = b"lockowner_%f" % time.time()
-+        ops = self.use_obj(file)
-+        nfs4_lock_owner = lock_owner4(self.clientid, lockowner)
-+        nfs4_open_owner = open_to_lock_owner4(0, openstateid, 0,
-+                                              nfs4_lock_owner)
-+        locker = locker4(TRUE, open_owner=nfs4_open_owner)
-+        ops += [op.lock(type, FALSE, offset, len, locker)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.lockid = res.resarray[-1].lock_stateid
-+        return res
++    FLAGS: nverify emptyfh all ported40
++    CODE: NVF4
++    """
++    sess = env.c1.new_client_session(env.testname(t))
++    res = sess.compound([_op(True)({FATTR4_SIZE: 17})])
++    check(res, NFS4ERR_NOFILEHANDLE, "NVERIFY with no <cfh>")
 +
-+    def relock_file(self, seqid, fh, stateid,
-+                    offset=0, len=0xffffffffffffffff, type=WRITE_LT):
-+        ops = [op.putfh(fh)]
-+        locker = locker4(FALSE, lock_owner=exist_lock_owner4(stateid, 0))
-+        ops += [op.lock(type, FALSE, offset, len, locker)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.lockid = res.resarray[-1].lock_stateid
-+        return res
++def testWriteOnlyFile(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
 +
-+    def unlock_file(self, seqid, file, stateid,
-+                    offset=0, len=0xffffffffffffffff):
-+        ops = self.use_obj(file)
-+        ops += [op.locku(READ_LT, 0, stateid, offset, len)]
-+        res = self.compound(ops)
-+        if res.status == NFS4_OK:
-+            res.lockid = res.resarray[-1].lock_stateid
-+        return res
++    FLAGS: nverify file all ported40
++    CODE: NVF5r
++    """
++    _try_write_only(t, env, env.opts.usefile, True)
 +
-+    def lock_test(self, file, offset=0, len=0xffffffffffffffff, type=WRITE_LT,
-+                  tester=b"tester"):
-+        ops = self.use_obj(file)
-+        ops += [op.lockt(type, offset, len, lock_owner4(self.clientid, tester))]
-+        return self.compound(ops)
++def testWriteOnlyDir(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
 +
-+    def close_file(self, owner, fh, stateid, seqid=None):
-+        ops = [] if fh is None else [op.putfh(fh)]
-+        ops += [op.close(0, stateid)]
-+        return self.compound(ops)
++    FLAGS: nverify dir all ported40
++    CODE: NVF5d
++    """
++    _try_write_only(t, env, env.opts.usedir, True)
 +
-+    def commit_file(self, file, offset=0, count=0):
-+        return self.compound(self.use_obj(file) + [op.commit(offset, count)])
++def testWriteOnlyLink(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
 +
-+    def maketree(self, tree, root=None, owner=None):
-+        if owner is None:
-+            owner = tree[0]
-+            if type(owner) is list:
-+                owner = owner[0]
-+        if root is None:
-+            root = self.homedir
-+            tree = [tree]
-+        for obj in tree:
-+            if type(obj) is list:
-+                res = self.create_obj(root + [obj[0]])
-+                check(res)
-+                self.maketree(obj[1:], root + [obj[0]], owner)
-+            else:
-+                self.create_confirm(owner, root + [obj])
++    FLAGS: nverify symlink all ported40
++    CODE: NVF5a
++    """
++    _try_write_only(t, env, env.opts.uselink, True)
 +
-+def _getname(owner, path):
-+    if path is None:
-+        return owner
-+    return b'/' + b'/'.join(path)
++def testWriteOnlyBlock(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: nverify block all ported40
++    CODE: NVF5b
++    """
++    _try_write_only(t, env, env.opts.useblock, True)
++
++def testWriteOnlyChar(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: nverify char all ported40
++    CODE: NVF5c
++    """
++    _try_write_only(t, env, env.opts.usechar, True)
++
++def testWriteOnlyFifo(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: nverify fifo all ported40
++    CODE: NVF5f
++    """
++    _try_write_only(t, env, env.opts.usefifo, True)
++
++def testWriteOnlySocket(t, env):
++    """NVERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: nverify socket all ported40
++    CODE: NVF5s
++    """
++    _try_write_only(t, env, env.opts.usesocket, True)
++
++def testUnsupportedFile(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify file all ported40
++    CODE: NVF7r
++    """
++    _try_unsupported(t, env, env.opts.usefile, True)
++
++def testUnsupportedDir(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify dir all ported40
++    CODE: NVF7d
++    """
++    _try_unsupported(t, env, env.opts.usedir, True)
++
++def testUnsupportedLink(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify symlink all ported40
++    CODE: NVF7a
++    """
++    _try_unsupported(t, env, env.opts.uselink, True)
++
++def testUnsupportedBlock(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify block all ported40
++    CODE: NVF7b
++    """
++    _try_unsupported(t, env, env.opts.useblock, True)
++
++def testUnsupportedChar(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify char all ported40
++    CODE: NVF7c
++    """
++    _try_unsupported(t, env, env.opts.usechar, True)
++
++def testUnsupportedFifo(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify fifo all ported40
++    CODE: NVF7f
++    """
++    _try_unsupported(t, env, env.opts.usefifo, True)
++
++def testUnsupportedSocket(t, env):
++    """NVERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: nverify socket all ported40
++    CODE: NVF7s
++    """
++    _try_unsupported(t, env, env.opts.usesocket, True)
++
++def testEachAttrFile(t, env):
++    """NVERIFY each supported attribute with the value GETATTR returned
++
++    Covers attributes outside the REQUIRED set, such as
++    suppattr_exclcreat and fs_layout_types, which a server can leave out
++    of its comparison.  Attributes that change on their own (free space,
++    time_access) are skipped.
++
++    FLAGS: nverify file all
++    CODE: NVF8r
++    """
++    _try_each_attr(t, env, env.opts.usefile, True)
++
++def testEachAttrDir(t, env):
++    """NVERIFY each supported attribute with the value GETATTR returned
++
++    FLAGS: nverify dir all
++    CODE: NVF8d
++    """
++    _try_each_attr(t, env, env.opts.usedir, True)
++
++def testAclDiffers(t, env):
++    """NVERIFY with an ACL that differs from the file's ACL
++
++    An ACL with one more ACE than the file's ACL does not match.  The
++    file's ACL together with a wrong mode does not match either, which
++    checks that the attributes after acl are compared too.
++
++    FLAGS: nverify file acl all
++    CODE: NVF9
++    """
++    _try_acl_differs(t, env, env.opts.usefile, True)
++
++def testAclSame(t, env):
++    """NVERIFY with the file's own ACL and mode
++
++    FLAGS: nverify file acl all
++    CODE: NVF10
++    """
++    _try_acl_same(t, env, env.opts.usefile, True)
+diff --git a/nfs4.1/server41tests/st_verify.py b/nfs4.1/server41tests/st_verify.py
+index 64d6156..1fa4582 100644
+--- a/nfs4.1/server41tests/st_verify.py
++++ b/nfs4.1/server41tests/st_verify.py
+@@ -1,406 +1,486 @@
++# VERIFY tests ported from nfs4.0/servertests/st_verify.py.  The ported
++# tests keep their 4.0 codes and carry the ported40 flag.
+ from xdrdef.nfs4_const import *
++from xdrdef.nfs4_type import nfsace4
+ import nfs_ops
+ op = nfs_ops.NFS4ops()
+-from .environment import check, get_invalid_clientid, makeStaleId, \
+-    do_getattrdict, use_obj
++import nfs4lib
++from .environment import check, fail, unsupported, do_getattrdict, use_obj
+ 
+-def _try_mand(t, env, path):
+-    c1 = env.c1.new_client(env.testname(t))
+-    sess1 = c1.create_session()
++# The VERIFY tests here and the NVERIFY tests in st_nverify.py share these
++# helpers.  nverify=False sends VERIFY, nverify=True sends NVERIFY.  When
++# the attributes match, VERIFY returns NFS4_OK and NVERIFY returns
++# NFS4ERR_SAME; when they differ, VERIFY returns NFS4ERR_NOT_SAME and
++# NVERIFY returns NFS4_OK (RFC 8881 sections 18.31.3 and 18.15.3).
++
++def _op(nverify):
++    return op.nverify if nverify else op.verify
++
++def _name(nverify):
++    return "NVERIFY" if nverify else "VERIFY"
++
++def _same(nverify):
++    return NFS4ERR_SAME if nverify else NFS4_OK
++
++def _not_same(nverify):
++    return NFS4_OK if nverify else NFS4ERR_NOT_SAME
++
++def _supported_attrs(sess, path):
++    return do_getattrdict(sess, path, [FATTR4_SUPPORTED_ATTRS])[FATTR4_SUPPORTED_ATTRS]
++
++def _try_mand(t, env, path, nverify=False):
++    sess = env.c1.new_client_session(env.testname(t))
+     mand_bits = [attr.bitnum for attr in env.attr_info
+                  if attr.mandatory and attr.name != 'rdattr_error']
+-    dict = do_getattrdict(sess1, path, mand_bits)
+-    ops = use_obj(path) + [op.verify(dict)] + use_obj(path)
+-    res = sess1.compound(ops)
+-    check(res, msg="Verifying mandatory attributes against getattr")
+-
+-def _try_type(env, path, type):
+-    c = env.c1
+-    ops = c.use_obj(path) + [c.verify_op({FATTR4_TYPE:type})] + c.use_obj(path)
+-    res = c.compound(ops)
+-    check(res, msg="Verifying type of /%s" % '/'.join(path))
+-
+-def _try_changed_size(env, path):
+-    c = env.c1
+-    dict = c.do_getattrdict(path, [FATTR4_SIZE])
++    dict = do_getattrdict(sess, path, mand_bits)
++    ops = use_obj(path) + [_op(nverify)(dict)] + use_obj(path)
++    res = sess.compound(ops)
++    check(res, _same(nverify),
++          "%s mandatory attributes against getattr" % _name(nverify))
++
++def _try_type(t, env, path, type, nverify=False):
++    sess = env.c1.new_client_session(env.testname(t))
++    ops = use_obj(path) + [_op(nverify)({FATTR4_TYPE: type})] + use_obj(path)
++    res = sess.compound(ops)
++    check(res, _same(nverify),
++          "%s type of /%s" % (_name(nverify), b'/'.join(path)))
++
++def _try_changed_size(t, env, path, nverify=False):
++    sess = env.c1.new_client_session(env.testname(t))
++    dict = do_getattrdict(sess, path, [FATTR4_SIZE])
+     dict[FATTR4_SIZE] += 1
+-    ops = c.use_obj(path) + [c.verify_op(dict)] + c.use_obj(path)
+-    res = c.compound(ops)
+-    check(res, NFS4ERR_NOT_SAME, "Verifying incorrect size")
+-
+-def _try_write_only(env, path):
+-    c = env.c1
+-    baseops = c.use_obj(path)
+-    wo = [attr for attr in env.attr_info \
+-          if attr.writeonly or attr.name=='rdattr_error']
++    ops = use_obj(path) + [_op(nverify)(dict)] + use_obj(path)
++    res = sess.compound(ops)
++    check(res, _not_same(nverify), "%s incorrect size" % _name(nverify))
++
++def _try_write_only(t, env, path, nverify=False):
++    sess = env.c1.new_client_session(env.testname(t))
++    baseops = use_obj(path)
++    wo = [attr for attr in env.attr_info
++          if attr.writeonly or attr.name == 'rdattr_error']
+     for attr in wo:
+-        ops = baseops + [c.verify_op({attr.bitnum: attr.sample})]
+-        res = c.compound(ops)
+-        check(res, NFS4ERR_INVAL, "VERIFY with attr %s" % attr.name)
+-
+-def _try_unsupported(env, path):
+-    c = env.c1
+-    baseops = c.use_obj(path)
+-    supp_mask = c.supportedAttrs(path)
++        ops = baseops + [_op(nverify)({attr.bitnum: attr.sample})]
++        res = sess.compound(ops)
++        check(res, NFS4ERR_INVAL,
++              "%s with attr %s" % (_name(nverify), attr.name))
++
++def _try_unsupported(t, env, path, nverify=False):
++    sess = env.c1.new_client_session(env.testname(t))
++    baseops = use_obj(path)
++    supp_mask = _supported_attrs(sess, path)
+     unsupp = [attr for attr in env.attr_info if not (attr.mask & supp_mask)]
+     for attr in unsupp:
+-        ops = baseops + [c.verify_op({attr.bitnum: attr.sample})]
+-        res = c.compound(ops)
+-        if attr.writeonly:
++        ops = baseops + [_op(nverify)({attr.bitnum: attr.sample})]
++        res = sess.compound(ops)
++        if env.opts.minorversion < 2 and attr.bitnum > FATTR4_FS_CHARSET_CAP:
++            # An NFSv4.2 attribute sent with minor version 1.  RFC 8178
++            # section 8.2: "When an attribute is used that is not known
++            # in the specified minor version, NFS4ERR_INVAL (as opposed
++            # to NFS4ERR_ATTRNOTSUPP) should be returned."  That is a
++            # recommendation, so NFS4ERR_ATTRNOTSUPP only warns.
++            check(res, NFS4ERR_INVAL, warnlist=[NFS4ERR_ATTRNOTSUPP],
++                  msg="%s with attr %s, which minor version 1 does not define"
++                  % (_name(nverify), attr.name))
++        elif attr.writeonly or attr.bitnum in _not_gettable:
++            # 4.0 has no delegated time attributes.  RFC 9754 section 5
++            # says they are invalid with VERIFY and NVERIFY, so INVAL is
++            # as good as ATTRNOTSUPP.
+             check(res, [NFS4ERR_ATTRNOTSUPP, NFS4ERR_INVAL],
+-                      "VERIFY with unsupported attr %s" % attr.name)
++                  "%s with unsupported attr %s" % (_name(nverify), attr.name))
+         else:
+             check(res, NFS4ERR_ATTRNOTSUPP,
+-                  "VERIFY with unsupported attr %s" % attr.name)
++                  "%s with unsupported attr %s" % (_name(nverify), attr.name))
++
++# Attributes whose value can change between a GETATTR and the VERIFY
++# that follows it, even when nothing touches the file.
++_volatile = [FATTR4_TIME_ACCESS, FATTR4_SPACE_AVAIL, FATTR4_SPACE_FREE,
++             FATTR4_SPACE_USED, FATTR4_FILES_AVAIL, FATTR4_FILES_FREE,
++             FATTR4_QUOTA_AVAIL_HARD, FATTR4_QUOTA_AVAIL_SOFT,
++             FATTR4_QUOTA_USED, FATTR4_RDATTR_ERROR]
++
++# RFC 9754 section 5: the delegated time attributes "are invalid to be
++# used with GETATTR, VERIFY, and NVERIFY".
++_not_gettable = [FATTR4_TIME_DELEG_ACCESS, FATTR4_TIME_DELEG_MODIFY]
++
++def _try_each_attr(t, env, path, nverify=False):
++    """VERIFY or NVERIFY each readable supported attribute on its own,
++    with the value GETATTR returned for it"""
++    sess = env.c1.new_client_session(env.testname(t))
++    supp_mask = _supported_attrs(sess, path)
++    # env.attr_info lacks mode_set_masked, which is write-only (RFC 8881
++    # section 6.2.5), so take the write-only attributes from nfs4lib.
++    writeonly = [b for b, a in nfs4lib.attr_info.items() if not a.readable]
++    bits = [b for b in nfs4lib.bitmap2list(supp_mask)
++            if b not in _volatile + _not_gettable + writeonly]
++    attrs = do_getattrdict(sess, path, bits)
++    wrong = []
++    for bit, value in attrs.items():
++        res = sess.compound(use_obj(path) + [_op(nverify)({bit: value})])
++        if res.status != _same(nverify):
++            wrong.append("%s (%s)" % (nfs4lib.bitnum2attr.get(bit, str(bit)),
++                                      nfsstat4[res.status]))
++    if wrong:
++        fail("%s of the value GETATTR returned did not match for: %s"
++             % (_name(nverify), ", ".join(wrong)))
++
++def _get_acl(t, env, sess, path):
++    if not _supported_attrs(sess, path) & (1 << FATTR4_ACL):
++        t.fail_support("acl attribute not supported")
++    return do_getattrdict(sess, path, [FATTR4_ACL, FATTR4_MODE])
++
++def _try_acl_differs(t, env, path, nverify=False):
++    """An ACL with one more ACE than the file's ACL does not match, and
++    neither does the file's ACL together with a wrong mode"""
++    sess = env.c1.new_client_session(env.testname(t))
++    attrs = _get_acl(t, env, sess, path)
++    acl = attrs[FATTR4_ACL]
++    extra = nfsace4(ACE4_ACCESS_DENIED_ACE_TYPE, 0,
++                    ACE4_WRITE_NAMED_ATTRS, b"EVERYONE@")
++    res = sess.compound(use_obj(path) + [_op(nverify)({FATTR4_ACL: acl + [extra]})])
++    check(res, _not_same(nverify),
++          "%s of an ACL with an extra ACE" % _name(nverify))
++    res = sess.compound(use_obj(path) +
++                        [_op(nverify)({FATTR4_ACL: acl,
++                                       FATTR4_MODE: attrs[FATTR4_MODE] ^ 0o1})])
++    check(res, _not_same(nverify),
++          "%s of the file's ACL and a wrong mode" % _name(nverify))
++
++def _try_acl_same(t, env, path, nverify=False):
++    """The file's own ACL and mode match"""
++    sess = env.c1.new_client_session(env.testname(t))
++    attrs = _get_acl(t, env, sess, path)
++    res = sess.compound(use_obj(path) + [_op(nverify)(attrs)])
++    check(res, _same(nverify), "%s of the file's ACL and mode" % _name(nverify))
+ 
+ ####################################################
+ 
+ def testMandFile(t, env):
+     """VERIFY mandatory attributes against getattr
+ 
+-    FLAGS: verify file all
+-    XDEPEND: LOOKFILE
++    FLAGS: verify file all ported40
+     CODE: VF1r
+     """
+-    _try_mand(t, env, env.opts.usefile)
+-
+-# def testMandDir(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify dir all
+-#     DEPEND: LOOKDIR
+-#     CODE: VF1d
+-#     """
+-#     _try_mand(env, env.opts.usedir)
+-
+-# def testMandLink(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify symlink all
+-#     DEPEND: LOOKLINK
+-#     CODE: VF1a
+-#     """
+-#     _try_mand(env, env.opts.uselink)
+-
+-# def testMandBlock(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify block all
+-#     DEPEND: LOOKBLK
+-#     CODE: VF1b
+-#     """
+-#     _try_mand(env, env.opts.useblock)
+-
+-# def testMandChar(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify char all
+-#     DEPEND: LOOKCHAR
+-#     CODE: VF1c
+-#     """
+-#     _try_mand(env, env.opts.usechar)
+-
+-# def testMandFifo(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify fifo all
+-#     DEPEND: LOOKFIFO
+-#     CODE: VF1f
+-#     """
+-#     _try_mand(env, env.opts.usefifo)
+-
+-# def testMandSocket(t, env):
+-#     """VERIFY mandatory attributes against getattr
+-
+-#     FLAGS: verify socket all
+-#     DEPEND: LOOKSOCK
+-#     CODE: VF1s
+-#     """
+-#     _try_mand(env, env.opts.usesocket)
+-
+-# def testTypeFile(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify file all
+-#     DEPEND: LOOKFILE
+-#     CODE: VF2r
+-#     """
+-#     _try_type(env, env.opts.usefile, NF4REG)
+-
+-# def testTypeDir(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify dir all
+-#     DEPEND: LOOKDIR
+-#     CODE: VF2d
+-#     """
+-#     _try_type(env, env.opts.usedir, NF4DIR)
+-
+-# def testTypeLink(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify symlink all
+-#     DEPEND: LOOKLINK
+-#     CODE: VF2a
+-#     """
+-#     _try_type(env, env.opts.uselink, NF4LNK)
+-
+-# def testTypeBlock(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify block all
+-#     DEPEND: LOOKBLK
+-#     CODE: VF2b
+-#     """
+-#     _try_type(env, env.opts.useblock, NF4BLK)
+-
+-# def testTypeChar(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify char all
+-#     DEPEND: LOOKCHAR
+-#     CODE: VF2c
+-#     """
+-#     _try_type(env, env.opts.usechar, NF4CHR)
+-
+-# def testTypeFifo(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify fifo all
+-#     DEPEND: LOOKFIFO
+-#     CODE: VF2f
+-#     """
+-#     _try_type(env, env.opts.usefifo, NF4FIFO)
+-
+-# def testTypeSocket(t, env):
+-#     """VERIFY type of testtree files
+-
+-#     FLAGS: verify socket all
+-#     DEPEND: LOOKSOCK
+-#     CODE: VF2s
+-#     """
+-#     _try_type(env, env.opts.usesocket, NF4SOCK)
+-
+-# def testBadSizeFile(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify file all
+-#     DEPEND: LOOKFILE
+-#     CODE: VF3r
+-#     """
+-#     _try_changed_size(env, env.opts.usefile)
+-
+-# def testBadSizeDir(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify dir all
+-#     DEPEND: LOOKDIR
+-#     CODE: VF3d
+-#     """
+-#     _try_changed_size(env, env.opts.usedir)
+-
+-# def testBadSizeLink(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify symlink all
+-#     DEPEND: LOOKLINK
+-#     CODE: VF3a
+-#     """
+-#     _try_changed_size(env, env.opts.uselink)
+-
+-# def testBadSizeBlock(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify block all
+-#     DEPEND: LOOKBLK
+-#     CODE: VF3b
+-#     """
+-#     _try_changed_size(env, env.opts.useblock)
+-
+-# def testBadSizeChar(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify char all
+-#     DEPEND: LOOKCHAR
+-#     CODE: VF3c
+-#     """
+-#     _try_changed_size(env, env.opts.usechar)
+-
+-# def testBadSizeFifo(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify fifo all
+-#     DEPEND: LOOKFIFO
+-#     CODE: VF3f
+-#     """
+-#     _try_changed_size(env, env.opts.usefifo)
+-
+-# def testBadSizeSocket(t, env):
+-#     """VERIFY with bad size should return NFS4ERR_NOT_SAME
+-
+-#     FLAGS: verify socket all
+-#     DEPEND: LOOKSOCK
+-#     CODE: VF3s
+-#     """
+-#     _try_changed_size(env, env.opts.usesocket)
+-
+-# def testNoFh(t, env):
+-#     """VERIFY without (cfh) should return NFS4ERR_NOFILEHANDLE
+-
+-#     FLAGS: verify emptyfh all
+-#     CODE: VF4
+-#     """
+-#     c = env.c1
+-#     res = c.compound([c.verify_op({FATTR4_SIZE:17})])
+-#     check(res, NFS4ERR_NOFILEHANDLE, "VERIFY with no <cfh>")
+-                     
+-# def testWriteOnlyFile(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify file all
+-#     DEPEND: LOOKFILE
+-#     CODE: VF5r
+-#     """
+-#     _try_write_only(env, env.opts.usefile)
+-
+-# def testWriteOnlyDir(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify dir all
+-#     DEPEND: LOOKDIR
+-#     CODE: VF5d
+-#     """
+-#     _try_write_only(env, env.opts.usedir)
+-
+-# def testWriteOnlyLink(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify symlink all
+-#     DEPEND: LOOKLINK
+-#     CODE: VF5a
+-#     """
+-#     _try_write_only(env, env.opts.uselink)
+-
+-# def testWriteOnlyBlock(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify block all
+-#     DEPEND: LOOKBLK
+-#     CODE: VF5b
+-#     """
+-#     _try_write_only(env, env.opts.useblock)
+-
+-# def testWriteOnlyChar(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify char all
+-#     DEPEND: LOOKCHAR
+-#     CODE: VF5c
+-#     """
+-#     _try_write_only(env, env.opts.usechar)
+-
+-# def testWriteOnlyFifo(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify fifo all
+-#     DEPEND: LOOKFIFO
+-#     CODE: VF5f
+-#     """
+-#     _try_write_only(env, env.opts.usefifo)
+-
+-# def testWriteOnlySocket(t, env):
+-#     """VERIFY with write-only attribute should return NFS4ERR_INVAL
+-
+-#     FLAGS: verify socket all
+-#     DEPEND: LOOKSOCK
+-#     CODE: VF5s
+-#     """
+-#     _try_write_only(env, env.opts.usesocket)
+-
+-# def testUnsupportedFile(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify file all
+-#     DEPEND: LOOKFILE
+-#     CODE: VF7r
+-#     """
+-#     _try_unsupported(env, env.opts.usefile)
+-
+-# def testUnsupportedDir(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify dir all
+-#     DEPEND: LOOKDIR
+-#     CODE: VF7d
+-#     """
+-#     _try_unsupported(env, env.opts.usedir)
+-
+-# def testUnsupportedLink(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify symlink all
+-#     DEPEND: LOOKLINK
+-#     CODE: VF7a
+-#     """
+-#     _try_unsupported(env, env.opts.uselink)
+-
+-# def testUnsupportedBlock(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify block all
+-#     DEPEND: LOOKBLK
+-#     CODE: VF7b
+-#     """
+-#     _try_unsupported(env, env.opts.useblock)
+-
+-# def testUnsupportedChar(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify char all
+-#     DEPEND: LOOKCHAR
+-#     CODE: VF7c
+-#     """
+-#     _try_unsupported(env, env.opts.usechar)
+-
+-# def testUnsupportedFifo(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify fifo all
+-#     DEPEND: LOOKFIFO
+-#     CODE: VF7f
+-#     """
+-#     _try_unsupported(env, env.opts.usefifo)
+-
+-# def testUnsupportedSocket(t, env):
+-#     """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
+-
+-#     FLAGS: verify socket all
+-#     DEPEND: LOOKSOCK
+-#     CODE: VF7s
+-#     """
+-#     _try_unsupported(env, env.opts.usesocket)
+-
+-# ###################################################
+-
+-#     def _verify(self,lookupops,attrdict={FATTR4_SIZE:17},
+-#                 error=[NFS4_OK]):
+-#         """call verify and then getattr
+-#         """
+-#         ops = [self.ncl.putrootfh_op()] + lookupops
+-#         ops.append(self.ncl.verify_op(attrs))
+-#         ops.append(self.ncl.getattr(attrdict.keys()))
+-#         res = self.ncl.do_ops(ops)
+-#         self.assert_status(res,error)
+-#         return res
+-
+-
+-#     def testNonUTF8(self):
+-#         """VERIFY with non-UTF8 FATTR4_OWNER should return NFS4ERR_INVAL
+-
+-#         Covered invalid equivalence classes: 13
+-#         """
+-#         # FRED - NFS4ERR_NOT_SAME seems reasonable
+-#         lookupops = self.ncl.lookup_path(self.regfile)
+-#         for name in self.get_invalid_utf8strings():
+-#             self._verify(lookupops,{FATTR4_OWNER:name},
+-#                          error=[NFS4ERR_INVAL, NFS4ERR_NOT_SAME])
++    _try_mand(t, env, env.opts.usefile, False)
++
++def testMandDir(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify dir all ported40
++    CODE: VF1d
++    """
++    _try_mand(t, env, env.opts.usedir, False)
++
++def testMandLink(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify symlink all ported40
++    CODE: VF1a
++    """
++    _try_mand(t, env, env.opts.uselink, False)
++
++def testMandBlock(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify block all ported40
++    CODE: VF1b
++    """
++    _try_mand(t, env, env.opts.useblock, False)
++
++def testMandChar(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify char all ported40
++    CODE: VF1c
++    """
++    _try_mand(t, env, env.opts.usechar, False)
++
++def testMandFifo(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify fifo all ported40
++    CODE: VF1f
++    """
++    _try_mand(t, env, env.opts.usefifo, False)
++
++def testMandSocket(t, env):
++    """VERIFY mandatory attributes against getattr
++
++    FLAGS: verify socket all ported40
++    CODE: VF1s
++    """
++    _try_mand(t, env, env.opts.usesocket, False)
++
++def testTypeFile(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify file all ported40
++    CODE: VF2r
++    """
++    _try_type(t, env, env.opts.usefile, NF4REG, False)
++
++def testTypeDir(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify dir all ported40
++    CODE: VF2d
++    """
++    _try_type(t, env, env.opts.usedir, NF4DIR, False)
++
++def testTypeLink(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify symlink all ported40
++    CODE: VF2a
++    """
++    _try_type(t, env, env.opts.uselink, NF4LNK, False)
++
++def testTypeBlock(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify block all ported40
++    CODE: VF2b
++    """
++    _try_type(t, env, env.opts.useblock, NF4BLK, False)
++
++def testTypeChar(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify char all ported40
++    CODE: VF2c
++    """
++    _try_type(t, env, env.opts.usechar, NF4CHR, False)
++
++def testTypeFifo(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify fifo all ported40
++    CODE: VF2f
++    """
++    _try_type(t, env, env.opts.usefifo, NF4FIFO, False)
++
++def testTypeSocket(t, env):
++    """VERIFY type of testtree files
++
++    FLAGS: verify socket all ported40
++    CODE: VF2s
++    """
++    _try_type(t, env, env.opts.usesocket, NF4SOCK, False)
++
++def testBadSizeFile(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify file all ported40
++    CODE: VF3r
++    """
++    _try_changed_size(t, env, env.opts.usefile, False)
++
++def testBadSizeDir(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify dir all ported40
++    CODE: VF3d
++    """
++    _try_changed_size(t, env, env.opts.usedir, False)
++
++def testBadSizeLink(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify symlink all ported40
++    CODE: VF3a
++    """
++    _try_changed_size(t, env, env.opts.uselink, False)
++
++def testBadSizeBlock(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify block all ported40
++    CODE: VF3b
++    """
++    _try_changed_size(t, env, env.opts.useblock, False)
++
++def testBadSizeChar(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify char all ported40
++    CODE: VF3c
++    """
++    _try_changed_size(t, env, env.opts.usechar, False)
++
++def testBadSizeFifo(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify fifo all ported40
++    CODE: VF3f
++    """
++    _try_changed_size(t, env, env.opts.usefifo, False)
++
++def testBadSizeSocket(t, env):
++    """VERIFY with bad size of testtree files
++
++    FLAGS: verify socket all ported40
++    CODE: VF3s
++    """
++    _try_changed_size(t, env, env.opts.usesocket, False)
++
++def testNoFh(t, env):
++    """VERIFY without (cfh) should return NFS4ERR_NOFILEHANDLE
++
++    FLAGS: verify emptyfh all ported40
++    CODE: VF4
++    """
++    sess = env.c1.new_client_session(env.testname(t))
++    res = sess.compound([_op(False)({FATTR4_SIZE: 17})])
++    check(res, NFS4ERR_NOFILEHANDLE, "VERIFY with no <cfh>")
++
++def testWriteOnlyFile(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify file all ported40
++    CODE: VF5r
++    """
++    _try_write_only(t, env, env.opts.usefile, False)
++
++def testWriteOnlyDir(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify dir all ported40
++    CODE: VF5d
++    """
++    _try_write_only(t, env, env.opts.usedir, False)
++
++def testWriteOnlyLink(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify symlink all ported40
++    CODE: VF5a
++    """
++    _try_write_only(t, env, env.opts.uselink, False)
++
++def testWriteOnlyBlock(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify block all ported40
++    CODE: VF5b
++    """
++    _try_write_only(t, env, env.opts.useblock, False)
++
++def testWriteOnlyChar(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify char all ported40
++    CODE: VF5c
++    """
++    _try_write_only(t, env, env.opts.usechar, False)
++
++def testWriteOnlyFifo(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify fifo all ported40
++    CODE: VF5f
++    """
++    _try_write_only(t, env, env.opts.usefifo, False)
++
++def testWriteOnlySocket(t, env):
++    """VERIFY with write-only attribute should return NFS4ERR_INVAL
++
++    FLAGS: verify socket all ported40
++    CODE: VF5s
++    """
++    _try_write_only(t, env, env.opts.usesocket, False)
++
++def testUnsupportedFile(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify file all ported40
++    CODE: VF7r
++    """
++    _try_unsupported(t, env, env.opts.usefile, False)
++
++def testUnsupportedDir(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify dir all ported40
++    CODE: VF7d
++    """
++    _try_unsupported(t, env, env.opts.usedir, False)
++
++def testUnsupportedLink(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify symlink all ported40
++    CODE: VF7a
++    """
++    _try_unsupported(t, env, env.opts.uselink, False)
++
++def testUnsupportedBlock(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify block all ported40
++    CODE: VF7b
++    """
++    _try_unsupported(t, env, env.opts.useblock, False)
++
++def testUnsupportedChar(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify char all ported40
++    CODE: VF7c
++    """
++    _try_unsupported(t, env, env.opts.usechar, False)
++
++def testUnsupportedFifo(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify fifo all ported40
++    CODE: VF7f
++    """
++    _try_unsupported(t, env, env.opts.usefifo, False)
++
++def testUnsupportedSocket(t, env):
++    """VERIFY with an unsupported attribute should return NFS4ERR_ATTRNOTSUPP
++
++    FLAGS: verify socket all ported40
++    CODE: VF7s
++    """
++    _try_unsupported(t, env, env.opts.usesocket, False)
++
++def testEachAttrFile(t, env):
++    """VERIFY each supported attribute with the value GETATTR returned
++
++    Covers attributes outside the REQUIRED set, such as
++    suppattr_exclcreat and fs_layout_types, which a server can leave out
++    of its comparison.  Attributes that change on their own (free space,
++    time_access) are skipped.
++
++    FLAGS: verify file all
++    CODE: VF8r
++    """
++    _try_each_attr(t, env, env.opts.usefile, False)
++
++def testEachAttrDir(t, env):
++    """VERIFY each supported attribute with the value GETATTR returned
++
++    FLAGS: verify dir all
++    CODE: VF8d
++    """
++    _try_each_attr(t, env, env.opts.usedir, False)
++
++def testAclDiffers(t, env):
++    """VERIFY with an ACL that differs from the file's ACL
++
++    An ACL with one more ACE than the file's ACL does not match.  The
++    file's ACL together with a wrong mode does not match either, which
++    checks that the attributes after acl are compared too.
++
++    FLAGS: verify file acl all
++    CODE: VF9
++    """
++    _try_acl_differs(t, env, env.opts.usefile, False)
++
++def testAclSame(t, env):
++    """VERIFY with the file's own ACL and mode
++
++    FLAGS: verify file acl all
++    CODE: VF10
++    """
++    _try_acl_same(t, env, env.opts.usefile, False)
 -- 
 2.54.0 (Apple Git-157)
 
