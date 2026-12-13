@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165678;
-	b=NEOY7XqETku4PrvD3E1jEfwJU8GBZBflqWnlAjq1dIN369UB8nj40QpbS1/RXv8pD+eA
-	 /y73dEj8ll8sfdYd+J3Zt6QOHjcNPjQzVSE43ZtAz8qJojLeUDq2E8zqe7lvJI8kYbmWD
-	 MybNbkwlFZupE8kkb4SstUpTrO54tEGow4gX3FGhO6ucI8irOP0kPkHN591hnAMICXUEo
-	 wCWXe7leYoN4LHz73KNShCzIeirbcWmmqABK0ntiIm4K/7UTK/lpHQtEgeVS6WgMWnwI2
-	 QdXJ6RKIVWQSsiQpQeQ2VUozv1YyKQN0WyEj1u+MjD4Me0lZ60Q25/bm6BqeQup3dUg==
+	t=1797165877;
+	b=RPu6eo2ppwsHHD2WCNAktKOlr9G6hoRFzletngBelMh5dJm0pzYAwOV5+824LEP3mu69
+	 8xwZJosrozdC6ODl+Dg7KNsZmzvDjVYgSw0FsehwGhETREdA2mFElAwEVppXdC5dlcqMP
+	 fPozwWogCTjV5JEk/wRM4FBrD3Ifgqp1uGJwsLfZ5BbeDtGoZu65L36zycAsMyaQh7bU7
+	 POBtPeUW8Iroz7i83h7uyofKhpKPCA5SK1eY+Kv+8KV8L53z6hjDNFhvWbcSwD6RZPO1A
+	 rZKjjn5M4B+GdujkpiD28G7Rd2sezLPSgQpLArsxZ/GotEnUlQPH2ux1uPQOmeMobBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
-	b=jf/ihYtq+737Ge2tfuRvVxYYUW3K+15q6zkcYyWKt6cDXGs2LEELVLcTlq+EWoMGd8G7
-	 /781iZXK8liHT/Xcrru3ZYJTSajdGkbUgQFMOpaLuB3w/4EJW0s1eG9fihsENW9D01PnP
-	 KVmlDUx3NjZcEyOZzdjqAQ7PbBwy1rCJBjncysSbaA/aqLUdz8lo5CDHZ1+dfJINVGDVd
-	 UcI2z4MX2bTK3iiK26H4EkfJfDXVtMPpun9f1feZBzinJs0CKAzR0zjziKEBDBZbieaPM
-	 ZY4B1Try7Wjgpe6GQjT3wHYN+JLaBv20uogPSJXGzDvnN0TzLRZpZtvPVnTVNUuX5rQ==
+	bh=uSo0oVUISguy2iYKsLoGRh2LiJbv7VU/N/2wmSKgTRc=;
+	b=B/ilv/bw/KVsd0uVFE0k8+a8Ha243ArRdFyIyAd8GhEo29KCfhDBY2j9Nyw+MNttmbxq
+	 nJAjgadE2mwx9bsq+BQ7RP1dcT0Xu0j63zmyVo5Xw/bZ6065lE+3HPG4L5kWteYYbAy/S
+	 phPWM6ODEsI6Vvv1V81qagKCVTqFdpcfGxXK6MJLfhMj9vDoDGVgxTEIWN7S/+f9lXLwn
+	 foTPAfziTRxKjvnaWkXEOkiqHh+oxOxoMkIPe+/fuamqvbqPL0iA2sn3pANBoritV8rdJ
+	 Ft1NUO4/p84SygFqoFIZpjZ23ue10tK1dBONKqQrFJuUGUkaA8Gtiw8p8Cu6lmTjnvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vastdata.com;
 	spf=pass smtp.mailfrom=vastdata.com;
-	dkim=pass header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b=VyWF1o01;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b="Cf/F8+dD";
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D99E606A31D
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 12:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D99E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A69606A31D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 12:44:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A69606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vastdata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vastdata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b=VyWF1o01
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1319160f8f.1
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 04:41:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=vastdata.com header.i=@vastdata.com header.a=rsa-sha256 header.s=google header.b=Cf/F8+dD
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so1421319f8f.0
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 04:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=vastdata.com; s=google; t=1797165676; x=1797770476; darn=vger.kernel.org;
+        d=vastdata.com; s=google; t=1797165875; x=1797770675; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
-        b=VyWF1o01+rF4IMpaBqTXvvV7Vaxc396iX6kSQ0hN8gxks6h87Pj2ofY7hsBZgwMt2U
-         1+OhtQ2d6dgyUv39GoKlb1Z6hma+WTq+u1eciW1a30GUjPR35fr3qtTmfM2x6/+jmKXH
-         NoIrjhufUeVs3Gma1+txYyE4+meQyvcrv8kieUtWmnz9lC7VulkiGKLWsqKR9lm/TkaY
-         tuRGzdgX88fmBzGV9G8UkAtEIyNk8DLUO2JmLabeflt/EKEpDHn8GALateNtPw10fyM1
-         lTv21VaLCNcwgAEbPmTHb/UEmn+cBq07ULWjuNBnyb4DfRb4gIfzjWuIqBEDK5mM0WFW
-         qC2w==
+        bh=uSo0oVUISguy2iYKsLoGRh2LiJbv7VU/N/2wmSKgTRc=;
+        b=Cf/F8+dDGXGdTzqgClyjbqtKWYXCo1r++qzuDskmnIHbCyY7uIBdY9Mail42luwb5D
+         UvFe+LfjjOEJZ8Z6s9UtIl2b0LYuezHkHLPvsLLojv4G8+4nOf6iL6XTe6TVoWE5pZi6
+         E0+RXFPmNwttQscVAaAgwX2t/GPeWd7Rd7YgKq/xeey+JYQbBBAImagBSGr4O+2uyHf9
+         aShnD9SF8gUzcep/tOARssULLYX4YA3hHgeWO0gTUlABC2DQhZnecvQMybK3vUTq5MnS
+         JeWZMhyxmeO0ePBDX63R0q4+L5PxXo9GoBlRcJLxie5NQHEurDgnpbfJAxbWgmgDzJz8
+         0haw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797165676; x=1797770476;
+        d=1e100.net; s=20260707; t=1797165875; x=1797770675;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eY3bUXQ8er3AUsLmWrzejBotA6N0E205Hi0pW0nEC1Y=;
-        b=Um0bND/6UdtJQrkvy7fxEHMbuln4n2bwx5IX6bUJH/PcpCsz1HW3AcARixM2fuQ/5Q
-         PQi4mt4D0ciG5jNK2N92WyTvFFDTH6khUot2t0Fe0svdvQU/JV+v5F+w5tztgkIsuUiR
-         IsYaG2mq9tU0vDIMleaJIyJljbOUWQmC06W/gkAaRFfad1iGiorKCvSpClo1mBT1kq5n
-         PmxcxjBlEfnbC0gz483XG/xs+ZmQHMW2IoItkqeKkSzpUx9YWGsmyeiQNJGtY38bwVR/
-         mcY7wQFk4ryDqhqftN8uljFxzJ1W1sQVh0902ft/CMkIvL0lx5Lapx7SSvVHEalMVd3H
-         KlSg==
-X-Gm-Message-State: AB4q+uEWdlctptUN3aplIRqhkd0FtyEyhyz0iZ0FgZuhxnMJ8mDeDLLj
-	cZ6KeNQLtRJBUmWJxqlZKVtdXOESEg8sf6mdtyPA6xC3hfMaYyjQ85AsA5lvN9Cmgz5cuxwiEbK
-	eLmuIegQ=
-X-Gm-Gg: AZFdTZeQBz3Wz8w0Fclo055TWmGWYmXQssvvgl1cCayxL2j/QbE/Gm6aadpVXFApFaj
-	+JyoPUlXTBqo55P5YyTx/ojO5cFT7FUlfD1awROQhdRjFXKKiMw761pxzKyRSbyanGCqPbaF5jp
-	R9tjubKwKHN4pHkDB56dEXcZoQpNGo9Po1/EjZyS943e7oNBg/9XF1lXc9lh8PM7BFxwtneTGIy
-	c0IEPDFmv+6cRdjOKTtEUiBETVDbnP3Hw7Vpm5kDr1vecWKR3tqOf++amg9vRBzFvQSYU1x66AV
-	JkFdu5WleW6IXizIaWgB1vL5LmKIhILbIuVl149qCK4l2FLO2KfkrCScEITcWzHcd93q4SAzLyW
-	AVeM4dRFC68gxQNjRqfVHeEcOUqT6geG+6lAkOa/zCA6d3+dnr0eu+M+M1nY48ISj91OiC4/uFS
-	IfS38lvcuAZO26aTQzisvDDkeXplLvySVqKCpJKVTNVawzX9enHKho00Og2+l9IHA6YDhrn8wkD
-	FCiAWLsIiqjwl04LOhVlPmnjKvtDtxIUHgLPwWMh2UZXSOQWVKhLA3nK4qpjqhzByOsGP8TZtCp
-	DKl2hOO27W1EFW6zssVO16KEp6zZDeCN5SsIS2wBn4JicEwPekAunhsodF8OOC5fVs+Px3RFaON
-	92xbWQhY+CKS9X2U=
-X-Received: by 2002:a5d:5f49:0:b0:4af:e519:ccce with SMTP id ffacd0b85a97d-4e4e3405ce1mr7380864f8f.6.1797165676430;
-        Sun, 13 Dec 2026 04:41:16 -0800 (PST)
+        bh=uSo0oVUISguy2iYKsLoGRh2LiJbv7VU/N/2wmSKgTRc=;
+        b=nMzmer2zXtfWHbil+vJ22BiODmlUz//EuR+W8VGHula+G72lb3X1U9LhQUvqep+2cv
+         jkY4ms/Dog01SNx41Vx9Y+6+oXOgkyQunOdc5CROUxEGF4u+LOl4r6Ex9G6tWOhXBbRK
+         EGNbvr1HakigX2XNYS4STUFf+DL40Qj3V7Wg7i7OdMDOxba0QTCQ/FTlZML4hshgBxQ6
+         s6GM7w6D5n4ylVg2Z3z+/4lX+YNPL7fypw6JEvCc/xgj02zMAYQB3IE5lSrizIlTOydM
+         SVBP7jiicwwkXjTZGChAaKqj2sXvkQCp2dFnBZ6IfrhC58wJgLyADzrQyq/tIoMpha/+
+         D6ew==
+X-Gm-Message-State: APuU4Z+4j/Qxa+q3H+zz4E1PF77SxnqKvZxAXXlDTscwvq2PGW5e/iS1
+	+F5+gkLZf8hZhSzavj9ejREPCauqeYkYxsTwA0hWQuPVVSY7qBI7XAHT5MIDtpV34+MFp0pHH7o
+	mrKJ0rxg=
+X-Gm-Gg: AZFdTZdJJlWuomeEZugEE2fgiyAS5NAzcpYO1NAcH7FQeQBkVB5K66axoWkcF4ev4F+
+	9nzE/JRiE7VqBTzgjZUyyq/+r9wMs+gl5YPiLh8o1DDgJN6Zy9xWHi33ITdtPd0BOv1yxQJmgQj
+	9pBs7QiWp7jNDTcGN+dfOwxGdh9KSIpJrvAb8zkbOAgfBAt3T42x0VrpEx95FOrGdt6xivcPBIv
+	EVe7Sr9v10rnoX45MxtlowQ0xv9UAJ79p1O0uaQkvn0z3lBCrdW8AdN4bjWKZMASYr0PLpqffpK
+	8DEiHo6Xi3vMtcHwHawuaAw00FjWVcEIEVN0p9rO/ysPaN3FyxszyD/An5PzzcsPssQ+vLGu9Oo
+	beSEgbI84zKQRWTQdEIJPuI8xdaqWRywGQt6EYRMKWQvqCtwyj9x+uqA4io/04hFMqG+9w3imEu
+	b0flAZU/SqUWkNB4qcr//rnPg4UlNvJlcbFgjlRieKnzJRdAy4Zx7ECpmSDjmlskOaHBTI7pON+
+	p61+StlXFulbeTzZRgdBNri6Qtd01wpxDdqogEtdMInWwtaKS2ZsDq3K29bjR8HZrHdAhPpw9n4
+	jQo3wFEmKBZTFNJHdAIfZcSamVnoBv/ST9X3fkbZGnhGDZlBJgYrpFmPClCnkaRx17BkdZnNaLX
+	YCFEl9M1KyBZK6XzQmlULBCheTQqzZJqAQICb
+X-Received: by 2002:a05:600c:870c:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc350790a1mr71324675e9.32.1797165875359;
+        Sun, 13 Dec 2026 04:44:35 -0800 (PST)
 Received: from jupiter.vstd.int ([192.116.95.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73add5sm3591354f8f.57.2026.12.13.04.41.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm202688185e9.15.2026.12.13.04.44.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:41:15 -0800 (PST)
+        Sun, 13 Dec 2026 04:44:34 -0800 (PST)
 From: Dan Aloni <dan.aloni@vastdata.com>
 To: trond.myklebust@hammerspace.com,
 	anna.schumaker@hammerspace.com
-Cc: linux-nfs@vger.kernel.org
-Subject: [PATCH] NFS: prevent matching against uninitialised dentry->d_time
-Date: Sun, 13 Dec 2026 14:41:14 +0200
-Message-ID: <20261213124114.1468192-1-dan.aloni@vastdata.com>
+Cc: linux-nfs@vger.kernel.org,
+	Itzcak Pechtalt <itzcak.pechtalt@vastdata.com>
+Subject: [PATCH RESEND] NFS: prevent matching against uninitialised dentry->d_time
+Date: Sun, 13 Dec 2026 14:44:33 +0200
+Message-ID: <20261213124433.1477416-1-dan.aloni@vastdata.com>
 X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -142,6 +143,8 @@ d_time uninitialised.
 
 Assisted-by: Grok 4.7 xhigh
 Fixes: cec08f452a68 ("NFS: Fix dentry verifier races")
+Signed-off-by: Dan Aloni <dan.aloni@vastdata.com>
+Co-authored-by: Itzcak Pechtalt <itzcak.pechtalt@vastdata.com>
 ---
  fs/nfs/dir.c | 8 ++++++++
  1 file changed, 8 insertions(+)
