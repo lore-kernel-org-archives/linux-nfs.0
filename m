@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143456;
-	b=ZM2/6RvxqN8F2ZLTYTUKmRGcKJ5XbQsrhF1P73FJAp5OoC/ilCHx45YBVXkqBPQNu+B5
-	 KV65YKUph/LE5owr91WFvzF9KUUMYfIH/oceuScNEjyNf2/wWZqPuv4kANahP646O7eGW
-	 0VYD1SA3djAj7fT+wRuEv7p93SMnEXjX+Sk7/zy4qhcGM0oMvQZYhhksBPXOUKnKLAaJV
-	 G+jP5RIb93dKeHRpzpBJbvUReYQwtUVXjOc0FaUozSsVa0Lqir8LiHBhlffHiY0MoGPJx
-	 SlwNrkhVrY7tRJDIyFGL8iery4WcD33Fo3lgj9n2i0acacQeLd5Aih/BwmWxjQAMe4A==
+	t=1797143459;
+	b=Qz0WRMMswiu+b+p49fSoM8O5X4ngLhMN7hnTCwbwu+wHvH2/Z5JaTCXJgEzQnngoVtuo
+	 opaXiU/404mK5ESnE5bVoQHSPNuy6d2KkKISHLxmzQk6KAvhnfUu+I1xR4qwpSSr4GCNg
+	 3iLgtjtXLr1h7zo/E6rUDQQThtVR6vflVWarKrl3bV5uL+syT8pAwAejgZ3PXhiT8kLd4
+	 WhLsi4v0dWrSSSvEGrwZkByTpro4PmdufKDKnoa/UMIh1kw4WW76jWaTlhWfPPIkdC4KO
+	 Q9S/bN2pwNjIjTEyA1xbaOVGmF/d+egQtyM4LbLOIPnTxbzJd7GhbH2s1Sw5hweo05g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3nNk40L19PatpEpZ0/i3/bG1Gm6QPQVqQB77B9HFj2Y=;
-	b=dG+vYkggbUCIFbErT28wNrimGXh9xc0iHoWDfMicMGysHzCJNjyKB2SxUyCTjEWqAkGM
-	 8Et/o9eETMuJBMdlWTuCTH9N6cPFfUvY0oVy3xX/Sjnkwkx4W4TAlSM27Vp4sErd2jie7
-	 aYPLU3A5HSZ/KpBA7S1lfxOn76FgLA++GstH0B7cVrpj61SzDtXc1mJa91FZZdhAu7RUB
-	 6DOoVEymZCf6McUSqjKmgolIojiFEpnRwbQLo8FtiXbvXk2EDZUcrqdQNLH5Wp+36NcrL
-	 zW1F0PWZKPPuxJhgaNQuTULKWj/gXBcxjVkzYoBno//zAQij+LhnZ0fpbYmkTFvETqQ==
+	bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
+	b=ayjzsTMkdRIAwR6MellaPxQtuvJ8APB507MTeHxNaqu21hhjSnpe5I30aNbxA4qeBJSD
+	 AcpjxD0DZNROpPe32gdjuDT2dqVqe6rAakDEvlEvFZktAeZpPK3JQBuxTGJ9Zb7p9jz7U
+	 pR/V9u0W21FiLpOf8utszy27DqQwSnGwyYbQJdEPCinnfPYNKzm1E121fDWXEVWtN0yba
+	 /yxHphdiW8BLiDDEzX+J6W8SM6sjKDvboc7N5BHtnvjo2lCZKY0G5Jn1IM709cCHfurPr
+	 1/hIUc50o/CcyKT/eAib2jIYAyDbRY1iehFxSiIcaR3Db/Dj0/rSe5v84LYcKA5xc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iqieGOzE;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791E8606A327
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 06:30:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791E8606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9046606A33B
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 06:30:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9046606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iqieGOzE
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-91e7fc8265aso28464976d6.0
-        for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 22:30:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9496317b730so294229985a.1
+        for <linux-nfs@vger.kernel.org>; Sat, 12 Dec 2026 22:30:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797143455; x=1797748255; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797143457; x=1797748257; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3nNk40L19PatpEpZ0/i3/bG1Gm6QPQVqQB77B9HFj2Y=;
-        b=iqieGOzETXpWIIyedxVNYMuJs40p90l0DR/H3EYLzH9yu0T8D3o0Cp0OSTwTl47Yqc
-         viW/ZojpYmdb26Pn2wuvOenitfSS6TSfXIAsIwxTTbrzP9sG+PcBgPyXo5NnPfdmwov4
-         8vy+UhvqrREe6LeV1pCN68K0700/6irf4O+4tmBqeztr5pIK8NcQ47NSgJQs4RkKbxpf
-         zdf42c8WjKElJh6qCAXvQPgd3ihZL4nQ3x5GQXCT34q5MVrTXZ96hHLJ5JsBHeKiM6bM
-         9RWaDNhV4FCq3H0AY5nJ3ZRGOsbs7jZl/mnv5blQ6lb4sVCAdIK0KJ6TsRUyR0YRi5pV
-         W8Vw==
+        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
+        b=Xa6kYa1aoFSLripOImkEBKCSFe2nIEvBIVkda+t2PcdBG8I92oJ0+emxZMQEo9XmgS
+         5qopmj7kumlrQv0cMGRY7YmsXmhTD5VoC0vSONIQTR4oIuJTTlM5V40AHhmu9X9XGf64
+         WQ3/E6975WVB95NcYbLhS29hnrzB28OBrIfri7xcYduNtzWicrNtVyoWIBvho7khMXZn
+         pQDVXZ+3udvLTTrGd4NFr2+tB7xrIJbyqje2R1PYGN++0ZOvVt74AHIynwVdkYHGglJm
+         Sk25UT+CKALPRT3UCIhGOzXosYWQ9a3IwHaRW/PGsiSXTreMt9XfTNKvCUEuRLxpr2rd
+         OfZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143455; x=1797748255;
+        d=1e100.net; s=20260707; t=1797143457; x=1797748257;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3nNk40L19PatpEpZ0/i3/bG1Gm6QPQVqQB77B9HFj2Y=;
-        b=OkVcYJcQSHqsB/4OFjGxUy2BmSiH6rz0Tr/qdrABxK29h1jhdfPxIIcrUBhq4x7tIl
-         R8OjADylrjrztfRn7ONLb/dBfJ+nAeySZZ+v+PD3oIwkPrqtXwPe5taeCpXiq3llYC8g
-         azRzfFfF6+DJiUNwkuiQry0dqPosUAIJVEc1U2jtHabWkUGCdxtVn2y4N1sHry9LhfFN
-         t1pTHIDffWCt29+S7D+GKDy3CwTI0HHBPXkD4hxvsDUDYrCJaSRtCt3bzNe0QU/hcR0L
-         3EGahLPk9c2YbkyQv0M2uYG1Jt8hmNU9zWqn2Q1ohmc8LikDrEsaupg5WYRIaVwxvT/Q
-         OrJg==
-X-Forwarded-Encrypted: i=1; AL+hErHYFcern12YTxXWGAvSKNsFXp4HRgWvUQO97Yxlgzpp42qSMYfTuGsDm/RsiKDYZlwklf7sXr7kb64=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rjdunPn+TGWdx15B2w0v7hmNRiRFOFbl1NmblycufHJxtPdI9
-	Go+iS5U2aqgGipHeCOG4bRfXsBBrsq5p/KrnudFq3ZEViB/VUvd827YsDQF16ZpMals=
-X-Gm-Gg: AZFdTZdt5Tr/BHCOcHA4X280S24C/flTVLt5LXv+7ZEdLOPZnqAlJKDTb+2TzTXQOcZ
-	eQDPzFi0CCaOooIZQ+De5BPAM2bkFG6luEMjLwhUkuIjAE1GVnkg+C+XUV06TKNglwaJxZ24b1p
-	V186mCDuUw88xWgRUncC+YVXFk0xxkBEWoYd6VtTIQwXhNnnz0NBtrkbT2iXNPO8CgQakoNnppO
-	QtcnqtqkfkuHzXCepEkkp9Fc8F01PyrC0iNDC+PEUCIy92Cgc66i8SAfIaPLn0x29Z6tQJgFIT6
-	GJmS6T+nwBfTwkRgcpzXKRzfbxotwBZ7uFI20MNxXQh4MOwpktwJKRXhbzoPcZkMfAes+KvLYXT
-	Ocgx1Ufwmznh0wUvtnIdoc1xxAS1bwUGXWhYviTUu0lsz3fY2AxZHyQ+yF0jYgH9848Jw2mPWje
-	JaJ/BD6vNsV8gyJbl/SZIKQp35tBZOw8HSISFFNYsEzf3AL5/6dXuQaEVdKAT4YlpxGs/MC2Zpj
-	+pSZhKLaFPf8nBD9KirzerrB8ooGsOPTulGw8meQAM8BfdWvNqFKPg+9UiemmKuqE9TuVAcoNUl
-	09LeV7YDnjSkgy7wVu8O5bODvvzpnNgK/I+2H42/CdH9E5KmTqUeErreZJnJdBEPYxzV0cosY73
-	4EQQxI1IvvYjzt97V3z49UDQ=
-X-Received: by 2002:a05:620a:25cd:b0:949:5e26:e92c with SMTP id af79cd13be357-94afdf4e24dmr625730085a.72.1797143455410;
-        Sat, 12 Dec 2026 22:30:55 -0800 (PST)
+        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
+        b=2FpuLR4Onw9lkFr1GaiSk+I722htyJsAWmVwAnpTpLuSSfuVoMzZ6FC/mFlj6dnAND
+         lcAzXFl5ouRXWTxHOwlUKMaaY7h27x1sqsnz1h813IrzrV2RsAtGeCxgGvkRld3XANrB
+         2mJbwUP+zdCgeFyIxBAyMsATSxLiBbMMTt36npqlNhnpEuVnaRlSoeIVVQgoGQsGSln+
+         V6z4vyW7vyFRvcf3DIMHZ+u8fwFDLqtUXEaOAD0acRLoxC80u0dfVEB6Qik+GXWpmMDw
+         MybTdFMW38Q7fy3tf9TU49eOyeSx7TdsgiU5fGMA1J59SAEfCioTyyK7tHc05J8IrV3F
+         g2+Q==
+X-Forwarded-Encrypted: i=1; AL+hErF/yvWbOt/Ms1AprVJioFyU4UoqTNX63MdseDy5eFZuib0WsNYDCCZoQFTRlktvvMezInpKCtzx2Hs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+fn0L/HyTDn2GgybzTMa8YQyp+9kf61HXV+9+J/qfg+E83omS
+	YgpDY2d5xTEpYE2CF2bsyjkdpl0scTyu9onZML5uVjnOi7i1fJ7isd0B3nOK/tCrYpw=
+X-Gm-Gg: AZFdTZcCzXVznqQjT3RTmRJyHpv5ciACiW45iJA56x6gdOVJMf3ux8h6+jwT5Fqz7Cj
+	qTg6deM1qn7eHvkviU1TxRc1Xmxthjpbk6k5NhC2CChP8cPqyVQlDjHpdTReFf0dWp0NtqCX3Qv
+	XxX03XZQc7zmOLdH7TFcQMn/ASukg3nUatxsxCCuSjUjuQLF+2eyMWij6/V0wMPaQAtowrLSH/Y
+	UZJ8iBNRnS5b0u+V7HvmsEGyWmdHRuzcZSoYe/71BGOVt/nbHGd/lPPHpTqTB4J24u/5KrcLLdJ
+	1RcE4o8RHCjVhFZxoO/sgk3BMtqSIBX4TsUiviTsSZAZEnSamaSjImOKFC00ohAR6EzrlsYjiSl
+	AGKc+c1qZu+FSxj4uu6Y8CnYgZUeB4hipWCH5QgwgEMSxAMwEoJVBZ9D38iYjWe5VeFGGK4lEhx
+	Rz2RQwVWgLPeRc0o6WaZpJ4DAOMst35U2sg3tYn9SCb9xlSc/1cdBE8DDHg//dQIuNOnHpHPpJJ
+	/5/V2RMaF1hNsmq1lwX1DrxHZ5DaTSnwmlHqZcsUN8S+lckSo9h85010S1Txh+V25Rhd4NNYa9V
+	M1u//Dc33TYu6TCp9V2sIx8DVZcSUrwjH7YI62shaA4xaKyiTAbctfN75tuIvx0Dy0R2O9QX8aZ
+	TLvRHK0KSovT6Js5BhVBFBBU=
+X-Received: by 2002:a05:620a:3181:b0:93e:fa30:f1da with SMTP id af79cd13be357-94b0035c132mr585509985a.45.1797143457512;
+        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323233sm83081485a.21.2026.12.12.22.30.54
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c1efb8sm7384386d6.26.2026.12.12.22.30.56
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 22:30:55 -0800 (PST)
+        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>
@@ -86,10 +86,12 @@ Cc: NeilBrown <neil@brown.name>,
 	Dai Ngo <Dai.Ngo@oracle.com>,
 	Tom Talpey <tom@talpey.com>,
 	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] NFSD: Remove stale default ACL on NFSv4 ACL replacement
-Date: Sun, 13 Dec 2026 01:30:53 -0500
-Message-ID: <20261213063053.29611-1-bugs@stellman-greene.com>
+	linux-kernel@vger.kernel.org,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Subject: [PATCH] SUNRPC: Advance cache readers past oversized upcalls
+Date: Sun, 13 Dec 2026 01:30:56 -0500
+Message-ID: <20261213063056.29646-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -104,54 +106,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-posix_state_to_acl() returns NULL as the default ACL when a directory's
-NFSv4 ACL has no inheritable ACEs. nfsd_setattr() skips the default ACL
-in this case, leaving the old default ACL on the directory. Return an
-empty default ACL instead, which nfsd_setattr() already treats as a
-request to remove the default ACL. From reading the code, this also
-affects CREATE with an ACL, although that case wasn't tested.
+When cache_request() returns -E2BIG for an oversized RPCSEC_GSS INIT
+token, cache_read() returns the error without advancing rp->next_seqno.
+Subsequent reads keep returning the same error even if there are other
+upcalls waiting on the channel. Advance rp->next_seqno before returning
+-E2BIG, as cache_read() already does for -EAGAIN.
 
 The issue was found by Claude Opus 5.5 running Quality Playbook, an
 LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: c0cbe70742f4 ("NFSD: add posix ACLs to struct nfsd_attrs")
+Fixes: 0c217d5066c8 ("SUNRPC: improve error response to over-size gss credential")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: nfs4_setfacl
-over NFSv4.2 left the old default ACL before the fix, not after.
+Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: after a
+2300-byte token, the next read returned E2BIG before the fix and the
+queued upcall after it.
 
 A reproducer is available on request.
 
- fs/nfsd/nfs4acl.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ net/sunrpc/cache.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfsd/nfs4acl.c b/fs/nfsd/nfs4acl.c
-index 94f6ad381ebe..548ada12bd80 100644
---- a/fs/nfsd/nfs4acl.c
-+++ b/fs/nfsd/nfs4acl.c
-@@ -503,12 +503,15 @@ posix_state_to_acl(struct posix_acl_state *state, unsigned int flags)
- 	int i;
+diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
+index 871ba9562684..f51eb8485045 100644
+--- a/net/sunrpc/cache.c
++++ b/net/sunrpc/cache.c
+@@ -867,8 +867,10 @@ static ssize_t cache_read(struct file *filp, char __user *buf, size_t count,
  
- 	/*
--	 * ACLs with no ACEs are treated differently in the inheritable
--	 * and effective cases: when there are no inheritable ACEs,
--	 * calls ->set_acl with a NULL ACL structure.
-+	 * An empty default ACL removes a directory's existing default ACL.
-+	 * A regular file has no default ACL to remove.
- 	 */
--	if (!state->valid && (flags & NFS4_ACL_TYPE_DEFAULT))
--		return NULL;
-+	if (!state->valid && (flags & NFS4_ACL_TYPE_DEFAULT)) {
-+		if (!(flags & NFS4_ACL_DIR))
-+			return NULL;
-+		pacl = posix_acl_alloc(0, GFP_KERNEL);
-+		return pacl ? pacl : ERR_PTR(-ENOMEM);
-+	}
+ 	if (rq->len == 0) {
+ 		err = cache_request(cd, rq);
+-		if (err < 0)
++		if (err < 0) {
++			rp->next_seqno = rq->seqno + 1;
+ 			goto out;
++		}
+ 		rq->len = err;
+ 	}
  
- 	/*
- 	 * When there are no effective ACEs, the following will end
 -- 
 2.53.0
 
