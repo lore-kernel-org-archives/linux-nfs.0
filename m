@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199701;
-	b=wHMucz/c3CVLvzTvs2/beINRzkoczIGsV+r768q41SkaJ/z+DsMiWXtMtKGVEH6iCx7B
-	 FfyTwQ8xdVrFTnG6gZZqJYbzcVJqfkogrojJco/PqZiXD80luwCxIwxG9LyM2bx1J7xB2
-	 fCcXnB742gs2ypUQTX0AQ799oKn7JsvOVATrTArrGuSOXDLHp3PWNoH5YncQcObzpW6tt
-	 RoKQA4TCrCjcEANujcsw5qJAQ78O1mYutekBFFpVePTYozwVq1hm/mzEZKrPp8jOg3CDj
-	 wpDLP2PF7+01OcwVpsPZHhnDuLBHyMpE+s86LcSnm1CRfd+D7M9rzBYf/I5e1qXN+4A==
+	t=1797199704;
+	b=YNNd5eAPGtuR6mpPLmWapHvmZxdxkFEEE4il+fCirgaklmWEsVYsJiBIqa/DtuOLQjc9
+	 phwcBC8U2D63ijOVVwbOaw9nvFHeqwwOtvtqlccGyknRoNePTWMoNrKrplXYHFDUU5Lr7
+	 aVHH5/e+MX5pl4sqFig8/PPS68Qwvk6I7d4Tob0hBXPPyFWYpDdR0zZscNu9v/2LCw+oA
+	 x2qJn7yF65sGouYNLxe7S0oOtCjkpauhBdqPZam2CjT8g16jwXkW1fRblLYN2y/qBgU8s
+	 q4FkvYmwVgrfm1xS8BFcALBk7j8DnvtK4+RWqZTXPmInHU6zVCrmyAdlWeoDI69xnmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XiXvnboj84IBvR7NhkBv4ZwvP/WeZ5dlJmZmOYsEyDg=;
-	b=pGgFOgfnjxgzfgdU3UoTB7e4Eu9du9vJsWf9gmYHDOLJA37c4tdowsV0DZM3tR+9RWHi
-	 51kL6yIfKJwK1jfPuzK1E0WOFPCs5lLKY5bHUZDIeO39pD4EimsujVLLM6VVp6cenpW8s
-	 zbk3gZaQJFeyw/ju/AMas3enIRc08s8sntFqa2zPrDCV21xcq0Q+QFhz9tmF9bOhvwDYh
-	 Bpgwzx2LAkA4TyJRpsN934MNi25+2JRHA/TE4y2I6g+AHIzNKfI39vjBHjMRRRgZQr8uM
-	 L0U2Zyz1tFWUr4ZBpwX/aL7yOMjsCWu+bcQB306SrRh0LOtdoUxWx+jIaUfSCt9YBeQ==
+	bh=rIjKirXgv+cJxX3D3RapPyvnSjwqhiTnRsj6TISB3b8=;
+	b=bC1ctAZGxx2GAqmk66CFE/ELSWPtXrqZvU9XoWGJyZGOUcCjlHhjIcV/g+DVY3bp5BkX
+	 xCYqb6JeQq3hYgaY1wY2Ao3YbvP3aKZasn0JfxYTTpVrrug6KenDRtbTpwRA45stwtK/3
+	 rb9pM2tmjVi6UagZvmzWF9reb8yQfGe7EpO9UzmrN9MYcU618JwTxiwQUAxF8g2boNS5T
+	 H/pioy6U8bA4ZTj+P0ho6JwHb2Xb6V/X0Ap3LaiSUBTAY/XMc6Ln+VKFadRso35m9kYv7
+	 gvN1yDB3XcwY5MSfplKP2SGP1rqPhg7DSOBjguLOs+kxFNwqdDtStjAutLU8NbgtVow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XTV/G300";
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfmK1P7U;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A97606A31D
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14A97606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825DE606A31D
+	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 825DE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTV/G300
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1397ad3d891so1314440c88.0
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfmK1P7U
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso3801208eec.0
+        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199699; x=1797804499; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797199702; x=1797804502; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XiXvnboj84IBvR7NhkBv4ZwvP/WeZ5dlJmZmOYsEyDg=;
-        b=XTV/G30007cOZn/dgyhCJPbZ4V0c7SNLw5hDdugxNyuPqd3x/aOimCyrFFH4uopNNj
-         Jg4zak9tWN+mbtrqU4SdrjXBAJFOM+KKlJcFanNMt7W5GTayLYVSVQy1H3evvUTa+bDE
-         cMbReXRW5pQtZ98cSLMgi9vZa7D1372JsJuY9EJCQAeeLRnycZBSAoezMjgqY4XEoAKz
-         UVSBhcurt9jsHxtqWX/MEk3SkRjVNSz8Dv5s/kxo1p1DJYSPR7pMa7QnUz0ye7DxXYc8
-         AlqXJVIrzcCLG18XeEixxiVcI3LZzez5ru5fkDE/fMXmGLdMrrVa1t7FRQZJ4IKrKf4x
-         Z6lQ==
+        bh=rIjKirXgv+cJxX3D3RapPyvnSjwqhiTnRsj6TISB3b8=;
+        b=jfmK1P7UwXnmfsPWrnP7nyHZWk1LNpTdsT7QCeVJqoYj7qG9xhg/4ltmE9AH7tJcot
+         1p3B3T3ziGiMw1hyWNZGaggFgEcEy4b/e06gds5h/QEgjcrpN+HFNeT07ObV35mZszBP
+         3y9c+/eIL+2TTRhz4JMnwnTJNCpJcNIyALBPN8LIkOqWPqpaIGoMYDArPluDwUuSwGMV
+         iIIdFIdBrjRZ1PnUXts3GHsvnMnQnDrrtMJFnGuTRhJwJmdwe8eJzLkYRI2dnXI0kUSQ
+         VQVgQs1kdd/a9Xp9kpAIEDQory+KgXY8yMmlCY57MV9N/naDpdeT2a8g3gAOReyQY14G
+         BqKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199699; x=1797804499;
+        d=1e100.net; s=20260707; t=1797199702; x=1797804502;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XiXvnboj84IBvR7NhkBv4ZwvP/WeZ5dlJmZmOYsEyDg=;
-        b=cceHI+xfM9vXLV4Jw7hLYKEWdWPCpsFwLpR0Yio0WPEAAy07+nk1qmwAV1t1VjITeA
-         KXEaN8ub4FD7mYmI30blrEOIleNegzXOl/Ad+H52B6rFnAjuRVTT9qUCCGS+8peJnLf/
-         50+RGm867YvP5953Fma0iluwrvAYDfcZSxuU/3ym+ifE3AftyMvAQixSytB0aZkg+dWH
-         CFgLNoXMaxNutMCjf0XjO9cJe43+TDAZ8uW3qRsKh4wuhxvVaf+z0NWXF3ZSVGI6JuQe
-         AJBMfoa7ORHjAgAkoi+NqPA8sRfJjQ/J2E0ydnISkz1bSK8/K/1lOrH6IT9npw86qThC
-         jqhA==
-X-Gm-Message-State: AB4q+uGdWF4+qqiZquDoV/orSbXsSp/6eu92wifcvkPOZVpPBL+ZRKDI
-	qUFqDCEFPCdwFAWMBMGth5/ZcLTdfg1GlVsIyXPa9paJ/a0ff6q5b4tzKnUL63D1
-X-Gm-Gg: AZFdTZdaUb95nrbmstQwpMNwIPNvIN/o/k2PLzPtzvSclfVutlDi67KxpiGtwgsuD2Z
-	WxAy1sJznZmR2g4mPVTu/YbLdY+aQgfNXJ3atprlCFfkl5LF1Vl5f2w3OayajxscgB5qFae916h
-	w1hnESyTFtFIm4pRwW9AMj94qYNeAfCL4xqHlY48D8N6o3HWwjv2TxsuQb9hS9MgrCl5vqkuq3m
-	PfgxjwMva2nL2GxZEjXYdn9cT789XSzeeJuzEYMMm6Du4HBGVOxJr/gOGUM0iB5cnvtAYWH5VTk
-	jHpFv4gfd1XnhxKook1udJru41OKdGTdamvOWHES/DR2tuN9Eke/SjJJMDK61w2UeIAAuXTIGJY
-	nlCjx3/gdqHYH6FuBM/90CFtAejyRMwEf/h29C4Yhw56Kb51axvo8sXAk7xpgwgx+TjIQ7BgvaL
-	exZYVZXifF1KpeXoDzWQCZyerH8ZG/VA4TowfF/h9VhHcWRWCBRC8UcMbBh+JDn+D+ZHHHrw04F
-	iJOk8gDGFIFmWQCBEIR1lzdzNIDRMul/ZaVNR+t5fW1jYJLAaIaiiXIzEPPJ+Rzj1LSV3IfbCYM
-	5UZ0gN/9thb8RxjUwa6fu1JBWnqoPu8VVTMRGVW1l1p3ss2eQbQPEt4wCyLtRXYAadfyU12W/wb
-	q3L5c1+ckHf8oZtabPAjTqpTnszTqYmWhZsljBbb8qxtDLsbiByeAH7rYYE/Ie1CDqMf1InOhGd
-	s4oTS/WQ2PYtCbdQg=
-X-Received: by 2002:a05:7300:1899:b0:387:4916:5f2c with SMTP id 5a478bee46e88-389f63cb1bcmr6359703eec.31.1797199698903;
-        Sun, 13 Dec 2026 14:08:18 -0800 (PST)
+        bh=rIjKirXgv+cJxX3D3RapPyvnSjwqhiTnRsj6TISB3b8=;
+        b=2I2RRW4/j+Tt9WSb95Donik2ABg4j7Jb82U+oE6QJPgs83cPIsx+BQFrOgF1m+evss
+         mGCR7XjT8z4C79OHek4Jan76XCDNXyWo09ZjQO2OfDDpuMdewZPsnm8QvqgGJ0z4pNbn
+         OZcJL0XXzeQR7H3v/xDrVOiRdu9ytPdz/sjRPMTIliRWwqTkv/OhSvsnHrWbxORcVzSy
+         b+4yJMN253vE7ghQpxRbJGpViYLM/XcqJqEDN1y1lOCiAncaA9hEt+XibKo+dSJjRtko
+         q/TDTodUJrPPLrw+smoCTD0nf2M/oZylDUe8RP1sW5k3s4cTUYKKQGBoXKWOnhQ+0siq
+         mnwQ==
+X-Gm-Message-State: AB4q+uGq3XLKSS+aUCMkcSLDOWW7MEG0ko+roCwSVmLt5S4OiZJEcage
+	yIjs5Fv5JSoxEHI0VtYmsKGKltZikdCuGs0qWTnaqJnItLOBOG+m/vPA
+X-Gm-Gg: AZFdTZfyeMu8LnsW5t7gVBuj5iF4G30T8of7RlTdo68qJp8iC/mdcxzZpitFzlxlBPv
+	xFYu06+3nhC4t6qkK9D8a+6r2I2GdN0vNzHepPZFvaVQ8v37DasRwJWC31meZpBoZ59fbPveXa/
+	DdH+Z++Cij0u9DVWS6yd0z3Kw+7U5Y6sKIY0FkVEHMEvN0itcyUUlUNtJLYIPk/8h+2HelnmW6Y
+	hajO0PApSVqYodk8FjH8qcC6P5qDCm158SnlOsGyJUpbpNI45pVyj3XYl4b6putW3dgTUvKEQay
+	zbn7kfMfPWKK6+LXVdo7lfV6YRsKQ4NL/DEUueDgg0Tfe2+9StXJInWI6Uar52hAVNorOzGeYi6
+	TiqP4anXEAwkNgucS4IPMJDukmt0oDnn3yoKVXJrTyvlntmRknCoVvT/ZuuRqiwFfcCOvnN0AyI
+	cSenOZXhz3ipVW3lHPt02pXxSmBVOEGc43rcXBdT6+wIQntpfjV2TVFuQ0NnIU8xk+lsQAiFAsF
+	KApfTFlcGLYQxIlJiHG1Nj6iILijtO1yAoERI3mIgXMckp0DYNDlqSY03Z0ZODvRfXu8InqkJRe
+	q7iKIiVz/l/G0NnPEGI2C+862ydg8a3/d0uruYU4SNgtt/hQ/TiDVddu6IuH27Y/J1F2KV22w/s
+	ZzJjInRhekLLBFUcE3LmIuL55i+SvBO4e85TFOeuTycFV/pGUkRRjCrNLU+1GNBQBgZWwPn1I6P
+	Q1sEWDtM2fV3zb3Q==
+X-Received: by 2002:a05:7300:7304:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-389fc983d47mr5719225eec.36.1797199702263;
+        Sun, 13 Dec 2026 14:08:22 -0800 (PST)
 Received: from localhost.localdomain (2400-ec40-1112-5b00-744b-c6c7-7c9b-d0d0.ip6.pentanet.network. [2400:ec40:1112:5b00:744b:c6c7:7c9b:d0d0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.15
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 14:08:18 -0800 (PST)
+        Sun, 13 Dec 2026 14:08:22 -0800 (PST)
 From: Evan Champion <evan.champion31@gmail.com>
 To: calum.mackay@cdmnet.org,
 	jlayton@kernel.org,
 	cel@kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Evan Champion <evan.champion31@gmail.com>
-Subject: [PATCH 06/12] server41tests: port the data tests from the 4.0 suite
-Date: Mon, 14 Dec 2026 06:07:31 +0800
-Message-ID: <20261213220737.5175-7-evan.champion31@gmail.com>
+Subject: [PATCH 07/12] server41tests: port the open state tests from the 4.0 suite
+Date: Mon, 14 Dec 2026 06:07:32 +0800
+Message-ID: <20261213220737.5175-8-evan.champion31@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213220737.5175-1-evan.champion31@gmail.com>
 References: <20261213220737.5175-1-evan.champion31@gmail.com>
@@ -102,1020 +102,1014 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Ports st_read.py, st_write.py and st_commit.py.
-
-Add makeBadIDganesha to environment.py for the READ, WRITE and LOCK bad
-stateid tests. It is ported from the helper of the same name in
-nfs4.0/servertests/environment.py. It forges a stateid that was never issued
-by clearing the counter that follows the client ID in a Ganesha stateid, so
-the tests that use it carry the ganesha flag.
+Ports st_close.py and st_opendowngrade.py and the missing OPEN tests.
 
 Signed-off-by: Evan Champion <evan.champion31@gmail.com>
 ---
- nfs4.1/server41tests/__init__.py    |   3 +
- nfs4.1/server41tests/environment.py |  16 +
- nfs4.1/server41tests/st_commit.py   | 203 +++++++++
- nfs4.1/server41tests/st_read.py     | 336 +++++++++++++++
- nfs4.1/server41tests/st_write.py    | 617 ++++++++++++++++++++++++++++
- 5 files changed, 1175 insertions(+)
- create mode 100644 nfs4.1/server41tests/st_commit.py
- create mode 100644 nfs4.1/server41tests/st_read.py
- create mode 100644 nfs4.1/server41tests/st_write.py
+ nfs4.1/server41tests/__init__.py         |   2 +
+ nfs4.1/server41tests/st_close.py         | 180 ++++++
+ nfs4.1/server41tests/st_open.py          | 672 +++++++++++++++++++++++
+ nfs4.1/server41tests/st_opendowngrade.py | 213 +++++++
+ 4 files changed, 1067 insertions(+)
+ create mode 100644 nfs4.1/server41tests/st_close.py
+ create mode 100644 nfs4.1/server41tests/st_opendowngrade.py
 
 diff --git a/nfs4.1/server41tests/__init__.py b/nfs4.1/server41tests/__init__.py
-index 2401ee7..83305b1 100644
+index 83305b1..8fa052b 100644
 --- a/nfs4.1/server41tests/__init__.py
 +++ b/nfs4.1/server41tests/__init__.py
-@@ -15,6 +15,9 @@ __all__ = ["st_exchange_id.py", # draft 21
-            "st_nverify.py",
-            "st_stateid.py",
-            "st_setattr.py",
-+           "st_write.py",
-+           "st_read.py",
-+           "st_commit.py",
+@@ -18,6 +18,8 @@ __all__ = ["st_exchange_id.py", # draft 21
+            "st_write.py",
+            "st_read.py",
+            "st_commit.py",
++           "st_opendowngrade.py",
++           "st_close.py",
             "st_fslocations.py",
             "st_readdir.py",
             "st_readlink.py",
-diff --git a/nfs4.1/server41tests/environment.py b/nfs4.1/server41tests/environment.py
-index 3b5320a..b499505 100644
---- a/nfs4.1/server41tests/environment.py
-+++ b/nfs4.1/server41tests/environment.py
-@@ -438,6 +438,22 @@ def makeBadID(stateid):
-     bad = stateid4(stateid.seqid , boottime+b"\07\07\07\07\07\07\07\07")
-     return bad
- 
-+def makeBadIDganesha(stateid):
-+    """Given a good stateid, makes it bad
-+
-+    NOTE this looks into server opaque data, thus is very specific
-+    to the Ganesha server.  All tests which use this function have
-+    the flag 'ganesha'
-+    """
-+
-+    # Ganesha encodes the clientid into the first 64 bits of the 96 bit
-+    # other field, and then a 32 bit counter. We set that counter to 0
-+    # to simulate a bad stateid.
-+
-+    clientid = stateid.other[0:8]
-+    bad = stateid4(stateid.seqid , clientid+b"\0\0\0\0")
-+    return bad
-+
- def compareTimes(time1, time2):
-     """Compares nfstime4 values
- 
-diff --git a/nfs4.1/server41tests/st_commit.py b/nfs4.1/server41tests/st_commit.py
+diff --git a/nfs4.1/server41tests/st_close.py b/nfs4.1/server41tests/st_close.py
 new file mode 100644
-index 0000000..ce98c3d
+index 0000000..f3d946e
 --- /dev/null
-+++ b/nfs4.1/server41tests/st_commit.py
-@@ -0,0 +1,203 @@
-+# Tests ported from nfs4.0/servertests/st_commit.py.  The tests keep their
++++ b/nfs4.1/server41tests/st_close.py
+@@ -0,0 +1,180 @@
++# Tests ported from nfs4.0/servertests/st_close.py.  The tests keep their
 +# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
 +# through compat40.
 +from xdrdef.nfs4_const import *
-+from .environment import check
++from .environment import check, makeStaleId
 +from .compat40 import ported40
 +
-+_text = b"Random data to write"
 +
-+def _commit(t, c, offset=0, count=0, statlist=[NFS4_OK]):
-+    """COMMIT
++@ported40
++def testCloseCreate(t, env):
++    """CLOSE a normal created file
 +
-+    FLAGS: commit all ported40
++    FLAGS: close all ported40
 +    XDEPEND: MKFILE
-+    """
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word())
-+    res = c.write_file(fh, _text, 0, stateid, how=UNSTABLE4)
-+    check(res, msg="WRITE with how=UNSTABLE4")
-+    res = c.commit_file(fh, offset, count)
-+    check(res, statlist, msg="COMMIT with offset=%x, count=%x" % (offset, count))
-+
-+@ported40
-+def testCommitOffset0(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1aa
-+    """
-+    _commit(t, env.c1, 0)
-+
-+@ported40
-+def testCommitOffset1(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1b
-+    """
-+    _commit(t, env.c1, 1)
-+
-+@ported40
-+def testCommitOffsetMax1(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1c
-+    """
-+    # RFC 8881 section 15.2 does not list NFS4ERR_INVAL for COMMIT.
-+    # pynfs takes the strictest reading here.  RFC 8881 section 18.3.3
-+    # defines no behavior for an offset or count that runs past 2^64-1.
-+    _commit(t, env.c1, 0xffffffffffffffff, statlist=[NFS4_OK])
-+
-+@ported40
-+def testCommitOffsetMax2(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1d
-+    """
-+    # RFC 8881 section 15.2 does not list NFS4ERR_INVAL for COMMIT.
-+    # pynfs takes the strictest reading here.  RFC 8881 section 18.3.3
-+    # defines no behavior for an offset or count that runs past 2^64-1.
-+    _commit(t, env.c1, 0xfffffffffffffffe, statlist=[NFS4_OK])
-+
-+@ported40
-+def testCommitCount1(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1e
-+    """
-+    _commit(t, env.c1, 1, 1)
-+
-+@ported40
-+def testCommitCountMax(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT1f
-+    """
-+    _commit(t, env.c1, 0, 0xffffffff)
-+
-+@ported40
-+def testLink(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit symlink all ported40
-+    XDEPEND: LOOKLINK
-+    CODE: CMT2a
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.uselink)
-+    # RFC 8881 section 15.1.2.8: NFS4ERR_SYMLINK is the error for a
-+    # symbolic link, and section 15.2 does not list NFS4ERR_INVAL for COMMIT.
-+    check(res, NFS4ERR_SYMLINK, "COMMIT with non-file object")
-+
-+@ported40
-+def testBlock(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit block all ported40
-+    XDEPEND: LOOKBLK
-+    CODE: CMT2b
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.useblock)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0, and section 15.2 does not
-+    # list NFS4ERR_INVAL for COMMIT.
-+    check(res, NFS4ERR_WRONG_TYPE, "COMMIT with non-file object")
-+
-+@ported40
-+def testChar(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit char all ported40
-+    XDEPEND: LOOKCHAR
-+    CODE: CMT2c
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.usechar)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0, and section 15.2 does not
-+    # list NFS4ERR_INVAL for COMMIT.
-+    check(res, NFS4ERR_WRONG_TYPE, "COMMIT with non-file object")
-+
-+@ported40
-+def testDir(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit dir all ported40
-+    XDEPEND: LOOKDIR
-+    CODE: CMT2d
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.usedir)
-+    check(res, NFS4ERR_ISDIR, "COMMIT with non-file object")
-+
-+@ported40
-+def testFifo(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit fifo all ported40
-+    XDEPEND: LOOKFIFO
-+    CODE: CMT2f
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.usefifo)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0, and section 15.2 does not
-+    # list NFS4ERR_INVAL for COMMIT.
-+    check(res, NFS4ERR_WRONG_TYPE, "COMMIT with non-file object")
-+
-+@ported40
-+def testSocket(t, env):
-+    """COMMIT
-+
-+    FLAGS: commit socket all ported40
-+    XDEPEND: LOOKSOCK
-+    CODE: CMT2s
-+    """
-+    c = env.c1
-+    res = c.commit_file(env.opts.usesocket)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0, and section 15.2 does not
-+    # list NFS4ERR_INVAL for COMMIT.
-+    check(res, NFS4ERR_WRONG_TYPE, "COMMIT with non-file object")
-+
-+@ported40
-+def testNoFh(t, env):
-+    """COMMIT should fail with NFS4ERR_NOFILEHANDLE if no (cfh)
-+
-+    FLAGS: commit emptyfh all ported40
-+    CODE: CMT3
-+    """
-+    c = env.c1
-+    res = c.commit_file(None)
-+    check(res, NFS4ERR_NOFILEHANDLE, "COMMIT with no <cfh>")
-+
-+@ported40
-+def testCommitOverflow(t, env):
-+    """COMMIT on file with offset+count >= 2**64 should return NFS4ERR_INVAL
-+
-+    FLAGS: commit all ported40
-+    XDEPEND: MKFILE
-+    CODE: CMT4
++    CODE: CLOSE1
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.create_confirm(t.word())
-+    res = c.write_file(fh, _text, 0, stateid, how=UNSTABLE4)
-+    check(res, msg="WRITE with how=UNSTABLE4")
-+    res = c.commit_file(fh, 0xfffffffffffffff0, 64)
-+    # RFC 8881 section 15.2 does not list NFS4ERR_INVAL for COMMIT.
-+    # pynfs takes the strictest reading here.  RFC 8881 section 18.3.3
-+    # defines no behavior for an offset or count that runs past 2^64-1.
-+    check(res, NFS4_OK, "COMMIT with offset + count overflow")
-diff --git a/nfs4.1/server41tests/st_read.py b/nfs4.1/server41tests/st_read.py
-new file mode 100644
-index 0000000..1200b41
---- /dev/null
-+++ b/nfs4.1/server41tests/st_read.py
-@@ -0,0 +1,336 @@
-+# Tests ported from nfs4.0/servertests/st_read.py.  The tests keep their
-+# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
-+# through compat40.
-+from xdrdef.nfs4_const import *
-+from .environment import check, makeBadID, makeBadIDganesha, makeStaleId
-+from rpc.security import AuthSys
-+import nfs_ops
-+op = nfs_ops.NFS4ops()
-+from .compat40 import ported40
-+
-+def _compare(t, res, expect, eof=True):
-+    def shorten(str):
-+        if len(str)<64:
-+            return repr(str)
-+        else:
-+            return "%s..." % repr(str[0:64])
-+    count = len(res.data)
-+    if res.data != expect[:count]:
-+        t.fail("READ returned '%s', expected '%s'" % (res.data, expect))
-+    if count < len(expect):
-+        if res.eof:
-+             t.fail("READ returned EOF after getting %s, expected %s" %
-+                   (shorten(res.data), shorten(expect)))
-+        else:
-+             t.pass_warn("READ returned %i characters, expected %i" %
-+                        (count, len(expect)))
-+    if res.eof != eof:
-+        if eof:
-+            t.fail("READ to file end returned without EOF set")
-+        else:
-+            t.fail("READ unexpectedly returned EOF")
-+
-+##########################################
++    res = c.close_file(t.word(), fh, stateid)
++    check(res, msg="CLOSE a created file")
 +
 +@ported40
-+def testSimpleRead(t, env):
-+    """READ from regular file with stateid=zeros
++def testCloseOpen(t, env):
++    """CLOSE a normal file which was opened without creation
 +
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD1
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefile)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, env.filedata, True)
-+
-+@ported40
-+def testStateidOnes(t, env):
-+    """READ with offset=2, count=2, stateid=ones
-+
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD2
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefile, 2, 2, env.stateid1)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, env.filedata[2:4], False)
-+
-+@ported40
-+def testWithOpen(t, env):
-+    """READ with offset=5, count=1000, stateid from OPEN
-+
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD3
++    FLAGS: close all ported40
++    XDEPEND: INIT LOOKFILE
++    CODE: CLOSE2
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.open_confirm(t.word(), env.opts.usefile)
-+    res = c.read_file(fh, 5, 1000, stateid)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, env.filedata[5:1005], True)
++    res = c.close_file(t.word(), fh, stateid)
++    check(res, msg="CLOSE a non-create open")
 +
 +@ported40
-+def testLargeCount(t, env):
-+    """READ a large dataset
++def testBadStateid(t, env):
++    """CLOSE should return NFS4ERR_BAD_STATEID if use a bad id
 +
-+    FLAGS: ganesha ported40
++    FLAGS: close badid all ported40
 +    XDEPEND: MKFILE
-+    CODE: RD4
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word(), attrs={FATTR4_SIZE: 10000000,
-+                                                  FATTR4_MODE: 0o644})
-+    res = c.read_file(fh, 0, 9000000, stateid)
-+    check(res, msg="Reading file %s" % t.word())
-+    _compare(t, res, b'\x00'*9000000, False)
-+
-+@ported40
-+def testLargeOffset(t, env):
-+    """READ with offset outside file
-+
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD5
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefile, 1000, 10)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, b'', True)
-+
-+@ported40
-+def testVeryLargeOffset(t, env):
-+    """READ with offset far outside file
-+
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD5a
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefile, 0x7ffffffffffffffc, 10)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, b'', True)
-+
-+@ported40
-+def testZeroCount(t, env):
-+    """READ with count=0
-+
-+    FLAGS: read all ported40
-+    XDEPEND: LOOKFILE
-+    CODE: RD6
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefile, 5, 0)
-+    check(res, msg="Reading file /%s" % b'/'.join(env.opts.usefile))
-+    _compare(t, res, b'', False)
-+
-+@ported40
-+def testDir(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read dir all ported40
-+    XDEPEND: LOOKDIR
-+    CODE: RD7d
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usedir)
-+    check(res, NFS4ERR_ISDIR, "Read of a directory")
-+
-+@ported40
-+def testLink(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read symlink all ported40
-+    XDEPEND: LOOKLINK
-+    CODE: RD7a
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.uselink)
-+    # RFC 8881 section 18.22.3: "If the current filehandle designates a
-+    # symbolic link, NFS4ERR_SYMLINK is returned."
-+    check(res, NFS4ERR_SYMLINK, "Read of a non-file object")
-+
-+@ported40
-+def testBlock(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read block all ported40
-+    XDEPEND: LOOKBLK
-+    CODE: RD7b
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.useblock)
-+    # RFC 8881 section 18.22.3: "In all other cases, NFS4ERR_WRONG_TYPE is
-+    # returned."
-+    check(res, NFS4ERR_WRONG_TYPE, "Read of a non-file object")
-+
-+@ported40
-+def testChar(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read char all ported40
-+    XDEPEND: LOOKCHAR
-+    CODE: RD7c
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usechar)
-+    # RFC 8881 section 18.22.3: "In all other cases, NFS4ERR_WRONG_TYPE is
-+    # returned."
-+    check(res, NFS4ERR_WRONG_TYPE, "Read of a non-file object")
-+
-+@ported40
-+def testFifo(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read fifo all ported40
-+    XDEPEND: LOOKFIFO
-+    CODE: RD7f
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usefifo)
-+    # RFC 8881 section 18.22.3: "In all other cases, NFS4ERR_WRONG_TYPE is
-+    # returned."
-+    check(res, NFS4ERR_WRONG_TYPE, "Read of a non-file object")
-+
-+@ported40
-+def testSocket(t, env):
-+    """READ with non-file objects
-+
-+    FLAGS: read socket all ported40
-+    XDEPEND: LOOKSOCK
-+    CODE: RD7s
-+    """
-+    c = env.c1
-+    res = c.read_file(env.opts.usesocket)
-+    # RFC 8881 section 18.22.3: "In all other cases, NFS4ERR_WRONG_TYPE is
-+    # returned."
-+    check(res, NFS4ERR_WRONG_TYPE, "Read of a non-file object")
-+
-+@ported40
-+def testNoFh(t, env):
-+    """READ without (cfh) should return NFS4ERR_NOFILEHANDLE
-+
-+    FLAGS: read emptyfh all ported40
-+    CODE: RD8
-+    """
-+    c = env.c1
-+    res = c.read_file(None)
-+    check(res, NFS4ERR_NOFILEHANDLE, "READ with no <cfh>")
-+
-+# RD9 requires a server specific manipulation of the stateid
-+#     each server will have it's own implementation, there is
-+#     no general version.
-+@ported40
-+def testBadStateidGanesha(t, env):
-+    """READ with bad stateid should return NFS4ERR_BAD_STATEID
-+
-+    FLAGS: ganesha ported40
-+    XDEPEND: MKFILE
-+    CODE: RD9g
++    CODE: CLOSE4
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.create_confirm(t.word())
-+    res = c.read_file(fh, stateid=makeBadIDganesha(stateid))
-+    check(res, NFS4ERR_BAD_STATEID, "READ with bad stateid")
-+
-+@ported40
-+def testStaleStateid(t, env):
-+    """READ with stale stateid should return NFS4ERR_BAD_STATEID
-+
-+    FLAGS: read staleid all ported40
-+    XDEPEND: MKFILE
-+    CODE: RD10
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word())
-+    res = c.read_file(fh, stateid=makeStaleId(stateid))
-+    # makeStaleId edits the server's opaque stateid, which RFC 8881 does not
-+    # define (section 8.2.4 says only that stateids are opaque to clients).
-+    # RFC 8881 section 15.1.16.5: NFS4ERR_STALE_STATEID "is moot in
-+    # NFSv4.1", and section 15.2 does not list it for READ.  A stateid
-+    # that designates no state gets NFS4ERR_BAD_STATEID (section 8.2.4).
-+    check(res, NFS4ERR_BAD_STATEID, "READ with stale stateid")
++    res = c.close_file(t.word(), fh, env.stateid0)
++    check(res, NFS4ERR_BAD_STATEID, "CLOSE with a bad stateid")
 +
 +@ported40
 +def testOldStateid(t, env):
-+    """READ with old stateid should return NFS4ERR_OLD_STATEID
++    """CLOSE with old stateid should return NFS4ERR_OLD_STATEID
 +
-+    FLAGS: read oldid all ported40
++    FLAGS: close oldid all ported40
 +    XDEPEND: MKFILE
-+    CODE: RD11
++    CODE: CLOSE5
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    res = c.create_file(t.word(), access=OPEN4_SHARE_ACCESS_READ,
 +                        deny=OPEN4_SHARE_DENY_NONE)
-+    check(res, msg="Creating file %s" % t.word())
-+    oldstateid = res.resarray[-2].switch.switch.stateid
-+    fh, stateid = c.confirm(t.word(), res)
++    check(res)
++    fh = res.resarray[-1].switch.switch.object
++    stateid = res.resarray[-2].switch.switch.stateid
++    c.confirm(t.word(), res)
 +    # NFSv4.1 has no OPEN_CONFIRM to advance the seqid.  An OPEN upgrade
 +    # does: "the server is required to increment the "seqid" field by one
 +    # whenever it returns a stateid for the same state-owner/file/type
 +    # combination and there is some change in the set of locks" (RFC 8881
 +    # section 8.2.2).
-+    fh, stateid = c.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
-+                                 deny=OPEN4_SHARE_DENY_NONE)
-+    res = c.read_file(fh, stateid=oldstateid)
-+    check(res, NFS4ERR_OLD_STATEID, "READ with old stateid")
++    c.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                   deny=OPEN4_SHARE_DENY_NONE)
++    res = c.close_file(t.word(), fh, stateid)
++    # pynfs takes the strictest reading.  RFC 8881 section 8.2.4 only
++    # describes a validation procedure that "could be used", and it
++    # returns NFS4ERR_OLD_STATEID for a lower seqid.
++    check(res, NFS4ERR_OLD_STATEID, "CLOSE with an old stateid")
 +
-+# It is a bit hackish and assumes auth_sys:
 +@ported40
-+def testStolenStateid(t, env):
-+    """READ with incorrect permissions and somebody else's stateid
++def testStaleStateid(t, env):
++    """CLOSE with stale stateid should return NFS4ERR_BAD_STATEID
 +
-+    FLAGS: read ported40
++    FLAGS: close staleid all ported40
 +    XDEPEND: MKFILE
-+    CODE: RD12
++    CODE: CLOSE6
 +    """
 +    c = env.c1
 +    c.init_connection()
-+    res = c.create_file(t.word(), attrs={FATTR4_MODE: 0o600})
++    fh, stateid = c.create_confirm(t.word())
++    # makeStaleId assumes the server puts a boot epoch in the first four
++    # bytes of the stateid other field.  The staleid flag pins this.
++    res = c.close_file(t.word(), fh, makeStaleId(stateid))
++    # RFC 8881 section 15.1.16.5: NFS4ERR_STALE_STATEID "is moot in
++    # NFSv4.1", and section 15.2 does not list it for CLOSE.  A stateid
++    # that designates no state gets NFS4ERR_BAD_STATEID (section 8.2.4).
++    check(res, NFS4ERR_BAD_STATEID, "CLOSE with a stale stateid")
++
++@ported40
++def testNoCfh(t, env):
++    """CLOSE with no (cfh) should return NFS4ERR_NOFILEHANDLE
++
++    FLAGS: close emptyfh all ported40
++    XDEPEND: MKFILE
++    CODE: CLOSE7
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word())
++    res = c.close_file(t.word(), None, stateid)
++    check(res, NFS4ERR_NOFILEHANDLE, "CLOSE with no <cfh>")
++
++@ported40
++def testTimedoutClose1(t, env):
++    """CLOSE: Try to close file after timed out
++
++    A revoked stateid gets NFS4ERR_EXPIRED or NFS4ERR_ADMIN_REVOKED
++    (RFC 8881 sections 8.4.3 and 8.2.4).
++
++    FLAGS: close timed all ported40
++    XDEPEND: MKFILE
++    CODE: CLOSE8
++    """
++    c = env.c1
++    c.init_connection()
++    sleeptime = c.getLeaseTime() * 2
++    fh, stateid = c.create_confirm(t.word(), deny=OPEN4_SHARE_DENY_WRITE,
++                                   attrs={FATTR4_MODE: 0o666})
++    env.sleep(sleeptime)
++    # Conflicting open should force server to drop state
++    c2 = env.c2
++    c2.init_connection()
++    c2.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_WRITE)
++    res = c.close_file(t.word(), fh, stateid)
++    # RFC 8881 section 8.4.3: a server that frees the state of an
++    # expired client "may choose to invalidate the session and the
++    # associated client ID", and the client "will receive an
++    # NFS4ERR_BADSESSION error"; otherwise the stateid gets
++    # NFS4ERR_EXPIRED.  The 4.0 test accepted only NFS4ERR_EXPIRED.
++    # Section 8.2.4 also allows NFS4ERR_ADMIN_REVOKED for revoked state.
++    check(res, [NFS4ERR_EXPIRED, NFS4ERR_ADMIN_REVOKED, NFS4ERR_BADSESSION],
++          "CLOSE after lease timeout")
++
++@ported40
++def testTimedoutClose2(t, env):
++    """CLOSE: Try to close file after timed out with locks held
++
++    A revoked stateid gets NFS4ERR_EXPIRED or NFS4ERR_ADMIN_REVOKED
++    (RFC 8881 sections 8.4.3 and 8.2.4).
++
++    FLAGS: close timed all ported40
++    XDEPEND: MKFILE
++    CODE: CLOSE9
++    """
++    c = env.c1
++    c.init_connection()
++    sleeptime = c.getLeaseTime() * 2
++    fh, stateid = c.create_confirm(t.word(), deny=OPEN4_SHARE_DENY_WRITE,
++                                   attrs={FATTR4_MODE: 0o666})
++    res = c.lock_file(t.word(), fh, stateid)
++    check(res)
++    env.sleep(sleeptime)
++    # Conflicting open should force server to drop state
++    c2 = env.c2
++    c2.init_connection()
++    c2.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_WRITE)
++    res = c.close_file(t.word(), fh, stateid)
++    # RFC 8881 section 8.4.3: a server that frees the state of an
++    # expired client "may choose to invalidate the session and the
++    # associated client ID", and the client "will receive an
++    # NFS4ERR_BADSESSION error"; otherwise the stateid gets
++    # NFS4ERR_EXPIRED.  The 4.0 test accepted only NFS4ERR_EXPIRED.
++    # Section 8.2.4 also allows NFS4ERR_ADMIN_REVOKED for revoked state.
++    check(res, [NFS4ERR_EXPIRED, NFS4ERR_ADMIN_REVOKED, NFS4ERR_BADSESSION],
++          "CLOSE after lease timeout with lock held")
++
++# Not ported: CLOSE3 (bad seqid), CLOSE10, CLOSE11 and CLOSE12 (seqid
++# replay).  In NFSv4.1 "the server MUST ignore seqid" (RFC 8881 section
++# 18.2.3), because "state-owner-based seqids have been replaced by the
++# sequence ID in the SEQUENCE operation" (section 8.8).
+diff --git a/nfs4.1/server41tests/st_open.py b/nfs4.1/server41tests/st_open.py
+index c7ac94f..2e246fd 100644
+--- a/nfs4.1/server41tests/st_open.py
++++ b/nfs4.1/server41tests/st_open.py
+@@ -3,6 +3,8 @@ from xdrdef.nfs4_const import *
+ 
+ from .environment import check, fail, unsupported, create_file, open_file, close_file, write_file, read_file
+ from .environment import open_create_file_op, do_getattrdict
++from .environment import checkdict, get_invalid_utf8strings
++from .compat40 import ported40
+ from xdrdef.nfs4_type import open_owner4, openflag4, createhow4, open_claim4
+ from xdrdef.nfs4_type import creatverfattr, fattr4, stateid4, locker4, lock_owner4
+ from xdrdef.nfs4_type import open_to_lock_owner4, nfsace4
+@@ -652,3 +654,673 @@ def testOpenCreateModeACLConflict(t, env):
+ 
+     res = close_file(sess, fh3, stateid=stateid3)
+     check(res)
++
++#
++# Tests ported from nfs4.0/servertests/st_open.py.  The tests keep their
++# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
++# through compat40.  A 4.0 code that this file already uses gets the
++# suffix -40.  OPEN30 and OPEN31 are not ported: they test the OPEN
++# seqid, which "is not used in NFSv4.1" and which "the server MUST
++# ignore" (RFC 8881 section 18.16.3).
++#
++
++def get_bitnumattr_dict():
++    """The 4.0 nfs4lib.get_bitnumattr_dict(): attribute names by number"""
++    return nfs4lib.bitnum2attr
++
++
++# Any test that uses create_confirm should depend on this test
++@ported40
++def testOpen(t, env):
++    """OPEN normal file with CREATE and GUARDED flags
++
++    FLAGS: open openconfirm all ported40
++    XDEPEND: INIT
++    CODE: MKFILE
++    """
++    c = env.c1
++    c.init_connection()
++    c.create_confirm(t.word())
++
++@ported40
++def testCreateUncheckedFile(t, env):
++    """OPEN normal file with create and unchecked flags
++
++    FLAGS: open all ported40
++    XDEPEND: INIT
++    CODE: OPEN2-40
++    """
++    c = env.c1
++    c.init_connection()
++
++    # Create the file
++    orig_attrs = { FATTR4_MODE: 0o644, FATTR4_SIZE: 32 }
++    res = c.create_file(t.word(), attrs=orig_attrs,  deny=OPEN4_SHARE_DENY_NONE)
++    check(res, msg="Trying to create file %s" % t.word())
 +    fh, stateid = c.confirm(t.word(), res)
-+    # compat40 clients have no security attribute to swap.  Send the
-+    # READ with the other credential instead.
-+    cred = AuthSys().init_cred(uid=3912, gid=2422, name=b"whatever",
-+                               stamp=0, gids=[])
-+    ops = c.use_obj(fh) + [op.read(stateid, 0, 2048)]
-+    res = c.compound(ops, credinfo=cred)
-+    # The 4.0 original also accepts NFS4ERR_PERM.  RFC 8881 section 15.2
-+    # does not list it for READ, so only NFS4ERR_ACCESS is accepted here.
-+    check(res, NFS4ERR_ACCESS, "READ with stolen stateid")
++    rcvd_attrs = c.do_getattrdict(fh, orig_attrs.keys())
++    checkdict(orig_attrs, rcvd_attrs, get_bitnumattr_dict(),
++              "Checking attrs on creation")
++    # Create the file again...it should ignore attrs
++    attrs = { FATTR4_MODE: 0o600, FATTR4_SIZE: 16 }
++    res = c.create_file(t.word(), attrs=attrs,  deny=OPEN4_SHARE_DENY_NONE)
++    check(res, msg="Trying to recreate file %s" % t.word())
++    fh, stateid = c.confirm(t.word(), res)
++    rcvd_attrs = c.do_getattrdict(fh, orig_attrs.keys())
++    checkdict(orig_attrs, rcvd_attrs, get_bitnumattr_dict(),
++              "Attrs on recreate should be ignored")
++    # Create the file again, should truncate size to 0 and ignore other attrs
++    attrs = { FATTR4_MODE: 0o600, FATTR4_SIZE: 0 }
++    res = c.create_file(t.word(), attrs=attrs,  deny=OPEN4_SHARE_DENY_NONE)
++    check(res, msg="Trying to truncate file %s" % t.word())
++    fh, stateid = c.confirm(t.word(), res)
++    rcvd_attrs = c.do_getattrdict(fh, orig_attrs.keys())
++    expect = { FATTR4_MODE: 0o644, FATTR4_SIZE: 0 }
++    checkdict(expect, rcvd_attrs, get_bitnumattr_dict(),
++              "Attrs on recreate should be ignored, except for size")
 +
 +@ported40
-+def testLargeMultipleRead(t, env):
-+    """READ a large dataset with multiple reads
++def testCreatGuardedFile(t, env):
++    """OPEN normal file with create and guarded flags
 +
-+    FLAGS: read ported40
-+    XDEPEND: MKFILE
-+    CODE: RD13
++    FLAGS: open all ported40
++    XDEPEND: INIT
++    CODE: OPEN3
 +    """
 +    c = env.c1
 +    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word(), attrs={FATTR4_SIZE: 10000000,
-+                                                  FATTR4_MODE: 0o644})
++    res = c.create_file(t.word(), mode=GUARDED4)
++    check(res, msg="Trying to do guarded create of file %s" % t.word())
++    c.confirm(t.word(), res)
++    # Create the file again, should return an error
++    res = c.create_file(t.word(), mode=GUARDED4)
++    check(res, NFS4ERR_EXIST,
++          "Trying to do guarded recreate of file %s" % t.word())
 +
-+    op_count = 2
-+    read_size = 384 * 1024
++# FRED - CITI does not return an attr - warn about this?
++@ported40
++def testCreatExclusiveFile(t, env):
++    """OPEN normal file with create and exclusive flags
 +
-+    ops = c.use_obj(fh)
-+    for _ in range(op_count):
-+        ops.append(c.read(0, read_size, stateid))
++    FLAGS: open all ported40
++    XDEPEND: INIT
++    CODE: OPEN4
++    """
++    c = env.c1
++    c.init_connection()
++    # Create the file
++    res = c.create_file(t.word(), mode=EXCLUSIVE4, verifier=b'12345678', deny=OPEN4_SHARE_DENY_NONE)
++    # The 4.0 original also accepts NFS4ERR_NOTSUPP.  OPEN cannot return
++    # it in NFSv4.1 (RFC 8881 section 15.2), so the 4.1 port drops it.
++    check(res, [NFS4_OK, NFS4ERR_INVAL],
++              "Trying to do exclusive create of file %s" % t.word())
++    # NFSv4.1: a server with a persistent reply cache or pNFS "MUST
++    # return NFS4ERR_INVAL" for EXCLUSIVE4 (RFC 8881 section 18.16.3).
++    if res.status == NFS4ERR_INVAL:
++        t.fail_support("EXCLUSIVE4 not supported on this session")
++    fh, stateid = c.confirm(t.word(), res)
++    # Create the file again, should return an error
++    res = c.create_file(t.word(), mode=EXCLUSIVE4, verifier=b'87654321', deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_EXIST,
++          "Trying to do exclusive recreate of file %s" % t.word())
++    # Create with same verifier should return same object
++    res = c.create_file(t.word(), mode=EXCLUSIVE4, verifier=b'12345678', deny=OPEN4_SHARE_DENY_NONE)
++    check(res, msg="Trying to do exclusive recreate of file %s" % t.word())
++    newfh, stateid = c.confirm(t.word(), res)
++    if fh != newfh:
++        t.fail("Filehandle changed on duplicate exclusive create")
 +
++@ported40
++def testOpenFile(t, env):
++    """OPEN normal file with nocreate flag
++
++    FLAGS: open openconfirm file all ported40
++    XDEPEND: INIT LOOKFILE
++    CODE: OPEN5
++    """
++    c = env.c1
++    c.init_connection()
++    c.open_confirm(t.word(), env.opts.usefile)
++
++@ported40
++def testOpenVaporFile(t, env):
++    """OPEN non-existant file with nocreate flag should return NFS4ERR_NOENT
++
++    FLAGS: open all ported40
++    XDEPEND: INIT MKDIR
++    CODE: OPEN6-40
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.create_obj(c.homedir + [t.word()])
++    check(res)
++    res = c.open_file(t.word(), c.homedir + [t.word(), b'vapor'])
++    check(res, NFS4ERR_NOENT,
++          "Trying to open nonexistant file %s/vapor" % t.word())
++
++
++@ported40
++def testDir(t, env):
++    """OPEN with a directory should return NFS4ERR_ISDIR
++
++    FLAGS: open dir all ported40
++    XDEPEND: INIT LOOKDIR
++    CODE: OPEN7d
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.usedir)
++    check(res, NFS4ERR_ISDIR, "Trying to OPEN dir")
++
++@ported40
++def testLink(t, env):
++    """OPEN with a symlink should return NFS4ERR_SYMLINK
++
++    FLAGS: open symlink all ported40
++    XDEPEND: INIT LOOKLINK
++    CODE: OPEN7a
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.uselink)
++    check(res, NFS4ERR_SYMLINK, "Trying to OPEN symbolic link")
++
++@ported40
++def testBlock(t, env):
++    """OPEN with a block device should return NFS4ERR_WRONG_TYPE
++
++    FLAGS: open block all ported40
++    XDEPEND: INIT LOOKBLK
++    CODE: OPEN7b
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.useblock)
++    # NFSv4.1: "If the component is neither of those but not an ordinary
++    # file, the error NFS4ERR_WRONG_TYPE is returned" (RFC 8881 section
++    # 18.16.4).  NFSv4.0 returned NFS4ERR_SYMLINK.
++    check(res, NFS4ERR_WRONG_TYPE, "Trying to OPEN block device")
++
++@ported40
++def testChar(t, env):
++    """OPEN with a character device should return NFS4ERR_WRONG_TYPE
++
++    FLAGS: open char all ported40
++    XDEPEND: INIT LOOKCHAR
++    CODE: OPEN7c
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.usechar)
++    # NFSv4.1: "If the component is neither of those but not an ordinary
++    # file, the error NFS4ERR_WRONG_TYPE is returned" (RFC 8881 section
++    # 18.16.4).  NFSv4.0 returned NFS4ERR_SYMLINK.
++    check(res, NFS4ERR_WRONG_TYPE, "Trying to OPEN character device")
++
++@ported40
++def testSocket(t, env):
++    """OPEN with a socket should return NFS4ERR_WRONG_TYPE
++
++    FLAGS: open socket all ported40
++    XDEPEND: INIT LOOKSOCK
++    CODE: OPEN7s
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.usesocket)
++    # NFSv4.1: "If the component is neither of those but not an ordinary
++    # file, the error NFS4ERR_WRONG_TYPE is returned" (RFC 8881 section
++    # 18.16.4).  NFSv4.0 returned NFS4ERR_SYMLINK.
++    check(res, NFS4ERR_WRONG_TYPE, "Trying to OPEN socket")
++
++@ported40
++def testFifo(t, env):
++    """OPEN with a fifo should return NFS4ERR_WRONG_TYPE
++
++    FLAGS: open fifo all ported40
++    XDEPEND: INIT LOOKFIFO
++    CODE: OPEN7f
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.usefifo)
++    # NFSv4.1: "If the component is neither of those but not an ordinary
++    # file, the error NFS4ERR_WRONG_TYPE is returned" (RFC 8881 section
++    # 18.16.4).  NFSv4.0 returned NFS4ERR_SYMLINK.
++    check(res, NFS4ERR_WRONG_TYPE, "Trying to OPEN fifo")
++
++@ported40
++def testNoFh(t, env):
++    """OPEN should fail with NFS4ERR_NOFILEHANDLE if no (cfh)
++
++    FLAGS: open emptyfh all ported40
++    XDEPEND: INIT
++    CODE: OPEN8-40
++    """
++    c = env.c1
++    c.init_connection()
++    ops = [c.open(t.word(), t.word())]
 +    res = c.compound(ops)
-+    if res.status != NFS4_OK:
-+        t.fail("READ failed with %s" % res.status)
++    c.advance_seqid(t.word(), res)
++    check(res, NFS4ERR_NOFILEHANDLE, "OPEN with no <cfh>")
 +
-+    for x in range(op_count):
-+        res.eof = res.resarray[-1 - x].switch.switch.eof
-+        res.data = res.resarray[-1 - x].switch.switch.data
-+        check(res, msg="Reading file %s" % t.word())
-+        _compare(t, res, b'\x00'*read_size, False)
-diff --git a/nfs4.1/server41tests/st_write.py b/nfs4.1/server41tests/st_write.py
++@ported40
++def testZeroLenName(t, env):
++    """OPEN with zero length name should return NFS4ERR_INVAL
++
++    FLAGS: open all ported40
++    XDEPEND: INIT
++    CODE: OPEN10
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.create_file(t.word(), c.homedir + [b''])
++    check(res, NFS4ERR_INVAL, "OPEN with zero-length name")
++
++@ported40
++def testLongName(t, env):
++    """OPEN should fail with NFS4ERR_NAMETOOLONG with long filenames
++
++    FLAGS: open longname all ported40
++    XDEPEND: INIT
++    CODE: OPEN11-40
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.create_file(t.word(),  c.homedir + [env.longname])
++    check(res, NFS4ERR_NAMETOOLONG, "OPEN with very long name")
++
++@ported40
++def testNotDir(t, env):
++    """OPEN with cfh not a directory should return NFS4ERR_NOTDIR
++
++    FLAGS: open file all ported40
++    XDEPEND: INIT LOOKFILE
++    CODE: OPEN12-40
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.open_file(t.word(), env.opts.usefile + [b'foo'])
++    check(res, NFS4ERR_NOTDIR, "Trying to OPEN with cfh a file")
++
++@ported40
++def testInvalidUtf8(t, env):
++    """OPEN with bad UTF-8 name strings should return NFS4ERR_INVAL
++
++    FLAGS: open utf8 ganesha ported40
++    XDEPEND: MKDIR
++    CODE: OPEN13-40
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.create_obj(c.homedir + [t.word()])
++    check(res)
++    for name in get_invalid_utf8strings():
++        res = c.create_file(t.word(), c.homedir + [t.word(), name])
++        check(res, NFS4ERR_INVAL, "Trying to open file with invalid utf8 "
++                                  "name %s/%s" % (t.word(), repr(name)[1:-1]))
++
++@ported40
++def testInvalidAttrmask(t, env):
++    """OPEN should fail with NFS4ERR_INVAL on invalid attrmask
++
++    Comments: We are using a read-only attribute on OPEN, which
++    should return NFS4ERR_INVAL.
++
++    FLAGS: open all ported40
++    XDEPEND: INIT
++    CODE: OPEN14-40
++    """
++    c = env.c1
++    c.init_connection()
++    res = c.create_file(t.word(), attrs={FATTR4_LINK_SUPPORT: TRUE})
++    check(res, NFS4ERR_INVAL, "Trying to OPEN with read-only attribute")
++
++@ported40
++def testUnsupportedAttributes(t, env):
++    """OPEN should fail with NFS4ERR_ATTRNOTSUPP on unsupported attrs
++
++    FLAGS: open all ported40
++    XDEPEND: INIT LOOKFILE
++    CODE: OPEN15
++    """
++    c = env.c1
++    c.init_connection()
++    supported = c.supportedAttrs(env.opts.usefile)
++    count = 0
++    for attr in env.attr_info:
++        if attr.writable and not supported & attr.mask:
++            count += 1
++            res = c.create_file(t.word(), attrs={attr.bitnum : attr.sample})
++            if env.opts.minorversion < 2 and attr.bitnum > FATTR4_FS_CHARSET_CAP:
++                # An NFSv4.2 attribute sent with minor version 1.  RFC 8178
++                # section 8.2: "When an attribute is used that is not known
++                # in the specified minor version, NFS4ERR_INVAL (as opposed
++                # to NFS4ERR_ATTRNOTSUPP) should be returned."
++                check(res, NFS4ERR_INVAL, warnlist=[NFS4ERR_ATTRNOTSUPP],
++                      msg="OPEN with attr %s, which minor version 1 does "
++                      "not define" % attr.name)
++                continue
++            check(res, NFS4ERR_ATTRNOTSUPP,
++                  "Trying to OPEN with unsupported attribute")
++    if count==0:
++        t.pass_warn("There were no unsupported writable attributes, "
++                    "nothing tested")
++
++@ported40
++def testClaimPrev(t, env):
++    """OPEN with CLAIM_PREVIOUS should return NFS4ERR_RECLAIM_BAD
++
++    Note this assumes test is run after grace period has expired.
++    (To actually ensure return of _NO_GRACE, see REBT3 test)
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN16
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word())
++    res = c.open_file(t.word(), fh, claim_type=CLAIM_PREVIOUS, deleg_type=OPEN_DELEGATE_NONE)
++    check(res, [NFS4ERR_RECLAIM_BAD, NFS4ERR_NO_GRACE],
++            "Trying to OPEN with CLAIM_PREVIOUS")
++
++@ported40
++def testModeChange(t, env):
++    """OPEN conflicting with mode bits
++
++    FLAGS: open all mode000 ported40
++    XDEPEND: MODE MKFILE
++    CODE: OPEN17
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word())
++    res = c.close_file(t.word(), fh, stateid)
++    check(res)
++    ops = c.use_obj(fh) + [c.setattr({FATTR4_MODE:0})]
++    res = c.compound(ops)
++    check(res, msg="Setting mode of file %s to 0o000" % t.word())
++    res = c.open_file(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                      deny=OPEN4_SHARE_DENY_NONE)
++    if env.opts.uid == 0:
++        check(res, [NFS4_OK, NFS4ERR_ACCESS], "Opening file %s with mode=0o000" % t.word())
++    else:
++        check(res, NFS4ERR_ACCESS, "Opening file %s with mode=0o000" % t.word())
++
++@ported40
++def testShareConflict1(t, env):
++    """OPEN conflicting with previous share
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN18
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    c.create_confirm(t.word(), file, access=OPEN4_SHARE_ACCESS_BOTH)
++    res = c.open_file(t.word(2), file, deny=OPEN4_SHARE_DENY_WRITE)
++    check(res, NFS4ERR_SHARE_DENIED,
++          "Trying to open a file with deny=WRITE "
++          "that was already opened with access=WRITE")
++
++@ported40
++def testFailedOpen(t, env):
++    """MULTIPLE: failed open should not mess up other clients' filehandles
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE MODE MKDIR
++    CODE: OPEN20
++    """
++    c1 = env.c1
++    c1.init_connection()
++    # Client 1: create a file and deny others access
++    fh, stateid = c1.create_confirm(t.word())
++    ops = c1.use_obj(fh) + [c1.setattr({FATTR4_MODE: 0o700})]
++    check(c1.compound(ops))
++    # Client 2: try to open the file
++    c2 = env.c2
++    c2.init_connection()
++    res = c2.open_file(t.word())
++    # The 4.0 original expects only NFS4ERR_ACCESS.  The open also asks for
++    # deny WRITE against client 1's open (access BOTH), so NFS4ERR_SHARE_DENIED
++    # applies too, and RFC 8881 section 9.7 does not order the two errors.
++    check(res, [NFS4ERR_ACCESS, NFS4ERR_SHARE_DENIED],
++          "Opening file with mode 0o700 as 'other'")
++    # Client 1: try to use fh, stateid
++    res1 = c1.lock_file(t.word(), fh, stateid)
++    check(res1, msg="Locking file after another client had a failed open")
++    res = c1.write_file(fh, b'data', 0, stateid)
++    check(res, msg="Writing with write lock")
++    res = c1.unlock_file(1, fh, res1.lockid)
++    check(res, msg="Unlocking file after write")
++    res = c1.close_file(t.word(), fh, stateid)
++    check(res, msg="Closing file after lock/write/unlock sequence")
++
++@ported40
++def testDenyRead1(t, env):
++    """OPEN with access=read on a read-denied file
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN21
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_READ)
++    # Same owner, should fail despite already having read access
++    # This is stated in both 14.2.16 and 8.9
++    res = c.open_file(t.word(), access=OPEN4_SHARE_ACCESS_READ,
++                      deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_SHARE_DENIED,
++          "OPEN with access==read on a read-denied file")
++
++@ported40
++def testDenyRead2(t, env):
++    """OPEN with access=read on a read-denied file
++
++    NFS4ERR_SHARE_DENIED return is specified in 14.2.16
++    NFS4ERR_DENIED return is specified in  8.9
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN22
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    fh, stateid = c.create_confirm(t.word(1), file,
++                                   access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_READ)
++    res = c.open_file(t.word(2), file, access=OPEN4_SHARE_ACCESS_READ,
++                      deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_SHARE_DENIED,
++          "OPEN with access==read on a read-denied file")
++
++@ported40
++def testDenyRead3(t, env):
++    """READ on a read-denied file
++
++    NFS4ERR_LOCKED return is specified in 8.1.4:
++        seems to apply to conflicts due to an OPEN(deny=x)
++    NFS4ERR_ACCESS return is specified in 14.2.16:
++        seems to apply to principle not having access to file
++    NFS4ERR_OPENMODE return is specified in 8.1.4:
++        (does not apply to special stateids) Why is this again?
++        seems to apply to doing WRITE on OPEN(allow=read)
++
++    FLAGS: open read all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN23
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(),
++                                   access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_READ)
++    res = c.write_file(fh, b'data', 0, stateid)
++    check(res)
++    # Try to read file w/o opening
++    res = c.read_file(fh)
++    check(res, NFS4ERR_LOCKED, "Trying to READ a read-denied file")
++
++@ported40
++def testDenyRead3a(t, env):
++    """READ on a access_write file
++
++    NFS4_OK is allowed per sect 8.1.4 of RFC, and many clients expect it
++
++    FLAGS: open read all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN23b
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(),
++                                   access=OPEN4_SHARE_ACCESS_WRITE,
++                                   deny=OPEN4_SHARE_DENY_NONE)
++    res = c.write_file(fh, b'data', 0, stateid)
++    check(res)
++    # Try to read file
++    res2 = c.read_file(fh, stateid=stateid)
++    check(res2, NFS4_OK, "Read an access_write file", [NFS4ERR_OPENMODE])
++
++@ported40
++def testDenyRead4(t, env):
++    """WRITE on a read-denied file
++
++    FLAGS: open write all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN24
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    fh1, stateid1 = c.create_confirm(t.word(1), file,
++                                     access=OPEN4_SHARE_ACCESS_BOTH,
++                                     deny=OPEN4_SHARE_DENY_READ)
++    res = c.write_file(fh1, b'data', 0, stateid1)
++    check(res)
++    # Try to write file
++    fh2, stateid2 = c.open_confirm(t.word(2), file,
++                                     access=OPEN4_SHARE_ACCESS_WRITE,
++                                     deny=OPEN4_SHARE_DENY_NONE)
++    res2 = c.write_file(fh2, b'data', 0, stateid2)
++    check(res2, msg="WRITE a read-denied file")
++
++@ported40
++def testDenyWrite1(t, env):
++    """OPEN with access=write on a write-denied file
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN25
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_WRITE)
++    # Same owner, should fail despite already having read access
++    # This is stated in both 14.2.16 and 8.9
++    res = c.open_file(t.word(), access=OPEN4_SHARE_ACCESS_WRITE,
++                      deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_SHARE_DENIED,
++          "OPEN with access==write on a write-denied file")
++
++@ported40
++def testDenyWrite2(t, env):
++    """OPEN with access=write on a write-denied file
++
++    NFS4ERR_SHARE_DENIED return is specified in 14.2.16
++    NFS4ERR_DENIED return is specified in  8.9
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN26
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    fh, stateid = c.create_confirm(t.word(1), file,
++                                   access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_WRITE)
++    res = c.open_file(t.word(2), file, access=OPEN4_SHARE_ACCESS_WRITE,
++                      deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_SHARE_DENIED,
++          "OPEN with access==write on a write-denied file")
++
++@ported40
++def testDenyWrite3(t, env):
++    """WRITE a write-denied file
++
++    see OPEN23 comments
++
++    FLAGS: open write all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN27
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(),
++                                   access=OPEN4_SHARE_ACCESS_BOTH,
++                                   deny=OPEN4_SHARE_DENY_WRITE)
++    res = c.write_file(fh, b'data', 0, stateid)
++    check(res)
++    # Try to write using stateid=0
++    res = c.write_file(fh, b'moredata')
++    check(res, NFS4ERR_LOCKED, "Trying to WRITE a write-denied file")
++
++@ported40
++def testDenyWrite4(t, env):
++    """READ on a write-denied file
++
++    FLAGS: open read all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN28
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    fh1, stateid1 = c.create_confirm(t.word(1), file,
++                                     access=OPEN4_SHARE_ACCESS_BOTH,
++                                     deny=OPEN4_SHARE_DENY_WRITE)
++    res = c.write_file(fh1, b'data', 0, stateid1)
++    check(res)
++    # Try to read file
++    fh2, stateid2 = c.open_confirm(t.word(2), file,
++                                     access=OPEN4_SHARE_ACCESS_READ,
++                                     deny=OPEN4_SHARE_DENY_NONE)
++    res2 = c.read_file(fh2, stateid=stateid2)
++    check(res2, msg="READ a write-denied file")
++    if res2.eof != TRUE or res2.data != b'data':
++        t.fail("READ returned %s, expected 'data'" % repr(res2.data))
++
++
++@ported40
++def testUpgrades(t, env):
++    """OPEN read, write, and read-write, then close
++
++    Inspired by a linux nfsd regression: the final close closes all the
++    opens, and nfsd did that right, but some misaccounting somewhere
++    leaked a file reference with the result that the filesystem would be
++    unmountable after running this test.
++
++    FLAGS: open all ported40
++    XDEPEND: MKFILE
++    CODE: OPEN29
++    """
++    c = env.c1
++    c.init_connection()
++    file = c.homedir + [t.word()]
++    owner = t.word()
++    c.create_confirm(owner, file, access=OPEN4_SHARE_ACCESS_READ,
++                                     deny=OPEN4_SHARE_DENY_NONE)
++    c.open_file(owner, file, access=OPEN4_SHARE_ACCESS_WRITE,
++                                     deny=OPEN4_SHARE_DENY_NONE)
++    res = c.open_file(owner, file, access=OPEN4_SHARE_ACCESS_BOTH,
++                                     deny=OPEN4_SHARE_DENY_NONE)
++    check(res)
++    fh = res.resarray[-1].switch.switch.object
++    stateid = res.resarray[-2].switch.switch.stateid
++    c.close_file(owner, fh, stateid)
+diff --git a/nfs4.1/server41tests/st_opendowngrade.py b/nfs4.1/server41tests/st_opendowngrade.py
 new file mode 100644
-index 0000000..4621b63
+index 0000000..9248119
 --- /dev/null
-+++ b/nfs4.1/server41tests/st_write.py
-@@ -0,0 +1,617 @@
-+# Tests ported from nfs4.0/servertests/st_write.py.  The tests keep their
++++ b/nfs4.1/server41tests/st_opendowngrade.py
+@@ -0,0 +1,213 @@
++# Tests ported from nfs4.0/servertests/st_opendowngrade.py.  The tests keep their
 +# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
 +# through compat40.
 +from xdrdef.nfs4_const import *
-+from xdrdef.nfs4_type import *
-+from .environment import check, compareTimes, makeBadID, makeBadIDganesha, makeStaleId
-+import struct
-+from rpc.security import AuthSys
-+from rpc.rpc import RPCError
-+import nfs_ops
++from .environment import check, makeStaleId
 +from .compat40 import ported40
-+op = nfs_ops.NFS4ops()
-+
-+_text = b'write data' # len=10
-+
-+def _compare(t, res, expect, eof=True):
-+    check(res, msg="READ after WRITE")
-+    count = len(res.data)
-+    if res.data != expect[:count]:
-+        t.fail("READ returned %s, expected %s" %
-+               (repr(res.data), repr(expect)))
-+    if count < len(expect):
-+        if res.eof:
-+             t.fail("READ returned EOF after getting %s, expected %s" %
-+                   (repr(res.data), repr(expect)))
-+        else:
-+             t.pass_warn("READ returned %i characters, expected %i" %
-+                        (count, len(expect)))
-+    if res.eof != eof:
-+        if eof:
-+            t.fail("READ to file end returned without EOF set")
-+        else:
-+            t.fail("READ unexpectedly returned EOF")
-+
-+#############################################
 +
 +@ported40
-+def testSimpleWrite(t, env):
-+    """WRITE with stateid=zeros and UNSTABLE4
++def testRegularOpen(t, env):
++    """OPENDOWNGRADE on regular file
 +
-+    FLAGS: write all ported40
++    FLAGS: opendowngrade all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT1
++    CODE: OPDG1
 +    """
 +    c = env.c1
 +    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
++    c.create_confirm(t.word(), access=OPEN4_SHARE_ACCESS_READ,
++                     deny=OPEN4_SHARE_DENY_NONE)
++    fh, stateid = c.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                                 deny=OPEN4_SHARE_DENY_NONE)
++    res = c.downgrade_file(t.word(), fh, stateid, OPEN4_SHARE_ACCESS_READ,
++                           deny=OPEN4_SHARE_DENY_NONE)
++    check(res, msg="OPENDOWNGRADE on regular file")
++
++@ported40
++def testNewState1(t, env):
++    """OPENDOWNGRADE to never opened mode should return NFS4ERR_INVAL
++
++    FLAGS: opendowngrade all ported40
++    XDEPEND: MKFILE
++    CODE: OPDG2
++    """
++    c = env.c1
++    c.init_connection()
++    fh, stateid = c.create_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
 +                                   deny=OPEN4_SHARE_DENY_NONE)
-+    res = c.write_file(fh, _text, how=UNSTABLE4)
-+    check(res, msg="WRITE with stateid=zeros and UNSTABLE4")
-+    res = c.read_file(fh, 0, 20)
-+    _compare(t, res, _text + b'\0'*(20-len(_text)), False)
++    # pynfs takes the strictest reading.  RFC 8881 section 18.18.3 says
++    # the server SHOULD return NFS4ERR_INVAL here, not MUST.
++    res = c.downgrade_file(t.word(), fh, stateid, OPEN4_SHARE_ACCESS_READ,
++                           deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_INVAL, "OPENDOWNGRADE to never opened mode")
 +
 +@ported40
-+def testSimpleWrite2(t, env):
-+    """WRITE with stateid=zeros changing size
++def testNewState2(t, env):
++    """OPENDOWNGRADE to never opened mode should return NFS4ERR_INVAL
 +
-+    FLAGS: write all ported40
++    FLAGS: opendowngrade all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT1b
++    CODE: OPDG3
 +    """
 +    c = env.c1
 +    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
-+                                   deny=OPEN4_SHARE_DENY_NONE)
-+    res = c.write_file(fh, _text, 30)
-+    check(res, msg="WRITE with stateid=zeros changing size")
-+    res = c.read_file(fh, 25, 20)
-+    _compare(t, res, b'\0'*5 + _text, True)
++    c.create_confirm(t.word(), access=OPEN4_SHARE_ACCESS_WRITE,
++                     deny=OPEN4_SHARE_DENY_NONE)
++    fh, stateid = c.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
++                                 deny=OPEN4_SHARE_DENY_NONE)
++    # pynfs takes the strictest reading.  RFC 8881 section 18.18.3 says
++    # the server SHOULD return NFS4ERR_INVAL here, not MUST.
++    res = c.downgrade_file(t.word(), fh, stateid, OPEN4_SHARE_ACCESS_READ,
++                           deny=OPEN4_SHARE_DENY_NONE)
++    check(res, NFS4ERR_INVAL, "OPENDOWNGRADE to never opened mode")
 +
 +@ported40
-+def testStateidOne(t, env):
-+    """WRITE with stateid=ones and DATA_SYNC4
++def testBadStateid(t, env):
++    """OPENDOWNGRADE with bad stateid should return NFS4ERR_BAD_STATEID
 +
-+    FLAGS: write all ported40
++    FLAGS: opendowngrade badid all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT2
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
-+                                   deny=OPEN4_SHARE_DENY_NONE)
-+    res = c.write_file(fh, _text, 5, env.stateid1, DATA_SYNC4)
-+    check(res, msg="WRITE with stateid=ones and DATA_SYNC4")
-+    if res.committed == UNSTABLE4:
-+        t.fail("WRITE asked for DATA_SYNC4, got UNSTABLE4")
-+    res = c.read_file(fh, 0, 20)
-+    _compare(t, res, b'\0'*5 + _text + b'\0'*(20-5-len(_text)), False)
-+
-+@ported40
-+def testWithOpen(t, env):
-+    """WRITE with openstateid and FILE_SYNC4
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT3
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs)
-+    res = c.write_file(fh, _text, 50, stateid, FILE_SYNC4)
-+    check(res, msg="WRITE with openstateid and FILE_SYNC4")
-+    if res.committed != FILE_SYNC4:
-+        t.fail("WRITE asked for FILE_SYNC4, did not get it")
-+    res = c.read_file(fh, 0, 100)
-+    _compare(t, res, b'\0'*50 + _text, True)
-+
-+@ported40
-+def testNoData(t, env):
-+    """WRITE with no data
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT4
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs)
-+    time_prior = c.do_getattr(FATTR4_TIME_MODIFY, fh)
-+    env.sleep(1)
-+    res = c.write_file(fh, b'', 5, stateid)
-+    check(res, msg="WRITE with no data")
-+    if res.count:
-+        t.fail("WRITE with no data returned count=%i" % res.count)
-+    # Now ensure time_modify was unchanged.  pynfs takes the strictest
-+    # reading here.  RFC 8881 section 18.32.3 says a zero-count WRITE
-+    # succeeds, but does not say whether time_modify changes.
-+    time_after = c.do_getattr(FATTR4_TIME_MODIFY, fh)
-+    if compareTimes(time_prior,time_after) != 0:
-+        t.fail("WRITE with no data affected time_modify")
-+
-+#WRT5 permanently retired
-+
-+@ported40
-+def testMaximumData(t, env):
-+    """WRITE with the maximum size, READ it back and compare
-+
-+    FLAGS: write read all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT5a
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    maxread, maxwrite = _get_iosize(t, c, c.homedir)
-+    maxio = min(maxread, maxwrite)
-+    fh, stateid = c.create_confirm(t.word())
-+    pattern=b"abcdefghijklmnop"
-+    data = pattern * (maxio // len(pattern)) + b"q" * (maxio % len(pattern))
-+    # Write the data
-+    pos = 0
-+    while pos < len(data):
-+        res = c.write_file(fh, data[pos:], pos, stateid)
-+        check(res, msg="WRITE with a large amount of data")
-+        pos += res.count
-+        if res.count == 0:
-+            t.fail("WRITE with a large amount of data returned count=0")
-+    # Read the data back in
-+    eof = False
-+    newdata = b''
-+    while not eof:
-+        res = c.read_file(fh, len(newdata), len(data) - len(newdata), stateid)
-+        check(res, msg="READ with large amount of data")
-+        newdata += res.data
-+        eof = res.eof
-+    if data != newdata:
-+        t.fail("READ did not correspond to WRITE with large dataset")
-+
-+@ported40
-+def testTooLargeData(t, env):
-+    """WRITE with 10^6 more than the maximum size
-+
-+    FLAGS: write read all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT5b
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    maxread, maxwrite = _get_iosize(t, c, c.homedir)
-+    fh, stateid = c.create_confirm(t.word())
-+    data = b"a" * (maxwrite + 1000000)
-+    try:
-+        # We don't care much what the server does, this is just a check
-+        # to make sure it doesn't crash.
-+        res = c.write_file(fh, data, 0, stateid)
-+    except (RPCError, OSError):
-+        # The 4.0 original used a bare except, which also hid the str/bytes
-+        # TypeError.  Only RPC and socket errors are accepted now.
-+        # Linux knfsd closes the socket when the write is too large.
-+        # Ganesha returns GARBAGE_ARGS.  Either is fine.
-+        pass
-+
-+@ported40
-+def testDir(t, env):
-+    """WRITE to a dir should return NFS4ERR_ISDIR
-+
-+    FLAGS: write dir all ported40
-+    XDEPEND: MKDIR
-+    CODE: WRT6d
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    check(res, NFS4ERR_ISDIR, "WRITE to a dir")
-+
-+@ported40
-+def testLink(t, env):
-+    """WRITE to a non-file should return NFS4ERR_INVAL
-+
-+    FLAGS: write symlink all ported40
-+    XDEPEND: MKLINK
-+    CODE: WRT6a
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path, NF4LNK)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    # RFC 8881 section 15.1.2.8: NFS4ERR_SYMLINK is the error for a
-+    # symbolic link.  WRITE's description does not name the error, and
-+    # section 15.2 lists NFS4ERR_INVAL for WRITE, so INVAL warns.
-+    check(res, NFS4ERR_SYMLINK, "WRITE to a symlink",
-+          warnlist=[NFS4ERR_INVAL])
-+
-+@ported40
-+def testBlock(t, env):
-+    """WRITE to a non-file should return NFS4ERR_INVAL
-+
-+    FLAGS: write block all ported40
-+    XDEPEND: MKBLK
-+    CODE: WRT6b
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path, NF4BLK)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0.  WRITE's description does
-+    # not name the error, and section 15.2 lists NFS4ERR_INVAL for WRITE,
-+    # so INVAL warns.
-+    check(res, NFS4ERR_WRONG_TYPE, warnlist=[NFS4ERR_INVAL], msg="WRITE to a block device")
-+
-+@ported40
-+def testChar(t, env):
-+    """WRITE to a non-file should return NFS4ERR_INVAL
-+
-+    FLAGS: write char all ported40
-+    XDEPEND: MKCHAR
-+    CODE: WRT6c
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path, NF4CHR)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0.  WRITE's description does
-+    # not name the error, and section 15.2 lists NFS4ERR_INVAL for WRITE,
-+    # so INVAL warns.
-+    check(res, NFS4ERR_WRONG_TYPE, warnlist=[NFS4ERR_INVAL], msg="WRITE to a character device")
-+
-+@ported40
-+def testFifo(t, env):
-+    """WRITE to a non-file should return NFS4ERR_INVAL
-+
-+    FLAGS: write fifo all ported40
-+    XDEPEND: MKFIFO
-+    CODE: WRT6f
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path, NF4FIFO)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0.  WRITE's description does
-+    # not name the error, and section 15.2 lists NFS4ERR_INVAL for WRITE,
-+    # so INVAL warns.
-+    check(res, NFS4ERR_WRONG_TYPE, warnlist=[NFS4ERR_INVAL], msg="WRITE to a fifo")
-+
-+@ported40
-+def testSocket(t, env):
-+    """WRITE to a non-file should return NFS4ERR_INVAL
-+
-+    FLAGS: write socket all ported40
-+    XDEPEND: MKSOCK
-+    CODE: WRT6s
-+    """
-+    c = env.c1
-+    path = c.homedir + [t.word()]
-+    res = c.create_obj(path, NF4SOCK)
-+    check(res)
-+    res = c.write_file(path, _text)
-+    # RFC 8881 section 15.1.2.9: NFS4ERR_WRONG_TYPE replaces the "less-
-+    # specific error NFS4ERR_INVAL" of NFSv4.0.  WRITE's description does
-+    # not name the error, and section 15.2 lists NFS4ERR_INVAL for WRITE,
-+    # so INVAL warns.
-+    check(res, NFS4ERR_WRONG_TYPE, warnlist=[NFS4ERR_INVAL], msg="WRITE to a socket")
-+
-+@ported40
-+def testNoFh(t, env):
-+    """WRITE with no (cfh) should return NFS4ERR_NOFILEHANDLE
-+
-+    FLAGS: write emptyfh all ported40
-+    CODE: WRT7
-+    """
-+    c = env.c1
-+    res = c.write_file(None, _text)
-+    check(res, NFS4ERR_NOFILEHANDLE, "WRITE with no <cfh>")
-+
-+@ported40
-+def testOpenMode(t, env):
-+    """WRITE with file opened in READ mode should return NFS4ERR_OPENMODE
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT8
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
-+                                   access=OPEN4_SHARE_ACCESS_READ)
-+    res = c.write_file(fh, _text, 0, stateid)
-+    check(res, NFS4ERR_OPENMODE, "WRITE with file opened in READ mode")
-+
-+@ported40
-+def testShareDeny(t, env):
-+    """WRITE to file with DENY set should return NFS4ERR_LOCKED
-+
-+    See RFC 8881 section 8.2.3, the anonymous stateid
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT9
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    attrs = {FATTR4_SIZE: 32, FATTR4_MODE: 0o644}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
-+                                   deny=OPEN4_SHARE_DENY_WRITE)
-+    res = c.write_file(fh, _text)
-+    # pynfs takes the strictest reading here.  RFC 8881 section 8.2.3 only
-+    # says access is denied, and does not name NFS4ERR_LOCKED.
-+    check(res, NFS4ERR_LOCKED, "WRITE to file with DENY set")
-+
-+# WRT10 requires a server specific manipulation of the stateid
-+#       each server will have it's own implementation, there is
-+#       no general version.
-+@ported40
-+def testBadStateidGanesha(t, env):
-+    """WRITE with bad stateid should return NFS4ERR_BAD_STATEID
-+
-+    FLAGS: ganesha ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT10g
++    CODE: OPDG5
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.create_confirm(t.word())
-+    res = c.write_file(fh, _text, 0, makeBadIDganesha(stateid))
-+    check(res, NFS4ERR_BAD_STATEID, "WRITE with bad stateid")
++    res = c.downgrade_file(t.word(), fh, env.stateid0)
++    check(res, NFS4ERR_BAD_STATEID, "OPENDOWNGRADE with bad stateid")
 +
 +@ported40
 +def testStaleStateid(t, env):
-+    """WRITE with stale stateid should return NFS4ERR_BAD_STATEID
++    """OPENDOWNGRADE with stale stateid should return NFS4ERR_BAD_STATEID
 +
-+    FLAGS: write staleid all ported40
++    FLAGS: opendowngrade staleid all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT11
++    CODE: OPDG6
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.create_confirm(t.word())
-+    res = c.write_file(fh, _text, 0, makeStaleId(stateid))
-+    # makeStaleId edits the server's opaque stateid, which RFC 8881 does not
-+    # define (section 8.2.4 says only that stateids are opaque to clients).
++    # makeStaleId assumes the server puts a boot epoch in the first four
++    # bytes of the stateid other field.  The staleid flag pins this.
++    res = c.downgrade_file(t.word(), fh, makeStaleId(stateid))
 +    # RFC 8881 section 15.1.16.5: NFS4ERR_STALE_STATEID "is moot in
-+    # NFSv4.1", and section 15.2 does not list it for WRITE.  A stateid
-+    # that designates no state gets NFS4ERR_BAD_STATEID (section 8.2.4).
-+    check(res, NFS4ERR_BAD_STATEID, "WRITE with stale stateid")
++    # NFSv4.1", and section 15.2 does not list it for OPEN_DOWNGRADE.  A
++    # stateid that designates no state gets NFS4ERR_BAD_STATEID (section
++    # 8.2.4).
++    check(res, NFS4ERR_BAD_STATEID, "OPENDOWNGRADE with stale stateid")
 +
 +@ported40
 +def testOldStateid(t, env):
-+    """WRITE with old stateid should return NFS4ERR_OLD_STATEID
++    """OPENDOWNGRADE with old stateid should return NFS4ERR_OLD_STATEID
 +
-+    FLAGS: write oldid all ported40
++    FLAGS: opendowngrade oldid all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT12
++    CODE: OPDG7
 +    """
 +    c = env.c1
 +    c.init_connection()
@@ -1131,212 +1125,100 @@ index 0000000..4621b63
 +    # section 8.2.2).
 +    fh, stateid = c.open_confirm(t.word(), access=OPEN4_SHARE_ACCESS_BOTH,
 +                                 deny=OPEN4_SHARE_DENY_NONE)
-+    res = c.write_file(fh, _text, 0, oldstateid)
-+    check(res, NFS4ERR_OLD_STATEID, "WRITE with old stateid")
++    res = c.downgrade_file(t.word(), fh, oldstateid,
++                           deny=OPEN4_SHARE_DENY_NONE)
++    # pynfs takes the strictest reading.  RFC 8881 section 8.2.4 only
++    # describes a validation procedure that "could be used", and it
++    # returns NFS4ERR_OLD_STATEID for a lower seqid.
++    check(res, NFS4ERR_OLD_STATEID, "OPENDOWNGRADE with old stateid")
 +
 +@ported40
-+def testDoubleWrite(t, env):
-+    """Two WRITEs in a compound
++def testNoFh(t, env):
++    """OPENDOWNGRADE with no (cfh) should return NFS4ERR_NOFILEHANDLE
 +
-+    FLAGS: write all ported40
++    FLAGS: opendowngrade emptyfh all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT13
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word(), deny=OPEN4_SHARE_DENY_NONE)
-+    ops = c.use_obj(fh)
-+    ops += [op.write(stateid4(0, b''), 0, UNSTABLE4, b'one')]
-+    ops += [op.write(stateid4(0, b''), 3, UNSTABLE4, b'two')]
-+    res = c.compound(ops)
-+    # The 4.0 original does not check the result of the compound.
-+    check(res, msg="compound with two WRITE operations")
-+    res = c.read_file(fh, 0, 6)
-+    _compare(t, res, b'onetwo', True)
-+
-+def _get_iosize(t, c, path):
-+    d = c.do_getattrdict(path, [FATTR4_MAXREAD, FATTR4_MAXWRITE])
-+    # I can't find any official minimums, so these are arbitrary:
-+    if FATTR4_MAXREAD not in d:
-+        d[FATTR4_MAXREAD] = 128
-+    if FATTR4_MAXWRITE not in d:
-+        d[FATTR4_MAXWRITE] = 128
-+    return d[FATTR4_MAXREAD], d[FATTR4_MAXWRITE]
-+
-+@ported40
-+def testLargeWrite(t, env):
-+    """large WRITE
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT14
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word(), deny=OPEN4_SHARE_DENY_NONE)
-+    maxread, maxwrite = _get_iosize(t, c, c.homedir)
-+    res = c.write_file(fh, b'A'*maxwrite, how=UNSTABLE4)
-+    check(res, msg="WRITE with stateid=zeros and UNSTABLE4")
-+
-+@ported40
-+def testSizes(t, env):
-+    """bunch of various-sized writes
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT15
-+    """
-+
-+    min = 0;
-+    max = 8192;
-+    buf = b""
-+    # I've found it helpful when tracking down decoding errors to know
-+    # where in the packet a given word or data came from; this helps:
-+    for i in range(0, (max+3)//4):
-+        buf += struct.pack('>L', i);
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word(), deny=OPEN4_SHARE_DENY_NONE)
-+    for i in range(0, max):
-+        ops = c.use_obj(fh)
-+        ops += [op.write(stateid4(0, b''), 0, UNSTABLE4, buf[0:i])]
-+        ops += [c.getattr([FATTR4_SIZE]), c.getattr([FATTR4_SIZE])]
-+        res = c.compound(ops)
-+        check(res, msg="length %d WRITE" % i)
-+
-+@ported40
-+def testLargeReadWrite(t, env):
-+    """Compound with large READ and large WRITE
-+
-+    FLAGS: write ganesha ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT16
-+    """
-+    c = env.c1
-+    c.init_connection()
-+    maxread, maxwrite = _get_iosize(t, c, c.homedir)
-+    # linux server really should be able to handle (maxread, maxwrite)
-+    # but can't:
-+    # Integer division, since / gives a float in Python 3 (the 4.0 original
-+    # used /).
-+    size = min(maxread//4, maxwrite//4)
-+    writedata = b'A'*size
-+    attrs = {FATTR4_SIZE: size}
-+    fh, stateid = c.create_confirm(t.word(), attrs=attrs,
-+                                    deny=OPEN4_SHARE_DENY_NONE)
-+    ops = c.use_obj(fh)
-+    ops += [op.read(stateid, 0, size)]
-+    ops += [op.write(stateid, 0, UNSTABLE4, writedata)]
-+    res = c.compound(ops)
-+    check(res)
-+    data = res.resarray[-2].switch.switch.data
-+    if len(data) != len(writedata):
-+        t.fail("READ returned %d bytes, expected %d" %
-+                           (len(data), len(writedata)))
-+    if (data != b'\0'*size):
-+        t.fail("READ returned unexpected data")
-+    res = c.read_file(fh, 0, size)
-+    _compare(t, res, writedata, True)
-+
-+@ported40
-+def testMultipleReadWrites(t,env):
-+    """Compound with multiple writes, then compound with multiple reads
-+
-+    FLAGS: write ganesha ported40
-+    XDEPEND: MKFILE
-+    CODE: WRT17
-+    """
-+    # note: some overlapping ranges might be a good idea too.
-+
-+    # random offsets, one on a 4096-byte page boundary:
-+    offsets = [0, 516, 3025, 7026, 8192, 15284]
-+    # Bytes and integer division, since this is Python 3 (the 4.0 original
-+    # used a str and /).
-+    data = b""
-+    for i in range(0, (offsets[-1] + 3)//4):
-+        data += struct.pack('>L', i)
-+    c = env.c1
-+    c.init_connection()
-+    fh, stateid = c.create_confirm(t.word())
-+    ops = c.use_obj(fh)
-+    for i in range(0, len(offsets) - 1):
-+        ops += [op.write(stateid, offsets[i], UNSTABLE4,
-+                         data[offsets[i]:offsets[i+1]])]
-+    res = c.compound(ops)
-+    check(res, msg="compound with multiple WRITE operations")
-+    ops = c.use_obj(fh)
-+    # read using different offsets, just for fun:
-+    read_offsets = [0, 9010, 9011, 12288, 15284]
-+    for i in range(0, len(read_offsets) - 1):
-+        offset = read_offsets[i]
-+        bytes = read_offsets[i+1] - offset;
-+        ops += [op.read(stateid, offset, bytes)]
-+    res = c.compound(ops)
-+    check(res, msg="compound with multiple READ operations")
-+    for i in range(0, len(read_offsets) - 2):
-+        resdata = res.resarray[i + 1 - len(read_offsets)].switch.switch.data
-+        expect = data[read_offsets[i]:read_offsets[i+1]]
-+        if len(resdata) != len(expect):
-+            t.fail("READ %d got %d bytes, expected %d" %
-+                    (i+1, len(resdata), len(expect)))
-+        if resdata != expect:
-+            t.fail("READ %d returned %s, expected %s" %
-+                    (i+1, repr(resdata), repr(expect)))
-+
-+@ported40
-+def testChangeGranularityWrite(t, env):
-+    """Rapidly repeated WRITE(UNSTABLE4) should change changeattr
-+
-+    FLAGS: write all ported40
-+    XDEPEND: MODE MKFILE
-+    CODE: WRT18
++    CODE: OPDG8
 +    """
 +    c = env.c1
 +    c.init_connection()
 +    fh, stateid = c.create_confirm(t.word())
-+    attrlist = [FATTR4_CHANGE, FATTR4_TIME_METADATA]
-+    ops = c.use_obj(fh) + [c.getattr(attrlist)] \
-+        + [op.write(stateid, 0,  UNSTABLE4, _text)] + [c.getattr(attrlist)] \
-+        + [op.write(stateid, 10, UNSTABLE4, _text)] + [c.getattr(attrlist)] \
-+        + [op.write(stateid, 20, UNSTABLE4, _text)] + [c.getattr(attrlist)] \
-+        + [op.write(stateid, 30, UNSTABLE4, _text)] + [c.getattr(attrlist)]
-+    res = c.compound(ops)
-+    check(res)
-+    chattr1 = res.resarray[1].obj_attributes[FATTR4_CHANGE]
-+    chattr2 = res.resarray[3].obj_attributes[FATTR4_CHANGE]
-+    chattr3 = res.resarray[5].obj_attributes[FATTR4_CHANGE]
-+    chattr4 = res.resarray[7].obj_attributes[FATTR4_CHANGE]
-+    if chattr1 == chattr2 or chattr2 == chattr3 or chattr3 == chattr4:
-+        t.fail("consecutive WRITE's don't change change attribute")
++    res = c.downgrade_file(t.word(), None, stateid)
++    check(res, NFS4ERR_NOFILEHANDLE, "OPENDOWNGRADE with no <cfh>")
 +
-+    ctime1 = res.resarray[1].obj_attributes[FATTR4_TIME_METADATA]
-+    ctime2 = res.resarray[3].obj_attributes[FATTR4_TIME_METADATA]
-+    ctime3 = res.resarray[5].obj_attributes[FATTR4_TIME_METADATA]
-+    ctime4 = res.resarray[7].obj_attributes[FATTR4_TIME_METADATA]
-+    if compareTimes(ctime1, ctime2) == 0 or compareTimes(ctime2, ctime3) == 0 or compareTimes(ctime3, ctime4) == 0:
-+        t.pass_warn("consecutive WRITE's don't all change time_metadata")
++# Not ported: OPDG4 (bad seqid).  In NFSv4.1 the OPEN_DOWNGRADE "seqid
++# argument is not used in NFSv4.1, MAY be any value, and MUST be ignored
++# by the server" (RFC 8881 section 18.18.3).
++
++# NOTE: retired test codes, please do not reuse:
++# OPDG9a
++# OPDG9b
++# OPDG9c
++# OPDG9d
++# OPDG9f
++# OPDG9s
++
++class open_sequence:
++    def __init__(self, client, owner):
++        self.client = client
++        self.owner = owner
++    def open(self, access):
++        self.fh, self.stateid = self.client.create_confirm(self.owner,
++                                                           access=access,
++                                                           deny=OPEN4_SHARE_DENY_NONE,
++                                                           mode=UNCHECKED4)
++    def downgrade(self, access):
++        res = self.client.downgrade_file(self.owner, self.fh, self.stateid,
++                                         access=access,
++                                         deny=OPEN4_SHARE_DENY_NONE)
++        check(res)
++        self.stateid = res.stateid
++    def close(self):
++        # The result is not checked.  A server may return
++        # NFS4ERR_LOCKS_HELD for a CLOSE with locks still held
++        # (RFC 8881 section 18.2.3), as the 4.0 original allows.
++        self.client.close_file(self.owner, self.fh, self.stateid)
++    def lock(self, type):
++        res = self.client.lock_file(self.owner, self.fh, self.stateid,
++                    type=type)
++        check(res)
 +
 +@ported40
-+def testStolenStateid(t, env):
-+    """WRITE with incorrect permissions and somebody else's stateid
++def testOpenDowngradeSequence(t, env):
++    """test complex upgrade/downgrade sequence
 +
-+    FLAGS: write all ported40
++    FLAGS: opendowngrade all ported40
 +    XDEPEND: MKFILE
-+    CODE: WRT19
++    CODE:OPDG10
 +    """
 +    c = env.c1
 +    c.init_connection()
-+    res = c.create_file(t.word(), attrs={FATTR4_MODE: 0o600})
-+    fh, stateid = c.confirm(t.word(), res)
-+    # compat40 clients have no security attribute to swap.  Send the
-+    # WRITE with the other credential instead.
-+    cred = AuthSys().init_cred(uid=3912, gid=2422, name=b"whatever",
-+                               stamp=0, gids=[])
-+    ops = c.use_obj(fh) + [op.write(stateid, 0, FILE_SYNC4, _text)]
-+    res = c.compound(ops, credinfo=cred)
-+    # The 4.0 original also accepts NFS4ERR_PERM.  RFC 8881 section 15.2
-+    # does not list it for WRITE, so only NFS4ERR_ACCESS is accepted here.
-+    check(res, NFS4ERR_ACCESS, "WRITE with stolen stateid")
++    os = open_sequence(c, t.word())
++    os.open(     OPEN4_SHARE_ACCESS_READ)
++    os.open(     OPEN4_SHARE_ACCESS_WRITE)
++    os.downgrade(OPEN4_SHARE_ACCESS_READ)
++    os.open(     OPEN4_SHARE_ACCESS_WRITE)
++    os.downgrade(OPEN4_SHARE_ACCESS_READ)
++    os.open(     OPEN4_SHARE_ACCESS_WRITE)
++    os.downgrade(OPEN4_SHARE_ACCESS_WRITE)
++    os.open(     OPEN4_SHARE_ACCESS_READ)
++    os.close()
++
++@ported40
++def testOpenDowngradeLock(t, env):
++    """Try open, lock, open, downgrade, close
++
++    FLAGS: opendowngrade all lock ported40
++    CODE: OPDG11
++    """
++    c= env.c1
++    c.init_connection()
++    os = open_sequence(c, t.word())
++    os.open(OPEN4_SHARE_ACCESS_BOTH)
++    os.lock(READ_LT)
++    os.open(OPEN4_SHARE_ACCESS_READ)
++    os.downgrade(OPEN4_SHARE_ACCESS_READ)
++    os.close()
 -- 
 2.54.0 (Apple Git-157)
 
