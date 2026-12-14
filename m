@@ -1,133 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280336;
-	b=S1okXHKN55x3tcv2390YB7JI2NRRfKhebrhyV6TJtxHa1eICk4bWRLeAZ90wQzH50BAt
-	 L//PFQuNX24omqcEVTECGmHBm7uoAn00T4oV8CrGgzyygAuZPz7ucygmcpKTOrA9thEeL
-	 w3TVVqBnwR/Ac8yHmiKGdCBtYzo3SAfLvQE8nM5igEFhSkrSme9b3ogJcySxfe3vO7zO4
-	 FMaWZANLPlCOdpFe2P9UEsYkIU4b0c3SdL7Djgw2M7HoCa0jkQ89BrnhqTmD4uwMOvBDw
-	 qoy2lBdODk4leQORKaf9Mn1o/n6Ppp9VZTHSEdOk1khtZSFughGxl5edns9IMrSlDsg==
+	t=1797282102;
+	b=3+n8zzJCx6IlpRZScdD8g9buDR4IX22RBzXIYdtgc8hELm4N88PxAERG/m6NgnaKJf+V
+	 /OM+Zdd7HKeQVtEX2jy10l32wVZ/Go93hSqgQKtnNm+6WCTmjg+am4lfKZjFGqQHKz0oG
+	 Np+TOo2vvgDkQMDsVkpTOpfKaBg3eG6AovqA19gPRQIlFRPUQMli+yZb4CWmafJic6g/5
+	 7yVZtSpKz4S5VDkxuvOq2YIK1yFSD+/kxsL79J6R0DAki9Sg9IiP8T7EeSZmLnaoRyYlO
+	 BAMq8ylKEtS+RPcrmobYciA6n8kgvgSNEKJbQhvGDoQ4MIssFZktLu1QN38jscTd9Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280336;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Irq2gH3pYJ/xGKFxtk0b13X/xOJQkSwinwCVpaFIwOM=;
-	b=YVfrN7IPf0KREdCg4knr+q5nr9/frxsvMYyFONv4VxLua0zHohbLjC5vWF85DntXK+7t
-	 P6Ak0dVkrLXLNblD8W5gF+G3XWK53kc54CniKJmHEfa4o2vP3LKrc6xlaO2zt5/eMWqfM
-	 dNpCT6bGAYQyqBm0790twhDQCaEgXYm8K5qRb+tiginAGGoqi/4+9DReKGKouh2e7tv1r
-	 D3saruJBffpPu7WzhiYgu/ADQB4B36zfDjV4TiDufmGlES5S/HKEs26IAMrdzTXhD6DoE
-	 9+1noF7/dx7WU2vuSImCK1vk1Bk86OpvkRH7T8aZxDZ9V187Ax8W/Cr1lZzYydHY27A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
+	b=azRnShAD1rfrhvi9lqS4UVAjFb2KDmbmOUNANwClq5kBPts1Zn7fZxB+GFgex7tVveTP
+	 pa+7ntCy+KxMqvd+cyCGLd4phbMai/XqTWrcrI7j93mqS77N5VSR13DLtJ+4AeGdnhaB5
+	 u2PZiusKCB4oBMa2YIXFRaunu5rsn652I2fLG9ioMLNwJ0cflZzpkQ6+6EyFBdBybN1Gh
+	 gU6MWsxBF09IRwDPoiM4t5BuNGsN/AcjbH8vpszbSTdO9zWgkh1qm02P2S4IdIEwdV/PP
+	 exK92lQNDJlP/VvJQktIGDGyix/iEhW9o+VKMW/HuZ3+2HEya4HL1jc8L5qPTavcbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsdllSvU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Likigxyb;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4A4606A31D
-	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 20:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C4C3606A322
+	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 21:01:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C4C3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsdllSvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB831F00936;
-	Mon, 14 Dec 2026 20:32:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280335;
-	bh=Irq2gH3pYJ/xGKFxtk0b13X/xOJQkSwinwCVpaFIwOM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LsdllSvUfEUbPb94umoA9OkDekfj57kg+f65FzNhyAMtcrPGgiFuvb1Iy4j4e7IDu
-	 /BvE3I1qr2vNblkcME8gh3Nr3n6lL2uQKtzQbyewVeexwL0MAcNuCYCpo/hml94up8
-	 xWQPPRI58fbPxoL2NAAcZI1O5lKHBsYoqrbhTobB5t9NJ8T9rzFbipUNy6gPHPa2bY
-	 KF9KXS1BX+2xojIY8r8JH2phcr4Eq2kn0oDz74prOAywee+5isq3AFbeCsvgNsozWk
-	 sdUiKicPHBvzwDAKQcPKJj00quplYztdyZGFvlNd62OhQzCpZeV9Skbg0jvYqwERRP
-	 2XcSvZBa4X/lg==
-Message-ID: <032292ac992f6aa3cd74336c3dcf9ae6cd3c7c47.camel@kernel.org>
-Subject: Re: [PATCH] SUNRPC: Release the backchannel request when
- svc_process_bc() bails
-From: Jeff Layton <jlayton@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, Olga
- Kornievskaia <okorniev@redhat.com>, Dai Ngo <dai.ngo@oracle.com>, Tom
- Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org, stable+noautosel@kernel.org
-Date: Mon, 14 Dec 2026 15:32:13 -0500
-In-Reply-To: <20261214185241.1862-1-cel@kernel.org>
-References: <20261214185241.1862-1-cel@kernel.org>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
- n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
- egyjnSsFt7EGoDjdKqr1TS9syJYFjagYtvWk/UfHlW09X+jOh4vYtfX7iYSx/NfqV3W1D7EDi0PqV
- T2h6v8i8YqsATFPwO4nuiTmL6I40ZofxVd+9wdRI4Db8yUNA4ZSP2nqLcLtFjClYRBoJvRWvsv4lm
- 0OX6MYPtv76hka8lW4mnRmZqqx3UtfHX/hF/zH24Gj7A6sYKYLCU3YrI2Ogiu7/ksKcl7goQjpvtV
- YrOOI5VGLHge0awt7bhMCTM9KAfPc+xL/ZxAMVWd3NCk5SamL2cE99UWgtvNOIYU8m6EjTLhsj8sn
- VluJH0/RcxEeFbnSaswVChNSGa7mXJrTR22lRL6ZPjdMgS2Km90haWPRc8Wolcz07Y2se0xpGVLEQ
- cDEsvv5IMmeMe1/qLZ6NaVkNuL3WOXvxaVT9USW1+/SGipO2IpKJjeDZfehlB/kpfF24+RrK+seQf
- CBYyUE8QJpvTZyfUHNYldXlrjO6n5MdOempLqWpfOmcGkwnyNRBR46g/jf8KnPRwXs509yAqDB6sE
- LZH+yWr9LQZEwARAQABtCVKZWZmIExheXRvbiA8amxheXRvbkBwb29jaGllcmVkcy5uZXQ+iQI7BB
- MBAgAlAhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAUCTpXWPAIZAQAKCRAADmhBGVaCFc65D/4
- gBLNMHopQYgG/9RIM3kgFCCQV0pLv0hcg1cjr+bPI5f1PzJoOVi9s0wBDHwp8+vtHgYhM54yt43uI
- 7Htij0RHFL5eFqoVT4TSfAg2qlvNemJEOY0e4daljjmZM7UtmpGs9NN0r9r50W82eb5Kw5bc/r0km
- R/arUS2st+ecRsCnwAOj6HiURwIgfDMHGPtSkoPpu3DDp/cjcYUg3HaOJuTjtGHFH963B+f+hyQ2B
- rQZBBE76ErgTDJ2Db9Ey0kw7VEZ4I2nnVUY9B5dE2pJFVO5HJBMp30fUGKvwaKqYCU2iAKxdmJXRI
- ONb7dSde8LqZahuunPDMZyMA5+mkQl7kpIpR6kVDIiqmxzRuPeiMP7O2FCUlS2DnJnRVrHmCljLkZ
- Wf7ZUA22wJpepBligemtSRSbqCyZ3B48zJ8g5B8xLEntPo/NknSJaYRvfEQqGxgk5kkNWMIMDkfQO
- lDSXZvoxqU9wFH/9jTv1/6p8dHeGM0BsbBLMqQaqnWiVt5mG92E1zkOW69LnoozE6Le+12DsNW7Rj
- iR5K+27MObjXEYIW7FIvNN/TQ6U1EOsdxwB8o//Yfc3p2QqPr5uS93SDDan5ehH59BnHpguTc27Xi
- QQZ9EGiieCUx6Zh2ze3X2UW9YNzE15uKwkkuEIj60NvQRmEDfweYfOfPVOueC+iFifbQgSmVmZiBM
- YXl0b24gPGpsYXl0b25AcmVkaGF0LmNvbT6JAjgEEwECACIFAk6V0q0CGwMGCwkIBwMCBhUIAgkKC
- wQWAgMBAh4BAheAAAoJEAAOaEEZVoIViKUQALpvsacTMWWOd7SlPFzIYy2/fjvKlfB/Xs4YdNcf9q
- LqF+lk2RBUHdR/dGwZpvw/OLmnZ8TryDo2zXVJNWEEUFNc7wQpl3i78r6UU/GUY/RQmOgPhs3epQC
- 3PMJj4xFx+VuVcf/MXgDDdBUHaCTT793hyBeDbQuciARDJAW24Q1RCmjcwWIV/pgrlFa4lAXsmhoa
- c8UPc82Ijrs6ivlTweFf16VBc4nSLX5FB3ls7S5noRhm5/Zsd4PGPgIHgCZcPgkAnU1S/A/rSqf3F
- LpU+CbVBDvlVAnOq9gfNF+QiTlOHdZVIe4gEYAU3CUjbleywQqV02BKxPVM0C5/oVjMVx3bri75n1
- TkBYGmqAXy9usCkHIsG5CBHmphv9MHmqMZQVsxvCzfnI5IO1+7MoloeeW/lxuyd0pU88dZsV/riHw
- 87i2GJUJtVlMl5IGBNFpqoNUoqmvRfEMeXhy/kUX4Xc03I1coZIgmwLmCSXwx9MaCPFzV/dOOrju2
- xjO+2sYyB5BNtxRqUEyXglpujFZqJxxau7E0eXoYgoY9gtFGsspzFkVNntamVXEWVVgzJJr/EWW0y
- +jNd54MfPRqH+eCGuqlnNLktSAVz1MvVRY1dxUltSlDZT7P2bUoMorIPu8p7ZCg9dyX1+9T6Muc5d
- Hxf/BBP/ir+3e8JTFQBFOiLNdFtB9KZWZmIExheXRvbiA8amxheXRvbkBzYW1iYS5vcmc+iQI4BBM
- BAgAiBQJOldK9AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRAADmhBGVaCFWgWD/0ZRi4h
- N9FK2BdQs9RwNnFZUr7JidAWfCrs37XrA/56olQl3ojn0fQtrP4DbTmCuh0SfMijB24psy1GnkPep
- naQ6VRf7Dxg/Y8muZELSOtsv2CKt3/02J1BBitrkkqmHyni5fLLYYg6fub0T/8Kwo1qGPdu1hx2BQ
- RERYtQ/S5d/T0cACdlzi6w8rs5f09hU9Tu4qV1JLKmBTgUWKN969HPRkxiojLQziHVyM/weR5Reu6
- FZVNuVBGqBD+sfk/c98VJHjsQhYJijcsmgMb1NohAzwrBKcSGKOWJToGEO/1RkIN8tqGnYNp2G+aR
- 685D0chgTl1WzPRM6mFG1+n2b2RR95DxumKVpwBwdLPoCkI24JkeDJ7lXSe3uFWISstFGt0HL8Eew
- P8RuGC8s5h7Ct91HMNQTbjgA+Vi1foWUVXpEintAKgoywaIDlJfTZIl6Ew8ETN/7DLy8bXYgq0Xzh
- aKg3CnOUuGQV5/nl4OAX/3jocT5Cz/OtAiNYj5mLPeL5z2ZszjoCAH6caqsF2oLyAnLqRgDgR+wTQ
- T6gMhr2IRsl+cp8gPHBwQ4uZMb+X00c/Amm9VfviT+BI7B66cnC7Zv6Gvmtu2rEjWDGWPqUgccB7h
- dMKnKDthkA227/82tYoFiFMb/NwtgGrn5n2vwJyKN6SEoygGrNt0SI84y6hEVbQlSmVmZiBMYXl0b
- 24gPGpsYXl0b25AcHJpbWFyeWRhdGEuY29tPokCOQQTAQIAIwUCU4xmKQIbAwcLCQgHAwIBBhUIAg
- kKCwQWAgMBAh4BAheAAAoJEAAOaEEZVoIV1H0P/j4OUTwFd7BBbpoSp695qb6HqCzWMuExsp8nZjr
- uymMaeZbGr3OWMNEXRI1FWNHMtcMHWLP/RaDqCJil28proO+PQ/yPhsr2QqJcW4nr91tBrv/MqItu
- AXLYlsgXqp4BxLP67bzRJ1Bd2x0bWXurpEXY//VBOLnODqThGEcL7jouwjmnRh9FTKZfBDpFRaEfD
- FOXIfAkMKBa/c9TQwRpx2DPsl3eFWVCNuNGKeGsirLqCxUg5kWTxEorROppz9oU4HPicL6rRH22Ce
- 6nOAON2vHvhkUuO3GbffhrcsPD4DaYup4ic+DxWm+DaSSRJ+e1yJvwi6NmQ9P9UAuLG93S2MdNNbo
- sZ9P8k2mTOVKMc+GooI9Ve/vH8unwitwo7ORMVXhJeU6Q0X7zf3SjwDq2lBhn1DSuTsn2DbsNTiDv
- qrAaCvbsTsw+SZRwF85eG67eAwouYk+dnKmp1q57LDKMyzysij2oDKbcBlwB/TeX16p8+LxECv51a
- sjS9TInnipssssUDrHIvoTTXWcz7Y5wIngxDFwT8rPY3EggzLGfK5Zx2Q5S/N0FfmADmKknG/D8qG
- IcJE574D956tiUDKN4I+/g125ORR1v7bP+OIaayAvq17RP+qcAqkxc0x8iCYVCYDouDyNvWPGRhbL
- UO7mlBpjW9jK9e2fvZY9iw3QzIPGKtClKZWZmIExheXRvbiA8amVmZi5sYXl0b25AcHJpbWFyeWRh
- dGEuY29tPokCOQQTAQIAIwUCU4xmUAIbAwcLCQgHAwIBBhUIAgkKCwQWAgMBAh4BAheAAAoJEAAOa
- EEZVoIVzJoQALFCS6n/FHQS+hIzHIb56JbokhK0AFqoLVzLKzrnaeXhE5isWcVg0eoV2oTScIwUSU
- apy94if69tnUo4Q7YNt8/6yFM6hwZAxFjOXR0ciGE3Q+Z1zi49Ox51yjGMQGxlakV9ep4sV/d5a50
- M+LFTmYSAFp6HY23JN9PkjVJC4PUv5DYRbOZ6Y1+TfXKBAewMVqtwT1Y+LPlfmI8dbbbuUX/kKZ5d
- dhV2736fgyfpslvJKYl0YifUOVy4D1G/oSycyHkJG78OvX4JKcf2kKzVvg7/Rnv+AueCfFQ6nGwPn
- 0P91I7TEOC4XfZ6a1K3uTp4fPPs1Wn75X7K8lzJP/p8lme40uqwAyBjk+IA5VGd+CVRiyJTpGZwA0
- jwSYLyXboX+Dqm9pSYzmC9+/AE7lIgpWj+3iNisp1SWtHc4pdtQ5EU2SEz8yKvDbD0lNDbv4ljI7e
- flPsvN6vOrxz24mCliEco5DwhpaaSnzWnbAPXhQDWb/lUgs/JNk8dtwmvWnqCwRqElMLVisAbJmC0
- BhZ/Ab4sph3EaiZfdXKhiQqSGdK4La3OTJOJYZphPdGgnkvDV9Pl1QZ0ijXQrVIy3zd6VCNaKYq7B
- AKidn5g/2Q8oio9Tf4XfdZ9dtwcB+bwDJFgvvDYaZ5bI3ln4V3EyW5i2NfXazz/GA/I/ZtbsigCFc
- 8ftCBKZWZmIExheXRvbiA8amxheXRvbkBrZXJuZWwub3JnPokCOAQTAQIAIgUCWe8u6AIbAwYLCQg
- HAwIGFQgCCQoLBBYCAwECHgECF4AACgkQAA5oQRlWghUuCg/+Lb/xGxZD2Q1oJVAE37uW308UpVSD
- 2tAMJUvFTdDbfe3zKlPDTuVsyNsALBGclPLagJ5ZTP+Vp2irAN9uwBuacBOTtmOdz4ZN2tdvNgozz
- uxp4CHBDVzAslUi2idy+xpsp47DWPxYFIRP3M8QG/aNW052LaPc0cedYxp8+9eiVUNpxF4SiU4i9J
- DfX/sn9XcfoVZIxMpCRE750zvJvcCUz9HojsrMQ1NFc7MFT1z3MOW2/RlzPcog7xvR5ENPH19ojRD
- CHqumUHRry+RF0lH00clzX/W8OrQJZtoBPXv9ahka/Vp7kEulcBJr1cH5Wz/WprhsIM7U9pse1f1g
- Yy9YbXtWctUz8uvDR7shsQxAhX3qO7DilMtuGo1v97I/Kx4gXQ52syh/w6EBny71CZrOgD6kJwPVV
- AaM1LRC28muq91WCFhs/nzHozpbzcheyGtMUI2Ao4K6mnY+3zIuXPygZMFr9KXE6fF7HzKxKuZMJO
- aEZCiDOq0anx6FmOzs5E6Jqdpo/mtI8beK+BE7Va6ni7YrQlnT0i3vaTVMTiCThbqsB20VrbMjlhp
- f8lfK1XVNbRq/R7GZ9zHESlsa35ha60yd/j3pu5hT2xyy8krV8vGhHvnJ1XRMJBAB/UYb6FyC7S+m
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Likigxyb
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so2575967a91.1
+        for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 13:01:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1797282101; x=1797886901; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
+        b=LikigxybolDiaTMlsHI6NsIwVW+6xaav78EbemeAsEqSY6+uCy+RNenV+Pt+id2xoK
+         /YCDuWGsiiDr4ul6vMc1Ov8Qb1P1TkmrdPlbJPtPG3SzfTUCN+T1dKV6KgXvmu47cTSa
+         ORhtJs1pCKvGdSso/3ljGGk5WjwSup6I5XM3KQtXj+WhkKIUQFAuZVML/iX1WuPyTzJB
+         sNOJJ0vw3/cHyEJUk+TA3epP/+sYOBtWeP4BxCPOIO+tqrTbWxLr0FZN1y/SQhs2Fv2M
+         2QEKyAGjBOR3dBILQuvNZwWNVGCWqHoxcq6wflBbudIdThr8eeNhP8CCtuj9TEFOWLyI
+         GS0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797282101; x=1797886901;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
+        b=2FOfKerIXiCsWDJI0rybBGrOK5ufupq0mm0I4IEDGXOkh9dMSVsMhkwfgZa/lZ01Y9
+         iRzsGnHo3yqwrsLpCVJpZ2ix3V6y7Y1PPeIQPeuipYOwpm9Q+PSybPq6Amo2KIkWPFfp
+         oM3fLCfl4xHi0m9eLZAmMHmboqartRJmwNiAsiPhxrgqur4UeDrUY8rCmY1MkH7lgKgr
+         f02s0CrczV2OzfvfOUpjMhG4vBfNr5E4B0aJBjD2RkINOL3L4NMdHpk6L39ca1JlHkG8
+         YqLz6qAGm3wsbaWk0yoP4LYde5kblpoTaeFRGHKhgJe0FdSlUTnOQQNM9O17NMC/V86b
+         HvMg==
+X-Forwarded-Encrypted: i=1; AL+hErE4ZPJOE2o1IKX4gtfuAPfPrT5LxBQ9sEeg+mar25tzbLAJkmVlsH0t94bP+XhP0mWfci7X2RnR7f4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6QoIsWoFTvaDEjj3Bz2QBbWTv7Z5iO01aRF0V6hCspGEUpMXH
+	zCUIzeE91vT9NPajhNSApNEZ+kTZbmoDU1SRwouLakt+eU+1z2hnt4kFGm5SOQx281/45eo/g8S
+	YIU9Lg8B3D1x8JGjTwtp8FmRoz82nZmgEQnNy
+X-Gm-Gg: AZFdTZfg9o6G4zVWhC8r0X6VyMgTd8rUMYYV5UqjMx9yLhthF+9Gcayg3ULbNUh8gSI
+	WqROSpvMA24dII6KLX4jvWURuUJL++ZXLVblnD/owDJPDhnsm6vX4aQAx12Is3w8WBYDr4qQaM+
+	DT1hFD8DOBzQijP4w0mur5cpNU9ZDDPIiqP0A1MgbktA6sfKE/xwcdjJOXpFlEoPpQGQQ8s7nvL
+	TiJKIrMRUqWrfnPCmkXatq7y+7zGxL5ZUaOOiFDy6bq4JeOoegxFikiU2G616nxS4ee8de0rc5+
+	S5M7LMPZItCRsEOy9ZVaAhDLF8RJtTioH/Kdc2EdM3QSVQklMgAVg8wsRQiSp+K+nvvrYOIEn8G
+	GyTH/48xduPcrdko5fcPgmZyj9t6J/u6z3OPo+mE=
+X-Received: by 2002:a17:90b:3f90:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b8e9fdcc0fmr7299943a91.18.1797282100684;
+        Mon, 14 Dec 2026 13:01:40 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b91484absm3144000a91.0.2026.12.14.13.01.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:01:40 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 05CBF340614;
+	Mon, 14 Dec 2026 13:01:39 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -137,45 +91,51 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 02/23] NFS: refresh the delegation's change
+ attribute on reclaim
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Benjamin Coddington <bcodding@hammerspace.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Sagi Grimberg <sagi@grimberg.me>, linux-nfs@vger.kernel.org, 
+ linux-doc@vger.kernel.org
+In-Reply-To: <20261211-nfs-write-congestion-v2-2-decc926ca54e@kernel.org>
+References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
+ <20261211-nfs-write-congestion-v2-2-decc926ca54e@kernel.org>
+Date: Mon, 14 Dec 2026 21:01:31 +0000
+Message-Id: <179728209128.3021263.6165179013142293985.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=1061;
+ i=tmenninger@everpuredata.com; s=20261125; h=from:subject:message-id;
+ bh=ih8W/r2Zx9zWbzluRJhfyjPY3/S6m2z+Rpb2NPv1qpY=;
+ b=HgbrqkhnoWIpJwfAJq0jN6dKUeFj2ILcfeA7pv22T42wULajp0enwbcELlRqCUtqECm3h7yqR
+ J7EbBCoIZKeCw9kHfUn8i5zt0BPFI/y3B5eO0lynGoIDpxD8zLtDPSx
+X-Developer-Key: i=tmenninger@everpuredata.com; a=ed25519;
+ pk=nZPlfTnkwWNTqraxDCv+eNh7JBZRFxAoLY1xeLR6zXI=
 
-On Mon, 2026-12-14 at 13:52 -0500, Chuck Lever wrote:
-> When xdr_inline_decode() cannot skip the XID and calldir fields,
-> svc_process_bc() returns without decrementing bc_slot_count or
-> calling xprt_free_bc_request(). The rpc_rqst never returns to the
-> preallocation list, and the transport reference that
-> xprt_enqueue_bc_request() took is never put.
->=20
-> The early return cannot fire today: both backchannel transports
-> place the whole Call in head[0], and the transport has already
-> parsed those two words from the same buffer. Release the request
-> the same way the svc_process_common() failure path does, so the
-> check is not a trap for a future transport.
->=20
-> Fixes: f4afc8fead38 ("SUNRPC: Hoist svcxdr_init_decode() into svc_process=
-()")
-> Cc: <stable+noautosel@kernel.org> # current code can't reach this
-> Signed-off-by: Chuck Lever <cel@kernel.org>
-> ---
->  net/sunrpc/svc.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->=20
-> diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
-> index 73bafe41863d..b9bece02d910 100644
-> --- a/net/sunrpc/svc.c
-> +++ b/net/sunrpc/svc.c
-> @@ -1826,8 +1826,11 @@ void svc_process_bc(struct rpc_rqst *req, struct s=
-vc_rqst *rqstp)
->  =09 * been processed by the caller.
->  =09 */
->  =09svcxdr_init_decode(rqstp);
-> -=09if (!xdr_inline_decode(&rqstp->rq_arg_stream, XDR_UNIT * 2))
-> +=09if (!xdr_inline_decode(&rqstp->rq_arg_stream, XDR_UNIT * 2)) {
-> +=09=09atomic_dec(&req->rq_xprt->bc_slot_count);
-> +=09=09xprt_free_bc_request(req);
->  =09=09return;
-> +=09}
-> =20
->  =09/* Parse and execute the bc call */
->  =09proc_error =3D svc_process_common(rqstp);
+On Fri, 11 Dec 2026 09:06:08 -0500, Jeff Layton <jlayton@kernel.org> wrote:
+> nfs4_callback_getattr() answers CB_GETATTR with delegation->change_attr,
+> plus one if writeback is pending. The server compares that with the
+> change attribute it recorded when it granted the delegation, and treats
+> a mismatch as a modification by the holder.
+> 
+> nfs_inode_reclaim_delegation() updates the stateid, type and cred of an
+> existing delegation but keeps the change attribute from the original
+> grant. After a server restart, the server records the file's current
+> change attribute when it grants the reclaim. If the file was written
+> before the restart, that differs from the client's value, so every
+> CB_GETATTR reply looks like a modification even after writeback has
+> drained. knfsd then marks the file modified, or for a delegation with
+> delegated timestamps, recalls it on the first GETATTR from another
+> client.
+> 
+> [...]
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
+
+-- 
+Tim Menninger <tmenninger@everpuredata.com>
