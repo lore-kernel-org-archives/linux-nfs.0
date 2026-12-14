@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285871;
-	b=do3tuAtNyZj5cT7zNCgZ7CtJYca+cPR44MVqQIpOwlKG2F6v6aLYbP/5+L9ecFKJTsmj
-	 IK6zKeNrkwwA746TOzk0ma/xGOOOr7MNN1huO0hUFGfpSX4wohLXvPIw1l7SWpoSDbhDv
-	 kLvyO93/QdklCDBy8QRqc1B6yJH0+q5xsuYdaYBfNI5trnd9vgBFYKs/pzvPRA6fNcVFj
-	 JjXhGypJ7ZfGt6z+ER+ycvbY50+6dXNANUKZSGF52ZPEhGJbeUmTxulDZ6X880V1UZw6n
-	 piyi5FpJlpAKu7EFloZsaB8poYCUkPdv3xQLacp1rILnOCpZaAs82pSQVrcxztb0lug==
+	t=1797285917;
+	b=JzSMdk8Q6U66h9/nV3VYtQ5ecHaLW0cEyJmeZzqsBE3XinAgn36Dmxz9oeKLWnfL+z+1
+	 V6r7OFOhbzdz1tOSAuztSiQjDU19wvFUZZgl37jZNx4/GAYZ25izRI3PrRkAw8swFqHHv
+	 S7jiLbgEpqaLYljNVsb0+sRJoOQvUBJx++hp0gKqDgsinUXv0OSnFQRGUg8EgoDQ0wJB9
+	 CJpXFzkE0qhXplJBAiT61ki1CQm89vi/NlTEzVQ9yaxB3gE+VYxq6JE10A1ACl/Ivfq/f
+	 KuCYm3OCB2dy8v5yMoc+GOQaaT+VKOeHZeQK0jlJ4arV79j8LWgx1sWJjmEovMEkPUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285917;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Qj5egAsxAcfXENsZQLYWjVi5e/S3ke3cwKEdQc9TWEI=;
-	b=ohsgD5PCMqqUoIeo8LyoBCQ9vIjDPRyulV9762ka+2cpI4l44LEz4sLXA0629tnB/YSe
-	 7SOGK8xr8TkAhpaBtEaVhbnk6tXMGPeB8jLEjRCus5CiqaHSIO2uMZDfA7Q4O3/gp6yBz
-	 2xDZxhoDcjSymUPzIQ1twE2Jv7s//hxh9hHaCnRkETet9g5j/kXiRWe3XQgG4ilYzjCkP
-	 y3XJr3oGu+H7RJF9YPRUcPm50Ac+I5dKmFqBqM+rZ7IRuLE9pqt0V58hv1kLnO/e2zyEr
-	 kBkHrHxdd+kO61fY36qa983s0Oqtiic1dbKmBxdLr8ydGwWCVbRIQpuNTjp+LPKMj0A==
+	bh=ovIY8MuYR+4oMF4FOs1+roZfhVXp3wdVITmlzeoHB/Q=;
+	b=5tzYWigqjq7ik9z932G2Jg/JPzunXCOWuSWZPmSkjsFbduYW6qYz1Qu/jyTXSIe8WFF5
+	 P//eDpSUWd3h0qBHpxNL8KrH9Hgk6PVBtWjRQT2PQN2TJQrfrDsYuDhISRUtn8T7f7IxQ
+	 somfpmVsSIW5bdvtAmTPFH5Ro9rkztNnN6cp9D8repAMRFPJ8X0u/HrDUzeXi7+dnXekK
+	 5VeuI4QPV93EWHMRiMaauHxffTcqwDjQSdwJkjQwfv1U8o9CVJVY6Qhc0NaegXAFMNLVm
+	 d9SILtxmTv1x5l5poQfwG6LHVMa6WeNJlx/BIxeB3pQkQtTohkI3wPyLQ1EU3pLLVOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq0WM6Q4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5Hx267t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D24A606A31D;
-	Mon, 14 Dec 2026 22:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0333B606A31D;
+	Mon, 14 Dec 2026 22:05:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq0WM6Q4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFDC01F00936;
-	Mon, 14 Dec 2026 22:04:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5Hx267t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43EE1F00936;
+	Mon, 14 Dec 2026 22:05:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797285870;
-	bh=Qj5egAsxAcfXENsZQLYWjVi5e/S3ke3cwKEdQc9TWEI=;
+	s=k20260515; t=1797285916;
+	bh=ovIY8MuYR+4oMF4FOs1+roZfhVXp3wdVITmlzeoHB/Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Yq0WM6Q4iafzV+u8glYO5fuWp/v9vKv2UOvCA22LKdcKVPsrQxFkmcFAIPrkzxaT8
-	 08RYLGjEQpaHYM7w43mkANdAfV20ABwoVuqAedo2W8vSKtuna22ehCmCKAa02FeX/E
-	 /Xu5XEGZWKXhzMG0qOVP+UomkqoBktcmt2m0J2jufuXsA6SLniGluz/19scENb/Rkx
-	 scq5yvpctL/5c3Jd8iMC5zAXZYuLwRoKrKzSJaL2zG8J/Jb3vUkTOdQcBOoQGWk7GT
-	 MBOWRtxDuKSoBvl+k408yuLvsXB4jryO9ytCXTshexsboAh0OoZbHwEc1tYT4RILzF
-	 DOtVfL8MHi6Ng==
-Message-ID: <3d297f5f20ebd2a42b981540fca49910a137822b.camel@kernel.org>
-Subject: Re: [PATCH v2 20/23] NFS: write back before returning a write
- delegation
+	b=X5Hx267tTparZC1BUDJkz+fFZiL7dmg6rrzkiXyeZk1Fk3jfeAs+Vb9a5wyX8y+qU
+	 /DhucSzQU0RvDq/0oQWfSQv9LsM1Jv7+Q36g33JJH6cF7kuJNbKD7T5JkBuWncy/MQ
+	 vwqHwYyULLPw1JFSxVnXTXjMiFe0JrysYH86CVlOxZ8GpKBP8E6XDxZcbNSJ7ARxCS
+	 yUGiJF8n5npI8/pqzW79dSg8OqRwczUbFYM2P9/tgwDLiPwHUEaJOvS9OeE455U/+Z
+	 n9ikcoQUnC7ITZjLgZNfmvDTTNa/VoMn9dtJNjmpnkiYbQHSUbN32dovHLJTXUCgF4
+	 YUTJMwOCHKPmA==
+Message-ID: <46538533502843a4b09844521f50039c05c63d5c.camel@kernel.org>
+Subject: Re: [PATCH v2 03/23] NFS: add tracepoints for write congestion
 From: Jeff Layton <jlayton@kernel.org>
 To: Tim Menninger <tmenninger@everpuredata.com>
 Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -50,11 +49,11 @@ Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
  <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
  <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, Sagi Grimberg
  <sagi@grimberg.me>, 	linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Mon, 14 Dec 2026 17:04:27 -0500
-In-Reply-To: <179728209144.3021263.1236089801173119659.b4-review@b4>
+Date: Mon, 14 Dec 2026 17:05:14 -0500
+In-Reply-To: <179728209128.3021263.7015095258795561487.b4-review@b4>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
-	 <20261211-nfs-write-congestion-v2-20-decc926ca54e@kernel.org>
-	 <179728209144.3021263.1236089801173119659.b4-review@b4>
+	 <20261211-nfs-write-congestion-v2-3-decc926ca54e@kernel.org>
+	 <179728209128.3021263.7015095258795561487.b4-review@b4>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -143,55 +142,39 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-14 at 21:01 +0000, Tim Menninger wrote:
-> > @@ -636,28 +818,46 @@ static bool nfs_delegation_owes_writeback(struct =
-inode *inode,
-> > =C2=A0/*
-> > =C2=A0=C2=A0* A write delegation is going back to the server, and nothi=
-ng in the return
-> > =C2=A0=C2=A0* path writes back the file's dirty data. Close-to-open con=
-sistency covers
-> > - * the data written before a close(), so start writeback of the data w=
-ritten
-> > - * before the last close() under this delegation (see
-> > - * nfs4_delegation_defer_close()) now: once the delegation is gone, an=
-other
-> > - * client can open the file. Data written since then is owed nothing y=
-et: a
-> > - * file still open for write flushes when it is closed, since the dele=
-gation
-> > - * is gone by then.
-> > + * the data written before a close(), so write back the data written b=
-efore
-> > + * the last close() under this delegation (see nfs4_delegation_defer_c=
-lose()),
-> > + * and wait until it is on the server, written FILE_SYNC or committed,
-> > + * before the delegation goes: once it is gone, another client can ope=
-n the
-> > + * file without a recall to hold it off. Data written since then is ow=
-ed
-> > + * nothing yet: a file still open for write flushes when it is closed,
-> > + * since the delegation is gone by then.
-> > + *
-> > + * The writeback runs from the nfs_flush_async() work item: it can't r=
-un in
-> > + * the state manager, since it takes folio locks, and a folio lock hol=
-der
-> > + * can be waiting on a WRITE that needs state recovery. Nothing waits =
-for
-> > + * it: WRITE and COMMIT completion report when it has ended.
-> > =C2=A0=C2=A0*
-> > - * nfs_flush_async_start() does the writeback from a work item. It mus=
-t not
-> > - * run in the state manager: it takes folio locks, and a folio lock ho=
-lder
-> > - * can be waiting on a WRITE that needs state recovery.
-> > + * A mount with nocto has given up close-to-open consistency, so there=
- the
+> > The NFS client throttles buffered writeback once too much data is
+> > under writeback to a server, but nothing reports when that happens.
+> > That makes it hard to tell whether the throttle is doing anything, or
+> > to compare its behaviour across changes.
+> >=20
+> > Add three tracepoints:
+> >=20
+> > - nfs_write_congestion_on: the in-flight count rose above the ON
+> > =C2=A0=C2=A0threshold and the congested flag was set
+> > - nfs_write_congestion_off: the count fell below the OFF threshold and
+> > =C2=A0=C2=A0the flag was cleared
+> > - nfs_write_congestion_wait: a writer found the server congested and
+> > =C2=A0=C2=A0waits for the flag to clear. If it has cleared in the meant=
+ime, the
+> > =C2=A0=C2=A0writer doesn't sleep, so this counts waits started, not sle=
+eps.
 >=20
-> This also gives up CTO consistency if !nfs_delegation_defer_return(),
-> which includes kmalloc failure. I read that as giving up CTO consistency
-> under severe memory pressure, too.
+> I've been chasing a write=3Deager stall and these would help.
+>=20
+> 1. Caller context on nfs_write_congestion_wait: sync_mode, background vs
+> =C2=A0=C2=A0=C2=A0sync, and the fileid. I can't tell a flusher wait from =
+an fsync() or
+> =C2=A0=C2=A0=C2=A0write() wait, and that's the distinction I needed.
+>=20
+> 2. The wait duration, as a wait_done event or elapsed time on wakeup.
+> =C2=A0=C2=A0=C2=A0Without it I can't tell whether close() or write() late=
+ncy comes from
+> =C2=A0=C2=A0=C2=A0the throttle or the RPC queue.
+>=20
+> Just suggestions based on my experience. Take or leave them.
 
-Yep. The theory is that it's better to break CTO than suffer a revoke.
+I'll plan to add those in the next version.
+
+Thanks for all the review!
 --=20
 Jeff Layton <jlayton@kernel.org>
