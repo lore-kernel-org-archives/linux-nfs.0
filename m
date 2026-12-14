@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278764;
-	b=VjfU77sUO+yT1Ved4sJJ3hPaMLd1t/g9YDjJUPQza96rV6kBU745ShSVHDY+eq2F7FyN
-	 8rVFvgDrEZjKkArobFtu/GLztpbg41nYU01LDSIgsUEu+AaO21vyKWIheoZSAH7Yzm2dk
-	 tpx3NiExrJSEjmHzu/SxnRKb9InZZjEoYCSTpcEwd2BS+uUnsR5QEu66kqMeaKzi3LS+H
-	 +NPdk5pxWxuU9FStqZS1Mvxt6+7jh0G3w0qN61dDO2gIaLxPeuA9BB23gJA6ogfEsCuHE
-	 gd1QXlGK07FJFCvpIv3rzPGEGqRdGHdCPdm6yoN7sEUvq/KhhbbrmA/s0xI4qlEEu3A==
+	t=1797280336;
+	b=S1okXHKN55x3tcv2390YB7JI2NRRfKhebrhyV6TJtxHa1eICk4bWRLeAZ90wQzH50BAt
+	 L//PFQuNX24omqcEVTECGmHBm7uoAn00T4oV8CrGgzyygAuZPz7ucygmcpKTOrA9thEeL
+	 w3TVVqBnwR/Ac8yHmiKGdCBtYzo3SAfLvQE8nM5igEFhSkrSme9b3ogJcySxfe3vO7zO4
+	 FMaWZANLPlCOdpFe2P9UEsYkIU4b0c3SdL7Djgw2M7HoCa0jkQ89BrnhqTmD4uwMOvBDw
+	 qoy2lBdODk4leQORKaf9Mn1o/n6Ppp9VZTHSEdOk1khtZSFughGxl5edns9IMrSlDsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280336;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/g2Hz1yDK2o9ij6M3xXh33jZxaYvYzIu5bIrwkiFRXg=;
-	b=nq6cpg5AGm9ZxYaXifvp8S0jMJ/QSlj5qMDfp3YY2NFfqMpOTqaOkYT9HfE/jGQCpYiW
-	 rLZariRWNqrfoyPJoNHfhhNlmQTC9Lxu0/horxoeydsZZ2S56AvUj0xIs+dtOgPnXxmSm
-	 NDpKK532Sj249akmxF5+QHB0csI0ev0RRLxzhEscHce3ZIvfThkBbYxERQlTtSEsVhLgB
-	 adxT0YQXim6YIk/E+ncnwupopdXTMRgJle4mypnzsjRMTVtdLrIKbG3VHQGt3GAfCxhv1
-	 J+RG6QSUaZNL05PPq0rhuRp/USKwrvFNpaY+/JrTC7hvY4EXcsRgtmwFQyVKWA+Y0+A==
+	bh=Irq2gH3pYJ/xGKFxtk0b13X/xOJQkSwinwCVpaFIwOM=;
+	b=YVfrN7IPf0KREdCg4knr+q5nr9/frxsvMYyFONv4VxLua0zHohbLjC5vWF85DntXK+7t
+	 P6Ak0dVkrLXLNblD8W5gF+G3XWK53kc54CniKJmHEfa4o2vP3LKrc6xlaO2zt5/eMWqfM
+	 dNpCT6bGAYQyqBm0790twhDQCaEgXYm8K5qRb+tiginAGGoqi/4+9DReKGKouh2e7tv1r
+	 D3saruJBffpPu7WzhiYgu/ADQB4B36zfDjV4TiDufmGlES5S/HKEs26IAMrdzTXhD6DoE
+	 9+1noF7/dx7WU2vuSImCK1vk1Bk86OpvkRH7T8aZxDZ9V187Ax8W/Cr1lZzYydHY27A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA058cn7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsdllSvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080CA606A321
-	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 20:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4A4606A31D
+	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 20:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA058cn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2CF1F01564;
-	Mon, 14 Dec 2026 20:06:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsdllSvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB831F00936;
+	Mon, 14 Dec 2026 20:32:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278763;
-	bh=/g2Hz1yDK2o9ij6M3xXh33jZxaYvYzIu5bIrwkiFRXg=;
+	s=k20260515; t=1797280335;
+	bh=Irq2gH3pYJ/xGKFxtk0b13X/xOJQkSwinwCVpaFIwOM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mA058cn7O2BbWwTAeDZ4szXOlgLflxhLIER0+ESs1IwE59AX0Y8OK/Xj9qi0kPV3T
-	 NNIdQXzn0t74NhCP8TozxKj6fnbl/2cIdaDz0gFNwqXsjxbI5m1zwJKkuIc6o8Kwq1
-	 +6/BEoGN+SNZYR6vJHMMKY7cxPtj47YTWxmy5X/t6C5Y3rMnnpxpvFDBbpNvOJ9wQQ
-	 Ja2JHiNZpFAaehNwlSMvHvmL53WJ16SEcmY6YIQ+w290btzd2C5lrXdCkWrHqH2Tzc
-	 Uy8TQFArC1qoNLuIaAKz6QBt47lEMoP6jRcXLR6cmwIgsC4NLeaAPP+NV1vqqC/9hU
-	 vZYlAyAPdMKNQ==
-Message-ID: <7b4ef56bc7a25feac93d7383c5d60e70127a4628.camel@kernel.org>
-Subject: Re: [BUG] NFSv4.2 delegated timestamps: explicit utimensat() times
- silently lost via FATTR4_TIME_DELEG_* on unmount
+	b=LsdllSvUfEUbPb94umoA9OkDekfj57kg+f65FzNhyAMtcrPGgiFuvb1Iy4j4e7IDu
+	 /BvE3I1qr2vNblkcME8gh3Nr3n6lL2uQKtzQbyewVeexwL0MAcNuCYCpo/hml94up8
+	 xWQPPRI58fbPxoL2NAAcZI1O5lKHBsYoqrbhTobB5t9NJ8T9rzFbipUNy6gPHPa2bY
+	 KF9KXS1BX+2xojIY8r8JH2phcr4Eq2kn0oDz74prOAywee+5isq3AFbeCsvgNsozWk
+	 sdUiKicPHBvzwDAKQcPKJj00quplYztdyZGFvlNd62OhQzCpZeV9Skbg0jvYqwERRP
+	 2XcSvZBa4X/lg==
+Message-ID: <032292ac992f6aa3cd74336c3dcf9ae6cd3c7c47.camel@kernel.org>
+Subject: Re: [PATCH] SUNRPC: Release the backchannel request when
+ svc_process_bc() bails
 From: Jeff Layton <jlayton@kernel.org>
-To: Zorro Lang <zlang@kernel.org>
-Cc: linux-nfs@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:06:01 -0500
-In-Reply-To: <ax67vIXN5bMM6c6y@zlang-mailbox>
-References: <ax67vIXN5bMM6c6y@zlang-mailbox>
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, Olga
+ Kornievskaia <okorniev@redhat.com>, Dai Ngo <dai.ngo@oracle.com>, Tom
+ Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org, stable+noautosel@kernel.org
+Date: Mon, 14 Dec 2026 15:32:13 -0500
+In-Reply-To: <20261214185241.1862-1-cel@kernel.org>
+References: <20261214185241.1862-1-cel@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -136,50 +138,44 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, 2026-12-14 at 00:43 +0800, Zorro Lang wrote:
-> Hi,
+On Mon, 2026-12-14 at 13:52 -0500, Chuck Lever wrote:
+> When xdr_inline_decode() cannot skip the XID and calldir fields,
+> svc_process_bc() returns without decrementing bc_slot_count or
+> calling xprt_free_bc_request(). The rpc_rqst never returns to the
+> preallocation list, and the transport reference that
+> xprt_enqueue_bc_request() took is never put.
 >=20
-> I've been hitting intermittent failures on fstests generic/258 over
-> NFSv4.2 and traced it down to how the client handles explicit-time
-> utimensat() calls when a timestamp delegation is held.
+> The early return cannot fire today: both backchannel transports
+> place the whole Call in head[0], and the transport has already
+> parsed those two words from the same buffer. Release the request
+> the same way the svc_process_common() failure path does, so the
+> check is not a trap for a future transport.
 >=20
-> When the server grants an OPEN_DELEGATE_WRITE_ATTRS_DELEG (RFC 9754),
-> the client caches explicit-time utimensat() updates locally and flushes
-> them at unmount / delegation return in a SETATTR carrying
-> FATTR4_TIME_DELEG_ACCESS and FATTR4_TIME_DELEG_MODIFY (in the same
-> compound as DELEGRETURN). Per RFC 9754 (Section 5), TIME_DELEG_* is
-> only meant for I/O-driven time progression during the delegation --
-> values within [original time, current server time] -- where updates
-> before the original time are ignored and updates past the current
-> server time are clamped. All three explicit timestamps I tested (1960
-> and 2020, before the original time; 2030, past the current server time)
-> fall outside that window, so knfsd replies NFS4_OK with both attributes
-> listed in attrsset but doesn't apply them, and the explicit timestamps
-> are silently lost.
+> Fixes: f4afc8fead38 ("SUNRPC: Hoist svcxdr_init_decode() into svc_process=
+()")
+> Cc: <stable+noautosel@kernel.org> # current code can't reach this
+> Signed-off-by: Chuck Lever <cel@kernel.org>
+> ---
+>  net/sunrpc/svc.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 >=20
-> In practice, any explicit-time utimensat() over NFSv4.2 while a
-> delegation is held -- touch -t, cp -p timestamp preservation, tar
-> extraction with explicit times -- loses its timestamp update. Plain
-> touch (UTIME_NOW) is not affected. It looks like the client should use
-> plain FATTR4_TIME_ACCESS_SET / FATTR4_TIME_MODIFY_SET (or an immediate
-> SETATTR) for explicit-time utimensat(), and reserve TIME_DELEG_* for
-> I/O-driven time progression.
->=20
+> diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
+> index 73bafe41863d..b9bece02d910 100644
+> --- a/net/sunrpc/svc.c
+> +++ b/net/sunrpc/svc.c
+> @@ -1826,8 +1826,11 @@ void svc_process_bc(struct rpc_rqst *req, struct s=
+vc_rqst *rqstp)
+>  =09 * been processed by the caller.
+>  =09 */
+>  =09svcxdr_init_decode(rqstp);
+> -=09if (!xdr_inline_decode(&rqstp->rq_arg_stream, XDR_UNIT * 2))
+> +=09if (!xdr_inline_decode(&rqstp->rq_arg_stream, XDR_UNIT * 2)) {
+> +=09=09atomic_dec(&req->rq_xprt->bc_slot_count);
+> +=09=09xprt_free_bc_request(req);
+>  =09=09return;
+> +=09}
+> =20
+>  =09/* Parse and execute the bc call */
+>  =09proc_error =3D svc_process_common(rqstp);
 
-Thanks for the bug report.
-
-That's always been my take on how delegated timestamps should work. We
-can probably get away with caching them locally and flushing them later
-if they're within the correct window, but for anything outside that we
-should do an immediate SETATTR RPC and update the local cache if it
-succeeds (IMO).
-
-
-I'm working on some patchsets that fix other server and client issues,
-including some other delegated timestamp problems. I'll plan to
-incorporate a fix for this bug too, unless you already have something
-in the works.
-
-Thanks,
---=20
-Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
