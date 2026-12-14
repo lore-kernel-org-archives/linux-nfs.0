@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199720;
-	b=Q8ocMW51eAddG9jDH1JEwR14GtDYSby/OFYJtGiDBzbDdiRlumY6zhVJky9kFXfbiLu1
-	 VsCctCAIHiWgBUYYg/tPXMDqrSI0JTC+aLDgFmn6Hy9lmeB8FNqPpOTXgqknLRNk/6W2x
-	 JiFhwLavKfT0YQhuE04a3HXZ4YaeN4gDxk3xRWME5UCflSgJpwBN7PpdgDVmnAz6qw4Yc
-	 sBsc5h4L8LS0kmE8bZSVxw/ru4kRCqn/BoxkIu2HNfew4CzqTDX2C7Uer/gIq+npWsmna
-	 369VllE4k7BW5vrq/dMWbcAib3JD87WOFFrn0NKA2+MFNWH4HImUbzMEYJTgZ/gsR7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199720;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0+qzlQ/FkoXhjb+mk38SfNqhb0o2dEsN0n57yFuepLM=;
-	b=4z25ou5X4Lej+ssKdefMO5Gi+TD9iRfRDob0huMLvh12NVzUqDjr/2uCWF/JUrpAT/EP
-	 hD0SIFF0yfw6rh/eAE+GoQFGc0HtCVHPNgu71nR6VIYzCb5pOJC4alPZNyeRS/jNfnsII
-	 74p1iXnGH1HTDWMPOovYBH1MPZfiEbTxbLFllyUhH2HeQ26sssNkxQW/TLaL3z+HK4SjV
-	 IzqcLvtkZZKT+N+FsrOLptZQ8GHi0CKySAWAcQu8+c1QsxfgNI959tn+6RnbqUVKlvm8O
-	 1/OuhRnl8BWEibf/A3TKCLpMctegE6h1VYpSuHk7oSVfc/DBxC4493aVV9/rac5l7Zw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4dqJ6uA;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797209504;
+	b=vC+M2t3It0aeSLS0ZvkeMhFhVX2mFgulK/q9Lzv0JKgT+nai53tW7JXbhl5cnVl7tq9E
+	 tTTrqU+1UcmCNi4PAnGOAg1rvNj0gzVj9tleBQoK2969KVyaRdkrFuY/ZT9TAKAhUUEOm
+	 9qFmvGf6BEXXwc45CfTYYg+nDvTwdOaDt74K6Svzxq/S9exncab34NLTvLm9mPa0unHG0
+	 +Za+KstGt4oEF5t/o11qEAeLaRWliDIl/pzeeAqfEicCsabtccRumZa/AFr9/e5kYTBPj
+	 f4QPMTFPgArYQb0KzAg+dhpq8n5OQ++yodBWD8WFJjfO+Defs5Qn9GRVnWSVcvs90aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209504;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uQdQ0llTaAMzaSYm5M9W7Poei8w4iqlYiZQhFfYHVro=;
+	b=zaGXf1L7CjTGiXRUssdAmz6UM/m+P1i/Z0qakUgLBytWwJn/2kq7UK3bJdTeijwlQ4Ga
+	 tQ1/ousl7h/siivwZJGplyCqyO/TyHded3Qlj73FxUUhOOlgcj3JQcd2BHk8np/IMR1IA
+	 MLsHPplI28eBv1slg2MXIMaacxAhi8ys3BZOAVxxza3aWWGY9Q2rL9qBs6sbGoQ/L47V9
+	 HGCPB/Aywi2SonHJdgGCsx2Dn2scAo2kFIfzRndU6FsNMm17mjrPUWUYmUW4KocrDp6rr
+	 BOE7wys8VN7vd+6FzwDMdfVE1xVLSXFJKWujzxAJnEX+iajn3DQR1vAnJcrYm4JsPqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XULDUomo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F27606A31D
+	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 00:51:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XULDUomo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797209503;
+	b=A/sXcb62BH01FAkQ6ppLPdMvbNvnpWI5iQPsWe95sW29TuYSU0pw4aYP5xtuKRAtWPmH
+	 ebHI3wtrTajspn+owvz/T728rQS1YZC/RLxsAvsYuB+NhO1TXqhGYq1yA+xCc3YVYRcGN
+	 hz5GHVy/iRQEJvqmyaUA7HubVOcdeQNGDLoytoqXzmqIdlxQHxo37cRu41NyW2AdP184M
+	 d7NGgiijBY8XOLfeyyolHc3gCD8VtGPTKg+eY158Eyy2Kc9Tsln86WNP6JNJNRo3hwGhy
+	 xffaDIte89fv6+B9OVxsjmL9vLVuO3FbO5gEbAKUEH9MwBG2LQ6bdGrkHmAH1xSTPAQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797209503;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uQdQ0llTaAMzaSYm5M9W7Poei8w4iqlYiZQhFfYHVro=;
+	b=T7f3y9Yo7jo7h82ix4YrqW6JAv0IuPNu6Z4j3E+gEthQmV6zw/fU/sAOQ+8CyiMseOdX
+	 RfHprQawix6m9eLQrEioRbrOPm4sM9DIWQqpfE+d5VNo+hZ7SRWPj2rIk+sWf9awz34os
+	 DGG6zB3cRN9qJnUL/VOiQl0QZSskz9yOBtvsQSen8xn0fXeACFPRr9Nt9tHa/UdoXfe3a
+	 wWIOvUMTi9jvLJiG8JISZeAIsN9EE7wPWclbWPGYEokQMBci6lcg3ploDSA0PBeGJXyx3
+	 lWXrGtt5j3x4Q8Kj+2Z5uKaXGBeqUgB5VTeevtdGf5hxVcWnH40NeVwzwJjLq2kCVpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A061C606A33E
-	for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 22:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A061C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4dqJ6uA
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so454898c88.0
-        for <linux-nfs@vger.kernel.org>; Sun, 13 Dec 2026 14:08:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199719; x=1797804519; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0+qzlQ/FkoXhjb+mk38SfNqhb0o2dEsN0n57yFuepLM=;
-        b=s4dqJ6uAcs/n9u2Ov6FG5WV0ObfoCwr67dZgdDzmds4wzHBTH7wza/IXYJuSrbAYwS
-         9gQg8EPMGar+duGIfgg1gp/uQPH0HdGXvAaLpEb01rqTnRWcLA+Gny9Vezty5/btXibC
-         yFOxL9EcT4/4Kx+Zf6lTNhdUHzt4X7Ur2XOwmBMBQLOXxxzwllI27mRLXDANqeZqvuyO
-         VYyrlFy+lUbn5uNTdoQ2DqAZFB9dCvnjw5pMabGYyFiqcPgjiaYMqlj01NUtXyeA7r+f
-         5WTHFBJ1AGl+iVlJ31cpcMYn6onubf8xQAHidJ4D7hZdizOOa8nxZfyVSfF+FvY3VzNr
-         fiTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199719; x=1797804519;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0+qzlQ/FkoXhjb+mk38SfNqhb0o2dEsN0n57yFuepLM=;
-        b=oss5mTNRKdzrn3rU0PV4tdKY8XG8RfAGgp0a+GWKwzH/zH9ka4LeD8I3Wso5X84iIP
-         gyHEBukYsXVhNd7+2RrHK0uMUqUuq3zjsR2yrGnmhZIH4SpP3KpOicceFnt30agF4l7J
-         6bS2r8Kc7YCIwFl7/oXpz29WUq7WoMHWyP1rwxG/yLYJvHx7zvVjJhQCv93AKm3YZFm9
-         7vK511MUWdxa4dAlShahrkXKcpLCq6nB16v7jgQqCHn7V0OVlUektHo9ysBoAADCSiFO
-         DqIds5rxKFvTz7CFJzRF0/S3b6ZPIyKiRVOP+MXX+SEGozWckMulGktvB83flxjdWxOj
-         s8Qw==
-X-Gm-Message-State: APuU4Z8PuYuY6Div47gnlSIWW9NV12zLQa9o47Vkod7Fw4t8v25yK1vD
-	ak15Bz+nMsm8oaHmTvGfdisC+NpUS2ZMGmBwPOOLVmawEvIWtG/0fLlb
-X-Gm-Gg: AZFdTZfQbPVWhJJCQWmh1Q4coFJWQyaQQ8vD9nVpLQI+cAwYnHUXbuFVHWCBPtKVfgI
-	NTO2Y2j4d9c8ilnEpnWCPJHsarmtqkQZF4gxiMXwI4UROQNcbl1PgqMBYo2Fo0yA3PUQH1adDss
-	dxBpo257B/8vlWsneK9xXatm1zGw/5t0z7dDWCcPkRLMBxy3Cpi9av2aZ0HLJde7K/iF0ct0GxW
-	PGxb+/wRZ+ACmYts53tKpZUQfgJy6baFkiNWe9bz4VoaJV6r4vTqDbloIY1n+i3+ihCwtWoi3XY
-	KweFy5a+yl9ooxMdi2Jrq9/HpSwJTTggJ3MWNTHL5+jvIGuXR95bY/Nf8QS8ubwH/JQlnYEAWaL
-	vCwWQ4RFF+IctuEKSH4nj4nm7JNMSVaq0S0wWqOWKRlMb+XZeMgOt378Y4QgaI0S3dvkO9fg5m9
-	6bxcq9yjtwFOtlLcd6lCxvHEFDXxOqvokcJ6rPIvXvZjyGSbLp0ScQUnFjSOHLpL3cTxJ3y0FWu
-	8FyodUfhnlhsRwKdSKdbmvguzlu7+N0v0r973gEiMHces3+3jgSDB9GC1nVQUu208ygLqRDNboD
-	PmjjHsF8pf5GbE/WX/adm+pJjS1jqw6bF86gPxLyd0uwkkxbCSkWg9fH+QokgOGUaQf4Hg9aRZc
-	Ur3v2GzJ+Gr4X+PZrJTiVHhIfQP715h5fU9WyiNM9nUeoZ36OEsP1zF4JaxTQ0bYoqX98YJYZi/
-	F98BtRjdOfTPj3VA==
-X-Received: by 2002:a05:7022:283:10b0:1b2:4c54:d976 with SMTP id a92af1059eb24-1b621bc9943mr3925168c88.31.1797199718780;
-        Sun, 13 Dec 2026 14:08:38 -0800 (PST)
-Received: from localhost.localdomain (2400-ec40-1112-5b00-744b-c6c7-7c9b-d0d0.ip6.pentanet.network. [2400:ec40:1112:5b00:744b:c6c7:7c9b:d0d0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1080397c88.12.2026.12.13.14.08.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 14:08:38 -0800 (PST)
-From: Evan Champion <evan.champion31@gmail.com>
-To: calum.mackay@cdmnet.org,
-	jlayton@kernel.org,
-	cel@kernel.org
-Cc: linux-nfs@vger.kernel.org,
-	Evan Champion <evan.champion31@gmail.com>
-Subject: [PATCH 12/12] server41tests: port the missing SECINFO tests from the 4.0 suite
-Date: Mon, 14 Dec 2026 06:07:37 +0800
-Message-ID: <20261213220737.5175-13-evan.champion31@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261213220737.5175-1-evan.champion31@gmail.com>
-References: <20261213220737.5175-1-evan.champion31@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 15E621F00936;
+	Mon, 14 Dec 2026 00:51:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797209503;
+	bh=uQdQ0llTaAMzaSYm5M9W7Poei8w4iqlYiZQhFfYHVro=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XULDUomoO+36YrLcOoH/lBkhuAsy2VQyiHu+B+DqBscUHa+tGX0vwaCiVqNaISjTm
+	 fUYRCpigWKxjVAe/CP/fgMZSAe8Yy6KBNcgSGahXS6BoD/5iuYF3WFzRCrFhIvUhpU
+	 /Bg3Jq7UUE+f3NkJ3cXRGKraEqIb4Hm+cI+1gtbjG2YvOqWS8wf4w+/8IA8H+qWeDy
+	 g6n4zr8XijyHyUMh/SALpwKx0edyw2KxlksiyOe93BUA8ovdgGmkOzLJKryv3Jyqbq
+	 T8NHOMnSdzeMDGFBRnJ3EhZRMIJYaTcKSIFBWQfsIzTC4z+VXgP/MYawIDJJe0q3kk
+	 prw/hCcV1Ie+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 89B435364B;
+	Mon, 14 Dec 2026 00:51:42 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sun, 13 Dec 2026 18:51:43 -0600
+Subject: [PATCH] NFS: Bound the hostname copy in legacy binary mount data
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,162 +82,76 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-kbug-l2572-v1-1-d87fe8af78ab@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAJ49H2sC/yXMQQ5AMBBA0avIrDXRESquIhZag0GQVkUi7q5Yv
+ sX/FziyTA7K6AJLBztelwAZR2CGZulJcBsMmGAuUaZi0r4XM2YKhaIWpdEFqURDCDZLHZ/frKp
+ /O69HMvt7gPt+AJvhvvhuAAAA
+X-Change-ID: 20261213-kbug-l2572-7ed21cb8e70b
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
+ Chuck Lever <cel@kernel.org>, Tom Talpey <tom@talpey.com>, 
+ linux-nfs@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797209502; l=1686;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=z6z8ECwDUx8EU4+CAq30hMxC/062pZ9GqsQs8ODwHLg=;
+ b=GJerJRJVIMgaU/AT1YDhPx5nxGNvUGes9ZD6eXO3qx3vfMeZGzpN2+di1DjfbDGIZ7ItuPsX2
+ ZO2oOnFtM4cC5I68aZMLHegvfKQMM4Dx/SMvefV2FtT2BSgieuHePO7
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Signed-off-by: Evan Champion <evan.champion31@gmail.com>
+From: Weidong Wang <weidongw@illinois.edu>
+
+nfs23_parse_monolithic() calls kstrdup() on the fixed-size hostname
+field of the binary mount data supplied by user space. The field is
+not guaranteed to be NUL-terminated, so strlen() can run past the end
+of the 4 KiB mount data copy and read adjacent slab memory. Use
+kstrndup() bounded by the field size.
+
+Found by a static analysis tool.
+
+Fixes: 2283f8d6ed21 ("NFS: use in-kernel mount argument structure for nfsv[23] mounts")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- nfs4.1/server41tests/st_secinfo.py | 134 +++++++++++++++++++++++++++++
- 1 file changed, 134 insertions(+)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/nfs4.1/server41tests/st_secinfo.py b/nfs4.1/server41tests/st_secinfo.py
-index fbe6656..93221ab 100644
---- a/nfs4.1/server41tests/st_secinfo.py
-+++ b/nfs4.1/server41tests/st_secinfo.py
-@@ -1,6 +1,8 @@
- from .st_create_session import create_session
- from xdrdef.nfs4_const import *
- from .environment import check, fail, use_obj, bad_sessionid, create_file
-+from .environment import get_invalid_utf8strings
-+from .compat40 import ported40
- from xdrdef.nfs4_type import channel_attrs4
- import nfs_ops
- op = nfs_ops.NFS4ops()
-@@ -66,3 +68,135 @@ def testSupported2(t, env):
-     # Cleanup
-     res = sess.compound([op.putfh(fh), op.close(0, stateid)])
-     check(res)
-+
-+# Tests ported from nfs4.0/servertests/st_secinfo.py.  The tests keep their
-+# 4.0 codes, carry the ported40 flag, and run over NFSv4.1 sessions
-+# through compat40.
-+
-+@ported40
-+def testValid(t, env):
-+    """SECINFO on existing file
-+
-+    FLAGS: secinfo all ported40
-+    XDEPEND:
-+    CODE: SEC1-40
-+    """
-+    c = env.c1
-+    dir = env.opts.usefile[:-1]
-+    filename = env.opts.usefile[-1]
-+    ops = c.use_obj(dir)
-+    ops += [op.secinfo(filename)]
-+    res = c.compound(ops)
-+    check(res)
-+    # Make sure at least one security mechanisms is returned.
-+    # RFC 8881 section 18.29.3 does not say the list cannot be empty.
-+    # pynfs takes the strictest reading.
-+    if len(res.resarray[-1].switch.switch) == 0:
-+        t.fail("SECINFO returned empty mechanism list")
-+
-+@ported40
-+def testNotDir(t, env):
-+    """SECINFO with cfh not a directory should return NFS4ERR_NOTDIR
-+
-+    FLAGS: secinfo all ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC2-40
-+    """
-+    c = env.c1
-+    ops = c.use_obj(env.opts.usefile)
-+    ops += [op.secinfo(b'foo')]
-+    res = c.compound(ops)
-+    check(res, NFS4ERR_NOTDIR, "SECINFO with cfh a file")
-+
-+@ported40
-+def testVaporFile(t, env):
-+    """SECINFO on non-existing object should return NFS4ERR_NOENT
-+
-+    FLAGS: secinfo all ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC3
-+    """
-+    c = env.c1
-+    newdir = c.homedir + [t.word()]
-+    res = c.create_obj(newdir)
-+    check(res)
-+    ops = c.use_obj(newdir)
-+    ops += [op.secinfo(b'vapor')]
-+    res = c.compound(ops)
-+    check(res, NFS4ERR_NOENT, "SECINFO on nonexistant file %s/vapor" % t.word())
-+
-+@ported40
-+def testNoFh(t, env):
-+    """SECINFO should fail with NFS4ERR_NOFILEHANDLE if no cfh
-+
-+    FLAGS: secinfo all ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC4
-+    """
-+    c = env.c1
-+    ops = [op.secinfo(b'vapor')]
-+    res = c.compound(ops)
-+    check(res, NFS4ERR_NOFILEHANDLE, "SECINFO with no <cfh>")
-+
-+@ported40
-+def testZeroLenName(t, env):
-+    """SECINFO with zero length name should return NFS4ERR_INVAL
-+
-+    FLAGS: secinfo all ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC5
-+    """
-+    c = env.c1
-+    newdir = c.homedir + [t.word()]
-+    res = c.create_obj(newdir)
-+    check(res)
-+    ops = c.use_obj(newdir)
-+    ops += [op.secinfo(b'')]
-+    res = c.compound(ops)
-+    check(res, NFS4ERR_INVAL, "SECINFO with zero-length name")
-+
-+@ported40
-+def testInvalidUtf8(t, env):
-+    """SECINFO with bad UTF-8 name strings should return NFS4ERR_INVAL
-+
-+    FLAGS: secinfo utf8 ganesha ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC6
-+    """
-+    c = env.c1
-+    newdir = c.homedir + [t.word()]
-+    res = c.create_obj(newdir)
-+    check(res)
-+    baseops = c.use_obj(newdir)
-+    for name in get_invalid_utf8strings():
-+        res = c.compound(baseops + [op.secinfo(name)])
-+        check(res, NFS4ERR_INVAL, "SECINFO of non-existant file with invalid "
-+                                  "utf8 name %s" % repr(name))
-+
-+@ported40
-+def testRPCSEC_GSS(t, env):
-+    """SECINFO must return at least RPCSEC_GSS
-+
-+    per section 2.2.1.1 of RFC 8881
-+
-+    FLAGS: secinfo gss ported40
-+    XDEPEND: SEC1-40
-+    CODE: SEC7
-+    """
-+    c = env.c1
-+    dir = env.opts.usefile[:-1]
-+    filename = env.opts.usefile[-1]
-+    ops = c.use_obj(dir)
-+    ops += [op.secinfo(filename)]
-+    res = c.compound(ops)
-+    check(res)
-+    # Make sure at least one security mechanisms is RPCSEC_GSS.
-+    # RFC 8881 section 2.2.1.1 says a server MUST implement RPCSEC_GSS,
-+    # but does not say SECINFO must list it.  pynfs takes the strictest
-+    # reading.
-+    # XXX Check contents of triples more carefully
-+    mech_list = res.resarray[-1].switch.switch
-+    for triple in mech_list:
-+        if triple.flavor == 6: # RPCSEC_GSS
-+            return
-+    t.fail("SECINFO returned mechanism list without RPCSEC_GSS")
--- 
-2.54.0 (Apple Git-157)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/nfs/fs_context.o; no
+  new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/nfs/fs_context.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/fs/nfs/fs_context.c b/fs/nfs/fs_context.c
+index 0f65cd4aa591..04dbe877eb2d 100644
+--- a/fs/nfs/fs_context.c
++++ b/fs/nfs/fs_context.c
+@@ -1239,7 +1239,9 @@ static int nfs23_parse_monolithic(struct fs_context *fc,
+ 		if (!(data->flags & NFS_MOUNT_TCP))
+ 			ctx->nfs_server.protocol = XPRT_TRANSPORT_UDP;
+ 		/* N.B. caller will free nfs_server.hostname in all cases */
+-		ctx->nfs_server.hostname = kstrdup(data->hostname, GFP_KERNEL);
++		ctx->nfs_server.hostname = kstrndup(data->hostname,
++						    sizeof(data->hostname) - 1,
++						    GFP_KERNEL);
+ 		if (!ctx->nfs_server.hostname)
+ 			goto out_nomem;
+ 
+
+---
+base-commit: ba92c8e1771d5abde20da68570e7a5b1a2c63f1f
+change-id: 20261213-kbug-l2572-7ed21cb8e70b
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
