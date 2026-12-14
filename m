@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289002;
-	b=n3Reqe/IaUXzeuTA+vp867PvXdhNmliQ7BMb+YPGzyXn0OGfrJMmJ2BqX1DmdWu41hjb
-	 P39Khnksy4VZMxHadXOJ//yRGuJ81u6GSU5+TlKF+3OiHWLisPs6I0rwHChV/nYXUgqlY
-	 RMfsAiluWDOYEN+ztTuW5qkTIRIjplTWt0D0eInhluU8p49bZIIKaDJX1QKrp+PE21Cz8
-	 LcooGQoyfTM280maUaVb8s399vC3jiKpxoGN8sfu6x/yO21F2wJOTsYUhhKweak7XlrzE
-	 B+M9j98g7fK/nghjHRoHtPoVIJldAe6GstGrcG3NM8Ti8Sn8nAp88oCd2VXPdkQMIKQ==
+	t=1797289008;
+	b=b+7SR68ScvCodfIr8SeArrXu07AszfX++ZxkGCJ7b3LuaXDgo85/nn+X/b0ODCr3c+TB
+	 5cEIJ2sqes6WitnyMG9BnL2sc0QaJt7IopL6XpGv0wheIDIGJWhnaXrclkPjlCZ+7WEpr
+	 /OiuwNhcfE5AxXiLHkRr1Z2poU1QgJ1O8+GNslfEuTmakU4eAwrl0cAax8cYa4i+/4xsv
+	 3BMOD9BW6lhaCLVUilLrLdPiSsISny2luh1rJNatq2fNBrRZUOa5i1yHobnJj42mZWXmy
+	 B6KinZ9Ow4staIW2eZ9LlK+cbvJqoYInEkF/bRUUbkxJallQSyvwrmr9p4rOqzS9+Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289008;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UUb1B4dkwn7O+wtn0rIGsaTEVal6m7vAkH+x8dxTw7Q=;
-	b=lPwNozvg1ik1UWjlns1NN9/CAuRAj1+D8BL6A892m8VaVWTh8nFhh19QXf18WuG2wMi0
-	 xd9ACmwAfsZdHejWaFzadn4Sq/3UuqyrSgCVpQl/NgudOmMIi3Khiu2khC11hQ9aPRBzB
-	 JpFDLe2vc9CCPO0u94EZ0rTDXKOYkLw3Wk28cCVKuF4SxRMdnej1VV0nYLEzy7Q+IDLPg
-	 DwgwQoexV04oGQUjSvyrBopLojxpNhH8dO81gsyFCa9IP2Ur25i0MKFHnzs9NmL5xnix1
-	 MibT7SqLvZf2YsLzZ80f/sPvH5KNUi4PmuXcP9SYDaNplNnWga21wdVtrvgNC5kUrtQ==
+	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
+	b=gv41GCq/Om2jSLu/bnGsVTyztHyknh6o882nn+m58azuUZRIXBAomup33NHMv9qULalD
+	 950eEEF6SOrkQYZbk6H8lEWY3YBFwOZe7uODez0p+0+HHFGfefoCQ2lP1pUp5099xVGpS
+	 IKPluqfEEOs7ufVEvKYwZu6WB2kZaXa7CiIa2YssJI6DBWHtrBsW/ibJqlytoSNLowtSy
+	 gFxhRfx7UpJqKacbBo6+o9IqDzB/Oqotb2Nd9WSFxhzwmy3/mPLdscPCUL03OUTkHIqPz
+	 Cad36HqFf+Uh42VVaMuF5EsZqyEVXSHKPhD5BwUHnyqw+lI+iMNMHuaA5pHqWsrMDXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXKSvGGD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AAB606A331;
-	Mon, 14 Dec 2026 22:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF542606A31F;
+	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXKSvGGD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419E31F01567;
-	Mon, 14 Dec 2026 22:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4101F00936;
+	Mon, 14 Dec 2026 22:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289002;
-	bh=UUb1B4dkwn7O+wtn0rIGsaTEVal6m7vAkH+x8dxTw7Q=;
+	s=k20260515; t=1797289008;
+	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=HXKSvGGDRjXAMP2/nN6YdwdNMzK9AvzffuWvNjIH+12d3MJDlJ7gWSyn3sJm5iu4y
-	 OjAl4nYrS5vGCfXxoLcMwtBxhYhxouyNV/XgxXjTB4Qm1ruGM1slge4Szk8PvURy+f
-	 7AimAeEiB0oq4mY57AWMGkRnVjP43xmLKgWR7wxAI0BUEo/wiiEld9CDxcyqVG8+Ee
-	 w85BMuLqGD1liUzI7ivWExNKEz2P1dB8U4sBj6dcmF72+q5I9FRjLLAJkpCuLH17vw
-	 J+9MLKRjNWYUBI74rGmhjbA/ZGuGif3MYqkhKkGE9Thv0suuxsDSnj2wAhgD1wFEyE
-	 woX7UJNy57V5w==
+	b=oS1dcvmx4WaAIff1cIY2Ixd5GRpyPhFMdRbMV1vm8S7FDKYogUOPTNfVwpK3BFdqd
+	 qjjwGGS+GJLSOCahfIvjlsMuqmKdE041xW/iMhQXxLPCxaRPQ2z5EqPqqzAfiWwj2O
+	 yLucAOLNJfRnbfNpdSgUTz6IztoDVq50yzkDJ+fyZzKOPgK9prmsYc+gkohAsDguSy
+	 n0bIe5x8+y/IB9Ja+fSxZBLktnyqAxHqMZV1QFzG465vSXg60Z+IJjagep24xiOVai
+	 3NW6D/IEXfXkw+b7cbfvRUiNrIABXxr5g9iNt4usjOTM3l0UQmgzfTtYqP5ykAfhW2
+	 XonwOGZWmKRXg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:07 +0100
-Subject: [PATCH 3/6] fs: free up FMODE_EXEC
+Date: Mon, 14 Dec 2026 23:56:09 +0100
+Subject: [PATCH 5/6] docs/vfs: document where flags of an open file go
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-3-5ca8e0129dc6@kernel.org>
+Message-Id: <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,154 +66,97 @@ Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>,
  Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5663; i=brauner@kernel.org;
- h=from:subject:message-id; bh=wqlCmbsd5Yc5E61DcpkgFOcpeW/UJqkF0lsKHm0Y4K4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQVfn+HCSB8JTeAIZCfYtrNbdLhm8Bp3GBQx
- jtwL/1N8RmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0FQAKCRCOsFbVPuyx
- LXOpD/4tm4KDgVZDaevCnO61ENUPUoq4kd4kJ3BIz5sFvLdKPJKJMiOjyouWo5tNGrSK5vKeBIB
- vXg/vpuRCj1mfH/uCAWzcp4jGB2GEFxgBiaRZXJqQZAzwvtLebjVkNfQ7ZnGNk0xfWhK+ziY/0x
- M5YUdyv6lYiAmyTtltqNJZWFb/ewQyakm/eEXlQtoFSIW8DGzCQTZk7EP4Du3VAYwkEo5ysJIUl
- f+BNbhwSmpxejLAi9OZEh4QLuc0GNErCr7sUYlv9PSR3418cwfZgM66T+Auhm1vuabgf6ZuLrdd
- bUQpciHwphO/iwBysB1j8A5pfBg5KmNqkIvYyxCYvVAMZYowLd/jPFmDCCjHS/uKsYxpZG/1udL
- vdEBLtoju7bzD/X1anyUcMlQATSGpll6lD1JNKg5G4OcICr+AjKBNYOeg8VdTEfmixFCV7SJ6hH
- 9g8/beosY/lnTX9mHrlyBJ0TLdAYJWM+Zw7z8qSj/1cwVHvHNtPJ6snmJdqGmEecX4jcPoVr2xz
- Ep7hVpbRA0t7tosT2W/BH0XuQW7wDJzwk8vmzk/LmKob8oejwwDO1eBhodvbRu6g+LimPyYYHqp
- B6w44DY8dnKAcDF8S4Rvr+59kzbgOOR9kXDRINTovg2RnAYfapGfH+SoXqMmCh3knbvtdD5gWio
- zhtDxZd5lr/A2Tg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3472; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=pa97FoaoM2MHMT5rtvs4ZPtflYOi4eNJBRTEIYT3ZUM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQYencQIZWGIAWAeqWs5BOIvpsJ0SdjPCZtR
+ EOZQ5l9Y52JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GAAKCRCOsFbVPuyx
+ LUshEADHdHVPEVwUuygU6uosd/O+ZlOv/p6L/64b/iupUUAgvhcY+WACjZ5TehCU3EtaMtii8ps
+ +HE2N2aZ4winCh3dny5wQnowKLyLDf0GCjW4kGasBCgZk6ixGXXRMBgheHNwMXgY3OtBt1B2y8Q
+ +oWUCstYkWUAaL1bukmjerob5OKY83xg65nJsLDLKB3eFMtywJB/hsQhcGGzhn+YAxE6fyNiFk5
+ whhdqM8d+VSseO/1pLgvmJmm0dVEQ1UE2hYeA8kyjmdZTLnJ1+OaaqCYeU6aSybSAdpkzzxAEzY
+ riHtI9LNL0oogQjreu3D6v3zLTpQbJPDldFzkThf6kOYtvmj4uSyASnmwxorSy4SfVbg6oLzEcj
+ sM3mPCeo5Xwe+R0hkwORnwP1Eul8qYxRvV657pamXqwzVeJHTUR1d1u3ELrYpME4ijq7qzNGsez
+ huNE1zUxNDQPDU1tSKJu+gmP3wy3jgR2gWoxDWIsM4PWTjSVGogRyzTkpP+qRCQOmh45D2o7K9C
+ 19yfiMUXQSCHgfGWjxxEb+C4cbxOO1QQe/7H1QKx5Dh80zqAKSEzdHdqOMCRuoXCiYYYJRNk2IL
+ A8gqrOnYeO2Vbvcgl+OQGlFu79Ef9/yQib8chUinohiLZ2h0MJtnWarm9t74LGcSzFAUcAe0+/h
+ 8FR67IiPhucUjDA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-FMODE_EXEC is never set in file->f_mode. OPEN_FMODE() only keeps the
-access mode of the open flags so the bit never makes it from the open
-flags into f_mode. execve() passes it as __FMODE_EXEC in the open flags
-and that's where the LSMs, fsnotify and NFS test for it, in
-file->f_flags.
+We keep getting requests for new FMODE_* bits for flags that have a
+better home. Let's document where a new flag for an open file should go
+so that FOP_* flags, internal open flags, inode and mapping flags and
+private_data are considered first.
 
-Now that NFS doesn't use FMODE_EXEC anymore define __FMODE_EXEC as a
-kernel internal open flag next to __O_REGULAR and free up FMODE_* bit 5.
-__FMODE_EXEC keeps its value so nothing changes for the open flags and
-fcntl_init() still makes sure that it doesn't alias an open flag.
-
-No functional changes.
+The examples are the requests we got this year: keeping the mappings
+of a file out of the reverse mapping, telling ->atomic_open() about the
+intent of an open, marking files that support dma-buf I/O, and the
+directory EOF handling that ended up as FOP_DIR_EOF.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/notify/fanotify/fanotify_user.c |  2 +-
- include/linux/fcntl.h              | 11 +++++++++++
- include/linux/fs.h                 |  7 +++----
- include/uapi/asm-generic/fcntl.h   |  4 ++--
- security/apparmor/lsm.c            |  2 +-
- security/tomoyo/tomoyo.c           |  2 +-
- 6 files changed, 19 insertions(+), 9 deletions(-)
+ Documentation/filesystems/vfs.rst | 48 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
-index 63c9759fc3b0..29be75b8660b 100644
---- a/fs/notify/fanotify/fanotify_user.c
-+++ b/fs/notify/fanotify/fanotify_user.c
-@@ -200,7 +200,7 @@ static void fanotify_perm_watchdog_group_add(struct fsnotify_group *group)
-  *
-  * Internal and external open flags are stored together in field f_flags of
-  * struct file. Only external open flags shall be allowed in event_f_flags.
-- * Internal flags like FMODE_EXEC shall be excluded.
-+ * Internal flags like __FMODE_EXEC shall be excluded.
-  */
- #define	FANOTIFY_INIT_ALL_EVENT_F_BITS				( \
- 		O_ACCMODE	| O_APPEND	| O_NONBLOCK	| \
-diff --git a/include/linux/fcntl.h b/include/linux/fcntl.h
-index 204e16bbe263..ff0c3e04e1b3 100644
---- a/include/linux/fcntl.h
-+++ b/include/linux/fcntl.h
-@@ -16,6 +16,17 @@
- /* List of all valid flags for openat2(2)'s how->flags argument. */
- #define VALID_OPENAT2_FLAGS	(VALID_OPEN_FLAGS | OPENAT2_REGULAR)
+diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
+index 9ab182dbbd73..5c5df3e74cd6 100644
+--- a/Documentation/filesystems/vfs.rst
++++ b/Documentation/filesystems/vfs.rst
+@@ -1201,6 +1201,54 @@ in the filesystem eventually ends up calling the device driver open()
+ method.
  
-+/*
-+ * Kernel-internal open flag for files opened for execution by execve() and
-+ * execveat(), including interpreters and AT_EXECVE_CHECK. It propagates
-+ * through op->open_flag into f->f_flags where LSMs and fsnotify test it. It
-+ * is never set in f->f_mode.
-+ *
-+ * Bit 5 is not claimed by any O_* flag on any architecture. fcntl_init()
-+ * enforces that it never aliases an open-flag bit.
-+ */
-+#define __FMODE_EXEC		(1 << 5)
+ 
++Flags of an open file
++---------------------
 +
- /*
-  * Kernel-internal carrier for OPENAT2_REGULAR. The UAPI bit lives in the
-  * upper 32 bits of open_how::flags so open()/openat() cannot encode it.
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 352fb2c31471..687c609b0086 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -115,8 +115,9 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
- #define FMODE_PREAD		((__force fmode_t)(1 << 3))
- /* file can be accessed using pwrite */
- #define FMODE_PWRITE		((__force fmode_t)(1 << 4))
--/* File is opened for execution with sys_execve / sys_uselib */
--#define FMODE_EXEC		((__force fmode_t)(1 << 5))
++There are several places to keep a flag for an open file and they serve
++different purposes.  ``f_mode`` is a single 32 bit field that the VFS
++tests in hot paths and we're short of FMODE_* bits.  So before adding a
++new one go through these questions in order:
 +
-+/* FMODE_* bit 5 */
++1. Is the flag the same for every file that uses a given struct
++   file_operations?  Then it belongs in ``fop_flags`` as a FOP_* flag.
++   For example, FOP_DIR_EOF tells the VFS that a directory can be
++   parked at a fixed position once it was read to its end.  Whether a
++   file supports a feature at all can also be expressed by the
++   presence of a method, the way ``->init_dma_buf_io_ctx()`` does for
++   dma-buf I/O.  Anything that can change after the file was opened
++   (O_DIRECT, the layout of the file, ...) has to be checked for each
++   I/O anyway.
 +
- /* File writes are restricted (block device specific) */
- #define FMODE_WRITE_RESTRICTED	((__force fmode_t)(1 << 6))
- /* File supports atomic writes */
-@@ -3689,8 +3690,6 @@ ssize_t simple_attr_write_signed(struct file *file, const char __user *buf,
++2. Is the flag only needed while the file is opened, e.g., to tell
++   ``->atomic_open()`` about the intent of the open?  Then pass it down
++   with the open as a kernel internal open flag like __O_REGULAR and
++   don't keep it around for the lifetime of the file.  The internal
++   open flags share their bits with the O_* flags of all architectures
++   so we're short of them as well.
++
++3. Is the flag a property of the inode or of the mapping rather than of
++   the open file?  Then it belongs in the inode flags or in the flags
++   of the address_space.  For example, keeping the mappings of a file
++   out of the reverse mapping is a property of the mapping no matter
++   which file it was opened through.
++
++4. Is the flag private to the code that provides the file operations?
++   Then keep it in ``private_data``.
++
++5. Is the flag per open file and set or tested by the VFS?  Only then
++   does it belong in ``f_mode``.
++
++That leaves flags that are per open file and passed between other
++subsystems without the VFS ever looking at them, e.g., set by a
++filesystem and tested by io_uring.  None of the above fits those.
++Bring them up on linux-fsdevel before taking an FMODE_* bit for them.
++
++Flags that aren't open flags never go into ``f_flags``.  fcntl(F_GETFL)
++returns ``f_flags`` to userspace, the values of the O_* flags are uapi
++and differ between architectures, and fcntl(F_SETFL) changes some of
++the bits.
++
++
+ Directory Entry Cache (dcache)
+ ==============================
  
- int __init list_bdev_fs_names(char *buf, size_t size);
- 
--#define __FMODE_EXEC		((__force int) FMODE_EXEC)
--
- #define ACC_MODE(x) ("\004\002\006\006"[(x)&O_ACCMODE])
- #define OPEN_FMODE(flag) ((__force fmode_t)((flag + 1) & O_ACCMODE))
- 
-diff --git a/include/uapi/asm-generic/fcntl.h b/include/uapi/asm-generic/fcntl.h
-index 883cfd7de2ef..b716764b2914 100644
---- a/include/uapi/asm-generic/fcntl.h
-+++ b/include/uapi/asm-generic/fcntl.h
-@@ -5,7 +5,7 @@
- #include <linux/types.h>
- 
- /*
-- * FMODE_EXEC is 0x20
-+ * __FMODE_EXEC is 0x20
-  * These cannot be used by userspace O_* until internal and external open
-  * flags are split.
-  * -Eric Paris
-@@ -22,7 +22,7 @@
- /* (1 << 2) must not be used -- it collides with flags on alpha, sparc */
- /* (1 << 3) must not be used -- it collides with flags on alpha, mips, parisc, sparc */
- /* (1 << 4) must not be used -- it collides with flags on mips */
--/* (1 << 5) is free */
-+/* (1 << 5) must not be used -- it is the kernel-internal __FMODE_EXEC */
- #ifndef O_CREAT
- #define O_CREAT		(1 << 6)	/* not fcntl */
- #endif
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index c5f4abc4eab8..b9c526dcd9af 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -477,7 +477,7 @@ static int apparmor_file_open(struct file *file)
- 	 * implicit read and executable mmap which are required to
- 	 * actually execute the image.
- 	 *
--	 * Illogically, FMODE_EXEC is in f_flags, not f_mode.
-+	 * Illogically, __FMODE_EXEC is in f_flags, not f_mode.
- 	 */
- 	if (file->f_flags & __FMODE_EXEC) {
- 		fctx->allow = MAY_EXEC | MAY_READ | AA_EXEC_MMAP;
-diff --git a/security/tomoyo/tomoyo.c b/security/tomoyo/tomoyo.c
-index c66e02ed8ee3..6453669bdd7e 100644
---- a/security/tomoyo/tomoyo.c
-+++ b/security/tomoyo/tomoyo.c
-@@ -328,7 +328,7 @@ static int tomoyo_file_fcntl(struct file *file, unsigned int cmd,
- static int tomoyo_file_open(struct file *f)
- {
- 	/* Don't check read permission here if called from execve(). */
--	/* Illogically, FMODE_EXEC is in f_flags, not f_mode. */
-+	/* Illogically, __FMODE_EXEC is in f_flags, not f_mode. */
- 	if (f->f_flags & __FMODE_EXEC)
- 		return 0;
- 	return tomoyo_check_open_permission(tomoyo_domain(), &f->f_path,
 
 -- 
 2.53.0
