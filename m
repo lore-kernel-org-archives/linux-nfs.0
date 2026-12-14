@@ -1,98 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244911;
-	b=y5wNCBMBwuQkP0TvkYcWCpyEfzFPadvfUyLrlLaL2/WwAyqG+Z36mj2RxJ3CO4S5ek6h
-	 7a7BcksfHo34ayO5BZN2joRvOc+MQZIx0Qi37cRI1blUmCy+QayfpZ77huepHWucc1jvG
-	 bVPmbBcF8Qy0WlJBUWAOdJVJ6tyvE00Y6jQdcggfnn+LTEeOjwwKBqDj7dUoxMhrxGHqF
-	 3y8H5QKf/rfFjYNAJpDKkpU6TXSndsa7Kpdo1TwdJWTGTvrV17/+Fy/Z1M8HWfHZTQlJ7
-	 VmZMolgLvcEZveE9jWj7E65XUVGdXyNpjHkH6LUDHZfVm7ndOCl+zgkce6zcq0nFo0w==
+	t=1797244959;
+	b=RXK9XJ+ivvEPEJFG4zGoaXYtJHAfkL2uI/q/D2JJ6DeG/eBVhUW5rYrjRw5RvdGOoig4
+	 I6Yx0hKiiqw7ae0YvEwYEtr83SRRB7eXKMb7tSpT+F5Kdgd1Cg63osWAazchC+M5Aj0CT
+	 GPPGewbfLyBOwWrFsi/Ua04f7596NSF8/W5a4nPmXTi6S+qanUJsaAjLisNjIXSubi0RG
+	 sZwZ45EHJJ3Wzby3Zy5NZrxgQRFEkL7iZpTp7gW5cV93j3yJdLJoihK8EGl2HRr+h3DPk
+	 XYn/J3mkT/kVj3ktxlhGoiUz3SjhAiMu+wc2XzWt+jPHQe5rUUTitUi6cw75JkpQthQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244959;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LJ7iztMqd1aGwxY3zgyKq5ofGNRuWcxUSid8ZLsER44=;
-	b=N4R4TA/bLOGzIRuyRuvdn5fzmLsxmRUuv/zAYbB1w/b3yh3IeN1x05GxMcz9baAjk2a3
-	 fzBArHXnOHs0nK4X/NMCVpOQWh83MIHTzIXh1xbeM/EaVXQtIQ2dfaOk83WY9b5WTNtPS
-	 BEITNokxT9RtA5PydHv6QgOf1RgBoA1X/s2gOkevkFgJ5jhO48ahAt54uheGkPxhnajMy
-	 LDZt3D43IM1jacBXF3//TWxV8gzzHY9DoBZbFW7gWHD2X/EHJuB017dfNG/ALYWehhcE0
-	 SgOdbZ8K/o9o+FJfBPTlh3igLeVDTIM1WN5rP4PzLJZlReqMppByo892GD5gzIrfWpw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IKolk7MsQGnN1VLpZ+WbQU2fvf1AFy8tP/nAQUZ4kNQ=;
+	b=b3gljgm8wXkQgyM6A+m3s/jFRtbpFJCGl3nFUjatiZOhSkFNEje9fByaIo1ueqdBaO3j
+	 6ptUVzFkCh2uuHPK91usS9bLonSOo/0erYVBJs6sXiaaYpDVxq5WgwwAxBrI27z9YeL78
+	 zNy1zcNK8iuSfeWpvxVP/qTh2Z3Qao5cDsTfchuXG09PmTZ4xPCltueb96FuduUQyPHGq
+	 pebAqvKg5cw4uMBW2cFndARCo3o6+sh9Umxs862DjWohh85lpuXRPE3knezZR7zrL/Fx4
+	 LNMzp2lv5G+HQ7a5nmlnNnYbXWLqxwbRgNGc/3pg7fX1iLYwsfXnV7oGR7xtxPAeXsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/eHiBFw";
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVUGHe7D;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984E5606A329
-	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 10:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 984E5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337CF606A327
+	for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 10:42:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337CF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/eHiBFw
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5235be7be9so426219366b.2
-        for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 02:41:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVUGHe7D
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so3915359a12.0
+        for <linux-nfs@vger.kernel.org>; Mon, 14 Dec 2026 02:42:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244909; x=1797849709; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LJ7iztMqd1aGwxY3zgyKq5ofGNRuWcxUSid8ZLsER44=;
-        b=e/eHiBFwyw7WzUl/+CGDi2ELEW5a57NQvxFzP1jQjk60r9cUqUY6OXC+iKdeXeaL7U
-         r8F9TU2BVI2GFBKfGfRF6a3TlvISYAnx1iQ2d78hcKxK35IbzFEf2tLQGIjF5rB0WWUY
-         1aNATFP2BY3PLF639qN5LULbx96MvhnVVXEdvUgpR4AxxJ0N3CIwHXtOaiORO2y4THFD
-         qiyHhhMpvXwC+sVTk39rNw4fA00ij38uzToQlgsbT8DV9QN70+UgzGaPeJKMUJcMLkLT
-         /goBSk1x+lP1zcxmmfIcLrOqFpw2ox5koE4KICHGYw0y1lxJr/ao6RRsfh84fLvIQJAs
-         F4Qg==
+        d=gmail.com; s=20260707; t=1797244958; x=1797849758; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IKolk7MsQGnN1VLpZ+WbQU2fvf1AFy8tP/nAQUZ4kNQ=;
+        b=WVUGHe7DYMs+DLpcNiX0btz0FqKN66nLSKZr1mZxSvrCWqVeSUoES+Rmb2dgKSkwtF
+         Ac2RrdsUv3iOfzkU5JhrXPYPEyzWqvN49u4DGtie+5sOYt4N5FecizBtC2JjI29sFmV+
+         RCgHXXO0pDTf+Vkaxlae0PYt4297D5mAMSCzog9aAtrauX0d2Ns9hJGjqhkymgKCjPoF
+         Qj8Vp31+n3//UoRzybrQb2NSiUa0Vttzd5jidTOuYzDDjO5o/sjQPiB4EEPUuYAJNA6A
+         g2c9lms6h60iK7+VJhgX8lp9qvQXZumjNaZOga+yiRPVUfHbWOXK1hO58PejLCm5iPX0
+         q8vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244909; x=1797849709;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LJ7iztMqd1aGwxY3zgyKq5ofGNRuWcxUSid8ZLsER44=;
-        b=sewMHWbjsp1k25ef5C9cW2+EpneyxsAMkxT1Skp+2xaAm7q81iJVLiZfnwHLx254vc
-         UiVNRDicJA/OxCtEHt11NyXawv0KplQZmbx06O8leMfD7biKpCPgGrk5DkBXAiOEJpzz
-         GeYHtqRhm+nT7I5Mw2y0EA57v48XgVCFFjrbK4CGjM6y2/uYD441Yqr1RXOlpJZDLHd+
-         rJuapleK+u1PgpndOjcWTSfp2u0onLmurBGovOtjUzYxCY4Y4KIw8vSlueAZMIV0joLS
-         M/W3glKex5/U5QAU0fK8nziDB3YFvkEo0GrQd3znvl5qD4pPJhiG2yEX51lTQPrYWrAv
-         FiVA==
-X-Forwarded-Encrypted: i=1; AL+hErEHFlJgWTV0uFrIfR02e+5rteIc3YpHxLKSyWx4pdyEFw/9n6ZTLx9suz+00Y7xJkjz8sPlp+C7k2U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYZYchv2Rq7aCcvD2eGupfUshXbRnrsl9WRTc06TT8Wn81pc56
-	dj6Py2XuOl3e+GtX9V4NEcCBXfyFZPvgrYFhhffjnO/HqYTXNhhy7oTO
-X-Gm-Gg: AZFdTZfUdzhA2CmZqehXbIWcjEATaKH7Y735k4Fm5NOCfpH0+o1QNuN/7al4RrgNy37
-	ZRsp38HTiJnNeEBfPs3LmWXzpIy8zGT+zOpEcLZ7NlV+vqghiTXTDMQmoWu6pdqXNzHJ4pniN2n
-	27O2SSZsosC/i1HBRHJ7IxvehnNwqy3Z+YlPy55WRR6qDQrOaF23ADs1TEYYZVuPjpnIUzuALs5
-	FzuUJAk+F0zXXVRnKtzxQGQ/CzfnCbliauf0vOoaaZiLSHHZIdIjC+fnK+Esnbv6UWKpt1boFBh
-	6ZKF2Bx6IOaWfaqNpzdXmyxK2RHOmKRZcEe3N5GsqHnu7xhU3auVgOU55tKZhoD9Hsx4Qu2Togi
-	UmXZuuo1ho3wfqrdb+9YBYkDVQLYll+sN5I8TZ3BZAHKtAN2RoC62WAUP7c12JWj2THdA/L3DvW
-	HYegl9BRDS89ESiqoRNu7CuUnqxJFyqISHnrjzTCjA9FavBG1nKEIqabt1dbcq9f0iOo5ii6hKu
-	9HBgbSFfUte9mXwn4Edk1/22Fo18m4MVOO3bzA99BW946WwAM3tQHCi0PcStkR7hoguneNGs9fU
-	X9kbnoPJQgBBccfIPdlfLxXkvo2D3EMNTlGZlhiTsM7J5PYHRivktpZJqEE7wBsnrS9jkGOZ
-X-Received: by 2002:a17:907:3d9f:b0:c55:c939:6ddf with SMTP id a640c23a62f3a-c55eddb443fmr369516466b.40.1797244908855;
-        Mon, 14 Dec 2026 02:41:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797244958; x=1797849758;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IKolk7MsQGnN1VLpZ+WbQU2fvf1AFy8tP/nAQUZ4kNQ=;
+        b=wpwULMpCHGTcCYWdm4TWIHpPM15qU5EN6lvrPK5oUglsDscac47QSDXCjFGNFLIYLv
+         anDNfbWAgeBzAbKEHIXpTzZg08yalTXoe3cYwztsHS6JKZydqRRKEIcqZomeIzmrzbsl
+         u1OgMEybZQQkBQsOHxLpOB/Xe0WSNmt/+CmHxyFML9naHxmAgdiGk8lseNdDwVG2yE5D
+         YezKnNSOmlpxysUj3MqRERnrKWQHGJ9TWYLexrk4t20eHa5/03hj3BtpIo5hqwycVCvE
+         yMi1tjwfQf4sAqGEHvm67qgJV1qj+z/k4PYtYd9sIpzgS2yRCkScXVRWcOAAH/NIQn41
+         6GPw==
+X-Gm-Message-State: AB4q+uH8b1W1dUOYm6sAk0QfHqh0oVCbK0H/+9qhUk5KMtzTjNis+V/8
+	Y6Vx4V6b7AD1g/jSpNny7swjZ4OTjiWhdiW/WmvxgdbBSb1/JjyUI0ON
+X-Gm-Gg: AZFdTZcCmR56m+yAkxNJpLrDP4prEhfFsV0v8ZvGZhmsdtUQs0+wcobCEW8vdmnLw2e
+	HYQIvEFMRdAakoAZgDfOTkDnBIrsuOTTBep7CZMNtmhin1hmNruc/lxQlYnoL20ddTGQRNT7fGN
+	u5+ICEcb3xeYqkz6Z1L8pmkJ+znVY9MOu7gnG+79ixIH7KW84YxsQAyG1VEsWJfEWa9QXUUQPhc
+	rR6/WUFxghxptz1DEPuzllfwNKYjLxW/kiTcd4UyOYnbgzdrcG/vZj9Zvq01R6i1XG8cC3vZ0s/
+	zNdVxjVnH/GwV3jAMa9sgVN1auDzaSMwrxsTJurxAJK31ohZL5V2DzgUgdu88gNSqpTFO8cnQfa
+	qabA4bXJlBUFSScbKK6oQg0f3Vnvptul8+/7ZCL3fzjYZtSKcLiUx/M0uvisPbyjftTHJBuEr0l
+	75atRAACLK26nFMLz/uH1xSQPnbDLlyOw40/D4eV8Mu8OK8JC5Zp0ddMx45PpoTonVUe7Gar9Bb
+	x9sThy9q9dbGBrqk6TNkWpS/yvuAmCjfbs1RrkPJa1cgodL1IJIoB8zt7G9c6mpMybYm7RrKsRs
+	T2OWyCAv18C2p7QIkI4pkk41F/VbDuD6NelE7wPaoTh8kgofgmNqRHMlxS2xmFTYqY8ChSybSdK
+	it2b18Iuvjb0Chr+JcA==
+X-Received: by 2002:a05:6402:ce49:20b0:6c1:e2d9:c7ab with SMTP id 4fb4d7f45d1cf-6c36ca4adaemr1779304a12.30.1797244957490;
+        Mon, 14 Dec 2026 02:42:37 -0800 (PST)
 Received: from localhost.localdomain (173.242.112.181.16clouds.com. [173.242.112.181])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788f61sm162985166b.18.2026.12.14.02.41.45
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0f6d5sm1825971a12.24.2026.12.14.02.42.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:41:48 -0800 (PST)
+        Mon, 14 Dec 2026 02:42:37 -0800 (PST)
 From: VeroFess <coderzeng@gmail.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Werner Kasselman <werner@verivus.com>,
-	linux-nfs@vger.kernel.org,
+Cc: linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] pnfs/blocklayout: Bound recursive volume expansion during deviceid parse
-Date: Mon, 14 Dec 2026 18:40:59 +0800
-Message-ID: <20261214104059.215469-4-coderzeng@gmail.com>
+Subject: [PATCH] NFSv4.1/filelayout: Validate stripe indices before truncation
+Date: Mon, 14 Dec 2026 18:42:29 +0800
+Message-ID: <20261214104229.215486-1-coderzeng@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214104059.215469-1-coderzeng@gmail.com>
-References: <20261214104059.215469-1-coderzeng@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -106,189 +98,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Haibo Zeng <coderzeng@gmail.com>
 
-Child-index ordering prevents cycles in bl_parse_deviceid(), but
-bl_parse_concat() and bl_parse_stripe() still allocate and parse a new
-pnfs_block_dev subtree for each child reference (while bl_parse_slice()
-reuses the current node). An acyclic DAG where each compound volume
-references the lower layer multiple times can still expand
-exponentially, and a long slice chain can recurse deeply on the kernel
-stack.
+nfs4_fl_alloc_deviceid_node() stores each 32-bit XDR stripe index from
+nfsv4_1_file_layout_ds_addr4 into u8 *indexp before updating u8
+max_stripe_index. A wire index >= 256 whose low 8 bits are less than
+the multipath list count num (such as 256 when num == 1) wraps modulo
+256 and passes the max_stripe_index >= num check from RFC 8881 Section
+13.3. Also, cnt == 0 is accepted when num >= 1 and inserts a deviceid
+node with stripe_count == 0 and a ZERO_SIZE_PTR stripe_indices array
+into the deviceid cache until a later layout check fails.
 
-Track recursion depth and a volume parse budget (ctx->nr_parsed, the
-number of bl_parse_deviceid() entries) in struct bl_parse_ctx, bounded
-by PNFS_BLOCK_MAX_DEPTH (8) and PNFS_BLOCK_MAX_VOLUMES (256).
+Widen max_stripe_index to u32 and update it from the decoded 32-bit
+index before narrowing into stripe_indices[], and reject cnt == 0.
 
-Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
+Found by static analysis (Invar Verifier).
+
+Fixes: 16b374ca439f ("NFSv4.1: pnfs: filelayout: add driver's LAYOUTGET and GETDEVICEINFO infrastructure")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
 ---
-Tested on 7.4.0-rc6 in QEMU (CONFIG_KASAN=y): a 6-volume shared-child
-DAG (vol[0] SCSI, vol[1..5] concat each referencing vol[k-1] 64 times)
-returns -EINVAL once ctx->nr_parsed reaches 256; the 65-volume 3-layer
-slice+stripe topology (65 parsed entries, depth 3) still succeeds.
+Verification summary:
+  Entry:    nfs4_fl_alloc_deviceid_node() (fs/nfs/filelayout/filelayoutdev.c:75)
+  Property: stripe_count > 0 (do_div at :220) and 32-bit wire stripe_idx < ds_num
+  Path:     u32 index >= 256 truncated to u8 *indexp (:115) -> max_stripe_index < num (:135)
 
- fs/nfs/blocklayout/blocklayout.h |  9 ++++++
- fs/nfs/blocklayout/dev.c         | 53 ++++++++++++++++++++------------
- 2 files changed, 42 insertions(+), 20 deletions(-)
+Tested on 7.4.0-rc6 in QEMU: (idx=256, ds_num=1), (idx=256, ds_num=256),
+(idx=UINT32_MAX, ds_num=256), and (cnt=0, ds_num=1) were accepted before
+and now return NULL. Valid boundary inputs (idx=255, ds_num=256) and
+(cnt=1023, ds_num=256) still succeed, and ds_num=0 continues to return
+NULL.
 
-diff --git a/fs/nfs/blocklayout/blocklayout.h b/fs/nfs/blocklayout/blocklayout.h
-index 8a0b4e0d7..108faea4d 100644
---- a/fs/nfs/blocklayout/blocklayout.h
-+++ b/fs/nfs/blocklayout/blocklayout.h
-@@ -49,6 +49,15 @@ struct pnfs_block_dev;
- #define PNFS_BLOCK_MAX_UUIDS	4
- #define PNFS_BLOCK_MAX_DEVICES	64
- 
-+/*
-+ * Upper caps for volume nesting depth and recursive volume parse budget
-+ * to bound kernel stack usage and prevent exponential expansion when
-+ * compound volumes share child references.
-+ * Not actually limited by the protocol.
-+ */
-+#define PNFS_BLOCK_MAX_DEPTH	8
-+#define PNFS_BLOCK_MAX_VOLUMES	256
-+
- /*
-  * Random upper cap for the uuid length to avoid unbounded allocation.
-  * Not actually limited by the protocol.
-diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
-index f5b257cb8..e48136e0e 100644
---- a/fs/nfs/blocklayout/dev.c
-+++ b/fs/nfs/blocklayout/dev.c
-@@ -299,9 +299,14 @@ static bool bl_map_stripe(struct pnfs_block_dev *dev, u64 offset,
- 	return true;
- }
- 
-+struct bl_parse_ctx {
-+	struct pnfs_block_volume	*volumes;
-+	u32				nr_parsed;
-+};
-+
- static int
- bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
--		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask);
-+		  struct bl_parse_ctx *ctx, u32 idx, u32 depth, gfp_t gfp_mask);
- 
- #ifdef CONFIG_PNFS_BLOCK_LAYOUT
- static int
-@@ -482,15 +487,16 @@ bl_parse_scsi(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
--	       struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
-+	       struct bl_parse_ctx *ctx, u32 idx, u32 depth, gfp_t gfp_mask)
- {
--	struct pnfs_block_volume *v = &volumes[idx];
-+	struct pnfs_block_volume *v = &ctx->volumes[idx];
- 	int ret;
- 
- 	if (v->slice.volume >= idx)
- 		return -EINVAL;
- 
--	ret = bl_parse_deviceid(server, d, volumes, v->slice.volume, gfp_mask);
-+	ret = bl_parse_deviceid(server, d, ctx, v->slice.volume, depth + 1,
-+				gfp_mask);
- 	if (ret)
- 		return ret;
- 
-@@ -501,9 +507,9 @@ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
-+		struct bl_parse_ctx *ctx, u32 idx, u32 depth, gfp_t gfp_mask)
- {
--	struct pnfs_block_volume *v = &volumes[idx];
-+	struct pnfs_block_volume *v = &ctx->volumes[idx];
- 	u64 len = 0;
- 	u32 i;
- 	int ret;
-@@ -521,8 +527,8 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
- 		return -ENOMEM;
- 
- 	for (i = 0; i < v->concat.volumes_count; i++) {
--		ret = bl_parse_deviceid(server, &d->children[i],
--					volumes, v->concat.volumes[i],
-+		ret = bl_parse_deviceid(server, &d->children[i], ctx,
-+					v->concat.volumes[i], depth + 1,
- 					gfp_mask);
- 		if (ret) {
- 			bl_free_device(&d->children[i]);
-@@ -542,9 +548,9 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
-+		struct bl_parse_ctx *ctx, u32 idx, u32 depth, gfp_t gfp_mask)
- {
--	struct pnfs_block_volume *v = &volumes[idx];
-+	struct pnfs_block_volume *v = &ctx->volumes[idx];
- 	u64 len = 0;
- 	u32 i;
- 	int ret;
-@@ -562,8 +568,8 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
- 		return -ENOMEM;
- 
- 	for (i = 0; i < v->stripe.volumes_count; i++) {
--		ret = bl_parse_deviceid(server, &d->children[i],
--					volumes, v->stripe.volumes[i],
-+		ret = bl_parse_deviceid(server, &d->children[i], ctx,
-+					v->stripe.volumes[i], depth + 1,
- 					gfp_mask);
- 		if (ret) {
- 			bl_free_device(&d->children[i]);
-@@ -586,21 +592,26 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
--		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
-+		  struct bl_parse_ctx *ctx, u32 idx, u32 depth, gfp_t gfp_mask)
- {
--	d->type = volumes[idx].type;
-+	if (depth >= PNFS_BLOCK_MAX_DEPTH ||
-+	    ctx->nr_parsed >= PNFS_BLOCK_MAX_VOLUMES)
-+		return -EINVAL;
-+	ctx->nr_parsed++;
-+
-+	d->type = ctx->volumes[idx].type;
- 
- 	switch (d->type) {
- 	case PNFS_BLOCK_VOLUME_SIMPLE:
--		return bl_parse_simple(server, d, volumes, idx, gfp_mask);
-+		return bl_parse_simple(server, d, ctx->volumes, idx, gfp_mask);
- 	case PNFS_BLOCK_VOLUME_SLICE:
--		return bl_parse_slice(server, d, volumes, idx, gfp_mask);
-+		return bl_parse_slice(server, d, ctx, idx, depth, gfp_mask);
- 	case PNFS_BLOCK_VOLUME_CONCAT:
--		return bl_parse_concat(server, d, volumes, idx, gfp_mask);
-+		return bl_parse_concat(server, d, ctx, idx, depth, gfp_mask);
- 	case PNFS_BLOCK_VOLUME_STRIPE:
--		return bl_parse_stripe(server, d, volumes, idx, gfp_mask);
-+		return bl_parse_stripe(server, d, ctx, idx, depth, gfp_mask);
- 	case PNFS_BLOCK_VOLUME_SCSI:
--		return bl_parse_scsi(server, d, volumes, idx, gfp_mask);
-+		return bl_parse_scsi(server, d, ctx->volumes, idx, gfp_mask);
- 	default:
- 		dprintk("unsupported volume type: %d\n", d->type);
- 		return -EIO;
-@@ -613,6 +624,7 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
- {
- 	struct nfs4_deviceid_node *node = NULL;
- 	struct pnfs_block_volume *volumes;
-+	struct bl_parse_ctx ctx = {};
- 	struct pnfs_block_dev *top;
- 	struct xdr_stream xdr;
+ fs/nfs/filelayout/filelayoutdev.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/fs/nfs/filelayout/filelayoutdev.c b/fs/nfs/filelayout/filelayoutdev.c
+index 5995f32f0..41540d317 100644
+--- a/fs/nfs/filelayout/filelayoutdev.c
++++ b/fs/nfs/filelayout/filelayoutdev.c
+@@ -69,7 +69,7 @@ nfs4_fl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
+ 	u8 *indexp;
+ 	__be32 *p;
+ 	u8 *stripe_indices;
+-	u8 max_stripe_index;
++	u32 max_stripe_index;
+ 	struct nfs4_file_layout_dsaddr *dsaddr = NULL;
+ 	struct xdr_stream stream;
  	struct xdr_buf buf;
-@@ -650,7 +662,8 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
- 	if (!top)
- 		goto out_free_volumes;
+@@ -93,6 +93,8 @@ nfs4_fl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
  
--	ret = bl_parse_deviceid(server, top, volumes, nr_volumes - 1, gfp_mask);
-+	ctx.volumes = volumes;
-+	ret = bl_parse_deviceid(server, top, &ctx, nr_volumes - 1, 0, gfp_mask);
+ 	cnt = be32_to_cpup(p);
+ 	dprintk("%s stripe count  %d\n", __func__, cnt);
++	if (cnt == 0)
++		goto out_err_free_scratch;
+ 	if (cnt > NFS4_PNFS_MAX_STRIPE_CNT) {
+ 		printk(KERN_WARNING "NFS: %s: stripe count %d greater than "
+ 		       "supported maximum %d\n", __func__,
+@@ -112,9 +114,10 @@ nfs4_fl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
+ 	indexp = &stripe_indices[0];
+ 	max_stripe_index = 0;
+ 	for (i = 0; i < cnt; i++) {
+-		*indexp = be32_to_cpup(p++);
+-		max_stripe_index = max(max_stripe_index, *indexp);
+-		indexp++;
++		u32 idx = be32_to_cpup(p++);
++
++		max_stripe_index = max(max_stripe_index, idx);
++		*indexp++ = idx;
+ 	}
  
- 	node = &top->node;
- 	nfs4_init_deviceid_node(node, server, &pdev->dev_id);
+ 	/* Check the multipath list count */
+
+base-commit: ba92c8e1771d5abde20da68570e7a5b1a2c63f1f
 -- 
 2.43.0
 
