@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379109;
-	b=rhTDY1PCvnoei0kTK78iESgTAjiTCIfbVqZBaQ6l/XuXUd2JpLW0z9LSq1MaF6oTMVPx
-	 UmrEJv9s+mBEhB4MSafak/Bbu4+s3rpfcjM+nh+F99I9I9D18Qhn36Bdp9O9IHm+lKZRp
-	 CkolpqPtsa2QyUJPDzhiA5kMj33thXNKkD1tbj5wJ14CJ2fDttUOF0bpjOnjisNV/KE1U
-	 T+igNNypBbrLo9j9NwPzLzTnJlj18UsnNBLfh/T/MLOUudS+AmvHKl7GSK3IGRgrw3qOF
-	 0HFnZ5ew8UgebzvTK3gyFctzmVndEyI255a5WnfisvRrTn7hivhKM38ebDOaraywsEQ==
+	t=1797379112;
+	b=iVpGaS+zuhlt34O3eU/KQnEdHa0YFEw1eshQWOP1MH/xdVhLCChc91ivIyHm76dbTI2P
+	 c4CPflvOCsNfMGCFhqUI+zlcKHOI8AmgAv+t8c/ITUOAqu9s88jl6+Olt2Zke2ER8ttag
+	 pZKlf3d+sgJxZx3RX4O7PRb2jsbjg4Yg+Z0V5T2IcroZyB39RTOMUtRQDl2hPWQgjqnMd
+	 1IS+8NtHDuSLOuMHf70nfBZhtqYB9z/N+iifhWFVXtI25ZJWuLXBghQncjZmq6e1mHtB8
+	 L9Pn6ac3NaPS6RqRRXBGxkZJUb26Vq8T4+W/O6yglfjKj6pWBNUx6eYW6qHIQ8uS6hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mIUL1H2RCtgxp61DSmS4TzdTg76B7JLTulOyP87T9xc=;
-	b=gyyJNvDwxn3bMTJTAcw0dWQJ46pJHUznMxBrnW82Nmsn268J9RtvQNQuwVdSJJgJ1NS0
-	 U8opJAwC9W3WN2nIIpy7+I+lPzVP294Z2+Y2wbbtOicF/gR/8DhhmH87M2fqsdYnG32MW
-	 Lip/cP0Ma5iTTfInMsUfb2ZAriPho7au+yqK/+/H3FoqCdsH0FzRaib8QUZ9tFem28a8Y
-	 HbVDl5Kgknf8FBNva8YQga1gIyklBOUbtcS+9fRk0J7uMJ23xgAGcAw2IKnP81WP/gy5q
-	 t6HJ7LWMP8ZBkkv3ttZZumrLZS+XgbldFTShQBBp5uI8vKUcK7Uv1ommxZOA/idB5Tw==
+	bh=/hLCcR+kBcs/fCsgtgkVmb/daSSNEk9P8ObVhu/w+0w=;
+	b=AhkW06km6cHtZFpSmW0s3XU8zkELMw3VsVTNrcFqAThwdyY9IsC9v5U0IB6Ro1r+7Tvq
+	 NfjfQEavCPjZN90KX+qsGv3+pXayqMZJ/7FVMHGgmEZ9JUY2Fpfuv1iF+duJWoohrMqJd
+	 UgDzSN6XYIL2m9gM6ifLE+5CL4xLKgpDv6u6tg3Ma0/qkFYDWqsyOy4mDPaQpM86Q79NW
+	 q16oQzyMFK0gXHzHXivCHI0iJ9n8o3NdmdpyEtjvRzcNG/7A3eX/jgbCqGomEulKIJXLu
+	 zC7KTQ5SEQZEmCYkU6UL2my867ZJxJJ3ZC2MGVgj5eBC2R5A8e3VgDncO8D9iNywXYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b="LbGV/vgi";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=N9LH5YWm;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5E7606A32E
-	for <linux-nfs@vger.kernel.org>; Tue, 15 Dec 2026 23:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5E7606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A744F606A321
+	for <linux-nfs@vger.kernel.org>; Tue, 15 Dec 2026 23:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A744F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=LbGV/vgi
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so2174902eec.1
-        for <linux-nfs@vger.kernel.org>; Tue, 15 Dec 2026 15:58:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=N9LH5YWm
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a2dca7d39so2194519eec.0
+        for <linux-nfs@vger.kernel.org>; Tue, 15 Dec 2026 15:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797379108; x=1797983908; darn=vger.kernel.org;
+        d=everpuredata.com; s=google; t=1797379111; x=1797983911; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mIUL1H2RCtgxp61DSmS4TzdTg76B7JLTulOyP87T9xc=;
-        b=LbGV/vgivtXLjqRd+FRVGmhgfrYkCsL+6CflLVHaAtZRyuDrZaSU6yszBNYVQuo1o5
-         W7gDVMveIYm8JQmkoDCtHQKZ9CCRvktsMNmgLIhvpb917BthADSijIshP7XGVu804f0m
-         R1pHbAdpVgL6dcVeCvzr81FyfEvGyVr/a/SeQTXPQHWOhrhHWmaFFmkqN3v0zUaRWpdZ
-         y7y/YWJM8prpVP9itXpa5SrnPbArsN3ggvdKl18cE1jHvakhnHp306MK0H9n2OLTHe4K
-         lpSVZYkrKF5W8cIMzGnQ5h2ledOyXsYcCAKHHvt28kt0UKE7wMyIM5Hv54xpk0LQ0mcO
-         wBYQ==
+        bh=/hLCcR+kBcs/fCsgtgkVmb/daSSNEk9P8ObVhu/w+0w=;
+        b=N9LH5YWm5ZL8S9705+I01CFklOZfEIf5/T0RKFyjW611LscBnC3DpaDW6WFD43cwR6
+         nOPRa6F0CyJ3mX0ASTKw1rscUbbPzg+fYEid28E7CFAYzvyIwUkk9TInUd30Kz32e/Ff
+         +S/xYd/ggd2sqAb81yWO2IBJjNqKOqbQlUrmohZ1L6SqixnJr9KpJ2Tg9y3jKokJs6kr
+         mRaDx1G0RDZU5tMg3/u4HHSP1r7ifNPwfEDDqzZkeM30YxsbG979eyMgnsoV8kC23aOR
+         mBKXiTzIDgcHqzdtx7c7DXoqY+1oc62Q0gxWS3SZWfuIrpEn+Sgufp8TCd8hsetZeuRh
+         9oYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379108; x=1797983908;
+        d=1e100.net; s=20260707; t=1797379111; x=1797983911;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mIUL1H2RCtgxp61DSmS4TzdTg76B7JLTulOyP87T9xc=;
-        b=KRQbtBalDv4ivOlrFK0Is0zry+P5vT/oP9n3u+gZLahpGqXWBOEzTnM7hR+UwNuzrB
-         MGVTeo/NbBKtswQe99bYi7vTNjfXCRPSGQpM0iW/KgA8YhTYuFfMfD/7DNpadYV9GkfG
-         QDVf7ObQMsJhJdPaAmHMMCA3nEA+LY8uhV9K1dnJ0aC+S6xYlIu429Oe5IOOVc2kDo6q
-         IT4tcav0P5H4E3SW02sayIeBZb1t65mNv4+O3qxPwz09m+oFlIbtpYljg6b7vyAscaRu
-         jeH0UzRVfDQTmyMxdP/poRrF7+85XKiSnm6sOVEmnFeU4IZ+A7n9yrayGGguL4z5pwzY
-         W1tA==
-X-Gm-Message-State: AB4q+uE/aEaaRzKcmIObOkbo1WbyGTJQS4Fax8f9tyq4yfvOgSzkX82R
-	6uaK+0nuHRQHcdMVMhHQowvbCTl2Uam/Bhscu5AYeFxgrft0529OMADIzBnvCJx2qOTUl6Usqmb
-	nWHGDh06ZfJyA1Tj6DwVFkVeaBDAH006TFy+HDKvLDJobnuLlqukXAYijgohuk3tpfCISiVT7+O
-	Yg+P1cbV/OiuOZYbWjadYQKojObKUKUbVxFGWI8gdJraqejVyanA==
-X-Gm-Gg: AZFdTZcZVMaoTaBior2FBWDJXyx/1hb1uRSva2h37q8c63UIFcUGSEw709QjBTobmpi
-	vXAzjaftVWmmW2d/+p4cadRTx0TY3idnegFh65+K2Ryu7p2f6fxwX4TV5so4gaATTiFbOmWVmcy
-	Gsa12FCVoCQsWO3E2Qxs3i9HLPO4IWw7aflSDed1f7Y/vFgZESW/1zsmxfTZvzz8zjjgPwifk6e
-	G9V1zFNWx3v4LSlgmPdAqeOke6RrsZXezFn6VwHfvpD5r9gUTr9jZAZjy1pbJ8iFA1USds3ukRi
-	bjWl7S4wbj/POxXX8DH3oYRItCdeBrQZp/k80qzpuaWea7exxJpm2sa7KEtExAxu1wOqjSGOJZn
-	aubMUfhDmSclJ+IyzKWx+Gq9HrGedAaYy6rySYStkiCSg89FCC16J6aQ7jPUq9vlPDczd1Tisrc
-	xUHuFEMaqLlI+62jFZfKCLcUZEZoyvTxqAYBAkGKXnBCeSE93pgIxjWot8h5s7jpbDkEQ+NWG8t
-	gt33lYh62CDfdxcxtYCNR11WnGy4oHQZuZmzdiPhmhQHcT8EEjAm5pkhw6CSP89/Su1JwfngCGS
-	iaEyzVacCAVGn2wY1GVFlombDMuoVPmCIvGbbvscyCj7u/3kXaCKZoq0hjr0bvRVQpwE1B6dnJm
-	oew==
-X-Received: by 2002:a05:7300:7496:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38a5439ab0bmr1368051eec.15.1797379107571;
-        Tue, 15 Dec 2026 15:58:27 -0800 (PST)
+        bh=/hLCcR+kBcs/fCsgtgkVmb/daSSNEk9P8ObVhu/w+0w=;
+        b=mxuq2wC0GEIhPykQgK7Kz+nEy0zl286xV8+4EWaxfgKpHHG4/QBWThx8H8Cl5HyFUC
+         XpoAsE1gmjT5e0GM2gv2KacVsOb9sTz6uNwcgQzWb0Qa7XzaYa0/+dQO5Nym2XGaMPHL
+         0pEsNQW6WRUnaOZA+rMYe5Fc9RmeCwcupE6uKCjvt+7VdpNUUMThZ78sRUKyBnbf5qXO
+         +JpT7WKlcqgz+p47gjWygGfYF770edXgjcJXt/vgJyyTJGY4F2u0gC7LLm1bt5mcNAEz
+         FT1kLxyH5ur0KtUupn09rPv4fJ1HNOuaxRP1QZ+Eu6OUIrWdrw2e05u+DseGHuccUlIF
+         EHXg==
+X-Gm-Message-State: AB4q+uEquGhij1BlvRKtRZoPLGcAcBnezT84RvVBEcivus0i6wY9w3YI
+	t4Bh/CiT0bb7OYCXogRvNy7JHG+avY0WLxRg9xnsfqUSruvd/tpVO+Yxisl9LOL1aYAtn2PIRDT
+	p7GxrwVECWH8u2i+HOMUVxWIFJjIMN2xXX7tDCcNfxN6fqwoYJ4HTw3MOhMDdqEDy118nHdgXN3
+	Tj/dTMCyR3R2veK6QCmwSvFrgXc4eI3pe1kjbu64gY9LIeRCge3Q==
+X-Gm-Gg: AZFdTZeIfoJWAuLFNLa+IPEO8Ne2z4QiU78KeRv6K9LAHN36VaArWGsEaSpSMEd5kOW
+	4DPPL80zC8nsp0t2fO7PcQKCaMhSs6CigABPrgksxwL/0Wub1lCWstoiqWFbEtWqVZtk/LtYXmz
+	7Sy7QtgQNOZrGhR1n6IiRlPzisPqSkcZnNvpEnYi1t9ZCOlK4emIVxXu2F9J4VIygLbuU03M7Ws
+	NViX0Mu5EtC3z4aBZa1/JyNXIR8F/njlFFyiMCE/oiwYqNwGDFl9cH7UgD5C0/kciv8twVzXyKV
+	8F0EU6Z2kqUrk4j7fepKgqFywvmq8vwEJcxiD6BZf/r4inf3CzAeGjK5qzGgb17XhdUVAZuZRuo
+	Vc/ZkQhTbyMRY1nwP/i0qXjw/kssC5JCNfDb6TPkyc/JG2UMx+s4/+oRZOfDsZv2JAmnnNuU9Mg
+	BWA3aLuAIslv1zx5xyNsAfEzfqnpbMSsyrJ5ymg4wOaU/mwY+v/05tAzjyfDEZkGsAWQSLN6WzK
+	0VfQYEQ8c/ePZSj3mj3Me13jHz/7tUpF6A0VoInANoCDidZA//4R5ikr+uZaGxT8aHPWxzBWLTl
+	+2oQc3h9NPUPSCd6sGB9svNvCkP1xInFcR7kl2626h1uBUm6bGkouRDwBLhWNsEakA6wslgplpI
+	7/Q==
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr278077eec.10.1797379110516;
+        Tue, 15 Dec 2026 15:58:30 -0800 (PST)
 Received: from irdv-lubao.dev.purestorage.com ([208.88.158.128])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm8262640eec.1.2026.12.15.15.58.26
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm8262640eec.1.2026.12.15.15.58.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:58:27 -0800 (PST)
+        Tue, 15 Dec 2026 15:58:30 -0800 (PST)
 From: Lucheng Bao <lubao@everpuredata.com>
 To: linux-nfs@vger.kernel.org,
 	Trond Myklebust <trondmy@kernel.org>,
@@ -89,9 +89,9 @@ Cc: linux-kernel@vger.kernel.org,
 	jcurley@everpuredata.com,
 	Lucheng Bao <lubao@everpuredata.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/3] NFSv4/pNFS: prevent i_size regression while layoutcommit is outstanding
-Date: Tue, 15 Dec 2026 23:58:15 +0000
-Message-Id: <20261215235817.1045228-2-lubao@everpuredata.com>
+Subject: [PATCH v2 2/3] NFSv4/pNFS: take the LAYOUTCOMMIT attribute barrier before cleanup
+Date: Tue, 15 Dec 2026 23:58:16 +0000
+Message-Id: <20261215235817.1045228-3-lubao@everpuredata.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215235817.1045228-1-lubao@everpuredata.com>
 References: <20261215235817.1045228-1-lubao@everpuredata.com>
@@ -106,83 +106,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For layouts that need LAYOUTCOMMIT, the MDS does not learn about data
-written to the data servers until it processes the LAYOUTCOMMIT. Until
-then, any size it returns may be smaller than the client's i_size.
+Since commit d8c951c313ed ("NFSv4.1: Don't trust attributes if a pNFS
+LAYOUTCOMMIT is outstanding"), nfs4_layoutcommit_release() calls
+pnfs_cleanup_layoutcommit() before it applies the reply's attributes.
+Cleanup clears NFS_INO_LAYOUTCOMMITTING, which lets the next
+LAYOUTCOMMIT start, but the reply's attribute barrier is only taken
+afterwards, in nfs_post_op_update_inode_force_wcc().
 
-The client already ignores a smaller size from the server while its
-writes are in progress (nfs_have_writebacks()). Once the data server
-writes complete, that check no longer applies, but the LAYOUTCOMMIT may
-still be pending or in flight.
+If the release is delayed after cleanup, the next LAYOUTCOMMIT can be
+sent and applied first. The older reply then takes its barrier last, so
+nfs_inode_attrs_cmp() treats it as the newest, and
+nfs_wcc_update_inode() rolls i_size and the change attribute back:
 
-Commit ac46bd374c9a ("pNFS: Ensure we layoutcommit before revalidating
-attributes") stopped ignoring attributes while a LAYOUTCOMMIT is
-outstanding, and instead sends the LAYOUTCOMMIT before the GETATTR in
-__nfs_revalidate_inode(). Replies to other operations, such as OPEN,
-CLOSE and LOOKUP, can still carry the old size. For example, with a
-single client appending to a file:
+  release of LAYOUTCOMMIT #1          next LAYOUTCOMMIT
+  ---------------------------------   ---------------------------------
+  cleanup, LAYOUTCOMMITTING cleared
+                                      #2 sent and applied: i_size = S2
+  barrier, newer than #2's
+  #1 applied: i_size = S1 < S2
 
-  1. An O_APPEND write reaches the data server and completes.
-  2. Before the MDS processes the LAYOUTCOMMIT, the file is opened
-     again and the OPEN reply carries the old size.
-  3. nfs_update_inode() writes the old size to i_size.
-  4. The next O_APPEND write starts at the old size and overwrites the
-     data from step 1.
+Take the barrier before pnfs_cleanup_layoutcommit() and apply the
+attributes afterwards with nfs_post_op_update_inode_force_wcc_locked(),
+as nfs_writeback_update_inode() does. Anything that starts after cleanup
+now ranks newer than this reply.
 
-Unlike nfs_inode_attrs_handle_layoutcommit(), which that commit
-removed, this does not drop the size, change attribute, mtime and ctime
-from replies while a LAYOUTCOMMIT is outstanding. It only ignores a
-size smaller than i_size, and still applies a larger one.
-nfs_writeback_check_extend() never passes on a size smaller than
-i_size, so its updates are not affected.
+nfs4proc.c is built into nfsv4.ko, so export nfs_fattr_set_barrier() and
+nfs_post_op_update_inode_force_wcc_locked() from nfs.ko.
 
-nfs_wcc_update_inode() has the same problem with the LAYOUTCOMMIT reply,
-which is applied with pre_size taken from the current i_size. If more
-data reached the data servers while the LAYOUTCOMMIT was in flight,
-i_size is already larger than the size in the reply, and the reply
-shrinks it.
-
-Fixes: ac46bd374c9a ("pNFS: Ensure we layoutcommit before revalidating attributes")
+Fixes: d8c951c313ed ("NFSv4.1: Don't trust attributes if a pNFS LAYOUTCOMMIT is outstanding")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lucheng Bao <lubao@everpuredata.com>
 ---
 
 Notes:
     v2:
-    - Moved the nfs4_layoutcommit_release() change to its own patch (2/3).
-    - Rewrote the changelog: the race involves a single client's own
-      replies, not a truncating OPEN. Explain the nfs_wcc_update_inode()
-      hunk.
+    - New, split out of v1 1/2.
+    - Move only the barrier before cleanup, not the whole attribute update.
 
- fs/nfs/inode.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/nfs/inode.c    |  2 ++
+ fs/nfs/nfs4proc.c | 12 ++++++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-index 5a682f74d7d1..8bcf17a809fe 100644
+index 8bcf17a809fe..9b65b98bc754 100644
 --- a/fs/nfs/inode.c
 +++ b/fs/nfs/inode.c
-@@ -1677,7 +1677,9 @@ static void nfs_wcc_update_inode(struct inode *inode, struct nfs_fattr *fattr)
- 	if ((fattr->valid & NFS_ATTR_FATTR_PRESIZE)
- 			&& (fattr->valid & NFS_ATTR_FATTR_SIZE)
- 			&& i_size_read(inode) == nfs_size_to_loff_t(fattr->pre_size)
--			&& !nfs_have_writebacks(inode)) {
-+			&& !nfs_have_writebacks(inode)
-+			&& !(pnfs_layoutcommit_outstanding(inode)
-+			     && nfs_size_to_loff_t(fattr->size) < i_size_read(inode))) {
- 		trace_nfs_size_wcc(inode, fattr->size);
- 		i_size_write(inode, nfs_size_to_loff_t(fattr->size));
- 	}
-@@ -2433,7 +2435,9 @@ static int nfs_update_inode(struct inode *inode, struct nfs_fattr *fattr)
- 		if (new_isize != cur_isize && !have_delegation) {
- 			/* Do we perhaps have any outstanding writes, or has
- 			 * the file grown beyond our last write? */
--			if (!nfs_have_writebacks(inode) || new_isize > cur_isize) {
-+			if ((!nfs_have_writebacks(inode) &&
-+			     !pnfs_layoutcommit_outstanding(inode)) ||
-+			    new_isize > cur_isize) {
- 				trace_nfs_size_update(inode, new_isize);
- 				i_size_write(inode, new_isize);
- 				if (!have_writers)
+@@ -1803,6 +1803,7 @@ void nfs_fattr_set_barrier(struct nfs_fattr *fattr)
+ {
+ 	fattr->gencount = nfs_inc_attr_generation_counter();
+ }
++EXPORT_SYMBOL_GPL(nfs_fattr_set_barrier);
+ 
+ struct nfs_fattr *nfs_alloc_fattr(void)
+ {
+@@ -2239,6 +2240,7 @@ int nfs_post_op_update_inode_force_wcc_locked(struct inode *inode, struct nfs_fa
+ 			| NFS_INO_INVALID_BLOCKS);
+ 	return status;
+ }
++EXPORT_SYMBOL_GPL(nfs_post_op_update_inode_force_wcc_locked);
+ 
+ /**
+  * nfs_post_op_update_inode_force_wcc - try to update the inode attribute cache
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9b4..bd2f43b6d772 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -10123,10 +10123,18 @@ nfs4_layoutcommit_done(struct rpc_task *task, void *calldata)
+ static void nfs4_layoutcommit_release(void *calldata)
+ {
+ 	struct nfs4_layoutcommit_data *data = calldata;
++	struct inode *inode = data->args.inode;
+ 
++	/*
++	 * Take the barrier before pnfs_cleanup_layoutcommit() lets another
++	 * LAYOUTCOMMIT or GETATTR start, so that their attributes rank
++	 * newer than this reply's.
++	 */
++	nfs_fattr_set_barrier(data->res.fattr);
+ 	pnfs_cleanup_layoutcommit(data);
+-	nfs_post_op_update_inode_force_wcc(data->args.inode,
+-					   data->res.fattr);
++	spin_lock(&inode->i_lock);
++	nfs_post_op_update_inode_force_wcc_locked(inode, data->res.fattr);
++	spin_unlock(&inode->i_lock);
+ 	put_cred(data->cred);
+ 	nfs_iput_and_deactive(data->inode);
+ 	kfree(data);
 -- 
 2.34.1
 
