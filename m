@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339755;
-	b=vcF6MtEyG6gMOKZlGHDRRYOXQQcjoM+ZvyKyijlTA3DaHWSShFVEz41XY2ncWI5vvyDe
-	 oDFSAyZ/4nnjszR5f7jjIxBepaJtdZvYAP6HiRR+C0pQuM5Lfz/HHuhxB0W7fWy7+/uC5
-	 1eunu5P1bV61nABNRFr8JZG2lqc9EohESDjHOKbw3gY4TSdTPfhoKB+vvzTV2ggAxOtsf
-	 HnK/xJJjWyLH1NdPcVxa0hT/rtT893irwzXY7jiEtjyagrIUofJgq7u5wJVzVUXhQsQs1
-	 XhMCtgfIiPmI0aXbEi2UjcZ0RNqP3v2g+37SmdXXRdmQ9nKywnzFcOUBdyUV74o3jzw==
+	t=1797340728;
+	b=DKmAcExVUCgoUrEB9Olu/prx3QvbZ5sZWZaF/TWRSjLsEkSIpOPv6tchjLMd0vm02gtw
+	 ZIUFLXl92cvICimMOTJuA+I1lPT1+ECx8ANCgHNSShBCodjiBy6r1We7LfgOnWnbHC2LU
+	 0nHnC0YbEiqNE8e6jV7kyyo+PMlK9aj4O1UY2ixQQELvAJc/yMfVwLe7oOVypALUVVS1O
+	 djQOB5XqRSCKUZfkMq9QJQVwsm9UQKUkM+tWagPjRPJ7C5Dxm6tap7A3Nt+hn+lYOuh8L
+	 gIwS67WZle7gjOMnYrD4tW82TNTGi3W1yQyR5OD2le9B/8LKW3rOUmTrdvc+AetpUnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340728;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
-	b=zgtNy3qOcu0I9wcBmRUNgm9BcuWplOmIactD0oO7z6Rtypb54RrhrlOUaQNxh6syTu8P
-	 flGtcWUbD43X3WfzFWRkiT+obkxXnNvq4G411WrELsTMbFj2b6yjAA3AldLsiNf/VZF8q
-	 4DB4U9gZF8AzynmerfJwNoymv98ZYujNM/LqQS7TN5txOGo80GW7Xr1eLC/lAKHUP3/AL
-	 pLRGp0x0fky6iVI+25m27zCEo3Tcy88E3bwbWwJTZwQ7H9dDDtUonuIlST8lY0JzPdOvl
-	 3RnAb9r3uN6yXofhuAalGk32BOmBsJwKaMTcbcSkHfIoP4nyV8y3SR3xMYcFaVy9i2g==
+	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
+	b=RrGGrzrJVRFnh+sNqJA0ushro5k8W0ZjGqeW73E07/P6/rY2wCvNsxg6etnjiUuGQr67
+	 zVGqY2T0PBMt+Z98tSPaszg8sEryBf173a4DoJ2KjxnJkZq0o0ZVs/uI5ukFbCK7m4yj8
+	 XSWnwsgU0voyFbvzL1x7yUXx5DOwulYZCwdru3gDIxnF+0RwaWJIIBxTv21zsgftEEqDw
+	 ft2TogfgNWthFL+WK21mXZGrXy1YZ3lzcZkuhK3bc8QGv4RPvn+GvWfIyVCnNhIzzF8oR
+	 sGocYnFOUroK4q6LPfuhJir1Zsg1LUpMKdww8qR7eTiY7TdJ7pOyEJ589+VCZqZ02iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159B6606A31D;
-	Tue, 15 Dec 2026 13:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B679B606A31D;
+	Tue, 15 Dec 2026 13:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBA11F00936;
-	Tue, 15 Dec 2026 13:02:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A6E1F00936;
+	Tue, 15 Dec 2026 13:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339754;
-	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	s=k20260515; t=1797340728;
+	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bp7jShYfhJWLJsjgREo390C3MRCQ4F/cUCi/U0FLzLGb5R26k6Q7cV2N7UN09tG9z
-	 G6qlOCS7K/NiSXJ8iTqtrOIhDNxIEEfOm9zXNZMu+DWiiAg7v6ItczXhiRjiA9vgAA
-	 N2mD7oTkVUnwFOO4fmPBR91yWQbAHkCwFdIj+2I2rJyk+KWGKFY866SnknBNbL94z1
-	 ch2cDL95Q/+4miMVFmpO/XRT2ow8vPFKyWiNkwTpoQcb0ccmJYG8AV2OiSnzoimRad
-	 7dXKJYQkrlaZU02CV8COJeUjcaRV1afImGUi/lELrXrVVD26jsSbr3Ey/IvetDNWTF
-	 mwDNjvAS+Fs+g==
-Message-ID: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+	b=PenE1VRQPz+jTysk1yWUdpVzBCqJ7+bGdoOTxiV6bkS7JtFi8azcl84ygZI1Hh8lK
+	 SboF2RiQDs/6huMskyDU860V4YV6w2iuBX1bw66Q7tQ9WRtIPb1YDAqtdnDyKc7AsX
+	 Cs4orKGSAA1fLl3yP3VPEU5cxiIj6Zyx+oxNTEuDz0r3oVf+qOmMQqhehxnwEXmVOn
+	 kRE+Xb0CumObTltRypGBUkhGBc0BoHbqV3/z5Wal2OTRNslrmrsJHriWkC5R4msJ9f
+	 yZACAmgn/ZrBVCvhV5gddcZUe+Uiyc8Svq3tlq0s6z+fqsKP2Chu6XFO3qm56dCMFT
+	 n0tfOBUn7tawQ==
+Message-ID: <912db19c4b70681a69428c34bb6f6675fc2f5bf1.camel@kernel.org>
 Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
  into file locking
 From: Jeff Layton <jlayton@kernel.org>
@@ -54,11 +54,12 @@ Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk,
  zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
  linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
  linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 08:02:30 -0500
-In-Reply-To: <179733587047.496706.13511428046225938253@tychen.cc>
+Date: Tue, 15 Dec 2026 08:18:40 -0500
+In-Reply-To: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
 References: <20261215081231.96219-1-dennylin0707@gmail.com>
-	    <20261215081231.96219-2-dennylin0707@gmail.com>
-	 <179733587047.496706.13511428046225938253@tychen.cc>
+		    <20261215081231.96219-2-dennylin0707@gmail.com>
+		 <179733587047.496706.13511428046225938253@tychen.cc>
+	 <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -146,40 +147,44 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
-> > +=09return jhash_3words(lower_32_bits(inode->i_ino),
-> > +=09=09=09    upper_32_bits(inode->i_ino),
-> > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
+On Tue, 2026-12-15 at 08:02 -0500, Jeff Layton wrote:
+> On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
+> > > +=09return jhash_3words(lower_32_bits(inode->i_ino),
+> > > +=09=09=09    upper_32_bits(inode->i_ino),
+> > > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
+> >=20
+> > I tried v5 on btrfs. Only the original got a recall, but the
+> > snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+> > on the copy and succeeded on a new file in the same snapshot.
+> >=20
+> > The original and its copy share s_dev, i_ino and i_generation.
+> > Their filehandles differ in root_objectid (256 vs 257 here).
+> >=20
+> > I wonder if we can keep that distinction here.
+> >=20
+> >=20
 >=20
-> I tried v5 on btrfs. Only the original got a recall, but the
-> snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
-> on the copy and succeeded on a new file in the same snapshot.
+> Right. I tried to articulate that when I responded to the earlier
+> version, but this is not unique enough.
 >=20
-> The original and its copy share s_dev, i_ino and i_generation.
-> Their filehandles differ in root_objectid (256 vs 257 here).
+> I think instead of doing this, you should generate a filehandle for
+> each entry and use that as the key. Some notes:
 >=20
-> I wonder if we can keep that distinction here.
+> 1. nfsd will need to be switched to use the exportfs-fid-based key
+> instead of a hash of the knfsd_fh.
 >=20
+> 2. When setting a delegation, you'll likely want to keep a copy of the
+> filehandle in the file_lease struct, since trying to do allocations at
+> lease break time is sketchy.
 >=20
+> I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
+> back to ino/gen on error" helper, called only from sleepable context,
+> with the result cached in nfs4_file and file_lease. That fixes btrfs
+> subvolumes (and anything else whose handle carries more than ino/gen)
+> without making encode_fh run under a spinlock.
 
-Right. I tried to articulate that when I responded to the earlier
-version, but this is not unique enough.
-
-I think instead of doing this, you should generate a filehandle for
-each entry and use that as the key. Some notes:
-
-1. nfsd will need to be switched to use the exportfs-fid-based key
-instead of a hash of the knfsd_fh.
-
-2. When setting a delegation, you'll likely want to keep a copy of the
-filehandle in the file_lease struct, since trying to do allocations at
-lease break time is sketchy.
-
-I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
-back to ino/gen on error" helper, called only from sleepable context,
-with the result cached in nfs4_file and file_lease. That fixes btrfs
-subvolumes (and anything else whose handle carries more than ino/gen)
-without making encode_fh run under a spinlock.
-
+In fact, you don't need to keep the whole filehandle. Compute the FH
+and then hash it and just keep the hash. That will grow file_lease by 4
+bytes, but that's no big deal.
 --=20
 Jeff Layton <jlayton@kernel.org>
