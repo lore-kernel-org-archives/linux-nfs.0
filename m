@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337406;
-	b=ZRuTlGhrv/l3SdonPsiuHc89pgjszgoPlXPoheLDscLg5bzbt/cCBUxIw+9yC1EQdXI+
-	 +dx83aDmKpjIu9Uq1ZwLKhTRiewxlFrbg9cSV7us3wWh0v+4haRa+Ld9rcWcG4tGX/WbW
-	 +1MbHDo4GXavY9jXq0ESpp/megtpJFWLW3932Q1Kb7beWXHg7B9u0YmVXHYKe3xqcgBVC
-	 k4ZYy+iVvGCrWiQNcfr5XUSMnO29s2Z6CFYFog2Q/cCnE7NBY8rZ2clwoxzZdj/woyGfV
-	 7YdIM7jLl4M8D2+tGZthtc5gDY3/tc/SxYuTGoi3665BmNmAWRvvzKyLfUBM0tglqtQ==
+	t=1797339755;
+	b=vcF6MtEyG6gMOKZlGHDRRYOXQQcjoM+ZvyKyijlTA3DaHWSShFVEz41XY2ncWI5vvyDe
+	 oDFSAyZ/4nnjszR5f7jjIxBepaJtdZvYAP6HiRR+C0pQuM5Lfz/HHuhxB0W7fWy7+/uC5
+	 1eunu5P1bV61nABNRFr8JZG2lqc9EohESDjHOKbw3gY4TSdTPfhoKB+vvzTV2ggAxOtsf
+	 HnK/xJJjWyLH1NdPcVxa0hT/rtT893irwzXY7jiEtjyagrIUofJgq7u5wJVzVUXhQsQs1
+	 XhMCtgfIiPmI0aXbEi2UjcZ0RNqP3v2g+37SmdXXRdmQ9nKywnzFcOUBdyUV74o3jzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339755;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=SjYjcxngYbxlFf6YWaJsnj1ur5QajnDtHwyjS45Ee3c=;
-	b=Lc7BPXRDraAsnqUGkFZE/Xw6eHENTIPVkQ5mZ45KSFwHsf1Gny82qs1wpWXYs/hN4KcE
-	 6ltED43/o4az12VaSRtsam2wJJzC0R2IVDES9xUQunwC6msN0XOlwrDZI3p2k0yetaCuv
-	 ZLpUdqPH2POUYtviX0GHcLEboVQu563h6Rq7QQctfQikZsFbfPlasThp3PDpVM6y54F5l
-	 kib1Ndi3mcO/9zfdQUHe67biRhrHNtE5z65nD/DyFZL+44g1aOuFTG+BBZe0G2dbgfwwk
-	 dBrGLMwVGEKdHdafDXwb+vNU03jliegtnW08KHYchEut6TTGoSaOSr0ZKmRWNf6wBDg==
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	b=zgtNy3qOcu0I9wcBmRUNgm9BcuWplOmIactD0oO7z6Rtypb54RrhrlOUaQNxh6syTu8P
+	 flGtcWUbD43X3WfzFWRkiT+obkxXnNvq4G411WrELsTMbFj2b6yjAA3AldLsiNf/VZF8q
+	 4DB4U9gZF8AzynmerfJwNoymv98ZYujNM/LqQS7TN5txOGo80GW7Xr1eLC/lAKHUP3/AL
+	 pLRGp0x0fky6iVI+25m27zCEo3Tcy88E3bwbWwJTZwQ7H9dDDtUonuIlST8lY0JzPdOvl
+	 3RnAb9r3uN6yXofhuAalGk32BOmBsJwKaMTcbcSkHfIoP4nyV8y3SR3xMYcFaVy9i2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="haZWb/ej";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EDC606A31D;
-	Tue, 15 Dec 2026 12:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159B6606A31D;
+	Tue, 15 Dec 2026 13:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haZWb/ej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ADCF1F00936;
-	Tue, 15 Dec 2026 12:23:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBA11F00936;
+	Tue, 15 Dec 2026 13:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797337406;
-	bh=SjYjcxngYbxlFf6YWaJsnj1ur5QajnDtHwyjS45Ee3c=;
+	s=k20260515; t=1797339754;
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=haZWb/ejGPM+S5wFxASlKIwd74IGsJfyygT/0xyV0NtPt+at/rLiBmXtGEsXyaeBB
-	 HfoZX9Ase4L5nRr7LGh8sykB6UZrMbIRl8GKlPbt5e0ZBeqo3/bq2wBMkEv61c+kYR
-	 nkSL5xDbwfCFFWC89RVwLxZWG5Xz2UaQTlc5rVBh7jfnjDwxnhEAowgkpg6jQpISBi
-	 tHQs0mlMJbAbuNCB9ErR8YzIzI5tOPctnfJHmp7lrcO8Xl5d96cVcnIpZolL+iYvd1
-	 m9ZtDnBTwXfqTNU8EpzI+sGr63cOaR/XGCLYpanK70UkhCD/DwuNGNval1db064nGb
-	 liIv+xX/4alCA==
-Message-ID: <04b6658687e9c9139d1b0840aec02d916073731b.camel@kernel.org>
-Subject: Re: [PATCH v2 07/23] NFS: throttle writeback in the writepages
- loop, for all sync modes
+	b=bp7jShYfhJWLJsjgREo390C3MRCQ4F/cUCi/U0FLzLGb5R26k6Q7cV2N7UN09tG9z
+	 G6qlOCS7K/NiSXJ8iTqtrOIhDNxIEEfOm9zXNZMu+DWiiAg7v6ItczXhiRjiA9vgAA
+	 N2mD7oTkVUnwFOO4fmPBR91yWQbAHkCwFdIj+2I2rJyk+KWGKFY866SnknBNbL94z1
+	 ch2cDL95Q/+4miMVFmpO/XRT2ow8vPFKyWiNkwTpoQcb0ccmJYG8AV2OiSnzoimRad
+	 7dXKJYQkrlaZU02CV8COJeUjcaRV1afImGUi/lELrXrVVD26jsSbr3Ey/IvetDNWTF
+	 mwDNjvAS+Fs+g==
+Message-ID: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
+ into file locking
 From: Jeff Layton <jlayton@kernel.org>
-To: Tim Menninger <tmenninger@everpuredata.com>
-Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Benjamin Coddington <bcodding@hammerspace.com>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
- <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, Sagi Grimberg
- <sagi@grimberg.me>, 	linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Tue, 15 Dec 2026 07:23:22 -0500
-In-Reply-To: <179728209130.3021263.18311408426546464086.b4-review@b4>
-References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
-	 <20261211-nfs-write-congestion-v2-7-decc926ca54e@kernel.org>
-	 <179728209130.3021263.18311408426546464086.b4-review@b4>
+To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
+Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
+ dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
+ zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 08:02:30 -0500
+In-Reply-To: <179733587047.496706.13511428046225938253@tychen.cc>
+References: <20261215081231.96219-1-dennylin0707@gmail.com>
+	    <20261215081231.96219-2-dennylin0707@gmail.com>
+	 <179733587047.496706.13511428046225938253@tychen.cc>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -142,107 +146,40 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, 2026-12-14 at 21:01 +0000, Tim Menninger wrote:
-> > @@ -754,20 +809,55 @@ int nfs_writepages(struct address_space *mapping,=
- struct writeback_control *wbc)
-> > =C2=A0=09=09nfs_pageio_init_write(&pgio, inode, priority, false,
-> > =C2=A0=09=09=09=09      &nfs_async_write_completion_ops);
-> > =C2=A0=09=09pgio.pg_io_completion =3D ioc;
-> > +=09=09pgio.pg_throttle =3D 1;
-> > =C2=A0=09=09while ((folio =3D writeback_iter(mapping, wbc, folio, &err)=
-)) {
-> > =C2=A0=09=09=09err =3D nfs_do_writepage(folio, wbc, &pgio);
-> > =C2=A0=09=09=09folio_unlock(folio);
-> > +=09=09=09if (!pgio.pg_congested_clp)
-> > +=09=09=09=09continue;
-> > +=09=09=09/*
-> > +=09=09=09 * Throttle before sending more. On a fatal signal,
-> > +=09=09=09 * stop waiting and let writeback_iter() see the
-> > +=09=09=09 * error so that it releases its folio batch.
-> > +=09=09=09 */
-> > +=09=09=09if (err || killed) {
+On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
+> > +=09return jhash_3words(lower_32_bits(inode->i_ino),
+> > +=09=09=09    upper_32_bits(inode->i_ino),
+> > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
 >=20
-> A tracepoint here and at the final send below, with the reason, would
-> make the cases where a congested client doesn't throttle the writer
-> visible: here, a fatal signal or a writeback error; at the final send,
-> integrity writeback (the eager-write gap below); and from 09/23, an
-> nfs_flush_nowait() context.
+> I tried v5 on btrfs. Only the original got a recall, but the
+> snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+> on the copy and succeeded on a new file in the same snapshot.
+>=20
+> The original and its copy share s_dev, i_ino and i_generation.
+> Their filehandles differ in root_objectid (256 vs 257 here).
+>=20
+> I wonder if we can keep that distinction here.
+>=20
 >=20
 
-I'll add that in v3.
+Right. I tried to articulate that when I responded to the earlier
+version, but this is not unique enough.
 
-> > +=09=09=09=09nfs_pageio_clear_congested(&pgio);
-> > +=09=09=09=09continue;
-> > +=09=09=09}
-> > +=09=09=09err =3D nfs_writepages_throttle(&pgio);
-> > +=09=09=09if (err =3D=3D -ERESTARTSYS)
-> > +=09=09=09=09killed =3D true;
-> > =C2=A0=09=09}
-> > =C2=A0=09=09pgio.pg_error =3D 0;
-> > =C2=A0=09=09nfs_pageio_complete(&pgio);
-> > +=09=09/*
-> > +=09=09 * The last WRITE may have gone to a congested client too. In
-> > +=09=09 * background writeback, wait for that here: otherwise a
-> > +=09=09 * flusher working through small files, each sent in a single
-> > +=09=09 * WRITE from here, would never wait. Integrity writeback goes
-> > +=09=09 * on to wait for its own WRITEs, so don't make it wait for
-> > +=09=09 * other files' as well. Nor wait if the final send failed,
-> > +=09=09 * just as nfs_writepages_throttle() doesn't.
-> > +=09=09 */
-> > +=09=09if (pgio.pg_congested_clp && wbc->sync_mode =3D=3D WB_SYNC_NONE =
-&&
-> > +=09=09    !killed && !pgio.pg_error &&
-> > +=09=09    nfs_pageio_wait_congested(&pgio))
-> > +=09=09=09killed =3D true;
-> > +=09=09nfs_pageio_clear_congested(&pgio);
->=20
-> I think write=3Deager gets past the new limit here. nfs_file_write()
-> calls filemap_fdatawrite_range() over just the bytes it wrote, which
-> is WB_SYNC_ALL. For a write() of up to wsize, the request is still in
-> the descriptor when writeback_iter() runs out, so it goes out from the
-> final nfs_pageio_complete(). pg_congested_clp then gets set, but this
-> check is WB_SYNC_NONE only, so the writer returns without waiting.
-> "Integrity writeback goes on to wait for its own WRITEs" holds for
-> fsync/close, but not here: the eager caller doesn't wait at all.
->=20
-> I applied the series to v7.4-rc6 (it applied cleanly) and ran buffered
-> writers with nconnect=3D16, write=3Deager and nfs_congestion_kb=3D262144:
->=20
-> =C2=A0=C2=A0- NFSv4.1 flexfiles, 16 threads x 4 GiB, 1 MiB seq: up to 49.=
-8 GB
-> =C2=A0=C2=A0=C2=A0=C2=A0under writeback, WRITE queue time 1.7 s per op, c=
-lose() p50 3.7 s
-> =C2=A0=C2=A0=C2=A0=C2=A0(3.5 s without the series). The DS accepted 1 MiB=
- WRITEs, so each
-> =C2=A0=C2=A0=C2=A0=C2=A0write() was a single RPC: 65,536 WRITEs for 64 Gi=
-B.
-> =C2=A0=C2=A0- NFSv4.1 flexfiles, 96 threads, 64 KiB random: ~1.8 GB in wr=
-iteback
-> =C2=A0=C2=A0=C2=A0=C2=A0throughout, about 7x nfs_congestion_kb.
-> =C2=A0=C2=A0- knfsd export rate-limited to ~470 MB/s (no pNFS), 16 thread=
-s x
-> =C2=A0=C2=A0=C2=A0=C2=A01 GiB, 1 MiB seq: writeback grew steadily to 15.9=
- GB, WRITE queue
-> =C2=A0=C2=A0=C2=A0=C2=A0time 5.0 s.
->=20
-> At scale, this shows up as close() waiting behind tens of GB of other
-> files' WRITEs, sometimes for over 120 s.
->=20
-> Two ways I can see to close it. One is to throttle in the eager path
-> of nfs_file_write() after filemap_fdatawrite_range(); nfs_end_io_write()
-> has already run there, so no inode locks are held. The other is to
-> mark eager flushes on the wbc and let them take this wait as well. A
-> local version of the first, on the old per-folio counter, kept close()
-> under ~1.5 s at ~470 MB/s and above, with goodput within ~1%. Against
-> a 12 MB/s server close() still took ~20 s, since 256 MB is about 20 s
-> of WRITEs there.
+I think instead of doing this, you should generate a filehandle for
+each entry and use that as the key. Some notes:
 
-You're completely correct here. I ended up taking the second option and
-let eager flushes take the final wait.
+1. nfsd will need to be switched to use the exportfs-fid-based key
+instead of a hash of the knfsd_fh.
 
-I'm doing some testing and revision locally now, but I'll send a v3
-soon.
+2. When setting a delegation, you'll likely want to keep a copy of the
+filehandle in the file_lease struct, since trying to do allocations at
+lease break time is sketchy.
 
-Thanks for all the review!
+I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
+back to ino/gen on error" helper, called only from sleepable context,
+with the result cached in nfs4_file and file_lease. That fixes btrfs
+subvolumes (and anything else whose handle carries more than ino/gen)
+without making encode_fh run under a spinlock.
+
 --=20
 Jeff Layton <jlayton@kernel.org>
