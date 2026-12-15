@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340728;
-	b=DKmAcExVUCgoUrEB9Olu/prx3QvbZ5sZWZaF/TWRSjLsEkSIpOPv6tchjLMd0vm02gtw
-	 ZIUFLXl92cvICimMOTJuA+I1lPT1+ECx8ANCgHNSShBCodjiBy6r1We7LfgOnWnbHC2LU
-	 0nHnC0YbEiqNE8e6jV7kyyo+PMlK9aj4O1UY2ixQQELvAJc/yMfVwLe7oOVypALUVVS1O
-	 djQOB5XqRSCKUZfkMq9QJQVwsm9UQKUkM+tWagPjRPJ7C5Dxm6tap7A3Nt+hn+lYOuh8L
-	 gIwS67WZle7gjOMnYrD4tW82TNTGi3W1yQyR5OD2le9B/8LKW3rOUmTrdvc+AetpUnA==
+	t=1797341420;
+	b=N3GwvyHqANfd2KzQuEIIM5BSe9Scd38tALUSpayM1tMUpMU8yCzBnisGHz9UzXNtgWiY
+	 4Sq90gGBgnJ8Gu6fhOCTQXnqUJM/NyvmnqwESrm59uujbT2oeWolJt4pjlNcccV+OjaxV
+	 buDgIwD74D+SMXNZoqHqyyCm9npGbMuWwyOziTH5lrvcR5Wh58HeQf9jXmb3leaqPce+j
+	 l66So2HzuUR2KwQOTHmR2NZvNJxFn7Z3JF1/d/J4hyXGPW9hHXUF5Tx0mUZv5sT8SHR7n
+	 63usU5C2NFvidw/xE6tAmmG5Y0xZ3QkkZks3f5krn0eNvvYO5Gr+F1IOv0QJcSolT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341420;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
-	b=RrGGrzrJVRFnh+sNqJA0ushro5k8W0ZjGqeW73E07/P6/rY2wCvNsxg6etnjiUuGQr67
-	 zVGqY2T0PBMt+Z98tSPaszg8sEryBf173a4DoJ2KjxnJkZq0o0ZVs/uI5ukFbCK7m4yj8
-	 XSWnwsgU0voyFbvzL1x7yUXx5DOwulYZCwdru3gDIxnF+0RwaWJIIBxTv21zsgftEEqDw
-	 ft2TogfgNWthFL+WK21mXZGrXy1YZ3lzcZkuhK3bc8QGv4RPvn+GvWfIyVCnNhIzzF8oR
-	 sGocYnFOUroK4q6LPfuhJir1Zsg1LUpMKdww8qR7eTiY7TdJ7pOyEJ589+VCZqZ02iw==
+	bh=CBmPRFmWH9VefFl30wa9HXC1l+gGv1MD48cNeRnb+hk=;
+	b=xvO7f1DIF9XYBjY/S3TDLEaB3t43N6JmPHT1qULQ9pY7U6S2/CarDtoR5D1rQ5Mln6q8
+	 0fAudd8Q6eDXEpeEGja7+ndxFsuG2JiYx5/ceFpfv6qWoo5lgeHRsU9dfZfPHCjlr/rR7
+	 7PNh/3W7BUH2NCqYciAlaVcJXs5Av7pdn/PTevh2YdMdebC4RUVEp/IBH+gxPayDxn2ai
+	 Bm0+ZS2WtYcsi5yFE0O1hhXZ6KOWwhw2YLHwh08aJRo7l8oMBNIo/TigrEQfU10+nSyta
+	 WMnIbbTsBl1YtWjIJFfsq0RsWSD9RWcXi5Plsinh95Ok+dmTXcHEktDUAFxIudQa69w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FngGr36F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B679B606A31D;
-	Tue, 15 Dec 2026 13:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33AA606A32C
+	for <linux-nfs@vger.kernel.org>; Tue, 15 Dec 2026 13:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A6E1F00936;
-	Tue, 15 Dec 2026 13:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FngGr36F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9BB1F01569;
+	Tue, 15 Dec 2026 13:30:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340728;
-	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
+	s=k20260515; t=1797341419;
+	bh=CBmPRFmWH9VefFl30wa9HXC1l+gGv1MD48cNeRnb+hk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PenE1VRQPz+jTysk1yWUdpVzBCqJ7+bGdoOTxiV6bkS7JtFi8azcl84ygZI1Hh8lK
-	 SboF2RiQDs/6huMskyDU860V4YV6w2iuBX1bw66Q7tQ9WRtIPb1YDAqtdnDyKc7AsX
-	 Cs4orKGSAA1fLl3yP3VPEU5cxiIj6Zyx+oxNTEuDz0r3oVf+qOmMQqhehxnwEXmVOn
-	 kRE+Xb0CumObTltRypGBUkhGBc0BoHbqV3/z5Wal2OTRNslrmrsJHriWkC5R4msJ9f
-	 yZACAmgn/ZrBVCvhV5gddcZUe+Uiyc8Svq3tlq0s6z+fqsKP2Chu6XFO3qm56dCMFT
-	 n0tfOBUn7tawQ==
-Message-ID: <912db19c4b70681a69428c34bb6f6675fc2f5bf1.camel@kernel.org>
-Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
- into file locking
+	b=FngGr36F1/+bY2XpEKS7DGgSfLKcGWlhf/ng2GhWDM0xXhEhkfTkCV15fAiohUHj+
+	 Ucv4UHsOfjW1/QVIlYxwAy9n8G+SGhwCB6UNKUfL3pFEqXxLvG4zT+Jl3LSNGamKN/
+	 aCy8aIDCvcmq2T+TX5i789t8jLhoORS1mNOpIlGLuTcq66/x+3gxfsHmEFLwjBMGDM
+	 DmtClPIUrP2yQcC+E0YBFiBSbj6EQAK+jtCOEYddhfyuilnvdJsDL2v/FOEJ3wDIg/
+	 xAWfqMYRqZlU2SM/3bjSu3GZHY7/Er2ES/IcCNfqcgKpFax2DDHwAiIWcHR/s6aZo4
+	 bYGJTJxb9D9HA==
+Message-ID: <3946c1a8ec913d979f69b8a6d4741c678e685c71.camel@kernel.org>
+Subject: Re: [PATCH 0/2] Speed up starting and stopping nfsd
 From: Jeff Layton <jlayton@kernel.org>
-To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
- dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
- mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
- zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
- linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 08:18:40 -0500
-In-Reply-To: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
-References: <20261215081231.96219-1-dennylin0707@gmail.com>
-		    <20261215081231.96219-2-dennylin0707@gmail.com>
-		 <179733587047.496706.13511428046225938253@tychen.cc>
-	 <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>, Chuck Lever <cel@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai
+ Ngo <Dai.Ngo@oracle.com>,  Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org
+Date: Tue, 15 Dec 2026 08:30:17 -0500
+In-Reply-To: <20261214-feat-nfsd-cld-poll-v1-0-47bb07a86638@linux.dev>
+References: <20261214-feat-nfsd-cld-poll-v1-0-47bb07a86638@linux.dev>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -147,44 +137,43 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-15 at 08:02 -0500, Jeff Layton wrote:
-> On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
-> > > +=09return jhash_3words(lower_32_bits(inode->i_ino),
-> > > +=09=09=09    upper_32_bits(inode->i_ino),
-> > > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
-> >=20
-> > I tried v5 on btrfs. Only the original got a recall, but the
-> > snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
-> > on the copy and succeeded on a new file in the same snapshot.
-> >=20
-> > The original and its copy share s_dev, i_ino and i_generation.
-> > Their filehandles differ in root_objectid (256 vs 257 here).
-> >=20
-> > I wonder if we can keep that distinction here.
-> >=20
-> >=20
+On Mon, 2026-12-14 at 21:20 -0500, Qiliang Yuan wrote:
+> Starting nfsd sleeps 100 ms while it waits for nfsdcld to open its pipe,
+> and stopping it waits for the RCU barriers of destroying the file cache
+> slab caches. Together they take more than half of a start and stop
+> cycle, which runs for every network namespace that serves NFS.
 >=20
-> Right. I tried to articulate that when I responded to the earlier
-> version, but this is not unique enough.
+> Patch 1 polls for nfsdcld every 10 ms instead of every 100 ms. Patch 2
+> keeps the file cache slab caches for the life of the module.
 >=20
-> I think instead of doing this, you should generate a filehandle for
-> each entry and use that as the key. Some notes:
+> Running rpc.nfsd 8 and then rpc.nfsd 0 with nfsdcld active on a 32 vCPU
+> VM, kernels without and with the series among three nfsd modules
+> rotating over 3 boots each, median of the per-boot medians of 15 runs,
+> range of the per-boot medians in parentheses:
 >=20
-> 1. nfsd will need to be switched to use the exportfs-fid-based key
-> instead of a hash of the knfsd_fh.
+>   operation      before (ms)             after (ms)         change
+>   start          126.6 (125.8-127.8)     42.7 (34.4-43.9)     -66%
+>   stop            77.7 (70.9-78.2)       49.6 (49.4-49.7)     -36%
+>   start + stop   202.6 (196.7-205.4)     91.8 (82.9-92.8)     -55%
 >=20
-> 2. When setting a delegation, you'll likely want to keep a copy of the
-> filehandle in the file_lease struct, since trying to do allocations at
-> lease break time is sketchy.
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+> Qiliang Yuan (2):
+>       NFSD: Poll for nfsdcld every 10 ms when starting client tracking
+>       NFSD: Keep the file cache slab caches for the module lifetime
 >=20
-> I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
-> back to ino/gen on error" helper, called only from sleepable context,
-> with the result cached in nfs4_file and file_lease. That fixes btrfs
-> subvolumes (and anything else whose handle carries more than ino/gen)
-> without making encode_fh run under a spinlock.
+>  fs/nfsd/filecache.c   | 54 +++++++++++++++++++++++++++++++--------------=
+------
+>  fs/nfsd/filecache.h   |  2 ++
+>  fs/nfsd/nfs4recover.c |  4 ++--
+>  fs/nfsd/nfsctl.c      |  6 ++++++
+>  4 files changed, 43 insertions(+), 23 deletions(-)
+> ---
+> base-commit: 6753463c9840447944b42fc0415c085e9093db3a
+> change-id: 20261214-feat-nfsd-cld-poll-d8cdc58c38fa
+>=20
+> Best regards,
 
-In fact, you don't need to keep the whole filehandle. Compute the FH
-and then hash it and just keep the hash. That will grow file_lease by 4
-bytes, but that's no big deal.
---=20
-Jeff Layton <jlayton@kernel.org>
+LGTM
+
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
