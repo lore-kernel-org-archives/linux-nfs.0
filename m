@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324985;
-	b=3kSVMiphZlq4652DNHpGzo3CYcWK7lIOI2PzDp6G6qnFQAnvigg9EUIHiKK1Pol4r7XE
-	 ukBFoSGC3Rvf8e3pMUwWMgipBbVK2dcv5HNwrIddDZ+d+a82H4dhhtE39a3Yw7cAbpe12
-	 kgULvxmZCvjoy8STaqoGyK5XKUfpYmbjSKWOlsCnHoxbVc8yL5qco3Ymo/nwJFS1nbS2o
-	 BhfQxKFW99QkijahGri6z6hdgc7jhlyoA/bTQ3cZqiCEsne/obtuv19WD5oKIX7IkZi9w
-	 TZSv0qtWikttjDBP8VGRVxWMY4Bs7hNdGpkmfpoeal/O0mtBAAjtTtK13yeuBhGLl5A==
+	t=1797325020;
+	b=Vqq23feissGvK35/dQ29yjGQdyeomYQQLayFsaVIq1Ge/lMOXEifBrKvm/ocYEGX6/Iz
+	 NlSzT1N+6Qs36WNJqF8bLiHrGK+/8f77UHBxl7ZWgrsL3CQrptsj9ASOMYHOCilqSJQY4
+	 UMEJQ3lV77hXCVKNXylmDgGsgt1Juehy4nCrguDOTbjI4nkEF1UVXpwrI+xjAYZU4LQe/
+	 KdiGOOI6Q1KIr8xC9NglC/nMLtarH1dqxu/twk8egEHDQ3+iJ6aamNzNCd6W7nTpdBDfR
+	 PWAWe53o44+rBsKDOz1MsHVZkIf29vfZEThFw1s6WP/smJjIykygPlVOmg/pR1XFO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325020;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4Tz/O7T+9v3/NH70nd7p5EpcdXx5U4zSXVdl2aisPQc=;
-	b=x080GSEbTKWMsO94OrAYAV8gz8ajRs+T8gJlsJy7T7jlbjzaHCd9bbkBKV8t9TtFn0Iy
-	 2ZtI2mLym62msJ0EHwrFkZc1ywPfCpNJ44YqfcTPwPnBUq4DospWWYnhDiHtbb4BA9LUt
-	 PUXajFmN1cb9hlV7Hro/kLU8/Yef6GsBlCS9YYnkS0PPE4U6xnAA5y1GExRSE9Uccb/9b
-	 LcF8OAeCm+ryFeFxlumEF6LhO9rGwIA5kP3xeCWKwz5QciHIZY4y2Lc7nZRgjr6Ry1/mN
-	 Hd3E32hf69GP9Ijzc3tok0T0lbkawP8anZjlQ2bHYe1zHFQgk2IHJixttAIKm0m+h9g==
+	bh=kgdKGAJFTKC5TwXdYORwhITR2zHQuxo/FdjON+6xYFI=;
+	b=0BTpRympdnTRnQW1n6uJy2DimhqxqECmCn9rNZrbKbvs3GoAg7UF0hw5oBE7EfVwPH2T
+	 QCpu36uW+wDAUHpPYxLlkBVekHhnDv7lzq5Hi/Gygyhk/G/bCG/Yif3xh1NSxFKQjs4yP
+	 xof7cXgOkxBmoByaZrFQphcw8FVFJqFtoKOt1i+8rpvUT79+wNvQ3X6EnappaTpP4891P
+	 +tAd/8Ihpv5M8kxlLdLYwWh/rbz1TGIPjq8zxjW9P/QHeSlJRFGvkYT1YHvPzwGcUe2WF
+	 Rc3Nl5/Q9+0BqTNYTwNNM+u/D1TTpu16nmlBrtL76aOV1Q0Ox960j/CgW7hZxwQt3Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm6I6bvY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZREFz0e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74601606A31D;
-	Tue, 15 Dec 2026 08:56:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24C4606A31D;
+	Tue, 15 Dec 2026 08:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm6I6bvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 823F01F01564;
-	Tue, 15 Dec 2026 08:56:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZREFz0e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF751F00936;
+	Tue, 15 Dec 2026 08:56:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324985;
-	bh=4Tz/O7T+9v3/NH70nd7p5EpcdXx5U4zSXVdl2aisPQc=;
+	s=k20260515; t=1797325020;
+	bh=kgdKGAJFTKC5TwXdYORwhITR2zHQuxo/FdjON+6xYFI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Hm6I6bvYkADLpMeLOjcO+yeRnEmyQB3ujYN3QT9Ot5/c6Otob3PWVWSI82xszAScX
-	 /w6JEXuKJbqgwlFboL/wZ+vHuzk2hhJrqrmGfSXHlxVZs+r+6cPXORHtcPofCZxsnx
-	 vFabn66x4seqAZ6J8yRKpc3Ey2iPIuE0+LrOVeLvxftMKTDP+QSVLG6Lw69SOduLfG
-	 WbmKB8YVe43cvVpxJm9wQFLwt2aNKV86svbHrHopCt7JlIF4QzOUJsxvsR8CoSwfdb
-	 cuh8jCIrlA4YA2KKL3W095tW4Y/+3UQh1gZhfqZeX578uXLgJq1ce+zPlIC6oAU7pM
-	 mutzwhJCl95jA==
-Date: Tue, 15 Dec 2026 09:56:19 +0100
+	b=EZREFz0e7yk8RmqHcwWG6vyflbhJzL+IfPN8xQwJfF97qXVe/WmSqwhiZ/WfOk10q
+	 z40k0+1oyahBdD3Tu4V8CACrlQceLe8J70/Hr+mE52vQlwwYGB25vVu4U9R8qSr+/i
+	 1dO5Vd1LCNiIvIZ5B5RRM8aWsosvZyZauJtoNqvVNIK9gnytrmORmpLJYlGI428yMc
+	 vJBNBpS7h1BczrWl28XsYLVtXbZGnqJkttQWLb75ihwPH9wANzGiLVvxhAvpZI1wg5
+	 nyCUriwEX3GidQLY/w8SX9NkVPQBkzf7asQdzIe5XxCF3kkm3872iRvp8qBpKBGKrQ
+	 5rHgevJuzS7Bw==
+Date: Tue, 15 Dec 2026 09:56:55 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: Christoph Hellwig <hch@lst.de>
 Cc: linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
@@ -47,11 +47,11 @@ Cc: linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>,
 	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
 	linux-block@vger.kernel.org, linux-mm@kvack.org, 
 	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
-Message-ID: <20261215-gebunden-exzentrik-obskur-496445775544@brauner>
+Subject: Re: [PATCH 1/6] fs: update outdated struct file comments
+Message-ID: <20261215-holzplatten-garage-aufruf-c3e3ada95bfc@brauner>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
- <20261215081102.GD27604@lst.de>
+ <20261214-work-fmode-cleanups-v1-1-5ca8e0129dc6@kernel.org>
+ <20261215080842.GB27604@lst.de>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -63,16 +63,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215081102.GD27604@lst.de>
+In-Reply-To: <20261215080842.GB27604@lst.de>
 
-On Tue, Dec 15, 2026 at 09:11:02AM +0100, Christoph Hellwig wrote:
-> On Mon, Dec 14, 2026 at 11:56:10PM +0100, Christian Brauner wrote:
-> > FMODE_RANDOM and FMODE_NOREUSE are raised by fadvise(), f2fs and ksmbd
-> > and only readahead, ceph and vma_has_recency() look at them.
+On Tue, Dec 15, 2026 at 09:08:42AM +0100, Christoph Hellwig wrote:
+> On Mon, Dec 14, 2026 at 11:56:05PM +0100, Christian Brauner wrote:
+> >  #ifdef CONFIG_SECURITY
+> >  	void				*f_security;
+> >  #endif
+> > -	/* --- cacheline 2 boundary (128 bytes) --- */
+> >  	errseq_t			f_wb_err;
+> >  	errseq_t			f_sb_err;
+> > +	/* --- cacheline 2 boundary (128 bytes) --- */
+> >  #ifdef CONFIG_EPOLL
+> >  	struct hlist_head		*f_ep;
+> >  #endif
+> > @@ -1296,7 +1298,7 @@ struct file {
+> >  		freeptr_t		f_freeptr;
+> >  	};
+> >  	file_ref_t			f_ref;
+> > -	/* --- cacheline 3 boundary (192 bytes) --- */
+> > +	/* --- 176 bytes, 16 bytes left before cacheline 3 (192 bytes) --- */
 > 
-> I can't follow the sentence structure here.  Is the above just supposed
-> to be a list with a few too many ands?  Or is there supposed to be some
-> sub-grouping?
+> I don't think these comments are useful at all.  The layout highly
+> depends on the kernel config.
 
-It's supposed to say that the two bits are only raised by fadvise() and
-then a list of consumers. I'll rephrase that.
+It is but it has served as a useful deterrent to willy-nilly shove
+things into struct file by making it obvious the layout is very very
+intentional.
