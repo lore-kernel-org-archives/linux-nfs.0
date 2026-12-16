@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429129;
-	b=AZ0P41CgxM1MWndO4s+OTdxzrBZE4i/TSNscQnfewssr0xGBubM3aN6H0bdkGZ2ouJ/l
-	 pP+JaZhj+K2ZEQKMUdAq3ki3ZMlSINGsCp8VXRtfMJU9UXUCOeTyWuru3pBbYN+mkzapl
-	 frGFbIrSdw4yHgPmSMwIS9Yf1bRTJpps3AaidlrpPxax9IbwmsEu7IO9K6olAi36y3U4V
-	 sBlUKDEZKMNLofJF/UYxKlp0NXDrC2AYKK1OKzYSNZGWLf/D+7YT6FA1MH2vpixqEBal0
-	 IXdO5/Tade3va8J8R8ahywZYee9SXVPke/cJ/vGdy87GEF5q1kPWvvD6qCjP7TrmwAQ==
+	t=1797429130;
+	b=oBSZ1qLuogdaw3GCXJDd5Piq1WuDXfhmg5zRg3/0KUqWLjerpobETPHtMmazc5Uv3yaZ
+	 MdQUnksN+mpOe0E2b4oxlvm1sNDlBphDiUPBRY/RrQ9NFXQWjmuRR4OGIpyM8UvxMD464
+	 c8bETuUdUhG97mizgNxgpoJy28BTqJk60Hyo3ypwuv4HoeELZQEUNhiGMdff0HcbyTYtS
+	 9i+fznX0NiubODr1IXAgJ0gpnnZBQ7TtliHsphzSz3hZRCjApYaAKLI6H9mKmL7r4hpWz
+	 wLmRuOdSCu2qXBuLh+xW5i52fNGfd3ycVyt0GEkRYznIoH/TL4WZYDhMhaMYC6OFq+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=QLDRLUYB6kqEiFcO3WV7gK5lPz8MgjLuXDgN6AZR770=;
-	b=gsQvc3ZpwCICtyzbr2Si7B8IR8WkU/hI3R131wjoCgs0JVC4IHcndUo2rewdlaTVOhII
-	 90OFJXIYGbfPsJex+9zbIs8QgGJ7V6LPANXiSWOWFWMwFxmOhrwk08zF6eb6Ra7mlQhiu
-	 oRykKTHngJfvp4WOGwqJXuUFZyaWKxL59NB1P6Ys68+pVByM4gKBxNrTDpwSV+Fnty6Rl
-	 SCE78t6bHo798+YD/2iUqRP73sNZHgluCRiKZAbP7mxSo0M0IUKxiEoW35dl7eBUEpdo0
-	 GRmr5PRSrzduus1iI/a2Qqk2DXBI7XP/DoJhh7sKePXI6JNL6zbKLOBu58lGo4tEXJw==
+	bh=TclSICKY1c3ujH5VaPvgGs9FJPkrO7g7AKQdvPj2/wo=;
+	b=obYw0DNkjyj81KZ7xn5KHGNf7Ew4+87IoOOYrSVXWhTAF5S9MOfumgidnWipE0HKzvIq
+	 pGymtC5BJh2cDWZFZocyB5mKkNno7wVldowzoH7kFidmRX88V7xItGGdLGMxWCmnTY2S/
+	 o7fY/eKMLjQZWzpMlIFsdPKYkMh1Jn7g70cmFwZXyZlW5uq60Elnsy/s1zxib6mwc+GOg
+	 Y4vTROvv5KSYeQZuYUgrd6cWFGeJiwWIOaVayw3Gzbrhs6w/ucqhdQH+wA1XqiGMdMrj4
+	 M/8gaFuM7s8SRYbQhxIdJTfv9AvB4imoR4mWdzH4HFTrG1iL6jeZTqzyuGwq0s7ardQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="n/U40VJ4";
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gusgeLI5;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6D2606A31D
-	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 13:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3526606A329
+	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 13:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3526606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n/U40VJ4
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso17341315e9.3
-        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 05:52:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gusgeLI5
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e8c2910d1cso1290105f8f.2
+        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 05:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797429127; x=1798033927; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797429128; x=1798033928; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QLDRLUYB6kqEiFcO3WV7gK5lPz8MgjLuXDgN6AZR770=;
-        b=n/U40VJ4xZFuxwxQeHX7uQuYM6FVyzkdolpD5WskumbqCTCxQjkcvdYQfNS4K7883s
-         oYGJkURPtJJSnmCwEAq27R5XIQJYLKoSq+RhM2MvCJUx7OpbjwcNWolUeS6J6ozk3P44
-         i6XyjYv8MPG3D4sU4nDOo2W01U0pVPQSEGjtQNVjyw9jYEVtiOIpTO2A9M6eW+/ajosV
-         w8HhaB+8HZqxFCtSgiOifCUMU9qvqIV1IpBMJ+2DKFrdtl1R2keH1qYoT68eOFyo2hoO
-         vdvc9uGN/sRBk/HyaVERxXtFcJxxCJyXf9K+e6sx0CKqSGyW3D4P5zt3OMYODConpuly
-         YpsA==
+        bh=TclSICKY1c3ujH5VaPvgGs9FJPkrO7g7AKQdvPj2/wo=;
+        b=gusgeLI5qqi58apQMMymQHDTwKOV36DZtqTAKAmrmP+u3/2t5uUzaYe2zlVWPOMlxe
+         AbxKfAGCAoq/LzXDyey03Utoqw5dyAAiT0t4ZWQUj3aswQPqxHgJZ89XGv88Cvp9RcVK
+         U3LGAmnRwyLthxmzDKRCfqqNCWsd8j15z+a/doWvNiGu9ws6hgF5tu7wY65ogFUeeZQ6
+         7W0rAZJEFmy+Q9V6HjVbTXJES1Ins/SfjVic3NOhx8ofIRY52Miwbcr9TVlm+dEqccZQ
+         s+CXRrXvo8CDqdjR+ODrMnTUfBN1kNhsIeWlRwi2Bp/eQ6EGmotK8IirLCsHNww9MqzQ
+         5vHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429127; x=1798033927;
+        d=1e100.net; s=20260707; t=1797429128; x=1798033928;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QLDRLUYB6kqEiFcO3WV7gK5lPz8MgjLuXDgN6AZR770=;
-        b=mCdY260ageFqGt6P49wplQII3AhHQQIlHzhHTRNlvv+ZQKV/91VWQvh1Qo5wBR7Z6/
-         rQ/EnsXhqUC4EJgOpzWOV6Oc6oLN3tE5JVfwlnCCDpYtWx93DBxUBoyK0e3qztvjr7cc
-         mQwX1s0ooBotp2lOJgS94qJygWztenfSivBAoSNcFNV+edwzU6bHNdnVX7cNYEd4nciu
-         adfKIzilN2ht/RuLqY/O/beG3z+3CR+v88DV6B2Z5xD2JiFiq2Ltntxr5BEAQJKik14C
-         I3lgDzdKOfz7jZVbh2QY1AdU8kf/KaQaVqBnOjRgX90fGc+TtjfpaFd2h7s5p1TK81J1
-         gBtw==
-X-Gm-Message-State: AB4q+uEy5z82HMSaWLiY3a9grddUTB7CmvXkKOiPpYb8Vad++7SGUfAy
-	F300KEdM1d55rcj1VHpnJf8NIucFA/ZVLaUxR9ZuB1CKjLKd0sKZ4sybIX5lUO4jH+J269A4qg=
+        bh=TclSICKY1c3ujH5VaPvgGs9FJPkrO7g7AKQdvPj2/wo=;
+        b=QOR9/ad+gCsPBBPNJhAPOHSXwpEBagh8ArekvVCCXyLTC4ng9FukMrFBqaNX62R/58
+         APXEO+sG1V02kRRh+62RwJEljz090UEZ65PKY3M81hxFM5vaSZK+qrXQiKj9uSoOyg6R
+         2hlhLYYvaPe47hoNtkD5VmUUNQrHI9XmQLeO5ZWw1xF86m1v9voMpJ33RtuAVno5DweC
+         pSkeiVguMIwoZEfUtSJVK9uSO6Fp+qWCXRw83PE0cyiN+MR4iJz4N3IQ9Q+EO/L5dtSx
+         32EsMIlfz797Sy+6jzfgqpQ5cxoue+H6Rw+0ia0nGIGioVHvlhccCDg7aARpPkAU3GFp
+         jkeA==
+X-Gm-Message-State: AB4q+uE50XfXPGcgiLiSZqv3cpLCAqDDh36SmfbdV9V9my1EnXNfaifv
+	RJO8FKzpyZQIb6J4FoYRsccBcEwQ9IpJIdmv8AHQ209w5jPVaSiNCtwi/aefXUhV/+DXtK071Q=
 	=
-X-Received: from wmsl24.prod.google.com ([2002:a05:600c:1d18:b0:4bc:1bca:b9c8])
- (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:6209:b0:4bd:98bf:d9b3
- with SMTP id 5b1f17b1804b1-4bd98bfdbc5mr5875795e9.26.1797429126547; Wed, 16
- Dec 2026 05:52:06 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:52:02 +0100
+X-Received: from wruq1.prod.google.com ([2002:a5d:6581:0:b0:49d:572:f312])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6000:428a:b0:4e5:3ff8:83fd
+ with SMTP id ffacd0b85a97d-4ea7f19e58cmr3948904f8f.28.1797429127866; Wed, 16
+ Dec 2026 05:52:07 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:52:03 +0100
 In-Reply-To: <20261216135204.22245-1-dmnk@google.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -79,90 +79,77 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216135204.22245-1-dmnk@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216135204.22245-2-dmnk@google.com>
-Subject: [PATCH v4 1/2] nfsd: return GDD4_UNAVAIL on permission denial in nfsd4_get_dir_delegation()
+Message-ID: <20261216135204.22245-3-dmnk@google.com>
+Subject: [PATCH v4 2/2] nfsd: require NFSD_MAY_EXEC when acquiring directory delegations
 From: Dominik Maier <dmnk@google.com>
 To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
 	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
 Cc: linux-nfs@vger.kernel.org, dmnk+artist@google.com
 Content-Type: text/plain; charset="UTF-8"
 
-Failing a directory delegation request with access denied aborts the
-entire NFSv4 COMPOUND and breaks client stat() on search-only (mode
-0711) directories or when an LSM or fanotify denies the open with
--EPERM.
+Clients can obtain a directory delegation without search permission and
+receive child filehandles in change notifications even when LOOKUP is
+denied.
 
-The Linux NFS client places GET_DIR_DELEGATION before GETATTR in one
-COMPOUND and does not expect NFS4ERR_ACCESS or NFS4ERR_PERM from the
-delegation step.
+Opening a directory for delegation currently checks only read access and
+applies the file-owner permission override to directories as well,
+allowing delegations on mode 0744 directories for non-owners and mode
+0400 directories for the owner.
 
-Jump to a shared out_unavail label returning NFS4_OK with GDD4_UNAVAIL
-on nfserr_acces and nfserr_perm so the trailing GETATTR still runs.
-Return other errors such as non-directory or stale filehandles directly.
+Require search permission when acquiring a directory for delegation,
+restrict the owner permission override to regular files to match normal
+file opens, and document the read-and-search requirement on
+nfsd_file_acquire_dir().
 
-Fixes: 8b99f6a8c116 ("nfsd: wire up GET_DIR_DELEGATION handling")
+Fixes: 544a0ee152f0 ("nfsd: allow filecache to hold S_IFDIR files")
 Cc: stable@vger.kernel.org
-Suggested-by: Chuck Lever <cel@kernel.org>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Dominik Maier <dmnk@google.com>
 ---
- fs/nfsd/nfs4proc.c | 32 ++++++++++++++++++--------------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+ fs/nfsd/filecache.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 4b433794e6dc..f6f33cd8b1c5 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -2952,6 +2952,8 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
+diff --git a/fs/nfsd/filecache.c b/fs/nfsd/filecache.c
+index 1dd1eea41f6e..4a73030480d6 100644
+--- a/fs/nfsd/filecache.c
++++ b/fs/nfsd/filecache.c
+@@ -1209,13 +1209,14 @@ nfsd_file_do_acquire(struct svc_rqst *rqstp, struct net *net,
  	__be32 status;
+ 	int ret;
  
- 	status = nfsd_file_acquire_dir(rqstp, &cstate->current_fh, &nf);
-+	if (status == nfserr_acces || status == nfserr_perm)
-+		goto out_unavail;
++	if (type == S_IFREG)
++		may_flags |= NFSD_MAY_OWNER_OVERRIDE;
+ retry:
+ 	if (rqstp)
+-		status = fh_verify(rqstp, fhp, type,
+-				   may_flags|NFSD_MAY_OWNER_OVERRIDE);
++		status = fh_verify(rqstp, fhp, type, may_flags);
+ 	else
+ 		status = fh_verify_local(net, cred, client, fhp, type,
+-					 may_flags|NFSD_MAY_OWNER_OVERRIDE);
++					 may_flags);
+ 
  	if (status != nfs_ok)
  		return status;
- 
-@@ -2970,6 +2972,21 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
- 
- 	gdd->gddr_notification[0] = requested & SUPPORTED_NOTIFY_MASK;
- 
-+	dd = nfsd_get_dir_deleg(cstate, gdd, nf);
-+	nfsd_file_put(nf);
-+	if (IS_ERR(dd))
-+		goto out_unavail;
-+
-+	gdd->gddrnf_status = GDD4_OK;
-+	memcpy(&gdd->gddr_stateid, &dd->dl_stid.sc_stateid, sizeof(gdd->gddr_stateid));
-+	gdd->gddr_child_attributes[0] = dd->dl_child_attrs[0];
-+	gdd->gddr_child_attributes[1] = dd->dl_child_attrs[1];
-+	gdd->gddr_dir_attributes[0] = dd->dl_dir_attrs[0];
-+	gdd->gddr_dir_attributes[1] = dd->dl_dir_attrs[1];
-+	nfs4_put_stid(&dd->dl_stid);
-+	return nfs_ok;
-+
-+out_unavail:
- 	/*
- 	 * RFC 8881, section 18.39.3 says:
- 	 *
-@@ -2982,20 +2999,7 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
- 	 * return NFS4_OK with a non-fatal status of GDD4_UNAVAIL in this
- 	 * situation.
- 	 */
--	dd = nfsd_get_dir_deleg(cstate, gdd, nf);
--	nfsd_file_put(nf);
--	if (IS_ERR(dd)) {
--		gdd->gddrnf_status = GDD4_UNAVAIL;
--		return nfs_ok;
--	}
--
--	gdd->gddrnf_status = GDD4_OK;
--	memcpy(&gdd->gddr_stateid, &dd->dl_stid.sc_stateid, sizeof(gdd->gddr_stateid));
--	gdd->gddr_child_attributes[0] = dd->dl_child_attrs[0];
--	gdd->gddr_child_attributes[1] = dd->dl_child_attrs[1];
--	gdd->gddr_dir_attributes[0] = dd->dl_dir_attrs[0];
--	gdd->gddr_dir_attributes[1] = dd->dl_dir_attrs[1];
--	nfs4_put_stid(&dd->dl_stid);
-+	gdd->gddrnf_status = GDD4_UNAVAIL;
- 	return nfs_ok;
+@@ -1474,7 +1475,9 @@ nfsd_file_acquire_opened(struct svc_rqst *rqstp, struct svc_fh *fhp,
+  * The nfsd_file_object returned by this API is reference-counted
+  * but not garbage-collected. The object is unhashed after the
+  * final nfsd_file_put(). This opens directories only, and only
+- * in O_RDONLY mode.
++ * in O_RDONLY mode. The caller must have read and search permission
++ * on the directory, because a directory delegation exposes the names
++ * and filehandles of its entries.
+  *
+  * Return values:
+  *   %nfs_ok - @pnf points to an nfsd_file with its reference
+@@ -1487,7 +1490,8 @@ nfsd_file_acquire_dir(struct svc_rqst *rqstp, struct svc_fh *fhp,
+ 		      struct nfsd_file **pnf)
+ {
+ 	return nfsd_file_do_acquire(rqstp, SVC_NET(rqstp), NULL, NULL, fhp,
+-				    NFSD_MAY_READ|NFSD_MAY_64BIT_COOKIE,
++				    NFSD_MAY_READ | NFSD_MAY_EXEC |
++				    NFSD_MAY_64BIT_COOKIE,
+ 				    NULL, S_IFDIR, false, pnf);
  }
  
 -- 
