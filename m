@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433664;
-	b=Bi4dAb02KqbokjyDTATO7s3HH34getUHXGunkIDqNvb+9H31bMCCV4W5OPpsTy1jXOJT
-	 7dOwbDwUQZ6+OgON4uJ7P6bjnHIEH/bgIg8kfb+l0MPuiuVa0Fjk8AtNMjNXnpQIrxEMd
-	 kD7qqi5ht5mDSCswz8E4oK2qRqiXf5Js7unX/D/iYDHnaDTE+NmKhlDB6P0ixfInKUfrd
-	 1rFGnYX/dZSfOKwFYsNGURNC2Dgbw/sWPPciEzB8Nv09hOYP8bL5jX7KKBWZcvUtxfUMY
-	 3Y1bmS4wgrgP9AvvqiqMy8bv1xXFscGu07Iwu2/J1w1thnjWDqm8UBObonGC0n0Qn6Q==
+	t=1797433665;
+	b=0LUwQPqabxtf6rpiMvPIOj1gZh14er2P/YCZx7ylPqkrfvKlP4lMb0npdCJgffQZgraV
+	 a7Ad1NuX0aWS5dM0236rMJbmWx1oi5NEb+PKVT8xgeIv5uC2LDysLVU6TqTesHaFtf6UF
+	 4rSNWhHUSQigDWqiA3Ry+tfId3XD3G1bGXJ/wpgkPwPZAsACJzoLKKjwUWTGEA3bnVDBg
+	 s2fA3PavXw1K0yGFGhUm+KudcD3eAqjMnYYG9Dl8QUjLcqn9+rwK2V+dp8s9wjsThgQ/+
+	 FMXlONfkj8XhRkliLZ9q7uBakc0MxrTWd0WRPYY6GCkL9nB1T5ajprjE3KIG2Qa8kLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OvDSjRt3F4jW4Iqs2Zz2XGUPmSgTPXpJnsRjZQi5Wtw=;
-	b=F90VxXieFB3Efdw867vsz1Kroujlj5eKv+aRbfw/DhHB4/gicC6w1b9CPHuWVndS97kg
-	 gxklDwgkrnY6fTpMQdvva7Q9T8ovea+3HH7LVcIDBv+jB6KWYyWwk3zVh6eC4tBqHDite
-	 mVdkU1eJynzXYbncTBOnym7MnH9X+vhnCj3Fg6rMr5yFPHX8liQKzsvd7OOCXRyMQQpYu
-	 cD9Tu1lHKJQFHrbyopWEBTdHKsPJUZRZ71XjEgIHYIMXtrEek6BBBdH7dkZXDktspeV9q
-	 Bu7j1YKKui5makYlVSMNBQMvx+vUFQ86b3Bh5DofeguV+jHk0ayNEtwwGHQo+ivTmHw==
+	bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
+	b=gCl0RD9tQRlsU6dyl61TUX3goSeK8vFxxehM5u5wij9UNJtdJOimPLAynZuufBICVyA9
+	 McdD/Zav39g8MYs/hSPn02PU8aRF+eviMAuK8qhagFY8En0/2B7hxD07bDxyeoPZvcZs0
+	 xYBXY0WGPuNOKPQTjr0LfehbCuLCBdjUlBZ5C1754c+5E7cpYC7xSSj9+glS2umkDuTQf
+	 eblEkyJnig8zYGQbzMWSRo6BQ4dvkP9xnaSa1mzuSQO/EyDINFmEU+Eo2VCg7xkqaPeU1
+	 MfQ5aG529yKVhm8OX8MEPpROweAeOj5qwTH3Ju2HyGctydBvTY5e4eun/09TmiqjaCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rf+ch+JY;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKw7mLFQ;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E69D606A339
-	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 15:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E69D606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C24606A690
+	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 15:07:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C24606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rf+ch+JY
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so500098eec.1
-        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 07:07:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKw7mLFQ
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so401945eec.0
+        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 07:07:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797433662; x=1798038462; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797433663; x=1798038463; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OvDSjRt3F4jW4Iqs2Zz2XGUPmSgTPXpJnsRjZQi5Wtw=;
-        b=Rf+ch+JYQXXcP1P75L7kfdY98d2s63v+Gh/DlCiqbDn8X3aUxNwhu6Vy1+MeHVCq7S
-         HliUvs60IfA5JC3dUinJUM7baMgZDz6rG/NJfa3HTdKuhLnPppYglqm/YgiTwCVSuAeG
-         ONCsmxG0MTNCIBLa/+s8YCLLj5nSynMlgPrerQ3RGWnqw0WsVuWl/9ZgdwMeXOy+EQFP
-         E6rK0/u/yBp+aEPz4C6TsctzijCtMmdtjOCIizsaZwmilrXOTXcgQPFiJlH3u7mzJGtD
-         cBJDGj8LeHvwnndqMe6uXrN+XiCrnmlxDf6OoG2x1WuVzUj0NVBQeqGAKp+8zSPI0kB3
-         HBbQ==
+        bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
+        b=AKw7mLFQ3VPT5bom8knOOLE0EGl8HA2hVVNtrWuXKEHTfYKaYN1jxghrZbJ9m3TsAf
+         rNGDmIrnWB4IpqsZl4kS7lqTkslGlBLy6pILOQQ2Up5DqFUEbwl6udTobhPcUBdutmd3
+         3o2VC6fKfzKzXjBS8Yk8EnIuRvIb4/UiIrdKyXhGtADQe2/81fwn+tr8c3I7CgZIleFt
+         9uIlghniocWzMnsiGaRlPl8mBnTwdYaZ+PPjX0VidmjNXpaZvyu5PM8yFsZ00YpJLWZ5
+         oymNAU9kmHXQmAD2Mjix8NR5nzci4pS09YDNw2w6wgJEulvWeCRZHfS2oVy/EUc+oUeH
+         HC5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433662; x=1798038462;
+        d=1e100.net; s=20260707; t=1797433663; x=1798038463;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OvDSjRt3F4jW4Iqs2Zz2XGUPmSgTPXpJnsRjZQi5Wtw=;
-        b=wWpuz7faaYvZx7t48NmFtsR3YSIeODbRlcf0zawt9Ki9DBX1BKjS/XfZ8JNCnhVxIK
-         TPdmQqwLwEhd7ESTtS/u1fy1zyeom6V6diN0hjLhNwyRuO1JxI+T6IwEQWLavk/8Ih8Z
-         q+riJWVAGrU+KbEnlGW91ZBFm7LWton1z1JxBfEb50hVlKS/g8BI6BgNdnwRyB3xDacH
-         QYpOab/oqxSptwNqOSY1SsrWeQz3q3mM+vqiHgOOllZXKFwr9RFkRIOiW9K84MqRlZrb
-         p4W0xB4BEBF4yKy1liIw7eNt/QSrVmfQpJlqNWYBLVy/ICDKFCXv0WQjnaRslGM0caDJ
-         oCmA==
-X-Forwarded-Encrypted: i=1; AL+hErEffH6Zq+VyKL7x05BTp9THFqxvVA31YUibeY/n+qn/pWX+HBNnaTtXdKCgnqybcmDIEqeGsr2L4pQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaQ6ONh77OoDPDxnwF8xkqPVbuuSvmjf/+jLn165O6JMWpzQkr
-	Zzd0rFY9d5T1+jvFPiQkmZTRWhnwqPz+uenGhMuXj1ohoyKAx4Y92jhc
-X-Gm-Gg: AZFdTZd1IUkGqHhENzEqquyNM9jtDWXQRJ5KyfcsYIyBemGl34asPtXINlFX5YHNSJy
-	Sgl+D4j7ca7VzyJk9bl1XE7vPWL8SkPow8i5n9l1mMkubFZkCk7w1vgTRf+LWfffGT8rfDOlvOf
-	ExHBT/e99lYlFfQxlesT1I2XnbCTWuPSw4dKKuxJS02Hzk4VzkRBlSjhGeI2FPej3nZ9S33ep33
-	p7vtPkyg5AG5De8p1t4s2sJ78x/p1Tf9SJVGZbcdpe4aABRad/eX0Bo6hpqZ7XcwOceEQThcY5W
-	c/Ia0qTQP5NK1qGXM9l5ODW8rQL4oTa6jYuFYgtRZeeBivqV64hiRldiAQ/w/y8ePqHcLD3wtRU
-	XPB6KGXAOhD8OiCW5W2poxvNAUU2As3bMBeuUIxR7/jcBph5cfxEFAEOzZrPGtQOXL0udj2ByEk
-	0duxmedbBQmlVBZrTF/ma3nDYL4ylZFzyS+PWd6Xt/Vma1Hga0E8mRXc9lplrwP5n8gQN8wPAWv
-	aarbkHslLKKtMNoNX9XiJ0QLXPM+Ea5/pR30eP9alesBvLX0iZKp6zffkzilcdWhhQ0fw1/Agiy
-	97FpZdxovpgFTt+tWLRgSp1AUETuzho1KVQX9swP4PYGKkWLqj/1VNPs84v7ZJhS4U1ao+7zQsI
-	iokWFb3R5KhD1JpFD13+1hudMOrSLF8XmvXX6iAP/gRjjfJQ1HR4G/0FUCCQ=
-X-Received: by 2002:a05:7300:8189:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38a53e6cb71mr4280737eec.1.1797433662136;
-        Wed, 16 Dec 2026 07:07:42 -0800 (PST)
+        bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
+        b=F0DetOW0GLvU4tGvsc4+CRbEmbm91MVAKvr1PixTbpjSX+kP0sDe/K47IHN0R6fk3S
+         TWnaayEpMpQlRrUxCQMvAqpn+k0ebwFtsqqh7ZpufquBATrclGAkU9ATRzffakxUCp/l
+         /3o+gOL8nWSbgtrIWs8EXHqOf4A2WmmiHieQ5FfjNo3mQknP9lIuEZBzVWka+dsKOQra
+         ApgSsGd9ErcgWhK5oo9SUG7rjsSuVj9wi4r6u93sHtbEW71mGRetpuscKt4RCQEz09Ni
+         retvTUQjyuOoOli1toVYCcbl8alu7/xdQtfDuaJW88XsE5FAgXttnKDDbbuF9VqZuWlT
+         eipA==
+X-Forwarded-Encrypted: i=1; AL+hErEYbmLkRHEl5CFBpui4BI2Ub5yKvpbmymesEoZQzPW/B57IktkYe3iGeSQvnfk8lcOfBbT0KmEQZQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHu17wEq1uLmIDosrGMfpXu7eyYg45TKMDOWG/jpRI/2cn694a4
+	JdxqASqlY/BCzryMFrgsEce9PgBoLpcuRKQntG6vJgje4KYxeFzBwhge
+X-Gm-Gg: AZFdTZfsr2NBrXskcXNIJaeE5932O8+/shIedrlpNEhB0aViR95CKvFdb3HhEDjrbGw
+	mAanQ7RFvp8CWO95CQgf67Cg8BkzXfNaahrxkW3ImSD8//m4iH49pKIaGTcjHxraom9sMzrdMuP
+	PrbseOT/QBs+K4pByt2PWgWeLW9hLR1lGll3DQkGp8iHjS0apGiEkAGOW/rsAC3ReAgZBrMqo9A
+	bdpI8aigQp3QzhirTPYDq/pi3/lpre/ar996XgPbMGHDH5lpveKKiFpuPnzewJ4CnehgdFgbbUh
+	dfuvy+VCy1REsF2h4b0pl7MQi0tYJzTThVaomXCFTMKBBqsVgEFFJwGZiA/NMNZoFg8ZIgSYr8y
+	buofrqRPIKwAobjJmFt9nEYo6ONyq63Uko75OboKzf4csYTs3XdMzttyCwGDoEfX7LxbCF8aj5f
+	e6cx+qMgOaZMMbEyIH7aeslViJ4TzBE5Jc3Ovf7Re5ncQfmklQAeftWTB7Qv3+71cfALFfx+LI2
+	bJ8DHBwUafTDZSCqOp3c6rTJb+g12VhOakFRD7DSAr4FjtiKwHwP4EpHeC2sdljxU3ZlrMR6/7X
+	TX64lT809SBG19Xsl1C2QIBZVXO+Cj04DV+yRAWzMYnMLNLGz/GlrYT5T8wufyP7vJgDIlUp/Aq
+	DbuV5lGCiJHRwsscISGgeCKIBdZe539eMicFc/5LRBJ3fYCWqjHfsxHvVqE4=
+X-Received: by 2002:a05:7300:220b:b0:389:c077:ce9 with SMTP id 5a478bee46e88-38a543773b8mr4729558eec.10.1797433663401;
+        Wed, 16 Dec 2026 07:07:43 -0800 (PST)
 Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:07:41 -0800 (PST)
+        Wed, 16 Dec 2026 07:07:43 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: jlayton@kernel.org
 Cc: cel@kernel.org,
@@ -108,9 +108,9 @@ Cc: cel@kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dennylin0707@gmail.com
-Subject: [PATCH v6 01/10] filelock: move nfsd's delegation bloom filters into file locking
-Date: Wed, 16 Dec 2026 15:07:21 +0000
-Message-ID: <20261216150730.96063-2-dennylin0707@gmail.com>
+Subject: [PATCH v6 02/10] filelock: age delegation bloom filters by elapsed time
+Date: Wed, 16 Dec 2026 15:07:22 +0000
+Message-ID: <20261216150730.96063-3-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216150730.96063-1-dennylin0707@gmail.com>
 References: <20261216150730.96063-1-dennylin0707@gmail.com>
@@ -125,247 +125,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfsd keeps two bloom filters of recently recalled delegations so it does
-not grant them again immediately. Move the filters to fs/locks.c so nfsd
-and F_SETDELEG can use the same lookup and insertion functions.
+The filters inherited from nfsd are swapped only once on the next
+lookup after a quiet period, and swap_time is reset to the current
+time. If more than two 30-second periods have passed, entries can
+remain set longer than intended.
 
-The nfsd filter currently hashes a knfsd_fh, which the file locking code
-cannot construct. Hash the filehandle that exportfs_encode_fid() returns
-for the inode instead, and the inode number and i_generation if it
-returns none. Different knfsd filehandles of one inode now share an
-entry, while inodes that differ only in their filehandles, such as files
-in btrfs snapshots, keep separate entries. FILE_LOCKING selects EXPORTFS
-for this, as FHANDLE and FANOTIFY do.
+Age the filters on both lookup and insertion. Swap the filters after
+more than 30 seconds; after more than 60 seconds, clear both. Advance
+swap_time by one period when swapping, so a delayed lookup does not
+restart the interval.
 
-Encoding a filehandle may sleep, so callers compute the key in sleepable
-context and keep it. nfsd computes it in nfsd4_file_hash_insert() before
-taking inode->i_lock and keeps it in nfs4_file, so the asynchronous
-recall callback can record it without dereferencing fi_inode after the
-delegation has been returned.
-
-Suggested-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- fs/Kconfig               |   1 +
- fs/locks.c               | 124 +++++++++++++++++++++++++++++++++++++++
- fs/nfsd/nfs4state.c      |  84 ++------------------------
- fs/nfsd/state.h          |   1 +
- include/linux/filelock.h |  17 ++++++
- 5 files changed, 147 insertions(+), 80 deletions(-)
+ fs/locks.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/fs/Kconfig b/fs/Kconfig
-index 70a1d0760d28..f8981917773a 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -114,6 +114,7 @@ config EXPORTFS_BLOCK_OPS
- config FILE_LOCKING
- 	bool "Enable POSIX file locking API" if EXPERT
- 	default y
-+	select EXPORTFS
- 	help
- 	  This option enables standard file locking support, required
- 	  for filesystems like NFS and for the flock() system
 diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fcec05..98bbe5a99d4b 100644
+index 98bbe5a99d4b..61f33e70c873 100644
 --- a/fs/locks.c
 +++ b/fs/locks.c
-@@ -49,6 +49,7 @@
-  *
-  */
- #include <linux/capability.h>
-+#include <linux/exportfs.h>
- #include <linux/file.h>
- #include <linux/fdtable.h>
- #include <linux/filelock.h>
-@@ -61,6 +62,7 @@
- #include <linux/rcupdate.h>
- #include <linux/pid_namespace.h>
- #include <linux/hashtable.h>
-+#include <linux/jhash.h>
- #include <linux/percpu.h>
- #include <linux/sysctl.h>
+@@ -1515,6 +1515,24 @@ static struct bloom_pair {
+ 	DECLARE_BITMAP(set[2], 256);
+ } blocked_delegations;
  
-@@ -1486,6 +1488,128 @@ static int posix_lock_inode_wait(struct inode *inode, struct file_lock *fl)
- 	return error;
- }
- 
-+/*
-+ * When we recall a delegation, we should be careful not to hand it
-+ * out again straight away.
-+ * To ensure this we keep a pair of bloom filters ('new' and 'old')
-+ * in which the filehandles of recalled delegations are "stored".
-+ * If a filehandle appear in either filter, a delegation is blocked.
-+ * When a delegation is recalled, the filehandle is stored in the "new"
-+ * filter.
-+ * Every 30 seconds we swap the filters and clear the "new" one,
-+ * unless both are empty of course.  This results in delegations for a
-+ * given filehandle being blocked for between 30 and 60 seconds.
-+ *
-+ * Each filter is 256 bits.  We hash the filehandle to 32bit and use the
-+ * low 3 bytes as hash-table indices.
-+ *
-+ * 'blocked_delegations_lock', which is always taken in block_delegations(),
-+ * is used to manage concurrent access.  Testing does not need the lock
-+ * except when swapping the two filters.
-+ */
-+static DEFINE_SPINLOCK(blocked_delegations_lock);
-+static struct bloom_pair {
-+	int	entries, old_entries;
-+	time64_t swap_time;
-+	int	new; /* index into 'set' */
-+	DECLARE_BITMAP(set[2], 256);
-+} blocked_delegations;
-+
-+/**
-+ * delegation_hash - return the key of an inode in the delegation filters
-+ * @inode: inode to get the key of
-+ *
-+ * The key is a hash of the filehandle that exportfs encodes for @inode, so
-+ * inodes that differ only in their filehandles, such as files in btrfs
-+ * snapshots, get different keys. If no filehandle can be encoded, the
-+ * inode number and i_generation are hashed instead.
-+ *
-+ * Callers keep the key, so that they can look it up or note a recall while
-+ * holding a spinlock or after the inode is gone.
-+ *
-+ * Context: May sleep.
-+ * Return: the key of @inode.
-+ */
-+u32 delegation_hash(struct inode *inode)
++static void age_blocked_delegations(struct bloom_pair *bd)
 +{
-+	u32 fh[MAX_HANDLE_SZ / 4];
-+	int len = ARRAY_SIZE(fh);
-+	int type;
++	time64_t age = ktime_get_seconds() - bd->swap_time;
 +
-+	might_sleep();
-+	type = exportfs_encode_fid(inode, (struct fid *)fh, &len);
-+	if (type > 0 && type < FILEID_INVALID)
-+		return jhash2(fh, len, inode->i_sb->s_dev);
-+	return jhash_3words(lower_32_bits(inode->i_ino),
-+			    upper_32_bits(inode->i_ino),
-+			    inode->i_generation, inode->i_sb->s_dev);
-+}
-+EXPORT_SYMBOL_GPL(delegation_hash);
-+
-+/**
-+ * delegation_blocked - check whether delegations with a key are blocked
-+ * @hash: key of the inode, from delegation_hash()
-+ *
-+ * Other inodes can share the key, so this can also return true for an
-+ * inode that never had a delegation recalled.
-+ *
-+ * Return: true if a delegation with key @hash was recalled in the last
-+ * 30 to 60 seconds.
-+ */
-+bool delegation_blocked(u32 hash)
-+{
-+	struct bloom_pair *bd = &blocked_delegations;
-+
-+	if (bd->entries == 0)
-+		return false;
-+	if (ktime_get_seconds() - bd->swap_time > 30) {
-+		spin_lock(&blocked_delegations_lock);
-+		if (ktime_get_seconds() - bd->swap_time > 30) {
-+			bd->entries -= bd->old_entries;
-+			bd->old_entries = bd->entries;
-+			bd->new = 1-bd->new;
-+			memset(bd->set[bd->new], 0,
-+			       sizeof(bd->set[0]));
-+			bd->swap_time = ktime_get_seconds();
-+		}
-+		spin_unlock(&blocked_delegations_lock);
++	if (age > 60) {
++		bd->entries = 0;
++		bd->old_entries = 0;
++		memset(bd->set, 0, sizeof(bd->set));
++	} else if (age > 30) {
++		bd->entries -= bd->old_entries;
++		bd->old_entries = bd->entries;
++		bd->new = 1 - bd->new;
++		memset(bd->set[bd->new], 0,
++		       sizeof(bd->set[0]));
++		bd->swap_time += 30;
 +	}
-+	if (test_bit(hash&255, bd->set[0]) &&
-+	    test_bit((hash>>8)&255, bd->set[0]) &&
-+	    test_bit((hash>>16)&255, bd->set[0]))
-+		return true;
-+
-+	if (test_bit(hash&255, bd->set[1]) &&
-+	    test_bit((hash>>8)&255, bd->set[1]) &&
-+	    test_bit((hash>>16)&255, bd->set[1]))
-+		return true;
-+
-+	return false;
 +}
-+EXPORT_SYMBOL_GPL(delegation_blocked);
 +
-+/**
-+ * block_delegations - block new delegations after a recall
-+ * @hash: key of the inode, from delegation_hash()
-+ *
-+ * New delegations with key @hash are refused for the next 30 to 60
-+ * seconds.
-+ */
-+void block_delegations(u32 hash)
-+{
-+	struct bloom_pair *bd = &blocked_delegations;
-+
-+	spin_lock(&blocked_delegations_lock);
-+	__set_bit(hash&255, bd->set[bd->new]);
-+	__set_bit((hash>>8)&255, bd->set[bd->new]);
-+	__set_bit((hash>>16)&255, bd->set[bd->new]);
-+	if (bd->entries == 0)
-+		bd->swap_time = ktime_get_seconds();
-+	bd->entries += 1;
-+	spin_unlock(&blocked_delegations_lock);
-+}
-+EXPORT_SYMBOL_GPL(block_delegations);
-+
- static void lease_clear_pending(struct file_lease *fl, int arg)
- {
- 	switch (arg) {
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 45c105a1fd2b..8d037a3a8c2d 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -41,7 +41,6 @@
- #include <linux/ratelimit.h>
- #include <linux/sunrpc/svcauth_gss.h>
- #include <linux/sunrpc/addr.h>
--#include <linux/jhash.h>
- #include <linux/string_helpers.h>
- #include <linux/fsnotify.h>
- #include <linux/rhashtable.h>
-@@ -1195,83 +1194,6 @@ static void nfs4_free_deleg(struct nfs4_stid *stid)
- 	atomic_long_dec(&nn->nfsd_delegations);
- }
- 
--/*
-- * When we recall a delegation, we should be careful not to hand it
-- * out again straight away.
-- * To ensure this we keep a pair of bloom filters ('new' and 'old')
-- * in which the filehandles of recalled delegations are "stored".
-- * If a filehandle appear in either filter, a delegation is blocked.
-- * When a delegation is recalled, the filehandle is stored in the "new"
-- * filter.
-- * Every 30 seconds we swap the filters and clear the "new" one,
-- * unless both are empty of course.  This results in delegations for a
-- * given filehandle being blocked for between 30 and 60 seconds.
-- *
-- * Each filter is 256 bits.  We hash the filehandle to 32bit and use the
-- * low 3 bytes as hash-table indices.
-- *
-- * 'blocked_delegations_lock', which is always taken in block_delegations(),
-- * is used to manage concurrent access.  Testing does not need the lock
-- * except when swapping the two filters.
-- */
--static DEFINE_SPINLOCK(blocked_delegations_lock);
--static struct bloom_pair {
--	int	entries, old_entries;
--	time64_t swap_time;
--	int	new; /* index into 'set' */
--	DECLARE_BITMAP(set[2], 256);
--} blocked_delegations;
--
--static int delegation_blocked(struct knfsd_fh *fh)
--{
--	u32 hash;
--	struct bloom_pair *bd = &blocked_delegations;
--
--	if (bd->entries == 0)
--		return 0;
--	if (ktime_get_seconds() - bd->swap_time > 30) {
--		spin_lock(&blocked_delegations_lock);
+ /**
+  * delegation_hash - return the key of an inode in the delegation filters
+  * @inode: inode to get the key of
+@@ -1564,14 +1582,7 @@ bool delegation_blocked(u32 hash)
+ 		return false;
+ 	if (ktime_get_seconds() - bd->swap_time > 30) {
+ 		spin_lock(&blocked_delegations_lock);
 -		if (ktime_get_seconds() - bd->swap_time > 30) {
 -			bd->entries -= bd->old_entries;
 -			bd->old_entries = bd->entries;
@@ -374,116 +181,18 @@ index 45c105a1fd2b..8d037a3a8c2d 100644
 -			       sizeof(bd->set[0]));
 -			bd->swap_time = ktime_get_seconds();
 -		}
--		spin_unlock(&blocked_delegations_lock);
--	}
--	hash = jhash(&fh->fh_raw, fh->fh_size, 0);
--	if (test_bit(hash&255, bd->set[0]) &&
--	    test_bit((hash>>8)&255, bd->set[0]) &&
--	    test_bit((hash>>16)&255, bd->set[0]))
--		return 1;
--
--	if (test_bit(hash&255, bd->set[1]) &&
--	    test_bit((hash>>8)&255, bd->set[1]) &&
--	    test_bit((hash>>16)&255, bd->set[1]))
--		return 1;
--
--	return 0;
--}
--
--static void block_delegations(struct knfsd_fh *fh)
--{
--	u32 hash;
--	struct bloom_pair *bd = &blocked_delegations;
--
--	hash = jhash(&fh->fh_raw, fh->fh_size, 0);
--
--	spin_lock(&blocked_delegations_lock);
--	__set_bit(hash&255, bd->set[bd->new]);
--	__set_bit((hash>>8)&255, bd->set[bd->new]);
--	__set_bit((hash>>16)&255, bd->set[bd->new]);
--	if (bd->entries == 0)
--		bd->swap_time = ktime_get_seconds();
--	bd->entries += 1;
--	spin_unlock(&blocked_delegations_lock);
--}
--
- static struct nfs4_delegation *
- __alloc_init_deleg(struct nfs4_client *clp, struct nfs4_file *fp,
- 		   struct nfs4_clnt_odstate *odstate, u32 dl_type,
-@@ -1282,7 +1204,7 @@ __alloc_init_deleg(struct nfs4_client *clp, struct nfs4_file *fp,
- 	struct nfs4_stid *stid;
- 	long n;
++		age_blocked_delegations(bd);
+ 		spin_unlock(&blocked_delegations_lock);
+ 	}
+ 	if (test_bit(hash&255, bd->set[0]) &&
+@@ -1600,6 +1611,7 @@ void block_delegations(u32 hash)
+ 	struct bloom_pair *bd = &blocked_delegations;
  
--	if (delegation_blocked(&fp->fi_fhandle))
-+	if (delegation_blocked(fp->fi_deleg_hash))
- 		return ERR_PTR(-EAGAIN);
- 
- 	n = atomic_long_inc_return(&num_delegations);
-@@ -6232,6 +6154,8 @@ nfsd4_file_hash_insert(struct nfs4_file *new, const struct svc_fh *fhp)
- 	struct nfs4_file *fi;
- 	int err;
- 
-+	new->fi_deleg_hash = delegation_hash(inode);
-+
- 	rcu_read_lock();
- 	spin_lock(&inode->i_lock);
- 
-@@ -6386,7 +6310,7 @@ static bool nfsd4_cb_recall_prepare(struct nfsd4_callback *cb)
- 	struct nfsd_net *nn = net_generic(dp->dl_stid.sc_client->net,
- 					  nfsd_net_id);
- 
--	block_delegations(&dp->dl_stid.sc_file->fi_fhandle);
-+	block_delegations(dp->dl_stid.sc_file->fi_deleg_hash);
- 
- 	/*
- 	 * We can't do this in nfsd_break_deleg_cb because it is
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 7afdf6ef6727..51baaadccb68 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -813,6 +813,7 @@ struct nfs4_file {
- 	struct nfsd_file	*fi_rdeleg_file;
- 	int			fi_delegees;
- 	struct knfsd_fh		fi_fhandle;
-+	u32			fi_deleg_hash;
- 	bool			fi_had_conflict;
- #ifdef CONFIG_NFSD_PNFS
- 	struct list_head	fi_lo_states;
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319067..4131599a14cb 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -234,6 +234,9 @@ int generic_setlease(struct file *, int, struct file_lease **, void **priv);
- int kernel_setlease(struct file *, int, struct file_lease **, void **);
- int vfs_setlease(struct file *, int, struct file_lease **, void **);
- int lease_modify(struct file_lease *, int, struct list_head *);
-+u32 delegation_hash(struct inode *inode);
-+bool delegation_blocked(u32 hash);
-+void block_delegations(u32 hash);
- u32 inode_lease_ignore_mask(struct inode *inode);
- 
- struct notifier_block;
-@@ -436,6 +439,20 @@ static inline int lease_modify(struct file_lease *fl, int arg,
- 	return -EINVAL;
- }
- 
-+static inline u32 delegation_hash(struct inode *inode)
-+{
-+	return 0;
-+}
-+
-+static inline bool delegation_blocked(u32 hash)
-+{
-+	return false;
-+}
-+
-+static inline void block_delegations(u32 hash)
-+{
-+}
-+
- struct files_struct;
- static inline void show_fd_locks(struct seq_file *f,
- 			struct file *filp, struct files_struct *files) {}
+ 	spin_lock(&blocked_delegations_lock);
++	age_blocked_delegations(bd);
+ 	__set_bit(hash&255, bd->set[bd->new]);
+ 	__set_bit((hash>>8)&255, bd->set[bd->new]);
+ 	__set_bit((hash>>16)&255, bd->set[bd->new]);
 -- 
 2.43.0
 
