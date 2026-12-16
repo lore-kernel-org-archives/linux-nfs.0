@@ -1,94 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797462291;
-	b=yplozJ3D7Uvpe8+rDSOr5AKa62hI+ITxIxB6c76yow6pmPlZvazjHsrKEkgMRVhVbF0w
-	 Vf3UjJ8mpQf7G+TFxh1RMbCU8liYQMdrZHvpupOtrzCCXBW+/IFSbw59wJT9l6aXZv2hl
-	 mxDAMFtIXJbp1x07wE6R5CWnf6/PJ6Tsn31J8DKfkfANC6MHX7X8V0vqHHTN+q/xz0aeg
-	 mRCt7HKUgNhtnJZifqdxh5yOzB+BxSf6JUR+PqZUaOcae9OXdN8CQ6+D59y+N2J6fFlTs
-	 8hNwBWPEPUbaZjBVQHk0EdGntyBO6lUb0RkSCuO0r0269P1Rb2Q0k9XoL3jINK5E2iQ==
+	t=1797463199;
+	b=5BVeyevckvjOMyIj+btd7SpZnvRM0mLhJpsUoXxSWajXGeoqeh/afyMnzVS7QjQmcpQN
+	 7KJxBVyRc+mHsc3Xw89mBDM8J1oF7ZJcMhneWBbz765vx3H7IflG/HWJ8aWWDN0g96iLx
+	 /Zzi//hLR7TCeTNLyz8n84qTZYjEFoBKxmhU/04pMSb0HENtQyWx9dTnE0kMdxfd/pm0d
+	 h0Z+Y5TQ8RNdwEPL0CuoAJ94V35/XtYgVW8t8VqTizZLE60XgrMIYs4guwifGwFQvGei5
+	 9ioTIsHxUpu+G0dFzBF4oNUHBi9Y81cSU2AShKveylIZgF+NaYCSF2wWzAW5BpXTmIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7csmD63Ga7KmxKSnbrF5Q3c73dXyufEZj5WN88WFVrk=;
-	b=21XO6y507vShuQvzjfyiUspEq0urgQq2hJ087xcaN2aqIIsBPAPDPsA2ZyjPboFKqVML
-	 xmuhJtspZT6sbjxgIVEk5b4MYLXmAbQjS4yhrN/UZL9XHbm+haRiN9KnVxEoo/9KqkRDs
-	 /7mcNrDw2rkG32pF5VD2Tj+fAJDpc2daUJLJUB8MAp0yAwVAspO1spd/2Kv6wn2rM3Awp
-	 vuR+7L1oi9W237cOH9msrAzRn5s2jKwuBKpEW2Uos7wWNgXCfbVk7igyPqo6WfAo0Zmb7
-	 WvIQwvc24qRlfgUH+xgZT5Unv6EsP9U5amWhGDHo6Q83btYy5SqBlHIl6jduqvu5WbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463199;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
+	b=0ZrwIq/2i3U3voDc1QtRY3OJWFmhdsgC2c9gwIU0EA8JxBUqVCeJ9QXeVTafQ9Bmc7zn
+	 ZCctIc4Pe6mrbTXoisLd7cCcjJpNRY7yGH6GqHExhF9QdCox4ysGhNhnv2XofMloFha2Z
+	 LjjnO1GNIZ3rpaO+W3G/1IcSZnWYXfC2BqrjG/r9mrjG5XsxesJvRu+cCtzfEopDyYlf1
+	 ZBnN4Jem/uauBauPq/5z+GQf6wphAJS9puCS2wvUdLaujdBbq7M6YP40mWt0cMa3Co5CF
+	 /USJSx4fE1hvVZjtlWB7M1Fc9O9BKyFuX07KR7Ieqqb9l0HAKV6l/agOT8t71KtAOsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjKelWmD;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81295606A31D
-	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 23:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81295606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D9A606A320
+	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjKelWmD
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5364d86f7f0so2372241cf.1
-        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 15:04:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797462289; x=1798067089; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7csmD63Ga7KmxKSnbrF5Q3c73dXyufEZj5WN88WFVrk=;
-        b=bjKelWmDB9hfbLwFpDPCQQxIi9qUiqIXsFBaH51gZMBRyg/s3g/tEmu2lDNyzm93/K
-         mroLXXmzWH2imfB9JP1iQ2SiH9vnZVRpxR1s+csAYaapO4/linXrUUFcI28wwE/hmQRr
-         FV6B6RQnBC+8UhFHalsRlKGFZrggC+Gm6rO7c2S0Qt0zHjUrmJxgxG501UUSilZTFNjt
-         HsF0QVyr3Hktw56/U7xK4aEyOtHkTlxaoR0F1QMTuDPtRelKnRU+3dECD3qJlPmjHcfC
-         iZYQ90a/WSssl6BWU/+bvEaj0Oh7RlY0P2Eg5DxUbJ7jdtJrAH7Hu2FdmMAWxWsLpgsg
-         y1iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797462289; x=1798067089;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7csmD63Ga7KmxKSnbrF5Q3c73dXyufEZj5WN88WFVrk=;
-        b=PWuAFlwO8h7JoA9gFMBOV3BhfRrHOPyBaOtrMXI2RftPQZU02TEqchm1xX2knnoFvN
-         0OejYhqG0egy9lA8rXy5q9o5MSGzDOgxxwlCNC+TxpktkmYEpcabJ0q74tZNWVjYjmCE
-         m621duW5hFH+nYSYxPA0eshEHNjVrywzj9LfozVSLJ9j1J1FVYI09GDfpwPEaekMGh6t
-         UQxee7Bw6+KI0KzmWwu4+ahXYY83a34xI0wV/p4e9w3FTLUUz079P0ntu7fKg3tN9cQ2
-         FTBeJ6ETzztoEjRvvzmGG16CCV3Vs5dL1d9A4Zd96Re7p4EEpD472/xwYhQWEIqdJMqu
-         uQxQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMLsl2krkdrS4R1FcU35mcmlbLeOV19UYOkB1Nh3Am42CVbuYQFTgWJHQKOiv0u1qBmnYuC3UqQ10=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG43btQbsMzhABx4P+5lPYesrdzgsu7Ce/hBr0vhcRfWHKcJlUI
-	amvaJvlZImlqli/SD5XW6O+89m3Tf8+QuDFUgtCF3xfqZfl+MDcMu3Xr
-X-Gm-Gg: AZFdTZcziqMaHnLULMpl4QAuwmcofQzgPlm2gxpCjkLs2JXu30hHc9M1hzIztelxNon
-	zvjAFPiRbZOEoCa/Dp+bFu4ec9Ng75p2qfpxUaubB5ouHWPHRxbGNCO8B3tiX+ut6N8Pdx6GS/E
-	eNWe7Mqr4r3D845qmEuUUowJPqFcimYys0e8KofzUkeoZQYFg/70GFFBfQ7wu4C/t3vwP/LQdkm
-	IT8i5V3B4SVtcEryL7zNQ3UAo2hk4P8H20K/NG4R/Z68PFQwaO1853r9CD3dcYkNb+frJpFkbTa
-	ieQnm6bAY10E/aQuY3yctxXIGblDZm3SzGVrQKZiktmlu9Ep/xeRACIj/VXgOvNMtS3V7SNs4tc
-	dFf8vtO3Fg6FMYjH0aIat8oTCx8OGin8VYb6ZLIZgE+KFU8C6dnmNR5h3ntlrG1sjWP02lhS2na
-	uEFFg1iRUZGnsO90GErT/77meqZ2yVqZc/a5RQDlEjnWsEM1JuhwYao0SBCKsb7ob+lrl0Wun01
-	hOs3AqYxOUolSI7KfuEUqY5veoUbF3+MbHoIp/qujpH06zSYgfqXD2K4ei51T+f+L2sdD0QdhT+
-	4u+kAGCgvpqdH68jo112i8MGtGChJA2Bv/2+gxOw2aYHq3vtUfGvRbqIIcrfDkGKrLQXutj4ozW
-	0LyKdp1cNoE780hc5LnAcRpr7c5MA4HPnECOVq7FOL/Vtv1KGPVHuKRgterCuRFS26NXoRD2nxm
-	MQWio=
-X-Received: by 2002:ac8:7414:0:b0:560:2bbf:8dd3 with SMTP id d75a77b69052e-5603de1eab0mr51751881cf.70.1797462289423;
-        Wed, 16 Dec 2026 15:04:49 -0800 (PST)
-Received: from princess.lan (pool-71-174-70-84.bstnma.fios.verizon.net. [71.174.70.84])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0cb9c0sm30519591cf.23.2026.12.16.15.04.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 15:04:48 -0800 (PST)
-From: Achilles Gaikwad <achillesgaikwad@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>,
-	linux-nfs@vger.kernel.org,
-	Achilles Gaikwad <achillesgaikwad@gmail.com>
-Subject: [PATCH v2] NFSv4: Ignore BAD_STATEID on OPEN_DOWNGRADE if the file is closed
-Date: Wed, 16 Dec 2026 18:04:25 -0500
-Message-ID: <20261216230425.8821-1-achillesgaikwad@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ED381F01565;
+	Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797463199;
+	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=AQvqgcey5gxCSyiq7VSi37dMlOJ8AX3TG5+kaHisgCMK8RTtYpfKYNILc/6I+Y9/J
+	 Wq5aiyF3d/U5nvVAeklwuH1DGB/XaI5iTtAdPKaPIKLCWx5O0ZI5poHKyh8W/L/U1P
+	 mNpaDRUvCdWAB8uerw3RXrTyUJzv3bekEtVQYcosT3wsR45JC9LY73trTgBevGGhSn
+	 eUQHq5vbShLVS2Wkas0YzTgYOzolPlzuewEWcMQhLRTr9AupyqaB72b7Q5y4X2F4ZL
+	 ccILdQRG3YlX2ctEPPhmDkD8pHFFpLVHNSne7/kWTelcpZU1ZC+aeCa5tGcmOyGoFx
+	 z9sl/5S5t2xRA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 88864F40066;
+	Wed, 16 Dec 2026 18:19:58 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:19:58 -0500
+X-ME-Sender: <xms:nhwjayJVv8n2At9s9C5_O4t_M3UU1jMNg3B6-K5Akjd-8a1_dr1AZg>
+    <xme:nhwja0-f2p99VKhAPStXTRcDlaC1Tzm28GuV1e6enMeOs7Yf_gogPL-GyAWNfGsks
+    0Z1HWNHgpT7RkHVk8D9uSaO-9xCrtnVyYeGpN-vrv3d-MzKh0WG-s5p>
+X-ME-Proxy-Cause: dmFkZTG3fO3Zbg7avX9EWRNGEiAdzqVnpju0s6OyZ96ChC73q5Hqzx/U0H8wz9gWlPnVqh
+    Z+xXb3Mnmnx86CKp0rMKbIB2LOKMQsKdNbMB2lPGChdlPBj+1xuQQGdCxTNCgw7rHXKE77
+    iYqfzFwxkElisGicVLt9IHsQQtyoVqoXp+2xl8gyQXdx2WYmZGdcEIRNqxAbsC8z4HTKBk
+    xizZSCc5h3QJlOypnHvEqP4Ni4Evnp8qRJ9xnfvTFGBbxfLAFk9fTG+Zd/KpdWAQyeEv28
+    38070HUBAttpADsGMhE/xmiPvEPpDi6eVdLkW1paFF97i75D/GcgjmY9qm5Tv7nqrPKsIt
+    XzfvOImoAsbai72WNfzjz+6yV1sNnNDNw74qglNizgPyNFi2Yvoj4WDxcw0o+MbeR+3zaP
+    xvXD2z6k/5yy/pBctroBEdKv5M3FX2FKKL2z2N31XrJhoEIRkEaMw4Oer80hEZYBY/AX7p
+    322j9/jMP/wz5NDWhlXo3SrGsh5iYQAVwAgyRXz0GqTFIkzKqbeCZNww9n7fC6tYVEMU1H
+    SMAgTO5ZwQncDu5blwUkVwdJJmz6sUrkIdsrxInyGCUfe2emJGC/GdKqWSQ8l7NZdXgmhl
+    +4BnGSIVtBVIgiMNcqP7EUsdzcN7WE2qBf10mpaQjxNxGDDFOgXaMlmo1RFQ
+X-ME-Proxy: <xmx:nhwja0oNEhX2eDCCZXSO4xIX07oEjM-EkhMBhPViln7PM0EwFkwNbg>
+    <xmx:nhwja3MLpBTdsEQGVCZl02g7moW2K9Rm2W9s75QaXjmGNIdlBbQu7g>
+    <xmx:nhwja9pqzOeYoDGt97WdR8Eb6B0qwZaq_St8kAf2hCIjnXEviBR0PA>
+    <xmx:nhwjaytcdheQiOwjfZqazFBqk-uzqi_XePZSu84H_LqYkomOwxYJEg>
+    <xmx:nhwja0249fGfn1VQTb3wt2AOJNBhnTO1LDjE7FkkQZt3afTrAA2T2Py2>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 5D40B780077; Wed, 16 Dec 2026 18:19:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,59 +77,94 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: Am5C0mGq5z5Z
+Date: Wed, 16 Dec 2026 18:19:38 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <5de18284-09fc-46c1-aa6f-af9949bd550b@slotpi15m67>
+In-Reply-To: <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
+References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
+ <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
+Subject: Re: [PATCH 5/7] nfsd: ignore a stale holder time after the holder's plain time
+ set
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Commit e217e825dca8 ("NFSv4: Fix OPEN_DOWNGRADE error handling")
-made nfs4_close_done() start state recovery when an OPEN_DOWNGRADE
-gets a state error, so that files that are still open are recovered.
+On Wed, Dec 16, 2026, Jeff Layton wrote:
+> @@ -1399,12 +1399,16 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
 
-NFSv4.1 and later do not serialize CLOSE and OPEN_DOWNGRADE on the
-open owner's seqid. When two threads close the last read-write open
-and the last read-only open of a file at the same time, and the
-client holds no delegation, an OPEN_DOWNGRADE and a CLOSE for the
-same open stateid can be in flight together. If the server processes
-the CLOSE first, the OPEN_DOWNGRADE fails with NFS4ERR_BAD_STATEID.
-The file is no longer open, so there is nothing to recover, but the
-call is still restarted. If the CLOSE reply has not been processed
-yet, the restarted call is sent as a second CLOSE, which also fails.
-The only cost is one extra round trip.
+Calling out the following findings, they seem important enough to
+address before I apply the series.
 
-Ignore NFS4ERR_BAD_STATEID on OPEN_DOWNGRADE when the file is no
-longer open, as is already done for CLOSE.
 
-Suggested-by: Trond Myklebust <trondmy@kernel.org>
-Link: https://lore.kernel.org/linux-nfs/da37748dc53e586b22753f85c9eeaf348d602094.camel@kernel.org/
-Signed-off-by: Achilles Gaikwad <achillesgaikwad@gmail.com>
----
-v2: Handle the error in nfs4_close_done() instead of serializing
-    CLOSE and OPEN_DOWNGRADE. Patch 1/2 of v1 is independent and
-    not part of v2.
-v1: https://lore.kernel.org/linux-nfs/20261214230029.17198-1-achillesgaikwad@gmail.com/
+> +	/* A time not sent has no bit to drop, and with seq 0 ends no lag */
+> +	iattr.ia_valid = nfsd4_deleg_drop_lagging(dp, inode, iattr.ia_valid,
+> +						  &setattr->sa_deleg_atime,
+> +						  &setattr->sa_deleg_mtime, 0);
+> +	deleg_mtime = iattr.ia_valid & ATTR_MTIME;
+>  	if (!iattr.ia_valid)
+>  		return nfs_ok;
+>
+>  	iattr.ia_valid |= ATTR_FORCE;
+>  	inode_lock(inode);
 
-Tested against knfsd with a test-only server delay that forces the
-race in both reply orders: NFSv4.1 and v4.2 without delegations,
-NFSv4.1 with delegations.
+Sashiko noticed that this path checks for a lag only before it takes
+inode_lock, so a plain SETATTR on another slot can be applied and
+recorded in between, then overwritten with the stale time.
+nfsd4_deleg_set_times() could repeat the check under inode_lock, as
+cb_getattr_update_times() does.
 
- fs/nfs/nfs4proc.c | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 13f4e2570b73..2269caa63880 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -3638,6 +3638,10 @@ static void nfs4_close_done(struct rpc_task *task, void *data)
- 		case -NFS4ERR_BAD_STATEID:
- 			if (calldata->arg.fmode == 0)
- 				break;
-+			/* Nothing is open, so there is no state to recover */
-+			if (task->tk_status == -NFS4ERR_BAD_STATEID &&
-+			    state->state == 0)
-+				break;
- 			fallthrough;
- 		default:
- 			task->tk_status = nfs4_async_handle_exception(task,
+> @@ -1533,6 +1537,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+>  			status = nfserrno(attrs.na_paclerr);
+>  		if (status)
+>  			goto out;
+> +		nfsd4_deleg_times_set(cstate->clp, &cstate->current_fh,
+> +				      &setattr->sa_iattr);
 
-base-commit: 089be476fb959ce5a348be492fbb8b707e976f7e
+Sashiko also noticed that nfsd_setattr() releases inode_lock and calls
+commit_metadata() before nfsd4_deleg_times_set() runs, so a CB_GETATTR
+reply processed in that window can overwrite the set, and the lag then
+records the stale time as the set's. Should the set be recorded in the
+same inode_lock section that applies it?
+
+
+> +static bool nfsd4_deleg_time_lags(struct inode *inode,
+> +				  struct nfsd4_deleg_lag *lag,
+> +				  const struct timespec64 *t, u64 seq)
+> +{
+> +	struct timespec64 ts = timestamp_truncate(*t, inode);
+> +	bool later = timespec64_compare(&ts, &lag->set) > 0;
+> +
+> +	if (seq && seq <= lag->cb_seq)
+> +		return later;
+> +	if (lag->active && time_after(jiffies, lag->until))
+> +		WRITE_ONCE(lag->active, false);
+> +	if (!lag->active)
+> +		return false;
+> +	if (later)
+> +		return true;
+> +	if (seq)
+> +		WRITE_ONCE(lag->active, false);
+> +	return false;
+> +}
+
+Sashiko pointed out that a stale holder time earlier than the set is
+still applied: with a grant-time mtime of 100 and a holder mtime of
+110, a CB_GETATTR answered before a plain set to 200 moves mtime back
+to 110. Maybe nfsd4_deleg_time_lags() could drop every answer with
+seq <= lag->cb_seq, and not let a time earlier than the set end the
+lag
+
+Claude noticed that if the delegation holder writes and then does a
+"touch -d" to a time at or before the grant-time mtime,
+nfsd4_finalize_deleg_timestamps() can still replace that time with
+the current time, on DELEGRETURN.
+
+
 -- 
-2.56.1
-
+Chuck Lever
