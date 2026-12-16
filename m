@@ -1,134 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431424;
-	b=xsZE15PSdT9twj4bM1d1XHlYPOxNQEQDFt1IdeBCsIHa9kn22jdSJjzd+OgqGikbAW5Q
-	 REpyByugHTQDjTudVn9jDpoUIML0UF6H7g2QiIj4i6ceG7XnqwZ+p7A4Y2g9ML7SJ10vk
-	 aTdTO2d3rr0SRilACmku2Fhxo8J2gCmWyVbak05HbQRDWexgdzJtWQEMAGj5uCZ/7Ub14
-	 T9pT+v+ElxXlRIM2FPmOa/4ZznQrHoNjojwEn6QbLBl9fZnqmwOKWG0SzZ1dMCTLbFCcc
-	 Vwm5TVH4204KNX50dCtJXgpOzMTD8MdMbZajv6FqyuwwNr+VC0BwHQ89Iplfe98x5ig==
+	t=1797433663;
+	b=UkmbAJs3k1Iw+eRcWZ51EyyFbrhltAGkZtxAzl5sVTz2k9+9XZqA2CKEQMEgOjxDrQLk
+	 Nsqjt0D/xjl0N4gMk4jMHxCnYDFi7mFs8HligVASh8zqA7eiDZ4k2fFiLp4H82chBM/pz
+	 jBKWDaOrOazzcEMP63Fk860KfHwbB3Me7l3bw3Sxfr0i0B4c+qxQ34j3cjhTonzDTU0g9
+	 +vOA8weg+RhlRnZLA032sMEnDcwZoC01rhmmCV63m8im9J9CNRS5gI37C5asvm1yhBOM4
+	 6mntt9T4+r9+gvogAKQNxF+lyPVuth/5lk1Cy2fouL0PG3zUUWO+P14ZtiGuI7/PZZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431424;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=T/7sHUA2/TJy+CFrrb6grtbyiaHPA5+lVCdQktuAuus=;
-	b=4W0lPxmkbnRKnYbSHGUuv1JA88iZfsySw79CYGSoAdfUg0Hdm1K8lNrdOaTUrU1vwm51
-	 svQC9Q3u1E78XvR/pZ39VKDHECzA3Rq/cxKdzq+u6UrkEvETeZ5C++M3MptEV7GX5uZnu
-	 eKWlqUmnIj1iPmMhN9YdcoPbLh+fpofD88/5s+aBDP8vuYNl1zy/LxQDib9izAOcucDU0
-	 4Acc6YGG4+D0Sjk6NxXdqhBJlLJ7ydLmXXhvjVgQisgwjbQLXnZKaKMu16vP6p1CycHuQ
-	 piNsmXIhKjCFgMl18qyXtezUtr6ceawH8fr1+6hUM0lAmc/6BUjONyr1QtF9EzhtcEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+	b=da/9GXWJXZf3FMMtgMY/1SHnxosy4VlwDINPvvYYUEX5tYK1r9P7SCL30MaBnL20F4bh
+	 +zFavhgVgP/p36KrmUwKJ/8riGECPa4/UZ0lKK9cS6mFl67m42X88BA5YjijNdKJwsUL0
+	 9JxpO0kPNz7YFjgcW/7zl3H80hfZT4ygfTrg8k2jujNAfa2paJY69e9IjnwQSmaE1dYPW
+	 WWtkixNlVCD9ROGiujWPW7GDFpHwNbYdTKmbvggwhUwJlEyJwzup5x+21BTzKsN6JO34g
+	 8skcUhiDOiWnpoocXT0MlALUCpsSBGs/zwjfdw5kBkjgl0VAOXvsspDts6+slDDgLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBRfNDyw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IO5yCh/s";
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF47606A31D
-	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 14:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF79F606A320
+	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 15:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF79F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBRfNDyw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79E251F00936;
-	Wed, 16 Dec 2026 14:30:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431424;
-	bh=T/7sHUA2/TJy+CFrrb6grtbyiaHPA5+lVCdQktuAuus=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EBRfNDyw8PhmjF+luSVLFduy5i1pNg8o+1CYa5xB8YVAZXcLVQNnb1H4SxUzXeIE7
-	 rtyiA9wMb4R/h0Um9UdcGiYkpSZIS0bQYMRJspKjbwuEqY16ZqzAlPin8QnX0RdeZv
-	 pyZ9alTn2NJceKq+U1N6VXsrrIZoEFJ+IXYpX8OqEfJvIKh4MAIFfaLq5w+ySX6WIc
-	 UD/ykPHx6UAYjvSHOo+T+2bkmLR0XiOjwMkMoGexM/+kgk+r024975ldrshIJcXSFq
-	 S+j2jXi8VDCNAdE+Rr5+aMc8BpqcceC6DSauNuMEF+87Y31UzCkcPOiqKfZDKKf04y
-	 Z3l/p/6MIpiXA==
-Message-ID: <4621a6d94de36220a9accc2855069ca63f8b7204.camel@kernel.org>
-Subject: Re: [PATCH v4 1/2] nfsd: return GDD4_UNAVAIL on permission denial
- in nfsd4_get_dir_delegation()
-From: Jeff Layton <jlayton@kernel.org>
-To: Dominik Maier <dmnk@google.com>, Chuck Lever <cel@kernel.org>, NeilBrown
-	 <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo
-	 <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org, dmnk+artist@google.com
-Date: Wed, 16 Dec 2026 09:30:20 -0500
-In-Reply-To: <20261216135204.22245-2-dmnk@google.com>
-References: <20261216135204.22245-1-dmnk@google.com>
-	 <20261216135204.22245-2-dmnk@google.com>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IO5yCh/s
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso1384567eec.1
+        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 07:07:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797433661; x=1798038461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+        b=IO5yCh/sZ63cCo4KBGkUcWm7eErHQMu0vZaYKHdxNev22PHmL55gU4LaetP1JNg410
+         JqfBGgKhck/grArgbjjcsZ4S2TFQRYFohzBbR53fjfx4ut8U/KYVaEG0DIfmAJ/U5RWr
+         v7OxR0dkdxnoDBesjAWasElUfKS1PiZh/ehs2q+HLSjntR9bAsDcr0hr/X4rb+JSLLUV
+         uqZmnLVJx/40eGraekAQyfVsqAnPnfacGEfhU/0Mm4IRx2xiA37ViFGoj2Er13Z8poe8
+         +VPtrtgGcjdLxD0kk5Dlur23dAu5z6OWzcsma+lBl2ms13/jcmrukzXyjgy5AelT1ROc
+         1ewA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797433661; x=1798038461;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+        b=QGQ2gmuaNSu3uMLtvKdyS+5MLNCaDYWi0p3EgZoeJmUgU0fx9yy0qVC9a3P7j6ABF5
+         b+FhzEugBH5wZcVG9T+wDKngnZtsHLIoQBBKvBvRVnsorEbBc6AmLRmENaAX+LZW3XeE
+         5g48rO5qhTisYtPuEQ1yj27MIgM+rQRa4BvJqOfgK/BmyweruyRWl/nybNfNZFAnltGe
+         9ZPEyPI3k9ysZsw9LQdG+B+Jx3JeZHjbHAw0USGapBqZzSBD3ibSrrMzNm5zVpeRYptQ
+         sq1q1wcNA2ugR8dS4cWpN8FroU8X11N4okjMaKk7egNwV8hxYRuvj9804JUqS7fBL/rS
+         Hv8g==
+X-Forwarded-Encrypted: i=1; AL+hErHPz1zg91LwZH5rYNUjfAsQxfE7FFxOz+NEkQwujGFgEJlrU2oLJ3+2R0XM/rNV/8nKJNnH9vU2K78=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9XotzT5zPAtLGDo3FYydh86JXk6cj+UteHTtjyBZjO+B4itgI
+	e0Kl/yvdgER48dDE/EYr8pHalV3RJ6rrdgTcbDJRgnoWhur2dGO+SwPM
+X-Gm-Gg: AZFdTZdYPVQMoBnOsaEl12l7maZYK3WdI/T7He5nJikjaxdPDC6SMmSqQQy9n0jSb0b
+	Lk/+0Ip8sDuF8um3EIxaqQxHc7uaGRT1WJUWnVyYiLc6tgcHZXnYoHTtVU4YPjrg4pywErXJZ2B
+	vp1rvz9dO4pQNT9yGA6wrVK/KMQg9NEWsHZmYZatsbKSSb/kzf2p2zn9e3VZX0g57A1JeCa1bAB
+	6BkuLRwGhgtzg4rfo42PLMrRUyx6RAIj/dWSC7eM+8xihyqvl2HRuoYCpcZTdbo//XN16VXsrcs
+	cjmrd6utPm7Y5R1tTkd0N+B3Cg2q2HXJv6J+QajyyJaDegA+TAG5JjFAwZ890Co8V6nyEFZshiH
+	C/v+Yg7lsDBOcjLr7vAazebUzwv4XVoqAfqP3uY8gLFgmCt6O2TWW62Y3mD6os3L/nriS1wus4j
+	RfC2GDADzkQljvmSDjn+XagldpmpYzT4n9GrykIOFooxzpLAcRf/9O7gt1Qp/rcBu9Jgd4EKMIJ
+	0RC2nFHZU2qknmTGSlNlFxHDBoxX0ggkX9+EQ2qBnimqfrdS1F/Bbzb4hZHRF0AH7buB1rbLQip
+	nl7PCgMTaeX6PfgWgDF+AYUlq/ftxwxD/lX+6iYkWNmf2oeDiJzhn6JqIGzkyhxZROHQSoxfEIn
+	CVs+alpJs+CnV/JWk+wGTsmKRjwrHyilbDcaWsCbDjAasuHAp7vDhR3UlcoM=
+X-Received: by 2002:a05:7300:430d:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a57696ad2mr3412880eec.17.1797433660857;
+        Wed, 16 Dec 2026 07:07:40 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:07:40 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: jlayton@kernel.org
+Cc: cel@kernel.org,
+	alex.aring@gmail.com,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	neil@brown.name,
+	okorniev@redhat.com,
+	dai.ngo@oracle.com,
+	tom@talpey.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	mjguzik@gmail.com,
+	zhaogongyi@bytedance.com,
+	hi@tychen.cc,
+	linux-fsdevel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v6 00/10] filelock: share nfsd's delegation recall filter
+Date: Wed, 16 Dec 2026 15:07:20 +0000
+Message-ID: <20261216150730.96063-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -138,87 +120,163 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-16 at 14:52 +0100, Dominik Maier wrote:
-> Failing a directory delegation request with access denied aborts the
-> entire NFSv4 COMPOUND and breaks client stat() on search-only (mode
-> 0711) directories or when an LSM or fanotify denies the open with
-> -EPERM.
->=20
-> The Linux NFS client places GET_DIR_DELEGATION before GETATTR in one
-> COMPOUND and does not expect NFS4ERR_ACCESS or NFS4ERR_PERM from the
-> delegation step.
->=20
-> Jump to a shared out_unavail label returning NFS4_OK with GDD4_UNAVAIL
-> on nfserr_acces and nfserr_perm so the trailing GETATTR still runs.
-> Return other errors such as non-directory or stale filehandles directly.
->=20
-> Fixes: 8b99f6a8c116 ("nfsd: wire up GET_DIR_DELEGATION handling")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Chuck Lever <cel@kernel.org>
-> Signed-off-by: Dominik Maier <dmnk@google.com>
-> ---
->  fs/nfsd/nfs4proc.c | 32 ++++++++++++++++++--------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
->=20
-> diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-> index 4b433794e6dc..f6f33cd8b1c5 100644
-> --- a/fs/nfsd/nfs4proc.c
-> +++ b/fs/nfsd/nfs4proc.c
-> @@ -2952,6 +2952,8 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
->  =09__be32 status;
-> =20
->  =09status =3D nfsd_file_acquire_dir(rqstp, &cstate->current_fh, &nf);
-> +=09if (status =3D=3D nfserr_acces || status =3D=3D nfserr_perm)
-> +=09=09goto out_unavail;
->  =09if (status !=3D nfs_ok)
->  =09=09return status;
-> =20
-> @@ -2970,6 +2972,21 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
-> =20
->  =09gdd->gddr_notification[0] =3D requested & SUPPORTED_NOTIFY_MASK;
-> =20
-> +=09dd =3D nfsd_get_dir_deleg(cstate, gdd, nf);
-> +=09nfsd_file_put(nf);
-> +=09if (IS_ERR(dd))
-> +=09=09goto out_unavail;
-> +
-> +=09gdd->gddrnf_status =3D GDD4_OK;
-> +=09memcpy(&gdd->gddr_stateid, &dd->dl_stid.sc_stateid, sizeof(gdd->gddr_=
-stateid));
-> +=09gdd->gddr_child_attributes[0] =3D dd->dl_child_attrs[0];
-> +=09gdd->gddr_child_attributes[1] =3D dd->dl_child_attrs[1];
-> +=09gdd->gddr_dir_attributes[0] =3D dd->dl_dir_attrs[0];
-> +=09gdd->gddr_dir_attributes[1] =3D dd->dl_dir_attrs[1];
-> +=09nfs4_put_stid(&dd->dl_stid);
-> +=09return nfs_ok;
-> +
-> +out_unavail:
->  =09/*
->  =09 * RFC 8881, section 18.39.3 says:
->  =09 *
-> @@ -2982,20 +2999,7 @@ nfsd4_get_dir_delegation(struct svc_rqst *rqstp,
->  =09 * return NFS4_OK with a non-fatal status of GDD4_UNAVAIL in this
->  =09 * situation.
->  =09 */
-> -=09dd =3D nfsd_get_dir_deleg(cstate, gdd, nf);
-> -=09nfsd_file_put(nf);
-> -=09if (IS_ERR(dd)) {
-> -=09=09gdd->gddrnf_status =3D GDD4_UNAVAIL;
-> -=09=09return nfs_ok;
-> -=09}
-> -
-> -=09gdd->gddrnf_status =3D GDD4_OK;
-> -=09memcpy(&gdd->gddr_stateid, &dd->dl_stid.sc_stateid, sizeof(gdd->gddr_=
-stateid));
-> -=09gdd->gddr_child_attributes[0] =3D dd->dl_child_attrs[0];
-> -=09gdd->gddr_child_attributes[1] =3D dd->dl_child_attrs[1];
-> -=09gdd->gddr_dir_attributes[0] =3D dd->dl_dir_attrs[0];
-> -=09gdd->gddr_dir_attributes[1] =3D dd->dl_dir_attrs[1];
-> -=09nfs4_put_stid(&dd->dl_stid);
-> +=09gdd->gddrnf_status =3D GDD4_UNAVAIL;
->  =09return nfs_ok;
->  }
-> =20
+With F_SETDELEG the owner of a file can make unlink(), rename(),
+chmod() and chown() of it hang: remove the delegation when it is
+recalled and set it again right away. The new delegation was never
+broken, so __break_lease() keeps waiting for it. nfsd already keeps
+recently recalled delegations in a bloom filter, but that filter is
+private to nfsd.
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Move nfsd's filter to fs/locks.c and use it for both nfsd and
+F_SETDELEG, with one pair of filters per superblock. When a delegation
+being broken is removed, record its key; refuse a new delegation while
+its key is in the filter. Refuse changes to an existing delegation once
+an unlock is pending. The record and lookup for the local lease path
+are serialized by the inode's flc_lock.
+
+Changes in v6:
+- key the filters on a hash of the filehandle that exportfs_encode_fid()
+  returns, and of the inode number and i_generation only if it returns
+  none, so files in btrfs snapshots no longer share a key (Tianyi, Jeff)
+- compute the key only where sleeping is allowed and keep the hash in
+  nfs4_file and in a new file_lease field, fl_deleg_hash (Jeff)
+- FILE_LOCKING selects EXPORTFS
+- keep the filters per superblock, so that filling them on one
+  filesystem no longer refuses delegations on the others (Jeff)
+- inode_set_generation() also gives the delegations on the inode the new
+  key, and carries a blocked key over when the inode has no lock context
+- check the filter after leases_enable, so F_SETDELEG still fails with
+  -EINVAL when leases are disabled
+- say in patch 3 that F_SETDELEG now fails with -EAGAIN for 30 to 60
+  seconds after a recall
+- delegation_blocked() takes the key along with the inode
+- Link to v5: https://lore.kernel.org/r/20261215081231.96219-1-dennylin0707@gmail.com
+
+Changes in v5:
+- move nfsd's bloom filter into fs/locks.c and share it with
+  F_SETDELEG (Jeff)
+- drop the lease manager of its own for F_SETDELEG and check the
+  filter in generic_add_lease() for every delegation (Jeff)
+- use an inode-based key for both callers and carry a blocked key across
+  ext2/ext4 SETVERSION changes
+- age the filters by elapsed time
+- refuse changes to a delegation pending unlock
+- move the refusal trace into the shared lookup so nfsd refusals are
+  counted too
+- make the shared filters 1024 bits; nfsd's were 256
+- no Cc: stable any more, see below
+- new subject, was "filelock: don't hand out a delegation that was just
+  recalled"
+- Link to v4: https://lore.kernel.org/r/20261210234108.29596-1-dennylin0707@gmail.com
+
+Changes in v4:
+- note the inode again when a recalled delegation is given up or times
+  out, and block for two to four lease break times, as the breaker can
+  still be waiting after one to two
+- keep the time the filters were last swapped, like nfsd, instead of
+  dividing the time by lease-break-time, so that a change of
+  lease-break-time only changes how long they are kept
+- don't take the lock when the filters are empty, like nfsd
+- hash s_dev instead of the super_block pointer
+- Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin0707@gmail.com
+
+Changes in v3:
+- block new delegations after a recall in a lease manager of their own
+  for F_SETDELEG, like nfsd, instead of in __break_lease() and
+  generic_add_lease() (Jeff)
+- block for one to two lease break times (Jeff)
+- add a tracepoint for refused delegations (Jeff)
+- __break_lease(), try_break_deleg(), struct delegated_inode,
+  struct file_lock_context and the trace flags are not changed any more
+- new subject, was "filelock: don't hand out a delegation that is being
+  recalled"
+- Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin0707@gmail.com
+
+Changes in v2:
+- don't lift the block early, set it only once a breaker waits again
+- break the leases that are set while __break_lease() is waiting
+- Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin0707@gmail.com
+
+nfsd's key changes from a hash of its knfsd_fh to a hash of the
+filehandle that exportfs_encode_fid() returns for the inode. That one
+depends neither on the export nor on the parent directory, so nfsd and
+F_SETDELEG get the same key for an inode, and the knfsd filehandles of
+one inode share it. Like the knfsd_fh, it tells files in btrfs snapshots
+apart. Encoding may sleep, so nfsd computes the key before taking
+inode->i_lock and generic_add_lease() before taking flc_lock.
+
+The key is only as precise as the filesystem's filehandle. Filesystems
+without export operations, such as cifs and exfat, and handles larger
+than MAX_HANDLE_SZ get the inode number and i_generation, as in v5. A
+filesystem that fails to encode a handle only some of the time, as
+overlayfs can when an allocation fails, gives that inode two keys, and
+a request under the other key is not refused, as before this series.
+
+The owner can change i_generation with FS_IOC_SETVERSION on ext2, or
+on ext4 without metadata_csum, and the filehandle contains it. The
+SETVERSION paths go through inode_set_generation(), which gives the
+delegations on the inode the new key and records the new key if the old
+one is blocked. A real generation change starts the 30 to 60 seconds
+again; setting the same value does not.
+
+A recall that nfsd starts on its own, without a VFS break, records the
+key kept in nfs4_file, which is still the one from before a generation
+change, so a request under the new generation can miss it. The previous
+knfsd_fh key contained i_generation as well and had the same boundary.
+When a delegation is removed after a VFS break, lease_modify() records
+the key kept in its file_lease, which follows the generation.
+
+Patch 9 enlarges each filter from 256 to 1024 bits to reduce false
+positives with both callers adding entries. Patch 10 gives each
+superblock its own filters; they are allocated the first time a
+delegation is requested on the superblock or nfsd hashes an nfs4_file
+for one of its files, and nfsd holds a reference to them for its recall
+callback. The filters remain approximate, and the users of one
+filesystem can still fill its filters with repeated recalls.
+
+Nothing is marked for stable: the fix needs patch 1, which is larger
+than the stable rules allow. A backport would need patches 1 to 4 and
+6 to 8.
+
+The delegation tests in xfstests (src/locktest.c, generic/786 and
+generic/787) set a delegation again on the same inode right after a
+recall and fail with this. I will send a change for locktest that gives
+each of those tests a new file and retries F_SETDELEG for a while when
+it gets EAGAIN, since an unrelated inode can now hit the filter too.
+
+The series is based on nfsd-testing, because "NFSD: Report
+WND4_CONTENTION for a recently recalled file" changes the line that
+patches 1 and 5 touch in __alloc_init_deleg(). On mainline, only that
+line of context differs.
+
+Hungyu Lin (10):
+  filelock: move nfsd's delegation bloom filters into file locking
+  filelock: age delegation bloom filters by elapsed time
+  filelock: block new delegations after a recalled one is removed
+  filelock: reject changes to delegations pending unlock
+  filelock: trace delegation grants blocked by the bloom filter
+  filelock: add inode_set_generation() helper
+  ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
+  ext4: use inode_set_generation() for EXT4_IOC_SETVERSION
+  filelock: enlarge the shared delegation bloom filters
+  filelock: keep the delegation bloom filters per superblock
+
+ fs/Kconfig                      |   1 +
+ fs/ext2/ioctl.c                 |   3 +-
+ fs/ext4/ioctl.c                 |   3 +-
+ fs/locks.c                      | 267 ++++++++++++++++++++++++++++++++
+ fs/nfsd/nfs4state.c             |  98 ++----------
+ fs/nfsd/state.h                 |   2 +
+ fs/super.c                      |   2 +
+ include/linux/filelock.h        |  41 +++++
+ include/linux/fs/super_types.h  |   4 +
+ include/trace/events/filelock.h |  20 +++
+ 10 files changed, 357 insertions(+), 84 deletions(-)
+
+
+base-commit: b333863075709f5f14764c4cbd580a6873f74619
+-- 
+2.43.0
+
