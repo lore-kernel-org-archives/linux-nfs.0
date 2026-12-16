@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393423;
-	b=H0188k34Tnwj2+G8Hx3RA1ZblsSLoSnrroNE20eGc/PMOtpGgAldRIfW/BzBuZfBYqBy
-	 wGuZ8IKZmeFRoPI4NWs+VgeI+H2Q5NXBhdIPZr9Sv2n05Ql+20lwNKbycO0nfY/ewU2XZ
-	 oAdOU7cmVXuamsmG0VMMtCp0MbRabidcLslhRDl5EdiY+Sxwcvrpf21Pm2UnzAOiDtfG9
-	 gHWP1rHZI384iKJnWkELq+a9jl4WdJ/w5Af0DJi5pI7Yx2jCmeGMe8AohhOQT9C7Fdabn
-	 dzsvY9Ff94tH+J+3Y3qDBlIExT5LA/uKmsxiyh70TfYeRuuM0EyzQQLwQlW6QeIJNAA==
+	t=1797401825;
+	b=xoPwZX9dIapxV9fGYXwlmRvb+vdxqnCGrtU31/Oor4f8Wo9XB1MdKV431jwQbc7ME7Dl
+	 aZ78/FmjbR2xnIVivpSHQTAzLuhFI0uVr7jmEmM96rWJNarR+ZHMMadMGC02qTIBkSfB9
+	 sP3+F6QBFrwfgMqau4FHItLhzc+2tR0mgzJPtW4Knbvi1hSok1oQZmWsXtLrjGPSLLzqC
+	 mZtYrMnQLOLzpyA2KtXjxau405E6PjwT2sieeV/+yC8w4qx7ZJaBV3PJ7aasVMhvE3i7z
+	 +428Bi3f9j+1ci+tPM24oVCAJ3vL9m4w4bu+jxaLyr3nVwXqfl5IhxuPKM3vpFTboTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393423;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a7tu9pcJjop2pK4dfGpNRDD9YoWk4J5z03IZB04+Ecg=;
-	b=pllRZVR9Icx/jSVjpswmnOoDF/FAqKdIJBMT1WHQpDfOu7+NKgeFFIQeBo9AouvbN9Bn
-	 22lPOKneq12orpbt/aJu5fZsbKPD/quPVbcJFVPzSdj+9QANkIy6AJLCZUHrvZMvKTp/H
-	 H2+jfJfpMx+ncbeJth/l3xoarELMfRYIPphro9ltbWPU0lijrKneJFX8n8/86HR8jUh0B
-	 zZrLy+Iol3vU0RSb2OHv4qMiVEd0SSm+uelTTFE4KRD4xPk1taQPAj6LPx0Xgsnw7kowZ
-	 j4c9fBXtOGOEfw+1rJi91qH4ESoC4XeS/JPH9vaT8qkgLnV/FI+e0uofv8Y78xgeFKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401825;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=JSXZ4YgndEdFXkqMh5k1+IpGB38qfu6p7QSDNcddsow=;
+	b=Bha74GyoZn7HlpTX+ArJuAgsQBRGRdD3uvfPmF7gk+q3pkeG94HhhLtB+gbmJ4a8kU9O
+	 iXHYmDNCgunHD0GNyhrw/Ysw5H36PiCuKdc6hjwCy07Oocy4+9Jbi9xkQCiTdN/UxyK9X
+	 DlTt5f3/3KOc5ChyU7hQrNzVpZzvqPrJUoeiwA38BlRZOZpZqp6ahzfJWNIHy6zcZMj9j
+	 xgJ+gjeudvlP1mv8zh9CViTP3jaMI6/zc43nmWqxwo+b0QKP7nJjEXSSoumUJvKQJhXQM
+	 pt7c+eI8aHgBAWPfxZ8Ioi1PBTYIIc7n2Adn6wSnYn6jPdYxTQsP3XzYr6VYlDp1efA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F5OI6Tt3;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231B2606A33A
-	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 03:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231B2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F5OI6Tt3
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797393417; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=a7tu9pcJjop2pK4dfGpNRDD9YoWk4J5z03IZB04+Ecg=;
-	b=F5OI6Tt3q3dIj9MsMibxDEhNPHQQeZy3+sF7XvGwHiDIiNKPhJ4XV7gMu5H+1BJpzGVCEbSTUo77uY9kmpbg6r+Ruledjng/ubZyHGX9fQrgKiuDjVZVGL33P0aGWWaA6luwVFr9zoT/hs2WbOhRa9/XNLkVlXgJ1IzLK/KodGU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=mengferry@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHWMcDt_1797393412;
-Received: from localhost(mailfrom:mengferry@linux.alibaba.com fp:SMTPD_---0XHWMcDt_1797393412 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:56:56 +0800
-From: Ferry Meng <mengferry@linux.alibaba.com>
-To: trondmy@kernel.org,
-	Anna Schumaker <anna@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	linux-nfs@vger.kernel.org
-Subject: [PATCH] NFSv3: use guarded creates to identify newly created files
-Date: Wed, 16 Dec 2026 11:56:50 +0800
-Message-Id: <20261216035650.75915-1-mengferry@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5FA606A31D;
+	Wed, 16 Dec 2026 06:17:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 05F3568D1C; Wed, 16 Dec 2026 07:16:59 +0100 (CET)
+Date: Wed, 16 Dec 2026 07:16:58 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org,
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 0/6] fs: free up FMODE_* bits
+Message-ID: <20261216061657.GD19999@lst.de>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org> <20261215080803.GA27604@lst.de> <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -60,121 +51,51 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-A caller may have permission to create files in a directory but lack
-write access to an existing log. On a dcache miss, nfs_atomic_open_v23()
-can issue an UNCHECKED CREATE before LOOKUP. The server can return
-NFS3_OK for the existing file. Setting FMODE_CREATED on that reply
-causes do_open() to clear the requested access mask.
+On Tue, Dec 15, 2026 at 11:45:08AM +0100, Christian Brauner wrote:
+> On Tue, Dec 15, 2026 at 09:08:03AM +0100, Christoph Hellwig wrote:
+> > Theres some other relatively low hanging fruit.
+> >
+> >  - FMODE_LSEEK should be able to go away now that the no_llseek
+> >    madness is gone
+> 
+> You suggested that already in 2022 and we pointed out in [1] that ->open() can
+> clear FMODE_LSEEK even though ->llseek is set. That hasn't changed:
+> 
+> * nonseekable_open() and stream_open() users that still have ->llseek:
+>   - 19 file_operations, mostly noop_llseek or generic_file_llseek
+>   - DEFINE_SIMPLE_ATTRIBUTE() with 72 users and the spufs variant
+> * fuse and xillybus call nonseekable_open() only for some opens
+> * proc_reg_open() clears FMODE_LSEEK for entries without ->proc_lseek
+>   and proc_reg_llseek() relies on that
 
-             O_WRONLY | O_CREAT | O_APPEND on the log
+Ah, right we haven't kill noop_llseek yet, I grepped for no_lseek,
+which wen't away.
 
-    Before                          With this patch
-    CREATE (UNCHECKED)              CREATE (GUARDED)
-        |                               |
-        v                               v
-    NFS3_OK                         NFS3ERR_EXIST
-        |                               |
-        v                               v
-    Set FMODE_CREATED               LOOKUP finds the file
-        |                           FMODE_CREATED stays clear
-        |                               |
-        +-> Spurious IN_CREATE          +-> No IN_CREATE
-        +-> Skip MAY_WRITE check        +-> Check MAY_WRITE
+> >  - FMODE_32BITHASH / FMODE_64BITHASH are a weird side-band to
+> >    pretend nfsd is a compat process for ext4 and now the nfs
+> >    client.  If nfs is switched to only look at them in readdir
+> >    and store the plain offset in seek only like ext4 it could
+> >    simply be passed in the readdir context.  If not we could
+> >    either shoehorn this into task_struct similar to the actual
+> >    compat tasks, or look into also passing flags into lseek,
+> >    which would be a bit ugly.
+> 
+> ext4 doesn't just store the offset in ->llseek() though.
+> ext4_dir_llseek() validates the offset against the width and nfsd
+> seeks before it calls iterate_dir().
+> 
+> So for the readdir context to work ext4_dir_llseek() would have to
+> accept offsets up to the 64 bit EOF unconditionally and
+> nfs_llseek_dir() would have to leave the cookie vs index decision to
+> nfs_readdir().
+> 
+> IOW, not cheap wins.
 
-Use GUARDED for non-exclusive creates. Keep the EXCLUSIVE verifier for
-O_EXCL and allow it to fall back to GUARDED. If the server supports
-neither mode, report that error instead of treating an ambiguous reply
-as proof of creation.
-
-On a non-exclusive EEXIST, look up the existing name even if the caller
-supplied a cached negative dentry. The failed create has unhashed it.
-Return the lookup result to the VFS for permission checking and any
-requested truncation. If the name disappeared in the meantime, let the
-VFS retry the userspace open.
-
-Fixes: 7c6c5249f061 ("NFS: add atomic_open for NFSv3 to handle O_TRUNC correctly.")
-Signed-off-by: Ferry Meng <mengferry@linux.alibaba.com>
----
- fs/nfs/dir.c      | 12 ++++++++----
- fs/nfs/nfs3proc.c | 19 +++++--------------
- 2 files changed, 13 insertions(+), 18 deletions(-)
-
-diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index 49437037f948d3a3e9dc50da0baad714ae6757cd..83b109a2549610f474a082b07a0e62ce3caae93d 100644
---- a/fs/nfs/dir.c
-+++ b/fs/nfs/dir.c
-@@ -2326,8 +2326,7 @@ int nfs_atomic_open_v23(struct inode *dir, struct dentry *dentry,
- 	if (open_flags & O_CREAT) {
- 		error = nfs_do_create(dir, dentry, mode, open_flags);
- 		if (!error) {
--			/* With UNCHECKED mode, a server may return NFS3_OK for
--			 * a pre-existing non-regular file (e.g. a symlink).
-+			/* A server may return a non-regular file (e.g. a symlink).
- 			 * Let the VFS handle it; calling finish_open() would
- 			 * hit no_open() and return -ENXIO.
- 			 */
-@@ -2335,15 +2334,20 @@ int nfs_atomic_open_v23(struct inode *dir, struct dentry *dentry,
- 				return finish_no_open(file, NULL);
- 			file->f_mode |= FMODE_CREATED;
- 			return finish_open(file, dentry, NULL);
--		} else if (error != -EEXIST || open_flags & O_EXCL)
-+		} else if (error != -EEXIST || open_flags & O_EXCL ||
-+			   !d_is_negative(dentry))
- 			return error;
- 	}
--	if (d_in_lookup(dentry)) {
-+	if (error == -EEXIST || d_in_lookup(dentry)) {
- 		/* The only flags nfs_lookup considers are
- 		 * LOOKUP_EXCL and LOOKUP_RENAME_TARGET, and
- 		 * we want those to be zero so the lookup isn't skipped.
- 		 */
- 		res = nfs_lookup(dir, dentry, 0);
-+		if (error == -EEXIST && !res && d_is_negative(dentry)) {
-+			d_drop(dentry);
-+			return -EOPENSTALE;
-+		}
- 	}
- 	return finish_no_open(file, res);
- 
-diff --git a/fs/nfs/nfs3proc.c b/fs/nfs/nfs3proc.c
-index b5aa3100b6270e04c8ab1d66960b04da75813219..adbb27079ea36fc13b6c14bad8c435c90f92c744 100644
---- a/fs/nfs/nfs3proc.c
-+++ b/fs/nfs/nfs3proc.c
-@@ -355,7 +355,7 @@ nfs3_proc_create(struct inode *dir, struct dentry *dentry, struct iattr *sattr,
- 	data->arg.create.len = dentry->d_name.len;
- 	data->arg.create.sattr = sattr;
- 
--	data->arg.create.createmode = NFS3_CREATE_UNCHECKED;
-+	data->arg.create.createmode = NFS3_CREATE_GUARDED;
- 	if (flags & O_EXCL) {
- 		data->arg.create.createmode  = NFS3_CREATE_EXCLUSIVE;
- 		data->arg.create.verifier[0] = cpu_to_be32(jiffies);
-@@ -372,20 +372,11 @@ nfs3_proc_create(struct inode *dir, struct dentry *dentry, struct iattr *sattr,
- 
- 		if (status != -ENOTSUPP)
- 			break;
--		/* If the server doesn't support the exclusive creation
--		 * semantics, try again with simple 'guarded' mode. */
--		switch (data->arg.create.createmode) {
--			case NFS3_CREATE_EXCLUSIVE:
--				data->arg.create.createmode = NFS3_CREATE_GUARDED;
--				break;
--
--			case NFS3_CREATE_GUARDED:
--				data->arg.create.createmode = NFS3_CREATE_UNCHECKED;
--				break;
--
--			case NFS3_CREATE_UNCHECKED:
--				goto out_release_acls;
-+		if (data->arg.create.createmode != NFS3_CREATE_EXCLUSIVE) {
-+			status = -EOPNOTSUPP;
-+			goto out_release_acls;
- 		}
-+		data->arg.create.createmode = NFS3_CREATE_GUARDED;
- 		nfs_fattr_init(data->res.dir_attr);
- 		nfs_fattr_init(data->res.fattr);
- 	}
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+The slightly more ugly suggestion about to just use the task_struct
+would still be pretty easy and fit how this is done for the compat
+ABIs.
