@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421014;
-	b=B7O5X91EQAznB3iI4LakP3tEAveYGx4+n9JuR4tOyJgVIdfZZINHIdmHCqdMm1l7P7JC
-	 SmIcWkBOTqy1fR+yMgloc+nGlGYgB6EOfrwpRpYhf1E3NbIodehUxqjSYw3o04zVUtDxa
-	 pK1yHuRo6W6lrCMwze0dAnmT2Y4/hZeZcnLMpGF8f9+K98uNjkFVINFz7z4AvldLZC9OR
-	 x0raRB+zepflfu3YIGXD8frotsk5sslWDk45MSM0JYf7tmDsuT3VzYKra49P3evqUnuwc
-	 c2AD/JFQYXMHLgFNq7ojexp0oPyENYikmJ595VzKvxlj7Vd6sW0C+CuTn+kJrYhZc0A==
+	t=1797429127;
+	b=GoJfw01Ng5//WBptYAo8PQM9PU1StOReBgbVt0Gu1v1S1umMmAOCYM2CWEaB8JGi8Q7F
+	 sq3dZkQHEOfgWYxhZxS2g3LaHHtvv4zoLefsng8Qu6GmxZXIwrwYCh6RwkgebBkNoBHZw
+	 8Ccfm+wvWWnCxIsKEka/homU5I5wZSsw7RSLxkx1i7XnCtNK43GnFy6GvHWoX8cmmOByu
+	 Fro67O5keKvblrri2T1QuZnojjhPfIxdUOCA4gzvF0LoFz8w1Wsi0EG1bpWMLc495x3vO
+	 b30cUVsTGXq/jC5jVOG/FXY1DxoDbtg8C31qHCIk0405JluSLPi7S3QQDjdK4LN+7IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421014;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
-	b=WhyUZ+Lh2Dl/3rMpUh//VKfAm6870LMlU//VymrkLjB4Z9VLOXxI/OiLQfmIOGLGZohB
-	 ZIHNbEvzGuQVHAFdm+gHqiDiWHm2x2tsMfwz+z3S4UOLYehHgNZXagPcNBo156OYPOMTx
-	 TpZipk50gHvYSyFGuEMfCG4rU1JFVUt32XC2fx3GVOmA1T514n928J80pldkXbntYll7K
-	 O/l1oniWAe+LZrSmeSAodX8yhTv2VtyXW5PdODWcU/MhC9dLloVn3C7PsIJaDqdF9dSrp
-	 vcbbs3lDf0OMKcZAIQNFMx+zDC3IyNxIReyIRxWnIzr4ezfImXc+E9i0KQ7tW51yeww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=PHK8DJ6c/+m1u0Nq7he/ADYy6XSsGcrKZBWQy6ZVhRM=;
+	b=FoM3aAUkuHqrg8WDY2NoXeCVJIi9qvF6BpNdbyGIQQvVla2leUhJ+qBlQlVjMFPHkKxf
+	 ioILhUTJooa5G2QeciCjtdDpAOVBPUtfRqxDyka9stmpahtWKQ7Qd0crCJVPLF3giy4Ye
+	 MmWvR0qTvubRlfHjeGp3qrVfeY4IMW1uGDhnR7vtF+AvYNDJw+IBhMTnsi8QXtF8wpn/Y
+	 r+9aA+KIHKh2CwKlvnADwkkkrTW8nudkvDyiLmIyLC98gnYPUHGGHHYRNsQ/uwwfeTbs7
+	 0d2YE3zcu+yPr7tVN7LEimd5PB5BqkYUnzxsBamcMB4StPS6AX19DTGB8eHZMOPYpSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsYsTxp6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZPO8wzUk;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2AA606A31D;
-	Wed, 16 Dec 2026 11:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD80F606A332
+	for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 13:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD80F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsYsTxp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 998A51F00936;
-	Wed, 16 Dec 2026 11:36:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421014;
-	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DsYsTxp6mbpI7Rl3agz8NztL7kGJBVQJig/KgzA8OM0tmbXBU4tRKlkxpGUZH3/JH
-	 PmaezbToEk7vZQAoUgyvpKYkwG/0YIrAeSSG0+NUIt7bPsTc1QFqYeH1YDzcweU5y+
-	 FAunsnoitDFuHya6bERu5CRfxqM+w47CczpbxigADNX72tWV/tNhBXuo/Ydyba7v1c
-	 bxMhD+Mci/9dI/cC5u2p7Sds5DyZvBu3N9HdEST57DJ0+hejXtQi+L17b6WgVjsM95
-	 ouWjFlGMtnILiPOdEYX6o7Wd7Q4nTEQcF76swUV1gWwh1d4FsOWYlYXKUjxTqpzlKF
-	 Pjo/oLk2+XIgA==
-Date: Wed, 16 Dec 2026 12:36:48 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Amir Goldstein <amir73il@gmail.com>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-mm@kvack.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
-Message-ID: <20261216-schon-rangordnung-mitlaufen-10e3d11e62ae@brauner>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZPO8wzUk
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso15174475e9.3
+        for <linux-nfs@vger.kernel.org>; Wed, 16 Dec 2026 05:52:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797429125; x=1798033925; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PHK8DJ6c/+m1u0Nq7he/ADYy6XSsGcrKZBWQy6ZVhRM=;
+        b=ZPO8wzUkqaXYLiq5l0FFjiAh5zWZ7P+fHVbhcDZCLTt3dw08fUQiBA9waqcPX1hi46
+         64yuJw+LjkfthU5zELMbFOzJlaZUT28+XUFoOKLoNVjJZgflTiDGlX0TxdRmgWubPVkj
+         Vt9ki37HOkYHa3rFLVAnan9Caf3H/xj2WkvFdh+RZL95M+b3XGM+czDElHAlK65MhDmS
+         h+jNTHYjRc/Zd8ibsst+Wupoxr0xhbKhJ5G3Lpw694gqUdaBqgFxTVV3N7Ah5e1G5D8W
+         3Uf3JtUBh7mIRsTNFWwd4N8acU2pcdvgOJ+ObFpsO4SiyHr3cssAkWHmISVuGVrDpjD+
+         4VVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429125; x=1798033925;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PHK8DJ6c/+m1u0Nq7he/ADYy6XSsGcrKZBWQy6ZVhRM=;
+        b=NsZRW2qobVs7k8flB5wul6lTdbmcJWTAhdkXjsOxaOjribqyTcGUDDwIre1VIvdhXj
+         H1LVEsaVOB7qjcTQ/jsMlozooCGozbIwwGrjVKie/tgEpUDCypaIiICQpBV1jtx119FO
+         o3rLjE0yLATF55HKFhJtjdgqVcHAEBb3CvR5M39Eg6lobm6byTAR8gl2WD9/bdUix9zG
+         WeQOc3bZUjTg2B/iDUL4c7pRKSTr63sAh8l4pMrZspqcIIMCyXv5sW6gbE+xOqWtCaUZ
+         QJP+UbjldWtnApHC8tkfYmQ2f/rHbEsBqTinOCoFYZTXSf0fhXx9zzt438r/iYei5IlT
+         Q3Qw==
+X-Gm-Message-State: AB4q+uGHmqduZAkjHSWuUOeXEQHGR092n3nlYvaRb9/fRWL9OS+FboQ6
+	isjyDYHk03y+Y792jO6fsf3t0GFj3Y4K6dD3HRJT3/MFO6noFS7f3l26AvvytbI43K+q0eK6Mw=
+	=
+X-Received: from wmcq8.prod.google.com ([2002:a05:600c:c108:b0:4bc:960b:72db])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:699a:b0:4bd:9135:5a95
+ with SMTP id 5b1f17b1804b1-4bd92c778cemr54218735e9.2.1797429124872; Wed, 16
+ Dec 2026 05:52:04 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:52:01 +0100
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -60,36 +74,51 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216135204.22245-1-dmnk@google.com>
+Subject: [PATCH v4 0/2] nfsd: enforce search permission on directory delegations
+From: Dominik Maier <dmnk@google.com>
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
+	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org, dmnk+artist@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-I performance tested this particular patch thoroughly and it regresses
-things quite a bit:
+Clients can currently acquire NFSv4.1 directory delegations on
+directories they can read but not search, receiving child filehandles in
+CB_NOTIFY despite LOOKUP failing with NFS4ERR_ACCESS.
 
-│       row        │                    what runs                    │ f_ra (v1 6/6): faults / preads │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-8pread      │ 8 faulting + 8 pread threads, PROT_EXEC mapping │ −46% / −48%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fr-8-8pread      │ same, PROT_READ mapping                         │ −44% / −46%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-8pread-fa4k │ fault_around_bytes=4096                         │ −24% / −43%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fr-8-8pread-fa4k │ same, PROT_READ                                 │ −24% / −50%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-1pread      │ 8 faulting + 1 pread thread                     │ −10.5% / −25%                  │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-15-1pread     │ 15 faulting + 1 pread thread                    │ −11% (noise) / −23%            │
+Patch 1 declines directory delegations with GDD4_UNAVAIL on nfserr_acces
+and nfserr_perm via a shared out_unavail label so compound PUTFH +
+GET_DIR_DELEGATION + GETATTR requests continue to succeed, while
+returning non-directory and stale-filehandle errors directly. Patch 2
+enforces search permission, limits the owner permission override to
+regular files, and updates the nfsd_file_acquire_dir() kernel-doc.
 
-vma_has_recency() runs on every fault from lru_gen_enter_fault() and on
-munmap/MADV_DONTNEED once per young folio. With the flag next to f_ref,
-it reads the line that other threads write through f_ref and through
-f_ra.prev_pos which every filemap_read() updates. Moving it around
-doesn't really help either. So I think we should do what I had planned
-for a while soon: add f_xmode into struct file that can be used for non
-VFS FMODE_* flags for other _core_ consumers. I already had that work
-for a while and performance wise it holds up.
+Changes in v4:
+- Handle nfserr_perm alongside nfserr_acces via a shared out_unavail
+  label with the RFC 8881 comment in patch 1/2; drop Reviewed-by on 1/2
+  due to the nfserr_perm addition (Chuck Lever).
+- Document the read-and-search requirement in nfsd_file_acquire_dir()
+  kernel-doc in patch 2/2 (Chuck Lever).
+- Rebase on current nfsd-testing.
+- v3: https://lore.kernel.org/linux-nfs/20261130160419.2644777-1-dmnk@google.com/
 
-So I'll drop 6/6.
+Found with an AI-assisted code review tool (ARTIST) and verified in
+QEMU/KVM under KASAN, UBSAN, and lockdep over NFSv4.1 across 0755, 0711,
+0744, 0400, fanotify -EPERM, regular files, and stale filehandles.
+
+Dominik Maier (2):
+  nfsd: return GDD4_UNAVAIL on permission denial in
+    nfsd4_get_dir_delegation()
+  nfsd: require NFSD_MAY_EXEC when acquiring directory delegations
+
+ fs/nfsd/filecache.c | 14 +++++++++-----
+ fs/nfsd/nfs4proc.c  | 32 ++++++++++++++++++--------------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+
+
+base-commit: 959f772d0364d4890e5b435e904774e0c7b743ed
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
