@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519367;
-	b=shFHMk+hanBODkByXxVa230/uEYc56GEG6F2lLW2SSpM61TVA6YfYkuB8ATXv7ePnutK
-	 3YOdkinz8Q8dIKccIRkOXPrfQZW5smp0o2R3wL7dTt2tgmeHybLNkIHLoQ+25mJCJbJ8z
-	 VufJfw9gXmWLvswGHTDR0rxGjqPcMzfWZpGumTBlAikbx7rtBCONgIXcg7/kTnZQmC/SR
-	 oyajLe0s2cMljfidjLfkWcYMwwZKrXBCFlnlqfnciBT6wtMcTIibraJJ8F3uCwq9ejvcU
-	 wcwBjOqpTmsWHZmTyWR18Vtu9kSxBjJhjNtx3m3A+TKDZ6Ui6eE7QdTMVwb4vf9VloQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519367;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dG9Fm7XoazQXyAbVNo5XV0Jd3SQBl0YJiMINfvwNqF8=;
-	b=FjkTSyk9EtZOjnIvFRhMFxbtQuGrmwQrQlTnEMA1mwymZnNg3y7T5k8RkQCFC5UGFnx+
-	 0oV+rECxgxBGNFiUI9vMCAP85HogFEJzBI1BkoJ5LqiDreVvVBsmFgEYBaj3QVimkqFLZ
-	 VRERr5k2+PkLT2v/31kkzJJ4RdRLceO9ogHLKuDg7DruByOaPC08RoSCoCsf+qW73pTrB
-	 IYUVHBMqzmLPDwSmnKizMMpXiH76IavyC4bm0vm3NCqjtioSBrXvRk0s9NVC3JA06s2kt
-	 E3AlzxpGlYRHkDO6F/1ow7WcKUtJcFK6ynzxcmhxfIFgnSR/dZje59woRJSK65/z7ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eMjsoge5;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797521426;
+	b=HNHTT4C6Pdd+2xl/rA6bHSFn4XNc2IhKwxg35xK9Ign26VkzWPW3vGHYY/Wq4CxT3Qj6
+	 BjbTSfI2YIkKFLZyKuGZ+0rj0zRant2mnwaWz9uGheU+3NNy1B/CPPuVC6678qaQ2bOqv
+	 7auOAFqMxzpserv+tu9dfZ/qodK1v2It1wB6IusHH2kql82tEB8xT7WrDbnRmFc+Uj31A
+	 RzrrALEa/oBMwC7elRL4jxtQ1D7FYZs+P1OXmY3Vp5P+bJ0xlbUHOMVFlnqOJCZh+iyh0
+	 1OzVjH1ogTRPIPCh2NAO3lPg7QuBvHzwcdtP20UWEn154V3Mu/PUMR44Fuuh89PUHIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521426;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=VBjNJXjwpj8POEsLcP2Br9Klza+PpxIHoiVV+3e6DQE=;
+	b=mArrEw8oVUmFI3gzyQqhT6o/EwEnNo8+1/nF1sirMGhvW/wSyyvuT8l1Lgxb1sLlGJOz
+	 N3+sFE9kOzr4qb6Q/IQUOQbxJr21Gic/3uYO9pj0sLt+0Gn4bNLu4pswhDuSlCQbbWQrl
+	 MDbNgAcOXNA9MV8KCJqBIkConK81VqV3lGw48Q74I3YBWF7gEJzBfKGqI9eRh074uyPHy
+	 3Ij3AGecLZLtemmSffB8J4jD5X78LlASmxQtrMcpfNKsmVbvxXarSTOx931c3ynKIDmVR
+	 Lz3a28ls7yycbXEP1j7w0/2Fzr2F1ayPOQx22ZHCdQ+er1wuKO2EII7qfFdVJelH7gg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AHaXBAod;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jRYr15j9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A4D606A31D
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5A4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C00606A31D
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 15:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C00606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eMjsoge5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dG
-	9Fm7XoazQXyAbVNo5XV0Jd3SQBl0YJiMINfvwNqF8=; b=eMjsoge5Qi7bWJdXWw
-	S2RiETBDJSkdB+rvdeTKwGqijg55zx8yXux0sLq3fu3qlMYzX8MdujBnyeE7QGg5
-	+8VES/4BxdRwNqimXK92PR3B8Ljt6U/PdboyEP6nPP7OefTJWhtuj2VEh9kCh6Tr
-	f++9ZynWza01wZFY1kDR++X+U=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDHPaH19yNrlIWAPA--.17604S2;
-	Thu, 17 Dec 2026 22:55:50 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: linux-nfs@vger.kernel.org
-Cc: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH] SUNRPC: avoid quadratic Kerberos RRC rotation
-Date: Thu, 17 Dec 2026 14:55:49 +0000
-Message-Id: <20261217145549.3923415-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AHaXBAod;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jRYr15j9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797521425;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VBjNJXjwpj8POEsLcP2Br9Klza+PpxIHoiVV+3e6DQE=;
+	b=AHaXBAodEeJID6yMTnuC/IA99kIkF6sLKxlCkQeUe4pfnllWi/qLK/iElc6nl3QzAt3fVL
+	g5rU9JACc+nYrYjTiJjpPyv5zXZuN1uohtiKUZwkOtPXJVu1E/q1pV9Momh/j8PfdSFLDR
+	a4n37LnOs/70tIdK1jlf+LzcMWOA4Fo=
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
+ [74.125.224.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-523-COQ_qfgUMSKZRG8BAMvE3Q-1; Thu, 17 Dec 2026 15:30:22 +0000
+X-MC-Unique: COQ_qfgUMSKZRG8BAMvE3Q-1
+X-Mimecast-MFC-AGG-ID: COQ_qfgUMSKZRG8BAMvE3Q_1797521422
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67c58f18a42so36747d50.3
+        for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 07:30:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797521422; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Wy6q/qs/47UdLha2JCnEHQLljAkXxosAOlk+McVhvdg7fbr8MPrVKorMDpQwEnDROe
+         lnTYwlmasmjgKUBLAWsE2VAxJacAJsEstXUurh8T2uY5X4upLeo4gmqcEgr0rr4H6KiK
+         /6TdJ9Dfqx7Q2pKqkk97P73BTb1vea8qWKxVBCJyFtC43rXi2H7FynVDwLg5w3ApyAhc
+         3YbShXebo+7v0gN+cfv9co9T013D3OKZTs9OSIqhvWncvCg0Cy8+pm/OKjNinBpkno+P
+         /kW3fTHCYvumUw1hixtboMHiOhtV5gizNfKqzdmI1enrLb5bDOcr6h6FaoTKNegk3vFI
+         PAsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VBjNJXjwpj8POEsLcP2Br9Klza+PpxIHoiVV+3e6DQE=;
+        fh=mc6jP/deCNDHcOgWAy++Up8A1HV8Ep4u93QgBgVkcEE=;
+        b=NhR2lw+NaiIsa+MU1VRsXC7P1XF9yaVctYUVg5j0ffaGrYB3FrCwjjmSYLleIrHTvB
+         vXUszMXVgtZ4P7W+/KHahCQBbX5ykyd87lDWwgjVx8IH/tbZkTm/7ZnbIUlgeeMTVofZ
+         cm+m/5TNlVhycb6lVAorYpIalUPwqMx0slc6/nvEvQR4jIPe/jbH6m8U0MJM76XQNKF7
+         9WkPWYbgApsYKWd1RrMk0JJr8SfGNlhIHG6f705lZtcPZ9Mi4kYYrn4sOi1qJMPxgWL4
+         nXObURYXu1DWaK/kUpayscKlqOejpTPlUHzV5w9EInIsm1+WphrOt/RI736cPuz/O8aN
+         dzzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797521422; x=1798126222; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VBjNJXjwpj8POEsLcP2Br9Klza+PpxIHoiVV+3e6DQE=;
+        b=jRYr15j93Jro9pvUf4A0mR1IJCtj/xvaEMNhQ5fncCkTAc+nmQPOZFhNLlwSBnHE6y
+         ZLNcqS/O6oi2P5WyiLUextXTf3PqOLLOWAqLQNEy/H4nW8mIxkjZPXM9Z0C1EvFRuA5q
+         TuKmciSfC3/f/LIfn/weFa+j02txol0l6QEHXlvSbxCROeSoshflJtnj0c66I2MBNe+O
+         beW8BgNHyaybUV9Ekwp8PpyyauxxqMLClZGuWc2i2WLXszQ/cQUR9g9xGTVBYZSfzr6A
+         knGK4/RXqOfaYeGvxU+EPuQENK0xDc6yTSd4II9qMuOzOU5JYA4rpPsEpzt394xtmJTw
+         uAhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521422; x=1798126222;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VBjNJXjwpj8POEsLcP2Br9Klza+PpxIHoiVV+3e6DQE=;
+        b=iLhJv8t7E5utyElFXmgz3ZpMl16r/qYKXo7Hmx/rn+Gesv4LDAeYiiZQM/NUsq2KHu
+         U35wNODaQu08YeF22ipcoVwjmz2dpB3Y17GyQiPkW/asWZ3MrDoBAOOR+X83A4GtBLL+
+         TyK4ETTC+0uNmSjndZcdAFLmf2vIvHYtGGDG/j3dstOHjC4kTz6XJRc3FZFgmTztEODN
+         PsOCVboEFqQkssu/kRqe5ObUM+6ySJWnNK0GEtzvRoA1Z8gmfymiaNo/euuq+SPFxHYT
+         ODz4oVZPQUak34sLmUgS8eFqaUdN4xZG+sj4Du6rMnjQJnc4FDx66TCPPZpPKwTAlu6/
+         TELA==
+X-Gm-Message-State: AB4q+uGEeEgfImW7YY/pz9zlRgW5y/PiBeupEbCJlkr84ExR9z1eaCZT
+	ntr82PATSCoXKQ3ElSxHHv9O1+M2S89jYmNy8HYWCoWDthq0cnFOo1tHra5KV4fCrdxyCq2tMLB
+	C4YWMueuWqLTzqYZAj17/MZ4ygII4omOxPwzOdYwcul+S7yLiFnB3E8E/5IuXTabaaVO3G0z0SF
+	eNN68Sa5UKWZbCjEHzfpLGESbNsJnsHXCMrCIH
+X-Gm-Gg: AZFdTZdDLI9/2Ojx+0HPKWDkCopeSanm2MJUK/7/vBWGWV4MIhfsG9PvRRKqiskz1xw
+	Ei6NA15YRv9mjg6WQX867E8vf90QSmi30/glHhaEtiZDEItuCcmnvBHv3d0J89+Mtd1URMUWO0y
+	hLBYHFbBvUkT35n659dU4m6amF6MGhvFe8PrgPBYgUj1DuL5bHBUvqBfQwWSEUHcBnWXTjGThha
+	SYNWVdifG29hqo/7KxuEaIL+v2DpcrP6B3bu3JwH2rNHqZg+nPqWAdh7Y7VzCO/0giSObN/yqM4
+	BiXr6HKi79fh8yL7
+X-Received: by 2002:a05:690e:14c1:b0:67c:15e3:3eaa with SMTP id 956f58d0204a3-680bd5bf530mr697201d50.53.1797521421870;
+        Thu, 17 Dec 2026 07:30:21 -0800 (PST)
+X-Received: by 2002:a05:690e:14c1:b0:67c:15e3:3eaa with SMTP id
+ 956f58d0204a3-680bd5bf530mr697179d50.53.1797521421319; Thu, 17 Dec 2026
+ 07:30:21 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -61,200 +122,83 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHPaH19yNrlIWAPA--.17604S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Jry8trWrCrW3XFW5uFWDXFb_yoWxJF4DpF
-	WYgr90vr4fJF12qrnYyF1rXr1ftwn2kr1xGrZrWrs7Zr4rKrs2vFyIg34Fgr1UWr1fWa4U
-	ta13uF47Kwn7Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UuHqsUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hfe7Gsj9-fj-gAA3C
+References: <20261217113517.24892-1-zakinko@snowrabbit.org> <20261217113517.24892-2-zakinko@snowrabbit.org>
+In-Reply-To: <20261217113517.24892-2-zakinko@snowrabbit.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Thu, 17 Dec 2026 16:30:10 +0100
+X-Gm-Features: Aa3M54pNdd78wJSTzjWLkUsqqB5Ow4YfSbuGqG3VfdvqAAki5jXThv6PV2VCl5E
+Message-ID: <CAHc6FU7mdXxkzCHKmP_PEMCRpXjSE7EZy4VHQhxPv4mpZO1HMw@mail.gmail.com>
+Subject: Re: [PATCH 1/3] nfsd: leave the umask to the VFS in NFSv4 creates
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: linux-nfs@vger.kernel.org, cel@kernel.org, jlayton@kernel.org, 
+	neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, 
+	brauner@kernel.org, bfields@fieldses.org
+Content-Type: text/plain; charset="UTF-8"
 
-gss_krb5_unwrap_v2() applies RRC by repeatedly rotating the XDR buffer in
-32-byte steps. Each step walks the token, so a large token with a high RRC
-requires work proportional to the token size times the number of steps.
-An authenticated RPCSEC_GSS client can keep an nfsd worker busy in this
-path before the private-body integrity check rejects the request.
+On Thu, 17 Dec 2026 at 12:44, Showta Ishizaki <zakinko@snowrabbit.org> wrote:
+> Since commit 5aa8fd9cea2e ("fs: add a new SB_I_NOUMASK flag"), an NFSv4
+> mount sets SB_I_NOUMASK instead of SB_POSIXACL, which tells the VFS to
+> leave the umask to the filesystem. nfsd only looks at IS_POSIXACL(), so
+> when an NFSv4.2 mount is re-exported it strips the umask before
+> forwarding the create, and a default ACL on the directory underneath can
+> no longer override it.
+>
+> nfsd does not need to strip it at all: vfs_create(), vfs_mkdir(),
+> vfs_mknod() and dentry_create() go through vfs_prepare_mode(), which
+> calls mode_strip_umask() with the same current_umask(), and
+> nfsd_create_setattr() drops ATTR_MODE afterwards. This also lets
+> S_ISGID be stripped before S_IXGRP goes, the order vfs_prepare_mode()
+> wants. On tmpfs without POSIX ACLs, a caller outside the directory's
+> group creating 02775 under umask 010 used to get 2765 and now gets 0765.
+>
+> With tmpfs exported, mounted over NFSv4.2, re-exported and mounted
+> again, and "setfacl -d -m u::rwx,g::rwx,o::rwx" on the directory, umask
+> 077 creates files as 0600 and directories as 0700, where 0666 and 0777
+> are expected. It passes on 84d2b696236c, the parent of 5aa8fd9cea2e, and
+> fails on 5aa8fd9cea2e. With this patch it passes on nfsd-testing
+> 959f772d0364, and pynfs gives the same results as without it.
+>
+> Fixes: 5aa8fd9cea2e ("fs: add a new SB_I_NOUMASK flag")
 
-Use an in-place linear-time rotation for large shifts while preserving the
-existing small-shift path and modulo handling for every 16-bit RRC value.
-Propagate XDR buffer helper errors so malformed buffer layouts are rejected.
+Can you please also move mode_strip_umask() back into fs/namei.c and
+make it static again?
 
-Review of the XDR rotation path found the repeated token walks. A QEMU
-NFSv4.1 sec=krb5p workload confirmed the impact: eight clients sending a
-high-RRC token with an invalid private-body tag delayed an unrelated lookup
-to 6.6 seconds, while the RRC=0 control took 6.1 ms. The patched high-RRC run
-took 4.1 ms. The proxy modified the token; the kernel was not modified and no
-error injection was used.
+> Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+> ---
+>  fs/nfsd/nfs4proc.c | 3 ---
+>  fs/nfsd/vfs.c      | 3 ---
+>  2 files changed, 6 deletions(-)
+>
+> diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+> index 4b433794e6dcb..e396245b8fcce 100644
+> --- a/fs/nfsd/nfs4proc.c
+> +++ b/fs/nfsd/nfs4proc.c
+> @@ -377,9 +377,6 @@ nfsd4_create_file(struct svc_rqst *rqstp, struct svc_fh *fhp,
+>                         dput(child);
+>         }
+>
+> -       if (!IS_POSIXACL(d_inode(parent.dentry)))
+> -               iap->ia_mode &= ~current_umask();
+> -
+>         /*
+>          * For the EXCLUSIVE modes we do our own uniqueness tests
+>          * so don't want O_EXCL.
+> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+> index 37e0eda8becb1..929f3c0ec4a09 100644
+> --- a/fs/nfsd/vfs.c
+> +++ b/fs/nfsd/vfs.c
+> @@ -2007,9 +2007,6 @@ nfsd_create_locked(struct svc_rqst *rqstp, struct svc_fh *fhp,
+>                 iap->ia_mode = 0;
+>         iap->ia_mode = (iap->ia_mode & S_IALLUGO) | type;
+>
+> -       if (!IS_POSIXACL(dirp))
+> -               iap->ia_mode &= ~current_umask();
+> -
+>         err = 0;
+>         switch (type) {
+>         case S_IFREG:
+> --
+> 2.54.0 (Apple Git-157)
 
-The fix was tested with the valid and invalid high-RRC cases and KUnit coverage
-for all 65,536 RRC values and segmented XDR layouts. No kernel selftests were
-run. Reproducer: https://gist.github.com/shaos26/fcc0eaff207f8caa266255945cda536d
-
-Fixes: c52226daf553 ("rpc: handle rotated gss data for Windows interoperability")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Related reports: CVE-2026-89542 and CVE-2026-89541 address short-
-    token and length validation in this path; this patch addresses repeated
-    RRC rotation.
-
-net/sunrpc/auth_gss/gss_krb5_wrap.c | 119 +++++++++++++++++++++++++----------
- 1 file changed, 85 insertions(+), 34 deletions(-)
-
-diff --git a/net/sunrpc/auth_gss/gss_krb5_wrap.c b/net/sunrpc/auth_gss/gss_krb5_wrap.c
-index d3f61c4b5a137..74cb63c597e2c 100644
---- a/net/sunrpc/auth_gss/gss_krb5_wrap.c
-+++ b/net/sunrpc/auth_gss/gss_krb5_wrap.c
-@@ -39,58 +39,109 @@
- # define RPCDBG_FACILITY	RPCDBG_AUTH
- #endif
- 
--/*
-- * We can shift data by up to LOCAL_BUF_LEN bytes in a pass.  If we need
-- * to do more than that, we shift repeatedly.  Kevin Coffman reports
-- * seeing 28 bytes as the value used by Microsoft clients and servers
-- * with AES, so this constant is chosen to allow handling 28 in one pass
-- * without using too much stack space.
-- *
-- * If that proves to a problem perhaps we could use a more clever
-- * algorithm.
-- */
-+/* Temporary storage used when reversing a segment of an XDR buffer. */
- #define LOCAL_BUF_LEN 32u
- 
--static void rotate_buf_a_little(struct xdr_buf *buf, unsigned int shift)
-+static int reverse_xdr_buf(struct xdr_buf *buf)
-+{
-+	char left[LOCAL_BUF_LEN];
-+	char right[LOCAL_BUF_LEN];
-+	char tmp;
-+	unsigned int start = 0, end = buf->len;
-+	unsigned int len, i;
-+	int err;
-+
-+	while (end - start > 1) {
-+		len = min_t(unsigned int, LOCAL_BUF_LEN,
-+			    (end - start) / 2);
-+		err = read_bytes_from_xdr_buf(buf, start, left, len);
-+		if (err)
-+			return err;
-+		err = read_bytes_from_xdr_buf(buf, end - len, right, len);
-+		if (err)
-+			return err;
-+		for (i = 0; i < len / 2; i++) {
-+			tmp = left[i];
-+			left[i] = left[len - i - 1];
-+			left[len - i - 1] = tmp;
-+			tmp = right[i];
-+			right[i] = right[len - i - 1];
-+			right[len - i - 1] = tmp;
-+		}
-+		err = write_bytes_to_xdr_buf(buf, start, right, len);
-+		if (err)
-+			return err;
-+		err = write_bytes_to_xdr_buf(buf, end - len, left, len);
-+		if (err)
-+			return err;
-+		start += len;
-+		end -= len;
-+	}
-+	return 0;
-+}
-+
-+static int rotate_buf_a_little(struct xdr_buf *buf, unsigned int shift)
- {
- 	char head[LOCAL_BUF_LEN];
- 	char tmp[LOCAL_BUF_LEN];
--	unsigned int this_len, i;
--
--	BUG_ON(shift > LOCAL_BUF_LEN);
-+	unsigned int len, i;
-+	int err;
- 
--	read_bytes_from_xdr_buf(buf, 0, head, shift);
-+	err = read_bytes_from_xdr_buf(buf, 0, head, shift);
-+	if (err)
-+		return err;
- 	for (i = 0; i + shift < buf->len; i += LOCAL_BUF_LEN) {
--		this_len = min(LOCAL_BUF_LEN, buf->len - (i + shift));
--		read_bytes_from_xdr_buf(buf, i+shift, tmp, this_len);
--		write_bytes_to_xdr_buf(buf, i, tmp, this_len);
-+		len = min_t(unsigned int, LOCAL_BUF_LEN,
-+			    buf->len - (i + shift));
-+		err = read_bytes_from_xdr_buf(buf, i + shift, tmp, len);
-+		if (err)
-+			return err;
-+		err = write_bytes_to_xdr_buf(buf, i, tmp, len);
-+		if (err)
-+			return err;
- 	}
--	write_bytes_to_xdr_buf(buf, buf->len - shift, head, shift);
-+	return write_bytes_to_xdr_buf(buf, buf->len - shift, head, shift);
- }
- 
--static void _rotate_left(struct xdr_buf *buf, unsigned int shift)
-+static int _rotate_left(struct xdr_buf *buf, unsigned int shift)
- {
--	int shifted = 0;
--	int this_shift;
-+	struct xdr_buf subbuf;
-+	int err;
- 
- 	if (!buf->len)
--		return;
-+		return 0;
- 	shift %= buf->len;
--	while (shifted < shift) {
--		this_shift = min(shift - shifted, LOCAL_BUF_LEN);
--		rotate_buf_a_little(buf, this_shift);
--		shifted += this_shift;
--	}
-+	if (!shift)
-+		return 0;
-+	if (shift <= LOCAL_BUF_LEN)
-+		return rotate_buf_a_little(buf, shift);
-+	err = xdr_buf_subsegment(buf, &subbuf, 0, shift);
-+	if (err)
-+		return err;
-+	err = reverse_xdr_buf(&subbuf);
-+	if (err)
-+		return err;
-+	err = xdr_buf_subsegment(buf, &subbuf, shift, buf->len - shift);
-+	if (err)
-+		return err;
-+	err = reverse_xdr_buf(&subbuf);
-+	if (err)
-+		return err;
-+	/* Reverse the two parts, then the whole buffer, to rotate left. */
-+	return reverse_xdr_buf(buf);
- }
- 
--static void rotate_left(u32 base, struct xdr_buf *buf, unsigned int shift)
-+static int rotate_left(u32 base, struct xdr_buf *buf, unsigned int shift)
- {
- 	struct xdr_buf subbuf;
-+	int err;
- 
- 	if (buf->len <= base)
--		return;
--	xdr_buf_subsegment(buf, &subbuf, base, buf->len - base);
--	_rotate_left(&subbuf, shift);
-+		return 0;
-+	err = xdr_buf_subsegment(buf, &subbuf, base, buf->len - base);
-+	if (err)
-+		return err;
-+	return _rotate_left(&subbuf, shift);
- }
- 
- u32
-@@ -187,8 +238,8 @@ gss_krb5_unwrap_v2(struct krb5_ctx *kctx, int offset, int len,
- 	 * doesn't want it checked; see page 6 of rfc 2203.
- 	 */
- 
--	if (rrc != 0)
--		rotate_left(offset + 16, buf, rrc);
-+	if (rrc != 0 && rotate_left(offset + 16, buf, rrc))
-+		return GSS_S_FAILURE;
- 
- 	err = gss_krb5_aead_decrypt(kctx, offset, len, buf,
- 				    &headskip, &tailskip);
-
+Thanks,
+Andreas
