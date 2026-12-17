@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514035;
-	b=mIXeg/RrdyPFstvYQdpK6jqx1MgMjuZFzIZ1LkPzzLNZimb3meXvJClxQtq0Nk6VYKmv
-	 Mws5hvNr1Dx/30hK9oHdKKjNNZO9Vstt3OR1wqDpBsxXpo7fif2m6F+/HkxXi4OywYhqr
-	 /tgCyLpfJwLpBvZ2/DJyK6zjk7G9UamfVr+dGerp/hDE/ukhU6v3ui1ht1FPsz4b2VUQd
-	 XNRgUw3H7nSYfJz0EK4iKwv4ViPN45uOOChaK1cbq1rzXLF845RCjj0odKtw/Pg979O4O
-	 fMAZRKgXbcRPgtkC08rikgd9deoyFezWuLfzK8dhRv8kCSE1GEGSVc/ai0KMQekm1UQ==
+	t=1797514037;
+	b=04sFDwq9z03XD8NpPjSba2lu2iwllwy3+GBGOSxo6eRy3u2r5FT81oUDIaUXxKbQO3y2
+	 WYETGYRg2Af30TVe2hjbUFbSiq2wGOhVHTK6d6mruIxZMk2GYqbcjFum7wTXSR3aVX2G7
+	 jaUdE/llAr7/zCUaYbM1dePZYo8DAI2f79aZgG2oEI8YXtwq6JzSrJDe9nPMFIjtnwy5V
+	 JSPHh1mrO/nAAj4Gi/zpaDxky58T+IK167+lQOaAznV+j3QpBA3/RJowSA2Sl943d7gT/
+	 IHum6sGGDoOwdlncVXUXKwKDws6yN9zyEtzZGkD1u5hcUVH/xDXXmJ5fcH8tU72yzNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514037;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZengA/vdssr47OHG8OZpe0xcOgB6efnTGRPCRD8hsxk=;
-	b=DFpBfbO3HJs3SfUA/sU2yLOlWsDv+pISjZ6670onwkjovDZPvhhFYvjpWAYVIVFaWSVJ
-	 b9Bwi7WxItfnxArBPEYPVIcARmMS1XkqjU9l9gg4ETrAhCciv3a2f6HBJdUbOvUpBUwbt
-	 1le3UlXcKnm7E7H94eX5XgLJyOkSDkyZOwy7G2K7ReK1dvZLnamepy/cyRvCyGkFkB7Dw
-	 WFlnvk4aO6RkLFGRJG/wfWCVwRty7cCVSF75SVVK3kdtk8FdbS8l+y12nfHk7UjdPeR8x
-	 Y1iowsq96KoDbCfxMp74NQS+vGSxiRJt3/Wr5JjK4zOJpTyRky74yQ/xpqSPxtMhS3w==
+	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
+	b=eMN8D3G4kN4qeyX11YrQkVZWVGP/MtljEfNMcT+G8IwgqDBsU5TGfDwzpJ0fSxphA/Ln
+	 9VP9kB0kDTPlzhRTxORK1K0/aoPI6Kzm8CHDX7LIZPq4dKtTDcj+D2BlPpzwqc4Xlnghm
+	 78EfzxQ8Qdc7n42J4fS1AYGuZP5nUhHMPPC2cwAmT0GuqszmDiOjfqH2oiweeOq7FazSy
+	 IVAi8afglKoPV/3YAKMn5vF6LN3VL8IoZyIC3L55ES2u9qnw7GAzreEHmig1m+VZZDBB1
+	 SnzPkiG6AwtmOaWZEfygCH99n72L3kpqg5VpCgYJ0sTRpuO2Ekfg8pmQMgv9Dvi3m6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC2HZ6PL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B7A606A683;
-	Thu, 17 Dec 2026 13:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2442606A6A2;
+	Thu, 17 Dec 2026 13:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC2HZ6PL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B29F91F01576;
-	Thu, 17 Dec 2026 13:27:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EF71F01805;
+	Thu, 17 Dec 2026 13:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514035;
-	bh=ZengA/vdssr47OHG8OZpe0xcOgB6efnTGRPCRD8hsxk=;
+	s=k20260515; t=1797514037;
+	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VC2HZ6PLhyidCg6qaoHhiUv5nMbRo3cRChfIOwi3AG9hE5fjapb/nZF+ha/7+F+WI
-	 jT12kEvU+u7cnH+oQTo0X1cHouJZaSogI3Fo0JyYPxgwSxzGL1GjzJv9WlDqdFZ8Fn
-	 scjrTf1ecGlVfhGejJ7jOZzJXYaKgBTSIeiRjtW/ql1CtTFQbnspHBTJTb0Re5rxph
-	 zAVxewTCkmBLKN4LLMlZflT79xcsnGs7TZsL1SGMe5rNJJjUv17xeqKpDuxZ0gOnyz
-	 eXu3NRwXjP2qZwV07EgjGsD6dHOizu4TOEYoTDOEmltkE5KvNtHtKIsoo3On5QJfq3
-	 cx9D7pq0Fqu+g==
+	b=UKNbQDITS9cEfU3F234GNUyNiupVnaJOPQ3la6nan9COPGKlU9dXP60BxOFkhUUhZ
+	 AUuTFYvFGnkqY0NO+1iZfj9KcdRjPUann6xxMV1lZw7heLcvWTQev5j4G06bCscrx4
+	 2jncVL8dHtUtV/6ZgeRTsVQ30QfmCWixxXuyH/dHXrh2glbkGywkIdVQAs3StxxGf6
+	 u8Elo2Nz6O3oMMhzNmHKf6Zzy7/9JY/CK2OUj59D/kbqDhhGJ1vw/zw94Ggd6IQwuM
+	 8XeyQC/HldQ5nOV0MzHHFGswJwDHmr7ZGW2tMRtOhCFxXFdFWOlPovz2KuH7S/GD7t
+	 8sPcMNzcOcpYA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 08:26:50 -0500
-Subject: [PATCH v2 6/8] nfsd: ignore a stale holder time after the holder's
- plain time set
+Date: Thu, 17 Dec 2026 08:26:52 -0500
+Subject: [PATCH v2 8/8] selftests/nfsd: test timestamp delegations as a
+ local process sees them
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v2-6-6806816116be@kernel.org>
+Message-Id: <20261217-delegts-wt-v2-8-6806816116be@kernel.org>
 References: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 In-Reply-To: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,458 +64,407 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18686; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=RVMNWTaZrwSQ7ZMb/uFluSBFLQqE4eFzhoN0yXevn4M=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MrraMNy+qND3uJDZMKq/pf8RRuKSzx3WqD0
- 4EGqNPztWyJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjKwAKCRAADmhBGVaC
- FVJND/9DyyVi7Khp0Bd/IYMBac726fkrXUY3WRRum6qVy6U9Vbq/efX+7elNmTv+xzf8Cskob0x
- +gWEM5/AnTywAMQYW95lS+A7odr16nKPyghIJwAks92Td3UCTL4tF1h1cGcugePm8nBR4+p/gS7
- NlnKiQ7cXXdv11mLCQjuOjdE4+Imje7+FOW0hpW8MAElUfzhEyjE76Ss/P0DvyOHWaXK+AdWdI+
- GrOmYUtlJ4f2cDZCBshBvhafyrZrpVWqXHru7mz2yxUtZd+puMkj76GetnuMdvE5O3ilO5dFTgH
- +pw+I+NJtBVCnzCY7eOvYctnDbOk25L/kbcMcB5Zaa4Qy5za3BYswsBvMJaNWwr6WtNnd/GlKAu
- vrgQXdAi9esI6runyewJdKFwYLpPKFvOOfqhYFwQvbSYb0PEsrrUUDYX/CZCvTvf/HvsnnB4C3o
- ETaDKsJy7LMiTagK5vYaKBrXgaXwNWjvYUlIv4IIm8GsdaypjLHKs6lr/lse4f6kzxnMInhiNAH
- U69iPjTdotn8//eaZcYRgHcYVcScLnIGQSEfz9zKiH7GkIqWAFLD8miL4PKaUBVTc95mqrDdUN7
- r/kTxl6TZFIO9dkMQCgrTHkjyaBOjrnBSZPqQNnDLMmaZ4mEIF6OMMYZPhM+BikxceE58yYDfXn
- 2mzDG3hAwjdWJ3Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14938; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=zJ1Ho/BY64Xo17JWPUJS9/sCq9XBlPWQodkFxZBwZ8A=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MsCrSemscE99R5GuaO5AJsCb/VGrrVeeog/
+ /NPNSF1HV+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjLAAKCRAADmhBGVaC
+ FbuYD/42Y/wqlbHs/3b2Df8NX3kGG3DqlSG/mWN7IWCHNFK5QXMPkzuf920b7stV4YvvjiwUDSD
+ oFtrR9Rwrk1fRmkRyZTokXkJy0tDr7Ne5RDNlj+kWCRPpUJFB15DBpYQzh20hZTtvekmKLsiBJu
+ CQsuk4wwryk0UFHi6Kdbu/Qmecjg+LzdN81cfrTzceVgZmCRivV1iCkC312LflUhZMY+NDCuB/4
+ az/nphM3u7j8spXjTgtNmaVsUPmGmGVY2LoRn/hd/YaCtPQ40iDCJ/seA71+ULzRJOO8IMmX8uh
+ m4uH/0fLjU1wpygH8+JhIerbMQXYeWSNH6Jc6VGJYFz8uuZXl72E7GDko7hTrJDEgNRZ2sgYtmt
+ GVIwlp9f248p0InDLBPPmp43FJgPsqqS9ESTldE5NHoutJi2YhvB7E8fbIQONm134BzXtEXuI88
+ CMHGoy+VTJXQk9GL95kTR/vHHNqzm78p0BK6BYJh3tOwHK2VL2hAcasWtth6mCO1/GyVQFSWOIy
+ GITcFGPZYsmkNip2YETDLCSVbd6mSCCp5PNS6J69hMEdzceeyCx48Fp1rHDHvz5IrsPgx/XTe03
+ KM+On1oPbsiUnUk3ZHdH/pEDhgg1Hr4hcyDEZDtOG2x3zADS1T3NWqk+lG5hpTFwTE3xuPAFkyn
+ ZoVkadO6bTD4x7A==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-A plain SETATTR of time_access or time_modify, by the holder of a
-timestamp delegation (e.g. root running touch -d), can move a time back
-or forward. The Linux client takes the new time into its own copy only
-once it processes the reply, so a CB_GETATTR answered before that
-carries the older time. Holder times are vetted against the grant-time
-values, which the stale time is later than, so it is applied over the
-set and undoes it. A SETATTR of delegated times sent before the reply
-arrives does the same.
+In a private network and mount namespace, start an NFSv4-only nfsd that
+exports a tmpfs, mount it with the kernel's NFSv4.2 client over
+loopback, write files under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations,
+break the delegations with a local open, and stat the exported files
+directly:
 
-Note the set on the holder's delegation, along with the issue sequence
-of the last CB_GETATTR: mark it in progress before nfsd_setattr(), and
-once that returns, whether or not it succeeded, note the time the inode
-holds, read under inode_lock so that it is the truncated time the set
-applied, and the last one if sets race. While a set is in progress,
-ignore every holder time: one applied after the set, but before its time
-is noted, would undo it. For NFSD4_DELEG_LAG (five seconds) after the
-set, ignore a holder time other than the set's, from a CB_GETATTR or
-from a SETATTR of delegated times: the holder's older time is later than
-the set's after a backward set and earlier after a forward one, so only
-the set's own time shows that the holder has the set. That time ends the
-lag early, but only if it answers a CB_GETATTR issued after the set: an
-answer to an earlier one shows nothing about the set, and a SETATTR of
-delegated times has no order with the plain SETATTR, which can be on
-another slot. An answer to a CB_GETATTR issued before the set, other
-than the set's time, is ignored even after the lag ends, as a GETATTR
-can wait on such a callback across the set. atime and mtime lag
-separately. The lag's end is kept in 64-bit jiffies, so that it doesn't
-come back when jiffies wraps on a long-held delegation.
+- flushed write: while the client holds the delegation, its flushed
+  WRITE doesn't move the file's mtime, and once the delegation is
+  returned, the file's mtime is the one the client gave its write. So
+  mtime never goes back below what a local process saw. Fails if the
+  client's own mtime didn't move with the write.
+- newer client time: a time the client sets past the server's mtime is
+  applied when the delegation is returned. Fails if the delegation was
+  returned before the recall.
 
-A plain SETATTR that sets a time to the server's time is noted the same
-way. A CB_GETATTR answered before it carries a time that the set has
-replaced, which vetting would also accept, and the set replaces any
-earlier set's lag rather than leaving it to drop the times that follow.
+The server, its exports, mountd and its lease and grace settings go away
+with the namespaces. nfs-utils runs there with empty configuration, so
+that the host's can't put the export table outside the private state
+directories or move the server's port or its lease and grace times. The
+run inside the namespaces checks that they are new, and that it holds
+the instance lock, before it touches anything. LOCALIO can only be
+turned off host-wide: the test turns it off while it runs, restores it
+first thing in its cleanup, and takes a lock so that only one instance
+runs at a time. The cleanup ignores TERM, which the kselftest runner
+doesn't follow with KILL, so it bounds the unmount itself. The test
+needs root, unshare, ip, flock and nfs-utils, and skips when leases are
+disabled, when it can't create the namespaces or mount nfsd in them, or
+when nfsd or the client lacks NFSv4 or NFSv4.2 support. A test whose
+client didn't get a timestamp delegation skips, and if neither did, the
+whole run reports a skip rather than a pass.
 
-A successful plain set of mtime also clears dl_written. The set's time
-covers the holder's earlier writes, but on DELEGRETURN NFSD replaces it
-with the current time unless the holder sends a time that passes
-vetting, which one at or before the grant-time mtime, after a backward
-set, doesn't. A write after the set marks the delegation again. The set
-also marks the file modified, as a newer delegated mtime does: it moved
-mtime and ctime, but other clients' GETATTRs report the change attribute
-from grant.
-
-The delegation is found through its nfs4_file, under fi_lock, which also
-guards the lag. The CB_GETATTR path and the SETATTR of delegated times
-both check for a lag under the exclusive inode_lock just before they
-apply the times, and a set marks itself in progress before it takes
-inode_lock. So a holder time is either applied before the set, which
-then overwrites it, or sees the set. A delegation whose holder never set
-its times takes no lock for any of this.
-
-The lag also ignores a newer time that is the holder's own: if the
-holder takes the set's reply, writes again and sends its times within
-the lag, with no CB_GETATTR in between to end it, its newer mtime is
-dropped. When the holder returns the delegation, NFSD then stamps the
-current time if the holder wrote after the set, unless an earlier
-SETATTR of delegated times applied an mtime, in which case the file
-keeps the set's time. That takes a plain set, a write and a return
-within five seconds, after a delegated time SETATTR; without the lag,
-any CB_GETATTR answered across a set undoes it.
-
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4proc.c  |  27 ++++++-
- fs/nfsd/nfs4state.c | 219 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- fs/nfsd/state.h     |  29 +++++++
- 3 files changed, 271 insertions(+), 4 deletions(-)
+ tools/testing/selftests/nfsd/Makefile            |   3 +
+ tools/testing/selftests/nfsd/config              |   5 +
+ tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 +++++++++++++++++++++++
+ 3 files changed, 320 insertions(+)
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 72a16f069c66..0be61443e4cb 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1379,7 +1379,7 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	struct iattr iattr = { };
- 	struct timespec64 now;
- 	struct inode *inode;
--	bool deleg_mtime = false;
-+	bool deleg_mtime;
- 	__be32 status;
- 	int host_err;
+diff --git a/tools/testing/selftests/nfsd/Makefile b/tools/testing/selftests/nfsd/Makefile
+index 25c9346954be..d671db3b330d 100644
+--- a/tools/testing/selftests/nfsd/Makefile
++++ b/tools/testing/selftests/nfsd/Makefile
+@@ -7,4 +7,7 @@ TEST_GEN_PROGS += nfsd_lockd_netlink
+ TEST_GEN_PROGS += nfsd_netns_isolation
+ TEST_GEN_PROGS += nfsd_netns_stress
  
-@@ -1399,7 +1399,6 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 		iattr.ia_mtime = setattr->sa_deleg_mtime;
- 		if (nfsd4_vet_deleg_time(&iattr.ia_mtime, &dp->dl_mtime, &now)) {
- 			iattr.ia_valid |= ATTR_MTIME | ATTR_MTIME_SET | ATTR_CTIME;
--			deleg_mtime = true;
- 			iattr.ia_ctime = iattr.ia_mtime;
- 			if (nfsd4_vet_deleg_time(&iattr.ia_ctime, &dp->dl_ctime, &now))
- 				iattr.ia_valid |= ATTR_CTIME_SET;
-@@ -1408,8 +1407,21 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	if (!iattr.ia_valid)
- 		return nfs_ok;
++TEST_PROGS := nfsd_deleg_times.sh
++TEST_INCLUDES := ../kselftest/ktap_helpers.sh
++
+ include ../lib.mk
+diff --git a/tools/testing/selftests/nfsd/config b/tools/testing/selftests/nfsd/config
+index c6407806b58b..2ef032cabcd5 100644
+--- a/tools/testing/selftests/nfsd/config
++++ b/tools/testing/selftests/nfsd/config
+@@ -12,6 +12,11 @@ CONFIG_INOTIFY_USER=y
+ CONFIG_SUNRPC=y
+ CONFIG_NFSD=y
+ CONFIG_NFSD_V4=y
++# nfsd_deleg_times.sh mounts the export with the kernel client, all in
++# its own network namespace
++CONFIG_NFS_FS=y
++CONFIG_NFS_V4=y
++CONFIG_NFS_V4_2=y
  
--	iattr.ia_valid |= ATTR_FORCE;
- 	inode_lock(inode);
-+	/*
-+	 * Under inode_lock, so that a plain set either noted itself first or
-+	 * waits to overwrite these times. A time not sent has no bit to drop,
-+	 * and with seq 0 ends no lag.
-+	 */
-+	iattr.ia_valid = nfsd4_deleg_drop_lagging(dp, inode, iattr.ia_valid,
-+						  &setattr->sa_deleg_atime,
-+						  &setattr->sa_deleg_mtime, 0);
-+	deleg_mtime = iattr.ia_valid & ATTR_MTIME;
-+	if (!iattr.ia_valid) {
-+		inode_unlock(inode);
-+		return nfs_ok;
-+	}
-+	iattr.ia_valid |= ATTR_FORCE;
- 	host_err = notify_change(&nop_mnt_idmap, fhp->fh_dentry, &iattr, NULL);
- 	/*
- 	 * Other clients' GETATTRs report ncf_initial_cinfo rather than the
-@@ -1440,7 +1452,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		.na_pacl	= posix_acl_dup(setattr->sa_pacl),
- 		.na_dpacl	= posix_acl_dup(setattr->sa_dpacl),
- 	};
--	struct nfs4_delegation *dp = NULL;
-+	struct nfs4_delegation *dp = NULL, *lag_dp;
-+	unsigned int valid = setattr->sa_iattr.ia_valid;
- 	u32 *bmval = setattr->sa_bmval;
- 	struct nfs4_stid *st = NULL;
- 	u32 deleg_bits, other_bits;
-@@ -1523,7 +1536,13 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 			goto out;
- 		save_no_wcc = cstate->current_fh.fh_no_wcc;
- 		cstate->current_fh.fh_no_wcc = true;
-+		/* A holder's own times can lag its plain set of them */
-+		lag_dp = nfsd4_deleg_times_set_begin(cstate->clp,
-+						     &cstate->current_fh, valid);
- 		status = nfsd_setattr(rqstp, &cstate->current_fh, &attrs, NULL);
-+		if (lag_dp)
-+			nfsd4_deleg_times_set_end(lag_dp, inode, valid,
-+						  status == nfs_ok);
- 		cstate->current_fh.fh_no_wcc = save_no_wcc;
- 		if (!status)
- 			status = nfserrno(attrs.na_labelerr);
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index e2ca06e72211..91f25f1fce2f 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -10939,6 +10939,216 @@ bool nfsd4_vet_deleg_time(struct timespec64 *req, const struct timespec64 *orig,
- 	return true;
- }
- 
-+/* Ignore every holder time until the set's time is noted */
-+static void nfsd4_deleg_lag_begin(struct nfsd4_deleg_lag *lag, u64 cb_seq)
-+{
-+	WRITE_ONCE(lag->setting, lag->setting + 1);
-+	WRITE_ONCE(lag->cb_seq, cb_seq);
+ # nfsd_netns_stress leans on lockdep to find anything; without these the
+ # soak still runs but proves very little.
+diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+new file mode 100755
+index 000000000000..cc97908204b7
+--- /dev/null
++++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+@@ -0,0 +1,312 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Timestamp delegations (RFC 9754) as a local process on the server sees
++# them. An NFSv4.2 client mounts a tmpfs exported by an nfsd running in a
++# private network and mount namespace, over loopback, and writes files
++# under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations. A local process
++# stats the exported files directly.
++#
++# - The client is the authority for the file's times while it holds the
++#   delegation: its flushed WRITE doesn't move mtime, and when it returns
++#   the delegation, the mtime the client gave its write is the file's
++#   mtime. mtime never goes back below what a local process saw.
++# - A time the client sets past the server's mtime is applied when the
++#   delegation is returned.
++#
++# The server, its exports, mountd and its lease and grace settings live
++# and die with the namespaces. LOCALIO, which would bypass nfsd for the
++# client's I/O, can only be turned off for the whole host: it is off
++# while the test runs, and restored afterwards.
++#
++# Needs root, unshare, ip, and nfs-utils (rpc.nfsd, rpc.mountd, exportfs,
++# mount.nfs4).
++
++SELF="$(readlink -f "$0")"
++DIR="$(dirname "$SELF")"
++source "${DIR}"/../kselftest/ktap_helpers.sh
++
++# stat's decimal point and the messages matched below
++export LC_ALL=C
++
++NFSD=/proc/fs/nfsd
++LOCALIO=/sys/module/nfs/parameters/localio_enabled
++LOCK=/run/nfsd_deleg_times.lock
++NS_ARG=--in-private-namespaces
++WORK=
++MOUNTD_PID=
++NFSD_STARTED=
++SAVED_LOCALIO=
++DELEG=
++
++skip_all() {
++	ktap_skip_all "$*"
++	exit "$KSFT_SKIP"
 +}
 +
-+static void nfsd4_deleg_lag_end(struct nfsd4_deleg_lag *lag,
-+				const struct timespec64 *set, u64 cb_seq)
-+{
-+	lag->set = *set;
-+	WRITE_ONCE(lag->cb_seq, cb_seq);
-+	lag->until = get_jiffies_64() + NFSD4_DELEG_LAG;
-+	WRITE_ONCE(lag->active, true);
-+	WRITE_ONCE(lag->setting, lag->setting - 1);
++# Outside the namespaces: check what's needed, then run in new ones. An
++# argument marks the run inside them, which an inherited environment
++# can't do, and the run inside checks that they are new.
++if [ "$1" != "$NS_ARG" ]; then
++	ktap_print_header
++	[ "$(id -u)" -eq 0 ] || skip_all "must be run as root"
++	for cmd in unshare ip flock rpc.nfsd rpc.mountd exportfs mount.nfs4 \
++		   stat timeout touch; do
++		command -v $cmd > /dev/null || skip_all "$cmd not found"
++	done
++	# nfsd grants delegations only if leases are enabled
++	[ "$(cat /proc/sys/fs/leases-enable 2> /dev/null)" != 0 ] ||
++		skip_all "leases are disabled (fs.leases-enable)"
++	unshare --net --mount true 2> /dev/null ||
++		skip_all "can't create network and mount namespaces"
++	# One instance at a time: LOCALIO is shared by the whole host
++	exec 9> "$LOCK" || skip_all "can't create $LOCK"
++	flock -n 9 || skip_all "another instance is running"
++	exec unshare --net --mount --propagation private "$BASH" "$SELF" "$NS_ARG"
++fi
++
++# setup() overlays /run, /var/lib/nfs and the NFS configuration, and
++# starts nfsd: do that only in namespaces of this test's own, whatever
++# the argument says,
++for ns in net mnt; do
++	self=$(readlink /proc/self/ns/$ns) && init=$(readlink /proc/1/ns/$ns) &&
++		[ "$self" != "$init" ] ||
++		skip_all "$NS_ARG given outside new namespaces"
++done
++# and only with the instance lock, which the run outside passes on fd 9
++flock -n 9 2> /dev/null || skip_all "$NS_ARG given without the instance lock"
++
++cleanup() {
++	# Restore LOCALIO first, and even if the runner's timeout fires
++	# now, so that a stuck unmount can't leave it off host-wide
++	trap '' HUP INT TERM
++	[ -n "$SAVED_LOCALIO" ] && echo "$SAVED_LOCALIO" > "$LOCALIO"
++	exec 3>&- 2>/dev/null
++	if [ -n "$WORK" ]; then
++		# A plain unmount lets the client's last RPCs, such as a
++		# delayed CLOSE, finish while nfsd still answers them. TERM
++		# is ignored here and the runner doesn't follow it with
++		# KILL, so bound it, or a stuck one would hang the runner.
++		timeout -s KILL 60 umount "$WORK/mnt" 2>/dev/null ||
++			umount -f -l "$WORK/mnt" 2>/dev/null
++		exportfs -u "127.0.0.1:$WORK/export" 2>/dev/null
++	fi
++	# All in this test's own network namespace
++	[ -n "$NFSD_STARTED" ] && rpc.nfsd 0 2>/dev/null
++	# mountd ignores TERM while it starts, and has nothing to save
++	[ -n "$MOUNTD_PID" ] && kill -KILL "$MOUNTD_PID" 2>/dev/null &&
++		wait "$MOUNTD_PID" 2>/dev/null
++	if [ -n "$WORK" ]; then
++		umount "$WORK/export" 2>/dev/null
++		rm -rf "$WORK"
++	fi
 +}
 +
-+/*
-+ * Can @lag drop a holder time? While a set is in progress, while the lag
-+ * lasts, or if a CB_GETATTR was issued before its set. Read without
-+ * fi_lock, so that a delegation whose holder never set its times takes no
-+ * lock to apply them. A set in progress is noted before it takes
-+ * inode_lock, so a holder time applied under inode_lock after the set
-+ * sees it.
-+ */
-+static bool nfsd4_deleg_lag_started(const struct nfsd4_deleg_lag *lag)
-+{
-+	return READ_ONCE(lag->setting) || READ_ONCE(lag->active) ||
-+	       READ_ONCE(lag->cb_seq);
++# A file's mtime in nanoseconds, as stat(2) reports it
++mtime_ns() {
++	local t
++
++	t=$(stat -c %.9Y "$1") || return 1
++	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
 +}
 +
-+/**
-+ * nfsd4_deleg_times_set_begin - note the start of a holder's plain time set
-+ * @clp: the client that sent the SETATTR
-+ * @fhp: filehandle of the file whose times it sets
-+ * @valid: ia_valid of the SETATTR's iattr
-+ *
-+ * A plain SETATTR of time_access or time_modify, by the holder of a
-+ * timestamp delegation on the file, can move the time back (e.g. root
-+ * running touch -d) or forward. The Linux client takes the new time into
-+ * its own copy only once it processes the reply, so a CB_GETATTR answered
-+ * before that carries the older time. That time is later than the
-+ * grant-time value, passes vetting, and would be applied over the set. So
-+ * for a while after the set, ignore a holder time other than the set's
-+ * (see nfsd4_deleg_drop_lagging()). A set to the server's time is noted
-+ * too: a CB_GETATTR answered before it carries a time the set has
-+ * replaced, and the set replaces any earlier set's lag.
-+ *
-+ * Until nfsd4_deleg_times_set_end() notes the time the set left, ignore
-+ * every holder time: one applied after the set, but before its time is
-+ * noted, would undo it.
-+ *
-+ * Return: the holder's timestamp delegation, with a reference for
-+ * nfsd4_deleg_times_set_end(), or NULL if there's none.
-+ */
-+struct nfs4_delegation *
-+nfsd4_deleg_times_set_begin(struct nfs4_client *clp, struct svc_fh *fhp,
-+			    unsigned int valid)
-+{
-+	struct nfs4_delegation *dp, *found = NULL;
-+	struct nfs4_file *fp;
-+
-+	if (!(valid & (ATTR_ATIME | ATTR_MTIME)))
-+		return NULL;
-+	fp = nfsd4_file_hash_lookup(fhp);
-+	if (!fp)
-+		return NULL;
-+	/* No delegation for the set to lag behind */
-+	if (list_empty(&fp->fi_delegations))
-+		goto out;
-+	spin_lock(&fp->fi_lock);
-+	list_for_each_entry(dp, &fp->fi_delegations, dl_perfile) {
-+		if (dp->dl_stid.sc_client != clp ||
-+		    !deleg_attrs_deleg(dp->dl_type))
-+			continue;
-+		if (valid & ATTR_ATIME)
-+			nfsd4_deleg_lag_begin(&dp->dl_atime_lag,
-+					      dp->dl_cb_fattr.ncf_issue_seq);
-+		if (valid & ATTR_MTIME)
-+			nfsd4_deleg_lag_begin(&dp->dl_mtime_lag,
-+					      dp->dl_cb_fattr.ncf_issue_seq);
-+		refcount_inc(&dp->dl_stid.sc_count);
-+		found = dp;
-+		break;
-+	}
-+	spin_unlock(&fp->fi_lock);
-+out:
-+	put_nfs4_file(fp);
-+	return found;
++ns_to_ts() {
++	printf '%d.%09d' $(( $1 / 1000000000 )) $(( $1 % 1000000000 ))
 +}
 +
-+/**
-+ * nfsd4_deleg_times_set_end - note the time a holder's plain set left
-+ * @dp: delegation returned by nfsd4_deleg_times_set_begin()
-+ * @inode: the inode whose times were set
-+ * @valid: the same ia_valid passed to nfsd4_deleg_times_set_begin()
-+ * @applied: the set succeeded
-+ *
-+ * Called whether or not the set succeeded: a failure can follow a partial
-+ * update. The time noted is the inode's, read under inode_lock: it is what
-+ * the set applied, after truncation, and if sets race, what the last of
-+ * them left. Drops the reference on @dp.
-+ *
-+ * A successful set of mtime covers the holder's writes before it, so it
-+ * clears dl_written: otherwise DELEGRETURN replaces the set's time with
-+ * the current time unless the holder sends a time that passes vetting,
-+ * which one at or before the grant-time mtime doesn't. A write after the
-+ * set marks the delegation again. The set moved mtime and ctime, but other
-+ * clients' GETATTRs report ncf_initial_cinfo, so mark the file modified,
-+ * as a newer delegated mtime does.
-+ */
-+void nfsd4_deleg_times_set_end(struct nfs4_delegation *dp,
-+			       struct inode *inode, unsigned int valid,
-+			       bool applied)
-+{
-+	struct nfs4_file *fp = dp->dl_stid.sc_file;
-+	struct timespec64 atime, mtime;
-+
-+	inode_lock_shared(inode);
-+	atime = inode_get_atime(inode);
-+	mtime = inode_get_mtime(inode);
-+	spin_lock(&fp->fi_lock);
-+	if (valid & ATTR_ATIME)
-+		nfsd4_deleg_lag_end(&dp->dl_atime_lag, &atime,
-+				    dp->dl_cb_fattr.ncf_issue_seq);
-+	if (valid & ATTR_MTIME)
-+		nfsd4_deleg_lag_end(&dp->dl_mtime_lag, &mtime,
-+				    dp->dl_cb_fattr.ncf_issue_seq);
-+	spin_unlock(&fp->fi_lock);
-+	if (applied && (valid & ATTR_MTIME)) {
-+		dp->dl_cb_fattr.ncf_file_modified = true;
-+		WRITE_ONCE(dp->dl_written, false);
-+	}
-+	inode_unlock_shared(inode);
-+	nfs4_put_stid(&dp->dl_stid);
++deleg_state() {
++	grep -h "type: deleg" $NFSD/clients/*/states 2>/dev/null | grep "\"/$1\""
 +}
 +
-+/*
-+ * Does holder time @t lag a plain set? Only a time equal to the set's
-+ * shows that the holder has the set: the holder's older copy can be later
-+ * or earlier than the set's time, as the set moved the time back or
-+ * forward. So while a set is in progress, any time is ignored, and while
-+ * the lag lasts, any time other than the set's. The set's time ends the
-+ * lag early, but only if it answers a CB_GETATTR issued after the set. An
-+ * answer to an earlier one may have been taken before the set, whatever
-+ * its time, and a time other than the set's from one is ignored even after
-+ * the lag has ended: a GETATTR can wait on such a callback across the set.
-+ * @seq is the issue sequence of the CB_GETATTR that answered @t, or zero
-+ * for a SETATTR of delegated times, which has no order with a plain
-+ * SETATTR on another slot and so never ends the lag. Caller holds fi_lock.
-+ */
-+static bool nfsd4_deleg_time_lags(struct inode *inode,
-+				  struct nfsd4_deleg_lag *lag,
-+				  const struct timespec64 *t, u64 seq)
-+{
-+	struct timespec64 ts = timestamp_truncate(*t, inode);
-+	bool differs = !timespec64_equal(&ts, &lag->set);
-+
-+	if (lag->setting)
-+		return true;
-+	if (seq && seq <= lag->cb_seq)
-+		return differs;
-+	if (lag->active && time_after64(get_jiffies_64(), lag->until))
-+		WRITE_ONCE(lag->active, false);
-+	if (!lag->active)
-+		return false;
-+	if (differs)
-+		return true;
-+	if (seq)
-+		WRITE_ONCE(lag->active, false);
-+	return false;
++# Open $1 on the client as fd 3 until the open gets a write delegation,
++# and set DELEG to its state line. Grace has to end first. Not run in a
++# subshell, which would close fd 3.
++open_with_deleg() {
++	for _ in $(seq 1 60); do
++		exec 3<>"$WORK/mnt/$1"
++		DELEG=$(deleg_state "$1")
++		[ -n "$DELEG" ] && return 0
++		exec 3>&-
++		sleep 1
++	done
++	return 1
 +}
 +
-+/**
-+ * nfsd4_deleg_drop_lagging - drop holder times that lag a plain set
-+ * @dp: timestamp delegation whose holder sent the times
-+ * @inode: the delegated inode
-+ * @valid: ia_valid of the iattr that would apply the times
-+ * @atime: the holder's atime
-+ * @mtime: the holder's mtime
-+ * @seq: issue sequence of the CB_GETATTR that answered them, or zero
-+ *
-+ * Both times are checked even if @valid doesn't set them, since one equal
-+ * to a set's can end its lag. See nfsd4_deleg_times_set_begin(). To keep
-+ * a set from being undone, call this under inode_lock just before applying
-+ * the times.
-+ *
-+ * Return: @valid without the times that lag a set. ctime moves only with
-+ * a delegated mtime, so it goes with mtime.
-+ */
-+unsigned int nfsd4_deleg_drop_lagging(struct nfs4_delegation *dp,
-+				      struct inode *inode, unsigned int valid,
-+				      const struct timespec64 *atime,
-+				      const struct timespec64 *mtime, u64 seq)
-+{
-+	struct nfs4_file *fp = dp->dl_stid.sc_file;
-+
-+	if (!nfsd4_deleg_lag_started(&dp->dl_atime_lag) &&
-+	    !nfsd4_deleg_lag_started(&dp->dl_mtime_lag))
-+		return valid;
-+	spin_lock(&fp->fi_lock);
-+	if (nfsd4_deleg_time_lags(inode, &dp->dl_atime_lag, atime, seq))
-+		valid &= ~(ATTR_ATIME | ATTR_ATIME_SET);
-+	if (nfsd4_deleg_time_lags(inode, &dp->dl_mtime_lag, mtime, seq))
-+		valid &= ~(ATTR_MTIME | ATTR_MTIME_SET |
-+			   ATTR_CTIME | ATTR_CTIME_SET);
-+	spin_unlock(&fp->fi_lock);
-+	return valid;
++# Break the client's delegation on $1 with a local open, which waits for
++# the client to return it, then wait until nfsd no longer lists it.
++return_deleg() {
++	timeout 60 cat "$WORK/export/$1" > /dev/null || return 1
++	for _ in $(seq 1 30); do
++		[ -z "$(deleg_state "$1")" ] && return 0
++		sleep 1
++	done
++	return 1
 +}
 +
- /*
-  * Should a vetted CB_GETATTR time be dropped rather than applied?
-  * dl_atime and dl_mtime stay at their grant values, so a reply that
-@@ -11022,6 +11232,10 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 			if (nfsd4_vet_deleg_time(&attrs.ia_ctime, &dp->dl_ctime, &now))
- 				attrs.ia_valid |= ATTR_CTIME_SET;
- 		}
-+		attrs.ia_valid = nfsd4_deleg_drop_lagging(dp, inode,
-+							  attrs.ia_valid,
-+							  &cb_atime, &cb_mtime,
-+							  cb->seq);
- 		/*
- 		 * The times are the holder's. The GETATTR caller whose
- 		 * credentials this runs under need not own the file.
-@@ -11086,6 +11300,11 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
- 		attrs.ia_valid = cb_getattr_drop_unchanged(inode, dp, &attrs,
- 							   &cb_atime, &cb_mtime,
- 							   &now);
-+		/* So can a plain set, noted before it takes inode_lock */
-+		attrs.ia_valid = nfsd4_deleg_drop_lagging(dp, inode,
-+							  attrs.ia_valid,
-+							  &cb_atime, &cb_mtime,
-+							  cb->seq);
- 		if (!(attrs.ia_valid & (ATTR_ATIME | ATTR_MTIME)))
- 			goto out_unlock;
- 	}
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 37be0f9875ac..f2e3d41d5a3a 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -240,6 +240,22 @@ struct nfs4_cb_fattr {
- 	u64 ncf_cur_seq;		/* sample ncf_cur_fsize came from */
- };
- 
-+/*
-+ * A holder's plain set of a delegated time, which the holder's own times
-+ * can lag behind for a while (see nfsd4_deleg_times_set_begin()). Under
-+ * fi_lock.
-+ */
-+struct nfsd4_deleg_lag {
-+	struct timespec64	set;	 /* the time the set left in the inode */
-+	u64			cb_seq;	 /* last CB_GETATTR issued before it */
-+	u64			until;	 /* jiffies64 when the lag ends */
-+	unsigned int		setting; /* sets whose time isn't noted yet */
-+	bool			active;
-+};
++# Open $1 with a timestamp delegation, or report why the test can't
++# run. Returns 1 for a failure, 2 for a skip, after reporting either.
++open_with_ts_deleg() {
++	local name=$1 what=$2
 +
-+/* How long a holder time may lag the holder's plain time set */
-+#define NFSD4_DELEG_LAG		(5 * HZ)
++	if ! open_with_deleg "$name"; then
++		ktap_test_fail "$what: no write delegation"
++		return 1
++	fi
++	case "$DELEG" in
++	*"access: wa"*) return 0 ;;
++	esac
++	exec 3>&-
++	ktap_test_skip "$what: client didn't get a timestamp delegation"
++	return 2
++}
 +
- /*
-  * FIXME: the current backchannel encoder can't handle a send buffer longer
-  *        than a single page (see bc_malloc/bc_free).
-@@ -362,6 +378,9 @@ struct nfs4_delegation {
- 	/* CB_GETATTR times last applied, before clamping (inode_lock) */
- 	struct timespec64	dl_cb_atime;
- 	struct timespec64	dl_cb_mtime;
-+	/* The holder's last plain time sets */
-+	struct nfsd4_deleg_lag	dl_atime_lag;
-+	struct nfsd4_deleg_lag	dl_mtime_lag;
- 
- 	/* For dir delegations */
- 	u32			dl_notify_mask;
-@@ -387,6 +406,16 @@ static inline bool deleg_attrs_deleg(u32 dl_type)
- 
- bool nfsd4_vet_deleg_time(struct timespec64 *cb, const struct timespec64 *orig,
- 			  const struct timespec64 *now);
-+struct nfs4_delegation *
-+nfsd4_deleg_times_set_begin(struct nfs4_client *clp, struct svc_fh *fhp,
-+			    unsigned int valid);
-+void nfsd4_deleg_times_set_end(struct nfs4_delegation *dp,
-+			       struct inode *inode, unsigned int valid,
-+			       bool applied);
-+unsigned int nfsd4_deleg_drop_lagging(struct nfs4_delegation *dp,
-+				      struct inode *inode, unsigned int valid,
-+				      const struct timespec64 *atime,
-+				      const struct timespec64 *mtime, u64 seq);
- 
- #define cb_to_delegation(cb) \
- 	container_of(cb, struct nfs4_delegation, dl_recall)
++setup() {
++	local err saved
++
++	ip link set lo up || return 1
++	# Private copies of the state nfs-utils keeps in files
++	mount -t tmpfs tmpfs /run || return 1
++	mount -t tmpfs tmpfs /var/lib/nfs || return 1
++	mkdir -p /var/lib/nfs/v4recovery
++	touch /var/lib/nfs/etab /var/lib/nfs/rmtab
++	# And empty configuration: the host's could put that state outside
++	# the masks (state-directory-path), reapply its own lease and grace
++	# times, or move the server or the mount off what this test expects
++	: > /run/empty.conf || return 1
++	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
++		if [ -e "$conf" ]; then
++			mount --bind /run/empty.conf "$conf" || return 1
++		fi
++		if [ -d "$conf.d" ]; then
++			mount -t tmpfs tmpfs "$conf.d" || return 1
++		fi
++	done
++
++	modprobe nfsd 2> /dev/null
++	# Without a mount of its own, $NFSD would be the host's
++	mount -t nfsd nfsd $NFSD 2> /dev/null || skip_all "can't mount nfsd"
++	[ -e $NFSD/threads ] || skip_all "nfsd not available"
++	[ -e $NFSD/versions ] && grep -q "+4" $NFSD/versions ||
++		skip_all "nfsd has no NFSv4 support"
++	modprobe nfsv4 2> /dev/null
++	grep -qw nfs4 /proc/filesystems || skip_all "no NFSv4 client"
++
++	if [ -e "$LOCALIO" ]; then
++		saved=$(cat "$LOCALIO") || return 1
++		echo N > "$LOCALIO" || skip_all "can't turn LOCALIO off"
++		# Restore only what was turned off
++		SAVED_LOCALIO=$saved
++	fi
++
++	WORK=$(mktemp -d) || return 1
++	mkdir "$WORK/export" "$WORK/mnt" || return 1
++	mount -t tmpfs -o size=64M tmpfs "$WORK/export" || return 1
++
++	echo 10 > $NFSD/nfsv4leasetime || return 1
++	echo 10 > $NFSD/nfsv4gracetime || return 1
++	exportfs -o rw,no_root_squash,fsid=0,insecure,no_subtree_check \
++		"127.0.0.1:$WORK/export" || return 1
++	# NFSv4 only: no rpcbind, no MOUNT protocol, no lockd. Without the
++	# instance lock, so that a mountd left behind can't hold it.
++	rpc.mountd -F -N 2 -N 3 9>&- &
++	MOUNTD_PID=$!
++	rpc.nfsd -N 2 -N 3 4 2> /dev/null || rpc.nfsd -N 3 4 || return 1
++	NFSD_STARTED=1
++
++	if ! err=$(mount -t nfs4 -o vers=4.2 127.0.0.1:/ "$WORK/mnt" 2>&1); then
++		case "$err" in
++		*"not supported"*) skip_all "no NFSv4.2 client: $err" ;;
++		esac
++		ktap_print_msg "$err"
++		return 1
++	fi
++}
++
++# While the client holds the delegation, its flushed WRITE doesn't move
++# the file's mtime. Once the delegation is returned, the mtime the client
++# gave its write is the file's mtime, so mtime doesn't go back below
++# anything a local process saw.
++test_flushed_write() {
++	local what="flushed write" before client during after
++
++	open_with_ts_deleg f1 "$what" || return
++	before=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	# A stamp of the WRITE would differ from the mtime at create
++	sleep 0.1
++	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
++	sync "$WORK/mnt/f1" || { ktap_test_fail "$what: sync failed"; return; }
++	client=$(mtime_ns "$WORK/mnt/f1") &&
++		during=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++
++	return_deleg f1 ||
++		{ ktap_test_fail "$what: delegation not returned"; return; }
++	after=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	exec 3>&-
++
++	ktap_print_msg "local mtime at open $(ns_to_ts "$before")," \
++		"after the flushed write $(ns_to_ts "$during")," \
++		"client mtime $(ns_to_ts "$client")," \
++		"after return $(ns_to_ts "$after")"
++	if [ "$during" -ne "$before" ]; then
++		ktap_test_fail "$what: mtime moved while the client held the delegation"
++	elif [ "$client" -le "$before" ]; then
++		ktap_test_fail "$what: client's mtime didn't move with its write"
++	elif [ "$after" -ne "$client" ]; then
++		ktap_test_fail "$what: client's mtime not applied on return"
++	else
++		ktap_test_pass "$what: client's mtime applied on return"
++	fi
++}
++
++# A time the client sets past the server's mtime is applied on return.
++test_newer_client_time() {
++	local what="newer client time" server want before after
++
++	open_with_ts_deleg f2 "$what" || return
++	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
++	sync "$WORK/mnt/f2" || { ktap_test_fail "$what: sync failed"; return; }
++	server=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	# Half a second past the server's mtime, and in the past by the return
++	want=$(( server + 500000000 ))
++	sleep 1
++	touch -m -d "@$(ns_to_ts "$want")" "$WORK/mnt/f2" ||
++		{ ktap_test_fail "$what: touch failed"; return; }
++
++	# The time must still be the client's alone, under its delegation
++	before=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	if [ -z "$(deleg_state f2)" ] || [ "$before" -eq "$want" ]; then
++		ktap_test_fail "$what: delegation returned before the recall"
++		return
++	fi
++
++	return_deleg f2 ||
++		{ ktap_test_fail "$what: delegation not returned"; return; }
++	after=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	exec 3>&-
++
++	ktap_print_msg "server mtime $(ns_to_ts "$server")," \
++		"client set $(ns_to_ts "$want"), after return $(ns_to_ts "$after")"
++	if [ "$after" -eq "$want" ]; then
++		ktap_test_pass "$what: applied on return"
++	else
++		ktap_test_fail "$what: applied on return"
++	fi
++}
++
++trap cleanup EXIT
++setup || ktap_exit_fail_msg "setting up the NFS export failed"
++ktap_set_plan 2
++test_flushed_write
++test_newer_client_time
++# If neither test got a timestamp delegation, nothing was tested
++if [ "$KTAP_CNT_SKIP" -eq "$KSFT_NUM_TESTS" ]; then
++	ktap_print_totals
++	exit "$KSFT_SKIP"
++fi
++ktap_finished
 
 -- 
 2.56.1
