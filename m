@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797531344;
-	b=lXfF6HVd0nBhStVlKF66AGuRQq4WEYgEQPViyjRHjODXWDT3d6IriDAK18bCmtPMs5Os
-	 JHGhX9zp1TibucEA0k0w6Ohjdmzf3sqvb767eMl3EAcUUvRao/vexT5rkCg8YaUiHQLK/
-	 UET2AhHgOtKX4rFZLqF45lGuYk7DpC8l/9zJT1ng8egPRDwxUYRlAder55WFd3o7kGvsG
-	 JOfcrj5FDlmf9gVZLSbXuFWpd+eKLeFIm5UZdWr8a/SuFjFbyNd778RlviKriT9Xjazh9
-	 TDy4u973prrEBOk8RvL0nV1FzdVXGdI4acgQhxvTOqp6PB0XOsH2+aWTpONF56vxTBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531344;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IuxF5KgUKpbto95aWsHRADSOUDtrTTHhS0ndSRWYeWk=;
-	b=GjlVoEQWtRh1cBOF9jSNClreY2hOixOl7yK9yAY6Zfngo1v/cNn1Gmb3rwEMd6YRIWNH
-	 2jh/d1RJ6zO6kvhHZEcayHfrngrdkZYeu0r/74ft6sr9/OcU4D4eCeE9YI7DGlRFd5Jov
-	 y98cH4JhQ/lYFfE+UbqCO3g95GpFzYejgF9BiEYEHgSkbdhlWE+nZzRRlGVZlyBNnogC8
-	 Q+dBlaJSmSJB++AXLVh8gWWbHXNNdfbS9uvHYQVoA3p2fhBUDN/KH/Ly8GNdCj9THmFER
-	 ini0jImvMOM7f/S/DWP5KLK61qpo3WbjlEqMUDo71qmBL6yzn/s9wVexJUxeFoY+ipQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f/KJKbpg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797532713;
+	b=5MsY4NW+jxwtkzp9u8cU8tWaJHRuVL/F9LDDa6ShkVkCvE1KBkeqXA5vpB9BkuRmpfbA
+	 ea/seXmICIG2z3h89p6c06alvwCwxyMK4QNZHaDfvwPbZnVZiD2y64MAiCIyDyau8d5MJ
+	 4YJ13ytA1mA2AlxUoLOgV1VEn6ypdn6Q/2O7ovT7wcYm9y46oFH6fbrmVfz6Vg2joOJtn
+	 bTCsPkPD45X9bkhXhwu8UPcQa3catC9WpaFSwlOCAj/QS0s76GPfJDkjDWseDrkLwaBUk
+	 abM9BjAFtQcpaqBTfsHzbD64I6qXRxSfd/Jpn5HrDuNiaLbxO0NBiMxA010xKfv4ljw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532713;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
+	b=z5TiaIs8Q1k0si2q2HOXmUT45CGfdJ4J5Oa+gQgEmAMImi6jn9ZGd7k8bO750GHRVljn
+	 iNAaGoz849qF5Cs/H9bbOCsNCfpncY9/94mnqa4E8ThVjJnVtuhKHH7EjhS48HhmwwXRj
+	 dWTGMRMponxv3EFcoZB6x+F55aYoD6i5lsY3Znpy+R67puUsvgG26aGHGC1EICfxTRpWA
+	 nggsi5smKVb1T6HV3mM3Q1DfFUXcywhcrAvo2TYr71UO5rUhd7rizaur+Lmehz5MZpnpe
+	 Eh3hsJqdfmZiISUXW0rEE+XlCVNaBwh5ISu5FOelD9rDfICmsBsevf/NW/U7SiK/rCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1FA606A31D
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 18:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93024606A31D;
+	Thu, 17 Dec 2026 18:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f/KJKbpg
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94c9138f7edso115883585a.1
-        for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 10:15:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797531343; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ky8n5XfGWe8fwf6HL2FFI5MNiymeZFVqW+NWNjIXlAQ4eiQkge0bqIIsAxBx3KziYY
-         Jmwv0HE4/eTKpeS38BLTPSg7Nu0GgrW1qv8n/DBmNCIha0Xb8ZLuLhrGwZK6GP/ynl3n
-         C9eDNaJ+4Y0BLZG8XqQNNjVN6oRQylESqqcI6b/w5umcrk+e763Bdak8p+36Km09VrtF
-         XYLjwunLYgi/9/vdUptt7zLTEsRi75Z4i64fvlhifetr/h4fQoj0iz1M8ckJFtpJTwWE
-         W4uPcovdU/LpRRz8idZ0JF55Ki9RGd5daM8MwbeFbWvYMVlz0GBzDzlhJlywb3m+6Aeb
-         lm1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=IuxF5KgUKpbto95aWsHRADSOUDtrTTHhS0ndSRWYeWk=;
-        fh=VpzIX+6uyAp5wzbO9aVF2I6BOMpMmGF1dCho/hhHF+0=;
-        b=EObeughhYPn2HFWuAE1T273u89Hjndaw8MeIgn9Cmz1VF2CK1O2r/so92Gia8lE5vP
-         aCKa2uYPcjZN6BXaoklF9TvUwHC8POXUrJGrmm6Ys2ia5rP7pwimiP1igGYlJPR7QuNY
-         Ee7LR1LObKKLyU1nxC1wpQgR5855jWTqu7VUmeC1PtCPXxU3AhFLLJ8LlvcyH1rUKbfS
-         xpj+2Qi6Az//gkmVDowVVTx9LMJtEYwhh68bDqkq7d6Q0LvCGq984GIZmNAdPldgieZu
-         Y6pyupu+afmqrv5p5pz6RhwLgNxzTwN6iRhpPq1dRVuWt+Wg9eRiCbkew9cKHDUDKV0Z
-         FKZw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531343; x=1798136143; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IuxF5KgUKpbto95aWsHRADSOUDtrTTHhS0ndSRWYeWk=;
-        b=f/KJKbpgTRXgzKOlmSJuy6zqnlvqbddOg/+Wb5ufgS+fSGhUH3cSWDUJ5AYszVYhh1
-         UhpBPTVoSBVlGVYzSB/mw5bxqiewL7abTpvtndWVaQbaASNRyhwYcVWazkJMdyYrTQdf
-         dk9qyT2XFOoM+b/gH+4hn/+alwC8jXPnyUyEnUNA6DJ+zwJsDDdWRHCLdvG0U6CZrs7g
-         WmfHftKx+4QOm82ETKN99cVH+qUVsX7aZkWnguC6maEEUDpwOnz1eTtxYr6MBSD+YCDm
-         lTHF232EV1HC50YApYq9V9ObyyEGA9p3a5oZjJ4boHzCwbx9qryqogGiCWJ/IhmSFgS+
-         EmQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531343; x=1798136143;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IuxF5KgUKpbto95aWsHRADSOUDtrTTHhS0ndSRWYeWk=;
-        b=XhqWl2b8RE46PGmIxYdxw5+TtBy7qnv8bHLV6vWjBqjUBHsKVEAU6mjm4z4LrWpDTN
-         Zcc2PKJi69LOJZUjy+eBj8gbdJWJInAQfKEzdzbCKbSK9wlsKglaHTwXTTbR1Xc4kxlF
-         pWO3Bd2nhGcT7sB/7BqJau6Ie8M2qs+pStR1C+M8t9IQI8Jw3zLFqHUwrMK7HK+GZ8jw
-         Mdkx+MhKqtMtZSnL37Ep/2uwBIjIHg61kpi4v/wOGuasJF8y/HDpZEJY0OIZ5EoqrzGh
-         JujdmGGEEI8U6oOL6I/4FWgbcfDou7xhWQ25FZPbfgaGs2mY56SGYoDJwokmhQO/2ray
-         OAsQ==
-X-Forwarded-Encrypted: i=1; AL+hErFP0TY2D+//zAbeYZiCVnU9aYYxqXaa+z9ZMb7KthHnMRyWSQ7XY1a6DE0zmKYAJepalS77nBvncb4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJlwUWdZQYRUsYfLVFAuNxzroIt0Q2JqAhlvhyCYU+omEGtUnz
-	gzoIGIEPxZO1m8EfDYBYvjlKKkK6X1OyEbTjz/W139xtrZlxUXquc7XjW45KX3izNM3lWAGM2qn
-	3moI2EcbXgQkYjivSrnJSAKHFfiiZ/g9e5aNLS8I=
-X-Gm-Gg: AZFdTZf2pzNGUr49g1zIYX9rQDP5T8PjLUIYmUPVckaarjgIK70C8W0zGFwBk8tGkyg
-	I+hDmHpmSH21Zb134GSLBSysozvoPfkFeJFdFIdGDaaD9xDULIn06hySy/ysCVcgR1svGs/fd3W
-	zgXegtUq5DHntUL86q3k7wYXCRB9kSOHoKYbxeCiCtbF6Re9FD6Vw4pGsp65In/l5Ozf6VujliY
-	N+FMukrEh6BMcP59SqxJbXWXQaI7dLNDHdoxA+mu7kY0xNDAPpjF7mUA12xIP3AkEGcVyytfRDA
-	UumNmXeGS8EQfRs5YDJRYjZjRtNGdRnyCEWzyFZO/mirCxK7x5Dg4iQ088jz8pWmS1Lx4uUKoY0
-	OZliAFkM7mpB2wTgkcTLrC7UOLeiSjj3mfqlpMK03hu1YjZ0ZOgF314CqHOGuk8d3gtMYSjSQ98
-	yplHTuvaDbZz4c
-X-Received: by 2002:a05:620a:5408:20b0:94d:4e7a:fe6f with SMTP id
- af79cd13be357-94f126c86a9mr371193985a.65.1797531342726; Thu, 17 Dec 2026
- 10:15:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C11F000D9;
+	Thu, 17 Dec 2026 18:38:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797532713;
+	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
+	h=From:Date:Subject:To:Cc;
+	b=IYq2ROXIyPCsop4cPPLiYZKluocLFD7cWWERWSqhVsRA8nDtzVU+EH5R8eETZogZ6
+	 LS7irMnd2kLCAR0PsK8k/XOCZn0F7WJTFeF6/Hd61qU8csnxwkAbvn8YcAkzPH9EJs
+	 PUUZ9P94SrpeU1lR6/xRPB+p7ugipA25i8jInjqNy/6HatxMDYo4DJtsvLOHKclhWO
+	 NERPA+QX2ifF5k2xgeA87lRYugjAfeL+4psGAhY6h5VqqdwuPhej2VQ9wbPICqTya9
+	 QqklVUi5C6ydn0/92FkJIfpDKRzbHg2gjZPLqFRfntK8k1shT9QJI8Bu+WhzYGL/4S
+	 kUVbBkYLNEUIw==
+From: Jeff Layton <jlayton@kernel.org>
+Date: Thu, 17 Dec 2026 13:38:11 -0500
+Subject: [PATCH] nfsd: grant timestamp delegations only where writes honor
+ FMODE_NOCMTIME
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -105,108 +53,234 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217113808.16536-1-zakinko@snowrabbit.org>
- <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
- <20261218-acl-reply-jlayton-1@snowrabbit.org> <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com>
- <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com> <CALWcw=FvoUpC_4RbGSeSDTW0-czCnyuitnYv4GwJyjZM-6=x_g@mail.gmail.com>
-In-Reply-To: <CALWcw=FvoUpC_4RbGSeSDTW0-czCnyuitnYv4GwJyjZM-6=x_g@mail.gmail.com>
-Reply-To: mjnowen@gmail.com
-From: Mike Owen <mjnowen@gmail.com>
-Date: Thu, 17 Dec 2026 18:15:31 +0000
-X-Gm-Features: Aa3M54r7Z47bRLexUhtxAYRf7JxmvOIHO3K_8LOWDLbuRiGYrN-r3Co5NjM9NS8
-Message-ID: <CADFF-zc6WX=xjb1QkzNsJ8UvjmZE+M0zVpH-Ex0KE7sB9hpdRQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
-To: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
-Cc: Chuck Lever <cel@kernel.org>, Showta Ishizaki <zakinko@snowrabbit.org>, 
-	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
-	Tom Talpey <tom@talpey.com>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
-	Andreas Gruenbacher <agruenba@redhat.com>, "J. Bruce Fields" <bfields@fieldses.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss71shhQq8SvRhutpCVKhEEN09a
+ A4wDyoX4QpHDwpfUuXY4cgoQlj9nllLhCPYzg7GmlFH3ji3qrNvrM24DMFG3yXfQxHOwknuv5v
+ m9/0Ae6+MJl4AAAA=
+X-Change-ID: 20261217-delegts-gate-17b6c2da0fa5
+To: Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, linux-mm@kvack.org, 
+ Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8036; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=0OyI/DDTsRsM/TNl8te1jTrRCE4+t/alqtUY296WUJk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJCwmXqoy7w0xdPKCzNwmUIJPv5YCPx6eIB9IB
+ /qAtHV7KX2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQsJgAKCRAADmhBGVaC
+ Ff6dD/434Qx5HynjY10aRYCItuVYU6YnG296oBzp+THATRlkEHbG53ui95GeCxy5r3+5aTOsuHu
+ g6zoPv2odaOeEV2c0vj6dQUFl4jTMJ3lVktaBBokCyF6CQufQAVzvBT0tSttKEFPsIpSQwO5Vvk
+ 1LOu5XKDg6TyEeG1yyI+h+bimiJKoYDlw8cJWLW51WFyVhFHmm+9Xv39CogQJdoNmHm6UAEjJQT
+ PRS/uKaOVly+vS6e6ulSerSV/JKDRnmBey08kdbPQMcsJODyAoIXv2eh/b0WTEz4nudJtcYu16h
+ F5dDZTKW9tCWGqXlTlpEWgQga0j2XkX8cofxs0fzhJgm+VM1v+pwKk0lSSlodMatBIrfVn/AkHk
+ jeEaLEiGrNKgbPRjjuOs5tQJm1a0YaYj7X1GIkEzojHKuOAT5UTqZWXT4tZQyK77U1R3lwcRNiq
+ EjNCi1hpflMRXnMa3Al+DV5xvANdXTHrQNkLsSfiPGJY+ThRcHqHl7DwC7wTqDwUyXMzlY5mdlG
+ l9Nqc92v0HqepfPWN7ZXlpJ4LgoGmYOzfj6bAmlgMv4FcLDmEHuKwW0yK+aZu7bgctPP9b/24K7
+ WRCGgoEzhtKN+Ks47BX96ulNzH0GdfRKnBcoucJ25OzzSsX4vKQIdO6icR2rEqLIs+YaFXKTQny
+ sZp7rBH48Z2W9Kg==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
->Are you reexporting NFS from a 3rd party server with nfsd and want to
-pass through native v4 ACLs? Or are you doing this to get access to
-native v4 acls with an out-of-tree filesystem like ZFS?
+While a client holds an OPEN_DELEGATE_WRITE_ATTRS_DELEG delegation, it
+sets the file's mtime and ctime, and NFSD sets FMODE_NOCMTIME on the
+delegation's file so that the holder's WRITEs don't stamp the server's
+time over the client's. The VFS checks that flag only in
+file_update_time() and its file_modified() and kiocb_modified()
+wrappers, and not every filesystem stamps its writes through them:
 
-FWIW, pass-through native v4 ACLs working in the re-export use-case
-would be awesome to see!
+- overlayfs writes through the real file, which doesn't have the flag,
+  so the upper filesystem stamps the time.
+- On a re-exported FUSE or orangefs mount, the server stamps the time.
+- btrfs_write_check() checks only the inode's S_NOCMTIME.
 
-On Thu, 17 Dec 2026 at 17:48, Takeshi Nishimura
-<takeshi.nishimura.linux@gmail.com> wrote:
->
-> On Thu, Dec 17, 2026 at 6:17=E2=80=AFPM Chuck Lever <cel@kernel.org> wrot=
-e:
-> >
-> >
-> >
-> > On Thu, Dec 17, 2026, at 12:04 PM, Takeshi Nishimura wrote:
-> > > On Thu, Dec 17, 2026 at 5:41=E2=80=AFPM Showta Ishizaki <zakinko@snow=
-rabbit.org> wrote:
-> > >>
-> > >> On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
-> > >> > It might be more palatable to do this with export_operations inste=
-ad of
-> > >> > inode_operations. This mainly be of interest to nfsd anyway.
-> > >>
-> > >> Thank you for reading it. For these three patches on their own, I th=
-ink
-> > >> you are right: nfsd is the only caller, and an export operation woul=
-d do.
-> > >>
-> > >> I went with inode operations because of what I would like to send af=
-ter
-> > >> this. One part has the VFS present system.nfs4_acl and its dacl and =
-sacl
-> > >> siblings from the same operations, so a local nfs4_getfacl sees what=
- a
-> > >> client sees. The other has setattr_prepare() ask the filesystem, rat=
-her
-> > >> than the owner check, whether a chmod or chown is allowed when its A=
-CL
-> > >> says so. AFS-style directory ACLs are the case I have in front of me=
-:
-> > >> there a writer of the directory may chmod a file it does not own. Bo=
-th
-> > >> need the inode, not the export.
-> > >>
-> > >> If you would rather keep it to nfsd until those are worth discussing=
-, I
-> > >> can rework this round around export_operations.
-> > >>
-> > >> > Quite a few sashiko comments on this, fwiw. You should probably ha=
-ve a
-> > >> > look.
-> > >>
-> > >> Thanks, I am going through them. Some are real, the ACL cache on the
-> > >> client in particular, and I will fix those before the next posting.
-> > >>
-> > >> > The main question I have is what your use case is. What are you
-> > >> > planning to do with this?
-> > >> >
-> > >> > Are you reexporting NFS from a 3rd party server with nfsd and want=
- to
-> > >> > pass through native v4 ACLs? Or are you doing this to get access t=
-o
-> > >> > native v4 acls with an out-of-tree filesystem like ZFS?
-> > >>
-> > >> The second. What I want is ZFS with its native ACLs exported by nfsd=
-,
-> >
-> > A similar mechanism has already been proposed:
-> >
-> > https://lore.kernel.org/linux-nfs/20260224192438.25351-1-snitzer@kernel=
-.org/
-> >
-> > And NAK'd:
->
-> Which mechanism, or API, would you recommend to implement NFSv4 ACL
-> access from nfsd to a Linux filesystem then?
-> --
-> Internationalization&localization dev / =E5=A4=A7=E9=98=AA=E5=A4=A7=E5=AD=
-=A6
-> Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
->
+On those, the file's mtime moves with each WRITE under the delegation,
+and moves back to the holder's time when the delegation is returned.
+Over an overlayfs export, a local process saw the mtime go from
+.931 to .930.
+
+Add EXPORT_OP_HONOR_NOCMTIME, for a filesystem whose writes through a
+file with FMODE_NOCMTIME leave mtime and ctime alone, and grant
+timestamp delegations only on those. Elsewhere the client gets a plain
+write delegation, as it does when it doesn't ask for timestamps.
+
+Set the flag for ext4, xfs and tmpfs, whose writes stamp the time
+through file_update_time(), file_modified() or kiocb_modified(). The
+flag is opt-in, so that a filesystem nobody has checked doesn't get
+timestamp delegations.
+
+Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+We should also be able to enable this for btrfs once this patch series
+lands:
+
+https://lore.kernel.org/linux-btrfs/20261105-delegts-btrfs-v1-0-a42a2b93cdc2@kernel.org/
+---
+ Documentation/filesystems/nfs/exporting.rst | 14 ++++++++++++++
+ fs/ext4/super.c                             |  1 +
+ fs/nfsd/nfs4state.c                         | 14 +++++++++++---
+ fs/xfs/xfs_export.c                         |  1 +
+ include/linux/exportfs.h                    | 14 ++++++++++++++
+ mm/shmem.c                                  |  1 +
+ 6 files changed, 42 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/filesystems/nfs/exporting.rst b/Documentation/filesystems/nfs/exporting.rst
+index 4aa59b0bf253..72798fbe50f6 100644
+--- a/Documentation/filesystems/nfs/exporting.rst
++++ b/Documentation/filesystems/nfs/exporting.rst
+@@ -207,6 +207,20 @@ following flags are defined:
+     way should set EXPORT_OP_FLUSH_ON_CLOSE so that NFSD knows to skip
+     waiting for writeback when closing such files.
+ 
++  EXPORT_OP_HONOR_NOCMTIME - Writes honor FMODE_NOCMTIME
++    NFSD grants an NFSv4 client a delegation of a file's timestamps
++    (RFC 9754) only on filesystems that set this flag. While the client
++    holds it, the client sets the file's mtime and ctime, and NFSD sets
++    FMODE_NOCMTIME on the file it writes through, so that its writes do
++    not stamp the server's time over the client's. A filesystem should
++    set this flag only if writes through such a file leave mtime and
++    ctime alone: if it stamps them itself (as remote filesystems' servers
++    do) or writes through a different file (as stacking filesystems do),
++    a local process sees the file's times jump and then go back when the
++    delegation is returned. Changes to the file's size that the
++    filesystem stamps regardless, such as by truncate(2), are not
++    covered.
++
+ Signed Filehandles
+ ------------------
+ 
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04..4a5ef30d0a10 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_ops = {
+ 	.fh_to_parent = ext4_fh_to_parent,
+ 	.get_parent = ext4_get_parent,
+ 	.commit_metadata = ext4_nfs_commit_metadata,
++	.flags = EXPORT_OP_HONOR_NOCMTIME,
+ };
+ 
+ enum {
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 45c105a1fd2b..f3618b2e0c60 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -7067,11 +7067,19 @@ nfsd4_verify_setuid_write(struct nfsd4_open *open, struct nfsd_file *nf)
+ /*
+  * Timestamp delegation was introduced in RFC7862. Runtime switch for disabling
+  * this feature is /sys/kernel/debug/nfsd/delegated_timestamps.
++ *
++ * The holder's times are the file's only if the holder's WRITEs don't stamp
++ * the server's: FMODE_NOCMTIME on the delegation's file keeps them from
++ * doing so, on filesystems that honor it. Elsewhere the client gets a plain
++ * delegation.
+  */
+-static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open)
++static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open,
++					const struct nfs4_file *fp)
+ {
+ 	if (!nfsd_delegts_enabled)
+ 		return false;
++	if (!exportfs_honors_nocmtime(fp->fi_inode->i_sb->s_export_op))
++		return false;
+ 	return open->op_deleg_want & OPEN4_SHARE_ACCESS_WANT_DELEG_TIMESTAMPS;
+ }
+ 
+@@ -7126,7 +7134,7 @@ nfs4_set_delegation(struct nfsd4_open *open,
+ 		    struct svc_fh *currentfh, u32 *held_type,
+ 		    u64 *grant_change)
+ {
+-	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
++	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
+ 	struct nfs4_client *clp = stp->st_stid.sc_client;
+ 	struct nfsd_net *nn = net_generic(clp->net, nfsd_net_id);
+ 	struct nfs4_file *fp = stp->st_stid.sc_file;
+@@ -7413,7 +7421,7 @@ nfs4_open_delegation(struct svc_rqst *rqstp, struct nfsd4_open *open,
+ {
+ 	struct nfsd4_compoundres *resp = rqstp->rq_resp;
+ 	struct nfs4_openowner *oo = openowner(stp->st_stateowner);
+-	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
++	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
+ 	struct nfs4_client *clp = stp->st_stid.sc_client;
+ 	struct svc_fh *parent = NULL;
+ 	struct nfs4_delegation *dp;
+diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
+index 9dd6dd8c27c8..127729bb1c21 100644
+--- a/fs/xfs/xfs_export.c
++++ b/fs/xfs/xfs_export.c
+@@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations = {
+ 	.fh_to_parent		= xfs_fs_fh_to_parent,
+ 	.get_parent		= xfs_fs_get_parent,
+ 	.commit_metadata	= xfs_fs_nfs_commit_metadata,
++	.flags			= EXPORT_OP_HONOR_NOCMTIME,
+ #ifdef CONFIG_EXPORTFS_BLOCK_OPS
+ 	.block_ops		= &xfs_export_block_ops,
+ #endif
+diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
+index c835bc64f4fa..f3c74cac2f19 100644
+--- a/include/linux/exportfs.h
++++ b/include/linux/exportfs.h
+@@ -294,6 +294,7 @@ struct export_operations {
+ 						*/
+ #define EXPORT_OP_FLUSH_ON_CLOSE	(0x20) /* fs flushes file data on close */
+ #define EXPORT_OP_NOLOCKS		(0x40) /* no file locking support */
++#define EXPORT_OP_HONOR_NOCMTIME	(0x80) /* writes honor FMODE_NOCMTIME */
+ 	unsigned long	flags;
+ 
+ #ifdef CONFIG_EXPORTFS_BLOCK_OPS
+@@ -313,6 +314,19 @@ exportfs_cannot_lock(const struct export_operations *export_ops)
+ 	return export_ops->flags & EXPORT_OP_NOLOCKS;
+ }
+ 
++/**
++ * exportfs_honors_nocmtime() - check if writes honor FMODE_NOCMTIME
++ * @export_ops:	the nfs export operations to check
++ *
++ * Returns true if a write through a file with FMODE_NOCMTIME set leaves
++ * the inode's mtime and ctime alone.
++ */
++static inline bool
++exportfs_honors_nocmtime(const struct export_operations *export_ops)
++{
++	return export_ops->flags & EXPORT_OP_HONOR_NOCMTIME;
++}
++
+ extern int exportfs_encode_inode_fh(struct inode *inode, struct fid *fid,
+ 				    int *max_len, struct inode *parent,
+ 				    int flags);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..021f200b674f 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_ops = {
+ 	.get_parent     = shmem_get_parent,
+ 	.encode_fh      = shmem_encode_fh,
+ 	.fh_to_dentry	= shmem_fh_to_dentry,
++	.flags		= EXPORT_OP_HONOR_NOCMTIME,
+ };
+ 
+ enum shmem_param {
+
+---
+base-commit: 70b4a5412c602c818fd56003d094a852d819a629
+change-id: 20261217-delegts-gate-17b6c2da0fa5
+
+Best regards,
+-- 
+Jeff Layton <jlayton@kernel.org>
+
