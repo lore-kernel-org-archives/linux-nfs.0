@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517730;
-	b=EnFuhnlyTbGjM8cekt2Krcf8of103jZc3435fqrqWckvT9NRQf9vqfnSrtY1jUWT7dAO
-	 St5KUZwKvZo36hfMiaM84Jv5rvV56U5YxPLcbB3bf/ym4zmCfk66kYRNiqBVcwQbRHNAy
-	 QXaAGiFzScUYUt4nh/053noXA3TxHJV9hUH8oDe0pBr30gKbqjmwcFM4RueNkrBUkodcQ
-	 Y9PVx2W8IBgYZpbOOv/7E05zRKmWkYpsKt21IJeHJbKBMKeBRa7+JPIzU8aCc0sAgg5Wl
-	 sPKKMmHKGYjdobfamb1DFFdLbt9NiOiEuQSDxP1/IbiT/JwgfpPqQ0gC4GF89DHvKNw==
+	t=1797518251;
+	b=mwxpgcNjW1UKeT1QmgrjP4XXMC1Nlo9DtTt2D0rgfbOTDgjWL0AxmxhavryQOssoD/Aw
+	 nWWWEKTPPg5H68ArZlXTuqg2abmbZi+X9h17g6O3oq0ab5aMcrNYbPsTz9sC7g/FG5SP1
+	 FnSfD8Jk2hclgrm5sbEF0XHGcVkcLFHMuqDq3oBlHSzmP87AyxrRnZkTj9usU6/gwmNt6
+	 FMsuC6/qt4n4JywhI+j1lvdh9jbcpCdTGXIcrK9SoRNKbAV7S1h/0FtJRdzYOnEyRHJME
+	 /w2Z8JOOQ70v6YHRtWYqR6RCibcsX7FN8B6SgTJ23NdM9yGZGP3ZHtVrnA8UxiGX4oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518251;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=97dx8Ryv7UhWcQXgd/q9RroSUOSO4TN5ecpRUepyz+E=;
-	b=M8WflkTP3IwsBsIDoghistMYs7543TDOzxxb6ACHzkZXr+2CLLrOgEU5hUdk2LGEdWs8
-	 nxTbeHNG7YaNUpG7egYdr0Hamsb3ULkn82gCq+Cu1z1YrsJ+904kZbuNmoXv4NdrLSmaY
-	 b7C6NLqRkXpfNR6dtwKb+K9JyEVjGBZKe/dFlD8mu+DaGPBw3bQdOmlbOUped2R5Wc5b1
-	 nY6cd5/4YUE9mDLurrca9vW0G9txvEpSwtW/KhC4fGbNLifku+MRmNfAGOKbJMaGD/dpX
-	 BMP8w55Fvl20KWBI3rpeXzd5Sk2+Yf9eJBrRFflfz+neMED43I6DZfz1tf1YTfKV9SQ==
+	bh=80LmulBWwOlDP2/SWlajrt49Qna9DOIx0AVDm9ZHt0c=;
+	b=iJPySD3zwJP67AG5dlT/Kg3u0RCaCK7K1sAiCmqXMdzazuQ92zn2F0GKxXi9nZYFnNpS
+	 Q6TQSOayJudQASb4UR9ig5oDHn7vEvRzXi64KfCaT7H5P4q2qtqUU3nGR4AazNlxjzJqt
+	 bv6vVJbqAVC4CfVygfDcBB7/8Onh8FGK5+cQcaYkKIHhqWZX0HNQdVfKOVvnS65650Q1E
+	 MzGnDq6AgZt95MihMSGQw/xj//cDRCEggfSYXAAPf17UKe5XvexkfV5stS6AIDKjf5tmS
+	 MRsu6u16zovZ+6APWsJ/j9RVlJ1pcMjZU9ROxK8lomnppG9pbpFfJ/xthhlc/5xyI0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBI3D7QF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzbVGlYH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2735E606A32C
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AEB8606A333
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBI3D7QF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2C31F00936;
-	Thu, 17 Dec 2026 14:28:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzbVGlYH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9191F01564;
+	Thu, 17 Dec 2026 14:37:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517730;
-	bh=97dx8Ryv7UhWcQXgd/q9RroSUOSO4TN5ecpRUepyz+E=;
+	s=k20260515; t=1797518251;
+	bh=80LmulBWwOlDP2/SWlajrt49Qna9DOIx0AVDm9ZHt0c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GBI3D7QFuEuGv7M+H9RNmqxGj9ykRoiToQ4T2zBAxHUQZAmJ3g4BflYE/RCaVf8w0
-	 PmoTFJnyQX2fSWC1nxenLIOMPrEIUKm2XgfEAS57oohUNJBQuRDcdW2j6eImf5boVJ
-	 a8JUQPGwt8bcU+72maz/HAAunK4tkLUeVy54MPvXg7g5DxNYr8Gg1syLPRLYA0F1ZH
-	 OehdR85oEJAzI5f7t1nMwT7AMEBmLmhey/M4NNoW+yxtt5SHQmA1ocv6uS+MwUwxi5
-	 eAEM4Ijr88Q5Uiij5Idj6HhyhUgomHk2V7ICgiQKwbpx/n4fS8B83IPNXBCwmoSoC9
-	 uALhUm31I4Yag==
-Message-ID: <f710800fe97f0540c09d4d6233fccd6a7982fb81.camel@kernel.org>
-Subject: Re: [PATCH RESEND] SUNRPC: remove redundant tk_action updates in
- rpc_decode_header()
+	b=fzbVGlYHPlgGEcaj3SBUlwVuV2k4IvCzIzs8/RRhBVLRQENh1X8P9saSOxPIxqiy0
+	 GOFTApd4H9dzx3zm74IO2wxBECDYsYHScQSsfNLYvvvhTldZiUnuuMI7jCRxjtvd9v
+	 EmPbppFrL3TQVv9ZbnlADDv2oJjzI6+jmhvRPbIZg32vKOm9GbcbaGjcCu+JcYf/Fk
+	 qJ6DeNesYxwwPLy6QTY0XKp1oCsUmgWqV9kos2YiWSuEfjYQ5FUlLfis16o58TBpww
+	 TS4jkCD8o4ngMlGry1HYjzmpxBd/ZBmbkoNOiuHJNZwiW9ZTMWIggPImvIOlIhiiQF
+	 BoU/O58KlZs7A==
+Message-ID: <79f9944901e3ebd00ce5883eb748a2a7841ae519.camel@kernel.org>
+Subject: Re: [PATCH 0/3] nfsd: umask fixes for NFSv4 creates and mode_umask
 From: Jeff Layton <jlayton@kernel.org>
-To: Marcin Krystianc <marcin.krystianc@gmail.com>, Trond Myklebust	
- <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Chuck Lever	
- <cel@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia	
- <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
- <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org
-Date: Thu, 17 Dec 2026 09:28:47 -0500
-In-Reply-To: <20261217142615.951281-1-marcin.krystianc@gmail.com>
-References: <20261217142615.951281-1-marcin.krystianc@gmail.com>
+To: Showta Ishizaki <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org
+Cc: cel@kernel.org, neil@brown.name, okorniev@redhat.com,
+ Dai.Ngo@oracle.com, 	tom@talpey.com, brauner@kernel.org,
+ agruenba@redhat.com, bfields@fieldses.org
+Date: Thu, 17 Dec 2026 09:37:24 -0500
+In-Reply-To: <20261217113517.24892-1-zakinko@snowrabbit.org>
+References: <20261217113517.24892-1-zakinko@snowrabbit.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -140,41 +137,44 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-17 at 14:26 +0000, Marcin Krystianc wrote:
-> rpc_decode_header() sets tk_action to call_encode before it returns
-> -EAGAIN, on the out_garbage path and for AUTH_BADCRED or AUTH_BADVERF.
-> Its only caller, call_decode(), sets tk_action to call_encode again in
-> its -EAGAIN case, and nothing reads tk_action in between.
+On Thu, 2026-12-17 at 20:35 +0900, Showta Ishizaki wrote:
+> I ran into the first of these while testing ACLs over a re-exported
+> NFSv4.2 mount: a default ACL on the directory underneath stopped overridi=
+ng the
+> umask, and files that should have been 0666 came out 0600. It goes
+> back to 5aa8fd9cea2e, after which nfsd strips the umask itself on
+> anything that is not IS_POSIXACL(). The VFS already strips it on the
+> create paths nfsd uses, so patch 1 leaves it to the VFS, and patch 2
+> drops the same check from NFSv3 CREATE, where the umask is always 0.
 >=20
-> The assignment in call_decode() was added by commit cea57789e408
-> ("SUNRPC: Clean up"). The one path that returned -EAGAIN with a
-> different tk_action was given its own return value, -EKEYREJECTED, by
-> commit 7987b694ade8 ("SUNRPC: Fix a use after free when a server
-> rejects the RPCSEC_GSS credential"). Since then the two assignments in
-> rpc_decode_header() have had no effect.
+> Patch 3 is a smaller RFC 8275 point I noticed in the same code: a
+> mu_umask with bits above the low nine, or mode_umask in SETATTR,
+> should get NFS4ERR_INVAL.
 >=20
-> No functional change.
+> I measured on nfsd-testing 959f772d0364 in a VM, with and without the
+> series. The re-export case gives 0600/0700 without and 0666/0777 with.
+> To check patch 3 I taught pynfs the mode_umask attribute. pynfs 4.0
+> and 4.1 otherwise give the same results with and without the series
+> (LOCK24 fails in both).
 >=20
-> Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
-> ---
-> diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-> --- a/net/sunrpc/clnt.c
-> +++ b/net/sunrpc/clnt.c
-> @@ -2838,7 +2838,6 @@ out_garbage:
->  =09clnt->cl_stats->rpcgarbage++;
->  =09if (task->tk_garb_retry) {
->  =09=09task->tk_garb_retry--;
-> -=09=09task->tk_action =3D call_encode;
->  =09=09return -EAGAIN;
->  =09}
->  out_err:
-> @@ -2904,7 +2903,6 @@ out_msg_denied:
->  =09=09=09break;
->  =09=09task->tk_garb_retry--;
->  =09=09trace_rpc__bad_creds(task);
-> -=09=09task->tk_action =3D call_encode;
->  =09=09return -EAGAIN;
->  =09case rpc_autherr_tooweak:
->  =09=09trace_rpc__auth_tooweak(task);
+> I had a fourth patch rejecting mode_umask in GETATTR, READDIR and
+> (N)VERIFY, and see that 3aac88de90e2 does the same, so I have dropped
+> it.
+>=20
+> Showta Ishizaki (3):
+>   nfsd: leave the umask to the VFS in NFSv4 creates
+>   nfsd: drop the umask check from NFSv3 CREATE
+>   nfsd: return NFS4ERR_INVAL for a bad mode_umask
+>=20
+>  fs/nfsd/nfs3proc.c | 5 -----
+>  fs/nfsd/nfs4proc.c | 3 ---
+>  fs/nfsd/nfs4xdr.c  | 8 ++++++--
+>  fs/nfsd/vfs.c      | 3 ---
+>  4 files changed, 6 insertions(+), 13 deletions(-)
+>=20
+>=20
+> base-commit: 959f772d0364d4890e5b435e904774e0c7b743ed
+
+LGTM
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
