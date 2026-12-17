@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514030;
-	b=nrNef7tCtT8z/jZRBLa9v09rxaD4RSFoUH4iOW2DCg+EZQUFApZLY9QGRSnzIDw4tJyU
-	 RtnenXyTusVmhUJTRQbZGpPiaEGBcJR88BtNO0UlIElaMDkrXdtQOcdpXTKWjMQq/AKhp
-	 XAavMBjq3ZWIaQTeuKFgMDzdfa1+3ehOLEkHDjsNfTPzMRVEWdCgSIccAIQ3a03mz6HLa
-	 B3Gs72/rivSqq7gUvPOEA/nX2q3LWGc+BOXro8bEPbErK/3ttdxYFV/6vM8mwtDeTsaHz
-	 yWktahIW0FjazpQ8I3sT3RSOQVq6kjwniSytjazMuXlvuKF88cqOzWVW4ouSXkAz8og==
+	t=1797514031;
+	b=zsOPhTOdlnrBqf4crEgNiuG3rcrhfzAVQb/nLwSOcIQPKy8pj+HCy6HNfLtyrCSw+xwq
+	 1AHMTrwGP7AIzP6eWyA7dJEmdbTO/nRmRPJ+gzjVwJwUZA7ywJpIsixL8VlcuEOjgvAL8
+	 SquoFquoClvI0hxJS6TbJkGxhRJZeIWjv1wCXpclsnEk8V2xez9mcq/bGO4ZzhAyVVC9l
+	 vzOr/eOXUVk6OR9loGhKNOMUDp1BqQoRmnkwyQ4YROzZhkvWvB1cFuE39xlmIjvjgsxqM
+	 MiOEP2+1/LAimMYQapyvV5V8jyR3Kdv1XzD+PDLunr2+hShCXE2tf6nHPdHldVqb52Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514030;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Sn2TuZjj3G5h/ZvJ9CVDMXa6mD7HS/B1UTghUXBLYuA=;
-	b=JpzOKbwaS8BVyWi9/J9l/EVz9aY0+2NSIKVUHfYW3yYKjvKCiUTjAqsFdHCsc6Ayfpsx
-	 HMSY12BLSDARpRAQogAihVsVRBr/K9OY+WoKO/OJfPN7H+5LVajxvIS6MblumcYUP62hV
-	 OI6zjjs3YUQNvd4XCnky1DoMu9bEqK/GP3fvRJrEjZBrASKMZHDGL1RSw3nUhIkKUfjnv
-	 Sh+0HS41eRb+XbNzP+HP1yvF89myfxpROgfAHtDiTuszzpY5skMzJMIa2qVBUocmwEJSo
-	 YbQv4cKXW1mmSN4EpspHnqNOLJiD8n5KPRLnVy/C0d4RY0tDNu+JiLlCInuYmpDK3Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514031;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=IEYpWuE8ofdbN29LBjDZuSkXDo3I2I7w3XDEGNTY4pc=;
+	b=3N9tohVtm5bb4FdkX72W3jUe1425/6PSAEmDV1Kx+6u69AXrzhKXpUySXJk8PH7BaHMN
+	 7iJs3NQIqasiU24V2MuOgNWXr0gdCD9bIosfUQX8dUIlWweE8RfQRvYZ3sDHLwdjRdM+S
+	 IBwURsGLKAYEELr0cdaDH0f64lQy4/JtwqC/EqGIHFPJ7oIAzLcrq1yInmJa+tg26HusE
+	 sZbpw6dTjmGoGrdKVnaIdP8MK7ckoBw4vsw5mLKMvgi/fuqYe8qb3fkiWVnm5YUYKR5dg
+	 5VoiBumAwz74UELcYHjBZ79L+9cy9G5TA0I6u5C/eKs4M36uzsiTMfP1Tkjg/Zf8iEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3LFDgOf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWaXK7oL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BB2606A329;
-	Thu, 17 Dec 2026 13:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA266606A688;
+	Thu, 17 Dec 2026 13:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3LFDgOf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B5A1F01565;
-	Thu, 17 Dec 2026 13:27:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWaXK7oL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE93F1F0156F;
+	Thu, 17 Dec 2026 13:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514029;
-	bh=Sn2TuZjj3G5h/ZvJ9CVDMXa6mD7HS/B1UTghUXBLYuA=;
-	h=From:Subject:Date:To:Cc;
-	b=J3LFDgOfjSahA26xCJd36WAGCbXO6pXWXEUCAI0F0hpw5+ldIS9GxsbjXAXbeIZGd
-	 tcPysXP/vXDjC+NzTAT2luXA5c5L3b8JqfB9p6BBXDLC8ke8wyNCX+sjiLTxNWc1VJ
-	 R5zoY8pSXpJKkzSYG8nPXNON7JLic1gaEUe3CpAxEBN9aaYDeZxm7PDzjq7McP3XKO
-	 PzcEoduWr7ji2QvBMbf1BEhCGqx2gPivm/XaHIGCfos8SyTnNcxF8a1TZrWdQ+bkmD
-	 ZJb5rwSGLTSDbb6rrWkCxmq/RLjViiK0YwC5fuql/3/F7lM4SJ3LQARCARDmfjpZ52
-	 v6k5rdka5Hyxw==
+	s=k20260515; t=1797514030;
+	bh=IEYpWuE8ofdbN29LBjDZuSkXDo3I2I7w3XDEGNTY4pc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=cWaXK7oLyZ4cF4uXwUAvtqCojLwt73fuxEUTRYSvYYaJAiC1XdBcfXIDbJGcpwH5D
+	 p/d9bWUISIp5jY3T74XbjpSK15IjzCsVhnooZEjschFbjqMrSR+rNUnN+yILE+XNPN
+	 YrZT7we06yYCBgxxIBytMOBnXhr6dtUXI2rOSTtaaSFKppPF4T6vAyXEWwEaSVtBQG
+	 I66U0Cc8tOGmf9o3h14KIgTn3CYezCm5wDGrNSeNqXmRTlXTSAVusgY9N2rYqkdr+H
+	 ZUoia3OAqvnefPbv33wv9tAqLBiheAp81zgpSt7Z4G13aQEstN3Lx7wNmKEC5Vn63f
+	 slp2dc1SE2ZEQ==
 From: Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH v2 0/8] nfsd: a pile of bugfixes
-Date: Thu, 17 Dec 2026 08:26:44 -0500
-Message-Id: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
+Date: Thu, 17 Dec 2026 08:26:45 -0500
+Subject: [PATCH v2 1/8] nfsd: don't wait for a frozen filesystem when
+ unlocking it
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,100 +55,685 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/03MwQrCIBgA4FeR/6yhtrnhqfeIHWz+OWnoULFi+
- O7RIOj6Hb4dMiaPGTTZIWH12ccAmkhKYF5McMi8BU1AcqmEFD2zuKIrmT0LQzXIDs+qE2iAEtg
- S3v3ryK4TJbD4XGJ6H3cVX/016r+pgnE2ql6MfJitkbfLA1PA9RSTg6m19gEJgDvSpQAAAA==
-X-Change-ID: 20261215-delegts-wt-e6724e3641ea
+Message-Id: <20261217-delegts-wt-v2-1-6806816116be@kernel.org>
+References: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
+In-Reply-To: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
  Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
  Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3876; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=KFnNBcLbo4CNfTObRS1zv0WH3dQZn5kwlGNfzZI61dU=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MjX74T9pDrftPeCbuD2nyzJIYk1xbez+8Zs
- ba0mxr4GeuJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjIwAKCRAADmhBGVaC
- FV0qD/0ThuoOCHJ94zEJvPyFedOw5WWTaIfxh1EVEW1uc21M+KCU2E86J8A5+dnl0X9UI7JlLsz
- asUVbDXk0r/VTUWnzyon0p7xPGbUN544Q7kQeHUOjCdkeh1qwCzSOrx/CJ5rHol6GBjKyTgI6tR
- 2s4lDaylfLRK3n7eK8LQqR4S7PG5x+CxJwzw37abm8TeNAESLTNrvrMVOd7Rw9HkQHcCk1K2lyU
- erhGCTGyWBCyqviTAB/5HUsPPXkYWd/jN9E2EA2irKbFxKcTf7RlOKh2N6GISokQ2EeW/XyVW53
- df85skUUZzrQRLpCDs7T+QPkMH/cu0j/STI6fCg7EoXO2EqK5fNWmLk1kW1+sw8yfHQ13HzNP4Y
- CQDWuZInwHkuemmHX4BV7r6fmgcurX8RWhScCI46oZw/7yAD3IqeS0cc0xatzgoOJTLu7oA4MGh
- pWYXi+NdtqfZX++CiCNVOsI+WWD0YkkA3QS+DLsmldg7RXEF8CgWxgxPb0cH/NImQ9wIDzNQ9rQ
- q958YjZUCT755HiGh8j/U8tS7E86xyAtk6vVMZIPeV/aeDNzLdWfCRFPSeeUJXurJIsei9/6NEz
- J5L5f9IZNtCBJC2Q8Hq/HiUKzHRHFnoHtGT4d1od3B1uyio36qktqa9MDBp+pF/g8Df6Al97p9i
- EuP13Re9+2EIOig==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23763; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=O06rNAyE0TaRf0FM1r0OG/gRwfebjKarafzfBv6qoxQ=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MpQps5vAq7h8K7V4XORycLxDN0V/aq6SevS
+ 0gp1JcjwZiJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjKQAKCRAADmhBGVaC
+ FUAlEACH3cPKtrSzrjkEPzfD8bgEVZ/uwZ1RpkZL4EEkvDpRwh1hFUzkqzCbnuGewS6DrVEQ4R0
+ XtFrUVGH17xletsBWEnVudBCTwojLEv2FeEInEi1Q9B0r5RdhlwFgA4d4H2SNZAq90fpNXwDH7n
+ rBeoro0TcAB7twk3NckkV0kQQ65xOBuRR5Ihrrtqpb6wqZGOSUEuqhoHTOKLRStTK8N6w2QzzRs
+ 3GMwK41Y0m6We7gkVzvglfiOAD96C39cYW5II9q9KOXg9372nJuSNHsWJcaQETmwKrXtm801fir
+ vy+WjJqixwN0lFWZ7NmFp52xDb3rZVwvzcL5LncNxWWySm5h1bQHjCyL7orRCRKIFmBx0S5SyTr
+ tHiFC0IVqldklzJjrzpaaRkYYn++utB/s9OxWoVkpYs6BEvJv52kg89N8jy9lCfAj9TeY/Uv9aZ
+ Ov2FRdDtLuctHfAjjsHkF+uKj5Sk5BqfDCaIKAaimIQ9JlRicgG6GX4oh4k7ZjfcaAqDeO6lC9X
+ qGo6eAj8Q5IUnKAS30lFlF+J4KmJXJraGpAKhA2UmEYoi5dIkt632EfkKmpK78ALq2si0EWRvc2
+ JvsPKfWljPV80eEEGsg5YS7EVIcQtuktwtiBIR5fXzwWkWB3EfGdTTjKmHJ91j6e7jLzNcGV1Mp
+ Xhf8QXdZkSnJgvg==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-This is a pile of random bugfixes, mostly involving the delegated
-timestamp code. Note that there are some new additions since the last
-posting.
+Revoking an open stateid can drop nfsd's last reference to an unlinked
+file. nfsd closes files with __fput_sync(), so the final iput runs in
+the revoking task, and ext4_evict_inode() waits in sb_start_intwrite()
+for the filesystem to thaw. Writing a path to
+/proc/fs/nfsd/unlock_filesystem while that path's filesystem is frozen
+then blocks until it thaws, holding nfsd_mutex and the stateid's
+st_mutex:
 
+  ext4_evict_inode
+  evict
+  __fput
+  nfsd_file_free
+  release_all_access
+  revoke_ol_stid
+  revoke_one_stid
+  nfsd4_revoke_states
+  write_unlock_fs
+
+NFSD_CMD_UNLOCK_FILESYSTEM blocks the same way. NFSD_CMD_UNLOCK_EXPORT
+also closes cached files directly, in nfsd_file_close_export(). Before
+revoking anything, unlock_filesystem cancels async COPYs on the
+filesystem and waits for their threads, which may themselves be waiting
+in sb_start_write() for the thaw.
+
+Return -EBUSY instead when the filesystem is frozen:
+
+- unlock_filesystem refuses up front if it can't get freeze
+  protection, before touching locks, COPYs or state.
+- nfsd4_revoke_states() and nfsd4_revoke_export_states() get freeze
+  protection before they look up each stateid, and hold it until they
+  have revoked it and put their reference, either of which can drop the
+  last reference to an unlinked file. That covers a freeze that starts
+  after the up-front check. If they can't get it, they stop and return
+  -EBUSY without a reference to put; stateids already revoked stay
+  revoked. While SB_FREEZE_WRITE is held, a freeze can't go on to
+  SB_FREEZE_FS, so neither the final iput nor a task holding st_mutex,
+  which takes at most SB_FREEZE_FS under it (an OPEN's truncate, the
+  final fput of a CLOSE), can wait for the thaw.
+- nfsd_file_close_export() holds freeze protection while it closes the
+  export's cached files, and returns -EBUSY if it can't get it.
+- nfsd4_cancel_copy_by_sb() cancels nothing, and returns -EBUSY, if an
+  async COPY on the filesystem has its other file on a frozen one: a
+  COPY between two filesystems can be waiting for the other's thaw.
+
+Holding freeze protection while revoking also lets a delegation's
+timestamps be finalized normally, instead of being skipped with a notice
+because the filesystem is frozen. Finalizing uses the revoker's freeze
+protection rather than taking it again, which would fail once a freeze
+is pending.
+
+Fixes: 39657c740644 ("nfsd: allow open state ids to be revoked and then freed")
+Fixes: 2eac189bb059 ("NFSD: Add NFSD_CMD_UNLOCK_EXPORT netlink command")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
-Changes in v2:
-- New patch: order the dl_written test after clearing FMODE_NOCMTIME,
-  ahead of the delegation-file I/O patch, so that ALLOCATE and
-  DEALLOCATE mark the delegation before they use its file (Chuck).
-  CLONE and COPY don't mark it, which would make DELEGRETURN overwrite
-  the times they stamp; they stamp if FMODE_NOCMTIME was set before or
-  after the change, and CLONE after a failure too (Chuck)
-- Frozen unlock: take freeze protection in the revoke walkers, before
-  each lookup and until the put, not under st_mutex (Chuck); finalize
-  delegated times under the revoker's freeze protection; don't cancel a
-  COPY whose other file is on a frozen filesystem
-- Delegation-file I/O: leave a directory delegation's file alone, so
-  READ and SEEK get NFS4ERR_ISDIR again (Chuck); READ_ONCE() f_mode
-- CB_GETATTR samples: issue under fi_lock alone, without deleg_lock
-  (Chuck); publish only successful, complete replies and drop the
-  ->finalize callback op; drop the REQUEUE test in ->done; choose each
-  reply's change attribute and size under fi_lock, so a waiter with an
-  older sample can't pair its size with a newer change attribute (Chuck)
-- Stale holder time: during the lag, ignore any holder time but the
-  set's, so a forward set can't be rolled back; mark the set in progress
-  before nfsd_setattr(); check the lag under inode_lock for a SETATTR of
-  delegated times too; keep the lag's end in 64-bit jiffies; clear
-  dl_written and mark the file modified on a successful plain mtime set,
-  so DELEGRETURN doesn't restamp a backward set after a write (Chuck)
-- Count as modified: ALLOCATE and DEALLOCATE are now marked by the
-  dl_written ordering patch; CLONE and COPY set ncf_file_modified
-  instead of dl_written (Chuck)
-- Selftest: run with LC_ALL=C; re-exec through bash and the resolved
-  path; restore LOCALIO only once the test has changed it; exit with
-  KSFT_SKIP if neither test got a timestamp delegation; fail the flushed
-  write test if the client's mtime didn't move with its write (Chuck)
-- Link to v1: https://lore.kernel.org/r/20261216-delegts-wt-v1-0-8651807cda2b@kernel.org
+ fs/nfsd/filecache.c |  18 +++++-
+ fs/nfsd/filecache.h |   2 +-
+ fs/nfsd/nfs4proc.c  |  52 ++++++++++++++++-
+ fs/nfsd/nfs4state.c | 165 +++++++++++++++++++++++++++++++++++++---------------
+ fs/nfsd/nfsctl.c    |  43 +++++++++++---
+ fs/nfsd/state.h     |  17 +++---
+ 6 files changed, 230 insertions(+), 67 deletions(-)
 
----
-Jeff Layton (8):
-      nfsd: don't wait for a frozen filesystem when unlocking it
-      nfsd: don't requeue a callback that rpc_call_async() has released
-      nfsd: order the dl_written test after clearing FMODE_NOCMTIME
-      nfsd: do I/O under a delegation stateid through the delegation's file
-      nfsd: publish complete CB_GETATTR samples by generation
-      nfsd: ignore a stale holder time after the holder's plain time set
-      nfsd: count a timestamp delegation the holder wrote through as modified
-      selftests/nfsd: test timestamp delegations as a local process sees them
+diff --git a/fs/nfsd/filecache.c b/fs/nfsd/filecache.c
+index 1dd1eea41f6e..c07ba9fb8656 100644
+--- a/fs/nfsd/filecache.c
++++ b/fs/nfsd/filecache.c
+@@ -772,13 +772,24 @@ nfsd_file_close_inode_sync(struct inode *inode)
+  * Called from the NFSD_CMD_UNLOCK_EXPORT handler before revoking
+  * NFSv4 state, to ensure that cached file handles do not hold the
+  * filesystem busy.
++ *
++ * Closing a file can drop the last reference to an unlinked inode, and
++ * the final iput then waits for a frozen filesystem to thaw. The caller
++ * holds nfsd_mutex, so rather than wait, this gives up if it can't get
++ * freeze protection.
++ *
++ * Return: 0, or -EBUSY if the filesystem is frozen.
+  */
+-void nfsd_file_close_export(struct net *net, const struct path *path)
++int nfsd_file_close_export(struct net *net, const struct path *path)
+ {
++	struct super_block *sb = path->dentry->d_sb;
+ 	struct rhashtable_iter iter;
+ 	struct nfsd_file *nf;
+ 	LIST_HEAD(dispose);
+ 
++	if (!sb_start_write_trylock(sb))
++		return -EBUSY;
++
+ 	rhltable_walk_enter(&nfsd_file_rhltable, &iter);
+ 	do {
+ 		rhashtable_walk_start(&iter);
+@@ -788,8 +799,7 @@ void nfsd_file_close_export(struct net *net, const struct path *path)
+ 			if (nf->nf_net == net &&
+ 			    test_bit(NFSD_FILE_GC, &nf->nf_flags) &&
+ 			    nf->nf_file &&
+-			    file_inode(nf->nf_file)->i_sb ==
+-					path->dentry->d_sb &&
++			    file_inode(nf->nf_file)->i_sb == sb &&
+ 			    is_subdir(nf->nf_file->f_path.dentry,
+ 				      path->dentry))
+ 				nfsd_file_cond_queue(nf, &dispose);
+@@ -801,6 +811,8 @@ void nfsd_file_close_export(struct net *net, const struct path *path)
+ 	rhashtable_walk_exit(&iter);
+ 
+ 	nfsd_file_dispose_list(&dispose);
++	sb_end_write(sb);
++	return 0;
+ }
+ 
+ static int
+diff --git a/fs/nfsd/filecache.h b/fs/nfsd/filecache.h
+index 0ad569277eba..8fdc2719747a 100644
+--- a/fs/nfsd/filecache.h
++++ b/fs/nfsd/filecache.h
+@@ -74,7 +74,7 @@ struct net *nfsd_file_put_local(struct nfsd_file __rcu **nf);
+ struct nfsd_file *nfsd_file_get(struct nfsd_file *nf);
+ struct file *nfsd_file_file(struct nfsd_file *nf);
+ void nfsd_file_close_inode_sync(struct inode *inode);
+-void nfsd_file_close_export(struct net *net, const struct path *path);
++int nfsd_file_close_export(struct net *net, const struct path *path);
+ void nfsd_file_net_dispose(struct nfsd_net *nn);
+ bool nfsd_file_is_cached(struct inode *inode);
+ __be32 nfsd_file_acquire_gc(struct svc_rqst *rqstp, struct svc_fh *fhp,
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 4b433794e6dc..64d350742776 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1865,16 +1865,44 @@ static bool nfsd4_copy_on_sb(const struct nfsd4_copy *copy,
+ 	return false;
+ }
+ 
++/*
++ * Is either file of @copy on a frozen filesystem? A copy between two
++ * filesystems can write to a frozen one while the one being unlocked
++ * isn't, and stopping it would wait for that thaw. Doesn't sleep.
++ */
++static bool nfsd4_copy_frozen(const struct nfsd4_copy *copy)
++{
++	struct nfsd_file *nfs[] = { copy->nf_src, copy->nf_dst };
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(nfs); i++) {
++		struct super_block *sb;
++
++		if (!nfs[i])
++			continue;
++		sb = file_inode(nfs[i]->nf_file)->i_sb;
++		if (!sb_start_write_trylock(sb))
++			return true;
++		sb_end_write(sb);
++	}
++	return false;
++}
++
+ /**
+  * nfsd4_cancel_copy_by_sb - cancel async copy operations on @sb
+  * @net: net namespace containing the copy operations
+  * @sb: targeted superblock
+  *
++ * Cancels nothing if a copy on @sb has a file on a frozen filesystem:
++ * stopping that copy would wait for the thaw.
++ *
+  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
+  *          that window nn->conf_id_hashtbl is unallocated or freed,
+  *          so the walk would dereference a NULL or dangling pointer.
++ *
++ * Return: 0, or -EBUSY if a copy on @sb has a file on a frozen filesystem.
+  */
+-void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
++int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ {
+ 	struct nfsd_net *nn = net_generic(net, nfsd_net_id);
+ 	struct nfsd4_async_copy *copy, *tmp;
+@@ -1887,6 +1915,27 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ 	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
+ 		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
+ 
++		list_for_each_entry(clp, head, cl_idhash) {
++			bool frozen = false;
++
++			spin_lock(&clp->async_lock);
++			list_for_each_entry(copy, &clp->async_copies, copies) {
++				if (nfsd4_copy_on_sb(&copy->cp_copy, sb) &&
++				    nfsd4_copy_frozen(&copy->cp_copy)) {
++					frozen = true;
++					break;
++				}
++			}
++			spin_unlock(&clp->async_lock);
++			if (frozen) {
++				spin_unlock(&nn->client_lock);
++				return -EBUSY;
++			}
++		}
++	}
++	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
++		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
++
+ 		list_for_each_entry(clp, head, cl_idhash) {
+ 			spin_lock(&clp->async_lock);
+ 			list_for_each_entry_safe(copy, tmp,
+@@ -1923,6 +1972,7 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ 		nfs4_put_copy(copy);
+ 		nfsd4_put_client(clp);
+ 	}
++	return 0;
+ }
+ 
+ #ifdef CONFIG_NFSD_V4_2_INTER_SSC
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 45c105a1fd2b..734fa51a3eae 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1477,8 +1477,15 @@ static void __nfsd_update_cmtime_attr(struct file *f, unsigned int flags)
+ 		nfsd_cmtime_notice(inode, ret);
+ }
+ 
++/* How nfsd4_finalize_deleg_timestamps() gets freeze protection */
++enum nfsd4_freeze {
++	NFSD4_FREEZE_TRY,	/* leave the times alone while frozen */
++	NFSD4_FREEZE_WAIT,	/* wait for a thaw */
++	NFSD4_FREEZE_HELD,	/* the caller holds it */
++};
++
+ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct file *f,
+-					    bool may_wait)
++					    enum nfsd4_freeze freeze)
+ {
+ 	/* don't do anything if FMODE_NOCMTIME isn't set */
+ 	if ((READ_ONCE(f->f_mode) & FMODE_NOCMTIME) == 0)
+@@ -1500,42 +1507,54 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	 * FMODE_NOCMTIME is clear now, so nothing later sets the times.
+ 	 * DELEGRETURN waits for a thaw as the WRITEs did. The laundromat
+ 	 * and NFSD shutdown may not, so they leave the times alone while
+-	 * the filesystem is frozen.
++	 * the filesystem is frozen. Revoking state to unlock a filesystem
++	 * already holds freeze protection: taking it again could fail, or
++	 * wait for a freeze that waits for the caller.
+ 	 */
+-	if (may_wait) {
++	switch (freeze) {
++	case NFSD4_FREEZE_WAIT:
+ 		file_start_write(f);
+-	} else if (!file_start_write_trylock(f)) {
+-		nfsd_cmtime_notice(file_inode(f), -EBUSY);
+-		return;
++		break;
++	case NFSD4_FREEZE_TRY:
++		if (!file_start_write_trylock(f)) {
++			nfsd_cmtime_notice(file_inode(f), -EBUSY);
++			return;
++		}
++		break;
++	case NFSD4_FREEZE_HELD:
++		break;
+ 	}
+ 	/* Stamp everything to "now" */
+ 	__nfsd_update_cmtime_attr(f, ATTR_ATIME);
+-	file_end_write(f);
++	if (freeze != NFSD4_FREEZE_HELD)
++		file_end_write(f);
+ }
+ 
+-static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp, bool may_wait)
++static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp,
++				    enum nfsd4_freeze freeze)
+ {
+ 	struct nfs4_file *fp = dp->dl_stid.sc_file;
+ 	struct nfsd_file *nf = rcu_dereference_protected(fp->fi_deleg_file, 1);
+ 
+ 	WARN_ON_ONCE(!fp->fi_delegees);
+ 
+-	nfsd4_finalize_deleg_timestamps(dp, nf->nf_file, may_wait);
++	nfsd4_finalize_deleg_timestamps(dp, nf->nf_file, freeze);
+ 	kernel_setlease(nf->nf_file, F_UNLCK, NULL, (void **)&dp);
+ 	nfsd_fsnotify_recalc_mask(nf);
+ 	put_deleg_file(fp);
+ }
+ 
+-static void __destroy_unhashed_deleg(struct nfs4_delegation *dp, bool may_wait)
++static void __destroy_unhashed_deleg(struct nfs4_delegation *dp,
++				     enum nfsd4_freeze freeze)
+ {
+ 	put_clnt_odstate(dp->dl_clnt_odstate);
+-	nfs4_unlock_deleg_lease(dp, may_wait);
++	nfs4_unlock_deleg_lease(dp, freeze);
+ 	nfs4_put_stid(&dp->dl_stid);
+ }
+ 
+ static void destroy_unhashed_deleg(struct nfs4_delegation *dp)
+ {
+-	__destroy_unhashed_deleg(dp, false);
++	__destroy_unhashed_deleg(dp, NFSD4_FREEZE_TRY);
+ }
+ 
+ /**
+@@ -1646,12 +1665,15 @@ static void destroy_delegation(struct nfs4_delegation *dp, bool may_wait)
+ 	unhashed = unhash_delegation_locked(dp, SC_STATUS_CLOSED);
+ 	spin_unlock(&nn->deleg_lock);
+ 	if (unhashed)
+-		__destroy_unhashed_deleg(dp, may_wait);
++		__destroy_unhashed_deleg(dp, may_wait ? NFSD4_FREEZE_WAIT :
++							NFSD4_FREEZE_TRY);
+ }
+ 
+ /**
+  * revoke_delegation - dispose of a delegation the server has revoked
+  * @dp: delegation to dispose of
++ * @freeze: NFSD4_FREEZE_HELD if the caller holds freeze protection on
++ *	    @dp's filesystem, else NFSD4_FREEZE_TRY
+  *
+  * The caller holds a reference on @dp, which this function consumes.
+  * On NFSv4.1 and newer, @dp's sc_status must already carry
+@@ -1667,7 +1689,8 @@ static void destroy_delegation(struct nfs4_delegation *dp, bool may_wait)
+  * Context: Takes and releases the client's cl_lock; may sleep after
+  *          dropping it.
+  */
+-static void revoke_delegation(struct nfs4_delegation *dp)
++static void revoke_delegation(struct nfs4_delegation *dp,
++			      enum nfsd4_freeze freeze)
+ {
+ 	struct nfs4_client *clp = dp->dl_stid.sc_client;
+ 
+@@ -1693,14 +1716,14 @@ static void revoke_delegation(struct nfs4_delegation *dp)
+ 		dp->dl_stid.sc_status |= SC_STATUS_CLOSED;
+ 		spin_unlock(&clp->cl_lock);
+ 		nfs4_put_stid(&dp->dl_stid);
+-		destroy_unhashed_deleg(dp);
++		__destroy_unhashed_deleg(dp, freeze);
+ 		return;
+ 	}
+ 	list_add(&dp->dl_recall_lru, &clp->cl_revoked);
+ 	dp->dl_stid.sc_status |= SC_STATUS_FREEABLE;
+ out:
+ 	spin_unlock(&clp->cl_lock);
+-	destroy_unhashed_deleg(dp);
++	__destroy_unhashed_deleg(dp, freeze);
+ }
+ 
+ /*
+@@ -2109,6 +2132,17 @@ static void revoke_ol_stid(struct nfs4_client *clp,
+ 		spin_unlock(&clp->cl_lock);
+ }
+ 
++/*
++ * Revoking @stid, or putting the caller's reference on it after, can drop
++ * nfsd's last reference to an unlinked file, and the final iput then waits
++ * for a frozen filesystem to thaw. The caller holds nfsd_mutex, so rather
++ * than wait, it gets freeze protection on @stid's filesystem before it
++ * looks @stid up (see revoke_walk_start()), and holds it until it has put
++ * @stid. While SB_FREEZE_WRITE is held, a freeze can't go on to
++ * SB_FREEZE_FS. Neither that iput nor a task holding st_mutex, which takes
++ * at most SB_FREEZE_FS under it (an OPEN's truncate, the final fput of a
++ * CLOSE), can then wait for a thaw.
++ */
+ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
+ 			    struct nfs4_stid *stid)
+ {
+@@ -2139,7 +2173,7 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
+ 			dp = NULL;
+ 		spin_unlock(&nn->deleg_lock);
+ 		if (dp) {
+-			revoke_delegation(dp);
++			revoke_delegation(dp, NFSD4_FREEZE_HELD);
+ 			drop_stid_export(clp, stid);
+ 		} else
+ 			nfs4_put_stid(stid);
+@@ -2158,6 +2192,16 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
+ 	}
+ }
+ 
++/*
++ * Get freeze protection on @sb for revoking one state, before looking the
++ * state up, so that a failure leaves no reference to put. Doesn't sleep:
++ * the caller holds client_lock.
++ */
++static bool revoke_walk_start(struct super_block *sb)
++{
++	return sb_start_write_trylock(sb);
++}
++
+ /**
+  * nfsd4_revoke_states - revoke all nfsv4 states associated with given filesystem
+  * @nn:   used to identify instance of nfsd (there is one per net namespace)
+@@ -2175,11 +2219,15 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
+  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
+  *          that window nn->conf_id_hashtbl is unallocated or freed,
+  *          so the walk would dereference a NULL or dangling pointer.
++ *
++ * Return: 0, or -EBUSY if the filesystem is frozen. The walk stops when
++ *         a freeze starts; states revoked before then stay revoked.
+  */
+-void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
++int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ {
+ 	unsigned int idhashval;
+ 	unsigned int sc_types;
++	int ret = 0;
+ 
+ 	lockdep_assert_held(&nn->nfsd_mutex);
+ 
+@@ -2201,27 +2249,36 @@ void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ 			 */
+ 			if (is_client_expired(clp))
+ 				continue;
++			if (!revoke_walk_start(sb)) {
++				ret = -EBUSY;
++				goto out;
++			}
+ 			stid = find_one_sb_stid(clp, sb, sc_types);
+-			if (stid) {
+-				atomic_inc(&clp->cl_rpc_users);
+-				spin_unlock(&nn->client_lock);
+-				revoke_one_stid(nn, clp, stid);
+-				nfs4_put_stid(stid);
+-				spin_lock(&nn->client_lock);
+-				if (clp->cl_minorversion == 0)
+-					/* Allow cleanup after a lease period.
+-					 * store_release ensures cleanup will
+-					 * see any newly revoked states if it
+-					 * sees the time updated.
+-					 */
+-					nn->nfs40_last_revoke =
+-						ktime_get_boottime_seconds();
+-				put_client_no_renew_locked(clp);
+-				goto retry;
++			if (!stid) {
++				sb_end_write(sb);
++				continue;
+ 			}
++			atomic_inc(&clp->cl_rpc_users);
++			spin_unlock(&nn->client_lock);
++			revoke_one_stid(nn, clp, stid);
++			nfs4_put_stid(stid);
++			sb_end_write(sb);
++			spin_lock(&nn->client_lock);
++			if (clp->cl_minorversion == 0)
++				/* Allow cleanup after a lease period.
++				 * store_release ensures cleanup will
++				 * see any newly revoked states if it
++				 * sees the time updated.
++				 */
++				nn->nfs40_last_revoke =
++					ktime_get_boottime_seconds();
++			put_client_no_renew_locked(clp);
++			goto retry;
+ 		}
+ 	}
++out:
+ 	spin_unlock(&nn->client_lock);
++	return ret;
+ }
+ 
+ static struct nfs4_stid *find_one_export_stid(struct nfs4_client *clp,
+@@ -2263,11 +2320,16 @@ static struct nfs4_stid *find_one_export_stid(struct nfs4_client *clp,
+  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
+  *          that window nn->conf_id_hashtbl is unallocated or freed,
+  *          so the walk would dereference a NULL or dangling pointer.
++ *
++ * Return: 0, or -EBUSY if the filesystem is frozen, as for
++ *         nfsd4_revoke_states().
+  */
+-void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
++int nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
+ {
++	struct super_block *sb = path->dentry->d_sb;
+ 	unsigned int idhashval;
+ 	unsigned int sc_types;
++	int ret = 0;
+ 
+ 	lockdep_assert_held(&nn->nfsd_mutex);
+ 
+@@ -2284,22 +2346,31 @@ void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
+ 			/* Skip or pin clp as in nfsd4_revoke_states(). */
+ 			if (is_client_expired(clp))
+ 				continue;
++			if (!revoke_walk_start(sb)) {
++				ret = -EBUSY;
++				goto out;
++			}
+ 			stid = find_one_export_stid(clp, path, sc_types);
+-			if (stid) {
+-				atomic_inc(&clp->cl_rpc_users);
+-				spin_unlock(&nn->client_lock);
+-				revoke_one_stid(nn, clp, stid);
+-				nfs4_put_stid(stid);
+-				spin_lock(&nn->client_lock);
+-				if (clp->cl_minorversion == 0)
+-					nn->nfs40_last_revoke =
+-						ktime_get_boottime_seconds();
+-				put_client_no_renew_locked(clp);
+-				goto retry;
++			if (!stid) {
++				sb_end_write(sb);
++				continue;
+ 			}
++			atomic_inc(&clp->cl_rpc_users);
++			spin_unlock(&nn->client_lock);
++			revoke_one_stid(nn, clp, stid);
++			nfs4_put_stid(stid);
++			sb_end_write(sb);
++			spin_lock(&nn->client_lock);
++			if (clp->cl_minorversion == 0)
++				nn->nfs40_last_revoke =
++					ktime_get_boottime_seconds();
++			put_client_no_renew_locked(clp);
++			goto retry;
+ 		}
+ 	}
++out:
+ 	spin_unlock(&nn->client_lock);
++	return ret;
+ }
+ 
+ static inline int
+@@ -8129,7 +8200,7 @@ nfs4_laundromat(struct nfsd_net *nn)
+ 					dl_recall_lru);
+ 		clp = dp->dl_stid.sc_client;
+ 		list_del_init(&dp->dl_recall_lru);
+-		revoke_delegation(dp);
++		revoke_delegation(dp, NFSD4_FREEZE_TRY);
+ 		put_client_no_renew(clp);
+ 	}
+ 
+diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+index 5d17b335f2ed..37a90caae533 100644
+--- a/fs/nfsd/nfsctl.c
++++ b/fs/nfsd/nfsctl.c
+@@ -250,6 +250,22 @@ static ssize_t write_unlock_ip(struct file *file, char *buf, size_t size)
+ 	return nlmsvc_unlock_all_by_ip(sap);
+ }
+ 
++/*
++ * Refuse to unlock a frozen filesystem. Cancelling an async COPY waits
++ * for its thread, which may be waiting for the thaw, and revoking state
++ * can drop the last reference to an unlinked file, whose final iput
++ * waits for the thaw too. Revocation also takes freeze protection for
++ * each state, in case a freeze starts after this check, and cancelling
++ * refuses a copy whose other file is on a frozen filesystem.
++ */
++static bool nfsd_unlock_sb_frozen(struct super_block *sb)
++{
++	if (!sb_start_write_trylock(sb))
++		return true;
++	sb_end_write(sb);
++	return false;
++}
++
+ /*
+  * write_unlock_fs - Release all locks on a local file system
+  *
+@@ -295,17 +311,22 @@ static ssize_t write_unlock_fs(struct file *file, char *buf, size_t size)
+ 	 * 2.  Is that directory a mount point, or
+ 	 * 3.  Is that directory the root of an exported file system?
+ 	 */
++	if (nfsd_unlock_sb_frozen(path.dentry->d_sb)) {
++		error = -EBUSY;
++		goto out;
++	}
+ 	error = nlmsvc_unlock_all_by_sb(path.dentry->d_sb);
+ 	nn = net_generic(netns(file), nfsd_net_id);
+ 	mutex_lock(&nn->nfsd_mutex);
+ 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
+-		nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb);
+-		nfsd4_revoke_states(nn, path.dentry->d_sb);
++		if (nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb) ||
++		    nfsd4_revoke_states(nn, path.dentry->d_sb))
++			error = -EBUSY;
+ 	} else {
+ 		error = -EINVAL;
+ 	}
+ 	mutex_unlock(&nn->nfsd_mutex);
+-
++out:
+ 	path_put(&path);
+ 	return error;
+ }
+@@ -2884,17 +2905,22 @@ int nfsd_nl_unlock_filesystem_doit(struct sk_buff *skb,
+ 	if (error)
+ 		return error;
+ 
++	if (nfsd_unlock_sb_frozen(path.dentry->d_sb)) {
++		error = -EBUSY;
++		goto out;
++	}
+ 	error = nlmsvc_unlock_all_by_sb(path.dentry->d_sb);
+ 
+ 	mutex_lock(&nn->nfsd_mutex);
+ 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
+-		nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb);
+-		nfsd4_revoke_states(nn, path.dentry->d_sb);
++		if (nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb) ||
++		    nfsd4_revoke_states(nn, path.dentry->d_sb))
++			error = -EBUSY;
+ 	} else {
+ 		error = -EINVAL;
+ 	}
+ 	mutex_unlock(&nn->nfsd_mutex);
+-
++out:
+ 	path_put(&path);
+ 	return error;
+ }
+@@ -2935,8 +2961,9 @@ int nfsd_nl_unlock_export_doit(struct sk_buff *skb, struct genl_info *info)
+ 
+ 	mutex_lock(&nn->nfsd_mutex);
+ 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
+-		nfsd_file_close_export(net, &path);
+-		nfsd4_revoke_export_states(nn, &path);
++		error = nfsd_file_close_export(net, &path);
++		if (!error)
++			error = nfsd4_revoke_export_states(nn, &path);
+ 	} else
+ 		error = -EINVAL;
+ 	mutex_unlock(&nn->nfsd_mutex);
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 7afdf6ef6727..0b291826e225 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -998,21 +998,24 @@ static inline void get_nfs4_file(struct nfs4_file *fi)
+ struct nfsd_file *find_any_file(struct nfs4_file *f);
+ 
+ #ifdef CONFIG_NFSD_V4
+-void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
+-void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
+-void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
++int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
++int nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
++int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
+ #else
+-static inline void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
++static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ {
++	return 0;
+ }
+-static inline void nfsd4_revoke_export_states(struct nfsd_net *nn,
+-					      const struct path *path)
++static inline int nfsd4_revoke_export_states(struct nfsd_net *nn,
++					     const struct path *path)
+ {
++	return 0;
+ }
+-static inline void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
++static inline int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ {
++	return 0;
+ }
+ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
+ {
 
- fs/nfsd/filecache.c                              |  18 +-
- fs/nfsd/filecache.h                              |   2 +-
- fs/nfsd/nfs4callback.c                           |  42 +-
- fs/nfsd/nfs4proc.c                               | 215 ++++++-
- fs/nfsd/nfs4state.c                              | 700 ++++++++++++++++++++---
- fs/nfsd/nfs4xdr.c                                |  20 +-
- fs/nfsd/nfsctl.c                                 |  43 +-
- fs/nfsd/state.h                                  |  91 ++-
- tools/testing/selftests/nfsd/Makefile            |   3 +
- tools/testing/selftests/nfsd/config              |   5 +
- tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 ++++++++++
- 11 files changed, 1284 insertions(+), 167 deletions(-)
----
-base-commit: 70b4a5412c602c818fd56003d094a852d819a629
-change-id: 20261215-delegts-wt-e6724e3641ea
-
-Best regards,
 -- 
-Jeff Layton <jlayton@kernel.org>
+2.56.1
 
