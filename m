@@ -1,96 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517705;
-	b=Ftz9mnwVSAgGEl5PeZ/239VLsF68gxyft1v6hngWeaUyFCj1B16eZCRX1ajDO7k92Dtm
-	 FvKv/P+z+BuUUvXAZN06TbvZYskZECkyONTeP1iYEyhllmkGs0F9k0y7kn4RSRhXOEUtk
-	 FlsH2SYH3q+kOLXqWN/t72I3Gq8P1RDD2xyqsZZNbHvJszOnmpobcf94Vs0iEXkNUsWRB
-	 uXhVvUfKURot/WEvm93BQWd6CikdC+uW0Flt81M5dXEZ2oqY3M6gI/wPX+Tpi3ENET3rw
-	 ghSxJKl6zkAA5mqizquqTeWYZy6gKaRZ/JeYXTSmWRSFGFYKCCM74x4N2iG6n3x9KJA==
+	t=1797517730;
+	b=EnFuhnlyTbGjM8cekt2Krcf8of103jZc3435fqrqWckvT9NRQf9vqfnSrtY1jUWT7dAO
+	 St5KUZwKvZo36hfMiaM84Jv5rvV56U5YxPLcbB3bf/ym4zmCfk66kYRNiqBVcwQbRHNAy
+	 QXaAGiFzScUYUt4nh/053noXA3TxHJV9hUH8oDe0pBr30gKbqjmwcFM4RueNkrBUkodcQ
+	 Y9PVx2W8IBgYZpbOOv/7E05zRKmWkYpsKt21IJeHJbKBMKeBRa7+JPIzU8aCc0sAgg5Wl
+	 sPKKMmHKGYjdobfamb1DFFdLbt9NiOiEuQSDxP1/IbiT/JwgfpPqQ0gC4GF89DHvKNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
-	b=edaSI7kxiKim49nCOM2nJCYrWQHliDJReFAwZxifDfCBsGlai5D7WSIOd8N28OKTBJOQ
-	 T6mt+6lzjtd4BqcOgjWb9un8zv63R0cP6d0FjgBK29qXEPM3UdCSY4aVQIkLVvcj+8hNT
-	 vDYKLP4NzPHxhxN2cUqIGndcXIcuIcghsHTGW00RBaqDfNMoe9RWHMGvgQXUbYGlq77ao
-	 yOxw25iEj50l/fTUCuqNivn43VyUIq1AvnhoyCMgLTdE2tbiCwucwiXeN1wgS+ikrg4ds
-	 P5OGcboA2av1DKRKc99B1c2K8KAc/Yt3W2atQFl4kiICTDPo+V3IWfO7sETfDLBztgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517730;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=97dx8Ryv7UhWcQXgd/q9RroSUOSO4TN5ecpRUepyz+E=;
+	b=M8WflkTP3IwsBsIDoghistMYs7543TDOzxxb6ACHzkZXr+2CLLrOgEU5hUdk2LGEdWs8
+	 nxTbeHNG7YaNUpG7egYdr0Hamsb3ULkn82gCq+Cu1z1YrsJ+904kZbuNmoXv4NdrLSmaY
+	 b7C6NLqRkXpfNR6dtwKb+K9JyEVjGBZKe/dFlD8mu+DaGPBw3bQdOmlbOUped2R5Wc5b1
+	 nY6cd5/4YUE9mDLurrca9vW0G9txvEpSwtW/KhC4fGbNLifku+MRmNfAGOKbJMaGD/dpX
+	 BMP8w55Fvl20KWBI3rpeXzd5Sk2+Yf9eJBrRFflfz+neMED43I6DZfz1tf1YTfKV9SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjJeDiUX;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBI3D7QF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E093D606A31D
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E093D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2735E606A32C
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjJeDiUX
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso1233068a12.1
-        for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 06:28:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797517703; x=1798122503; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
-        b=ZjJeDiUXorJfGNV0DUoUx/37BTajouV195MSPpCNg0hQ0HJ7V5AnixO3gNnAuRtMFM
-         uFUdY2sFqS8rxl69igrmWbHwZP+G9GLeIXAkETy3mBz4EgmLrfumoPZA2hoZGsM+0yAk
-         UONr/JAUG3eXB/3da3+N+6B2X0YBp6GGiSjQP08m6CPPahdVu1UZb3pWMQcdelE+b2CR
-         IgVA1P00eSNJrtGq/aFKXa2XRPgpLagtGOFQ1Ufg1ETrVevDzZ5qZL7/ZDORKmngvHWx
-         v+znK5QYWnqw6W4n8QTgW2Ai+VYJuEWgbvS4F2gvgci5zuTvKcIfu7yz5lzrMJSWwAW5
-         E7wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517703; x=1798122503;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iv3zN+Tcn1yHKsJ/ern0GC/2iK4IcNsYrGVeSanVzuY=;
-        b=0i8L0Lr37csT0hNb0RBKDBVVAKhFFfDx6OPnJInQ26v7Cxdyt++hYBK/4fEWUl/Tpw
-         XmEDK+urustiQR6fqQHXRbudaUDDkEBtk2M401N3KPJCp+1ioRts0a+P4TUjDzgLiBwl
-         QDapoT6XoL9Eo9++CKVzvgQlkC2Cmp0fQXKIn/U9YJ1CMSD0dsEeteM7rdiEQySHGpzH
-         hyFYiaS61esxdIbeoaELik+IGuhF7wNWyFypPmQi2Q6sNaKDT2z5ObTWD+Wa9l9dI5Dh
-         izwlwOxHe7RRD7X/NogaUMiuW2Ko1TisOThzLCQcNZI6z3CBQ5qIABFtLJaiqFlMmRcl
-         Pa+w==
-X-Gm-Message-State: AB4q+uGmJSu/+O7QBN7ediFt1qgEYvz9qJP0z/tMPvwLSaZqSMZmlUII
-	VIJw1OY5OkmJ30A8kH9YXIqQmSiEEVCDcgPbIVsBoMbSV1pFvpaXVWjc
-X-Gm-Gg: AZFdTZehNWeo/Uz4dx6N3f916AdexdJudraMWotowrVXS0jqB9TQKgfTzDt7xKCUBl+
-	AWJeAoanaIpgX9vsshEcgyv2JejQK/Jm/0Ca3HlLveQJissXrlQw6KeM6bEohzeChi0wfNHWLft
-	98OM++SUpdmZijJ0BO+3SrqMKL9tuwh001i57sWT/cHY4eRSUYW9WukI/R+cJ7MVuF2QwldgG0t
-	s0B7dMhRCkO1XS+EcVbURdlNRoujJeleIDNPQ2RDCjmGPnaDxrbtf/ncw6g/dGyQ37J2LAFDmeh
-	QTAh8ALcZscszZ52rYH5yWqAnG1upTc5D8cqkkOj+poXFzBJaOE1d2r+SKKRqj/VbDmwN2OyEFJ
-	90piGbpq5fCnYWzpCb6pTi0CYGI9SJ9l8cPCAAn5xbMDallyzvMaV9DgbHvIE8TDt95L7aasUJz
-	6H21Vwl/gEBKuSy5ZnvzyhnBajYPL2j84n9UNpya58yFZDsck6MKi7l9iwswu1x0QxZyDKYN94c
-	Cfhb4BwkuM9qM1SaNefPp27nAUdvZ+QO29iRCDpoE4DrZtk7kmAROxCJEbGK9OPgdk+X/vxRB92
-	cxg3XNDK07wTi9uMGp8HzBs37KLWBuM0leUKmRw/F1PzmXKwa3WrDiXhhFyYqHSKtNfH5dW9W66
-	0yxlUbbBFU/YmtCNnMsq79VMc+Zd7
-X-Received: by 2002:a17:907:3da1:b0:c56:b19:435b with SMTP id a640c23a62f3a-c56a37a8af2mr153712066b.46.1797517702901;
-        Thu, 17 Dec 2026 06:28:22 -0800 (PST)
-Received: from docker-desktop (host-145-14-240-255.wtvk.pl. [145.14.240.255])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56a5ba4d3csm49294566b.58.2026.12.17.06.28.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:28:22 -0800 (PST)
-From: Marcin Krystianc <marcin.krystianc@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org,
-	Marcin Krystianc <marcin.krystianc@gmail.com>
-Subject: [PATCH RESEND] SUNRPC: resend a request whose reply asked for a retry
-Date: Thu, 17 Dec 2026 14:27:27 +0000
-Message-ID: <20261217142727.951384-1-marcin.krystianc@gmail.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBI3D7QF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2C31F00936;
+	Thu, 17 Dec 2026 14:28:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517730;
+	bh=97dx8Ryv7UhWcQXgd/q9RroSUOSO4TN5ecpRUepyz+E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GBI3D7QFuEuGv7M+H9RNmqxGj9ykRoiToQ4T2zBAxHUQZAmJ3g4BflYE/RCaVf8w0
+	 PmoTFJnyQX2fSWC1nxenLIOMPrEIUKm2XgfEAS57oohUNJBQuRDcdW2j6eImf5boVJ
+	 a8JUQPGwt8bcU+72maz/HAAunK4tkLUeVy54MPvXg7g5DxNYr8Gg1syLPRLYA0F1ZH
+	 OehdR85oEJAzI5f7t1nMwT7AMEBmLmhey/M4NNoW+yxtt5SHQmA1ocv6uS+MwUwxi5
+	 eAEM4Ijr88Q5Uiij5Idj6HhyhUgomHk2V7ICgiQKwbpx/n4fS8B83IPNXBCwmoSoC9
+	 uALhUm31I4Yag==
+Message-ID: <f710800fe97f0540c09d4d6233fccd6a7982fb81.camel@kernel.org>
+Subject: Re: [PATCH RESEND] SUNRPC: remove redundant tk_action updates in
+ rpc_decode_header()
+From: Jeff Layton <jlayton@kernel.org>
+To: Marcin Krystianc <marcin.krystianc@gmail.com>, Trond Myklebust	
+ <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Chuck Lever	
+ <cel@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia	
+ <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
+ <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org
+Date: Thu, 17 Dec 2026 09:28:47 -0500
+In-Reply-To: <20261217142615.951281-1-marcin.krystianc@gmail.com>
+References: <20261217142615.951281-1-marcin.krystianc@gmail.com>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,109 +139,42 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-[BUG]
-xfstests generic/761 fails over NFSv4 with sec=krb5i. write() on an
-O_DIRECT file returns EACCES.
+On Thu, 2026-12-17 at 14:26 +0000, Marcin Krystianc wrote:
+> rpc_decode_header() sets tk_action to call_encode before it returns
+> -EAGAIN, on the out_garbage path and for AUTH_BADCRED or AUTH_BADVERF.
+> Its only caller, call_decode(), sets tk_action to call_encode again in
+> its -EAGAIN case, and nothing reads tk_action in between.
+>=20
+> The assignment in call_decode() was added by commit cea57789e408
+> ("SUNRPC: Clean up"). The one path that returned -EAGAIN with a
+> different tk_action was given its own return value, -EKEYREJECTED, by
+> commit 7987b694ade8 ("SUNRPC: Fix a use after free when a server
+> rejects the RPCSEC_GSS credential"). Since then the two assignments in
+> rpc_decode_header() have had no effect.
+>=20
+> No functional change.
+>=20
+> Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
+> ---
+> diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
+> --- a/net/sunrpc/clnt.c
+> +++ b/net/sunrpc/clnt.c
+> @@ -2838,7 +2838,6 @@ out_garbage:
+>  =09clnt->cl_stats->rpcgarbage++;
+>  =09if (task->tk_garb_retry) {
+>  =09=09task->tk_garb_retry--;
+> -=09=09task->tk_action =3D call_encode;
+>  =09=09return -EAGAIN;
+>  =09}
+>  out_err:
+> @@ -2904,7 +2903,6 @@ out_msg_denied:
+>  =09=09=09break;
+>  =09=09task->tk_garb_retry--;
+>  =09=09trace_rpc__bad_creds(task);
+> -=09=09task->tk_action =3D call_encode;
+>  =09=09return -EAGAIN;
+>  =09case rpc_autherr_tooweak:
+>  =09=09trace_rpc__auth_tooweak(task);
 
-The test changes the write buffer from a second thread while the write
-is in flight. With krb5i the client computes the RPCSEC_GSS integrity
-checksum over the live pages, so some WRITEs reach the server with a
-checksum that does not match the data.
-
-The client is expected to send the request again. It does not.
-
-[CAUSE]
-When rpc_decode_header() gets a reply it treats as possibly garbled,
-it decrements tk_garb_retry and returns -EAGAIN. call_decode() then
-calls xprt_conditional_disconnect() when the client has cl_discrtry
-set, and moves the task to call_encode().
-
-call_encode() encodes only when rpc_task_need_encode() says so. For a
-task that was already sent with RPC_TASK_NO_RETRANS_TIMEOUT set, as
-every NFSv4 task is, that requires xprt_request_need_retransmit(),
-i.e. a connection that has already dropped.
-
-The disconnect is only queued on xprtiod, so call_encode() can run
-before it. The task then skips the encode and the transmit, goes on
-to call_decode() with rq_reply_bytes_recvd still set, and decodes the
-same rejected reply again. Two more passes use up tk_garb_retry and
-the RPC fails without the request being sent a second time.
-
-Until commit cc204d01262a ("SUNRPC: Dequeue the request from the
-receive queue while we're re-encoding"), the -EAGAIN case of
-call_decode() cleared rq_reply_bytes_recvd itself. That commit moved
-the clearing into rpc_xdr_encode(), which this path does not reach
-because rpc_task_need_encode() returns false. Since then the rejected
-reply is neither cleared nor replaced.
-
-[FIX]
-I have considered the following ideas to solve the problem:
-
-- Copy the payload before computing the krb5i checksum
-  The checksum then always matches what is sent, so the server does
-  not reject the WRITE. generic/761 passed 5 of 5 runs with such a
-  copy. But it costs a copy of every krb5i payload.
-
-- Clear rq_reply_bytes_recvd in call_decode() again and wait for the
-  disconnect
-  The request would also have to be put back on the receive queue so
-  that the task sleeps. And without cl_discrtry there is no disconnect
-  to wake it.
-  Not tested.
-
-- Treat a received reply as a reason to retransmit
-  This is the solution utilized by this patch.
-
-  rpc_task_need_encode() now also returns true when
-  xprt_request_data_received() says a reply has been received.
-  call_encode() runs with a received reply when rpc_decode_header()
-  rejected that reply. rpc_xdr_encode() clears rq_reply_bytes_recvd,
-  so this only changes the paths that come back to call_encode() after
-  a reply was received. xprt_request_data_received() loses its static
-  qualifier so that clnt.c can call it.
-
-  The request is encoded again at once, which for krb5i computes a new
-  checksum. It is still sent only after the reconnect: the pending
-  close holds the transport send lock, and xprt_request_transmit()
-  refuses to send while XPRT_CLOSE_WAIT is set.
-
-Fixes: cc204d01262a ("SUNRPC: Dequeue the request from the receive queue while we're re-encoding")
-Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
----
-diff --git a/include/linux/sunrpc/xprt.h b/include/linux/sunrpc/xprt.h
---- a/include/linux/sunrpc/xprt.h
-+++ b/include/linux/sunrpc/xprt.h
-@@ -397,6 +397,7 @@ int			xprt_request_enqueue_receive(struc
- void			xprt_request_wait_receive(struct rpc_task *task);
- void			xprt_request_dequeue_xprt(struct rpc_task *task);
- bool			xprt_request_need_retransmit(struct rpc_task *task);
-+bool			xprt_request_data_received(struct rpc_task *task);
- void			xprt_transmit(struct rpc_task *task);
- void			xprt_end_transmit(struct rpc_task *task);
- int			xprt_adjust_timeout(struct rpc_rqst *req);
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -2020,6 +2020,8 @@ rpc_task_need_encode(struct rpc_task *ta
- 	return test_bit(RPC_TASK_NEED_XMIT, &task->tk_runstate) == 0 &&
- 		(!(task->tk_flags & RPC_TASK_SENT) ||
- 		 !(task->tk_flags & RPC_TASK_NO_RETRANS_TIMEOUT) ||
-+		 /* the reply was rejected, resend */
-+		 xprt_request_data_received(task) ||
- 		 xprt_request_need_retransmit(task));
- }
- 
-diff --git a/net/sunrpc/xprt.c b/net/sunrpc/xprt.c
---- a/net/sunrpc/xprt.c
-+++ b/net/sunrpc/xprt.c
-@@ -1129,7 +1129,7 @@ static void xprt_wait_on_pinned_rqst(str
- 	wait_var_event(&req->rq_pin, !xprt_is_pinned_rqst(req));
- }
- 
--static bool
-+bool
- xprt_request_data_received(struct rpc_task *task)
- {
- 	return !test_bit(RPC_TASK_NEED_RECV, &task->tk_runstate) &&
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
