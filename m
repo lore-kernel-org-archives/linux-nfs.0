@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533321;
-	b=dphjPtjRW1EgoN2TtUYJoXUL8AScXPkhs8sfCEQiRZ9pFmPaXM5hWwu/1+/cmgjv5Xcr
-	 4+L0qCo/6AxVLcBAFwnYKoI7mjtlxiWTBuboJYSujjX8ol6lK3xqe0UuIMypakWAzqO+h
-	 6QjDT6f1bNRYnWUwY2QtIFRTh4IkJz/vGlbWWiv0qYuogeJk7rDWW+7l3hTwaJ5MJOD5H
-	 LfbiFqBwdtDnMLqyz+ra2lg2Cdfw96HtDw0onAsLG2FON6liHHTzbelw9aDbeqaOlcpEu
-	 DzSBFVyQ12z3RELvLSmerYuNiq6IQ8lFMuW0gEr5/ldoP5lGuo260H5bM8Bb/d7RfuA==
+	t=1797535104;
+	b=XRFAlaLzrZrkpWCnbEhMrD7yP42KwnNH8DMteGaxtyspnPKKWdmuGiJQMcgxB2MsJADE
+	 ADETPMJMUyy5CSAfjnshyQqFKoz/As5ityyFKtbtQSt0chQioEDaHeIptkxnnhygxpfei
+	 /m/EHcjyUiW5faL7u1Z+KKp2lUsYqHlpDJ0TuXoKv2ok8VPNgB2LUgnhew+EtjTiqfs1m
+	 CPeGW0Vzvt9L8V4+/5jeZb9UysAY3+GU7SrDE2rcWkr5cWUhLjOqiNv5pd/n7EosogBj6
+	 oLHQHXjkG+K1EhWL+p2FfF/wH825WXfmjibalnoQjgJwHrS+2bbjnE0ZRRo5ZVWSNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533321;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=p5vOMUxCK4roSs36Usj24bn4SCY/X1NZ9PWylImG29I=;
-	b=wA5GRyeloWTjHbvl2qYU8dXu1zWVGV8LapyRXUV8yDSEoyJQLvo2uV1LAfQvUOXHfqnZ
-	 Cotgqp3f49VEw25MuEq0GhW3nth0esrPuYtFrkMA4T/rrq7Wu84QUjPsUo2YSBo4ffoxE
-	 m6RKPT8noBShTpj2H7PwxMjGqSgR1R8Q91EKA9aecRVO+7bmmSzaQPHNhWpPlUDr3IkT9
-	 OE7VwW23D+gxsg1QL6brbzCHMhvjeZmH95JxJlgcl2Akk6C6Ff1pKrBb9czO/lZMzzZNs
-	 l6ZCmH6HrAcGL/TCjpj748TKQiobYUgYXu+5fjPhGa2cMxicg3HI7epDgA8aeg7uDcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+	b=K8ogyxp9s4617xXky618AEzfM4vZ6TxK5XDbXFUMA7aM7ibgi7KsOmgHKJvoXe47Msmr
+	 QxLMCZlWBASjsW1ceUT/bT52A+GDvRB2IjAfHwR35CuvQiIhVMmEJfpYo0t24qY6M5CZs
+	 xegiM3NTownlZ+iuhnUr3uIIzrc3PoxqLJ1D0Ng61ywf2H29IqhWEpMZb3sdWoQurLBC9
+	 BzU4BhcvDlgT2VmEw00JR4NkWtVR0zmpOrpKCX+VO4ZOTmkwbzDk/cVX4n7x+OXmKMK8v
+	 mqvgJh+nkNXGyjnUgjA8QbM3lAbvmbogrI1ZGleSzqfVD771+btEebKd+NAkxaZ00jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVXvXwVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="D+3JXxm/";
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D520606A33E;
-	Thu, 17 Dec 2026 18:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B0D606A339
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B0D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVXvXwVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F69C1F0154D;
-	Thu, 17 Dec 2026 18:48:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533321;
-	bh=p5vOMUxCK4roSs36Usj24bn4SCY/X1NZ9PWylImG29I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NVXvXwVsLDBfluTJlXkfNnVVeT+KIQtvCc74tGSIs407p0r4/IGQU1iOmCMZpnH41
-	 3CmF83+sQ9O4D7UW88vLt0IKiiUOfEGq9/PieSOiXo80ReWZWN+c04SEtA9vGg7wMo
-	 YSPBSxOC5V0CPB8QjmYM7OrO8q9ix/JQ4+TeEuWKnXk8jwk1oUMzxe4zSJk9hKJdPl
-	 jxOZh2aEUZVSG6D0bkB6HkOgVV5kHmtVVvDkefs/cu+oCypepwqag0vjzaC95g+Dty
-	 nVefJvOGGz3kFEMiFBjh9yEPeO2Q6xfnDMBqX787HKpXVOagvlS0NZEe8cuyBKX8Fb
-	 lZcE1ed02m3ww==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:23 -0500
-Subject: [PATCH v3 7/8] nfsd: count a timestamp delegation the holder wrote
- through as modified
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+3JXxm/
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f56797e5c1so936345ad.1
+        for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 11:18:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797535103; x=1798139903; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+        b=D+3JXxm/HDOKzCoBFyT9FE3deqi0gK63x6t0YjYBJnA6PRLiT53KsUBJpArK1JJPw9
+         HSCTaQGDJ0JoUoGkd8ZHgEx7YBfk2LfPXBBueS8fDXCV2s7RNqNvo+4TSEWvKzTLteOD
+         ple7HH5VXKAabQOclZeu5IxYWCV6hEUYvicQ78WlFnuxy0Rb95fWv3PeVCCoi0sAT9cG
+         0cr5E8ROaqOwQvl5XcyO41jCvThpcQbp/oUaeoaO2qjjhD9ucH1f42J9Iqzu36Uckib0
+         ZCszpCnbGAYHkJrJSnEfBJXIITSIviQKNhNlqWyRwNzFOqZJQyaBzFrfG7MOi0X+p/DR
+         diHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797535103; x=1798139903;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+        b=nibyqWMjgDVwLE8Zl+L4U2wkhiUPt4rS7LHdPKCK9BkGmo+nKPqM8Fjhx3HKb2cR2k
+         F5u6DRFi0+rPZwgNdlMUcV91RRrwOtM8ePfCPawyUVCHBlHTT8vArVcdUid1wArStj8E
+         pPEfUlDtbIkGdj1eIWyQ/PjQe1R/Uhslq/IzpNzZd4on0xECNuRWjLYKFGmp+OP+WyXj
+         S/L39CS08gGJyJEHH+mbuXaMC5ILEc2iAMog/EOgNDJ9ukTUM0TttNLy0znzXpife1xe
+         7AXKSGbzXbsQhfzwv4JqojCsvhTK/pWkv/tqSCX2SwGVcXpsDs57lPPVbsRar160xdUM
+         wZ5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGkxNxGj+gxcnDjHYedPmn7o8zfTgOJtoc2KCRwG2V6BjlYNu/Du/jNf4GZ3H7a6NlhxevP1pM1tko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+9q4pvniJcwZVsvcwvCfZPd3x7+mQS7imFv/vI/7uBRolirGY
+	5DF8TvpIL8P/ttVwz0l5rykY25e5MQeU3veNOxj44XJn86eXhOFWiZnSdXZqV2jSjg==
+X-Gm-Gg: AZFdTZfoWY8v66xkHKy99SGxUK6jbixMT8GAtE1MG7t8Ci+25vM53uvm7VxpPyq3zUe
+	GMtQUdhv1k1YvxfNOrXePiIhoEGbdLI2L/oudeIVUAFqLurjZq+Qb0cGVD+JJ2ZgjsSbiPYLNaa
+	9g4usBu6QWpFV3dUxG3xkptu6lJvnc/7X/sXe0/vYmFDMp8NhHTpa1GvSH5tuaSayjs3JPinX5L
+	PfdmfJpq158uxkFPzdiDdx4AlY0ubD+rT3ny02uQw653355zGsIukax/8rdcQRxLZBUxzxi2TgB
+	bvR6mLr+zj6Mu6JH8vWHez5ogBelC9CPE54E0sJou2SnDMh6onuawg8NOHLP6gye0zDOmdclUNi
+	nKzJLxB0l3apuYBqMrcQDbrQiMOEVugTfFp1KeGlsk/ZBM9ubxwLcqBpXEhrvTE8g+DCLOTwMoX
+	vw8zG7+AZjE9iUQWmrlOcmpWdWEkKHtSXyK07TfMNs4of0KchGSvn1S3ZcY2b04tO1nEkrN3vtr
+	/Vp49NNxdSPsj4kbcX7DOeCQ2ZAJfn+2aJSCO4msLvGZXswmtBSlRMUruai7Au0sOSRE/YGBK9d
+	rVdTW1zO5Q0a836p4tjGUP7Z867pn/HM0OhajF3yjlHL9xOLlYvskj4k6G9+MmakPZXF5g22bC8
+	/aUjP4wL/ZQ==
+X-Received: by 2002:a17:903:160c:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f548b4e0c1mr23973075ad.23.1797535102652;
+        Thu, 17 Dec 2026 11:18:22 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm82532105ad.13.2026.12.17.11.18.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:18:21 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -52,251 +88,164 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v3-7-8381903a3380@kernel.org>
-References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
-In-Reply-To: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8714; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=xuojIt9e6nE5j/zdCwHhYNCtBe/aPz9a3G5q4Xc1UYw=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5/z77NdkfaRIEqyoaK0inYIX0Vw8XU68E7t
- JYmcdrDf4CJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufwAKCRAADmhBGVaC
- FbRVD/9sTKjx5cLKFxhCPYNBOUYGoQszPetTp4Nyn6qui5f28TIJe8ETyuI5LA8/lj7k2qqHNps
- ZOcVe/UA1Pj7wiAmI3RK8NV0ij9uVJJ48ZA0tJbo36t9rmHF+K6kAbX1tXC3pXvbYx8c3MXGXjs
- pYaxNNVxMQfLh66GK1E05R0QYp+oKoLeEpft0ZM68RRQNeLa0/S5JC7bT+bzTZcei24+61cehPt
- pLm/9aemATmjKJ1Rcc8c6e2obiuKQPCNPpXXJpK9DJbBV/Fd3EUMoxaEaJiCaf/8fjODi/NgQox
- oC7ova20HiDD9CdhwffBq05l7TgaY1K3jJX0UMPqSzs4HVf34h6ZNJpddwbe88C9h6fnc2thxnX
- p+m59z776F5CSMGxyht9fTJ1xsV1M5X+mdBn5wI4B9OOl6dmcaPA3K1GIXF2NZ7M/2GS+BbOGDn
- MZGgioYxY7yA6O0hzxLi1z3eXBba4lu1+H/DCWPo49+jtYudumH4YGvNzva13ZQKVQXTDSpUQhV
- U9hwUc2AjPBvpM6s93gKBMK6dWnBe+A0+dM91tpfSQTrvwOmnQgCNN4LqNh+E8LRG8quls5xYu/
- wu/W7xCW9n8UA3agcM+LUh4mnbRaRRHsHsS794EyyB17j3auUaiQhLLck4EYlbtFTencBVc1Z4J
- iO7+pM2zEGHO+HQ==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 11:18:21 -0800
+Message-Id: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
+Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-nfs@vger.kernel.org>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <thomas.weissschuh@linutronix.de>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <linux@weissschuh.net>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+From: "David Matlack" <dmatlack@google.com>
+To: "Ackerley Tng" <ackerleytng@google.com>, "David Matlack"
+ <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>, "Kees Cook"
+ <kees@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>, "Will Drewry"
+ <wad@chromium.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar"
+ <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Darren Hart"
+ <dvhart@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sean Christopherson" <seanjc@google.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Kuniyuki Iwashima" <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
+ <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
+ <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>, "Simon
+ Horman" <horms@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
+ <jlayton@kernel.org>, "NeilBrown" <neil@brown.name>, "Olga Kornievskaia"
+ <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey"
+ <tom@talpey.com>
+X-Mailer: aerc 0.21.0
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com> <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
+In-Reply-To: <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
 
-When another client's GETATTR conflicts with a write delegation, NFSD
-asks the holder for its change attribute and size with CB_GETATTR. Per
-RFC 8881, section 10.4.3, the holder reports a change only while it
-holds data the server hasn't seen: the Linux client returns the change
-attribute it had at grant, plus one while it has writebacks
-outstanding. Data the holder has already written is meant to show in
-the server's own change attribute.
+On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
+> "David Matlack" <dmatlack@google.com> writes:
+>
+>> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+>>> Hi,
+>>>
+>>> In an earlier RFC [1], I proposed having the kselftest harness expose a
+>>> global pointer to the current test's _metadata so KVM selftests could r=
+un
+>>> fixture teardown when an assertion fails inside shared library code.
+>>>
+>>> In that discussion, Kees welcomed tracking _metadata globally to avoid
+>>> having to pass it down into deep helper functions [2].
+>>>
+>>> Since the kselftest harness runs each test sequentially in its own fork=
+ed
+>>> process, there is at most one active _metadata per process. Tracking it=
+ in
+>>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), =
+and
+>>> SKIP() to work from any helper function or thread without needing _meta=
+data
+>>> in scope.
+>>>
+>>> To allow clean fixture teardown on early exits from anywhere, this seri=
+es
+>>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+>>> registered by kselftest_harness.h while a test is running. Tests that d=
+o
+>>> not use the harness leave the hook unset and fall back directly to exit=
+().
+>>> Because forked children should not tear down the parent test's fixture,=
+ the
+>>> harness also records the owning PID after fixture setup completes.
+>>
+>> Could you clarify the motivating use-case for test_harness_exit()?
+>>
+>> Since each TEST_F() runs in its own forked child process:
+>>
+>>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
+>>    VFIO devices) are already cleaned up by the kernel on exit().
+>>
+>>  - For host-wide / persistent state that survives child exit (like
+>>    temporary files, netns/daemons, sysfs state, etc.),
+>>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+>>    timeouts.
 
-Under a timestamp delegation it doesn't. FMODE_NOCMTIME keeps the
-holder's WRITEs from moving ctime, and with it the change attribute,
-and NFSD reports the change attribute from grant unless a CB_GETATTR
-reply showed a different change attribute or size. After the holder
-writes and closes a file, which flushes its data, and keeps the
-delegation, a same-size overwrite never shows: every CB_GETATTR finds
-the holder flushed, and other clients see the change attribute from
-grant until the delegation is returned, even as the holder's newer mtime
-is applied.
+Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
+the test's whole process group, which includes the process that runs
+FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs. It is also
+skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
+cleared once setup completes).
 
-NFSD already notes in dl_written that the holder wrote through a
-timestamp delegation, for WRITE, ALLOCATE, DEALLOCATE and LAYOUTCOMMIT.
-Count a delegation with dl_written set as modified, so the change
-attribute other clients see moves past the one at grant. dl_written is
-now read without fi_lock, so annotate its accesses.
+>
+> TIL about FIXTURE_TEARDOWN_PARENT!
+>
+> The motivation for this entire series was [1]. The test injects memory
+> failures to test the memory failure path, and we need to teardown so
+> that the test host doesn't keep thinking that there's a memory failure.
+>
+> For that test,
+>
+>   * FIXTURE_SETUP creates KVM and guest_memfd
+>   * Test injects memory failure
+>   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
+>     memory failure
+>
+> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
 
-CLONE and COPY don't set dl_written, as they stamp the destination's
-times themselves, and DELEGRETURN would replace those with the current
-time. Stamping moves the inode's change attribute, but not the one other
-clients see. So mark the delegation modified directly when they stamp,
-after the data change and before the stamp. Find it through the inode's
-leases, as nfsd4_deleg_getattr_conflict() does, so that it's found
-whatever stateid and file the operation used, and also when it was
-granted during the data change.
+I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
+in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
+so the child can record poisoned_pfn and the parent can unpoison it
+after the child has exited (and the VM and guest_memfd are already
+gone). It also handles the child getting killed unexpectedly, e.g.
+SIGBUS, which test_harness_exit() can't help with and seems like a
+real possibility for a memory failure test.
 
-Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
- fs/nfsd/nfs4proc.c  | 21 ++++++++++++++----
- fs/nfsd/nfs4state.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
- fs/nfsd/state.h     |  4 ++++
- 3 files changed, 82 insertions(+), 5 deletions(-)
+> Perhaps the second half of this series should have a different focus
+> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
+> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
+> manually closing those at the end of every test in the child, or just
+> always rely on process exit to clean it up for us.
+>
+> What do you think of always calling FIXTURE_TEARDOWN in the child and
+> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
+> exclusive)?
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 9657b6c265e2..ff5a4dea2e54 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1604,7 +1604,7 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
- 							      struct nfs4_delegation, dl_perfile);
- 
- 		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
--			dp->dl_written = true;
-+			WRITE_ONCE(dp->dl_written, true);
- 	}
- 	spin_unlock(&fi->fi_lock);
- }
-@@ -1759,6 +1759,19 @@ static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
- 	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
- }
- 
-+/*
-+ * Stamping moves the destination's change attribute, but other clients'
-+ * GETATTRs report the one from grant until a timestamp delegation counts
-+ * as modified. So first mark the timestamp delegation on the file
-+ * modified, whichever stateid the CLONE or COPY came with, and even if it
-+ * was granted during the data change.
-+ */
-+static void nfsd4_stamp_dst(struct nfsd_file *nf)
-+{
-+	nfsd4_deleg_file_modified(nf->nf_file);
-+	nfsd_update_cmtime_attr(nf->nf_file, 0);
-+}
-+
- static __be32
- nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		union nfsd4_op_u *u)
-@@ -1801,7 +1814,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 
- 	/* A failed CLONE may have remapped part of the range */
- 	if (nocmtime || nfsd4_file_nocmtime(dst))
--		nfsd_update_cmtime_attr(dst->nf_file, 0);
-+		nfsd4_stamp_dst(dst);
- 
- 	nfsd_file_put(dst);
- 	nfsd_file_put(src);
-@@ -2596,7 +2609,7 @@ static int nfsd4_do_async_copy(void *data)
- 	/* attr_update notes FMODE_NOCMTIME set before the copy */
- 	if (copy->cp_res.wr_bytes_written > 0 &&
- 	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
--		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
-+		nfsd4_stamp_dst(copy->nf_dst);
- 	nfsd4_send_cb_offload(async);
- 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
- 	nfs4_put_copy(async);
-@@ -2712,7 +2725,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 				       copy->nf_dst->nf_file, true);
- 		if (copy->cp_res.wr_bytes_written > 0 &&
- 		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
--			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
-+			nfsd4_stamp_dst(copy->nf_dst);
- 	}
- out:
- 	trace_nfsd_copy_done(copy, status);
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 851a2d1b7a4c..6a2012df488d 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -1503,7 +1503,7 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
- 	smp_mb();
- 
- 	/* was it never written? */
--	if (!dp->dl_written)
-+	if (!READ_ONCE(dp->dl_written))
- 		return;
- 
- 	/* did it get a setattr for the timestamps at some point? */
-@@ -2960,6 +2960,55 @@ static void nfsd4_put_leased_deleg(struct nfs4_delegation *dp)
- 	nfsd4_put_client(clp);
- }
- 
-+/**
-+ * nfsd4_deleg_file_modified - count a file's timestamp delegation as modified
-+ * @f: file whose data NFSD changed and whose times it stamps itself
-+ *
-+ * CLONE and COPY stamp the destination's times themselves, rather than
-+ * mark its delegation written, as DELEGRETURN would replace those times.
-+ * Stamping moves the inode's change attribute, but other clients' GETATTRs
-+ * report ncf_initial_cinfo until the delegation counts as modified. Call
-+ * this after the data change and before stamping.
-+ *
-+ * Look for the delegation through the inode's leases, as
-+ * nfsd4_deleg_getattr_conflict() does: that finds it whatever file and
-+ * stateid the operation used, and also when it was granted during the
-+ * data change. A write lease excludes every other lease, so there is at
-+ * most one write delegation.
-+ */
-+void nfsd4_deleg_file_modified(struct file *f)
-+{
-+	struct nfs4_delegation *dp = NULL;
-+	struct file_lock_context *ctx;
-+	struct file_lease *fl;
-+	struct nfs4_file *fp;
-+
-+	/* As in nfsd4_deleg_file_written(): the grant can add the context */
-+	smp_rmb();
-+	ctx = locks_inode_context(file_inode(f));
-+	if (!ctx)
-+		return;
-+	spin_lock(&ctx->flc_lock);
-+	for_each_file_lock(fl, &ctx->flc_lease) {
-+		struct nfs4_delegation *ldp = fl->c.flc_owner;
-+
-+		if (fl->fl_lmops != &nfsd_lease_mng_ops ||
-+		    ldp->dl_type != OPEN_DELEGATE_WRITE_ATTRS_DELEG)
-+			continue;
-+		if (nfsd4_get_leased_deleg(ldp))
-+			dp = ldp;
-+		break;
-+	}
-+	spin_unlock(&ctx->flc_lock);
-+	if (!dp)
-+		return;
-+	fp = dp->dl_stid.sc_file;
-+	spin_lock(&fp->fi_lock);
-+	dp->dl_cb_fattr.ncf_file_modified = true;
-+	spin_unlock(&fp->fi_lock);
-+	nfsd4_put_leased_deleg(dp);
-+}
-+
- static void
- free_client(struct nfs4_client *clp)
- {
-@@ -11292,11 +11341,22 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
- 		status = nfs_ok;
- 		goto out_status;
- 	}
-+	/*
-+	 * The holder reports a change only while it holds data the server
-+	 * hasn't seen (RFC 8881, section 10.4.3). Data it has written to
-+	 * the server must show in the server's own change attribute, but
-+	 * under a timestamp delegation FMODE_NOCMTIME keeps that from
-+	 * moving, so a timestamp delegation the holder wrote through counts
-+	 * as modified too.
-+	 */
- 	if (!ncf->ncf_file_modified) {
- 		if (ncf->ncf_initial_cinfo != cb->change)
- 			ncf->ncf_file_modified = true;
- 		else if (i_size_read(inode) != cb->size)
- 			ncf->ncf_file_modified = true;
-+		else if (deleg_attrs_deleg(dp->dl_type) &&
-+			 READ_ONCE(dp->dl_written))
-+			ncf->ncf_file_modified = true;
- 	}
- 	/*
- 	 * The holder of a timestamp delegation is the authority for atime
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index d01a645e21be..ef6e0d9b472f 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -1028,6 +1028,7 @@ int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
- int nfsd_net_cb_init(struct nfsd_net *nn);
- void nfsd_net_cb_shutdown(struct nfsd_net *nn);
- void nfsd4_deleg_file_written(struct file *f);
-+void nfsd4_deleg_file_modified(struct file *f);
- #else
- static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- {
-@@ -1052,6 +1053,9 @@ static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
- static inline void nfsd4_deleg_file_written(struct file *f)
- {
- }
-+static inline void nfsd4_deleg_file_modified(struct file *f)
-+{
-+}
- #endif
- 
- /* grace period management */
+Relying on process exit seems fine to me. The close() and kvm_vm_free()
+in that teardown are not necessary since the kernel does that when the
+child exits.
 
--- 
-2.56.1
+So running both teardowns doesn't seem necessary right now. But what
+about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
+on FIXTURE_SETUP() failure and on timeout? Then the rule would be
+simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
+and it always runs, no matter how the child died. The parent is
+single-threaded and the child is dead by then, so there are no threading
+hazards, and library asserts can keep calling exit().
 
+Since self starts out zeroed, parent teardown can check how far setup
+got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
+users (landlock, exec, mm) would need to be audited for assumptions that
+setup completed though. And for timeouts the harness would need to kill
+only the grandchild's process group and then let the middle process run
+the teardown (probably with its own timeout).
+
+>
+> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
+> tests would break, the kvm created in the parent can't be used from the
+> child.
+>
+> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
+> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
+> [2]. We would want some kind of cleanup from the child (which started
+> the listener) on test failure. Or we could have a new
+> FIXTURE_SETUP_PARENT that starts the listener and
+> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
+>
+> Let me know if you still see value in patches 0-3 independently of the
+> later 5 patches. Thanks!
+
+I don't have a strong opinion on making _metadata global.
+
+>
+> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4=
+-6-a5bc7db5a9b2@google.com/
+> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.=
+fastmail.com/
