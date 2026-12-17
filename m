@@ -1,60 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525309;
-	b=aY/92jP1pKVnjLt2w1e+uRMef1z2c11gw54LqAupeyyQZIwQ6Vs2XkTWP11LaRmBHSxt
-	 8Vv6SEB7pR+hiKu6xeJb7X3uAYM5nfVas4jbyKuIhXTlWx2gLZBEIQFSv5opcxmoG5grU
-	 nOTg74q9CpPrIYXrSoxn0ECEnLBHnOsjCDDTu6jx01TIGsMJ9fEELEh1IbG9eUWsIurr3
-	 bTUvlkMSkUMe7hjDh3Vf3ZeLtrBLn/6As/zOyVZQ80hJvPJ3ePTYiqpWeQPQ2RV8ZRE60
-	 WfpBoo+nxkw6b7mbEdGeiDhLu3DdicM+5kgnNrw5XvoreXr70pQZKLYRSwsIqH9jJPw==
+	t=1797525695;
+	b=u4HLcMX2s4VMQEjMoTtcUTBlDRQ205Dp6c36YDPG8rKZTUtpk00nQE6wESFmJYYnQfdo
+	 D1UIpPLXcOEqiMCK4NNxtBgNt7RB0vf2w4nCr97Cz9EimzSkS936vd7427212OKKwaQ/C
+	 26F+mXWKyMJc9ZPGHkWU+2/SFu64nJqmATBgGj5aCBThnfev/0xj2UQHvBUowNwEh9CIJ
+	 hASlqzc5t6fHx9HzE7k1FtWHMWR4lnAy+ehny+D4SA1wwMxiSXbHFN2Qrg6SpEfsSCj6h
+	 OE3idRf3cQFoAqu+Bxtu72py3SD731ru24ugykpCxiaRlEoeFNH1aa1Qw6yK/WrYVrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525309;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
-	b=2zYSBYoknUSUV15RwUXmGQeRatSdCGaen+onMvQEea8U53MWYNGFBJ0liL5iHMHV6tV4
-	 duQ4pZUnFMo60CFY+87eWXezE7qzvZu1EJk8KlBQSR6W3X3BGoC/hDY+Hr4NhL4I8dhKc
-	 cuIwNY91gGnvRoD6Wn/qzAyeo89NR46wEK6jXQrQEuqzdwntnFAARamyHwVltUUyrcJIn
-	 iLDDL+UFUYH48EpnOY6F0YN81/tLm8a+IgA/21SDcrMkJU1qwhKtZtaFHJ0PUXQ6dQCOB
-	 9pKKvjc7N5HMx8rF62UYbEE+7vEcTbBNQZplIGDqUv1cvmtm9QLn+vYPDo078LuirhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525695;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SocnvJxBQ7FySkTeMuqm+3Pp7TklqkyFPxOdaFQI9E0=;
+	b=5bG7/PtxAkyX8lPjPHA1VZH8INHN6YCY/llksuZaZrZvdmSyoSlAZ3pqj2shXwV3eOyr
+	 iibxoFYY/iEa03OMrykW61n40Zq0ektkdviMDsdKCfFKbz/534aiI4xMyryLDoXCwTNzj
+	 uDmnbPcx0/D2nzjkGJZiTxNXLpd4YboyGFVBCTT3nQjhLVC5gLMb0jCbmsEktSYBIX9gx
+	 yBaB94SQguc9rMnd330MQ6jdm/9heK/Jj1+yKnyvvFgnARge6zE2Up6jyCXy8JevziU3T
+	 wzRnMDtch416JaCkItuEM3otw8ytng4j9d/D4nYIDALyUxlcEox3/Nd7eW1L/zikbDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=janestreet.com;
-	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw;
-	arc=none smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2C3606A323
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 16:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2C3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1797525301;
-  bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
-  h=From:To:Cc:Subject:Date;
-  b=khymrGJw3EWwpDuolghtay9GSOq22kzNpsIplTObpO/87Z9ck1qz3/8SRoX0ueuT2
-  F9ooE5At/z5n0fvaTPZFczMLfHLJ2BuYvLJ/UrgRfuye0Y41DJ2d97VRbA09LPxU/X
-  nJ9IV1bA88Fwf5xTp2EtA2fwxKR1ugnsSlvqFel9ZkxMw5hefY3GDcGIk+Qma5he3k
-  B7REh8Vepk83VkpJ2+Npq3s7u7ibIOkEmof/Q5BRqa9UTyItE9E580hwcjrjTIrDt3
-  I6zEn9HDCXXVKCVtoB3trR5Z+Q9bq7bvJ11ZW9aO02vnzSUNX4K51G/fuJU+ujkuzz
-  eHmf1Obw2G/sw==
-From: Gary Kim <gakim@janestreet.com>
-To: gakim@janestreet.com,
- 	Trond Myklebust <trondmy@kernel.org>,
- 	Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
- 	Jeff Layton <jlayton@kernel.org>,
- 	Christoph Hellwig <hch@lst.de>,
- 	Eric Hagberg <ehagberg@janestreet.com>,
- 	stable@vger.kernel.org
-Subject: [PATCH] nfs: account for folio support in nfs writeback congestion
-Date: Thu, 17 Dec 2026 11:31:04 -0500
-Message-ID: <20261217163125.1923680-1-gakim@janestreet.com>
-X-Mailer: git-send-email 2.54.1
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FDDD606A31D;
+	Thu, 17 Dec 2026 16:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDDD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 27C42C92FA; Fri, 18 Dec 2026 01:41:33 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, cel@kernel.org, neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, trondmy@kernel.org, anna@kernel.org, agruenba@redhat.com, bfields@fieldses.org, zakinko@snowrabbit.org
+Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
+In-Reply-To: <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
+References: <20261217113808.16536-1-zakinko@snowrabbit.org> <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
+Message-ID: <20261218-acl-reply-jlayton-1@snowrabbit.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -64,66 +44,48 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 01:41:33 +0900 (JST)
 
-NFS_CONGESTION_ON_THRESH and NFS_CONGESTION_OFF_THRESH are expressed in
-pages, but with NFS regular files now using large folios,
-nfs_folio_set_writeback() and nfs_folio_end_writeback() adjust
-nfss->writeback by one per folio.
+On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
+> It might be more palatable to do this with export_operations instead of
+> inode_operations. This mainly be of interest to nfsd anyway.
 
-This can cause the effective limit on data under writeback to be higher
-than intended before setting write_congested. For instance, with 2M
-folios and a 4K page size, write_congested requires up to 512x more
-pages before triggering (128G instead of 256M). When writing a lot of
-files summing up to ~100G, this can delay the flush from a close() and
-cause it to block for minutes.
+Thank you for reading it. For these three patches on their own, I think
+you are right: nfsd is the only caller, and an export operation would do.
 
-Account for folio_nr_pages() so the threshold works as intended.
+I went with inode operations because of what I would like to send after
+this. One part has the VFS present system.nfs4_acl and its dacl and sacl
+siblings from the same operations, so a local nfs4_getfacl sees what a
+client sees. The other has setattr_prepare() ask the filesystem, rather
+than the owner check, whether a chmod or chown is allowed when its ACL
+says so. AFS-style directory ACLs are the case I have in front of me:
+there a writer of the directory may chmod a file it does not own. Both
+need the inode, not the export.
 
-Fixes: 49b29a573da8 ("nfs: add support for large folios")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Gary Kim <gakim@janestreet.com>
----
-I noticed that this issue is also addressed in Jeff Layton
-<jlayton@kernel.org>'s patch series
-(https://lore.kernel.org/all/20261211-nfs-write-congestion-v2-6-decc926ca54e@kernel.org/),
-but on top of a larger refactor of the write congestion code.
+If you would rather keep it to nfsd until those are worth discussing, I
+can rework this round around export_operations.
 
-I'm hoping this is a more easily backportable version of the fix for
-current stable kernels.
+> Quite a few sashiko comments on this, fwiw. You should probably have a
+> look.
 
- fs/nfs/write.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Thanks, I am going through them. Some are real, the ACL cache on the
+client in particular, and I will fix those before the next posting.
 
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 0b42d31f7a75..d583061419d9 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -286,18 +286,21 @@ int nfs_congestion_kb;
- static void nfs_folio_set_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long nr = folio_nr_pages(folio);
- 
- 	folio_start_writeback(folio);
--	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
-+	if (atomic_long_add_return(nr, &nfss->writeback) >
-+	    NFS_CONGESTION_ON_THRESH)
- 		nfss->write_congested = 1;
- }
- 
- static void nfs_folio_end_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long nr = folio_nr_pages(folio);
- 
- 	folio_end_writeback_no_dropbehind(folio);
--	if (atomic_long_dec_return(&nfss->writeback) <
-+	if (atomic_long_sub_return(nr, &nfss->writeback) <
- 	    NFS_CONGESTION_OFF_THRESH) {
- 		nfss->write_congested = 0;
- 		wake_up_all(&nfss->write_congestion_wait);
--- 
-2.54.1
+> The main question I have is what your use case is. What are you
+> planning to do with this?
+>
+> Are you reexporting NFS from a 3rd party server with nfsd and want to
+> pass through native v4 ACLs? Or are you doing this to get access to
+> native v4 acls with an out-of-tree filesystem like ZFS?
 
+The second. What I want is ZFS with its native ACLs exported by nfsd,
+without the round trip through POSIX ACLs that loses deny entries and
+inheritance. ZFS is out of tree, so I looked for an in-tree user, and
+the NFS client is the one I could build and test with: a re-export now
+passes an ACL through unchanged. I do not have a deployment that needs
+the re-export by itself.
+
+--
+Showta Ishizaki
