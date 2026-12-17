@@ -1,73 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542974;
-	b=zDCWdgEc1ZOL+vnkDeM7/EfkGiZAH0VmqSKcAS2w2zPdrp8UpoAuDKp8PZOd8tFGRIXD
-	 IXANHTtPska4MsUwSKTXNGQH9ZyRMOYNJhizVh2IMITSgwHVkx7JkB3XkiTuuehdR8x9V
-	 RXhsSpm593/hV5urF3txlOdWQOCbxKSRSKnEwNDGkOFlaT14y27yR6I67yxDMZigTY6Qf
-	 7jNAbe8d5+dbw8bvlM11/pWnZADnh3gQ5FiusGUYDjtecz9cDUbPTDXp1+FyTN8ib5zNw
-	 Dm7NulNdQ0wr6X89h8I1BmGwU3pgrt3RhYEIZuuKwFbLngcOCaDaj+2HeXKWMNhr3Xw==
+	t=1797551295;
+	b=YTImVX4id/8nNVkMKPxbrxk+JhRV6Ie1MBPGGa/SwD0WMMAwNJczrf3fsATJhfSxtLtk
+	 wSDTAi/WtDiRBJiUYtlx5dZORrHh6EBo55uKBOBLVLWsdnXXx/rQXzl4iMGRURa5tSyWH
+	 +3nGfIdeHX8le2KFfC+RZ9C6GPUQn/sFXxZtRQsQho1XRa04UYcBIx6qYhtKsugLQE/AB
+	 n9cJ8qQBK3tNTGjIsswrA3G18pnbfFcLDutYweX8yIY7hLmL8EOIhjbs/Hg60Yu7SR7Cv
+	 CxuTBcBVoAOsiRxlsxnPA3GUt5m53hdcwdkwtFDjYodNl8CM+WgGOn8V9JjQuytPsHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542974;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
-	b=nYeVNlwag4jNHBN5cKairIo1srdhyKUubUp1J+Oq5xsciwwOwB0T8l/+PZz3o+W560U3
-	 wCyok7cmQ6viXMT9j5RTwyGjDpsGd2k24fbpWEUyhlX1VwUZ9tLbpFGDYNJXQvSMKx3EV
-	 nkcQgrSskPy+qT3ky3B0m22+P/DxLbL9CTJJ96CiWKvAb12nHn+TW0V62yVYRlk83DCe0
-	 yO5h555mLnx8eOA94IGXpV3iqm06XQeVar3yKh11sStNG/UPKV3FNIILpCQecyJfU/g0K
-	 oWUgDnT2FTNhC5SBQWgwPyvsHqICA+HDADSLWrFFC6QWUM9awJVnrJeCzKv4T/IvX0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551295;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BuwePiY14X4XnssYwuEo0+JI0KJwcLqeHtk9jlagQ+8=;
+	b=o04cCQvIo/cZsb9u2vuwl+DzqfnwQCPAQRYgvEZuxGH8zDJj25o42j08BxY+2kCdMjSl
+	 1M67FHdcY+WDvcKFTzPmGOvxZTvxIB/cwnKp6ltFlXfyKCC+BlqMq79o0imJ3s1cqJhCn
+	 oUVbD01mxwFssPJdGlt9PF4qVp/2Y52dKisK6zHSgHtaCE5U/jgu1mDziLekPkf0jX486
+	 PKGUAhl21UDf5pvwXS7LV5EK/jAAm4IXJYm7USxjE4CH9j+2N0wS/xg6hUsybLoJ2Cu/Q
+	 XRGoR8Gcr/ZIvldPLV7XvXkMu/6QRkrSlXInPmY+o6h1W0L1rzzEdiWcxfmV3hWmzuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mUwYSB2i;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32154606A31D
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 21:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A41606A336;
+	Thu, 17 Dec 2026 23:48:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A41606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CE5F1F000DB;
-	Thu, 17 Dec 2026 21:29:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542973;
-	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GypnJgSkuc8IjNgyxngdVytP4utiwNzUxMNLJBJXpJFjktZDfxdX1SGk+xZIHU7F5
-	 YnUglDH63w9hVb8wG0vxDRD18L8Bs53WaSGiCRGjzA3PdWeAjK7x/Od5xoEab+C7FL
-	 rnhCSx0ZFdHnfh0Polp3hqxPOVYVOvEbZN6M2GIOWRPlynLk0Y63AhRWiIlWHLA2Ek
-	 hUOoSUcaFlslGckm5S5nHMQoXEVAZcAPFY56l12Gb926luMXf8dqgFFc4uwHe4cKZ4
-	 3RjMJ3VD4BeDFK+QKtn08r7M3T4Cy4vC+66WZthrcc5iekwppslC1M7okTna5L0koH
-	 8XyNOgrVN6z3w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id D9DE0F40069;
-	Thu, 17 Dec 2026 16:29:32 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:29:32 -0500
-X-ME-Sender: <xms:PFQkayQBm03OnyMyDzL6POTSC5Me5tkAgLu7i8ru3LraJ_XKbNRWYA>
-    <xme:PFQkaymoxG4Ba2Fmc-CSP0Lf0Uo_-eAh0IlBmo4L82idZQmVKsSCqPm4qUqd5K1me
-    appG6usiomplkrbuq-1-buOG5lZxP3nBPVOtmPUc-9qUClxJwuewMl4>
-X-ME-Proxy-Cause: dmFkZTGKDiriJxiHIDN+rKyNKAq7+QXbxq/vHHE/sXH3rpeODCLITenolJiNkIAT2qOX6E
-    dMU5cTTK7K5CsoHwzq1mRaJHHyXmpLgniYfiD5No+ZxJzZhYWqJGUbpEVzJkndL3LDJvZj
-    WWfn0UBqkkesFJTwO+V4D+cTG2HfzBh9+D+xws61ryriFgBa8i3EHMVQg/IvMg904IMrLu
-    kLvSNS3Hz/txcvh8W3qSVmatwKmodZBnA0MZ673ka/9JdanzJScQuKDpkiT4v4rc6TvOBE
-    xddaQ+OvhbBM6ZD4t41xOSnVKVGY3t/DJ2xIKiN7TRmWoI/RlbU7z+8r6YXBem2TMVkTjY
-    Ffa5Ifniuc56fEAIslOy5rbwKGe7eQctTOEj3MZzo4ZoKz3t6X5xnlqABDySouCCXrdtws
-    rmoWVv+tX5N0IvZ+hkkYEJwU6QFYjgWNIRg5s5hWcmBMR90HlcneOh72FtkIQZa6Fw1u+5
-    rc027EyNdJxap9MUt7TxLGSFmVCZqVlKrFQds4uiYcnPhB4JJelmqiCok5ouYAyOWdwAJS
-    iFCu4kWeb6lFGLDJwZnUIS4DK0v5kslXK5AAZpTp8GXvyD0w7scVYdvHmTlTniMq1TOyom
-    +qe/pmASjVJN1qJafDuU6wakQeAyzmfQm6s3AwtWeNwOpBLqUu8SsHnCrTYA
-X-ME-Proxy: <xmx:PFQka9Qim6flxF1dxPxUT4W6HrAjLd8IhVqupELN8nzI8NrJ_Byf4Q>
-    <xmx:PFQkayxKgJLGUV9_zIt6Kq5wvWkgZOlwR7Q90xc3cCdhTQX6G0A9lw>
-    <xmx:PFQka1Btlq5Z3jUsCF0Y4hjF60HhLFztLZ0pID4lyHkDNFzbm2aPfw>
-    <xmx:PFQka2FLttTRi2SPwYgsPrHBJsy7NOCVF7kgLDbGhgdlPTDKARXbVw>
-    <xmx:PFQka0MT4Xug4o99CVn7cFqi9Pzf6Tp6UmUAGbnADUJjjUgWPupKCenf>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id B060D780070; Thu, 17 Dec 2026 16:29:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mUwYSB2i
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=BuwePiY14X4XnssYwuEo0+JI0KJwcLqeHtk9jlagQ+8=; b=mUwYSB2idHZ0teHblxlzKK/S9f
+	1LI98SqFecGDd48wkl/xp009og45nA1RrkyKnLFe5U1Wokf3EeNr9dvYTtv2Qc4wF1/2hFo4fHw+y
+	AMlgGnDpzE61zVz/L8dfx7srIxEwedv7BnpSuJD71k6VYEBn2qUBotIj9nFszWlq7rmZZ6PTHmE9p
+	XAnDqW2dTzV8Jh88suUOE/W+DxBimPABF9fes8ZVdtj1T9GohPDjQk1+LSPUCntR2GAC+Ba8jnmEH
+	KY57ipMk3T8XKbFdxq/MteenONbuFYT+PO7o1d27DaLFLoKpXIHlV+KhVV4EFujslG0C9/reoVT+b
+	Z39Rqoww==;
+Received: from [50.53.43.113] (helo=bombadil.infradead.org)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeLCh-00000000m6H-2qVA;
+	Thu, 17 Dec 2026 23:48:07 +0000
+From: Randy Dunlap <rdunlap@infradead.org>
+To: patches@lists.linux.dev
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	kernel test robot <lkp@intel.com>,
+	Scott Mayhew <smayhew@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	linux-nfs@vger.kernel.org
+Subject: [PATCH] nfs/blocklayout: pnfs_unregister_blocklayout should not be __exit
+Date: Thu, 17 Dec 2026 15:48:06 -0800
+Message-ID: <20261217234806.1576515-1-rdunlap@infradead.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,102 +70,52 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A76Lf7sXhiFN
-Date: Thu, 17 Dec 2026 16:29:12 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Mike Snitzer" <snitzer@kernel.org>, stable@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
-Message-Id: <0dc3f2f3-5cac-4c06-a080-1355c3ef2fd1@app.fastmail.com>
-In-Reply-To: <20261217204309.93718-1-snitzer@kernel.org>
-References: <20261217204309.93718-1-snitzer@kernel.org>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
- nfsd_unlink()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Don't mark pnfs_unregister_blocklayout() in __exit text section since
+it can be called from __init section code (nfs4blocklayout_init()).
+This prevents build warnings:
 
+WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3e (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
+`.exit.text' referenced in section `.init.literal' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
+`.exit.text' referenced in section `.init.text' of fs/nfs/blocklayout/blocklayout.o: defined in discarded section `.exit.text' of fs/nfs/blocklayout/blocklayout.o
 
-On Thu, Dec 17, 2026, at 3:43 PM, Mike Snitzer wrote:
-> nfsd_unlink() looks up the entry to be removed, then collects the
-> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
-> fails, the error path unlocks the directory but never drops the
-> reference that the lookup took on the entry.
->
-> fh_fill_pre_attrs() fails when getattr on the directory fails, for
-> instance with -EIO once the underlying filesystem has shut down. Each
-> REMOVE of an existing name then leaks a reference to that name's
-> dentry. The leaked reference pins no mount, so the exported
-> filesystem can still be unmounted, and generic_shutdown_super() then
-> finds the dentry in use (the last line only with
-> CONFIG_BUG_ON_DATA_CORRUPTION):
->
->   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
->   VFS: Busy inodes after unmount of dm-1 (xfs)
->   kernel BUG at fs/super.c:647!
->
-> Drop the reference before taking the error path.
->
-> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
-> start_removing() and end_removing()") removed this leak as part of a
-> larger rework that is not suitable for stable kernels.
->
-> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs 
-> more sanely")
-> Cc: stable@vger.kernel.org # v6.6+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/ # partial
+Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+---
+P.S.: The stub functions pnfs_{un,}register_{scsi,block}layout could
+be inline static...
 
-Since you are sending this patch to stable@ already, the Cc: tag
-is unnecessary -- and what's more this patch will cause a double
-dput() if applied to v7.3. So the three LTS kernels targeted in
-the Subject: seem good enough.
+Cc: Scott Mayhew <smayhew@redhat.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Anna Schumaker <anna.schumaker@hammerspace.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: linux-nfs@vger.kernel.org
 
-Reviewed-by: Chuck Lever <cel@kernel.org>
+ fs/nfs/blocklayout/blocklayout.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
-> ---
-> This is a stable-only fix: there is no upstream commit to backport.
-> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
-> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
-> end_removing()") reworked nfsd_unlink() so that its error path ends in
-> end_removing(), which drops the dentry.  That rework belongs to a VFS
-> directory-locking series and is not suitable for stable.
->
-> The same patch applies as is to 6.6.y, 6.12.y and 6.18.y (checked with
-> git apply on v6.6.165, v6.12.122 and v6.18.68), and fs/nfsd/vfs.o builds
-> with W=1 and CONFIG_WERROR on all three.
->
-> Reproducer: export an XFS over NFS, look up a file in it from the
-> client, shut the XFS down ("xfs_io -x -c shutdown"), remove the file
-> from the client (the REMOVE fails with EIO), then unmount the XFS on
-> the server.  On a 6.12-based kernel without this patch, the unmount
-> reported the dentry still in use and hit the BUG above.  With the
-> patch, REMOVE and RMDIR both left their dentries unreferenced over
-> NFSv3 and NFSv4.2, and the unmount was clean.
->
->  fs/nfsd/vfs.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-> index 29f80b665267a..0ae9e6925037d 100644
-> --- a/fs/nfsd/vfs.c
-> +++ b/fs/nfsd/vfs.c
-> @@ -1997,8 +1997,10 @@ nfsd_unlink(struct svc_rqst *rqstp, struct 
-> svc_fh *fhp, int type,
->  	}
->  	rinode = d_inode(rdentry);
->  	err = fh_fill_pre_attrs(fhp);
-> -	if (err != nfs_ok)
-> +	if (err != nfs_ok) {
-> +		dput(rdentry);
->  		goto out_unlock;
-> +	}
-> 
->  	ihold(rinode);
->  	if (!type)
-> -- 
-> 2.52.0
-
--- 
-Chuck Lever
+--- linux-next-20261216.orig/fs/nfs/blocklayout/blocklayout.c
++++ linux-next-20261216/fs/nfs/blocklayout/blocklayout.c
+@@ -1005,7 +1005,7 @@ static int __init pnfs_register_blocklay
+ 	return 0;
+ }
+ 
+-static void __exit pnfs_unregister_blocklayout(void)
++static void pnfs_unregister_blocklayout(void)
+ {
+ 	pnfs_unregister_layoutdriver(&blocklayout_type);
+ 	bl_cleanup_pipefs();
+@@ -1018,7 +1018,7 @@ static int __init pnfs_register_blocklay
+ 	return 0;
+ }
+ 
+-static void __exit pnfs_unregister_blocklayout(void)
++static void pnfs_unregister_blocklayout(void)
+ {
+ }
+ #endif /* CONFIG_PNFS_BLOCK_LAYOUT */
