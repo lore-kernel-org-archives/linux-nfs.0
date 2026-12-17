@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518251;
-	b=mwxpgcNjW1UKeT1QmgrjP4XXMC1Nlo9DtTt2D0rgfbOTDgjWL0AxmxhavryQOssoD/Aw
-	 nWWWEKTPPg5H68ArZlXTuqg2abmbZi+X9h17g6O3oq0ab5aMcrNYbPsTz9sC7g/FG5SP1
-	 FnSfD8Jk2hclgrm5sbEF0XHGcVkcLFHMuqDq3oBlHSzmP87AyxrRnZkTj9usU6/gwmNt6
-	 FMsuC6/qt4n4JywhI+j1lvdh9jbcpCdTGXIcrK9SoRNKbAV7S1h/0FtJRdzYOnEyRHJME
-	 /w2Z8JOOQ70v6YHRtWYqR6RCibcsX7FN8B6SgTJ23NdM9yGZGP3ZHtVrnA8UxiGX4oA==
+	t=1797518814;
+	b=qHkfJduFlNdYzQSvk6iuP33Fo0Ma1SMvPYp6WB1l5yNml1mY0YNJwf8UfrzwmimNXwM5
+	 DQKMGlZpfHwkLDpRou5x/gbJKhent7fOWIXjYkPIassgnv19/Hak9VdqpTQQZtczwkT4P
+	 G95xBHB23zvgSP+vMGkpwVQ8xL96CdTrID6iAZaxJekUcXNpVaNwZkcpJ8TzdtzPunPlT
+	 RH5TJimNh5qnJr4adoz0pr3DFaeMDA6IpF1fpBxVoZoBwURmWjRqZvUYJtbvR7vnLU4Lq
+	 VO5uWyUZGWHJEFHuik31QzA1cf1y7VokPHfuk1YpbJmnlCizt86uj4jgiANex/CkYuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518814;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=80LmulBWwOlDP2/SWlajrt49Qna9DOIx0AVDm9ZHt0c=;
-	b=iJPySD3zwJP67AG5dlT/Kg3u0RCaCK7K1sAiCmqXMdzazuQ92zn2F0GKxXi9nZYFnNpS
-	 Q6TQSOayJudQASb4UR9ig5oDHn7vEvRzXi64KfCaT7H5P4q2qtqUU3nGR4AazNlxjzJqt
-	 bv6vVJbqAVC4CfVygfDcBB7/8Onh8FGK5+cQcaYkKIHhqWZX0HNQdVfKOVvnS65650Q1E
-	 MzGnDq6AgZt95MihMSGQw/xj//cDRCEggfSYXAAPf17UKe5XvexkfV5stS6AIDKjf5tmS
-	 MRsu6u16zovZ+6APWsJ/j9RVlJ1pcMjZU9ROxK8lomnppG9pbpFfJ/xthhlc/5xyI0w==
+	bh=AmyGrPD06kfksoNSGQvJSis4DwYl9XtTxQVrwAyGK7c=;
+	b=e3IP2U89/bvTS7wSafDxn6SoLHiOkpxIsfr44VAu9vxsfU9UXjuiFu7RazNgLi5GclWp
+	 kKD+CovF38qZzYFsH9xgiToDilXlCxiB9p73fAG9DFem+r5GOYPDGVjXM1w9FgyiIs5Or
+	 PZiieVmiFsIBXbbnj4JPRZJHa4jbSED6C6JagPhpE9wciyTznWA9igELElAoQbI8f//xd
+	 0SLkWoXIcCA7W4OlPQDtBB4UzRhkgW7BghtoHtvmnBoKvitM7kuucJWZA6visFQ6EjbfC
+	 NThupI3VqAG7OMpFzMqmeLlxqPhmT+LM7LgZ5RyajPcrSBoL+1ZCxheLR5KQ2pLcs6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzbVGlYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGcEtOQ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AEB8606A333
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4F4606A31D;
+	Thu, 17 Dec 2026 14:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzbVGlYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9191F01564;
-	Thu, 17 Dec 2026 14:37:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGcEtOQ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07841F00936;
+	Thu, 17 Dec 2026 14:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518251;
-	bh=80LmulBWwOlDP2/SWlajrt49Qna9DOIx0AVDm9ZHt0c=;
+	s=k20260515; t=1797518814;
+	bh=AmyGrPD06kfksoNSGQvJSis4DwYl9XtTxQVrwAyGK7c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fzbVGlYHPlgGEcaj3SBUlwVuV2k4IvCzIzs8/RRhBVLRQENh1X8P9saSOxPIxqiy0
-	 GOFTApd4H9dzx3zm74IO2wxBECDYsYHScQSsfNLYvvvhTldZiUnuuMI7jCRxjtvd9v
-	 EmPbppFrL3TQVv9ZbnlADDv2oJjzI6+jmhvRPbIZg32vKOm9GbcbaGjcCu+JcYf/Fk
-	 qJ6DeNesYxwwPLy6QTY0XKp1oCsUmgWqV9kos2YiWSuEfjYQ5FUlLfis16o58TBpww
-	 TS4jkCD8o4ngMlGry1HYjzmpxBd/ZBmbkoNOiuHJNZwiW9ZTMWIggPImvIOlIhiiQF
-	 BoU/O58KlZs7A==
-Message-ID: <79f9944901e3ebd00ce5883eb748a2a7841ae519.camel@kernel.org>
-Subject: Re: [PATCH 0/3] nfsd: umask fixes for NFSv4 creates and mode_umask
+	b=oGcEtOQ8SZvDfKDRCm+ORSgctkrFXRhKrcNPu50hSCH+EAaHcf6hwdoVvFH7jPbaK
+	 J6QbLmeNl1qDU0Kq3eVpnQ86BjSl0Q0n2a6WPeKYAaBnlWBnMiXXI+Le7okcmaXHj0
+	 61jgP7288OVqZDR1+UsQlLvepIdQXILYidM7xLgDAtHeyvLbAGNTgqethjiyYHOaHz
+	 dTCKpLncapdUBvdGEQ5LRGsioRxVQPja7Jqt1bfmY2Q/V1UbGluFKPSF+UKjuB0NU4
+	 wmNgMbzb5qKvCAhzVff9ZA8R70+ShSguny5wkvYzIx1ioWBHBE5GRzBlQPkNqyr4NF
+	 mwvdQMxSnJtwA==
+Message-ID: <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
+Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
 From: Jeff Layton <jlayton@kernel.org>
-To: Showta Ishizaki <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org
-Cc: cel@kernel.org, neil@brown.name, okorniev@redhat.com,
- Dai.Ngo@oracle.com, 	tom@talpey.com, brauner@kernel.org,
- agruenba@redhat.com, bfields@fieldses.org
-Date: Thu, 17 Dec 2026 09:37:24 -0500
-In-Reply-To: <20261217113517.24892-1-zakinko@snowrabbit.org>
-References: <20261217113517.24892-1-zakinko@snowrabbit.org>
+To: Showta Ishizaki <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, cel@kernel.org, neil@brown.name, 
+	okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com,
+ brauner@kernel.org, 	viro@zeniv.linux.org.uk, jack@suse.cz,
+ trondmy@kernel.org, anna@kernel.org, 	agruenba@redhat.com,
+ bfields@fieldses.org
+Date: Thu, 17 Dec 2026 09:46:47 -0500
+In-Reply-To: <20261217113808.16536-1-zakinko@snowrabbit.org>
+References: <20261217113808.16536-1-zakinko@snowrabbit.org>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -137,44 +140,107 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-17 at 20:35 +0900, Showta Ishizaki wrote:
-> I ran into the first of these while testing ACLs over a re-exported
-> NFSv4.2 mount: a default ACL on the directory underneath stopped overridi=
-ng the
-> umask, and files that should have been 0666 came out 0600. It goes
-> back to 5aa8fd9cea2e, after which nfsd strips the umask itself on
-> anything that is not IS_POSIXACL(). The VFS already strips it on the
-> create paths nfsd uses, so patch 1 leaves it to the VFS, and patch 2
-> drops the same check from NFSv3 CREATE, where the umask is always 0.
+On Thu, 2026-12-17 at 20:38 +0900, Showta Ishizaki wrote:
+> This is not a new ACL model. NFSv4 ACLs already exist in the kernel: an
+> NFSv4 client mount has them, and nfsd speaks them on the wire. What is
+> missing is a way for the two to meet. nfsd only knows POSIX ACLs, so it
+> translates every NFSv4 ACL it receives into one and back again, and a
+> filesystem that holds NFSv4 ACLs has no route to nfsd at all. The only
+> interface is the system.nfs4_acl xattr, whose value is protocol XDR.
 >=20
-> Patch 3 is a smaller RFC 8275 point I noticed in the same code: a
-> mu_umask with bits above the low nine, or mode_umask in SETATTR,
-> should get NFS4ERR_INVAL.
+> The obvious comparison is Andreas Gruenbacher's richacl series, last
+> posted as v28 in February 2017. It added a new ACL model to the VFS,
+> with its own permission check, stored by local filesystems. Christoph
+> Hellwig questioned having that model at all, with both ALLOW and DENY
+> entries, and asked that the filesystem interface follow ->get_acl and
+> ->set_acl rather than have filesystems parse the xattr format. This
+> series adds no permission check and no on-disk format. It only gives
+> ACLs that already exist in NFSv4 form a way from the filesystem that
+> holds them to nfsd, and the operations follow ->get_acl and ->set_acl.
 >=20
-> I measured on nfsd-testing 959f772d0364 in a VM, with and without the
-> series. The re-export case gives 0600/0700 without and 0666/0777 with.
-> To check patch 3 I taught pynfs the mode_umask attribute. pynfs 4.0
-> and 4.1 otherwise give the same results with and without the series
-> (LOCK24 fails in both).
+> draft-ietf-nfsv4-posix-acls already lets a server say which form an ACL
+> truly has, ACL_MODEL_POSIX_DRAFT or ACL_MODEL_NFS4. nfsd can only ever
+> answer the first.
 >=20
-> I had a fourth patch rejecting mode_umask in GETATTR, READDIR and
-> (N)VERIFY, and see that 3aac88de90e2 does the same, so I have dropped
-> it.
+> The case that shows it today is a re-exported NFSv4.2 mount. Both ends
+> speak NFSv4 ACLs, yet the ACL attribute comes back as unsupported.
+> Before 5aa8fd9cea2e it came back as an ACL made from the mode, without
+> the entries set on the server underneath.
 >=20
+> Patch 1 adds ->get_nfs4_acl and ->set_nfs4_acl, in the shape ->get_acl
+> and ->set_acl took for POSIX ACLs, with struct nfs4_acl in a header of
+> its own. On an idmapped mount the ids in the ACL are mapped the way
+> ->get_acl and ->set_acl map them, so an ACE naming a uid shows the same
+> id that stat shows for a file owned by it. Patch 2 implements them in
+> the NFS client. Patch 3 has nfsd pass the ACL through where the
+> filesystem has these operations, report ACL_MODEL_NFS4, and serve the
+> NFSv4.1 dacl and sacl attributes.
+>
+> I measured a table of v3, v4.0, v4.1 and v4.2, direct and re-exported,
+> over tmpfs with POSIX ACLs and over overlayfs. Without the series, an
+> ACL can be neither read nor set when an NFSv4.1 or NFSv4.2 mount is
+> re-exported over NFSv4.2, even when the filesystem underneath has POSIX
+> ACLs. With it, both work, and every other cell is the same as before.
+> pynfs gave the same results with and without the series.
+>=20
+> Two further steps are kept apart so that this one can be judged on its
+> own: presenting system.nfs4_acl from these operations, so that
+> nfs4-acl-tools works on a local filesystem, and letting ACE4_WRITE_ACL
+> and ACE4_WRITE_OWNER grant chmod and chown. I have also been trying
+> ksmbd on top of the operations, to store a Windows DACL without going
+> through POSIX ACLs; that is at an early stage.
+>
+> The series applies to nfsd-testing 959f772d0364 on top of the three umask
+> patches sent separately.
+>=20
+
+It might be more palatable to do this with export_operations instead of
+inode_operations. This mainly be of interest to nfsd anyway.
+
+
+>
 > Showta Ishizaki (3):
->   nfsd: leave the umask to the VFS in NFSv4 creates
->   nfsd: drop the umask check from NFSv3 CREATE
->   nfsd: return NFS4ERR_INVAL for a bad mode_umask
+>   fs: add inode operations for NFSv4 ACLs
+>   NFSv4: implement the NFSv4 ACL inode operations
+>   nfsd: pass NFSv4 ACLs through on filesystems that have them
 >=20
->  fs/nfsd/nfs3proc.c | 5 -----
->  fs/nfsd/nfs4proc.c | 3 ---
->  fs/nfsd/nfs4xdr.c  | 8 ++++++--
->  fs/nfsd/vfs.c      | 3 ---
->  4 files changed, 6 insertions(+), 13 deletions(-)
+>  Documentation/filesystems/locking.rst |   2 +
+>  Documentation/filesystems/vfs.rst     |  17 +++
+>  fs/nfs/nfs4proc.c                     | 212 +++++++++++++++++++++++++-
+>  fs/nfs/super.c                        |   5 +
+>  fs/nfsd/acl.h                         |  12 +-
+>  fs/nfsd/attr4.h                       |   5 +-
+>  fs/nfsd/nfs4acl.c                     |  62 +++++++-
+>  fs/nfsd/nfs4proc.c                    |  47 +++++-
+>  fs/nfsd/nfs4xdr.c                     | 156 +++++++++++++++++--
+>  fs/nfsd/vfs.c                         |  12 ++
+>  fs/nfsd/vfs.h                         |   8 +-
+>  fs/nfsd/xdr4.h                        |   6 +
+>  fs/xattr.c                            | 119 +++++++++++++++
+>  include/linux/fs.h                    |  17 +++
+>  include/linux/fs/super_types.h        |   2 +
+>  include/linux/nfs4.h                  |  24 +--
+>  include/linux/nfs4_acl.h              |  55 +++++++
+>  include/linux/nfs_xdr.h               |   7 -
+>  include/linux/xattr.h                 |  13 ++
+>  19 files changed, 719 insertions(+), 62 deletions(-)
+>  create mode 100644 include/linux/nfs4_acl.h
 >=20
 >=20
 > base-commit: 959f772d0364d4890e5b435e904774e0c7b743ed
+> prerequisite-patch-id: 8006dbedbea7f91836a18d2d1b5936d2b60ec69d
+> prerequisite-patch-id: 6183b23030391252b01f420dae690a83dcfa1684
+> prerequisite-patch-id: c1e4eacc7d244411d1ea89894dfdfc8b3363623a
 
-LGTM
+Quite a few sashiko comments on this, fwiw. You should probably have a
+look.
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+The main question I have is what your use case is.=C2=A0What are you
+planning to do with this?
+
+Are you reexporting NFS from a 3rd party server with nfsd and want to
+pass through native v4 ACLs? Or are you doing this to get access to
+native v4 acls with an out-of-tree filesystem like ZFS?
+
+--=20
+Jeff Layton <jlayton@kernel.org>
