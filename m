@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797474832;
-	b=x+QGZKZ565EFtG3o9U1HbvJF07CSgXk/ZXLKp2BfwC3Vod7x/JT+FKDiZYbOGaDVYhJg
-	 11aZdk9O5Ld4BPRfcLqE46a2GzH6KwcBI2dClQtv4khnVYOTFG9HlFYfCz7v8yEiF4ioD
-	 P9J4ibPadJ7MIc5/3f1sZ0b+LXYwOKKdN32cMaqhrRQQCuK4X2GWoV2K2cC8A/XhpL4zk
-	 oSnqsIBujIdv+XttO013bbMybRIhXZ7vQXMK3ewnZP9e7hXPwl4uRbfv6NsXgi0FE0FeX
-	 A3h0uvl+PA02nQeD9pemxPAExYsrCQugHY0VtRHmnwg8/h3vDZ/gBBc9jWDFOsV3/+A==
+	t=1797474833;
+	b=SevBaYgYmq9SjoaaYCAtDWF8tDRE2gmxhw2JEe+hWNrcB1A3NTCw/9iB9Pc75HbFwd53
+	 JJJS9dusPNRV0ZZYznbEtff+AjgDgT/+KO8ma4/BOi1H6cEqaOV0h4Ci8IV8rOCV6yWR6
+	 Pcxks5dwkoH2UfzOqeGeKXXOiV9c/g8DXULTqbxjOSkRZgpq+emTAPnULqqgFdID5WQIi
+	 wR77RjuhRveqCo+kJfptyRfXursnTb4uMkMEfA77s4nRt0PpbyZ+pOCncwdDinBWRXY6S
+	 7LqQFS6UepYEIxs2nSLtD8lEF3QqIGVE2LybTwDmDAM3lRkL1lmxTzjt8Ok/KPLdcNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797474832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797474833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ki8akdn9HsUO/NcFvuL6roy8BiHp708pn1zZt90rHAc=;
-	b=n9CYdhIQbpISgVsH6W75nuqSXztjuOJ2gXq5i2xWmjpkVynLWTFzpJdNyZ6urLgmcSko
-	 TXh7W8n01TprHf2ogq7KADj5oHT0HNR8aS4HXLzdNM3INq3dF6tD1A0biUDD9N8F+S8AY
-	 PTDT6BQEF8/d36JTpps6lmH9h9/kyvuzcvPxkLbq9taHSr8mlNg0/v1DDH5xekk6QyPmz
-	 O/FKwQd3zEgPgDHUw1NOJ9Vu7t5Ug5fCReB2TXIE5Dlc5a+znVjUVjK3qURIyim44yzzs
-	 IHJcn0lzaP2tjS1sIDpLbMcjpq0b7r5vMhHrosmKHfRwALAu4uMZ412ZRPko/d0WNFQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rgN2dzfa43axd501OrMMKAQHIMLjYuuW3siuIoxcXU8=;
+	b=1WLD7L9MIbYPVU/imZYI+bPSMHCRNDq5iu3fatemYplcobZuf2TnYHT61MdsNb7dJpRJ
+	 DQDH0wYEiRg7VLGb5pXQiMpdxgUWCZXdxah2j6DpmXCZjzdflc9Ds4DZD9fipEiihjYjb
+	 v+5kNBrioJgg9rjaSDgFPiLpR0dOinrgTkDNcDFfkPOVeaoH4XzbY6XLDijSnpPVATL+T
+	 1fgPB1Foa+8hw9Rr+pY/ZmCAjwaCV0CAYOBWnpm3wd7yaEMT6w8a3KvWQwG/mGrXfx40a
+	 Pv1JPNezD4/DDXEP876WRtl2tX6vOCrh+tHDrFYfT0wnWQix1c+AECLCa0CgIJBaxXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noAt7oDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zz3uTfRA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F76E606A31D
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 02:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13FF606A31D
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 02:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noAt7oDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D627C1F00936;
-	Thu, 17 Dec 2026 02:33:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zz3uTfRA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F8A1F01567;
+	Thu, 17 Dec 2026 02:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797474832;
-	bh=ki8akdn9HsUO/NcFvuL6roy8BiHp708pn1zZt90rHAc=;
-	h=From:To:Cc:Subject:Date;
-	b=noAt7oDAv9DpBSBCw3AFcLZOaOYZMPMPvRMZbAfshHGv6t3cCi0nDZLAmbUZwUxx5
-	 bjt9JHXlZvIGq9SvOFc7pIDjHkJJ7nECqgAogr8Mry49Vxvu6plwt9Tp5j3EfBklJ1
-	 nlkbCGBKdffNMtHSzvRaCe3QG5TsJC29M5ipgiM+x/0yoA2Q5BzS9gJ3jqrXm5nSC3
-	 ZUzMiXRqNyI61ifD0q4sdB12UAMFtUNKu4StvmQ7hUrLYeA6BUUxQNcwPEqgQg5u7H
-	 jq+5om1L1Y8eGV6kVXbdyXEb6xVTfzTjVURL723sTmNGGvT/H6HO7OOuaS2U2xYFSI
-	 Aqa5qu4YbPOMg==
+	s=k20260515; t=1797474833;
+	bh=rgN2dzfa43axd501OrMMKAQHIMLjYuuW3siuIoxcXU8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Zz3uTfRAonUe55cd/Ywzbyi8/yTZowHei2P1x4CAn8ipB+6630w/CLGbJ+fpvETbe
+	 juYu5XPpPzd2tY8Kaz2EYpZAVxOAUdUFsMztDhtd7cqKrh5K+F84uj9gCilTAKO9eH
+	 SVJEHlcafcaX6Y/HHn/PmmnA/mwdauNMboAJScE7K7uxVehX8TlzmgbUvGDvm2qL4l
+	 REzimtBhzCSOs6p24MJzW+x+fKVtMf786cSo6XSOZrYJFyw291+EkZoCjmKbiQ9P8P
+	 RxYCm5UBdYgrNXK15qc7nj8UIygumBoJygl7YChP5KHx997ZkVhYdZLI+NDaGwK8bV
+	 sXMIvMlrbY2Mw==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>
 Cc: Anna Schumaker <anna@kernel.org>,
 	Benjamin Coddington <bcodding@hammerspace.com>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH 0/2] NFS/localio, pNFS/flexfiles: retry LOCALIO I/O that fails with DELAY
-Date: Wed, 16 Dec 2026 21:33:48 -0500
-Message-ID: <20261217023350.74607-1-snitzer@kernel.org>
+Subject: [PATCH 1/2] NFS/localio: wait before a retry of an I/O that failed with DELAY
+Date: Wed, 16 Dec 2026 21:33:49 -0500
+Message-ID: <20261217023350.74607-2-snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261217023350.74607-1-snitzer@kernel.org>
+References: <20261217023350.74607-1-snitzer@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -59,79 +61,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Trond,
+LOCALIO maps a local -EAGAIN, -ETIMEDOUT, -ERESTARTSYS or -ENOMEM to
+NFS4ERR_DELAY, which has the same value as NFSERR_JUKEBOX.  For this
+status, the flexfiles error handlers restart the read or write.  An RPC
+task waits in rpc_delay() before the restart.  LOCALIO never runs the
+task, so the handlers now skip that wait, and the retry starts at once.
+Also, the retry runs inline in the completion of the failed I/O.
+While the local error continues, LOCALIO retries the I/O without a
+pause, and each retry nests on the stack of the one before it.
 
-You reported that the flexfiles error handlers call rpc_delay() on an
-rpc_task that LOCALIO never runs.  LOCALIO maps a local -EAGAIN,
--ETIMEDOUT, -ERESTARTSYS or -ENOMEM to NFS4ERR_DELAY.  The handlers
-answer that status with rpc_delay(), and rpc_sleep_check_activated()
-then warns.
+When the handler restarts an I/O that failed with NFS4ERR_DELAY, retry
+it from delayed work on nfslocaliod_workqueue after
+NFS_JUKEBOX_RETRY_TIME.  This is the wait that the NFSv3 handler asks
+for.  Other restarts, for example after a short read or write, still
+run inline.
 
-Your linux-next has two fixes for this report:
+Fixes: 79025f8ef6bc ("pNFS/flexfiles: don't delay or restart an rpc_task that LOCALIO never ran")
+Reported-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+---
+ fs/nfs/localio.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-  d658adb82c706 ("NFS/localio: don't run the release of a failed COMMIT in the submitter")
-  79025f8ef6bc ("pNFS/flexfiles: don't delay or restart an rpc_task that LOCALIO never ran")
-
-d658adb82c706 sets the COMMIT's tk_ops before the error handler uses
-them, when LOCALIO cannot allocate its fsync context.  79025f8ef6bc
-stops the warning, but it also removes the wait.  Two problems remain,
-and this series fixes them:
-
-1/2: LOCALIO restarts the failed I/O at once, inline in the completion
-of the failed I/O.  While the local error continues, the retries do not
-pause, and each retry nests on the stack of the one before it.  This
-patch waits NFS_JUKEBOX_RETRY_TIME and retries from delayed work.
-
-2/2: ff_layout_write_done_cb() does not restart a WRITE that the NFSv4
-error handler retries.  LOCALIO sets the write verifier before the local
-write.  So a FILE_SYNC WRITE to an NFSv4 data server can fail with
-NFS4ERR_DELAY and still end as if it succeeded.  Its data is then lost
-without an error.  This patch restarts the WRITE, as the read and commit
-callbacks do.
-
-Testing: knfsd's flexfiles layout and a loopback NFSv4.2 mount, so
-LOCALIO does all data server I/O.  A test-only patch, not posted,
-returns an error in place of the local read_iter(), write_iter() or
-fsync.  Switches in it select each case on one v7.3-based kernel.  The
-functions that this series changes are the same there as in linux-next.
-I read the data back from the backing file on the server:
-
-                          d658adb82c706 and
-                          79025f8ef6bc          With this series
-
-  COMMIT error once       no warning, data OK   the same
-
-  WRITE error 5 times     5 retries at once,    retries 5 s apart,
-                          nested 5 deep         not nested, data OK
-
-  READ error 5 times      as for WRITE          as for WRITE
-
-  FILE_SYNC WRITE error   dd succeeds, but      retried after 5 s,
-  once, NFSv4.2 DS        the file is empty     data OK
-
-In the COMMIT, WRITE and READ cases, the layout's data server is
-NFSv3, and the test patch makes LOCALIO fail with -ETIMEDOUT.  In the
-WRITE and READ cases, one 64 KiB I/O fails 5 times in a row.  In the
-FILE_SYNC case, the data server is NFSv4.2, and the error is -ENOMEM.
-Without 79025f8ef6bc, the COMMIT case gives the warning from
-rpc_sleep_check_activated() that you reported.
-
-These results confirm that this series, with d658adb82c706 and
-79025f8ef6bc, resolves the problem that you reported.
-
-Thanks,
-Mike
-
-Mike Snitzer (2):
-  NFS/localio: wait before a retry of an I/O that failed with DELAY
-  pNFS/flexfiles: restart a write that the NFSv4 error handler retries
-
- fs/nfs/flexfilelayout/flexfilelayout.c |  1 +
- fs/nfs/localio.c                       | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
-
-
-base-commit: 089be476fb959ce5a348be492fbb8b707e976f7e
+diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
+index cfda82ffdebbf..2e5ace993aaf7 100644
+--- a/fs/nfs/localio.c
++++ b/fs/nfs/localio.c
+@@ -39,6 +39,7 @@ struct nfs_local_kiocb {
+ 	struct nfs_pgio_header	*hdr;
+ 	struct work_struct	work;
+ 	void (*aio_complete_work)(struct work_struct *);
++	struct delayed_work	restart_work;
+ 	struct nfsd_file	*localio;
+ 	/* Begin mostly DIO-specific members */
+ 	size_t                  end_len;
+@@ -692,6 +693,15 @@ static void nfs_local_pgio_restart(struct nfs_local_kiocb *iocb,
+ 	}
+ }
+ 
++static void nfs_local_pgio_restart_work(struct work_struct *work)
++{
++	struct nfs_local_kiocb *iocb = container_of(to_delayed_work(work),
++						    struct nfs_local_kiocb,
++						    restart_work);
++
++	nfs_local_pgio_restart(iocb, iocb->hdr);
++}
++
+ static void nfs_local_pgio_release(struct nfs_local_kiocb *iocb)
+ {
+ 	struct nfs_pgio_header *hdr = iocb->hdr;
+@@ -703,6 +713,16 @@ static void nfs_local_pgio_release(struct nfs_local_kiocb *iocb)
+ 	if (task->tk_action == NULL) {
+ 		nfs_local_iocb_release(iocb);
+ 		task->tk_ops->rpc_release(hdr);
++	} else if (hdr->res.op_status == NFS4ERR_DELAY) {
++		/*
++		 * The task never runs, so rpc_delay() cannot make it wait.
++		 * Wait here instead, and retry from a work item so that
++		 * each retry does not nest in the completion of the last.
++		 */
++		INIT_DELAYED_WORK(&iocb->restart_work,
++				  nfs_local_pgio_restart_work);
++		queue_delayed_work(nfslocaliod_workqueue, &iocb->restart_work,
++				   NFS_JUKEBOX_RETRY_TIME);
+ 	} else
+ 		nfs_local_pgio_restart(iocb, hdr);
+ }
 -- 
 2.52.0
 
