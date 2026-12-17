@@ -1,73 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465448;
-	b=ZNn7kULeJTf7b85pHzcOc40NgjSOrQkJ24jDA5MCD+rDaa9P0Dwpd091bhd5utuc4LEG
-	 kcaQz/b/UsObZN4NnQuJaAAnZG849jC/Gt77TtPxGS4Y56noCkT4s+ad0yXrE6pre9al4
-	 X0TjaqfWiEfOVkWuDS1ihafg8POyKzSCF3D6BNIWhP+2WSrMN6ZQLgjBDxs5poLpPEV77
-	 w+r8KMmSbr6vq4pde2PFG6UCQvO6veMTrSBdmolWAhlJbwy9i4ut5B2VjkRB4HeBDR3j7
-	 551gC/aN60RQ5FlAgCpjXlwtSM3ODVUIqZGjVFZ+yGB0ppPbaNPBaI/rG0HgxINDbeg==
+	t=1797467336;
+	b=EIQxreMR8qsqNm9YW0iSMyPJiPC5n99QOMIXQWWClybHw6smRe8i8BDPUpogTpOJhRUb
+	 7maL2nQp7nnhJQV0gyIQlOGiCy4Vll/QpFccoqi4038LF5sGNLf8Dnv/fjAl8lQdbuEHW
+	 8HYypHRKHDE8hpijMKuMHGuWSRRwJLa/q4eZNAv1V0EGUSP9GFAxrGT9GwaTWOPJND9z7
+	 M9GorM+jo4vheMNsNsyxDr1wxD5TTz+IBvZwhngpXWeu/K9IpSWJ5lLBmCcnw40wV/frO
+	 P3+i6PsVipk1SyJ2bXdpU6HOvVbQhaWASfeGKhnuExTBjBF1Sy0u7Yx3X6kv0RbGMaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465448;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=k+FvFEWEs+5b+dXWWFOC72CO6Rrj5aVF2RYQwZRq4VY=;
-	b=46c6MiPcR8C2PadZquIF5IozlxCnRD8emOY3cTfECP004mLm9YYBTzF5IQQ4GiEX6v9w
-	 snAfeV5MrUHltS4/vMfHwR52A99GFnk46i3oF45heG+Kvj3zfv0bxL4bXotN4O031ioub
-	 FaRYiiN/ZwioxBRVnXwcB69HYVrvmNggzs8doPBTU/mbdyXu+WLYv/8LLJVGNIHe5TJGN
-	 O8K6kcUNkg3GHxNzW7glxtHQ+V2yPSbsqt3khxLRzYGuNvpIlnFqI4Xg6q71sOvl3ouA+
-	 JZ5HfSDfhIJiACRA21WlJDjNW/vAn/FLUbiui0aPqfCqxFkbrP+eYePv06tj09FAWQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XLu4RGkC9WQWzn7pnmYXJreISpL398nr/nzEPkSG++k=;
+	b=xyeXriWVh9YWVGRN1ed/fI4Sb53/VYangcYyi2Eu+lEH1vESl0MpbUS15oH4qANEMYtd
+	 u13wBUCFPjKf/UveJ4Ftnlmjb6/iOkT13D8Z9FKvUlDRjgS5YPyXLyq95MN5TsFi/9gT9
+	 kfLAzef3Qf2QgBra8oRJp9qE/zTJrjWbje2MqX9tf2lWzjjEmMU8RA0jsXHMCH3JXmLqn
+	 joklA9QMr4oiCz7VwR2bOhcgKX0BbGr7ISGz0chKOJjpGZ3VwTAQtU8OFMX2sng9Led3y
+	 5B/kSQ2HZpbgX1BpaFJgAxHWB3QhOtXeghb0XI6t0DuivSvlr2SaLMjF1A804xGQHsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM0bihH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/jUIhId";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2AD606A320;
-	Wed, 16 Dec 2026 23:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16C8606A31D
+	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 00:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM0bihH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D521F01565;
-	Wed, 16 Dec 2026 23:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/jUIhId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5553A1F00936;
+	Thu, 17 Dec 2026 00:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465448;
-	bh=k+FvFEWEs+5b+dXWWFOC72CO6Rrj5aVF2RYQwZRq4VY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=EtM0bihHQEIx22GFdYNoggR+W/uF6qlMwnqyrwliPX2dRmnc+JBCzbUajdA2gRtkA
-	 K8nbRbUuSxKLECRoKUf/Z2r2tm0aGUYO6P8lTvop6sYBzED5zcIVWhK0o0uU2OHrns
-	 hViwhF/kKvFnarjcfQf4cVOrAKqyjfEpz2SqHUtXPLdUDW94mVtYaPhOQwLtofE2Q7
-	 19uWFCUaLZ+cM2U5Ty7wPS4Qw+ESejdedw/F0gFYVwqZjQ5DSuOPtzr2q59WYGiGto
-	 2R77GIL1NUsaBBgyDWDBHyDzVnxkquoTCltfzyl29WY58y9NVs6ZbxFLLPPVOZ/Gpg
-	 szuf8yVM7MxBA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id B65B5F40066;
-	Wed, 16 Dec 2026 18:57:26 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:57:26 -0500
-X-ME-Sender: <xms:ZiUja2goIlBed_jtsh1eKO-IUUIKwBvDcGN2H4sWiqAbLZU9mMzLqg>
-    <xme:ZiUjax14RxprukEw0nVAGGiKw58Dry9hNPlZNVoaVHq367FHBTQ--9s7TWj9dxfxX
-    NF06daslkr96PALKGo3oVeUzajCCcpzYeWWDmoSYbuRRVnryNwDmJrI>
-X-ME-Proxy-Cause: dmFkZTE/JtPRHFmfabWQ1shWSEqv5Ohy7BSs8kwBUA9reV2LDyWILF3s0YxLiD+KzQe6Ud
-    0XkPQrAPT6FIfU3mzz3XxxMo8vDDokO5tz5+CUjDIrUEYe2iqAo6DSlHrzsYOVMFTVDwL7
-    lYWkL9OXV2JzMi/fPayq9iJ0WD34XFS4sDSNVy/HoKGiKtCgEVrk0rAZWurNiV6t72noXr
-    PELlDdb/Ay6zH/MBiZ00E6rg5T48Pqs7LiZ/fkzJYIzhmoK2AGIX7pUjdKzt+bJtRnZg+F
-    5/8D/WNa1VoroyZ/T38mGIgmU7nNk5W8pjHGW6awUb7+4mumadMTXJkudBL0Lfu86MSjhz
-    YtGSXJ8mfsAZ7rVUOsRcZKRGraACNClGJOzNBrX+Ysedj/K9Ccd7y9gFff6fg+Wq+aQzEE
-    So229DXGt5+RO/9/lNbNkLFPE+/2IC5MNaPZo2uO9FD3KLLckzwXFYDlLodXKWyLzcCZcn
-    mRGVvr+icC4HOqcl94AAFRyLQkU6MIeiIRp3psXSKDv+CeaMlYJ0pm/Lde5+0ZGFkAthcR
-    Ds5GpYPD6+5390PPT+8Veten6KzartC2LUUeB8vwWyaiHCeTIgOZbhJR4FewwKRjWHL+SB
-    LyKRf8PueMR2aWPWY+5rmWbL/3dGqWeczZmMf+R5WfmC0oB4xiXaftwrSZYA
-X-ME-Proxy: <xmx:ZiUja6CHj852C4YMLZ31EuOIY81no789-4-3AnnuUOWhaK3z3O5hmw>
-    <xmx:ZiUjaxFmQiYwuuOE0e6riitx3PG_CeAIchR1ElxRtxCLWdwqXFAqJg>
-    <xmx:ZiUjayD0SjvpZPgGnKXDZMIZ8pGkFbhcalBRDHTjF2MPe7y-WzpnGA>
-    <xmx:ZiUja_myM5Q797rcP9RMmlsDZKbHFlY-1WROaiPepmuKq4lYrJpD6Q>
-    <xmx:ZiUjawPCeNRjJ2hYuSKa4iLSADABr9L1fKQBlHKu69F_6VqrKPstQOfh>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 93357780070; Wed, 16 Dec 2026 18:57:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797467335;
+	bh=XLu4RGkC9WQWzn7pnmYXJreISpL398nr/nzEPkSG++k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q/jUIhIdgx1ngCDe3SF1+Dnu+TmJFMoYhpQwhIvJOwk6R5ykbtA0WZhp1toqmfeq1
+	 +EiRDuPjdIBR9QyQWEZ75iKcwCkg1k/BSz5BJEfRc04mxEgFg0ieZtAtH0XxqDh1VY
+	 O9ssF+N+JE5kawzEoFmdN3vpSkAOaM5k7kR6piDybTfXMY2Wt7dzvrJh1i3RZiEXXU
+	 XwY03IKiqpCVFGFWIZ0kcGu7MIWaDm0IrO9cj/EYGISYSUDrV3QoQQaos+mdFZB7a2
+	 aiHWpzklW2KGH4O4q2KPKqjmCqtvpmqMjv0VEMMaPZnsAG7EqSnqK2Q0fpSfqjz2ks
+	 eaixcPU6MA8DA==
+Date: Wed, 16 Dec 2026 19:28:54 -0500
+From: Mike Snitzer <snitzer@kernel.org>
+To: Trond Myklebust <trondmy@kernel.org>
+Cc: Anna Schumaker <anna@kernel.org>, linux-nfs@vger.kernel.org
+Subject: [PATCH v2] SUNRPC: Splice a request's pages into the TCP socket
+Message-ID: <ayMsxsKtSsjA2quQ@kernel.org>
+References: <20261113001611.90519-1-snitzer@kernel.org>
+ <20261113001611.90519-3-snitzer@kernel.org>
+ <ea496fb4-06a8-4ac4-a174-8c2d612704ca@app.fastmail.com>
+ <avfKhr21mjJVNFR7@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,68 +58,126 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AVfE7ZKxE8AF
-Date: Wed, 16 Dec 2026 18:57:06 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <688fa16d-3840-4ca8-bf8d-0246e972e5bc@slotpi15m67>
-In-Reply-To: <20261216-delegts-wt-v1-7-8651807cda2b@kernel.org>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
- <20261216-delegts-wt-v1-7-8651807cda2b@kernel.org>
-Subject: Re: [PATCH 7/7] selftests/nfsd: test timestamp delegations as a local process
- sees them
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <avfKhr21mjJVNFR7@kernel.org>
 
-On Wed, Dec 16, 2026, Jeff Layton wrote:
-> diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-> new file mode 100755
-> index 000000000000..76deb8f4a841
-> --- /dev/null
-> +++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+xprt_sock_sendmsg() sends a request's page array to the socket as a
+bvec, and tcp_sendmsg_locked() copies every byte of it into the
+socket's skbs under the socket lock.  For an NFS WRITE that is the
+whole payload, copied by rpciod one request at a time a transport: at
+1 MiB a WRITE it comes to about 3 GB/s a connection, and on a client
+with 24 connections to a server whose storage takes more, it is the
+ceiling of the rate, with 18% of the client's 48 CPUs in memcpy under
+tcp_sendmsg_locked().
 
-> +# A file's mtime in nanoseconds, as stat(2) reports it
-> +mtime_ns() {
-> +	local t
-> +
-> +	t=$(stat -c %.9Y "$1") || return 1
-> +	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
-> +}
+Until commit 0472e4766049 ("SUNRPC: Convert socket page send code to
+use iov_iter()") the client sent the pages with kernel_sendpage(), so
+the socket held them and copied nothing.  Send them with
+MSG_SPLICE_PAGES, as the server's svc_tcp_sendmsg() has since
+commit 5df5dd03a8f7 ("sunrpc: Use sendmsg(MSG_SPLICE_PAGES) rather then
+sendpage"), and the socket holds them again.  Only the page array is
+spliced: the head and the tail are kvecs over the request's buffer,
+memory the socket may not hold a reference to, and are copied as
+before.
 
-sashiko.dev reports that stat takes the decimal point in %.9Y from the
-locale, and a comma there makes this arithmetic drop the seconds or fail
-with "value too great for base". Could the script export LC_ALL=C near
-the top?
+A request's pages are the caller's until the reply, so a first
+transmission is safe to splice.  A retransmission is not: the reply to
+the first transmission may complete the call and release the pages to
+be rewritten while the socket still holds them for the second, the
+corruption that commit a6b31d18b02f ("SUNRPC: Fix a data corruption
+issue when retransmitting RPC calls") found with kernel_sendpage().  So
+a retransmission is copied, as it was then, and only the TCP transport
+asks for the splice: UDP and AF_LOCAL copy as before.
 
+Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+---
+ net/sunrpc/socklib.c  | 17 +++++++++++++----
+ net/sunrpc/xprtsock.c |  7 +++++++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
-> +	case "$DELEG" in
-> +	*"access: wa"*) return 0 ;;
-> +	esac
-> +	exec 3>&-
-> +	ktap_test_skip "$what: client didn't get a timestamp delegation"
-> +	return 2
+v2: removed or reduced code comments based on Anna's feedback
 
-If NFSD stops granting timestamp delegations, both tests skip here,
-ktap_finished() exits 0, and the kselftest runner reports a plain "ok".
-Could the script exit with $KSFT_SKIP when both tests skip?
-
-
-> +	if [ "$during" -ne "$before" ]; then
-> +		ktap_test_fail "$what: mtime moved while the client held the delegation"
-> +	elif [ "$after" -ne "$client" ]; then
-> +		ktap_test_fail "$what: client's mtime not applied on return"
-> +	else
-> +		ktap_test_pass "$what: client's mtime applied on return"
-> +	fi
-
-If the NFS client stops updating mtime for a delegated write, $before,
-$during, $client, and $after are all equal and this test still passes.
-Could the test also fail unless $client is later than $before?
-
-
+diff --git a/net/sunrpc/socklib.c b/net/sunrpc/socklib.c
+index d8d8842c7de5c..72bbe7263a703 100644
+--- a/net/sunrpc/socklib.c
++++ b/net/sunrpc/socklib.c
+@@ -173,11 +173,17 @@ static int xprt_send_kvec(struct socket *sock, struct msghdr *msg,
+ }
+ 
+ static int xprt_send_pagedata(struct socket *sock, struct msghdr *msg,
+-			      struct xdr_buf *xdr, size_t base)
++			      struct xdr_buf *xdr, size_t base,
++			      unsigned int splice)
+ {
++	int ret;
++
+ 	iov_iter_bvec(&msg->msg_iter, ITER_SOURCE, xdr->bvec, xdr_buf_pagecount(xdr),
+ 		      xdr->page_len + xdr->page_base);
+-	return xprt_sendmsg(sock, msg, base + xdr->page_base);
++	msg->msg_flags |= splice;
++	ret = xprt_sendmsg(sock, msg, base + xdr->page_base);
++	msg->msg_flags &= ~MSG_SPLICE_PAGES;
++	return ret;
+ }
+ 
+ /* Common case:
+@@ -221,6 +227,7 @@ int xprt_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ {
+ 	unsigned int rmsize = marker ? sizeof(marker) : 0;
+ 	unsigned int remainder = rmsize + xdr->len - base;
++	unsigned int splice = msg->msg_flags & MSG_SPLICE_PAGES;
+ 	unsigned int want;
+ 	int err = 0;
+ 
+@@ -229,6 +236,7 @@ int xprt_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 	if (unlikely(!sock))
+ 		return -ENOTSOCK;
+ 
++	msg->msg_flags &= ~MSG_SPLICE_PAGES;
+ 	msg->msg_flags |= MSG_MORE;
+ 	want = xdr->head[0].iov_len + rmsize;
+ 	if (base < want) {
+@@ -256,7 +264,7 @@ int xprt_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 		remainder -= len;
+ 		if (remainder == 0)
+ 			msg->msg_flags &= ~MSG_MORE;
+-		err = xprt_send_pagedata(sock, msg, xdr, base);
++		err = xprt_send_pagedata(sock, msg, xdr, base, splice);
+ 		if (remainder == 0 || err != len)
+ 			goto out;
+ 		*sent_p += err;
+@@ -266,10 +274,11 @@ int xprt_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 	}
+ 
+ 	if (base >= xdr->tail[0].iov_len)
+-		return 0;
++		goto out;
+ 	msg->msg_flags &= ~MSG_MORE;
+ 	err = xprt_send_kvec(sock, msg, &xdr->tail[0], base);
+ out:
++	msg->msg_flags |= splice;
+ 	if (err > 0) {
+ 		*sent_p += err;
+ 		err = 0;
+diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
+index 392ee46a17440..6a55b35ad9f33 100644
+--- a/net/sunrpc/xprtsock.c
++++ b/net/sunrpc/xprtsock.c
+@@ -1217,6 +1217,13 @@ static int xs_tcp_send_request(struct rpc_rqst *req)
+ 
+ 	xs_set_srcport(transport, transport->sock);
+ 
++	/* A retransmission is copied: the reply to the first transmission
++	 * may complete the call and release the pages while the socket
++	 * still holds them.
++	 */
++	if (!RPC_WAS_SENT(req->rq_task))
++		msg.msg_flags |= MSG_SPLICE_PAGES;
++
+ 	/* Continue transmitting the packet/record. We must be careful
+ 	 * to cope with writespace callbacks arriving _after_ we have
+ 	 * called sendmsg(). */
 -- 
-Chuck Lever
+2.52.0
+
