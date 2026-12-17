@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517613;
-	b=vskGJ3M8hOIlSURJbOhoxculwxbFHcK71++8Yjd080fbsHlq54nZgJZQF2yoeE0S27a/
-	 2TPpZDutNo7OUoWw2mPBwhD9sF1OlUg53cTyVxYFuPStsi1x16yrn1BbzY4cJDwl4Y6Ng
-	 VcKptreHUqv30drWWOXo/FktU9lnrAG0cRurDzVtd0WkHtlJpC70jSYV0NSdN8jHnJnuf
-	 w1S7hEdOQyE6BPhuP2k0iZpZiDaTm55YZ1klDDWuraOwBfeG4DcaIwwAZ1X9eeOZ5hPCR
-	 gUnOh2LpOo3BlZfm7aTTsXefV1YOvE4Fq9Qf+149EaP9a1s7OOu2UyIui7tHQvR3xZQ==
+	t=1797517663;
+	b=Enh2cKbupTyDbjUCzppkiigDAze7QxISF8RWRruZ44p5s+NG1s2wTn+yq8BIZ96lTTIp
+	 6HW+0KJbiWIGSefHQyk+LqvIFDO0Ua+4IQjhITv+2wg/v6OX0UuP3QfXQetwp10ErGe3D
+	 7nE0UAJ1x5WLKdmpT04ZzG1mIgLtqnx/8+DwjbgoH7MqOE26EroHPmjvQmFfq10ZOB3k6
+	 B5tcOz/BR9T5P42saJOAfJFGdg3MAPzk2GcjLfZUqeVWV5gjtoZoxMDd+0gOaK2VUkqiA
+	 Lp+UN1I61qA+ZXgL3xg7T5EjLaACQ65GF0VR5J18Ac87vyLMzhDc6q1tUupdr6g9m+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OuetpvJEYSgM01iwPjWNTzB6IDoRiEpm/yXJjNx28/E=;
-	b=hLKAkz1R3YDCHfm44GzxnkBk4iV6ynZVItiFKSS8XX78iNNMSAFz97Hg2RojUZkjdmiZ
-	 uRtFMxgLNJu/FSSfaMb6/GN/E2aXxw0rVagdbZh7I7V2Lfo+UgDF9oBDeLK6JJcb3PYCB
-	 ZzWbjt3cOh9zzyrZK59kYGmEnPZ8K82r4LyBtyvEP7uuGxdcN85IN7QYgUXGIWzlpunNO
-	 rfMiAQrUS2OCcDqhbXgFiwkewW2QnrqzZLHPDZjxeyIOUOdYQMiwjxqIrU9veZsy9kkH6
-	 v6hVix4cJdDn4T7dSGK/KphC9thu7l9Y5O/mIPrBHjTjhooscSIE8C40psOUGvmJZvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517663;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
+	b=08Y/c9UxP5yTGApyXYjgUtjGmIbExLTdtssMExUUqKAf42nq5llzzCKAGG27kLTZ7QJx
+	 eEbyNHdIyh21YZwKyDgI+IzF/RZ8DMUjgrr1DM3oycj5RTSXLFJ3nJFKx5ObyF8Sucp91
+	 j1JMP2gegPymkNu07lDP4aO7rp8sd1ycPMgghsNFUz00v98XNdyvsEAF70GnPLvxOB/aG
+	 btlXrAB4PwjbAlARmoih2Cji4kwEj9AVGB5bUjLa3LSarG+KMY7itdYG2aEmcnuNpVCzg
+	 BmKC01dtANkzPu2fY9JmvAyNkrVZJS8hWgZZ7Sghyy++FO+jTcqLRfoy5sB2ymD33ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L98C4g5p;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D577C606A329
-	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 14:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D577C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8527606A31D;
+	Thu, 17 Dec 2026 14:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L98C4g5p
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so1007408a12.3
-        for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 06:26:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797517611; x=1798122411; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OuetpvJEYSgM01iwPjWNTzB6IDoRiEpm/yXJjNx28/E=;
-        b=L98C4g5pjWSRqjx88C9D2wMYvtcjHQZ1FEUYB/kjAaI+tYlePJDhGlVXM9ZHtj8BYV
-         Lo6uQLazHfWLG9jeGoviOoIPWJyAR+3FJyTZfnWsmghyz6JtWy8L3I/wamzuUNUDkF0k
-         rOpaYmPESrwzSjvYKFfCp05jmREIxTCdpHWEeUSFP+cTiYOftn2oiNyLq1mjJ8hwOiw0
-         BA8/5DSdaCNr0VvgPecg2Rh2U7CxkWxQ0dYGuktZ2/DPXq0smpKBlPSgYocpGVG6Ry03
-         EkvF6+K58peqwE5TJJCT/vRKNWf1jrm5Bx84NGY5Zhv0zeuDnWZrTbx6raEmo3ROXhwG
-         0IMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517611; x=1798122411;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OuetpvJEYSgM01iwPjWNTzB6IDoRiEpm/yXJjNx28/E=;
-        b=p6YYtcxogjQwshHBbvRek66Yr5voW3G4RJQn72b49Mk3k25mhdjEbCCKES4uNB9mcu
-         amFn5nJRn4aLreVXO29XcEaU1nF99CgPaTDqHIERr9vxvrN65xi5v9F9n0DBAzUqxqRf
-         fMVg7Ae4+IALCPQGNv5I/jFl0M12u/fsEqTryVU0D9fbHvq3fdBF35AjdfOYn/gcDq9m
-         sZHqchhY+ZoU2G984wlwGSLu8WsES87EkES5njIiL40MG9lay2vAYYoRk74gUbPf/iyq
-         ykIlTOTLcCLsHBZ8qCn3erLbcKg0GX4r4u4pe2OpiJs4dMLDBLtTpZML5Iit04ZeZcIJ
-         Qe7w==
-X-Gm-Message-State: AB4q+uFtEQY0TtVSs9OVXZr/6ZpcRb7I+UixDLWVzd8MFNL3qLJ5jabr
-	G/oqfk/eqFGz2FjBvqIKmm91NPgisFSgSmjIB1Pe4LrqP1ltvw5zjPMy
-X-Gm-Gg: AZFdTZd2T0EBmZFUtRcmILK9CK/W/+WW/EXTYHR+hiq3fUDnwwkxe9RmFX0JZCpYgeq
-	/PPU/qNeIi2XAYHYSQR4sZre1HqJ+ZjBWfm9mgt2ZbTEcfjZXKK+45QlQah4Hs+ADQY8H3tsyVp
-	AEVdF41FmYfaO1W1tSfY8ZVK0ZvzP/Lq6inDffM6KAxxNjqr0B5ZLd5Xkhn44hE1ZJAMQ9u8MNn
-	/H6GJL1D7rJCPZovnsG4f5xVWJvaWbJrZP58Abjsu+/S+g6K9+hjjFL/YtkhdLd6iQVSAVK04kE
-	yl/mermxvZMHN9DbflCAuYIZl13wInC7Cpy50trXxh3npn/TVrlfznRlcB0+ekQpRcHx/TAI5Q0
-	NiCImMBKdR7N6727tZFoQZtJ3vinJ3177dPbsr5mNaVKGUHgj3T9MO9vZw8UOvspi82XGZjNc/C
-	rPLPZ77jjZ81XTeMN9tDtDQ8Nj0zUik8ap42ZFSzZFhI34BTx0LIzu3osejYWVEOx2YaUd5V2i+
-	k8WFNv1fXLqT8LLUvRnKKO+TWm0zdSH4o9gsquZf/YwVZfXJq0pUst3uaYmsNfwPKaCPxT1DYes
-	BSSgiB1/yhRD0ihSk/3UjSAcU7QT8eArPYplPiVOtcAhbsKIprXF7jjNRoBwaeExRoCbXfvK3Y/
-	cifeNeIERWuwlxEw/YoBrPEJqf79W7A==
-X-Received: by 2002:a05:6402:450b:b0:6c4:4384:49f0 with SMTP id 4fb4d7f45d1cf-6cb349b2505mr1248266a12.13.1797517611107;
-        Thu, 17 Dec 2026 06:26:51 -0800 (PST)
-Received: from docker-desktop (host-145-14-240-255.wtvk.pl. [145.14.240.255])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28459sm2985768a12.15.2026.12.17.06.26.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:26:50 -0800 (PST)
-From: Marcin Krystianc <marcin.krystianc@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: linux-nfs@vger.kernel.org,
-	Marcin Krystianc <marcin.krystianc@gmail.com>
-Subject: [PATCH RESEND] SUNRPC: remove redundant tk_action updates in rpc_decode_header()
-Date: Thu, 17 Dec 2026 14:26:15 +0000
-Message-ID: <20261217142615.951281-1-marcin.krystianc@gmail.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4881F00936;
+	Thu, 17 Dec 2026 14:27:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517663;
+	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PnKYbWOYzdz9Y8KxWVycyMoUZuT4RcGuWWywqc54N4DyLn8i48uWXAKhpWHNh+LdT
+	 oV7Lrx4Qj9XsCKaLtjZNXYEAG6B1quS1s8Rovoa3Tb3XbVp0paA5HJF2ChHzdfBBTx
+	 U1tKRf7x1+Z9RYhIyGKfZHDJvDzVhnxYoINZI0Fj0ft2KJzH6Y5dvzY1712DmZ2b0r
+	 06TuFwJfH92MVujDZIdhAf54SnQwbhxhW+/oa1F/OdQC7cyIb2rS118gRHhy0pDKHQ
+	 bPsTb4klLmNIEC97cZzOmmOBMJvZeOAO19OR0DJBn6Mog2QutdgjQtg6ySgD/QjY08
+	 Gcv03Ww4vJJPQ==
+Date: Thu, 17 Dec 2026 22:27:34 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
+	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
+Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
+ and add nfs support
+Message-ID: <ayPoZ5Jvn0nySuEc@zlang-mailbox>
+Mail-Followup-To: Amir Goldstein <amir73il@gmail.com>, 
+	fstests@vger.kernel.org, linux-nfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
+	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
+References: <20261214052929.3854084-0-zlang@kernel.org>
+ <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
+ <ayPKWRLsooCE3HGs@zlang-mailbox>
+ <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -100,40 +66,138 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
 
-rpc_decode_header() sets tk_action to call_encode before it returns
--EAGAIN, on the out_garbage path and for AUTH_BADCRED or AUTH_BADVERF.
-Its only caller, call_decode(), sets tk_action to call_encode again in
-its -EAGAIN case, and nothing reads tk_action in between.
+On Thu, Dec 17, 2026 at 02:30:23PM +0100, Amir Goldstein wrote:
+> On Thu, Dec 17, 2026 at 1:04 PM Zorro Lang <zlang@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
+> > > On Sun, Dec 13, 2026 at 10:29 PM Zorro Lang <zlang@kernel.org> wrote:
+> > > >
+> > > > fstests currently supports managing an underlying base fs only for
+> > > > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
+> > > > FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
+> > > > mechanism into a generic upper/base fs architecture and uses it to
+> > > > add managed nfs support ('check --fs nfs').
+> > >
+> > > Zorro,
+> > >
+> > > I like this very much.
+> > > The generalization is so much nicer than all the scattered if overlay
+> > > conditions.
+> > >
+> > > I won't really be able to review the patches one by one, but I skimmed
+> > > over the diffs of each patch set and they look very nice.
+> > >
+> > > I also ran a quick overlay run and found no regressions compared
+> > > to the baseline, so feel free to add Test-by and/or Acked-by for the
+> > > overlayfs parts.
+> >
+> > Hi Amir,
+> >
+> > Thanks a lot! Generalizing the base fstype is something I've been wanting to
+> > do for a while. Initially, I planned to fully abstract out the base fstype
+> > layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, completely
+> > symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I realized
+> > that approach was overly complex, had too wide of a blast radius, and would
+> > break a lot of existing usage.
+> >
+> > So for now, I'm trying to preserve existing behavior as much as possible and
+> > keep the changes manageable, and we can revisit further refactoring later.
+> > Since overlay is the most affected by this change (followed by tmpfs), getting
+> > your confirmation is a huge help.
+> >
+> > I'll wait a bit to see if there are any review points from the NFS side or
+> > others, and if not, I'll look into merging this into mainline with your
+> > "Acked-by".
+> >
+> 
+> One thing to note about the blast radius.
+> 
+> This change also affects test runners which are built around fstest,
+> such as Ted's fstests-bld.
+> 
+> I had to apply this minor patch below to fix it.
+> 
+> I imagine other test runners such as kdevops might need minor adjustments,
+> but this is worth it.
+> 
+> FWIW, both fstests-bld and kdevops already have their own support
+> for testing with local nfs server and AFAIK the nfsd maintainers are using
+> kdevops for CI nowadays.
 
-The assignment in call_decode() was added by commit cea57789e408
-("SUNRPC: Clean up"). The one path that returned -EAGAIN with a
-different tk_action was given its own return value, -EKEYREJECTED, by
-commit 7987b694ade8 ("SUNRPC: Fix a use after free when a server
-rejects the RPCSEC_GSS credential"). Since then the two assignments in
-rpc_decode_header() have had no effect.
+Thanks! As far as I remember, I haven't changed my previous workflow yet.
+Still specifying localfs in the local.config file, e.g.
 
-No functional change.
+FSTYP=xfs
+TEST_DEV=/dev/sdb
+TEST_DIR=/mnt/test
+SCRATCH_DEV=/dev/sdc
+SCRATCH_MNT=/mnt/scratch
+MKFS_OPTIONS="$localfs_mkfs_options"
+MOUNT_OPTIONS="$localfs_mount_options"
+...
 
-Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
----
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -2838,7 +2838,6 @@ out_garbage:
- 	clnt->cl_stats->rpcgarbage++;
- 	if (task->tk_garb_retry) {
- 		task->tk_garb_retry--;
--		task->tk_action = call_encode;
- 		return -EAGAIN;
- 	}
- out_err:
-@@ -2904,7 +2903,6 @@ out_msg_denied:
- 			break;
- 		task->tk_garb_retry--;
- 		trace_rpc__bad_creds(task);
--		task->tk_action = call_encode;
- 		return -EAGAIN;
- 	case rpc_autherr_tooweak:
- 		trace_rpc__auth_tooweak(task);
+They are then automatically substituted into the BASE_FSTYP transparent layer.
+
+
+If NFS wants to use or develop "modern" mode test cases, it can leverage this
+framework. However, NFS can involve more complex multi-server architectures
+like pNFS. Since I haven't implemented a mode for cross-system server-side
+operations yet (which I plan to look into later), I'd suggest keeping the
+original legacy mode tests for NFS, while considering adding modern mode tests
+for broader test coverage.
+
+By the way, I have a quick question for you. While working on this patchset, I
+noticed that overlay has legacy mode, but the related code has bit-rotted
+and no longer works properly. I left that part untouched in this patchset
+since I'm not sure whether we should remove it or fix it. Does overlay still
+need testing for legacy mode?
+
+Thanks,
+Zorro
+
+
+
+> 
+> Thanks,
+> Amir.
+> 
+> commit 0a2d0d6045949399aa39739df9893f126ed9370e
+> Author: Amir Goldstein <amir73il@gmail.com>
+> Date:   Wed Dec 16 19:03:47 2026 +0100
+> 
+>     test-appliance: export BASE_FSTYP for overlay
+> 
+>     fstests is generalizing the overlay base fs config into a generic
+>     upper/base fs model and renames OVL_BASE_* to BASE_*, without
+>     transitional aliases. Such fstests ignores OVL_BASE_FSTYP and only
+>     finds the base fs type by probing TEST_DEV with blkid.
+> 
+>     Export BASE_FSTYP as well, so the base fs type stays explicit with
+>     the new fstests. Keep exporting OVL_BASE_FSTYP for older fstests,
+>     which never read a plain BASE_FSTYP.
+> 
+> diff --git a/test-appliance/files/root/fs/overlay/config
+> b/test-appliance/files/root/fs/overlay/config
+> index f252a70..422f78e 100644
+> --- a/test-appliance/files/root/fs/overlay/config
+> +++ b/test-appliance/files/root/fs/overlay/config
+> @@ -100,6 +100,7 @@ function setup_mount_opts()
+>      fi
+>      export OVERLAY=true
+>      export OVL_BASE_FSTYP=$BASE_FSTYPE
+> +    export BASE_FSTYP=$BASE_FSTYPE
+>  }
+> 
+>  function get_mkfs_opts()
+> @@ -136,4 +137,5 @@ function reset_vars()
+>      unset OVL_BASE_SCRATCH_MNT
+>      unset OVL_BASE_TEST_DEV
+>      unset OVL_BASE_TEST_DIR
+> +    unset BASE_FSTYP
+>  }
+> 
