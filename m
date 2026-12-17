@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797507326;
-	b=NIvBD7digMX8JDNn7dD9qy1cwLr20t8nxJUaFslQkjptlumE8LbdXpEZTKwhr5oL1n+T
-	 KnULSuR614qPpPFf47dwOWNev9XYnu61Bders/CPszxuSiDb885/JF7mqdgCGx1KqeeQJ
-	 KaEMp6Y88o6cer5eIaW+jB5oCKgJ2Xva4E6U+5oczKG5FOCP3dlIY1+06x2VKafaAXWEz
-	 tKkRjalbibwtUqIqiLbagb7JPbTBD8PK9tu6tK7uE6jdsP00cFcmVZBoNS1gCfXhtPfmb
-	 +0CPoG4lZDhtg8y4tlLrpW0D1dFOh5F2bmQikD8feLItCW5StZ0xAioBnNkrmkVOWnQ==
+	b=cT30K8y/ukZVVb27SRlQyrpso9R1sHIhDXN322fj7Xt9ofgMdjCF9EIV0JhBObLugOZO
+	 00rgaKTI+AgXkRW/eR6OlXMtlYLExExoKh0Lc6/VWANL/s6XUkj1vb70c/IJfXwuYj0hJ
+	 WxRwmGaCwvTkzDDNGX6A5RfRoc+2rKp6vdQiF4Srnt8xWsbZxE9Z1irJn2PnYxV6U0CEm
+	 Le1+CtXQe4NeYMD79cIQ5BYxKSV310T5v5rH8TCX1xGYOrQUSbSO0jkr1NLlbmpaUF4o7
+	 Fd8VLEascbk/N/OA1AZo0yYo7N6W+K4bZYKKQuJQKSbDgj4bEriasgvyNrRAmzyZLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797507326;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m+b5TS5l7NkTYKiw4nBnpqyRulU9LAdJJn7sre1e1Ag=;
-	b=2l9q3EwGHKSZIhH0Zt2J8hQbMZY7owuxyXNC3/Ql3Q7gOMe1ENUq9fE2mxaBhlNPU1tu
-	 RqqwZ5WXzzCsicCCfpYoOPrNbRN5GLgs3FU3lU5T3W61+4+KxI9MlSC7ssxSng/yvnjQ1
-	 dx8xhUG6HblNCnHzMQqIiVkzT5o3Q81sOhh+Ub2LfbCLv9X2cGSx9zSER/e9Nof3FOXK6
-	 rMFia0W9u2iecp2y6hM/Q7xkqw/eeURT2Y7kCNx3YpGRYjcJqqE8pUjCOLdyAduum4i23
-	 zp9wZo18VU5CRn+8UPYmoHP7VXkqNWD+AIPQOdmnOk0I2sJidmqYMAaxvzSFw2UyvYA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KDwYnLjgeQD7dtBv/Q5w0JnyXBESfku1HGtOrOKbMRw=;
+	b=J8dOClBp3YUNdVw0crJ/lC3/wexgzIhJ0s746dd+cdXWnU6otV2RvrE2UbDaw+Q+l9hX
+	 Mn4s/JDgqMtX4nN2ksZC5SMrUFSvl7J7GKZmSLcBVAaDI/7Z3NxoRvBDVf94mZRqdeEuf
+	 4F3+3ntvjP8kkMBT2sObKYV2aIgeicwIEKGoFXkVabwKla/5LCqbbfrHQPXreLV9vGiD7
+	 RNaC/MrAavxGsFZjXhowFTF7FOlMy3NFdzTHMwNxWt0Cf4nxQm4tsxgRkCw63o0NNyjAX
+	 fBt77eEDiYKd/UMM4njZCIqn9L2NNcAFK1CwEJC4HVU7Mcj73Tea76iNIN27Hmip/Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F949606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F998606A329
 	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 11:35:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F949606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F998606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C0280C92FA; Thu, 17 Dec 2026 20:35:17 +0900 (JST)
+	id F04D8C8EEC; Thu, 17 Dec 2026 20:35:17 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: linux-nfs@vger.kernel.org
 Cc: zakinko@snowrabbit.org,
@@ -40,10 +40,12 @@ Cc: zakinko@snowrabbit.org,
 	brauner@kernel.org,
 	agruenba@redhat.com,
 	bfields@fieldses.org
-Subject: [PATCH 0/3] nfsd: umask fixes for NFSv4 creates and mode_umask
-Date: Thu, 17 Dec 2026 20:35:14 +0900
-Message-ID: <20261217113517.24892-1-zakinko@snowrabbit.org>
+Subject: [PATCH 3/3] nfsd: return NFS4ERR_INVAL for a bad mode_umask
+Date: Thu, 17 Dec 2026 20:35:17 +0900
+Message-ID: <20261217113517.24892-4-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217113517.24892-1-zakinko@snowrabbit.org>
+References: <20261217113517.24892-1-zakinko@snowrabbit.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,41 +57,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I ran into the first of these while testing ACLs over a re-exported
-NFSv4.2 mount: a default ACL on the directory underneath stopped overriding the
-umask, and files that should have been 0666 came out 0600. It goes
-back to 5aa8fd9cea2e, after which nfsd strips the umask itself on
-anything that is not IS_POSIXACL(). The VFS already strips it on the
-create paths nfsd uses, so patch 1 leaves it to the VFS, and patch 2
-drops the same check from NFSv3 CREATE, where the umask is always 0.
+RFC 8275 section 5 requires NFS4ERR_INVAL when mu_umask has bits set
+other than the low nine, and when mode_umask appears in an operation
+other than CREATE or OPEN. nfsd masks the extra bits off and creates the
+object, and answers SETATTR with NFS4ERR_BADXDR. A minor version without
+mode_umask gets NFS4ERR_ATTRNOTSUPP instead, as for delegated times.
 
-Patch 3 is a smaller RFC 8275 point I noticed in the same code: a
-mu_umask with bits above the low nine, or mode_umask in SETATTR,
-should get NFS4ERR_INVAL.
+With pynfs taught mode_umask and run over NFSv4.2 against nfsd-testing
+959f772d0364, OPEN and CREATE with mu_umask 01022 returned NFS4_OK and
+SETATTR NFS4ERR_BADXDR; all three now return NFS4ERR_INVAL. The rest of
+pynfs 4.0 and 4.1 gives the same results as without the change.
 
-I measured on nfsd-testing 959f772d0364 in a VM, with and without the
-series. The re-export case gives 0600/0700 without and 0666/0777 with.
-To check patch 3 I taught pynfs the mode_umask attribute. pynfs 4.0
-and 4.1 otherwise give the same results with and without the series
-(LOCK24 fails in both).
+Fixes: 47057abde515 ("nfsd: add support for the umask attribute")
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ fs/nfsd/nfs4xdr.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-I had a fourth patch rejecting mode_umask in GETATTR, READDIR and
-(N)VERIFY, and see that 3aac88de90e2 does the same, so I have dropped
-it.
-
-Showta Ishizaki (3):
-  nfsd: leave the umask to the VFS in NFSv4 creates
-  nfsd: drop the umask check from NFSv3 CREATE
-  nfsd: return NFS4ERR_INVAL for a bad mode_umask
-
- fs/nfsd/nfs3proc.c | 5 -----
- fs/nfsd/nfs4proc.c | 3 ---
- fs/nfsd/nfs4xdr.c  | 8 ++++++--
- fs/nfsd/vfs.c      | 3 ---
- 4 files changed, 6 insertions(+), 13 deletions(-)
-
-
-base-commit: 959f772d0364d4890e5b435e904774e0c7b743ed
+diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
+index b825f1ad06815..8681d96f44374 100644
+--- a/fs/nfsd/nfs4xdr.c
++++ b/fs/nfsd/nfs4xdr.c
+@@ -654,13 +654,17 @@ nfsd4_decode_fattr4(struct nfsd4_compoundargs *argp, u32 *bmval, u32 bmlen,
+ 		u32 mode, mask;
+ 
+ 		if (!umask)
+-			return nfserr_bad_xdr;
++			return nfsd_attrs_supported(argp->minorversion, bmval) ?
++					nfserr_inval : nfserr_attrnotsupp;
+ 		if (xdr_stream_decode_u32(argp->xdr, &mode) < 0)
+ 			return nfserr_bad_xdr;
+ 		iattr->ia_mode = mode & (S_IFMT | S_IALLUGO);
+ 		if (xdr_stream_decode_u32(argp->xdr, &mask) < 0)
+ 			return nfserr_bad_xdr;
+-		*umask = mask & S_IRWXUGO;
++		if (mask & ~S_IRWXUGO)
++			return nfsd_attrs_supported(argp->minorversion, bmval) ?
++					nfserr_inval : nfserr_attrnotsupp;
++		*umask = mask;
+ 		iattr->ia_valid |= ATTR_MODE;
+ 	}
+ 	if (bmval[2] & FATTR4_WORD2_TIME_DELEG_ACCESS) {
 -- 
 2.54.0 (Apple Git-157)
 
