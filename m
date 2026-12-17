@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797507326;
-	b=cT30K8y/ukZVVb27SRlQyrpso9R1sHIhDXN322fj7Xt9ofgMdjCF9EIV0JhBObLugOZO
-	 00rgaKTI+AgXkRW/eR6OlXMtlYLExExoKh0Lc6/VWANL/s6XUkj1vb70c/IJfXwuYj0hJ
-	 WxRwmGaCwvTkzDDNGX6A5RfRoc+2rKp6vdQiF4Srnt8xWsbZxE9Z1irJn2PnYxV6U0CEm
-	 Le1+CtXQe4NeYMD79cIQ5BYxKSV310T5v5rH8TCX1xGYOrQUSbSO0jkr1NLlbmpaUF4o7
-	 Fd8VLEascbk/N/OA1AZo0yYo7N6W+K4bZYKKQuJQKSbDgj4bEriasgvyNrRAmzyZLyg==
+	b=msg+iiEKa22+OHE1I21fyZt+z686Qgsy0DuF4d+qvhQwo3V2XwW2wNp8EzYP0Xop3Fbb
+	 dIjl2o29glcCYihAbitSnszOKviXNtXnCLvrK890kGMpWiHvPqDjUs6oJB0VW7Ik0TLh5
+	 AGtP90S2r64ilWl5ZTgVmpIZ1jVXVbQgHK1ZfMZiTbApxUjtNOC9sZUBnbfPJNQPGpu9H
+	 P7wcG1bYisXLyXEris7rxSYm4+uPe7CJxbNQhJSjUuwg21r6MQVWfai9gBsrEbKKk+7Nt
+	 mVr8cFbjioX5cSRifVf2XtYbEmwRjaiCxVY8/WHrwxrP/U8/uEk7ozrNyWzxhag6ibA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797507326;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KDwYnLjgeQD7dtBv/Q5w0JnyXBESfku1HGtOrOKbMRw=;
-	b=J8dOClBp3YUNdVw0crJ/lC3/wexgzIhJ0s746dd+cdXWnU6otV2RvrE2UbDaw+Q+l9hX
-	 Mn4s/JDgqMtX4nN2ksZC5SMrUFSvl7J7GKZmSLcBVAaDI/7Z3NxoRvBDVf94mZRqdeEuf
-	 4F3+3ntvjP8kkMBT2sObKYV2aIgeicwIEKGoFXkVabwKla/5LCqbbfrHQPXreLV9vGiD7
-	 RNaC/MrAavxGsFZjXhowFTF7FOlMy3NFdzTHMwNxWt0Cf4nxQm4tsxgRkCw63o0NNyjAX
-	 fBt77eEDiYKd/UMM4njZCIqn9L2NNcAFK1CwEJC4HVU7Mcj73Tea76iNIN27Hmip/Ww==
+	bh=at2YQaf+OpG5Be/FDFqHwlPsMOP4lwqEStgNMnY7vns=;
+	b=Sf7g9BHDwbdAg1KbCkpWCgiD5+h/wXyNpYhEGH5mbodNRHWT+DbqVGm7tiong/6l0VSi
+	 f1QB6Xmx03byVkgZPsMC8HzSPGMpLIoWkIyJBEXn607Yp/kuQHVK1OGoXzBWGlwcJxZzy
+	 tumCzJBTlBzGUTgaqme+QaE97TtCdMjCONJY7FAv9EUj+skuKa1x90wfX0OKDdman389z
+	 4vNOPle+4B2JWMYoP+MsyjEMB+UcktwuaWCIngPDhY2zR8U4lke0slBTiKmmMRbxsVSeB
+	 z50Zv5dbf4JAV9mLvG0Nfuh6r9PopXar9YkCN9IBcVBPVscebKZmkrd0GkciOa+GHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F998606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 913F3606A32D
 	for <linux-nfs@vger.kernel.org>; Thu, 17 Dec 2026 11:35:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F998606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913F3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id F04D8C8EEC; Thu, 17 Dec 2026 20:35:17 +0900 (JST)
+	id D162CC9335; Thu, 17 Dec 2026 20:35:17 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: linux-nfs@vger.kernel.org
 Cc: zakinko@snowrabbit.org,
@@ -40,9 +40,9 @@ Cc: zakinko@snowrabbit.org,
 	brauner@kernel.org,
 	agruenba@redhat.com,
 	bfields@fieldses.org
-Subject: [PATCH 3/3] nfsd: return NFS4ERR_INVAL for a bad mode_umask
-Date: Thu, 17 Dec 2026 20:35:17 +0900
-Message-ID: <20261217113517.24892-4-zakinko@snowrabbit.org>
+Subject: [PATCH 2/3] nfsd: drop the umask check from NFSv3 CREATE
+Date: Thu, 17 Dec 2026 20:35:16 +0900
+Message-ID: <20261217113517.24892-3-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217113517.24892-1-zakinko@snowrabbit.org>
 References: <20261217113517.24892-1-zakinko@snowrabbit.org>
@@ -57,47 +57,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RFC 8275 section 5 requires NFS4ERR_INVAL when mu_umask has bits set
-other than the low nine, and when mode_umask appears in an operation
-other than CREATE or OPEN. nfsd masks the extra bits off and creates the
-object, and answers SETATTR with NFS4ERR_BADXDR. A minor version without
-mode_umask gets NFS4ERR_ATTRNOTSUPP instead, as for delegated times.
+The umask of an nfsd thread is 0 except during NFSv4 OPEN and CREATE, so
+this check has nothing to strip.
 
-With pynfs taught mode_umask and run over NFSv4.2 against nfsd-testing
-959f772d0364, OPEN and CREATE with mu_umask 01022 returned NFS4_OK and
-SETATTR NFS4ERR_BADXDR; all three now return NFS4ERR_INVAL. The rest of
-pynfs 4.0 and 4.1 gives the same results as without the change.
-
-Fixes: 47057abde515 ("nfsd: add support for the umask attribute")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/nfsd/nfs4xdr.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/nfsd/nfs3proc.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
-index b825f1ad06815..8681d96f44374 100644
---- a/fs/nfsd/nfs4xdr.c
-+++ b/fs/nfsd/nfs4xdr.c
-@@ -654,13 +654,17 @@ nfsd4_decode_fattr4(struct nfsd4_compoundargs *argp, u32 *bmval, u32 bmlen,
- 		u32 mode, mask;
+diff --git a/fs/nfsd/nfs3proc.c b/fs/nfsd/nfs3proc.c
+index 5c00e3c38a439..722c1fb17c7ea 100644
+--- a/fs/nfsd/nfs3proc.c
++++ b/fs/nfsd/nfs3proc.c
+@@ -901,7 +901,6 @@ nfsd3_create_file(struct svc_rqst *rqstp, struct svc_fh *dirfhp,
+ 	struct dentry *parent, *child, *mnt_child;
+ 	struct svc_export *exp;
+ 	__u32 v_mtime, v_atime;
+-	struct inode *inode;
+ 	struct nfsd_attrs nattrs = {
+ 		.na_iattr	= iattrs,
+ 	};
+@@ -935,7 +934,6 @@ nfsd3_create_file(struct svc_rqst *rqstp, struct svc_fh *dirfhp,
+ 		return status;
  
- 		if (!umask)
--			return nfserr_bad_xdr;
-+			return nfsd_attrs_supported(argp->minorversion, bmval) ?
-+					nfserr_inval : nfserr_attrnotsupp;
- 		if (xdr_stream_decode_u32(argp->xdr, &mode) < 0)
- 			return nfserr_bad_xdr;
- 		iattr->ia_mode = mode & (S_IFMT | S_IALLUGO);
- 		if (xdr_stream_decode_u32(argp->xdr, &mask) < 0)
- 			return nfserr_bad_xdr;
--		*umask = mask & S_IRWXUGO;
-+		if (mask & ~S_IRWXUGO)
-+			return nfsd_attrs_supported(argp->minorversion, bmval) ?
-+					nfserr_inval : nfserr_attrnotsupp;
-+		*umask = mask;
- 		iattr->ia_valid |= ATTR_MODE;
+ 	parent = dirfhp->fh_dentry;
+-	inode = d_inode(parent);
+ 
+ 	host_err = fh_want_write(dirfhp);
+ 	if (host_err)
+@@ -1019,9 +1017,6 @@ nfsd3_create_file(struct svc_rqst *rqstp, struct svc_fh *dirfhp,
+ 		goto out;
  	}
- 	if (bmval[2] & FATTR4_WORD2_TIME_DELEG_ACCESS) {
+ 
+-	if (!IS_POSIXACL(inode))
+-		iattrs->ia_mode &= ~current_umask();
+-
+ 	status = fh_fill_pre_attrs(dirfhp);
+ 	if (status != nfs_ok)
+ 		goto out;
 -- 
 2.54.0 (Apple Git-157)
 
