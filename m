@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598006;
-	b=l9g3gcd88aoSg22wllaYfhVEBCynL1TSpxDJudqsEY0xsnJ9lASESCA/FVddgCB/iMO6
-	 yDO5WSy8BR+QYyVpjrM9JvLfkD8bmnYmad8HNBrsBcYyPEeOKsbQn6SfY/bjeomFur8Lt
-	 yernprs0O+awT//+hlCxqck/OEG93honDckmDIl71FgaqR2nKY9lxdUdEkauPnFCQdLVd
-	 ra5pPcjLJrPnjDGe7lbRqMJNDzp2sBNHDR7F42Yi10LayNQkUS7ZC/E8Go5bdQFM+iYKT
-	 oETRdofXX3SDdMo6ZXwPMZ09tYaJF+QCotZZWxebdw6VXne18Km0rsrBkxbclzJRAtA==
+	t=1797598007;
+	b=sq81Kkv2B7o4zOf6P6zH4nxS30QVdIW3+PWSkgdcHiN6OlmXukrh4hn88xV8L7+vseJW
+	 L+9x+RosZf9VR8mCuM2n0/JUjQ0zfQW5C/sNJwgmXill+tA/MYi+cGJfqUNfqtnKbtugg
+	 UkLT7VN7wfcYCBoU5WRJjETfMtCH1b4jOencq0Bw9AAvtLY1aigb9hs3sDlHRLbyYlF6k
+	 OTws05ee7PQ+PA0Dix5Dfmi2O9gqP0Ob88A+1K7dsVta0U0KLIN/AdoV46kHzy8vcqngD
+	 JXVOtUR/ki8T2hM7iBZZYJTN6MVF17TzbgMXTqwiiiOFttj8Q4+66E+7RRZSaVgkGqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598007;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=B1CK+UlFkFvHCj0LJP0oOOfbBoAHEvUkYk6wV/iBFAM=;
-	b=yBsuUQggvNtdsQrAdibDFQGTuvPSCHJBcuUBSZankwjTJG9wO0vTG2ILVHmst835OvOq
-	 xrP+JwgXFjPL6Vw0OhU6rdg1M4cMPXTD6E8HiPqJtxUf7/pDqJSwzkHHKeGqZprzw/l37
-	 PzyXHhvpZGJWA6G4SlP7Ky3KWy5DYk5uPC0BFKeet8MNCsgkpUaepUti4HcHf0LBINT8v
-	 V0OoiPsngB/MctnBr4Wzm7wvlq2eRYfnEAYvtgqKEhO2BtqMkEK9gyjMl/K5HPkdvsmFv
-	 gu0xlWphOT5i1F4JS0Jvo6uBdJ7xiLVYLshazRwsIO1MEAzrSuHiT79A23izcWeyDCg==
+	bh=OY0M749J4ELw1KleD3ae/jtXE6oFU/twQjGF3WqZtPk=;
+	b=p8MxitGkOuNyQ/FTOIl6Jx44eM6jnRI3ACrTPrR1ARtJx5jc1mskjrypr3MTdJ+4yQSK
+	 51PhRXD/R5Zcuv8KhbJjbINp+gdhtdVeeUFNrkO03aDmio+ybGxbEGD8abGxW1qgZxrEE
+	 pOJGpO+D432vQfsnUSbX0aeRAhF/TDntLfmmXeI2gBKhzAux8GB3Y+csdfITaF84NstE8
+	 skyrVaTv4dNwpAb3GuwjZJigkOTiig87l+eYYQOTVhksEOCEcspTWk+FKVtzMX9O8vwGF
+	 e3TwG66PCgixexzNj3uKH2MEAnBFd5cliMO8EPE8EIxvl2fwrl+2I3qEwcY8me35xeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7db2HVf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuPB1PUh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580B2606A336;
-	Fri, 18 Dec 2026 12:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C92606A6AE;
+	Fri, 18 Dec 2026 12:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7db2HVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E9A1F000DD;
-	Fri, 18 Dec 2026 12:46:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuPB1PUh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A701F000DE;
+	Fri, 18 Dec 2026 12:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598006;
-	bh=B1CK+UlFkFvHCj0LJP0oOOfbBoAHEvUkYk6wV/iBFAM=;
+	s=k20260515; t=1797598007;
+	bh=OY0M749J4ELw1KleD3ae/jtXE6oFU/twQjGF3WqZtPk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=K7db2HVfypx3zh8OiWBcWKPQm3FpA1Xa7lvWdo1T5OK4U6i4ts1qJsoT+DoD2RZN0
-	 vPz/kuMliL8KMtD7jAXhC+iBmBVFeGKQuXqzOC07BkZrvPxZjLbgYkCFjgJMpzTp9y
-	 UtaOxqlmgfyKSSFKuwcaOIcc+sKUFw8viyz0yYuprS5+gChIQEcAA9V9ybjACvn2YJ
-	 me8B4XuO/T0ZrCK25ac6kyZMPCw/84kgGfEw2tZg7CDpNIgibxeG8wkWdkoTyZ0ozO
-	 0HB6VqK88WHtNogW4+6kVuh57DbolEFHNLnpOQaFwc0EmzP3/lpXlBWhBkrAtoUKAF
-	 psvnnUVm8vTIw==
+	b=XuPB1PUhmCF0DLNV+hlHTv4ZDV5RwbTg1oLT71sfH1h0nL3T2Q0w+6huyGBOlQ4wn
+	 DNN6vtAkk0pr5dr4XMOmMXnbGk0xFh7ZVzSwTnTSNeVNpm9Z2TIWk10Ir+1+x9EIh1
+	 xugfDcsbAO4J8yYGjP8TgcReSSggPPnVgr/b6FVRX8QHFlvMjnfI5W452nOXIdiayK
+	 fLOURhFiAiKsbovYsLho26jECnK+7SQKvWWbLDyVlsFrq6nCzL2CX58D01FdUZ7DTF
+	 JrjWaYGZ/ATkJmZhVmHwCbjL7SOEOXs1oPebbSLYSu67n5ynS2uv6s6Jfd1x8aR7YC
+	 kXwZ4CPY8m7+A==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:18 -0500
-Subject: [PATCH v3 09/26] NFS: keep the attribute barrier when applying a
- CLONE reply
+Date: Fri, 18 Dec 2026 07:46:19 -0500
+Subject: [PATCH v3 10/26] NFS: refresh the delegation's change attribute on
+ reclaim
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-9-1da701b0b38a@kernel.org>
+Message-Id: <20261218-nfs-write-congestion-v3-10-1da701b0b38a@kernel.org>
 References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -67,86 +67,69 @@ Cc: Tim Menninger <tmenninger@everpuredata.com>,
  Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
  linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2558; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=7u7aYQmV0zNSHpPDAJLR2/gPL2jyNAubIeMkzNftv4E=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsm7dVtqKBST++JXf5pUw4TOfqi4QPwHAKn7
- Hd6QOov/Q+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJgAKCRAADmhBGVaC
- FV12D/9U2xoe2UKhSIJjJtOunpCA6seLyo0+UrVrTo3vk9yidXWwGJAwDChVpeUx4pUFbq/B4J/
- drpZm0pbatpMWtJEPd8rGHVe8NantmDLEUyqQVIAzv7wp/K/ycwSTtgHhe4sJDs2vyQWrFEV4Kp
- HKzHbZcltPpUs6ytWh/iQTDIM7jfak7jE1w5yREaz2F98OwkMGqm5DnZIPPPhwg3r6z+vIWqLW0
- 8e6vI9jxBTRTkc7Y2KsAzu3gXM7jRQyNeBjqjVw5z7C2LROKpuT4ulCAeXLivvBhmzK/Ekm/k2u
- H+t81u02kTqwag27rZBHs/epVehJ3uHTqpVi2Vf4sJ4brGtX7qRNudx34dboAvcIBYptGm6waSE
- hoVOgbhyTxS3z1dZV2Jz/DtXOMDl11S4vUiI2bCGoeCe7TG5Cvv4znPgzFpBEfosA45W7HfeXlr
- 81wtae6ftgBxvoPhc394p/Zy+KMIzQBCeCO9zB/jBxq/Vj9l7Xkr+arYatUkJBdgbUkg5lENpgR
- lCL1/3kVPJy3aSsfd2a7gO+xToEmJbxarKY2LbTAyybO7Ln7bemusX+8Ynj4k7BNLp/wxlcIe3a
- h1lCYWG/cAfIT9ouhckh76lVkrvMg2wYHmHy4jfR4xKmZii5b7qrbs2LJxWqMg1H+qwA2X+WTF2
- UFMD0TQALBYFRIw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2229; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=1LdRUocmIhSn/P5y4zeHn1LuVLlW6qeLfEkYZgyW3vk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsmvQYiEH4rJbnY6g1yad7Y0C90RddaCFiIL
+ VAs30IYIymJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJgAKCRAADmhBGVaC
+ FbHbEAC86IAhanNxAYdkIyc3n06E9n0AxgMfKnSCbymOIKKAF4Mx7CpyNvtGY7+m/lR/nVEeLzh
+ ouU+sD0/8Wk0JgF2hVm1zdeyR/L7iH+dSl/shFuuSh2V71pg6a6ARDGkHihZIfph2sUDJGkjzlM
+ NnKFAASXhXRSZXac5kZawTeMxxOJP3g6gB0Dv01duqLX1c8fuweJ5cfttHD9G4+2UujMCoHpD7b
+ di2N3Q7n2TBBBF1RlGpxCatyY4YoIO8OEQjSSL9hafoEsE0Ds6WmFL6P8BKosXlu+25vj6rGvPa
+ dVLvJdoy7GPH9gxdGw/87O6L4+73v4WX6Ux/Av1rm6MIcJxfnmVt62H2dVll1l69wONVWl/As0m
+ ow+eYLENMA9qRQ4rlvSSkEbpMJ0fVBY0lGqvyfvNS/6MRBvbr9Njja/O3uIn7IiLfHH0H/3iuR0
+ MxQEGTpMhw9dEjbIPyEwIgy2DYlKxpXc5HE1AMjpqzDULBInRjCHZJRD/FQWyx7QS1JWY2n37ro
+ IGEz+4G1yqwBexErr5svOpjCqx41WUGG8Fuz4rp6by5vCgNGKL3Tm/Gb0mr3wqDPnhg45Jx+2KL
+ BPrsAlwTRVO+zXPa2Ze4ygjLY6MxWZGN2zvDJ9UNjrmttORxYEneDkt0a10kAYIrvFplYZWbe+P
+ VqYQNuvm+jh0cTw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-Commit 23b9cf773211 ("NFS: stamp after the server's ctime following a
-CLONE") applies the CLONE reply with nfs_refresh_inode() instead of
-nfs_post_op_update_inode() when the client holds delegated timestamps,
-so that the reply's ctime doesn't overwrite the client's stamp. But
-nfs_post_op_update_inode() also sets an attribute barrier on the reply,
-and nfs_refresh_inode() doesn't.
+nfs4_callback_getattr() answers CB_GETATTR with delegation->change_attr,
+plus one if writeback is pending. The server compares that with the
+change attribute it recorded when it granted the delegation, and treats
+a mismatch as a modification by the holder.
 
-Without it, the reply keeps the generation count it got when it was
-allocated, before the CLONE was sent, and a GETATTR sent while the CLONE
-is in flight gets a newer one. If that GETATTR's reply comes after the
-CLONE's, it overwrites the CLONE's attributes, such as the size after
-the clone, with older ones. If it comes first, nfs_refresh_inode() can
-judge the CLONE's attributes older and not apply them, unless the change
-attribute shows otherwise.
+nfs_inode_reclaim_delegation() updates the stateid, type and cred of an
+existing delegation but keeps the change attribute from the original
+grant. After a server restart, the server records the file's current
+change attribute when it grants the reclaim. If the file was written
+before the restart, that differs from the client's value, so every
+CB_GETATTR reply looks like a modification even after writeback has
+drained. knfsd then marks the file modified, or for a delegation with
+delegated timestamps, recalls it on the first GETATTR from another
+client.
 
-Set the barrier before nfs_refresh_inode(), as
-nfs_post_op_update_inode() does. nfs42proc.c is in the nfsv4 module, so
-export nfs_fattr_set_barrier().
+The reclaim OPEN's attributes are applied before the delegation is
+processed, so i_version already holds the server's change attribute.
+Take it, as nfs_inode_set_delegation() does for a new grant and
+nfs_update_inplace_delegation() does when it revives a revoked
+delegation.
 
-Fixes: 23b9cf773211 ("NFS: stamp after the server's ctime following a CLONE")
+Fixes: beb2a5ec386e ("NFSv4: Ensure change attribute returned by GETATTR callback conforms to spec")
 Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/inode.c     | 1 +
- fs/nfs/nfs42proc.c | 9 ++++++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ fs/nfs/delegation.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-index 80587008ca70..037a1a78a06a 100644
---- a/fs/nfs/inode.c
-+++ b/fs/nfs/inode.c
-@@ -1832,6 +1832,7 @@ void nfs_fattr_set_barrier(struct nfs_fattr *fattr)
- {
- 	fattr->gencount = nfs_inc_attr_generation_counter();
- }
-+EXPORT_SYMBOL_GPL(nfs_fattr_set_barrier);
- 
- struct nfs_fattr *nfs_alloc_fattr(void)
- {
-diff --git a/fs/nfs/nfs42proc.c b/fs/nfs/nfs42proc.c
-index c0c4d99d354b..587cdd009d1e 100644
---- a/fs/nfs/nfs42proc.c
-+++ b/fs/nfs/nfs42proc.c
-@@ -1323,13 +1323,16 @@ static int _nfs42_proc_clone(struct rpc_message *msg, struct file *src_f,
- 				     res.dst_fattr);
- 		/*
- 		 * nfs_post_op_update_inode() would mark ctime invalid, so the
--		 * reply's ctime would overwrite the delegated stamp.
-+		 * reply's ctime would overwrite the delegated stamp. Keep its
-+		 * barrier against older GETATTR replies, though.
- 		 */
--		if (nfs_have_delegated_mtime(dst_inode))
-+		if (nfs_have_delegated_mtime(dst_inode)) {
-+			nfs_fattr_set_barrier(res.dst_fattr);
- 			status = nfs_refresh_inode(dst_inode, res.dst_fattr);
--		else
-+		} else {
- 			status = nfs_post_op_update_inode(dst_inode,
- 							  res.dst_fattr);
-+		}
- 	}
- 
- 	kfree(res.dst_fattr);
+diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
+index ad774316f716..3a3a6c45d157 100644
+--- a/fs/nfs/delegation.c
++++ b/fs/nfs/delegation.c
+@@ -279,6 +279,13 @@ void nfs_inode_reclaim_delegation(struct inode *inode, const struct cred *cred,
+ 	nfs4_stateid_copy(&delegation->stateid, stateid);
+ 	delegation->type = type;
+ 	delegation->pagemod_limit = pagemod_limit;
++	/*
++	 * The server compares the change attribute in a CB_GETATTR reply
++	 * with its own at the time it granted this reclaim, which the
++	 * reclaim OPEN's attributes have just put in i_version. The
++	 * value from the original grant would look like a modification.
++	 */
++	delegation->change_attr = inode_peek_iversion_raw(inode);
+ 	oldcred = delegation->cred;
+ 	delegation->cred = get_cred(cred);
+ 	switch (deleg_type) {
 
 -- 
 2.56.1
