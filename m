@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598003;
-	b=KY59vd23IHm7cvBhN7A0gUFKt5+5n6x24RqzorhNwPe7M7HQ86OlGXPZF88fyFbk6hPT
-	 HkWFkjFNuFC2o8RvKcpJBhr/wBxtF3oiBT/bhw2dXNUHe7/5dkeNKhLAg7y9/nZfqaCFA
-	 7bF/JEpS78fb7Vd1TYHlv3qElu8YCyM4Mi9I6YLNMd/IAyi4B8ibAdZcbs2qfTuOci019
-	 UCbA51G69NcwWZCHJLIolwkpxOH0Hrlem5OK8IzKgo6o52lNUL1Wx9kJAhUom5cokMRF3
-	 X6tQl7FM4/aRRvvibL/onRUcRc4G6xXcV48yO4bilEImwtVKVLnVKe+4zFITGjnmmvQ==
+	t=1797598009;
+	b=xJ7ZMf8e6awWhbn5qMcp9hPuBWRDhTmKicCqZGj+Vt4x1YpCikoTOom8ZojkoL9ea0M7
+	 e54AKPoqnVI+lEJ0eMOS9VJC1ce5omdsK8sALm+0YuCdo3bnpu5gXSJwkJb1iX5H9V7P6
+	 XIShzRSCEyyqv2z77K95ZxXJ9LRpi+w+nQ1r01TI6xkdqpYpVISVr1P4DXlmVS8o6109u
+	 2E7n/Nz22twzhePyTF08VJdBa2B3GOcET7YwYW0uDXncLpOYqynEhjhPLo6FHPMvh1Lb9
+	 NSAYJyzuZgCbMv/YCjEa2TvRKNUOmaBT3Y9YmuDplEvn/2B5XvvUJAeUKL2HVNGNr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598009;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=SOUpgKs311tXavvxH/QXcTbEJ0i8dAOsEMKlU9meNVQ=;
-	b=Qj6Us+MH49pqR/LevEVjZ8ZpwgKdhL/5D33NY2WKaiZnv8pR50r7WK80uw5+5bDGU7n2
-	 U5Pl7gA5B1uNfL5A6Zmps0316uDMcbZnthsgnHemRWcjEgQVYXWGTFi6mF4bj05Qu/c1g
-	 JtVTCkgtwy4v22foiyupk6cpqUbCsNX2qZPSKfq8ptXxqH7rTQxLmoiL9zm/m6s4Kmf1Q
-	 bfnka1LGVr5rghZvsK7BdVslWSqvNlpOu76Tt0shU8OrbfLW67RPQY83ewHl8iCFuYSNS
-	 Bt7BH/KwSSRmdF1ssUCWEieZK5UgQ0WQDHvawQO2nsZpjSoK7OxVyfVTYoriWx+p2WQ==
+	bh=h9TleXIPRqJVmq2GUW2XqHzpGKpAsyuvJtkgWyk7CBs=;
+	b=k19IDbvRsdOf+dCUCUAzMKou2Jsst6oV09LLPRtQQHnJHohX17whBKjQ++lmdL8SgQk1
+	 NX3RjDseFxzGXEi0ERVqt0mptGbiBE26ZRBeIO1S37pk7VoCID1qTx+kXCfSLjJNmFSRu
+	 KLqqtkQ2NaQ4yPqFTooc/pb/6ztPWoQv7kGzYk2lCNu+qmSddLyMwfzvJdbkFpAispErX
+	 3FG0e4K2K8gP5iIiLIUIBQ80oT2LcaZwD6Dh3BGfYZ6ppxxFGIKuHUhSAaT3Gn4PcgFvK
+	 OQKW7kQhyCE0Vi3hWHYpHKesUCkDXdPmIdD9RBQuSpjfpe9cC2Z3tifRGQHHDhhK3pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bN2i15oI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQSE49QA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95C9606A6A5;
-	Fri, 18 Dec 2026 12:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3C9606A32D;
+	Fri, 18 Dec 2026 12:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bN2i15oI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B656C1F008B4;
-	Fri, 18 Dec 2026 12:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQSE49QA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6091F008B0;
+	Fri, 18 Dec 2026 12:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598003;
-	bh=SOUpgKs311tXavvxH/QXcTbEJ0i8dAOsEMKlU9meNVQ=;
+	s=k20260515; t=1797598009;
+	bh=h9TleXIPRqJVmq2GUW2XqHzpGKpAsyuvJtkgWyk7CBs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bN2i15oIbfplbmVDnGT6i2AH8M7FJRYnK55UIekJVKnKmyoH6q2cokMlDjubNN5rT
-	 K4LE16dcYC+s5pdOSdGk/g81hS0wv6jbYwv8B28Am8urJCC60ARRgn1LFY6niZsR+0
-	 NiHufpfFkP5ADfD1UHpCDDx0zA1XO/2GaKiUSGGQsu56iLJbo2u8N+oOpQQMg32C1c
-	 PIW5VX6YZAHNKWEL0Ikjy85q3W5dojVwyFpTrd8tVDy6KJv65RgS+UXWQpFf/eCm/0
-	 S7icrB0k5D/PwYOGxa3inz2zAJ8yllD0Y7yfuonMCw0X+dTWzy/l8RHsCPY7hAbTyO
-	 LpzKk5XaftP0A==
+	b=fQSE49QAgq1UguVxMMjdSYXDsInewYUVtnicZLCoYjCDf+06nXrc8DBS2fsPmmSAu
+	 amfmpXwl5/NHbVB/lkDng/bi3sq5gLLFOm0FDBipmPBxbr0LWnqurpa/rdsGH+tslp
+	 i+0v6N1s8/1yXDZolRAstI9pXec8U+/EUx6MSgeUMg7Qellsw0DbER2+EwDH8pvgus
+	 pifv/J4Bz4H0DJuYmLucBut8sTbunNk+X/K/ImzsHs8oV1sZ5TddggzXY9wvCDPBa1
+	 SHhIaCvQTqMEOdE9iUaZ7Jew0d9djTu1wICbrtI6/VhSZBjc0eh4lMWvfsYfgG5TB1
+	 9+ByftUrZWV8A==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:16 -0500
-Subject: [PATCH v3 07/26] NFS: document write congestion control and
- nfs_congestion_kb
+Date: Fri, 18 Dec 2026 07:46:21 -0500
+Subject: [PATCH v3 12/26] NFS: send explicit timestamps to the server under
+ a delegated mtime
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-7-1da701b0b38a@kernel.org>
+Message-Id: <20261218-nfs-write-congestion-v3-12-1da701b0b38a@kernel.org>
 References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -67,133 +67,128 @@ Cc: Tim Menninger <tmenninger@everpuredata.com>,
  Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
  linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6325; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=1Lkyi4Kp30mbPOcijXWjJMpiIdf+uOHckOSy57qaVcA=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSslah93NLZP2PalGeFy7konZq+0UkgLv+bB0
- sGvu6kqeGGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJQAKCRAADmhBGVaC
- FT2WD/9G/jGYW+YaKHVB1OcmhnOUf9hchRl911ME5dHWOVUPjH7t6yJVSFkOLr4xbXSVkodsMz2
- BDOiVR5yxTRTHZ3i2MfMSb+XkT2tbsZP4LwVjvuVXkcvrGT1oYN0UcMbdmrVbjf/NNnS44L36yZ
- 1YWe7qGV8wkVIB1Mtt2wucg6cBSMTGpCJGaWP8U1YjUNRX4yOW+T2fY4RmnHbSLWYrXXpDetbBD
- FLuQg5OEuGwlgqsUTofHG5LH8lwyIawiteZ+9xQ7V1sZGJhTTL+lfoyWERsoj7HwyFHN0e6OBAA
- SFiiREi9M+eA3TeUcYRiFYm0xVEQWj02PNqaU4bPiUqsFE0fdRjhRTKVkBquXQUJivSFYTgIBxV
- oik2lEKwSBnWQKzEGTzDSgNR0HC75pfJK5VtCUqDHf/xvoSrbgMnpoilGU86dbpKx27GtPu3uDs
- fBkWDekjimRmXqEh7TQ5iVl0Y0+HK2vKgyD7Poy4/awTyl2DjxRj9nFhWTNLbOZtc+K5yXR5JkK
- iaQZnIXH3v0T3S2GOySsKI+NgtWVqNbbjdhZ4RFgcfgFTEnHVhZzMWGjz7MVuazP7y67Pp/3wgB
- qVtu2no2HCVti3ge+wrpnUkFy+A0kyKW84XPF4HYO4r/02ZRicu6OxEOM6qaqzyO2flzi53Q3wr
- ajmXPSlHDV1yf1w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4364; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=efRKJMjYtp97FDOrB+aaNUKoTBNCuHJuhssw9n6sQww=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsmbkm93iJzutcptpMTMkI6QZx+Ks2jroHUi
+ 2BCHpsSInuJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJgAKCRAADmhBGVaC
+ FUFBEADMR1k7a6UC1jTFb5QJFCdYchiWtUL0Y/fjAlUWXbOhICBmgMb1oTdXygeqQUZLHrfaDK5
+ 6er7WpN43AP/aePc+bTzQhYRQMiYpDXVBlSoagUqPB20DevHjnkJ+piVsU73WZXfin4dhNKKvQE
+ BEDuXMUFRJdYqWCXJB2wTupLtj052ejPcDXPL8kRJNKPwakXRdDUCKsZroUGnmdaTfXA28LP+5P
+ P9vvPnWWyAZUKR6sFH2UwqaMi84ACVNqibGOarOST8SLtRlJ2DEvhZxeLl3dXcMjSFgjghFmhFn
+ 8uo2YJ7du9lY8RcRef59+cJC6Ot5C1IXZTRBoj5gHRAFWJBsa4dHeD8dP4JC7IRNLMBX7MCWqS2
+ vvTqROAJaPdO1vdKCQCmyWqjaYkPDyWcEO0YzkIHZPAY6O8GkaruwTFVSdTtGBh7D/KrGRE9G7x
+ /JKrYwo0coeIVlydcUA7Fo96RY07b2ulzhMwczG6NLM3ylRfjnPiDDKmBKVQkVBJfC2EGDRs5xu
+ NrLth1LhCc7OdP0Zhmn65menu7K7dUhwQ5FG5TtN1dSK43/qK3wwphYj4BbBDFN+GuuJSqrryIu
+ bPfqH51Y+rSb+pTlMLv9QC8KOVFGEzlKHzVBBUngsPrlzWi2kNR0594VeUjNc4q3TOgPxjpH3Fd
+ flGvBo4l6cGUr8Q==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-nfs_congestion_kb has never been documented, and the previous patches
-changed what it means. It used to bound the number of pages under
-writeback per mount, which made it a bound on memory pinned by NFS
-writeback. It now bounds the bytes in WRITE RPCs outstanding to each
-nfs_client, and each pNFS data server has its own nfs_client. With
-pNFS the total in flight can reach (number of data servers) times the
-limit, so the sysctl now sets a per-server queue depth; the VM's dirty
-limits still bound the total.
+When the client holds a delegated mtime and the file's owner sets an
+explicit time with utimensat(), nfs_setattr() applies the time only to
+the client's inode and removes it from the SETATTR. The server learns
+of it later, from a CB_GETATTR reply or from the TIME_DELEG_ACCESS and
+TIME_DELEG_MODIFY attributes that the client sends when it returns the
+delegation. But RFC 9754, section 5, has the server apply those times
+only when they are later than the times it already has, and not later
+than its own clock. Since commit 3952f1cbcbc4 ("nfsd: fix SETATTR
+updates for delegated timestamps"), knfsd does this. A time in the past
+is lost, and a time in the future is clamped to the server's current
+time.
 
-Describe the limit in the NFS client admin guide: what is counted and
-what isn't, which mounts share a limit, how a soft mount that shares a
-client with a hard mount can wait on the hard mount's WRITEs during an
-outage, how the limit applies to pNFS data servers, and the limits of
-per-data-server isolation when background writeback for a mount runs
-in a single flusher thread.
+So "touch -t 196001010101 f", "cp -p", tar extraction and similar
+operations on a newly created file can leave the creation time on the
+server. generic/258 fails this way when the server grants
+OPEN_DELEGATE_WRITE_ATTRS_DELEG.
 
-Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
+Stamp the current time locally, as before, but send an explicit time
+to the server in the SETATTR, as nfs_setattr() already does when the
+caller doesn't own the file, and as it does for an explicit atime under
+a delegated atime. The SETATTR asks for the new times in its GETATTR,
+and nfs_setattr_update_inode() applies them. nfs_setattr() writes back
+dirty data before it sends the SETATTR, so earlier writes can't change
+the mtime that was set.
+
+Remove nfs_set_timestamps_to_ts(), which has no other callers.
+
+Fixes: aba41e90aade ("NFSv4.2: fix setattr caching of TIME_[MODIFY|ACCESS]_SET when timestamps are delegated")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- Documentation/admin-guide/nfs/nfs-client.rst | 77 ++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
+ fs/nfs/inode.c | 46 ++++++++++++----------------------------------
+ 1 file changed, 12 insertions(+), 34 deletions(-)
 
-diff --git a/Documentation/admin-guide/nfs/nfs-client.rst b/Documentation/admin-guide/nfs/nfs-client.rst
-index 36760685dd34..479e34e5bc5d 100644
---- a/Documentation/admin-guide/nfs/nfs-client.rst
-+++ b/Documentation/admin-guide/nfs/nfs-client.rst
-@@ -60,6 +60,83 @@ containers unless it is overridden by a value written to
- namespace of the process which writes.
+diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
+index 037a1a78a06a..808ebe7cbc86 100644
+--- a/fs/nfs/inode.c
++++ b/fs/nfs/inode.c
+@@ -663,24 +663,6 @@ void nfs_delegated_ctime_raise(struct inode *inode,
+ }
+ EXPORT_SYMBOL_GPL(nfs_delegated_ctime_raise);
  
+-static void nfs_set_timestamps_to_ts(struct inode *inode, struct iattr *attr)
+-{
+-	unsigned int cache_flags = 0;
+-
+-	if (attr->ia_valid & ATTR_MTIME_SET) {
+-		/* The stamp is always after the old ctime */
+-		inode_set_ctime_to_ts(inode, nfs_delegated_stamp(inode));
+-		inode_set_mtime_to_ts(inode, attr->ia_mtime);
+-		inode_maybe_inc_iversion(inode, true);
+-		cache_flags |= NFS_INO_INVALID_CTIME | NFS_INO_INVALID_MTIME;
+-	}
+-	if (attr->ia_valid & ATTR_ATIME) {
+-		inode_set_atime_to_ts(inode, attr->ia_atime);
+-		cache_flags |= NFS_INO_INVALID_ATIME;
+-	}
+-	NFS_I(inode)->cache_validity &= ~cache_flags;
+-}
+-
+ static void nfs_update_atime(struct inode *inode)
+ {
+ 	inode_update_time(inode, FS_UPD_ATIME, 0);
+@@ -732,8 +714,6 @@ nfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	struct nfs_fattr *fattr;
+ 	loff_t oldsize;
+ 	int error = 0;
+-	kuid_t task_uid = current_fsuid();
+-	kuid_t owner_uid = inode->i_uid;
  
-+Write congestion control
-+========================
-+
-+The NFS client limits how much buffered write data it has in flight to a
-+server. The limit is set in /proc/sys/fs/nfs/nfs_congestion_kb. By
-+default it scales with the square root of system memory, capped at
-+256 MB.
-+
-+The limit applies to each NFS client instance separately, and counts the
-+bytes in WRITE requests that have been submitted to the server and not
-+yet completed, including WRITEs still waiting for a transport slot and
-+WRITEs handled locally by LOCALIO. Once that count exceeds the limit,
-+the client instance is marked congested, and a process writing back
-+dirty data to it waits after its next WRITE until the count falls to
-+three quarters of the limit. This applies to writeback by the flusher
-+threads as well as to fsync(), close() and sync(). Data that the client
-+is still gathering into a WRITE is not counted, and O_DIRECT writes are
-+neither counted nor throttled. Writeback of a single page that the
-+client starts itself, for example before it reads the page, writes to
-+it through another open file, or releases it, is counted but never
-+waits. A value of 0 makes each writer wait after every WRITE until all
-+WRITEs in flight to that server have completed. If one folio of the
-+page cache needs several WRITEs, because it is larger than wsize, the
-+writer waits only after the last of them. fsync(), close() and sync()
-+don't wait after the last WRITE they send, since they go on to wait for
-+their own WRITEs instead, but they can wait just before it, if that
-+WRITE finishes a folio whose earlier WRITEs found the server congested.
-+On a mount with write=eager, write() starts writeback of the data it
-+wrote and does not wait for it, so that writeback waits after its last
-+WRITE as well. On such a mount, fsync() and close() do too, if they send
-+any WRITEs. Since integrity writeback sends its last WRITE without
-+waiting, enough fsync() callers writing small files can keep a server
-+congested, so fsync(), close() and sync(), and write() on a write=eager
-+mount, wait at most a second at a time before they send another WRITE.
-+
-+All mounts of one server that use the same server address, NFS version
-+and minor version, transport protocol, network namespace and transport
-+security settings, including any TLS credentials, share a client
-+instance, and therefore one limit. Mounts that differ in any of these
-+get separate instances and separate limits, with one exception: with
-+NFSv4, mounts in one network namespace that use the same minor version
-+share one client instance whenever the client finds that they lead to
-+the same server (trunking), even if their server addresses, transport
-+protocols or transport security settings differ.
-+
-+Mounts that share a client instance share its congestion state, even if
-+their other mount options differ. In particular, a "soft" mount can
-+share a client instance with a "hard" mount of the same server. If the
-+server stops responding, the hard mount's WRITEs are retried
-+indefinitely and keep the count above the limit. A writer on the soft
-+mount therefore waits for congestion to clear only as long as one of its
-+own requests takes to time out, as set by timeo and retrans, and then
-+sends its next WRITE, which times out in turn and reports the error. A
-+soft mount gets its own limit only if it differs from the hard mount in
-+one of the ways listed above. With NFSv4, a different server address,
-+transport protocol or transport security setting is not enough, since
-+trunking joins mounts of the same server however they reach it.
-+
-+With pNFS, each data server normally has its own client instance and its
-+own limit, separate from the metadata server's, and a writer waits only
-+when its own WRITE goes to a congested server. The data in flight to all
-+servers together can therefore reach the limit times the number of
-+servers: nfs_congestion_kb bounds the queue to each server, not the
-+total memory under writeback, which is still bounded by the VM's dirty
-+limits. An NFSv4.1 data server can share a client instance with a mount
-+of the same server, including the metadata server itself, when the
-+address and the other settings above match. The two then share one
-+limit. Writes through the block and SCSI layouts go directly to block
-+devices and are not counted.
-+
-+Background writeback for a mount runs in one flusher thread, and the
-+files layout stripes the WRITEs for a file across its data servers in
-+turn. A slow data server can therefore still stall background writeback
-+for the whole mount. Data servers are isolated from each other only for
-+independent writers, such as fsync() of separate files.
-+
-+
- The DNS resolver
- ================
+ 	nfs_inc_stats(inode, NFSIOS_VFSSETATTR);
  
+@@ -756,21 +736,19 @@ nfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 			attr->ia_valid &= ~ATTR_SIZE;
+ 	}
+ 
+-	if (nfs_have_delegated_mtime(inode) && attr->ia_valid & ATTR_MTIME) {
++	if (nfs_have_delegated_mtime(inode) && attr->ia_valid & ATTR_MTIME &&
++	    !(attr->ia_valid & (ATTR_MTIME_SET | ATTR_ATIME_SET))) {
++		/*
++		 * Stamp the current time locally. An explicit time goes to
++		 * the server in the SETATTR instead: the server moves
++		 * delegated timestamps only forward, and not past its own
++		 * clock, so a time set only here could be lost.
++		 */
+ 		spin_lock(&inode->i_lock);
+-		if (attr->ia_valid & ATTR_MTIME_SET) {
+-			if (uid_eq(task_uid, owner_uid)) {
+-				nfs_set_timestamps_to_ts(inode, attr);
+-				attr->ia_valid &= ~(ATTR_MTIME|ATTR_MTIME_SET|
+-						ATTR_ATIME|ATTR_ATIME_SET);
+-			}
+-		} else {
+-			if (attr->ia_valid & ATTR_MTIME)
+-				nfs_update_mtime(inode);
+-			if (attr->ia_valid & ATTR_ATIME)
+-				nfs_update_atime(inode);
+-			attr->ia_valid &= ~(ATTR_MTIME|ATTR_ATIME);
+-		}
++		nfs_update_mtime(inode);
++		if (attr->ia_valid & ATTR_ATIME)
++			nfs_update_atime(inode);
++		attr->ia_valid &= ~(ATTR_MTIME|ATTR_ATIME);
+ 		spin_unlock(&inode->i_lock);
+ 	} else if (nfs_have_delegated_atime(inode) &&
+ 		   attr->ia_valid & ATTR_ATIME &&
 
 -- 
 2.56.1
