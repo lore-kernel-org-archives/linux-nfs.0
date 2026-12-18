@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625082;
-	b=TJd0B+/TLveRiNrCBOpxmO6yo+RrGB40xN8TCBxa0ybBVqkqFRYOK+2kbnTdmXmxEfoV
-	 ltgEynpcGupj8IvEb85ZRBkOkXbKZP/ft+RfWfPPJhC/z7uDKGF3+cZ9TJG6mJVJF1yl3
-	 EBmXRUWHf+7/qDoex0q7p5uwL57yNPtxVd+RJOtx/yr7WYaiCsSocdt1i1HrYixN2+/0s
-	 xk/c1j44Wuv8deNWddaumh6EJttLG2uDnwSA6EzGX3TSHQT+emwkqIAvXX69UM6wkRBXB
-	 q4EKTW1Yot40zhVytnE3tGvIBHvWyINgEfLAry5JcEl/LvYJgCkOeX3lmryi9iyzxSg==
+	t=1797625090;
+	b=vLoyZ5Plm1zumyac1ZuGKnINpjG5OdocJ+Wps+naJIBsfyIp+EkOTzOqu+0kBtAuDuZR
+	 9PapXy6y+kln5Q+jdup4sIXq9jQQh78LpXSkL8LvCdT7vNH0paWvkQc1ySTYln2IxHi0B
+	 /3rOTCIu3UYyT7n5BxouB5pDsabCHN2/IzYo7Rabhpe3OJypXD7hoO7OojO2cTqo059B0
+	 eeJ/0ZW8XYa+qjbb4/DAijKXQ2JWyLjSMoOh5uWijkkengzbk48+E6EF9CywiF3a/D+4X
+	 wUSGc29Tzh1hvSA1xrtT2uKC/IRzJPrrDJiRoiY5tIJFYh8NEVoZUJHYc6pQ+O/BJIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625090;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=nUQuHQtiKLrWiLk98dZp7dWvcQkmK/zh9TKrKcwu7q4=;
-	b=h7YxDH8NraRDshOQsylzAOivL/U1d/yOM1HWnEfoquibAUgbLSnRFTqAHTSSIFX8rkUe
-	 cw6ixa6kheauEfM6FSgLAw9xgP9DNSFtgKrhZSUz4+4V/kS/wazIPmLOqb7RgO0bVhM5m
-	 J9m/S+KhgrB+fAqZgHN53oBbKVpw2HxARDqij9E/ib6bOI1Z83UH7rucCffemszMWeeF0
-	 cSszgKWcf1unLkorRn3AKPstwYJnfZufxtcD7AIrWf5m5ChLd6uo2yRwD3yY3oMfA23CO
-	 ByTqXI62toqE26Beq35RZqAAfMt8fbFcLFEcdxGhyXZt8soT38kIbAFqQXLAaQoLLZg==
+	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
+	b=K36tFamiaGvZiJHyDmWwNfOxExsLYe2ZufFBzGq4IXKDpz2Pl6HUUuq4T0FylIIVo22Q
+	 H3C7ukf+HqaUiQf1o6gzoJAsX+/zgmMHhJmXHt1lF29LKWihd+XJEVuyvq733jbS34urS
+	 OO6+c/+1bIV7tFvAyMP0d++DfVrfGONfZEiPoX7QSrr4H3MXvi/wW/QqgAcfN0dzHB8lB
+	 mze/lWaDp73DrjMdv8kmJAI36y6W0oYSdFiwbWj2JMtY+3wSxziR0DXLFE/1eQNX24JPc
+	 5OwXX2X6sUJAxJlDrV3kGLTVbpG0Y0ir6MOX1XFRWgQC4w9K9eSuFDAsZgfr2Oq+BCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz3gji9s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16F8606A32D;
-	Fri, 18 Dec 2026 20:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2813B606A32D;
+	Fri, 18 Dec 2026 20:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz3gji9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811E01F000DA;
-	Fri, 18 Dec 2026 20:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEFC81F000D9;
+	Fri, 18 Dec 2026 20:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625081;
-	bh=nUQuHQtiKLrWiLk98dZp7dWvcQkmK/zh9TKrKcwu7q4=;
+	s=k20260515; t=1797625090;
+	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Uz3gji9sBZhiXlQxMzYJgt7tr35tW5BTUbn70N6Na3LjWG7Sjj/8ZsHaZRR/pImXk
-	 adjvKa8mo8kbc7mVHV+Ggcbn4EgTRkjgr1pQwmxb5vRpo+paQpiJLk2mRvtNbY1+Hm
-	 D2W+3WLSO7cghvMul858dEmq/iSBy/sz7XM4If+TuQDPz55JE1cY0d0nEoXBD4muVV
-	 9hmUEWZP6mzrVmBTAuixSqGRAx7n9VvfMh1Fwj1htZYtt6AxwlcX69Mdu+ZSvVFZjt
-	 CZvTK/vTexEj28Lv9POYi9eredTAHAawO4nKh+kQIQe1l4BwpudIH5S7Ibxs0XswQl
-	 aJinlw6NzF3nQ==
+	b=doq6RUleBnjW/IO8/Bh8G35OCOgaUtNY0CN92iQSL9FYBH0FI0yusShIuryIVH6uL
+	 4L/uCk3ZI7ajLYVkCuTxl8OUR/vgNNIIfAMrnYngeZdD61Wj+rMVW/yQ9thC0YibHA
+	 EUGMYx7YuzT3YVtVZoqRk6ST4YFuLm/nkF5NLSb6P/mlsz8drQ5vnU3EE9AZhcIqAK
+	 M7FyDagLhd/DrwRLJ2Anpye8BEXAOVfQBcy7AUdADz/wI0B7j/UCoeAJtRpwJKXYfI
+	 Nze+fNXjmFFe5tnBsDFW1HpIo6ISbGBz2FFjZC0iT2UqtYAwJP47okkQXPcua1z2fT
+	 U7/TZkJikmu0w==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id DEC51F40068;
-	Fri, 18 Dec 2026 15:18:00 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id 133F0F40068;
+	Fri, 18 Dec 2026 15:18:09 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 15:18:00 -0500
-X-ME-Sender: <xms:-JQla-IqXZVMduZHa0G-GBWWXgCB9NBBvEhVqS-yqHHsh4xWdkylaQ>
-    <xme:-JQlaw8iGa1aV69Wkw6mLmQPzLgDNlfhodn-WxHxOdFR9bcr9M36xCYxO1mHnqIhF
-    vcE9TDtAIQ-hkmih9WlQAsda5wErDwf4Zbao4DPCMj8CP9ZC-21nHMp>
-X-ME-Proxy-Cause: dmFkZTEhHGr3g8ayycYy+jkvIhlLLMzWU1+HpuWyGqt0o1lBF1Q+wFgCbLjW6vmOHKaGHY
-    twh/BaTe7HFKu5AgmvTvEPXmwrGS6DQisA6HdwKeLLY43hqwtBybE52jvDYa8qXRYdrXgP
-    QXRJHBt58HwO3ogGbSRd4yU9lCL8BhNZj6hPk0hfymdkF/AoDXBedpPp7fC/Th4b84eK88
-    AWYK41cFzW3ebQxklPL+4KfV4mwsvFru475XamHu7DrTuOOsEWlGJ9ccGHtZlkNQeDWsuI
-    n5AVnrkWIm/5n87vUv+gsN3MHWmA3v3EESuA0NFRypcv5wqj7CkbROdyVMCgNwbnfH6yWn
-    fUK1UpAP9ZU+i0j4TKqq4DmrMIGvxIlv/Uce1+qhX2f6GVPUhrOOSp2vG/S9R/f1vp0m7Z
-    fvqQqNchFFAsDC8H3JSM4ZPWFoSQ+g9CHEfu4cyizqT8u2wnZoHSv3x1LSIk9R00NxzGBP
-    n44ByzVzz0XTszLCirFveTx8ko38eF2e4MPG+VqMjCMXOOzy5RRmABN0BouttXToAnsq2b
-    ENZqqQVz6oLhhASjXnlrrmZHeLSKxvYiB0bfWhdotymr0JGXMhuiSEwAGJsVxX3zYyOSLe
-    CszhVYHj95/Rmx4HJEUllQ16N/DB8Y9RZKwuLDyC/vfVtXTtjWgG3ciuNQjA
-X-ME-Proxy: <xmx:-JQlawq9FhnR2__DbD2vQVnI1ZY243p5g5K75nF_iBufBMwzH9DS2w>
-    <xmx:-JQlazNgiYVk2l2pjWp2F2z46Sq9gpXuP_hRZdmDYy0BzBbUGolBWQ>
-    <xmx:-JQla5oAlqSursmPnifwXlAdRGmW-6dt_dkHAQ0XryzPFdNE6yTZ4A>
-    <xmx:-JQla-ue1SIkYdAP-sHSBGmuecI62arAdcNbQPIp0lWfeF-KMa6osg>
-    <xmx:-JQlaw2kfWjMMyXrUrtK_FK2m-3xMBQMrZoqPhf5z9uoW2OcjGQiU5UK>
+  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 15:18:09 -0500
+X-ME-Sender: <xms:AZUla8L6Y6wcKaDzMSxbKxn1JTumDFUrisbPznxnsPUBQxiiO45hkQ>
+    <xme:AZUla2_kQnwNRghe9Rp10h_8hs8u45lGjHgTYeFxyY4XkyZYm35NDzTjZN4Bbjh34
+    ZmoH0ML9vZLTISgL3Yi0Ph-sL57IaioMrnDKpM_IH8ZpxseucdORd89Bg>
+X-ME-Proxy-Cause: dmFkZTEi5ZuZHXafZe5lfW9+WIRAiXw60XHWg+mnPx7MMRaCakMRIfQ0Ph3REIcTk/whDg
+    nLBMkS2JbUGEhPGJMmraWR2WVgldEj8hd07jyfUW9XbCfRR/s+2QhOpvuz2BH9fauV+B6K
+    vjY5OqGX0611BVsk0THSySgQHbnjcPw4Ee5S5InWriTyeXdfD76YbV3XDtmmWYrdqPUoum
+    iKa/CwSigxAh2Rr6TN52KI258dE5ApigNQVAFnbVHG7dxNFw2GDIA/I979enDPFetpyDjH
+    1ybbOxmhKTizksM0CGmtzHZdEKSyNG7Wtbyl+QuD0DizER3V/+ngqNwr4WxSqnAaPPinIk
+    xuRirPsxb/cSi8Js/aA15Flw6diQpVzQdOkeuNld4waWr7FlEVEv6cz9X2Nq2JIUrfuUZp
+    qJHEHDgYDXLhn6kKSQUeboTiE7Wv2QDJ5VJ50y8u5UaALFQQYWHQF3z9t/tiEdUWxVxEe2
+    Q9qg2qC4lZqQxtUP4bLkS8imeOBJX2o6D+9zffWqKBtON0sfzeeEZJXcZkFd65n1IlcuH0
+    hTbepQVKbzGsGRnxxxGCHXECF0/jszTnd+1ngNBt2AgbOT25Z5YFzqOpevAVHESxQAd936
+    Vwgr5e1i1SX7wyyFwYpHbA9YvaBO4gJMESecloBeUle6nv1KeZYJDCkJrbBA
+X-ME-Proxy: <xmx:AZUla-oxeEE6SuZ5aFZxNBsPomHmCEeVv5J7BJ_gyUAehUXZLVSS2g>
+    <xmx:AZUla5NjiUSb1tLhwHsOyT62B-AjFFqZeLXoHY8E_BEOAhwwb2hT0g>
+    <xmx:AZUla3qwH1eEBr72pKpyTi_h2rfWWPrnBkOG9B6dDmzEzgvnQKdy8g>
+    <xmx:AZUla0vB-D3hUcTUkwTKtbTQjuczusNM3PCuPy_GTc8QaOpyAVFqAg>
+    <xmx:AZUla-2G1XcK6sf9k144oXd4zeOx5bt1Z-zx3y9jujJFjUFExOE47X64>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C9621780075; Fri, 18 Dec 2026 15:18:00 -0500 (EST)
+	id EC28B780070; Fri, 18 Dec 2026 15:18:08 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,54 +77,53 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AdjlBgigShzw
-Date: Fri, 18 Dec 2026 15:17:40 -0500
+X-ThreadId: AV6qjDbwlYzB
+Date: Fri, 18 Dec 2026 15:17:48 -0500
 From: "Chuck Lever" <cel@kernel.org>
 To: "Jeff Layton" <jlayton@kernel.org>
 Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
  "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
  "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <06dbd797-23d0-40c1-9598-b78d35e31cf6@slotpi15m67>
-In-Reply-To: <20261218-delegts-wt-v4-12-850eb03f1667@kernel.org>
+Message-Id: <c1fe4e01-a635-4d0e-9400-bb0229666121@slotpi15m67>
+In-Reply-To: <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
 References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
- <20261218-delegts-wt-v4-12-850eb03f1667@kernel.org>
-Subject: Re: [PATCH v4 12/13] nfsd: count a timestamp delegation the holder wrote
- through as modified
+ <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
+Subject: Re: [PATCH v4 13/13] selftests/nfsd: test timestamp delegations as a local
+ process sees them
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 On Fri, Dec 18, 2026, Jeff Layton wrote:
-> +static void nfsd4_stamp_dst(struct nfsd_file *nf)
-> +{
-> +	nfsd4_deleg_file_modified(nf->nf_file);
-> +	nfsd_update_cmtime_attr(nf->nf_file, 0);
-> +}
+> +open_with_deleg() {
+> +	for _ in $(seq 1 60); do
+> +		exec 3<>"$WORK/mnt/$1"
 
-If the holder returns its delegation and NFSD grants a new one after
-nfsd4_deleg_file_modified() walks the leases but before
-nfsd_update_cmtime_attr() takes inode_lock, the new delegation is
-never marked modified. Its ncf_initial_cinfo predates the stamp, so
-GETATTRs from other clients keep reporting the old change attribute.
+The NFS client waits for this OPEN in TASK_KILLABLE and bash catches
+SIGTERM to run the EXIT trap, so the runner's timeout cannot end the
+test if NFSD stops replying. Maybe a child process could hold the file
+open instead, so that SIGTERM kills the child and cleanup() still
+restores LOCALIO?
 
 
->  	/* A failed CLONE may have remapped part of the range */
->  	if (nocmtime || nfsd4_file_nocmtime(dst))
-> -		nfsd_update_cmtime_attr(dst->nf_file, 0);
-> +		nfsd4_stamp_dst(dst);
+> +	# Private copies of the state nfs-utils keeps in files
+> +	mount -t tmpfs tmpfs /run || return 1
 
-FMODE_NOCMTIME is set only on fi_deleg_file, but if that file is
-O_RDWR and the holder later opens the file write-only,
-find_writeable_file() picks the O_WRONLY file for a CLONE or COPY sent
-with an open stateid. The check here and the ones in nfsd4_copy() and
-nfsd4_do_async_copy() then skip nfsd4_deleg_file_modified(), and other
-clients keep seeing the change attribute from grant.
+NFSD calls svc_bind() even when only NFSv4 is enabled, so on a host
+where /var/run is a real directory the kernel can reach the host's
+rpcbind through /var/run/rpcbind.sock and remove the host's NFS
+registrations. nfsd_netlink_listener.c mounts a tmpfs on /var/run in
+that case, and this script needs the same mount.
 
-Consider keeping the FMODE_NOCMTIME check around
-nfsd_update_cmtime_attr() only, and call nfsd4_deleg_file_modified()
-after the stamp whenever the CLONE or COPY may have changed data. The
-kernel-doc for nfsd4_deleg_file_modified() would need to change too,
-since it tells callers to mark the delegation before stamping.
+
+> +	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
+> +		if [ -e "$conf" ]; then
+> +			mount --bind /run/empty.conf "$conf" || return 1
+
+nfs-utils loads /usr/etc/nfs.conf and /usr/etc/nfs.conf.d before the
+/etc files, and an empty /etc/nfs.conf does not unset a
+state-directory-path, port, or lease-time found there. Should this
+loop mask the /usr/etc paths as well?
 
 
 -- 
