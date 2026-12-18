@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598713;
-	b=5IFzEty0zQcC40dnebO2KQwXWm2uKAHyQYSd6XxtiTK4Az6+eTglCgHgiSMxukwzXFVo
-	 Nu0dEgOz8ZynwldZ+DPwj+9xq+f/BWtjfV8wT/lzejuBCGfDC08l5jQ/y0vpYpxmE6nbD
-	 XQ+ytDZCy3FdpEfrsoAUWYh18a3XtF9vGy4FOLPmRcxdDrE2oVL7H2EtpRgDAqmMS1+ah
-	 h1iWwm8EeqkHFhk6CaOZcPmmEZpKq1XAggcMmVPJTDaqG/oy9msMnxP+SndVPW0OUyVhH
-	 ChgoW6Q1SNNiW3/oFnow59Z2HtMbzcq8Xrkpz8qU4YGt9pbPDmWm3qBwisyckO1pjUg==
+	t=1797598708;
+	b=bIlKGbJkbEiNJPkNAUn7HGnQV/0IAs+iEyCU+SEoA5aC4uCIlvbiaXH3sudhOPWrUoh2
+	 zcUiO/y8Q+V3EK3Cst2Zo0JGo5+nWs2XHDP7gdiNWMOb3i6Po4ATenXU4PPTd0kdfKRHO
+	 kR8VyzF5iyeSD4SW1aeBdXdCGL+71NZaW0/OJFv1rdv7VdXihRFftu6sd3ZOjWy4ryfrj
+	 dwoOlg0oP4uXymrEfhlnhrKhYJCELyMnGSb9iAOMhDhA3blyfhPgnIk1MMpxOJKy8Jr2O
+	 PVri0lDII6HQphbhQJl4tFlv09yIKgFF43haGKrSYdkxwjbzoqKWH/e23S75vpe/4iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598708;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=o7ErjMEEjvfPoA8cR+Rx0ICOb5lV7PPCnHGeCdrEXwo=;
-	b=Z/kyrr9uppkObucQMM3knlbLbpdDKbVlF/U0UBx905OLnLFnerpokX3LU/Hl2GzEl0lM
-	 ycjxPATwYzqjqaZGB8VCiE5tJKx6qxJ8IsrE1H2HRdRzLrtbn3xHeVjumDgzBJ2Yr7k6+
-	 WYbStz5gXr18R0GPbfm6004YiFdfbkQZadgp+i3hKMPiuUN8ZGBhwPbvyhkvc7PHR6eWh
-	 CkP91QLqLCqUKfpBkfqBAqCaoXaIWIfA3WxtWxL8RKMya0Q3AA85dAG2XEK1XUy1qaM+i
-	 G62+6XJ7wDwk6wK8rNS0eiq3cvHTTYENDHfNge1APawsfrEQwZxHuUhRy+oJZzpoysA==
+	bh=h5PlFf3CpwGCM7/rh9FK3KwZz93MRHsLhXxadJ9nbW8=;
+	b=d9vrxCSifMpNh2TbfSXUey0UEtAR89DQm08T37Jy1mOGi7npA8m6TL4SHG7fWh0yc8Fn
+	 xZYVBZxai6ATiJMPYV3QJM1xKjau03vA9AaP2jwTGLWHesS5gB2xAijSnDXst9e+0b/jC
+	 KBiJSHWpiOpguurh5RbFq8MC+uUlOW9M5jQ849PqSGno5zDIVPl2wdwbuxQQCXa0YFzCX
+	 qM44cnlLZ8kwMAS2k/Ic7QoGKNY+ITEwFutBg2dzSbhN/DCj8NkNuT+BD7EbyoJQz2iUQ
+	 NlAMSMFN12pKIsnFmlzDO8D9YYDZgBbCgmGv+i2aoLitiZ61bgEYN5vAuHrdG2EZkAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWUhwWKJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRArQ1D6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5101E606A332;
-	Fri, 18 Dec 2026 12:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621D760A260C;
+	Fri, 18 Dec 2026 12:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWUhwWKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A46D1F000D9;
-	Fri, 18 Dec 2026 12:58:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRArQ1D6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D96D1F000DA;
+	Fri, 18 Dec 2026 12:58:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598713;
-	bh=o7ErjMEEjvfPoA8cR+Rx0ICOb5lV7PPCnHGeCdrEXwo=;
+	s=k20260515; t=1797598708;
+	bh=h5PlFf3CpwGCM7/rh9FK3KwZz93MRHsLhXxadJ9nbW8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WWUhwWKJ0EnMF9gHRsb6ppl8mpCaR7vvw4izNNa/ztxzSC6l5TO9mikGMS97KE+A8
-	 GVuTYwm/6vwntqBfwjkQnq3mrTdqWmtpgIJWxB5+z+GI9KSEg0igPL+xa3ZD5E/uAo
-	 mPSsEripyO06C8n6iXZGb6W0sQwW2ED9qoft8UA3jkIHYvKMQHSFonjYlWxqYJJtem
-	 sszkY8R1YoKv7bRsVgt3iBzH685pLBPw63gcs2bnuGajx8YmbUaG22KYS+3QzGJyxO
-	 gmoNu+VhattdzU1m1xhjQNpboAfd0nTnFRdspQDV3BHm6l2McRnGdnOEqBAtJI+2tv
-	 p30MlCtc0Uplg==
+	b=hRArQ1D6Ew2MlMdYONbp4g4gczrEItMw5p75+DY7MqNG2iyqP55KT82ZAOY3ienGt
+	 q9rLRGnsZDq/KQaoA1FXG0rk4uQKqSU4O0TJpTZaIg3FZDHmBCagU0xhVNUr1bdhpU
+	 X00UDlvLMUpvUMhNrehgPiDUqkU59m2d7e8WNdGluduItAxcvREXn0l6mEKiQk1mp5
+	 rDKv0A1h5YrBxNINjJZiXJ3EQPI5F39gbUPWM2vayqg59wP9X1413B+Nc3YsFqT3ek
+	 8EVGwPfN9iY81aEDXgoRd9W+WIp0S6RE29pMhbPONwcXAaanbJfE6wwydJC3gGgE+9
+	 zW8gnXmZZeqeg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:58:13 -0500
-Subject: [PATCH v4 08/13] nfsd: order the dl_written test after clearing
- FMODE_NOCMTIME
+Date: Fri, 18 Dec 2026 07:58:08 -0500
+Subject: [PATCH v4 03/13] nfsd: don't cancel a COPY that waits for another
+ filesystem's thaw
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-delegts-wt-v4-8-850eb03f1667@kernel.org>
+Message-Id: <20261218-delegts-wt-v4-3-850eb03f1667@kernel.org>
 References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 In-Reply-To: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,398 +64,191 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15575; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=nYSpggNWg2BoofDXxTrCwy5YFPFCCHCu8MMUo+fIJCg=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3v94S1Yb5gOuKZJYsPf4i8Q5/NVR//tDDzo
- F5WR3iFGiqJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7wAKCRAADmhBGVaC
- FWAvD/4maipBWjfOXvFMSDqRQ1UQaaC2MGGYjVJctJxL3FQs2aY8eLqY3xmEJHiectK+L34eRt5
- USXGyQ8XjRd+solpb01KpWSKVyJNAtdJhrl4WurbdCGEKM4D1gmvuLjjN9RMJ2gAiGnNfhko1Sq
- h4B7+qk5PsbIQSUt6uJTLHgoIS7W6r2CmWep92HrakpHL+PJ7f5RQ0RALMESqcf5g0pYBME28Gz
- zXbBsLSZhvnYl0Wqcw1y/+huvJ8zfrJ9zM8Sfxyk2X0ANY/CWl9lUjnj1UsjW4C1iZ6lRqR/JCR
- RZrPTl4xNW5DljNE8Qp79ervx5q6ud+bf62svXiuDSYkoXiPiN611qL23wmnOqhqDCULfNesdU4
- IWS23FFYWzVA5UxMyuy6UfzBP9w7hy9HTK0k+5XvcfrIkT8YetVxKdMxkGct/3nLruNoxS2+h+X
- D69WFR3fK99XWQCUSMTWQBjoJIjypD15CQ+2pmMbqD7HhOY8Y4ShzjPqvUaBqaS9N6vcGWwy/n/
- ytm297hMHuzADg24C4eNEPdWvedgWG75qtAPnbpn9U0efM33ddF2H9uQ1Ewz3OsDvpAx+rNyiVg
- ANT/h+XGk61vDsHOT06FcbardEY7Mxx5VaHubtdgiUTXVQ4RP61y4nNlNT8VfJARvyj2yiisMr5
- Be3iDhUKcenSsrw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6390; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=j4G2grMWRoB/AKYsS7h9MU8tA0tn72pUHVI8zjPOG7w=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3tH/cTU32uFgd/BmdxAaS+zYZU25m7w/3/Q
+ vRDkkT+QYWJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7QAKCRAADmhBGVaC
+ FUd2D/0ZPlKTvBXEVW6Gg4ssCzhL/yXCwwLQwiD5UqcEpRFHUqXasA0w/jwQnM0M3uC9BfEUZ4J
+ VEH+liThWqr09pHzzxUVe4vhrrYleZd+f7XXoUUSWdjdTtm88/a8Ii1jPDjUczOhyCVDlqQ//Vu
+ hM8FqrD4ryxOfvgR1NYL1jXBRdLCdl9/hdlHx6d74ne0ZONJ+Rsyyx8Nfn+9sZUv/JxpPbovMXI
+ fVhVamBwZig6LE9d+TK1QNkccMM+RoNxGS0P03XfjB6HmiFcw/3dwhzq68YECYmhIGyCVPBSr4W
+ 0aIji6BHMe0sPiCCX+8nx1VDjTj+hGWkVn4SajOr83VxAvZttdJvK8VItMLunsRjgWJxUcR4n2j
+ dViZ1dSR+We3OIbDklGDmq425keJhvL6yIr50j85ikw21B2XGV5qWhfE7zZ+F4GHr4x+msTonfm
+ WSB6ChKqVqnctj2mpUO29mn+aqVgPRODQSDN6mkhH9tiVzqhY8x8m/4PGWZm4NUCQGcqS2ccEtZ
+ 0HdICVYTgdgBmKuzyqcuQASYZOKW8l7xvil0LUprdeJh3qnRz7jRtXccwOIoNRiNHpNido7rxAG
+ lWOW4bAL77RaCvfNh+BRQXVCwwAtN9OAeiY90ngDBOoYP1lY33ALcsa8fenKMX2tIZ/6rXzHRk+
+ Xy+Py4Newkag5xA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME and then tests
-dl_written to decide whether to stamp the times. A WRITE under the
-delegation marks it written and then lets the VFS test FMODE_NOCMTIME.
-Three things let both sides skip the times, leaving them stale after a
-write:
+Before revoking state, unlocking a filesystem cancels the async COPYs
+on it and waits for their threads, holding nfsd_mutex. Refusing to
+unlock a frozen filesystem doesn't cover a COPY between two
+filesystems: it can be waiting in sb_start_write() for the other one
+to thaw, and stopping it then waits for that thaw.
 
-Each side stores and then loads the other side's variable, and the
-f_lock and fi_lock critical sections around the stores only order them
-as releases. A store followed by a load can be reordered, so the WRITE
-can find FMODE_NOCMTIME still set while finalize finds dl_written still
-false.
+If an async COPY on the filesystem has either file on a frozen one,
+have nfsd4_cancel_copy_by_sb() cancel nothing and return -EBUSY, and
+return -EBUSY from the unlock without revoking any state.
 
-nfsd4_write() finds the delegation to mark on fi_delegations. Unhashing
-takes the delegation off that list before __destroy_unhashed_deleg()
-finalizes it, so a WRITE that already has the file from
-nfs4_preprocess_stateid_op() and marks in between finds no delegation,
-then finds FMODE_NOCMTIME still set.
-
-A delegation can also be granted during a WRITE, after the WRITE found
-FMODE_NOCMTIME clear and didn't mark anything, and then keep it from
-setting the times.
-
-Mark the delegation through its lease instead. Add
-nfsd4_deleg_file_written(), which marks the WRITE_ATTRS_DELEG delegation
-whose lease is on the file being written, and call it from nfsd4_write()
-when that file has FMODE_NOCMTIME set. The lease is only removed after
-finalizing, so a WRITE that started under the delegation always finds
-it. The grant adds the lease before it sets FMODE_NOCMTIME, so test it
-again after writing, and mark the delegation if it is set now, even if
-the WRITE marked one before: that one can have been returned and another
-granted on the same file. Finalizing can test dl_written before this
-second mark, so if FMODE_NOCMTIME has been cleared by then, the WRITE
-sets the times itself. Test it under flc_lock: while the lease just
-marked is listed, no other delegation can be granted on the file and set
-FMODE_NOCMTIME again in between. A WRITE with no data changes nothing
-and marks nothing. Put a full barrier between the store and the load on
-both sides. Don't store dl_written when it's already set, so that
-concurrent writes don't keep dirtying the delegation. A delegation both
-granted and returned during one WRITE, between its two tests of
-FMODE_NOCMTIME, can still leave the times unset; that takes a holder
-returning a delegation with its own WRITE outstanding.
-
-ALLOCATE and DEALLOCATE change the file's data as a WRITE does, but
-don't mark the delegation at all. The delegation's file is one of the
-open stateids' files, so they can go through it with FMODE_NOCMTIME set,
-and the times are left stale after DELEGRETURN. Mark both as a WRITE is
-marked, before they change the data and whatever the outcome, with
-nfsd4_data_change_begin() and nfsd4_data_change_end(), which
-nfsd4_write() now uses too. Only LAYOUTCOMMIT still marks the delegation
-through fi_delegations.
-
-CLONE and COPY stamp the destination's times themselves when they find
-FMODE_NOCMTIME set after the data change, but a DELEGRETURN or
-revocation that clears it during the change leaves the times stale too.
-Marking the delegation for them would make DELEGRETURN replace the times
-they stamped with the current time, so stamp instead if FMODE_NOCMTIME
-was set before the change or is set after it. A failed CLONE may have
-remapped part of the range, so it stamps after a failure too. A COPY
-already stamps whenever it copied anything.
-
-Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
+Fixes: 3daab3112f03 ("nfsd: cancel async COPY operations when admin revokes filesystem state")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4proc.c  | 82 ++++++++++++++++++++++++++++++++++++++++++++---------
- fs/nfsd/nfs4state.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- fs/nfsd/state.h     |  5 ++++
- 3 files changed, 155 insertions(+), 13 deletions(-)
+ fs/nfsd/nfs4proc.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/nfsd/nfsctl.c   | 15 ++++++++++-----
+ fs/nfsd/state.h    |  5 +++--
+ 3 files changed, 64 insertions(+), 8 deletions(-)
 
 diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 55bd499bd377..67c2d50df319 100644
+index 4b433794e6dc..64d350742776 100644
 --- a/fs/nfsd/nfs4proc.c
 +++ b/fs/nfsd/nfs4proc.c
-@@ -1558,6 +1558,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	return status;
- }
- 
-+#ifdef CONFIG_NFSD_PNFS
-+/* LAYOUTCOMMIT marks the delegation through fi_delegations */
- static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
- {
- 	spin_lock(&fi->fi_lock);
-@@ -1570,6 +1572,39 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
- 	}
- 	spin_unlock(&fi->fi_lock);
- }
-+#endif
-+
-+/*
-+ * An operation that changes the data of @nf's file, found with
-+ * FMODE_NOCMTIME set, marks the timestamp delegation whose file it is
-+ * before it changes the data. A racing DELEGRETURN or revocation then
-+ * either finds the mark and sets the times, or clears FMODE_NOCMTIME
-+ * before the operation looks, and the operation sets them.
-+ */
-+static void nfsd4_data_change_begin(struct nfsd_file *nf)
-+{
-+	if (READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME)
-+		nfsd4_deleg_file_written(nf->nf_file);
-+}
-+
-+/*
-+ * After the data change, mark again whenever FMODE_NOCMTIME is set: a
-+ * delegation granted during the change can have set it after the
-+ * operation looked, and kept the change from setting the times, and the
-+ * delegation marked before can have been returned and another granted on
-+ * the same file. Finalizing that delegation can test the mark before this
-+ * sets it, so if FMODE_NOCMTIME has been cleared since, set the times
-+ * here.
-+ */
-+static void nfsd4_data_change_end(struct nfsd_file *nf)
-+{
-+	struct file *f = nf->nf_file;
-+
-+	if (!(READ_ONCE(f->f_mode) & FMODE_NOCMTIME))
-+		return;
-+	if (nfsd4_deleg_file_written(f))
-+		nfsd_update_cmtime_attr(f, 0);
-+}
- 
- static __be32
- nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
-@@ -1577,7 +1612,6 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- {
- 	struct nfsd4_write *write = &u->write;
- 	stateid_t *stateid = &write->wr_stateid;
--	struct nfs4_stid *stid = NULL;
- 	struct nfsd_file *nf = NULL;
- 	__be32 status = nfs_ok;
- 	unsigned long cnt;
-@@ -1590,20 +1624,21 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	trace_nfsd_write_start(rqstp, &cstate->current_fh,
- 			       write->wr_offset, cnt);
- 	status = nfs4_preprocess_stateid_op(rqstp, cstate, &cstate->current_fh,
--						stateid, WR_STATE, &nf, &stid);
-+						stateid, WR_STATE, &nf, NULL);
- 	if (status)
- 		return status;
- 
--	if (stid) {
--		nfsd4_file_mark_deleg_written(stid->sc_file);
--		nfs4_put_stid(stid);
--	}
-+	/* A WRITE with no data changes nothing */
-+	if (write->wr_buflen)
-+		nfsd4_data_change_begin(nf);
- 
- 	write->wr_how_written = write->wr_stable_how;
- 	status = nfsd_vfs_write(rqstp, &cstate->current_fh, nf,
- 				write->wr_offset, &write->wr_payload,
- 				&cnt, nfsd4_iocb_flags(write->wr_how_written),
- 				(__be32 *)write->wr_verifier.data);
-+	if (write->wr_buflen)
-+		nfsd4_data_change_end(nf);
- 	nfsd_file_put(nf);
- 
- 	write->wr_bytes_written = cnt;
-@@ -1673,6 +1708,19 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	goto out;
+@@ -1865,16 +1865,44 @@ static bool nfsd4_copy_on_sb(const struct nfsd4_copy *copy,
+ 	return false;
  }
  
 +/*
-+ * NFSD stamps the destination's times for a CLONE or COPY itself, even
-+ * under a timestamp delegation, as the holder can't know them. While
-+ * FMODE_NOCMTIME is set the data change doesn't stamp them. A DELEGRETURN
-+ * or revocation can clear it during the change, and a grant can set it
-+ * after the change looked, so the caller stamps if this finds it set
-+ * either before or after the change.
++ * Is either file of @copy on a frozen filesystem? A copy between two
++ * filesystems can write to a frozen one while the one being unlocked
++ * isn't, and stopping it would wait for that thaw. Doesn't sleep.
 + */
-+static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
++static bool nfsd4_copy_frozen(const struct nfsd4_copy *copy)
 +{
-+	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
-+}
++	struct nfsd_file *nfs[] = { copy->nf_src, copy->nf_dst };
++	int i;
 +
- static __be32
- nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		union nfsd4_op_u *u)
-@@ -1680,6 +1728,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	struct nfsd4_clone *clone = &u->clone;
- 	struct nfsd_file *src, *dst;
- 	bool sync_failed = false;
-+	bool nocmtime;
- 	errseq_t since;
- 	__be32 status;
- 	int host_err;
-@@ -1689,6 +1738,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	if (status)
- 		goto out;
- 
-+	nocmtime = nfsd4_file_nocmtime(dst);
- 	host_err = nfsd_clone_file_range(src->nf_file, clone->cl_src_pos,
- 					 dst->nf_file, clone->cl_dst_pos,
- 					 clone->cl_count, &since);
-@@ -1711,7 +1761,8 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	}
- 	status = nfserrno(host_err);
- 
--	if (!status && (READ_ONCE(dst->nf_file->f_mode) & FMODE_NOCMTIME) != 0)
-+	/* A failed CLONE may have remapped part of the range */
-+	if (nocmtime || nfsd4_file_nocmtime(dst))
- 		nfsd_update_cmtime_attr(dst->nf_file, 0);
- 
- 	nfsd_file_put(dst);
-@@ -2531,7 +2582,9 @@ static int nfsd4_do_async_copy(void *data)
- 	set_bit(NFSD4_COPY_F_COMPLETED, &copy->cp_flags);
- 	trace_nfsd_copy_async_done(async->cp_stid.sc_client, copy);
- 	atomic_dec(&copy->cp_nn->pending_async_copies);
--	if (copy->cp_res.wr_bytes_written > 0 && copy->attr_update)
-+	/* attr_update notes FMODE_NOCMTIME set before the copy */
-+	if (copy->cp_res.wr_bytes_written > 0 &&
-+	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
- 		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
- 	nfsd4_send_cb_offload(async);
- 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
-@@ -2612,8 +2665,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		 * the callback stateid zeroed.
- 		 */
- 		dup_copy_fields(copy, &async_copy->cp_copy);
--		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
--			       FMODE_NOCMTIME) != 0)
-+		if (nfsd4_file_nocmtime(copy->nf_dst))
- 			async_copy->cp_copy.attr_update = true;
- 		memcpy(async_copy->cp_cb_offload.co_referring_sessionid.data,
- 		       cstate->session->se_sessionid.data,
-@@ -2643,11 +2695,12 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		spin_unlock(&async_copy->cp_copy.cp_clp->async_lock);
- 		status = nfs_ok;
- 	} else {
-+		bool nocmtime = nfsd4_file_nocmtime(copy->nf_dst);
++	for (i = 0; i < ARRAY_SIZE(nfs); i++) {
++		struct super_block *sb;
 +
- 		status = nfsd4_do_copy(copy, copy->nf_src->nf_file,
- 				       copy->nf_dst->nf_file, true);
--		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
--			       FMODE_NOCMTIME) != 0 &&
--				copy->cp_res.wr_bytes_written > 0)
-+		if (copy->cp_res.wr_bytes_written > 0 &&
-+		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
- 			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
- 	}
- out:
-@@ -2824,10 +2877,13 @@ nfsd4_fallocate(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	if (status != nfs_ok)
- 		return status;
- 
-+	/* ALLOCATE and DEALLOCATE change the file, as a WRITE does */
-+	nfsd4_data_change_begin(nf);
- 	status = nfsd4_vfs_fallocate(rqstp, &cstate->current_fh, nf->nf_file,
- 				     fallocate->falloc_offset,
- 				     fallocate->falloc_length,
- 				     flags);
-+	nfsd4_data_change_end(nf);
- 	nfsd_file_put(nf);
- 	return status;
- }
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index a58f68491d57..40b2908a80c0 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -1496,6 +1496,13 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
- 	f->f_mode &= ~FMODE_NOCMTIME;
- 	spin_unlock(&f->f_lock);
- 
-+	/*
-+	 * A write in progress either finds FMODE_NOCMTIME clear and sets
-+	 * the times itself, or marked the delegation written before it
-+	 * looked. Pairs with the smp_mb() in nfsd4_deleg_file_written().
-+	 */
-+	smp_mb();
-+
- 	/* was it never written? */
- 	if (!dp->dl_written)
- 		return;
-@@ -1531,6 +1538,80 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
- 		file_end_write(f);
- }
- 
-+/**
-+ * nfsd4_deleg_file_written - mark the delegation of a file being written
-+ * @f: file being written, found with FMODE_NOCMTIME set
-+ *
-+ * nfsd sets FMODE_NOCMTIME on the file of a delegation with delegated
-+ * timestamps, so writes through it don't set the times. When such a
-+ * delegation is revoked, or returned without the times,
-+ * nfsd4_finalize_deleg_timestamps() sets them if the delegation was
-+ * written. Mark the delegation whose lease is on @f.
-+ *
-+ * Writers call this before writing if they find FMODE_NOCMTIME set, and
-+ * again after writing if they find it set then: a delegation granted
-+ * during the write can set it after the writer looked, and keep the write
-+ * from setting the times. The grant adds the lease before it sets
-+ * FMODE_NOCMTIME. If FMODE_NOCMTIME is clear after the mark, finalizing
-+ * may have missed it, and a writer that has written sets the times
-+ * itself. Test it under flc_lock: while the lease marked is listed, no
-+ * other delegation can be granted on the file and set FMODE_NOCMTIME
-+ * again.
-+ *
-+ * Look for the delegation through its lease, not through fi_delegations.
-+ * Unhashing takes a delegation off fi_delegations before
-+ * nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME, but the lease
-+ * is only removed after that, so a write through @f finds the delegation
-+ * for as long as the write can find FMODE_NOCMTIME set.
-+ *
-+ * Return: true if FMODE_NOCMTIME was clear after the mark.
-+ */
-+bool nfsd4_deleg_file_written(struct file *f)
-+{
-+	struct file_lock_context *ctx;
-+	struct file_lease *fl;
-+	bool cleared;
-+
-+	/*
-+	 * Order the caller's FMODE_NOCMTIME test before looking for the
-+	 * lock context. The grant can be what added the context, and a
-+	 * control dependency doesn't order one load after another. Pairs
-+	 * with the smp_mb() in generic_add_lease(), which the grant runs
-+	 * before it sets FMODE_NOCMTIME.
-+	 */
-+	smp_rmb();
-+	ctx = locks_inode_context(file_inode(f));
-+	if (ctx) {
-+		spin_lock(&ctx->flc_lock);
-+		for_each_file_lock(fl, &ctx->flc_lease) {
-+			struct nfs4_delegation *dp = fl->c.flc_owner;
-+
-+			if (fl->fl_lmops != &nfsd_lease_mng_ops ||
-+			    fl->c.flc_file != f)
-+				continue;
-+			/*
-+			 * A write delegation's lease is the only nfsd lease
-+			 * on the file. Don't dirty the delegation on every
-+			 * write.
-+			 */
-+			if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG &&
-+			    !READ_ONCE(dp->dl_written))
-+				WRITE_ONCE(dp->dl_written, true);
-+			break;
-+		}
++		if (!nfs[i])
++			continue;
++		sb = file_inode(nfs[i]->nf_file)->i_sb;
++		if (!sb_start_write_trylock(sb))
++			return true;
++		sb_end_write(sb);
 +	}
-+	/*
-+	 * Order the mark before testing FMODE_NOCMTIME, here and in the
-+	 * write. Pairs with the smp_mb() in
-+	 * nfsd4_finalize_deleg_timestamps().
-+	 */
-+	smp_mb();
-+	cleared = !(READ_ONCE(f->f_mode) & FMODE_NOCMTIME);
-+	if (ctx)
-+		spin_unlock(&ctx->flc_lock);
-+	return cleared;
-+}
-+
- static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp,
- 				    enum nfsd4_freeze freeze)
- {
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 746ad0e1e740..a0e4ba8e785d 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -1006,6 +1006,7 @@ int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb,
- void nfsd4_stop_copies(struct net *net, struct list_head *to_stop);
- int nfsd_net_cb_init(struct nfsd_net *nn);
- void nfsd_net_cb_shutdown(struct nfsd_net *nn);
-+bool nfsd4_deleg_file_written(struct file *f);
- #else
- static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- {
-@@ -1033,6 +1034,10 @@ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
- static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
- {
- }
-+static inline bool nfsd4_deleg_file_written(struct file *f)
-+{
 +	return false;
 +}
- #endif
++
+ /**
+  * nfsd4_cancel_copy_by_sb - cancel async copy operations on @sb
+  * @net: net namespace containing the copy operations
+  * @sb: targeted superblock
+  *
++ * Cancels nothing if a copy on @sb has a file on a frozen filesystem:
++ * stopping that copy would wait for the thaw.
++ *
+  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
+  *          that window nn->conf_id_hashtbl is unallocated or freed,
+  *          so the walk would dereference a NULL or dangling pointer.
++ *
++ * Return: 0, or -EBUSY if a copy on @sb has a file on a frozen filesystem.
+  */
+-void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
++int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ {
+ 	struct nfsd_net *nn = net_generic(net, nfsd_net_id);
+ 	struct nfsd4_async_copy *copy, *tmp;
+@@ -1887,6 +1915,27 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ 	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
+ 		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
  
- /* grace period management */
++		list_for_each_entry(clp, head, cl_idhash) {
++			bool frozen = false;
++
++			spin_lock(&clp->async_lock);
++			list_for_each_entry(copy, &clp->async_copies, copies) {
++				if (nfsd4_copy_on_sb(&copy->cp_copy, sb) &&
++				    nfsd4_copy_frozen(&copy->cp_copy)) {
++					frozen = true;
++					break;
++				}
++			}
++			spin_unlock(&clp->async_lock);
++			if (frozen) {
++				spin_unlock(&nn->client_lock);
++				return -EBUSY;
++			}
++		}
++	}
++	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
++		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
++
+ 		list_for_each_entry(clp, head, cl_idhash) {
+ 			spin_lock(&clp->async_lock);
+ 			list_for_each_entry_safe(copy, tmp,
+@@ -1923,6 +1972,7 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ 		nfs4_put_copy(copy);
+ 		nfsd4_put_client(clp);
+ 	}
++	return 0;
+ }
+ 
+ #ifdef CONFIG_NFSD_V4_2_INTER_SSC
+diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+index f368d6474aa7..e91c08a4ba26 100644
+--- a/fs/nfsd/nfsctl.c
++++ b/fs/nfsd/nfsctl.c
+@@ -254,7 +254,8 @@ static ssize_t write_unlock_ip(struct file *file, char *buf, size_t size)
+  * Refuse to unlock a frozen filesystem. Cancelling an async COPY waits
+  * for its thread, which may be waiting for the thaw, and revoking state
+  * can drop the last reference to an unlinked file, whose final iput
+- * waits for the thaw too.
++ * waits for the thaw too. Cancelling also refuses a copy whose other
++ * file is on a frozen filesystem.
+  */
+ static bool nfsd_unlock_sb_frozen(struct super_block *sb)
+ {
+@@ -317,8 +318,10 @@ static ssize_t write_unlock_fs(struct file *file, char *buf, size_t size)
+ 	nn = net_generic(netns(file), nfsd_net_id);
+ 	mutex_lock(&nn->nfsd_mutex);
+ 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
+-		nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb);
+-		nfsd4_revoke_states(nn, path.dentry->d_sb);
++		if (nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb))
++			error = -EBUSY;
++		else
++			nfsd4_revoke_states(nn, path.dentry->d_sb);
+ 	} else {
+ 		error = -EINVAL;
+ 	}
+@@ -2910,8 +2913,10 @@ int nfsd_nl_unlock_filesystem_doit(struct sk_buff *skb,
+ 
+ 	mutex_lock(&nn->nfsd_mutex);
+ 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
+-		nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb);
+-		nfsd4_revoke_states(nn, path.dentry->d_sb);
++		if (nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb))
++			error = -EBUSY;
++		else
++			nfsd4_revoke_states(nn, path.dentry->d_sb);
+ 	} else {
+ 		error = -EINVAL;
+ 	}
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 7afdf6ef6727..02883b22a70f 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -1000,7 +1000,7 @@ struct nfsd_file *find_any_file(struct nfs4_file *f);
+ #ifdef CONFIG_NFSD_V4
+ void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
+ void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
+-void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
++int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
+ #else
+@@ -1011,8 +1011,9 @@ static inline void nfsd4_revoke_export_states(struct nfsd_net *nn,
+ 					      const struct path *path)
+ {
+ }
+-static inline void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
++static inline int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
+ {
++	return 0;
+ }
+ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
+ {
 
 -- 
 2.56.1
