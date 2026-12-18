@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611272;
-	b=4xaYTQxfOYfBEjF3ihXrRo0Th7wqIFcE7VPPRmrlC6eYECw55/gwWQU/4boPlZGcvSZ8
-	 qNC8mOfmPsz4B8xk0G4VLJb3FWRbHijwCjO4U0t6ju7WLFv80IXlKXKa/rJ+5Hy+pJ1JV
-	 6VSjosB5jQCKYRnLRCH5jK7r5PFMLwjCErZJ9PfLKIHKMrQiWtNAho4F9Na5N5YsxPkhV
-	 4ViwolhZFAGBg5SK3gPL6E3mwqY0is5lRf/bzeog45I6FqqmHxrkzWgP5b3zhjsulbT40
-	 yUAeHN+IdfItU8nTPtk5f7DoR7TSpg1IrHlDyYsZ9YjSPc/3rVai+GhSLi/zCNk2DnA==
+	t=1797611849;
+	b=fsF2FlJi290dBXpV07IvRunRA5tidDonI9s29LPVzA6X74LqfsI1UBFGxn+ylefeRX/u
+	 xzlZ9nvLC+nZ2NFWgs1OuIILYNObWbSH2/qCPYjaeHP6sxtDpEaKLLNiUBcMS6QdCHgJY
+	 x32bGWC1y12EZ3O6HwDep+hn2mUhU4okcAfpHuvLKcUkmyZ0qYcTGJk5rQOGz9qTfkk6x
+	 w2moltz5HTiIkjO6gTBqAdknQ/gXuS8Fik5xX7hd6bRosfqQhMSf/rapr5LQmv7gZX+Jf
+	 ZI2alUHWuYCrlAHLpKSpLSVOtMNwT+nVxZBgJyct9BOF7DBGqMee0vfEQeyALRqnRjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611272;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=DJdRULX6Z/qYinr4DSqyS31EXK8xamMaQ21PHkQw+rQ=;
-	b=cm8b7GLKmNsWq3p8a/Np3EtcTjJZ73ZwJTHqQAymoNcKIBxwgY0ltl7DEfNiS6D9pQx/
-	 2J7iZt1cYFM3b5J88X4sDor6gDPaHFmv4piWsNQYpR00B13X7LfPWglCK5h7NHkHIrkAz
-	 w1bW4yb5QjuQkbNDS0cNcgJbFwEZNrrCMl54SQMwz2OydYWfxRE12sd6TnFamTibA8peP
-	 elyyrkaVfV5yMSvIhqg5C+o+Wl0cjO0yY8tI6yK7sFOA2i6zuqCigskgASflNfbd71Fuq
-	 Wp/FP+AiOpui/QHR1GiIjwn+MORUGU3OoeNIICp7KwW56ab2s2l1LHxdl7HhcZTb+UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611849;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+D3OJQrGmGZlZnqiBYjwlV7pVRPn+XWZyWCwglfEdXw=;
+	b=YxxVCC3IixuPtVTwRJnn+sWsM/zOY4eQ4YwMwe00z9hAgPNvRYgZcXw4CiM2lfkkmoXQ
+	 Y++HgmShOyh27hrB/i/fFDduG07X+ZHq+ntm6+pqdGusPw3MeCrsu/y868OJFSV51RV8G
+	 17agCnuDFnEVVapoRYYM/ybkWkRZhNyrnOk5mbwD4RV1EXbQccxMRasnhA+BhDfzKBcJw
+	 417UtGuj/j5GF/wA78wrJnfy382cNh7mKohMSfLkZ5dFs2PsuKxAkceslziUQrsZN2zir
+	 uA2UogmuErf5wxFOUWEY26hQWkR1UY2qPELQ3SQKdjGOnyC2h/zEhwxpsdbq1SupbLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k99IfNOj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c80Zy8yX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346D5606A683
-	for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 16:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0978A606A32E
+	for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 16:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k99IfNOj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBC01F000DB
-	for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 16:27:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c80Zy8yX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6861F000DB;
+	Fri, 18 Dec 2026 16:37:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611271;
-	bh=DJdRULX6Z/qYinr4DSqyS31EXK8xamMaQ21PHkQw+rQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=k99IfNOjG2f04C23cm9Dr4CPj/pHZAbtuzkPkBO1JpOsQQ4G5rdCspBme+Yu6v2bX
-	 7hECTYi6odkOurH1XkIYZS9VpeyXkHsAsGp60BFoGzePGX5r8JGo0ScFJcD5BusnjD
-	 vInGps3EphDR6Bw2ny69FytAXsnB0ANSmyHl/jIL5KMakkiImwoflN4o9/qTqjIrCe
-	 j8Vj/65/1AfgY57Vxe/cKVg783RjAHSRYqLNUBmzdChW1eDCPWRfHSvV/EjiMNZ8A5
-	 XcKiVwkvnDXU0argRfUPT1f1EQMsCTq9BTTEny+uyY8huCQxlyK6BvRFyWudUwapCA
-	 jh8nC9Qr/xdpA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 0A7CFF40066;
-	Fri, 18 Dec 2026 11:27:51 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 11:27:51 -0500
-X-ME-Sender: <xms:Bl8laxlXz5ovTd3f7kK9ywZyz_IEioNruiTGkzCzC3tWiFRxilit8A>
-    <xme:Bl8la3pfIwfLgUu4O5IgOAvie2wguDs6JCjmrGRgCg-1DS-KV32naHrF3QitEK5k3
-    JigoWHNIUTRAnrbl8_Bghcsz9VM_v9Fq0RQe3tpIRz6xRIBXFJ7g61h>
-X-ME-Proxy-Cause: dmFkZTF0cyLwMa5yzyeHfBbBqIWzZX4DSipt52JRsoSsPCljQIhssbhGvPNLLCG1n8bzp9
-    8yr/eHYTItuDa0oYpouvEyI6spNf5/QhNQCrFxaVKNFQ/uoMzwqjJM4+A2AnFacEHsLTTf
-    XG/kTVcuVoobhmbcCUABLT4kuufce9DFOUhHlVHd5PpwRFBFhgUHg6Q80JgqJFcCnlKeCy
-    d6e343mtXPOqXlTo1oo4Sznt6y+E8OVHt+con6bGLd8RkmkO3SiJfpbzrLroFi9INipymI
-    Oh/UOG5WEgwauTZOhYhqUm1R1slGwjnaDcIEyFHykjveo36BIx6L2ptUu1sDcnBd9CZeBe
-    NPGcny76xaUloj/CjKH/UR6fPowk1nUyTnOgxnRdpd7RuDsTANbBH9ezCfDm4LNk3xA2Dd
-    nr1qawEim8Uz5NqEuN8Z1zoKwnQnTcTSBqe5Y+VRZJjHLDfg9dqf34i1z+ovRwnf+IjO0O
-    3mSGjg9evH8Ckh9vLATip1jfzU+sgHi2sO/NcduyuE7NfrHKg4mBF8kITWYmcsd1uDadm8
-    mLjxDgXfPUKhK8ZBCxAFtVh43rE8iGsky0xUNitgylapk5lPjnAnmCiZ4t96WijzhkmRj0
-    xO/2aEccCiLWW67mOusg04JhSuMuDGs7gqQqxMNUmYOEsNltvKtiIsO4N81A
-X-ME-Proxy: <xmx:Bl8la4S28b_UTyfbg6DCJnD8grHdqWDXMMGP1P3xqPdJ0noSDb2exg>
-    <xmx:Bl8lazuXb8XlpX2NfU_5KRkLNPTL8GtaCDeF6xszA-cFozkPG9G1fg>
-    <xmx:Bl8la9bjjNCuTeuAJQk_hsaoiDNQobim_wNQy-k6lz37VkrVD-bhXA>
-    <xmx:Bl8la4sxj5vAVaRVycHQXaCyUEp2lFPVVF_hwMwGHQttV8R5fFBIeQ>
-    <xmx:Bl8la_GsM_QvZaAmSzkp90JGrVYYIx1OQfU_vlrzNvUs6bH_tJ_ouhp_>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id DBBE8780070; Fri, 18 Dec 2026 11:27:50 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797611848;
+	bh=+D3OJQrGmGZlZnqiBYjwlV7pVRPn+XWZyWCwglfEdXw=;
+	h=From:To:Cc:Subject:Date;
+	b=c80Zy8yXPVJ9fjjHursivPxphprMltBvBptqIdOSwcXEhCiy6dPPd2sH+cnFlxIw1
+	 2sgQxtoL9wO6ictchRANJi75OxMlRL+uA12jczkzn6xb12ONTPKOyA3btyZxt4h/1c
+	 8Fw4mfIeKfGSC44y1CGKBnHEL4jKDbAKhfEmnT9k9T5Hna2oTY7XD3kGhiwkkaHlmb
+	 CujF3HJvYtB0FmbzQT5U0J3yRD7ea/WVX9luWgWKxBjnazr7W9s3jIUPmqWCzKN0/B
+	 NwJWxf/ztLIPzYEnTDTOIBKrYi5kfiR9BI4id+mre7iE9097rlEDYn6shYtatdX6vm
+	 YMMWdzXruoX4A==
+From: Chuck Lever <cel@kernel.org>
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-nfs@vger.kernel.org>
+Subject: [PATCH 1/2] NFSD: Do not grant a layout or delegation from a revoked stateid
+Date: Fri, 18 Dec 2026 11:37:26 -0500
+Message-ID: <20261218163727.487111-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,56 +59,70 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A5CVKzIX8g2g
-Date: Fri, 18 Dec 2026 11:27:30 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Zorro Lang" <zlang@kernel.org>
-Cc: linux-nfs@vger.kernel.org
-Message-Id: <a3232380-e06d-4573-a61c-1f9fb8ab89a8@slotpi15m67>
-In-Reply-To: <ax5zKS6O7HHO6mLH@zlang-mailbox>
-References: <ax5zKS6O7HHO6mLH@zlang-mailbox>
-Subject: Re: [Possible Bug] NFSv4 20+ min client recovery stall after server-side
- exportfs -u
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Zorro, thanks for the detailed report.
+An administrator can revoke an open or delegation stateid after a
+LAYOUTGET or OPEN has looked it up, but before NFSD copies sc_export to
+the new layout or delegation stateid. Revocation clears the parent's
+sc_export, so the new stateid is created without an export.
 
-On Sun, Dec 13, 2026, at 9:46 PM +0800, Zorro Lang wrote:
-> When an NFS export is removed (exportfs -u) and re-created while the
-> client keeps another mount of the same server alive, the server sets
-> SEQ4_STATUS_ADMIN_STATE_REVOKED (0x20) for the affected state.  The
-> client's state manager then enters a recovery retry storm
+find_one_export_stid() skips a stateid whose sc_export is NULL.
+NFSD_CMD_UNLOCK_EXPORT therefore never revokes the new stateid, whose
+open file pins the exported vfsmount. Unmounting the file system fails
+with EBUSY until the client returns the layout or delegation, or NFSD
+expires the client.
 
-NFSD sets that flag in every SEQUENCE reply until the client has sent
-FREE_STATEID for each revoked stateid. Each time the NFS client sees
-the flag, it schedules another state recovery pass, and opens wait for
-the state manager to finish.
+Fail the layout allocation or the delegation grant when the parent
+stateid no longer has an export. LAYOUTGET then returns NFS4ERR_DELAY,
+and the retry finds the parent stateid revoked. OPEN succeeds without
+a delegation.
 
-My guess is that the NFS client has forgotten one of the revoked
-stateids.
+Fixes: 2eac189bb059 ("NFSD: Add NFSD_CMD_UNLOCK_EXPORT netlink command")
+Signed-off-by: Chuck Lever <cel@kernel.org>
+---
+ fs/nfsd/nfs4layouts.c | 5 +++++
+ fs/nfsd/nfs4state.c   | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-
-> 6. Server side stays healthy throughout: nfsd threads idle in svc_recv,
->    /proc/fs/nfsd/filecache drained (lru entries 0), no XFS errors,
->    xfs log head/tail normal.  The stall is purely client-side.
-
-Could you collect the following on the server, as root, a few times
-during a stall and once after the stall ends?
-
-  # grep admin-revoked /proc/fs/nfsd/clients/*/info
-  # cat /proc/fs/nfsd/clients/*/states
-
-A network capture of a run that stalls would also help. Please start
-the capture before the client unmounts the scratch export, and
-capture full packets:
-
-  # tcpdump -i lo -s 0 -w /tmp/generic-672.pcap port 2049
-
-I'd like to see whether a CLOSE or DELEGRETURN compound fails with
-NFS4ERR_STALE around the time of the "exportfs -u". The first few
-minutes of the stall are enough.
-
-
+diff --git a/fs/nfsd/nfs4layouts.c b/fs/nfsd/nfs4layouts.c
+index f57370448565..d6d437f08bd6 100644
+--- a/fs/nfsd/nfs4layouts.c
++++ b/fs/nfsd/nfs4layouts.c
+@@ -373,6 +373,11 @@ nfsd4_alloc_layout_stateid(struct nfsd4_compound_state *cstate,
+ 	nfsd4_init_cb(&ls->ls_recall, clp, &nfsd4_cb_layout_ops,
+ 			NFSPROC4_CLNT_CB_LAYOUT);
+ 
++	if (!stp->sc_export) {
++		nfs4_put_stid(stp);
++		return NULL;
++	}
++
+ 	if (parent->sc_type == SC_TYPE_DELEG) {
+ 		rcu_read_lock();
+ 		ls->ls_file = nfsd_file_get(rcu_dereference(fp->fi_deleg_file));
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index e8b9a5fc7ed6..cfd189858fdd 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1426,7 +1426,8 @@ nfs4_put_stid(struct nfs4_stid *s)
+  * Context: Takes and releases the client's cl_lock. Does not sleep.
+  *
+  * Return: the svc_export, which the caller releases with exp_put(), or
+- * NULL if @stid does not have one
++ * NULL if revoking or closing @stid has already released it. A stateid
++ * created without an export is invisible to NFSD_CMD_UNLOCK_EXPORT.
+  */
+ struct svc_export *nfs4_stid_get_export(struct nfs4_stid *stid)
+ {
+@@ -7255,6 +7256,8 @@ nfs4_set_delegation(struct nfsd4_open *open,
+ 	nfs4_delegation_record_grant_slot(dp, cstate);
+ 
+ 	dp->dl_stid.sc_export = nfs4_stid_get_export(&stp->st_stid);
++	if (!dp->dl_stid.sc_export)
++		goto out_clnt_odstate;
+ 
+ 	fl = nfs4_alloc_init_lease(dp, 0);
+ 	if (!fl)
 -- 
-Chuck Lever
+2.56.1
+
