@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598012;
-	b=Pn2oIOVbJNHj8gnFSvnlW4QlACCprsutNSHImH4MPhzZ+Dn0JlaE5ObSbWP/RCSRBX+U
-	 1U2PG++03Dng4suN7TG2AjECaXlKjo/ayR9U+jD+OmzlszGVzTNp3U9zzmkq+ApblxTNh
-	 ZIayhyX1ajCGRjhvN5btNEvvnLvzswy6DQzh1Vww3ZE65yq/1Z6h+zGhUj4LreO5ICo3l
-	 6qmsFXcvASrm6jAt/BQ8/y+8+9pLf0MZF+kB8S6kjjX8qvK1ru5LyK8RS8EXFRq02IfZ6
-	 kcvbo7mvpjXDy/0H1SHGhpcGZgQ9ZTRqDHgXKN95n7S7T46lYmbTDvHl5UJRcrEbbTQ==
+	t=1797598013;
+	b=2mef2iCHH+u9byoTte7Jw+MSRnw+8CF0vnAEAA7DeduE10pM7xmUyxpUnY6BcXZC6UjD
+	 x1OuYMHGBh85fwxYnjl+w7bq0am+4rtsFyRiEMrksgwGoRQeI9f4Cuv3v/6J9oDHZQoVa
+	 GwavWLIqsnxxW2TOf+hTP4PlXojlBFFqzKvqwA6r3VeXbM1KllHqYwzZP/ZBy3malL4Sm
+	 StdCFHijMSykh00u85KdEmTSuunNkqvNNqz5VkoG+TSwXyLizuWglHak7C64bGvB2mSfc
+	 atphUam7eYyzOBbGHqcTKSBtCAEM7fy0ru2myTG4JeZE5HsHECqL8Z2V/zn4ufjMbyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598013;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Kd5K/baEoEiKnZYg5+oGoTIYjar3CDH6t/kZX0dexok=;
-	b=t/KGtUluuixDJqzNUX1VYXIrsEP9nooXGslm+NGCsTV3URcPPOVTmAP3KkfPMc4dqDt7
-	 eabgH8z6Bt5Z6xc5TOwRNWASMgE1UwW6U9k0vpJook+hIkn66IejsF1WPH6F9dXzqUOpm
-	 PYY4hteyyuL9XlPalS8dI5ruTOAxqLWjjLIObylPOG9tu6e1H2Z90867qQrjVHNIaGJ5g
-	 1BbW9m5i4RPVZ//oeJ6VnspRyQWyF+LOs8MMLAFQHDOvxLXBuygHvIVw62LVSq13sQVm6
-	 bDpZyBOLsuGtj2v+WtZpPsRuCo+zOzCjrgwl8aYtPqhZTKNyMiw7sc2rxXBQBxD3cDQ==
+	bh=62bbfPcWD0uKxp7dglyVdim2MLE9In7E8hWbGAlTQm0=;
+	b=fHNAQQdIve8EHpw62LB/WLlHYSKmLnGGS+ZqpYS7L93JeJShszinweQ7xu/sbgXIpNbF
+	 qDU+6LA5AQyVPg0M5la7mkbBV2CaWZkKZzH+R3ZpmI3xMzAQVgXv6OEG3UT/5ivNPVgH7
+	 +jMeU9wIcapmfA7YNmggbAxiToQeQYx1EOBK8zjYAsH6MS9bU0cKKArc/5j4PjP30gf14
+	 LLdWaM8+3RRPj9LPawW4bIlDMZoUWI8J5V2dls3F/Q3/niyyyqaa3KiIxhkE/1Fp6ku9S
+	 sceCUve/UTA6wEbDCQCWhNHgVhvZkEJ7wcmnBbT9s9bBoYYalxAKDGLcAe6U3/FmH0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdbLxkuu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e10H1GGc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EED1606A33F;
-	Fri, 18 Dec 2026 12:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395ED606A69F;
+	Fri, 18 Dec 2026 12:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdbLxkuu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB811F00ACA;
-	Fri, 18 Dec 2026 12:46:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e10H1GGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2617A1F000E4;
+	Fri, 18 Dec 2026 12:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598011;
-	bh=Kd5K/baEoEiKnZYg5+oGoTIYjar3CDH6t/kZX0dexok=;
+	s=k20260515; t=1797598013;
+	bh=62bbfPcWD0uKxp7dglyVdim2MLE9In7E8hWbGAlTQm0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=EdbLxkuuqYk5KaT/rIgsVqyqoxe+fnCtshLOXRt49hfVY3PoOXyfreB1PLEvG2HUQ
-	 5W5AKd+moaxUGoZScUn2YegX+pEoGGdKQXZW0z6MbehF2OB8N4K1/4Wz3FQH3+5UTE
-	 nXLr0S8wuVCWYH6qW9q2qlCyx6gsQad2poSCNVXL512aMGsYN9zNC9MJev3K/1QuC8
-	 R3xYAUJ9JGgWDBEd7nrx48qgTsuzazrLatVrd10LoicC6+K37I8E1X8mH1EWIZH6+I
-	 97cFlK2YFmtTeH6yQN6iiWPjXxAVpCXGMssQL+2fGxyuqWZWZKem6gKSrD+0Ohth08
-	 WWzViSFNB28Fg==
+	b=e10H1GGcgtM1mO+whASauq3WfcWGyN/S0dblcwHLZToCCpuihQeX4QFZ2cJZkdDCm
+	 lNFST4O/gDKYXryxIO0ffXBHo11OLUXXaDX4+XXie2E49yOHs4vgohRipdR8AQlibf
+	 R4l+HUfyG5mFlO8rkY1RkDNEFOJnm7q+tMFHOiaPI+3zjPOVMgVSYrPCF5AxWiTlpk
+	 ci5oarErbhWurBzCP1eMe8AzKGNLYyW3N1JKJG0tqnSlNy1Ur0d8cxbqu3+roJM1Om
+	 7HQkncObFG3I5k4Hxhjv7hwDj+eUumpOiorZXWuxsvGuo6n9cV8W3oG1x82yNnyAa2
+	 RSz8DzVrpTMIA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:23 -0500
-Subject: [PATCH v3 14/26] NFS: add a nonblocking mode to
- nfs_lock_and_join_requests()
+Date: Fri, 18 Dec 2026 07:46:24 -0500
+Subject: [PATCH v3 15/26] NFS: add nfs_discard_folios()
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-14-1da701b0b38a@kernel.org>
+Message-Id: <20261218-nfs-write-congestion-v3-15-1da701b0b38a@kernel.org>
 References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -67,156 +66,151 @@ Cc: Tim Menninger <tmenninger@everpuredata.com>,
  Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
  linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5196; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=fVztXpyMkZLeJ8JOeNaL7u0b0YEj8wxzK4jf7vRq8Y8=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsn0/5iCzewTihcyg/rv8/XuXOAkSzU1xh0Z
- a/j7fwU002JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJwAKCRAADmhBGVaC
- FcyfEACxKz/Pdk1Psny0m/bQsjvyCknM7R5x54YfvPdybQI/tvDwgbDGfp585R4dPtjtfvUm5Uv
- dpNqcquHiuJXA2VRtW5s5eBE2Jd47sjJ6KPQKE+6fwsJ5hbkT8/q9tDJsnpZztZz4/2eKNf6oF/
- iDNjgv7FIfD9/RHRvouHskTwwTfE1MAFV+mRF14NoWc6x6Cz9QMwmZc7cuYxMPZYqC3A9q6DEwt
- ztdvKkBybZqodRKTrCSyBDr6PFtC0ODxviJdi08LFh/324OISKdtTJ8O32bNOx6FZciDjSesLuq
- 6mNWtsTM1wflPVjWr1T/9Rmx5r47ECQ0riUEDvEGnYgoo8HH/aAwinn8dBFvfA5OkslsBVDYZxa
- WsdT8Tc+hyq76wweQxqFL8zGt+DqJ7pZB48oxQ22USEoGqQE4lBUJqsJnE7CUYpqnGF3XK1EkrA
- yY3ejMdhZ/zWQsIdMYkW8p7FUyJeZgYLHIQX8IA67G+nfwhJoxtjQQkB1xN/pzpSOW9SUK/k9wP
- rjaXps5kmtTa3MVowQ0mbSCdxTad0h+R3cfPnbdKkEhWuwJNnRJvxi2mbyvxJMRQ3Z5SdR4SXf4
- eZZuVJQjn4CBI/VLJD2Lj2PMmC4uvZanTJJZfcJTkRGsyMYtR6RY3booLK1ERlPMGj9ZO/TNbn3
- h02/K5CfSUUtqGg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4905; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=+3XRUuCwFj+4MkqTXjFi6AAx53iT8jt6QoyhCGFekrw=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsnKhRl+ZVfjoEdFgYhvhMzzPZDZqS1HSsJD
+ CvkOBtYROqJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJwAKCRAADmhBGVaC
+ FfaJD/9OuQtUCApAcRrnRDgKojrzKZCVDU4U7nmMfP/D+PxM7rqESE92mWsaHMR+SZURrnHgDkV
+ e/4LHw5u9rsO8y4JqTkAggSYS6iydPqH/gcLl5tOevFu2M1erNpvpD0N1+iySaYpl9K+/iG4B8e
+ PC7ep5Fs/2A0DTYNsbQDwcPk/6I+g8U2VwYbgdCGPmiXBu9FS2LR3GzgUsUNu7xWH5jjqScb7WS
+ 97IlTftk2SX4ujO477ewPYHJV37fCM5n2EuF2i2AaI8KzHIX6neNLNOcrizz85a16VN0/kUowDi
+ 8v6s5RtNrnv0HrUWGovnFyKnB/UFuK6i5+3hEAGq6B/SJofdZ/mSLPVQnGVArdTEMUVXEhHTace
+ oTKk8Bu4EywZ5xOUD4njFhHNhUVFL6GiViF9QNFd4PxuAyODa122kXIUEDBSlM+W0yTd37X2jEo
+ L1YT6zN5W45ijJ/n0qwLfS6i1Dhz77XGZE48uzlBob7m0Xm4VgrCA1YMEfjAyWnaWT/WVp/bhT/
+ WfakFZJ+lgsf2kgC7k6GXU3mnIJjpiw67cZ6ikOfoUatrk/pdfmdOVQTh8Gcp2jmDjl/Kadqwvi
+ Ds50wPo4O0/SdKLw2rxZbFVjRuWBQgv5A5Cn1xaNstkHlYGHTt/IgbS9w49wpVmR2/qZjH+PRv2
+ 2VofAl01z1WW1HQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-nfs_lock_and_join_requests() waits for each request of a folio's page
-group that someone else has locked. A WRITE or COMMIT in flight keeps
-its requests locked until it completes, and a COMMIT lasts until the
-server has written the data to disk, which can take seconds.
+Add a helper that drops the cached writes of a file whose data nothing
+can read again, such as a file whose last link has been removed.
 
-Add a nonblock argument. With it set, nfs_lock_and_join_requests() and
-nfs_page_group_lock_subreq() fail with -EAGAIN instead of waiting for a
-locked request, after they unlock what they have locked so far. All
-current callers pass false, so there is no change in behavior. A later
-patch uses this to drop the cached writes of a deleted file without
-waiting for the I/O in flight.
+nfs_discard_folios() cancels the write requests that are dirty or
+waiting on the commit list, and then drops the folios that are clean.
+It doesn't wait for I/O that is already in flight. A COMMIT in
+particular lasts until the server has written the file's data to disk,
+which can take seconds and is wasted on a file that is being deleted.
+So it skips a folio that someone else has locked, a folio whose WRITE
+is in flight, and, with the new nonblock mode of
+nfs_lock_and_join_requests(), a folio whose requests a WRITE or COMMIT
+in flight has locked. That I/O finishes on its own and releases its
+requests.
+
+It shares the code that cancels a folio's requests with
+nfs_wb_folio_cancel(), which waits instead of skipping.
+
+There are no callers yet.
 
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/write.c | 35 ++++++++++++++++++++++++++---------
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ fs/nfs/internal.h |  1 +
+ fs/nfs/write.c    | 68 +++++++++++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 57 insertions(+), 12 deletions(-)
 
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index b994cb37368e..a16637ec5ff4 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -656,6 +656,7 @@ void nfs_write_congestion_charge(struct nfs_pgio_header *hdr);
+ void nfs_write_congestion_uncharge(struct nfs_pgio_header *hdr);
+ int nfs_flush_nowait(struct address_space *mapping);
+ void nfs_flush_async_init(struct nfs_inode *nfsi);
++void nfs_discard_folios(struct inode *inode);
+ extern void nfs_pageio_init_write(struct nfs_pageio_descriptor *pgio,
+ 			struct inode *inode, int ioflags, bool force_mds,
+ 			const struct nfs_pgio_completion_ops *compl_ops);
 diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 6ab243727f58..d579c5e2ccb2 100644
+index d579c5e2ccb2..7271057d5a72 100644
 --- a/fs/nfs/write.c
 +++ b/fs/nfs/write.c
-@@ -701,13 +701,15 @@ nfs_unroll_locks(struct nfs_page *head, struct nfs_page *req)
-  * nfs_page_group_lock_subreq -  try to lock a subrequest
-  * @head: head request of page group
-  * @subreq: request to lock
-+ * @nonblock: fail with -EAGAIN instead of waiting for a locked request
-  *
-  * This is a helper function for nfs_lock_and_join_requests which
-  * must be called with the head request and page group both locked.
-  * On error, it returns with the page group unlocked.
-  */
- static int
--nfs_page_group_lock_subreq(struct nfs_page *head, struct nfs_page *subreq)
-+nfs_page_group_lock_subreq(struct nfs_page *head, struct nfs_page *subreq,
-+			   bool nonblock)
+@@ -2591,20 +2591,20 @@ int nfs_wb_all(struct inode *inode)
+ }
+ EXPORT_SYMBOL_GPL(nfs_wb_all);
+ 
+-int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio)
++/*
++ * Cancel all write requests of @folio, which must be locked and not under
++ * writeback, and clear its dirty bit. With @nonblock, fail with -EAGAIN
++ * instead of waiting for a request that I/O in flight has locked.
++ */
++static int nfs_folio_cancel_requests(struct folio *folio, bool nonblock)
  {
- 	int ret;
+ 	struct nfs_page *req;
+-	int ret = 0;
+-
+-	folio_wait_writeback(folio);
+-
+-	/* blocking call to cancel all requests and join to a single (head)
+-	 * request */
+-	req = nfs_lock_and_join_requests(folio, false);
  
-@@ -715,7 +717,9 @@ nfs_page_group_lock_subreq(struct nfs_page *head, struct nfs_page *subreq)
- 		return 0;
- 	while (!nfs_lock_request(subreq)) {
- 		nfs_page_group_unlock(head);
--		ret = nfs_wait_on_request(subreq);
-+		ret = -EAGAIN;
-+		if (!nonblock)
-+			ret = nfs_wait_on_request(subreq);
- 		if (!ret)
- 			ret = nfs_page_group_lock(head);
- 		if (ret < 0) {
-@@ -730,6 +734,7 @@ nfs_page_group_lock_subreq(struct nfs_page *head, struct nfs_page *subreq)
- /*
-  * nfs_lock_and_join_requests - join all subreqs to the head req
-  * @folio: the folio used to lookup the "page group" of nfs_page structures
-+ * @nonblock: fail with -EAGAIN instead of waiting for a locked request
-  *
-  * This function joins all sub requests to the head request by first
-  * locking all requests in the group, cancelling any pending operations
-@@ -742,7 +747,8 @@ nfs_page_group_lock_subreq(struct nfs_page *head, struct nfs_page *subreq)
-  * Returns NULL if no requests are found for @folio, or a ERR_PTR if an
-  * error was encountered.
-  */
--static struct nfs_page *nfs_lock_and_join_requests(struct folio *folio)
-+static struct nfs_page *nfs_lock_and_join_requests(struct folio *folio,
-+						   bool nonblock)
- {
- 	struct inode *inode = folio->mapping->host;
- 	struct nfs_page *head, *subreq;
-@@ -760,7 +766,9 @@ static struct nfs_page *nfs_lock_and_join_requests(struct folio *folio)
- 		return NULL;
- 
- 	while (!nfs_lock_request(head)) {
--		ret = nfs_wait_on_request(head);
-+		ret = -EAGAIN;
-+		if (!nonblock)
-+			ret = nfs_wait_on_request(head);
- 		if (ret < 0) {
- 			nfs_release_request(head);
- 			return ERR_PTR(ret);
-@@ -778,16 +786,25 @@ static struct nfs_page *nfs_lock_and_join_requests(struct folio *folio)
- 		goto retry;
+-	if (IS_ERR(req)) {
+-		ret = PTR_ERR(req);
+-	} else if (req) {
++	/* cancel all requests and join them to a single (head) request */
++	req = nfs_lock_and_join_requests(folio, nonblock);
++	if (IS_ERR(req))
++		return PTR_ERR(req);
++	if (req) {
+ 		/* all requests from this folio have been cancelled by
+ 		 * nfs_lock_and_join_requests, so just remove the head
+ 		 * request from the inode / page_private pointer and
+@@ -2613,9 +2613,53 @@ int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio)
+ 		nfs_unlock_and_release_request(req);
+ 		folio_cancel_dirty(folio);
  	}
++	return 0;
++}
  
--	nfs_cancel_remove_inode(head, inode);
-+	/*
-+	 * Waiting for a subrequest drops the page group lock. Cancel the
-+	 * removal first, so that the group isn't torn down meanwhile. Once
-+	 * cancelled, it can't be undone: a nonblocking call, which may fail
-+	 * here, holds the page group lock throughout, and cancels after.
-+	 */
-+	if (!nonblock)
-+		nfs_cancel_remove_inode(head, inode);
+-	return ret;
++int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio)
++{
++	folio_wait_writeback(folio);
++	return nfs_folio_cancel_requests(folio, false);
++}
++
++/**
++ * nfs_discard_folios - drop a file's cached writes without waiting
++ * @inode: inode of a file whose data nothing can read again
++ *
++ * Cancel the write requests that are dirty or waiting on the commit list,
++ * and drop the folios that are then clean. Skip a folio whose WRITE is in
++ * flight, whose requests are locked by a WRITE or COMMIT in flight, or that
++ * someone else has locked: that I/O completes on its own. A COMMIT then
++ * releases its requests, but an UNSTABLE WRITE leaves them on the commit
++ * list, for a later COMMIT or the eviction of the inode to release.
++ * Waiting for it would mean waiting for the server to commit data that is
++ * about to be deleted.
++ */
++void nfs_discard_folios(struct inode *inode)
++{
++	struct address_space *mapping = inode->i_mapping;
++	struct folio_batch fbatch;
++	pgoff_t index = 0;
++	unsigned int i;
++
++	folio_batch_init(&fbatch);
++	while (filemap_get_folios(mapping, &index, (pgoff_t)-1, &fbatch)) {
++		for (i = 0; i < folio_batch_count(&fbatch); i++) {
++			struct folio *folio = fbatch.folios[i];
++
++			if (!folio_trylock(folio))
++				continue;
++			if (folio->mapping == mapping &&
++			    !folio_test_writeback(folio))
++				nfs_folio_cancel_requests(folio, true);
++			folio_unlock(folio);
++		}
++		folio_batch_release(&fbatch);
++		cond_resched();
++	}
++	invalidate_mapping_pages(mapping, 0, -1);
+ }
++EXPORT_SYMBOL_GPL(nfs_discard_folios);
  
- 	/* lock each request in the page group */
- 	for (subreq = head->wb_this_page;
- 	     subreq != head;
- 	     subreq = subreq->wb_this_page) {
--		ret = nfs_page_group_lock_subreq(head, subreq);
-+		ret = nfs_page_group_lock_subreq(head, subreq, nonblock);
- 		if (ret < 0)
- 			goto out_unlock;
- 	}
-+	if (nonblock)
-+		nfs_cancel_remove_inode(head, inode);
- 
- 	nfs_page_group_unlock(head);
- 
-@@ -826,7 +843,7 @@ static int nfs_do_writepage(struct folio *folio, struct writeback_control *wbc,
- 
- 	nfs_pageio_cond_complete(pgio, folio->index);
- 
--	req = nfs_lock_and_join_requests(folio);
-+	req = nfs_lock_and_join_requests(folio, false);
- 	if (!req)
- 		return 0;
- 	if (IS_ERR(req))
-@@ -1595,7 +1612,7 @@ static struct nfs_page *nfs_try_to_update_request(struct folio *folio,
- 	trace_nfs_try_to_update_request(folio_inode(folio), offset, bytes);
- 	end = offset + bytes;
- 
--	req = nfs_lock_and_join_requests(folio);
-+	req = nfs_lock_and_join_requests(folio, false);
- 	if (IS_ERR_OR_NULL(req))
- 		goto out;
- 
-@@ -2583,7 +2600,7 @@ int nfs_wb_folio_cancel(struct inode *inode, struct folio *folio)
- 
- 	/* blocking call to cancel all requests and join to a single (head)
- 	 * request */
--	req = nfs_lock_and_join_requests(folio);
-+	req = nfs_lock_and_join_requests(folio, false);
- 
- 	if (IS_ERR(req)) {
- 		ret = PTR_ERR(req);
+ /**
+  * nfs_wb_folio_reclaim - Write back all requests on one page
 
 -- 
 2.56.1
