@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598018;
-	b=zPJz0YLL0x5o4ZQmZ7+oIoTBDyAaTKbTRO9Vp84EKj47wRTQ78G82K+4QvgsmD7GbNqo
-	 AN0/6/VIIgN2N0TjOO8YNx1wBZWQ367/o+7R8PGlB4B8QW2DXwncdGa4i5gE9lcUzt/Ur
-	 O6gbWuEe8vuuYBhR5vAu3kLbrahtqxhbR6+XsnxIfOrA0GDxT2f1sp5UHDiPk5geJ5//A
-	 zXittMO7vheGrs7dQX2C24VyNF+cdd35LTbbxtgkLstjwpFZHxXYOTBDxc+XvxqXRqxnJ
-	 veTUFms6p9i3IoGRDvIZTpd/Wj4zsJSpn/DvqMlYpWm9zhHQTLTnizu52uirtSeaiVA==
+	t=1797598019;
+	b=jkrQa+gePBfiRmDBJB6f8LYgB8HkQAJk72Uu2+/HOLsxSfeFTUdH4nY5aM38ftf95HAL
+	 2P1KTck9FnoZ96iMn5mqLvqnxpqBVZkiutgTYC3P39LYYJIPC/vZbNsKbdslO01c5FxmX
+	 xMre7Ee0ZaXLZF4lA8KMk4gXzEXiUmankgeiNiVWraUyCuK7221pYOMrw6O6EWBOf8Dw+
+	 8gg34g8Tia3V8vqQh2KpbUVg2U+GX3zytTBe5CeEDxB3J+hdt1KWPgslHdnyQCcRKcNop
+	 Jl+kZQmkD1tJfbiOvHoOwov/gDOecO5Nv3UowjkQWEdjDr8C1WtzIe/Hd3QKYNNHqrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598019;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FIWLnE/PB50lrrNkTHPz7VqRKUxMIIZiLU0fzJlUs00=;
-	b=WZtq4AjYlbjjjtpPgpeSqBJ5CHHv7wkEKEqy8U/WHKhx4/cImW2DzCD7xZI1Q8PRXT2s
-	 YLuFdo6F4zj05uaVkbJ30l2hPVuB1sAr9aghO8pbi3mwZoxf66Z8p7tg9Yn5nsQ4+jDFU
-	 mOHMe3OnFxAafh+gcB20y8LOUD/MqpoAjiIOT75wotqywBGKHd8Fqc9Z4bEd8QZVLgtse
-	 kENh0JJ4rPQmTBbYa2XxQj6mJ8EA4ZFyL7vonQkuGCIlHFnNcYBc8N/sbaPoylTypIJrF
-	 XsUQ2WeKwajiZ6W8xA6XodEiHrI4abABkxtzMGTWvZUDjwP+GoxYvy6chI4SCmXfLzw==
+	bh=cnd28NAacSjgDmfa3hT381hgftCOEocRdWmsa+z1/hY=;
+	b=s3Rp256M7WGGTcf04VBhKStUz2VKNa7oIic8LX1PYVc8mMDbmOfZDw/D4Ac48N4vGINw
+	 FZjkEtJqAsvWNe639skHuN0+b2livcxMED5hgW1Soc2ug1mxZ4+OUQDY6zXTX4G5KzNXN
+	 TmJuhUOvTayYNFUw+xQtQw00eEINE1cfd59KD980SUn5cHKk1JoQlRq3tyvK/1a608Zfl
+	 0y2+9TwrSf3WA2Z+0PAa0H/FwV1+jz7Xzf3UoaQwJpG+vKotkMu5AAJwqNI8TqvAJhvT6
+	 C+f7a705K3owJzjKrRV1t0/lgLlZYbg1r4HsBZ8V3TpkaxePpyhAjqczVtMTkUXveig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+roLr6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mICQEn+z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29E0606A69A;
-	Fri, 18 Dec 2026 12:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1909F606A68C;
+	Fri, 18 Dec 2026 12:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+roLr6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAD11F000DA;
-	Fri, 18 Dec 2026 12:46:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mICQEn+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0527D1F000E7;
+	Fri, 18 Dec 2026 12:46:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598017;
-	bh=FIWLnE/PB50lrrNkTHPz7VqRKUxMIIZiLU0fzJlUs00=;
+	s=k20260515; t=1797598019;
+	bh=cnd28NAacSjgDmfa3hT381hgftCOEocRdWmsa+z1/hY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=T+roLr6+Fl0FkvtZCE/FtLyIFK5FLQ0V6MjVaTFepzns2+xRsn6TAYnQ0GFPkLrGT
-	 rScIZFYezWkVh5Jjt/hakAAWDEqevEgXMtBTM5Q0thUua7Sw4GJlvpr9X/aSIu0rsO
-	 JdRdnB3DAQw0D6cxAZhIwtxSSPbIehu3IFWinMEyU9omvtoAF9rA4LQKU5hOI8ntZn
-	 tuebufYZOqZSFeTzbiZVBis4E7aLr8V882lpsUpJOHnE+lMFgDH1IC/PXo9hXv+DrV
-	 4IKJaq3+8y74JRCNQUPCfEp9lkpHR4YuFQcoOHiQD8+ZHOaVVmQMZzcauIj0ArP1AS
-	 wZt/Z5TfwEdXw==
+	b=mICQEn+zO3wf0mqSnC66sidizaCGTdVPMm1JOv9EfFhI4sYzqodlbmOWKxkULDb5E
+	 s5i6QhErMTRpICyssE82ZaylnAjN7U1woLkTQAEg1Lf+qI+PhpG/XGKAdrpiNZn7w9
+	 ORxPOG5PhCf3wYPXMsnF9sB5rpGYCkvF/B5qukwIQtbWE+Hn0Hrf2wIpPJBNAOmMjC
+	 bUrxXPRVSESK7CXECdV9TEmWtH72YUkPmkgcrEIAunG+gcN+wVFda1D5jpcx/cxDq0
+	 Emj8Fu/8/jN08C9zIpr/Vnd+fp27/mPPZhEixSUr7NJGyMIYHp2q3DUloSrCznq1w/
+	 0VZFkRrWMiBAA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:28 -0500
-Subject: [PATCH v3 19/26] NFS: discard the data of a file that rename()
- replaces
+Date: Fri, 18 Dec 2026 07:46:29 -0500
+Subject: [PATCH v3 20/26] NFS: count an inode's requests by close
+ generation
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-19-1da701b0b38a@kernel.org>
+Message-Id: <20261218-nfs-write-congestion-v3-20-1da701b0b38a@kernel.org>
 References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -67,152 +67,280 @@ Cc: Tim Menninger <tmenninger@everpuredata.com>,
  Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
  linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5166; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=kFmlvE0QkU3qC2BiZGWNURfhOHs9IqjANEpEXcKLIjI=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsoV7xHTCGZwxGamXax9LQ8YCINga27IZWey
- DFnpFu5BCOJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrKAAKCRAADmhBGVaC
- Fds9EACu3xGoGhVfBLzoJCYexsF7dgfLjrIxr/UQPOQI21f/oflTkIWfTsCTPMy2a1aSF+jSxoR
- clqLuB5H9MGculBP+W/g/kwNELpU7dFjb+Vf65AqdunSvH4kAmrNRCTA0ku4/a8cdyUEJ+n5nvb
- kM9Ha0VUft1BJaS5gkEnCjRcIOrlpTmFl0NTfXkcc0Udi2AmxXvXRmUnsD8zeCgCnRNs/+66cHA
- uxvmBQrWto/UFNT0RbwzgAZ29Z0h7+CUNgR1YYQvOgh0mmyWBArVqNylRpJwww39K0uqJ0/HHlj
- GMcWjZ+TIySDYNDROMGC/HEi+1xC0JqWj+y1QQkUBLCqUl3PV+3POX7EimixmyJc/RPHOGctoRI
- 8rzoUCSLLtny0LNbHWeG2UNNTh3GJetbBwwETZ+fJhOLdkEQlElV6iDVAZkUy8fl6sT0hPgRBl9
- 9KIcrvPpDdew4MwxkqtA4QwxlthRJQGsZkA92fYvKROrlbzwN5yDJ8bX4ZwDMFn6lJvsDIJ2OpS
- SC3eLf+Q1nF3DV1hO5HXRvD9I/Wz03oVRRJNQG4K3mrxVueaaJLJ941tsVeccxW1+YPOdmypxbj
- 1+zcYv5Nvl2wPlRZqqnwlNK3i0nA3sgg3F9aXzuPidXm1PMECmFIuRp7TcG4MEZEMMmW24uMZC3
- du/J6rBSdC8FrFA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10496; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=iBPqk21tZE4n+bDvBuxZhJXk3+CByTE6xb8RJuGzMXQ=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSso61tdiqPyp0gRnpv259s97Dh8ckbFgxwjh
+ 5pUWc9OOtCJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrKAAKCRAADmhBGVaC
+ FcVdD/0bAGV8CzmmTphwGO0m1pqiVY0EbJK6tKfLiU5z1CNmHoBxNnMm4xQv4mzeKBfbW74muud
+ 0Sn7fEheIAbiWFVjmOlM8KIeKvU19nArzxKZvRDajpVl6GqeN4ygAIT2v4tYK+GFuKqpEwwrOEE
+ oDeCIdr9mMYrXrMPEE4Q0GV6z3SikrFBul3vL26JW6CKm1awOS3oZhZs7qYoOw1w6O8hgYnrFBi
+ KmT0lVZsyMKs+pth4c3tgLpkvek9maohL/R5qplhEUAsPj997hhVC50GVg0BAipbhS5GrwzH6js
+ mJyb+ul9dV4sPnuiTbfvOMVuTr4TdRqD/ZDz7hTWWugwGz0zKcyDqxzbyvfDz9n+7rHw0a3/h2F
+ WZr1mDtbj2bgYoAhaND0XKkXU7/N+lqjcpJuOnFUZ7qCdInpM85CSuUUAD0NKntYnZuFPMMkU+o
+ yog6RmE29vbeZ90YpQQHk/EJNth9ZKXzBv3nhxADTY4pJXqA0jp3BAbqxOh1cukxoWf2BXy7Bil
+ hHIDip112a+YuFmc+Yt9P/qpkjWjiiej/bV0g+yJWG8SHySZSJCVfrGz4cZXsM+H9E5iGVJk7cn
+ wwrM3eB3Y/zczC7PGgf5Zz1C6p8DD7lFNBrjUXIDqAqZeDHkVA7dXywACGOz5yUXHjF1g5BdRfZ
+ v6gFCSwvBtJpQXw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-rename() over an existing file has the same problem as unlink(): if the
-target's WRITE or COMMIT requests are still queued or in flight after
-the last close(), their open contexts hold references to the target's
-dentry, and nfs_rename() silly-renames the target before the RENAME.
+A later patch makes the return of a write delegation wait until the data
+written before the last close() under the delegation is on the server,
+since close-to-open consistency covers that data. The client keeps that
+data cached past the close(), so to know when it is on the server, count
+the requests that an inode holds, which nrequests counts, in two parts as
+well: those made before the last close() under a write delegation, and
+those made since.
 
-Handle it the same way. If the target is busy only because of open
-contexts that no file holds, and the RENAME drops the target's last
-link, hold the target's write delegation over the RENAME instead of
-silly-renaming the target. Once the RENAME is done, end the hold, and
-discard the target's cached writes if the RENAME succeeded. If the
-delegation can't be held, the target is silly-renamed as before.
+Each request takes the inode's generation number when it is made, and
+nfs_requests_mark_closed() bumps the generation and moves the requests
+made so far to the first part, which nfs_requests_before_close() reads.
+The subrequests of a page group take the head's generation, so that
+joining the group can't move data from one part to the other. Every byte
+written before the close() is in one of these requests, or already on the
+server: write() puts its data in a request at once, and so does a store
+through a shared mapping, which faults again once its folio's writeback
+has started. A request leaves the count only once its data is on the
+server, written FILE_SYNC or committed, or once its WRITE or COMMIT has
+failed, which is what fsync() already relies on through nrequests.
 
-The comments on the helpers now cover RENAME as well.
+The page cache tags can't give this: they don't show the COMMITs that
+are still owed, and a file that is still open for write may never be
+clean, while the data written before its last close() still has to reach
+the server.
 
+The counters are protected by the mapping's i_private_lock, which
+nfs_inode_add_request() already takes. Each struct nfs_page gets a
+32-bit wb_gen, which grows it from 96 to 104 bytes on 64-bit; with
+64-byte cache lines, both round up to the same 128-byte slab object.
+On 32-bit, it grows the struct from 64 to 68 bytes. Nothing
+marks a close() yet, so all requests stay in the second part.
+
+Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/dir.c | 47 ++++++++++++++++++++++++++++++++---------------
- 1 file changed, 32 insertions(+), 15 deletions(-)
+ fs/nfs/inode.c           |  3 ++
+ fs/nfs/internal.h        |  3 ++
+ fs/nfs/pagelist.c        |  3 +-
+ fs/nfs/write.c           | 87 +++++++++++++++++++++++++++++++++++++++++++++---
+ include/linux/nfs_fs.h   |  4 +++
+ include/linux/nfs_page.h |  1 +
+ 6 files changed, 96 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index 51845b058082..b4e3661b9081 100644
---- a/fs/nfs/dir.c
-+++ b/fs/nfs/dir.c
-@@ -2586,15 +2586,15 @@ static int nfs_safe_remove(struct dentry *dentry)
-  * close() under a write delegation may return before writeback is done, so
-  * after the last close() the file's WRITE and COMMIT requests may still be
-  * queued or in flight. Each request pins an open context, which holds a
-- * reference to the dentry, so the dentry looks busy to unlink(), which would
-- * then silly-rename it.
-+ * reference to the dentry, so the dentry looks busy to unlink() and rename(),
-+ * which would then silly-rename it.
-  *
-  * If removing this name drops the file's last link and no file is open on
-  * it, nothing can read that data again, so it can be discarded instead, as
-  * a local filesystem does. A write delegation makes the cached i_nlink
-  * reliable, since another client can't add or remove a link without
-- * recalling it, and the caller keeps the delegation until the REMOVE is done
-- * (see nfs_hold_for_discard()).
-+ * recalling it, and the caller keeps the delegation until the REMOVE or
-+ * RENAME is done (see nfs_hold_for_discard()).
-  *
-  * Return: true if every reference to @dentry beyond @base comes from an open
-  * context that no file holds. A reference from anyone else, such as an open()
-@@ -2636,10 +2636,10 @@ static bool nfs_can_discard_unlinked(struct dentry *dentry, unsigned int base)
+diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
+index e9af2be271e6..845835a9a7d3 100644
+--- a/fs/nfs/inode.c
++++ b/fs/nfs/inode.c
+@@ -414,6 +414,9 @@ nfs_ilookup(struct super_block *sb, struct nfs_fattr *fattr, struct nfs_fh *fh)
+ static void nfs_inode_init_regular(struct nfs_inode *nfsi)
+ {
+ 	atomic_long_set(&nfsi->nrequests, 0);
++	nfsi->nreq_before_close = 0;
++	nfsi->nreq_since_close = 0;
++	nfsi->req_gen = 0;
+ 	atomic_long_set(&nfsi->redirtied_pages, 0);
+ 	INIT_LIST_HEAD(&nfsi->commit_info.list);
+ 	atomic_long_set(&nfsi->commit_info.ncommit, 0);
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index a16637ec5ff4..90f57d19bc46 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -656,6 +656,9 @@ void nfs_write_congestion_charge(struct nfs_pgio_header *hdr);
+ void nfs_write_congestion_uncharge(struct nfs_pgio_header *hdr);
+ int nfs_flush_nowait(struct address_space *mapping);
+ void nfs_flush_async_init(struct nfs_inode *nfsi);
++void nfs_request_count(struct inode *inode, struct nfs_page *req);
++void nfs_requests_mark_closed(struct inode *inode);
++unsigned long nfs_requests_before_close(struct inode *inode);
+ void nfs_discard_folios(struct inode *inode);
+ extern void nfs_pageio_init_write(struct nfs_pageio_descriptor *pgio,
+ 			struct inode *inode, int ioflags, bool force_mds,
+diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
+index c71c24ab60fe..f779fe36b728 100644
+--- a/fs/nfs/pagelist.c
++++ b/fs/nfs/pagelist.c
+@@ -327,6 +327,7 @@ nfs_page_group_init(struct nfs_page *req, struct nfs_page *prev)
+ 		req->wb_head = prev->wb_head;
+ 		req->wb_this_page = prev->wb_this_page;
+ 		prev->wb_this_page = req;
++		req->wb_gen = req->wb_head->wb_gen;
  
- /*
-  * Hold the write delegation of a file that nfs_can_discard_unlinked()
-- * approved until its REMOVE is done. Returning it first would let
-+ * approved until its REMOVE or RENAME is done. Returning it first would let
-  * another client link the file before the last name goes, and the file
-  * would live on without the discarded data. Holding it also keeps the
-- * REMOVE from returning it with a flush.
-+ * REMOVE or RENAME from returning it with a flush.
-  *
-  * Return false if the delegation can't be held, and the caller must
-  * silly-rename instead.
-@@ -2878,7 +2878,10 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	unsigned long new_gencount = 0;
- 	struct dentry *dentry = NULL;
- 	struct rpc_task *task;
-+	struct inode *held_inode = NULL;
- 	bool must_unblock = false;
-+	bool discard = false;
-+	bool busy;
- 	int error = -EBUSY;
- 
- 	if (flags)
-@@ -2907,10 +2910,26 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 			goto out;
- 
- 		spin_lock(&new_dentry->d_lock);
--		if (d_count(new_dentry) > 2) {
--			int err;
--
-+		busy = d_count(new_dentry) > 2;
-+		if (busy)
-+			discard = nfs_can_discard_unlinked(new_dentry, 2);
-+		if (!busy || discard) {
-+			block_revalidate(new_dentry);
-+			spin_unlock(&new_dentry->d_lock);
-+			if (discard && !nfs_hold_for_discard(new_inode)) {
-+				unblock_revalidate(new_dentry);
-+				discard = false;
-+			} else {
-+				must_unblock = true;
-+				new_gencount = NFS_I(new_inode)->attr_gencount;
-+				held_inode = discard ? new_inode : NULL;
-+			}
-+		} else {
- 			spin_unlock(&new_dentry->d_lock);
-+		}
-+
-+		if (busy && !discard) {
-+			int err;
- 
- 			/* copy the target dentry's name */
- 			dentry = d_alloc(new_dentry->d_parent,
-@@ -2925,13 +2944,7 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 
- 			new_dentry = dentry;
- 			new_inode = NULL;
--		} else {
--			block_revalidate(new_dentry);
--			must_unblock = true;
--			new_gencount = NFS_I(new_inode)->attr_gencount;
--			spin_unlock(&new_dentry->d_lock);
+ 		/* All subrequests take a ref on the head request until
+ 		 * nfs_page_group_destroy is called */
+@@ -339,7 +340,7 @@ nfs_page_group_init(struct nfs_page *req, struct nfs_page *prev)
+ 			inode = nfs_page_to_inode(req);
+ 			set_bit(PG_INODE_REF, &req->wb_flags);
+ 			kref_get(&req->wb_kref);
+-			atomic_long_inc(&NFS_I(inode)->nrequests);
++			nfs_request_count(inode, req);
  		}
--
  	}
+ }
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 7271057d5a72..62563ca3033a 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -144,12 +144,49 @@ static void nfs_io_completion_put(struct nfs_io_completion *ioc)
+ 		kref_put(&ioc->refcount, nfs_io_completion_release);
+ }
  
- 	if (S_ISREG(old_inode->i_mode) &&
-@@ -2942,6 +2955,8 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	if (IS_ERR(task)) {
- 		if (must_unblock)
- 			unblock_revalidate(new_dentry);
-+		if (held_inode)
-+			nfs_return_held(held_inode, false);
- 		error = PTR_ERR(task);
- 		goto out;
++/*
++ * The requests that an inode holds, which nrequests counts, are also
++ * counted in two parts: those made before the last close() under a write
++ * delegation (see nfs_requests_mark_closed()), and those made since. A
++ * request leaves the count once its data is on the server, written
++ * FILE_SYNC or committed, or once its WRITE or COMMIT has failed. The
++ * subrequests of a page group take the head's generation, so that joining
++ * the group can't move data from one part to the other.
++ */
++void nfs_request_count(struct inode *inode, struct nfs_page *req)
++{
++	struct nfs_inode *nfsi = NFS_I(inode);
++
++	spin_lock(&inode->i_mapping->i_private_lock);
++	if (req->wb_gen == nfsi->req_gen)
++		nfsi->nreq_since_close++;
++	else
++		WRITE_ONCE(nfsi->nreq_before_close,
++			   nfsi->nreq_before_close + 1);
++	spin_unlock(&inode->i_mapping->i_private_lock);
++	atomic_long_inc(&nfsi->nrequests);
++}
++
++static void nfs_request_uncount(struct inode *inode, struct nfs_page *req)
++{
++	struct nfs_inode *nfsi = NFS_I(inode);
++
++	atomic_long_dec(&nfsi->nrequests);
++	spin_lock(&inode->i_mapping->i_private_lock);
++	if (req->wb_gen == nfsi->req_gen)
++		nfsi->nreq_since_close--;
++	else
++		WRITE_ONCE(nfsi->nreq_before_close,
++			   nfsi->nreq_before_close - 1);
++	spin_unlock(&inode->i_mapping->i_private_lock);
++}
++
+ static void
+ nfs_page_set_inode_ref(struct nfs_page *req, struct inode *inode)
+ {
+ 	if (!test_and_set_bit(PG_INODE_REF, &req->wb_flags)) {
+ 		kref_get(&req->wb_kref);
+-		atomic_long_inc(&NFS_I(inode)->nrequests);
++		nfs_request_count(inode, req);
  	}
-@@ -2954,6 +2969,8 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	} else
- 		error = task->tk_status;
- 	rpc_put_task(task);
-+	if (held_inode)
-+		nfs_return_held(held_inode, error == 0);
- 	/* Ensure the inode attributes are revalidated */
- 	if (error == 0) {
- 		spin_lock(&old_inode->i_lock);
+ }
+ 
+@@ -594,7 +631,7 @@ nfs_destroy_unlinked_subrequests(struct nfs_page *destroy_list,
+ 
+ 		if (test_and_clear_bit(PG_INODE_REF, &subreq->wb_flags)) {
+ 			nfs_release_request(subreq);
+-			atomic_long_dec(&NFS_I(inode)->nrequests);
++			nfs_request_uncount(inode, subreq);
+ 		}
+ 
+ 		/* subreq is now totally disconnected from page group or any
+@@ -1285,6 +1322,46 @@ int nfs_flush_nowait(struct address_space *mapping)
+ }
+ EXPORT_SYMBOL_GPL(nfs_flush_nowait);
+ 
++/**
++ * nfs_requests_mark_closed - note a close() under a write delegation
++ * @inode: inode of the file being closed
++ *
++ * Mark the requests that @inode holds now as holding data written before
++ * a close(), which nfs_requests_before_close() counts until they are
++ * gone. Every byte written before the close() is in one of them, or
++ * already on the server: write() puts its data in a request at once, and
++ * so does a store through a shared mapping, which faults again once its
++ * folio's writeback has started. A request also goes once its WRITE or
++ * COMMIT has failed.
++ */
++void nfs_requests_mark_closed(struct inode *inode)
++{
++	struct nfs_inode *nfsi = NFS_I(inode);
++
++	spin_lock(&inode->i_mapping->i_private_lock);
++	nfsi->req_gen++;
++	WRITE_ONCE(nfsi->nreq_before_close,
++		   nfsi->nreq_before_close + nfsi->nreq_since_close);
++	nfsi->nreq_since_close = 0;
++	spin_unlock(&inode->i_mapping->i_private_lock);
++}
++EXPORT_SYMBOL_GPL(nfs_requests_mark_closed);
++
++/**
++ * nfs_requests_before_close - count requests from before the last close()
++ * @inode: inode to check
++ *
++ * Return: the number of requests that @inode holds that were made before
++ * the last nfs_requests_mark_closed(). Once it is 0, all data written
++ * before that close() is on the server, or its WRITE or COMMIT failed and
++ * the error has been recorded in the open context or the mapping.
++ */
++unsigned long nfs_requests_before_close(struct inode *inode)
++{
++	return READ_ONCE(NFS_I(inode)->nreq_before_close);
++}
++EXPORT_SYMBOL_GPL(nfs_requests_before_close);
++
+ /*
+  * Insert a write request into an inode
+  */
+@@ -1301,6 +1378,8 @@ static void nfs_inode_add_request(struct nfs_page *req)
+ 	spin_lock(&mapping->i_private_lock);
+ 	set_bit(PG_MAPPED, &req->wb_flags);
+ 	folio->private = req;
++	req->wb_gen = nfsi->req_gen;
++	nfsi->nreq_since_close++;
+ 	spin_unlock(&mapping->i_private_lock);
+ 	atomic_long_inc(&nfsi->nrequests);
+ 	/* this a head request for a page group - mark it as having an
+@@ -1316,7 +1395,7 @@ static void nfs_inode_add_request(struct nfs_page *req)
+  */
+ static void nfs_inode_remove_request(struct nfs_page *req)
+ {
+-	struct nfs_inode *nfsi = NFS_I(nfs_page_to_inode(req));
++	struct inode *inode = nfs_page_to_inode(req);
+ 
+ 	nfs_page_group_lock(req);
+ 	if (nfs_page_group_sync_on_bit_locked(req, PG_REMOVE)) {
+@@ -1336,7 +1415,7 @@ static void nfs_inode_remove_request(struct nfs_page *req)
+ 	nfs_page_group_unlock(req);
+ 
+ 	if (test_and_clear_bit(PG_INODE_REF, &req->wb_flags)) {
+-		atomic_long_dec(&nfsi->nrequests);
++		nfs_request_uncount(inode, req);
+ 		nfs_release_request(req);
+ 	}
+ }
+diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
+index 1ef4eedcbe6b..834d6d64d367 100644
+--- a/include/linux/nfs_fs.h
++++ b/include/linux/nfs_fs.h
+@@ -221,6 +221,10 @@ struct nfs_inode {
+ 		/* Regular file */
+ 		struct {
+ 			atomic_long_t	nrequests;
++			/* nrequests, before and since a delegated close() */
++			unsigned long	nreq_before_close;
++			unsigned long	nreq_since_close;
++			u32		req_gen;
+ 			atomic_long_t	redirtied_pages;
+ 			struct nfs_mds_commit_info commit_info;
+ 			struct mutex	commit_mutex;
+diff --git a/include/linux/nfs_page.h b/include/linux/nfs_page.h
+index a0b4e70a5d2b..68252553b33f 100644
+--- a/include/linux/nfs_page.h
++++ b/include/linux/nfs_page.h
+@@ -60,6 +60,7 @@ struct nfs_page {
+ 	struct nfs_page		*wb_head;       /* head pointer for req list */
+ 	unsigned short		wb_nio;		/* Number of I/O attempts */
+ 	unsigned int		wb_nr_pinned;	/* Number of pinned pages */
++	u32			wb_gen;		/* nfs_inode->req_gen when made */
+ };
+ 
+ struct nfs_pgio_mirror;
 
 -- 
 2.56.1
