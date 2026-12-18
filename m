@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618487;
-	b=bB8VNEOMHGcGcdScNy9ysMBQmQ8JfdLpKxaWfn9zTKgl0QBjAMnYsPOsXaOmfjl1eUbS
-	 IKvAHz1R4OdZvKvctogs1iVuBwTu4uUFat9vRRrG+LYDUSidTdCsmGKSLYaUqNf5L3aR3
-	 q7q5sNyV6wgLecx7+4HHAj/XtJ/PducYTsuBmz1KJ0rrtJMXZRLeLLRTNTUUtX3tUxk0j
-	 W6in5ZQre5cL5g0oBwMO890FvQD9oYrXtRLSrRg2cTFO1CbGZ8QjdnGSXfRQ7QIIVmSNs
-	 BfIGvsUwC2rBhW9SjKaWO38NR+hHOKp3dKGRt5HS+/LLeIBYuIWTn8fematp3fbIldQ==
+	t=1797618488;
+	b=RqxkwjrjpAkeLgvpB1zJlcpgSVmdq9vXh8OHYtZrHVr9U4kNTVTorOf3Bt2Tiqu4znxf
+	 XAFn+AC4KfXwTar1OLtzauCbR13tg9WiTTMBT1X0BLVRKD825NxEJO6UsVXcx3uDSvVZl
+	 9BoE+mjD10FEq1jw4kz2hI7SEK8H41Xx8rTehVqJNPvj8aDwwCN3J6I27IVnaLhE7oiI4
+	 6egCKkr0PJWaUe41812MNR15gvZzYZszE8vprWc/iRUVIIVSTC8vzENRyCk5TmkDDwNbQ
+	 aNUqEWY4Bk/iE9kYKCEtp01jkiLsakkujys6qVnOW6yNRamqVJeunlz59A3rni7W5TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h4rCnT0LxrJ6Vkma/joRh8NZ+EV86Qrb+EwCEK5dmHg=;
-	b=rjwgrBn2bo4YURoHHOQDIG+wYDo9XASS7M6lo2UVo30rJ9DFcSBqi+QUhrIX5/gZxC/L
-	 e54/X/nW6C/vAu1b6uDcK+YsQ4/89hRyXM1kJTAZIxP50Al62V7VQ4+v2VTXnJTEJ/iqw
-	 iBj4dAhqBZ05HOUIt4Mmkwz+g/k4wDXthFlCxBIYI8hBysxD4ZAROtu2ViGyKTJ4NyPhC
-	 YBeq9LBjgZrnUiurqsC7aX5+ZUOdwRsNxzlK+5O1FHOf/zk4Ijw0Sowp432YHjI0/hPsR
-	 Jo4WCzUxGP3X7yyh9nEzAEA5ZUjqntCR7TEpDnamG4CkRjHmwsqMwmNpSqf+lhZPDjg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Of5sJKyAKdiVcdw/588mX1O1Txu9xMacJpcs39m5a10=;
+	b=ERzYkA0zfMfKkNXyy7LasjrTzXiVZOXYBQbb0dawrQffuMY2iYbjyAg8+DsXHcb2keSs
+	 8v96eKwEot3STFSuOTJm6M+0MXrk2ZkAKM7y3XdPr76OqNsv2uAxSFW2QpR1mLSZClEay
+	 4lFmXBqidQ840g6ThaNXK1SrN5erNk8nXAziNbystHnnKlURcsW/Yv3WycpmQ7TA+/HGE
+	 jP59KKAT42VPn2t1qpRC9um3SC5/eMaVqSYPHljCEESjgxYjZOXai+bvAPsIxmlZ4JU8u
+	 rYF2539W5Qo2SWJ5w+gGpf2sN4tLojAr0Iz6xTDeFI/zt9YESu0YNxntFyRH+aa29ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T312zSV2;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nwtNN4Q1;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BA5606A33C
-	for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 18:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BA5606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB153606A688
+	for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 18:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB153606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T312zSV2
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-930c0f9c1b1so297308685a.1
-        for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 10:28:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nwtNN4Q1
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-943e8d35f74so239888885a.0
+        for <linux-nfs@vger.kernel.org>; Fri, 18 Dec 2026 10:28:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797618486; x=1798223286; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h4rCnT0LxrJ6Vkma/joRh8NZ+EV86Qrb+EwCEK5dmHg=;
-        b=T312zSV2RX977KtNaIf1W1fkUHlyoPyAaaOpk5L2OKnmHz9mWAVnMFJnYgnkY0EEmB
-         5yagPCi+N1p3UPXJELbKkT9R/Cp57hooudDNtG9VmsbSxhZP/CX9ThHd3coDuXsaYEfB
-         tpJ0D6WshCfXmq+y4oxBSBnuVJIaaUt9YFPnfThsd7+2uHZkArmlc/bRXpf3xZz7PUE8
-         t9393iqKJd1UUS+R97GZkVuhU9M8uS2D4zCksbDw2yzJtnj1MGD4OQBdejfDRwCKj72N
-         u0rIItNVOEDq3lkmVjgcZKRt8NxdDrGv7n03AGZotHGjYuqa1Vecx8D878qvkTwgj5t9
-         hQyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618486; x=1798223286;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797618487; x=1798223287; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h4rCnT0LxrJ6Vkma/joRh8NZ+EV86Qrb+EwCEK5dmHg=;
-        b=Gs5Wobkm4Oav1jHHJSZ+oKjBsHU1soubRebs+lqDdZutS0B0OVNTkg4kNM+fNdOBg/
-         5mfOptcHDTFZxZjb/NclAcYDsXJVc21uzi9tmiyVx5Xd0K8d6ckVuTG8pEQZZZeaw3gx
-         Quzt8O/Onm9lYJPJ2S381hYogcAu+yFX4/gABYH8acmWh5uioBkc2KBxe5JJnPvj2ZWd
-         U02X6DIL31+mKdazyhmXjdL0OTuMSK9L3pqK1mQq/4oZn1qmUmv9pxZ5DWDAWVjXPQUW
-         UEqWr39n+46HNKGgK+HQ4AkVBr1IKe3N0PN+xv7c2ekOr2e8YvOacu7nxt04MqKBbzgZ
-         BvCw==
-X-Forwarded-Encrypted: i=1; AL+hErHXec/wxVa7EGWYvqg6kTcI/4UjbvGy5aYrveN94tQytzbNH9+vNJ7r1ZZEstv2NCLZUXqvJTclWyw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUYwlNg9FWScjUXk0H0yg0QTuN6CJGPk7MXVsqiwpnTDNCnhnf
-	7LTU/RjRfakVXY9clJVeefrOwcvOzXOtsdLdZJNGCZ2AZgCEolI29bmD2B0pzOgJQmk=
-X-Gm-Gg: AZFdTZe3FXKOBTZhn1h8njIKTXO2f522+yGkC+NozIbxBejFQG0ieRkNJX1PXJqo0Bj
-	MMdBvUjc66LPvErMOJT2Xfu2WwOR9wa5TeNNJKm/XklBoi+wHrbFBA4RpcIqPB2GYT8LiL5qOOy
-	6pHe1bdcjtpBvd69uqXLwdQq2W+W7v5rjlX8XiuJEek/L5ORIEVEqQpZRYyx2N1ZRGsCscaMah+
-	sR2pELQpZY/mHR+avaeGj2icqXTB97GcDRy39JwZD1uCrxtSOz+0JMw0qFyVoLQ0I0scKPoFKh1
-	CoMeR2RLZq5tL4rcYppBD4dQD0wkosUIOYY4iwphIgdc3gWfLHKx0CPx+s63qAdUzR5CuoRyry2
-	CFIIAA8SScX8FoEZ7q8zb4Zs8oJaNbVBotSWwBQ/Z4XfYB5ec3DHJvjyJNS/O279UU4YY/jyLYq
-	0jgy1mJvSG4P6o02v80LGAHRYllRHPOx18l4ejjVzHmHS+hocRLSJEDlPDrlreJ6X2yN1U4d/E5
-	vEQX/gbCXdksjQsNn0lgh3wT4oTueBWVjuCxZOmwfiAA/6XZg4Pr8n8hkj62WrxMjqg48t/f0HE
-	m/jflN34/qQo5PGR1bUo+86+5HeGQC8I9qzh3fv+qRaMZzBu9fqUKcM5d2YdoV2AuiENJglo1s/
-	1/J/vufesZiaJsuLM7Xadbn8=
-X-Received: by 2002:a05:620a:a90c:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94f12e8bb3emr855574285a.51.1797618486069;
+        bh=Of5sJKyAKdiVcdw/588mX1O1Txu9xMacJpcs39m5a10=;
+        b=nwtNN4Q1pk2bn1jum0pBaeYJQOxFxAcS90q786LY32OFC91DDgQ8DosygNRd8UvKUe
+         mznX8C26V0y4W9ZN+TYEjHsTOre+kWeSQ3DYJV0vRpJFF+o2aDP1Up3SC1+Frj7FThBI
+         GnirE7KlRk54hmVQqSVdSO3QmyneKDQT1c1N2Rg+yWhLLnbJQ11EKc3Ua+nKN0W8sgPU
+         51XuviaSQvbG7MYUMJvMCUu7cY/kO1aFoh5bN7zrgAhqteH2N9srVirfGYWt8b1G+rqU
+         8edOAJoPrAcSYs4OVtVpQaCtLFfe8KgTYsWM+y+xiCOdQHhAbZgMu7ZRsFilEFdNW0nL
+         0FMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618487; x=1798223287;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Of5sJKyAKdiVcdw/588mX1O1Txu9xMacJpcs39m5a10=;
+        b=fgpK50W0E5rzB8PGchXt1Ktogw7iEXgIhlyysNxX0r25VCBsW3064nLm7dU/WWXqJb
+         1oValZPx9jyDCEIu+caW9TfaKn1q2vS+SNPUrZGHCnFQ+dSIdSHHMqzfqzxIYN66z5BG
+         ZGzDZX3OokVaEsjbHh0V2Mwv9Dj2ZQ2fXdpAWKcnAUE2XK/rno1O9DyW4tyLwAQpMNpk
+         aoXbGQGZRVgaI4P9WUZcY8W+8JgQ1JZJ9/juv7rT8wHlckAQy5KHjAFLHSwa86yzdzwO
+         2pQpi0oKMh51V6aF8hqBz51aWK8WJAS2Yf2p/Hnm0dd67myVKuUiekD5C80g/OhFIyYR
+         GaFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrl68Y9BmkcaewJdxURsNaYc+WCvqh4jgVJ95AoNB/zLsvXKUcL3xlfvi4m72XkOJ8vD46jEFVlv8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHljFkpmc+6YUbjKRPkvXvq9EVDONJiLyW3H8Tf6dw5EEmRyPL+
+	aBzHTvFiK5Mshbd+sTL8nkFR+YcWr2yZf3UHaZ1GTCdLztfq/iom4XRf3Bl3nR5Pshw=
+X-Gm-Gg: AZFdTZd6y8b5EkiM7OGdMXQYd8Etpg753zDn7/GL1c6JsyNKarFAfZ9crWOn67V124O
+	M/rI0qtxWexZSvcPGjrKfGm7XaevUyBqcb7guFotaQyppMmuitOMTdT7wwPFEtO6etVsNLdFWvR
+	pdQExWQhnvEbyryYtX7EbFmTOnTMATPNpLGI7zjoPvfsFsgpefofikIJGWp5dEXjWs9U2umfRtZ
+	XsuvSWGnNExRbdXyoNikNoPk7FpSumdwYQwRLfeBG0zIIOE14CRtwDvFrvPTSrY8Sb8NMuasce6
+	FK1cvUjXVbhXMlXKWrFsQsSBOJkB9IbxSgDWp4y/c9VWK1o9KTlt8S1yuZfnw6jwSRiJNEmkRgb
+	BcYnbO4FO46bI+tnE5CVRRIzNtlqYy6XsAePhx+7/wA+XKKAN+hkg+uJz2MFTR41zrRxImWUqhd
+	77dSQCpoCtH3C9zBkFZRw1fMwJdaYOFsJIMqcBWMT5Eq+E3P2aR+wmeHGFJlYvxlFmX4GKFakti
+	YYzkh7HHA5ULP/EbG7gyzQrtCPcWsfipUi4KgOk48cS2CC92Gaw06E9R76YgEYYqJGdMcXZ+9kQ
+	fB8PnpUaFj9vwdxPv4jJMCmxrPHkCE/36vamlRGRi2MjUR8GzBLNnrBRMLwwYPsFHb36dyeFDyW
+	K5a7HUDM0aEOAlgO78bMTxjFz
+X-Received: by 2002:a05:620a:199e:b0:93e:6c4f:bdf1 with SMTP id af79cd13be357-9504d8f8568mr567702285a.17.1797618486752;
         Fri, 18 Dec 2026 10:28:06 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3846:c538:3783:4275])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm703375285a.43.2026.12.18.10.28.05
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm703375285a.43.2026.12.18.10.28.06
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 10:28:05 -0800 (PST)
+        Fri, 18 Dec 2026 10:28:06 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>
@@ -89,10 +90,12 @@ Cc: NeilBrown <neil@brown.name>,
 	Anna Schumaker <anna@kernel.org>,
 	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] SUNRPC: Add a locked cache flush and purge helper
-Date: Fri, 18 Dec 2026 13:28:04 -0500
-Message-ID: <20261218182805.61393-1-bugs@stellman-greene.com>
+Subject: [PATCH v2 2/2] NFSD: Advance flush_time and purge the file cache on netlink flush
+Date: Fri, 18 Dec 2026 13:28:05 -0500
+Message-ID: <20261218182805.61393-2-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218182805.61393-1-bugs@stellman-greene.com>
+References: <20261218182805.61393-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -106,114 +109,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-Add cache_flush_and_purge(), which advances flush_time under hash_lock
-and then purges the cache, for NFSD's netlink flush. Make write_flush()
-use the same locked update, because a netlink flush could otherwise
-update flush_time at the same time as a procfs flush.
+nfsd_nl_cache_flush_doit() doesn't advance flush_time, which
+nfsd4_encode_fattr4_change() reads for a V4ROOT export, and an expkey
+flush leaves cached files open. Call cache_flush_and_purge(), and purge
+the file cache after dropping nfsd_mutex. A netlink expkey flush then
+closes cached files, as a procfs flush does.
 
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
 OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
 
-Suggested-by: Chuck Lever <cel@kernel.org>
+Fixes: 70b7e3526c53 ("nfsd: add NFSD_CMD_CACHE_FLUSH netlink command")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-v1: https://lore.kernel.org/r/20261216151901.83988-1-bugs@stellman-greene.com
-v2: add the SUNRPC helper and purge files after dropping nfsd_mutex, as Chuck suggested
+ fs/nfsd/nfsctl.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Tested on nfsd-next 6753463c9840 (arm64 QEMU, KASAN): a mask 3 netlink
-flush advanced both clocks and emptied the file cache only with the series.
-
-A reproducer is available on request.
-
- include/linux/sunrpc/cache.h |  1 +
- net/sunrpc/cache.c           | 34 +++++++++++++++++++++++++++-------
- 2 files changed, 28 insertions(+), 7 deletions(-)
-
-diff --git a/include/linux/sunrpc/cache.h b/include/linux/sunrpc/cache.h
-index 2735c332ddb7..db3b3906503e 100644
---- a/include/linux/sunrpc/cache.h
-+++ b/include/linux/sunrpc/cache.h
-@@ -236,6 +236,7 @@ extern int cache_check(struct cache_detail *detail,
- 		       struct cache_head *h, struct cache_req *rqstp);
- extern void cache_flush(void);
- extern void cache_purge(struct cache_detail *detail);
-+void cache_flush_and_purge(struct cache_detail *detail);
- #define NEVER (0x7FFFFFFF)
- extern void __init cache_initialize(void);
- extern int cache_register_net(struct cache_detail *cd, struct net *net);
-diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
-index 871ba9562684..213ffbc7a969 100644
---- a/net/sunrpc/cache.c
-+++ b/net/sunrpc/cache.c
-@@ -546,6 +546,18 @@ void cache_flush(void)
- }
- EXPORT_SYMBOL_GPL(cache_flush);
- 
-+static void cache_advance_flush_time(struct cache_detail *detail)
-+{
-+	time64_t now = seconds_since_boot();
-+
-+	spin_lock(&detail->hash_lock);
-+	if (detail->flush_time >= now)
-+		detail->flush_time++;
-+	else
-+		detail->flush_time = now;
-+	spin_unlock(&detail->hash_lock);
-+}
-+
- void cache_purge(struct cache_detail *detail)
+diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+index b4411b253ad8..10671e57bd18 100644
+--- a/fs/nfsd/nfsctl.c
++++ b/fs/nfsd/nfsctl.c
+@@ -2523,6 +2523,7 @@ int nfsd_nl_cache_flush_doit(struct sk_buff *skb, struct genl_info *info)
  {
- 	struct cache_head *ch = NULL;
-@@ -574,6 +586,19 @@ void cache_purge(struct cache_detail *detail)
+ 	struct net *net = genl_info_net(info);
+ 	struct nfsd_net *nn = net_generic(net, nfsd_net_id);
++	bool purge_file_cache = false;
+ 	u32 mask = ~0U;
+ 
+ 	if (info->attrs[NFSD_A_CACHE_FLUSH_MASK])
+@@ -2532,13 +2533,17 @@ int nfsd_nl_cache_flush_doit(struct sk_buff *skb, struct genl_info *info)
+ 
+ 	if ((mask & NFSD_CACHE_TYPE_SVC_EXPORT) &&
+ 	    nn->svc_export_cache)
+-		cache_purge(nn->svc_export_cache);
++		cache_flush_and_purge(nn->svc_export_cache);
+ 
+ 	if ((mask & NFSD_CACHE_TYPE_EXPKEY) &&
+-	    nn->svc_expkey_cache)
+-		cache_purge(nn->svc_expkey_cache);
++	    nn->svc_expkey_cache) {
++		cache_flush_and_purge(nn->svc_expkey_cache);
++		purge_file_cache = true;
++	}
+ 
+ 	mutex_unlock(&nn->nfsd_mutex);
++	if (purge_file_cache)
++		nfsd_file_cache_purge(net);
+ 
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(cache_purge);
- 
-+/**
-+ * cache_flush_and_purge - Advance a cache's flush time and purge its entries
-+ * @detail: cache to flush
-+ *
-+ * Serialize the flush time update with other cache flushes.
-+ */
-+void cache_flush_and_purge(struct cache_detail *detail)
-+{
-+	cache_advance_flush_time(detail);
-+	cache_purge(detail);
-+}
-+EXPORT_SYMBOL_GPL(cache_flush_and_purge);
-+
- 
- /*
-  * Deferral and Revisiting of Requests.
-@@ -1508,7 +1533,6 @@ static ssize_t write_flush(struct file *file, const char __user *buf,
- {
- 	char tbuf[20];
- 	char *ep;
--	time64_t now;
- 
- 	if (*ppos || count > sizeof(tbuf)-1)
- 		return -EINVAL;
-@@ -1523,7 +1547,6 @@ static ssize_t write_flush(struct file *file, const char __user *buf,
- 	 * Making use of the number leads to races.
- 	 */
- 
--	now = seconds_since_boot();
- 	/* Always flush everything, so behave like cache_purge()
- 	 * Do this by advancing flush_time to the current time,
- 	 * or by one second if it has already reached the current time.
-@@ -1531,11 +1554,8 @@ static ssize_t write_flush(struct file *file, const char __user *buf,
- 	 * that ->flush_time, so they don't get flushed prematurely.
- 	 */
- 
--	if (cd->flush_time >= now)
--		cd->flush_time++;
--	else
--		cd->flush_time = now;
--	cd->nextcheck = now;
-+	cache_advance_flush_time(cd);
-+	cd->nextcheck = seconds_since_boot();
- 	cache_flush();
- 
- 	if (cd->flush)
 -- 
 2.53.0
 
