@@ -1,71 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692691;
-	b=4eJouLxAcQt/1iiahPs3qRhdcWdtLqdmvjyMniAjATrEeNtjjxtrAVRPBFYmqYOAJjZr
-	 Ow5rC89ywJh9ddRaHV/tPpwVW4rlLsbMcCt0A7uw+pZGDi6gftYZjMN1uXfpoJSyfQOQZ
-	 P61Xh8MeKtHzeUWcVVkiLvBj3Vq+ty20sD+twAJr09qrVcR79YQMEE292oo3oh4So7H6L
-	 TXyMxlEzTzcXD5PP+OZNEySNh9hVGE6hdsyJSEAo5ttdGeEwCqCAL84xq8Smf22+6/dIe
-	 1wOo7XRQUm4IxIiI5pIulA+AqSmslta6RhOe3FKLj/3eRG/DeQiFnzEdPca7RU/tfhw==
+	t=1797693572;
+	b=K9s1VhBj+DuhoZtw6Py8A1t2m9YEneMSMFb2nxutfoc65e3TChdcehuOUE+TOAfAC6UO
+	 AewfYYYWJEFmA39mC9yGwDprAulDIle8iE2WH1VzXiaVTdApLgRnszPRMmoyZHKsY7Bm+
+	 TL9hzFDz2sqBVGYy9cAbvoP1qnMj5UF8WBdacaettFvVfPxFMCzk7LdTPvze2OErUGO3o
+	 sOqWvjrttSU8l0oHro9gA87g0qILtlV92AW02627IAPDLs9V36UnsHTEP17484Ma73SFS
+	 IUBZ42H17IoFJjjWy8hsaXuDthoDaChRwPLU8iBxiL9QW8UbRgffvP/80E8MZPZEkcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692691;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Debian-User;
-	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=;
-	b=Tj2diNdib0TWCRly+QrA56hXPGsYGYKTRrGkJRmAtnPuBnYM3rqmByB5p0CeAaY20Gd0
-	 wIJM7xyAdN+RBbc9eP/qzsqOkRE8ouzMuJ6Q38imb4NOYf0PqjzIPQovJrdzI5NEXfh+t
-	 6c8tr1p8ju6iw0vpB4H3GdymuLAp3rUG7zf8foFzaHI8vCWR4tll8pyDPtmwj2WTfNdp3
-	 rLI4nmVtE4XX/2dsMTHIyLud5+DIOoocNv8pUyH+HOh8M/7ACz3ryJPjNzBRT37G0Nyfe
-	 ba4jB3rn32ub6qxUbt3nkq/265x8cANlxe1ewb+Zpg+4rPFLBhAr2+LuiyixCMIr+xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693572;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HfepP1zgVNUdz+92I0ug9rj1xgW+nDa4B5od6/Z25R4=;
+	b=I6lwMvRpQ8hbLh6KJnPLS0vIEKvT2TXy6dAQ1YYzTXfsrQ3rZRzoJ06lwOp0gHnn/Es4
+	 T3NwYuKHZeN5GeAixZiOUHY24yqS9IHy5pTQ0VybuY9elW9PIV1KLx6M0afWfhDTIm9Aa
+	 X0ulFpFOkx5n9O5WdQ5dk3L6hcWEafRYrdWx/2G7YqUrZUUwdVsZcVuhjeiG1B4XL4CrE
+	 ZdFfGLVryhPfwEZ46Q08jHPwqN7y20OKvHmZd2H3iR50MJOMpIBlpvi9rqlHqyfQ4z304
+	 ix5XUVMCEJ6aUzPzA711nJMMNwvJul0SIO+xSVF1x/Dm/TSDORVhm9ObACgdstCimIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka2qLltR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07506606A32F;
-	Sat, 19 Dec 2026 15:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07506606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A332
+	for <linux-nfs@vger.kernel.org>; Sat, 19 Dec 2026 15:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=; b=cv99z9wFMOJ8E2A6hytm5oRHMS
-	Ue+4IA/uFDxnQ8DuIbxyf58OeBM0O4uPCMGPoP9NDZxTTEa+4vM6Y0IaaUKJGGipqcvYEcYZfvBKy
-	Lu+EqGtjWuw1hEG+a9KOYBTzeNN5rQlfvv/TnOZHmeQRjK3G7Ed1txQ2rWmS1mdEfDhhZWoFyy3Bx
-	zj78Iw3DWATHsv4MVW4xpNXgau7xBNI3FE1Otd6VEOs3CgZEWDVvA+DkSC7yxZJN+eaKuSlcU/vQt
-	G4a05Lg92OhkS6Bn3i6NYBICz/cE07dsqbOzO/FI2+zyF+KrnKxKMD388WF13JjSoPF5kW+e9f34o
-	ojEEO8iw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <carnil@debian.org>)
-	id 1xevzK-001Mac-1c;
-	Sat, 19 Dec 2026 15:04:46 +0000
-Received: by eldamar.lan (Postfix, from userid 1000)
-	id A673ADC148F; Sat, 19 Dec 2026 16:04:45 +0100 (CET)
-Date: Sat, 19 Dec 2026 16:04:45 +0100
-From: Salvatore Bonaccorso <carnil@debian.org>
-To: Avi Weiss <thnkslprpt@gmail.com>, Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Chuck Lever <cel@kernel.org>
-Cc: Linux kernel -stable discussions <stable@vger.kernel.org>,
-	Linux kernel regressions <regressions@lists.linux.dev>,
-	linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll
- waiters when an empty pipe is unlinked") to at least 6.12.y and earlier:
- "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
- when nfsd shutdown
-Message-ID: <ayadDbOGggKFTKqj@eldamar.lan>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka2qLltR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEAE1F000DB;
+	Sat, 19 Dec 2026 15:19:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797693572;
+	bh=HfepP1zgVNUdz+92I0ug9rj1xgW+nDa4B5od6/Z25R4=;
+	h=From:To:Cc:Subject:Date;
+	b=ka2qLltRUuD1Mk0UvfG45r+GA+c2cefqO+/6qyF1me3zFyyYNUz2pBzDinIignDBj
+	 gS4AXOl0iWMy3pDK/thh/5Yrz5MLtABdfceU0cQ8u/EL6sbBPZclyhef4zdHrVzhCH
+	 tDkXPe8Z+mz+iFbsNEIxvDmcaPmLE1ZuEe1W6oSlRnNQg9mBBlaEhTZvMOUOjgL1P5
+	 sgHrpLkUmTtWUDk1MiEnX0Mzny+rqte/DJbDov3GJgJ7YTfplSKqpwxNfRX4MqYD+m
+	 XWSWpQlJ39NbMLsSEo7EcCAZu5yOjcg7i1kNR23d3Zw4gRBkn8bEErgFII4YBh24Dw
+	 9qDpH//v7Czqg==
+From: Zorro Lang <zlang@kernel.org>
+To: linux-nfs@vger.kernel.org
+Cc: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH] NFSv4: free the stateid on NFS4ERR_STALE during state release
+Date: Sat, 19 Dec 2026 23:19:24 +0800
+Message-ID: <20261219151924.1378900-1-zlang@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -75,37 +56,86 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Debian-User: carnil
+Content-Transfer-Encoding: 8bit
 
-Hi
+When the server revokes a client's state (e.g., via exportfs -u) and
+the filehandle goes stale on re-export, a subsequent CLOSE,
+DELEGRETURN, or LOCKU compound aborts at PUTFH with NFS4ERR_STALE.
+None of their done handlers handles -ESTALE, so the client drops the
+stateid locally without ever sending FREE_STATEID.
 
-Reproduced it in 7.3.10, but as well down to 6.12.y and 6.1.y
-backports. After the 702d55edc017 ("SUNRPC: wake poll waiters when an
-empty pipe is unlinked") and its backports to stable series, when
-shutting down nfsd, log get high frequently spammed with:
+As a result, the server keeps the revoked stateid and continues to
+set SEQ4_STATUS_ADMIN_STATE_REVOKED on every SEQUENCE reply (RFC 8881
+section 18.46.3).  This traps the client in a state recovery loop
+where concurrent opens stall for minutes in nfs4_wait_clnt_recover(),
+and DESTROY_CLIENTID later fails with NFS4ERR_CLIENTID_BUSY on
+unmount.
 
-Dec 19 14:17:06 hostname systemd[1]: Stopping nfs-server.service - NFS server and services...
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-[...]
+Handle -ESTALE like the other revoked-state errors in
+nfs4_close_done(), nfs4_delegreturn_done(), and nfs4_locku_done() by
+calling nfs4_free_revoked_stateid() to issue an asynchronous,
+best-effort FREE_STATEID.  This is also safe if the state was not
+revoked: per RFC 8881 section 18.38.3, FREE_STATEID returns
+NFS4ERR_LOCKS_HELD on a live state without modifying it (or
+NFS4ERR_BAD_STATEID if already dropped), both of which are ignored.
 
-This possibly could be fixed as well in nfs-utils, as per report in
-https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
-but is at least percieved as regression from the above commit.
+Verified on the CLOSE path with fstests generic/672 (modern nfs test
+mode): runtime drops from ~40 minutes to ~3 minutes, FREE_STATEID is
+sent immediately after ESTALE close, SEQ4_STATUS_ADMIN_STATE_REVOKED
+clears, and DESTROY_CLIENTID succeeds at unmount.  DELEGRETURN and
+LOCKU have the same gap by code inspection and are fixed the same
+way.
 
-Should it be fixed in nfs-utils or is reporting this a regression the
-right thing?
+Link: https://lore.kernel.org/linux-nfs/ayaYVlwRROTT4Hac@zlang-mailbox/
+Signed-off-by: Zorro Lang <zlang@kernel.org>
+---
 
-#regzbot introduced: 702d55edc017632a0c39c1d4bdd579bdbadfd730
+Thanks to Chuck Lever for suggesting that the client might have
+forgotten the revoked stateid and pointing me to check for
+CLOSE/DELEGRETURN failing with NFS4ERR_STALE !
 
-Regards,
-Salvatore
+Testing on v7.4-rc7 (fstests generic/672 over modern nfs test mode):
+- Before: 2/2 runs hit D-state stall waves (2334s / 2477s), 0
+  FREE_STATEID, ~330k SEQUENCE replies with 0x20, 10x CLIENTID_BUSY
+  on unmount.
+- After:  completed in ~3 min with no stall waves, FREE_STATEID sent
+  sub-ms after the ESTALE close, 0x20 cleared after 5 replies,
+  DESTROY_CLIENTID succeeded.
+
+Thanks,
+Zorro
+
+ fs/nfs/nfs4proc.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9b4..27a15b858d98 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -3630,6 +3630,7 @@ static void nfs4_close_done(struct rpc_task *task, void *data)
+ 			goto out_release;
+ 		case -NFS4ERR_ADMIN_REVOKED:
+ 		case -NFS4ERR_STALE_STATEID:
++		case -ESTALE:
+ 		case -NFS4ERR_EXPIRED:
+ 			nfs4_free_revoked_stateid(server,
+ 					&calldata->arg.stateid,
+@@ -6786,6 +6787,7 @@ static void nfs4_delegreturn_done(struct rpc_task *task, void *calldata)
+ 		break;
+ 	case -NFS4ERR_ADMIN_REVOKED:
+ 	case -NFS4ERR_DELEG_REVOKED:
++	case -ESTALE:
+ 	case -NFS4ERR_EXPIRED:
+ 		nfs4_free_revoked_stateid(data->res.server,
+ 				data->args.stateid,
+@@ -7156,6 +7158,7 @@ static void nfs4_locku_done(struct rpc_task *task, void *data)
+ 				break;
+ 			fallthrough;
+ 		case -NFS4ERR_ADMIN_REVOKED:
++		case -ESTALE:
+ 		case -NFS4ERR_EXPIRED:
+ 			nfs4_free_revoked_stateid(calldata->server,
+ 					&calldata->arg.stateid,
+-- 
+2.56.1
+
