@@ -1,52 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693572;
-	b=K9s1VhBj+DuhoZtw6Py8A1t2m9YEneMSMFb2nxutfoc65e3TChdcehuOUE+TOAfAC6UO
-	 AewfYYYWJEFmA39mC9yGwDprAulDIle8iE2WH1VzXiaVTdApLgRnszPRMmoyZHKsY7Bm+
-	 TL9hzFDz2sqBVGYy9cAbvoP1qnMj5UF8WBdacaettFvVfPxFMCzk7LdTPvze2OErUGO3o
-	 sOqWvjrttSU8l0oHro9gA87g0qILtlV92AW02627IAPDLs9V36UnsHTEP17484Ma73SFS
-	 IUBZ42H17IoFJjjWy8hsaXuDthoDaChRwPLU8iBxiL9QW8UbRgffvP/80E8MZPZEkcw==
+	t=1797697379;
+	b=PAoaJVABjVdHGHdEE7y30af42VASCXE0PysM93JbqzZTOW5ClOoZC0m84JjVRamIQA4T
+	 6Xbd3DCC2Rr1aRX1xAFsl3k4MaSfCr1JdWLT4u2nTL0TqZSGBKB8RaUi97v5mz10NEaMn
+	 SQRD6JluGeIlryMcY9P/4Ms301iPeB6evq/1xH4IMLWrQB7LlF8kNyCeNM6mW6GnO2Br3
+	 2iV0OZ2tE6Qye83+wgiab/5jLMgparPDKrUfijZhSBzz2DxmRCNul+iA1Ya6gUvUroC0x
+	 n/BMh7diornDktjZgGxfYalrwEDnPeJdEkLK7QOQf6idjLDfNORfqUAaJXDR52uK6rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693572;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HfepP1zgVNUdz+92I0ug9rj1xgW+nDa4B5od6/Z25R4=;
-	b=I6lwMvRpQ8hbLh6KJnPLS0vIEKvT2TXy6dAQ1YYzTXfsrQ3rZRzoJ06lwOp0gHnn/Es4
-	 T3NwYuKHZeN5GeAixZiOUHY24yqS9IHy5pTQ0VybuY9elW9PIV1KLx6M0afWfhDTIm9Aa
-	 X0ulFpFOkx5n9O5WdQ5dk3L6hcWEafRYrdWx/2G7YqUrZUUwdVsZcVuhjeiG1B4XL4CrE
-	 ZdFfGLVryhPfwEZ46Q08jHPwqN7y20OKvHmZd2H3iR50MJOMpIBlpvi9rqlHqyfQ4z304
-	 ix5XUVMCEJ6aUzPzA711nJMMNwvJul0SIO+xSVF1x/Dm/TSDORVhm9ObACgdstCimIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6qr3B7Bm1kiNMCLqIoxBVvXzR8zj12su2trmekgT/ms=;
+	b=mWgTWgMKcRHP7vj/IJXdtpEA8ZpFDRbQWjq8DJ3ThmxxUEDCcVFFqMTmXoGzIMV1IjJz
+	 Pdmk4jGR3BB5VUpRVOEqBzfn0jMNZ9bLu/oYUNfP5NLyHwdqMiOSgXDeZ02kNcK44m+H5
+	 IievxqI4s/9cTWuwpjltweWD4xEaBdwy6h+HCnNgSOY1txr2aFSbl2ga7na3dI6+pMWSD
+	 GmclFUajMzU0/oIp4k5po3WSHbuIdn5DuVsOnS5xhvcwdYVRDsG0GbnSyi2iB999OyuGl
+	 OVlt1O7KhB1EvjtxdeIcmRT2SPWnCHmq9x7cd18s1EsBItryWzWuv9iC46UZCYzpkRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka2qLltR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lc1G/Ejm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A332
-	for <linux-nfs@vger.kernel.org>; Sat, 19 Dec 2026 15:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64561606A32F;
+	Sat, 19 Dec 2026 16:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka2qLltR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEAE1F000DB;
-	Sat, 19 Dec 2026 15:19:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc1G/Ejm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A0861F000D9;
+	Sat, 19 Dec 2026 16:22:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693572;
-	bh=HfepP1zgVNUdz+92I0ug9rj1xgW+nDa4B5od6/Z25R4=;
-	h=From:To:Cc:Subject:Date;
-	b=ka2qLltRUuD1Mk0UvfG45r+GA+c2cefqO+/6qyF1me3zFyyYNUz2pBzDinIignDBj
-	 gS4AXOl0iWMy3pDK/thh/5Yrz5MLtABdfceU0cQ8u/EL6sbBPZclyhef4zdHrVzhCH
-	 tDkXPe8Z+mz+iFbsNEIxvDmcaPmLE1ZuEe1W6oSlRnNQg9mBBlaEhTZvMOUOjgL1P5
-	 sgHrpLkUmTtWUDk1MiEnX0Mzny+rqte/DJbDov3GJgJ7YTfplSKqpwxNfRX4MqYD+m
-	 XWSWpQlJ39NbMLsSEo7EcCAZu5yOjcg7i1kNR23d3Zw4gRBkn8bEErgFII4YBh24Dw
-	 9qDpH//v7Czqg==
-From: Zorro Lang <zlang@kernel.org>
-To: linux-nfs@vger.kernel.org
-Cc: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH] NFSv4: free the stateid on NFS4ERR_STALE during state release
-Date: Sat, 19 Dec 2026 23:19:24 +0800
-Message-ID: <20261219151924.1378900-1-zlang@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1797697379;
+	bh=6qr3B7Bm1kiNMCLqIoxBVvXzR8zj12su2trmekgT/ms=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Lc1G/EjmcKH1ER3BN6cHAxt4lcfhYlrvxNb9biF/mcqTJ01aAXPSuKQowcErhPAbt
+	 9dCEvXjSxHVqauGmwewIlnjEWdYT/NcoCWKU266US/X+hoc/Oc20r7OgPns7QpfxF5
+	 4ppS63GMERjYhEyOIe6f9J+Y2fJPRpMt5QRaO5R47KM1C8VE7Zs0hqeB7VKOXbSNXA
+	 LC70IVisxSH1dO+f4l4v4otjhlt3+JxVqG5tp20uw7nTcgM8V449cjY0Ul3Xr2/A0G
+	 u0F89BYWNld9/V4LqNSiTb4oU91UMCReKnz1sVoS2MtTC53PyDYj9mkaAkMFZbQ6qM
+	 Me+jTfdegD+tw==
+Date: Sat, 19 Dec 2026 08:22:57 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Chuck Lever <cel@kernel.org>
+Cc: Donald Hunter <donald.hunter@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Sabrina
+ Dubroca <sd@queasysnail.net>, Keith Busch <kbusch@kernel.org>, Jens Axboe
+ <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
+ <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Jeff Layton
+ <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia
+ <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
+ <tom@talpey.com>, Eric Dumazet <edumazet@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
+ linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org,
+ linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>,
+ Hannes Reinecke <hare@kernel.org>
+Subject: Re: [PATCH net-next v4 00/10] Deliver TLS session tags to
+ upper-layer consumers (NFSD)
+Message-ID: <20261219082257.1864d693@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -56,86 +70,26 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-When the server revokes a client's state (e.g., via exportfs -u) and
-the filehandle goes stale on re-export, a subsequent CLOSE,
-DELEGRETURN, or LOCKU compound aborts at PUTFH with NFS4ERR_STALE.
-None of their done handlers handles -ESTALE, so the client drops the
-stateid locally without ever sending FREE_STATEID.
+On Fri, 11 Dec 2026 09:48:01 -0500 Chuck Lever wrote:
+> NFSD controls remote access to its exports today by IP address and
+> hostname. Neither of these are cryptographically secure. For
+> instance, a MitM can replace the response to a server's plaintext
+> DNS query. As a result, a malicious NFS client can pretend to be a
+> client whose hostname matches one that has access to exports it
+> would otherwise be denied access to.
 
-As a result, the server keeps the revoked stateid and continues to
-set SEQ4_STATUS_ADMIN_STATE_REVOKED on every SEQUENCE reply (RFC 8881
-section 18.46.3).  This traps the client in a state recovery loop
-where concurrent opens stall for minutes in nfs4_wait_clnt_recover(),
-and DESTROY_CLIENTID later fails with NFS4ERR_CLIENTID_BUSY on
-unmount.
+Hi! Sorry for the delay, I went on a long vacation shortly after
+responding to v1. Came back this week and didn't get to this in
+time. Now it's a bit late, Linus may be displeased to see extra 
+lib/ code and uAPI that never hit linux-next.
 
-Handle -ESTALE like the other revoked-state errors in
-nfs4_close_done(), nfs4_delegreturn_done(), and nfs4_locku_done() by
-calling nfs4_free_revoked_stateid() to issue an asynchronous,
-best-effort FREE_STATEID.  This is also safe if the state was not
-revoked: per RFC 8881 section 18.38.3, FREE_STATEID returns
-NFS4ERR_LOCKS_HELD on a live state without modifying it (or
-NFS4ERR_BAD_STATEID if already dropped), both of which are ignored.
+I kicked off the AI review (was gated by YNL bug):
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-tls-session-tags-v4-5-849356f6c73c@kernel.org
+We fixed the YNL problem so hopefully next time it will just run.
 
-Verified on the CLOSE path with fstests generic/672 (modern nfs test
-mode): runtime drops from ~40 minutes to ~3 minutes, FREE_STATEID is
-sent immediately after ESTALE close, SEQ4_STATUS_ADMIN_STATE_REVOKED
-clears, and DESTROY_CLIENTID succeeds at unmount.  DELEGRETURN and
-LOCKU have the same gap by code inspection and are fixed the same
-way.
-
-Link: https://lore.kernel.org/linux-nfs/ayaYVlwRROTT4Hac@zlang-mailbox/
-Signed-off-by: Zorro Lang <zlang@kernel.org>
----
-
-Thanks to Chuck Lever for suggesting that the client might have
-forgotten the revoked stateid and pointing me to check for
-CLOSE/DELEGRETURN failing with NFS4ERR_STALE !
-
-Testing on v7.4-rc7 (fstests generic/672 over modern nfs test mode):
-- Before: 2/2 runs hit D-state stall waves (2334s / 2477s), 0
-  FREE_STATEID, ~330k SEQUENCE replies with 0x20, 10x CLIENTID_BUSY
-  on unmount.
-- After:  completed in ~3 min with no stall waves, FREE_STATEID sent
-  sub-ms after the ESTALE close, 0x20 cleared after 5 replies,
-  DESTROY_CLIENTID succeeded.
-
-Thanks,
-Zorro
-
- fs/nfs/nfs4proc.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 6759fa61b9b4..27a15b858d98 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -3630,6 +3630,7 @@ static void nfs4_close_done(struct rpc_task *task, void *data)
- 			goto out_release;
- 		case -NFS4ERR_ADMIN_REVOKED:
- 		case -NFS4ERR_STALE_STATEID:
-+		case -ESTALE:
- 		case -NFS4ERR_EXPIRED:
- 			nfs4_free_revoked_stateid(server,
- 					&calldata->arg.stateid,
-@@ -6786,6 +6787,7 @@ static void nfs4_delegreturn_done(struct rpc_task *task, void *calldata)
- 		break;
- 	case -NFS4ERR_ADMIN_REVOKED:
- 	case -NFS4ERR_DELEG_REVOKED:
-+	case -ESTALE:
- 	case -NFS4ERR_EXPIRED:
- 		nfs4_free_revoked_stateid(data->res.server,
- 				data->args.stateid,
-@@ -7156,6 +7158,7 @@ static void nfs4_locku_done(struct rpc_task *task, void *data)
- 				break;
- 			fallthrough;
- 		case -NFS4ERR_ADMIN_REVOKED:
-+		case -ESTALE:
- 		case -NFS4ERR_EXPIRED:
- 			nfs4_free_revoked_stateid(calldata->server,
- 					&calldata->arg.stateid,
+Let's revisit / repost after new year, please
 -- 
-2.56.1
-
+pw-bot: defer
