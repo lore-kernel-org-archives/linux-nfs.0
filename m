@@ -1,73 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625090;
-	b=vLoyZ5Plm1zumyac1ZuGKnINpjG5OdocJ+Wps+naJIBsfyIp+EkOTzOqu+0kBtAuDuZR
-	 9PapXy6y+kln5Q+jdup4sIXq9jQQh78LpXSkL8LvCdT7vNH0paWvkQc1ySTYln2IxHi0B
-	 /3rOTCIu3UYyT7n5BxouB5pDsabCHN2/IzYo7Rabhpe3OJypXD7hoO7OojO2cTqo059B0
-	 eeJ/0ZW8XYa+qjbb4/DAijKXQ2JWyLjSMoOh5uWijkkengzbk48+E6EF9CywiF3a/D+4X
-	 wUSGc29Tzh1hvSA1xrtT2uKC/IRzJPrrDJiRoiY5tIJFYh8NEVoZUJHYc6pQ+O/BJIw==
+	t=1797641547;
+	b=2/3ZzjeH3eKBpX+5uTqxeZRGAI5vLZkmqmyDA0fZhKnhFZkZiMCw/H3qzIH1lme8im2b
+	 T4pG4nwcwaIYuChDtvWp+D93Mx78uq25mlxNfwHxA1D2V2Gq2mdAbsNVmSxE8yZbCAZpL
+	 YuLBU0oyHdH9Ty8cLJz1eB3RlxbbxRd16BbPSGdmGA4hn3ZmV+mXVK5N4/K9EyI6xjGkX
+	 PaNidPpr1RRet/Ho85Uivt6lYesqhSkarlwEE3ZnjnAD6uaGLgSyMb5DLTYM/WivzoCe3
+	 wun5+AqG7/w9pYwaU38pYGP6lbfuC9ZJV/GML8U68nX5TAJUnG6tnwYBth6qFrfPzTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625090;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	b=K36tFamiaGvZiJHyDmWwNfOxExsLYe2ZufFBzGq4IXKDpz2Pl6HUUuq4T0FylIIVo22Q
-	 H3C7ukf+HqaUiQf1o6gzoJAsX+/zgmMHhJmXHt1lF29LKWihd+XJEVuyvq733jbS34urS
-	 OO6+c/+1bIV7tFvAyMP0d++DfVrfGONfZEiPoX7QSrr4H3MXvi/wW/QqgAcfN0dzHB8lB
-	 mze/lWaDp73DrjMdv8kmJAI36y6W0oYSdFiwbWj2JMtY+3wSxziR0DXLFE/1eQNX24JPc
-	 5OwXX2X6sUJAxJlDrV3kGLTVbpG0Y0ir6MOX1XFRWgQC4w9K9eSuFDAsZgfr2Oq+BCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797641547;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8kDRhrR586KlFEJGBi4OsfDlAIuQGQfNDF1sd2823dQ=;
+	b=Wm/5fwVQD3t7xng0JwK/4f3uT0Av5Ks6A9BofA86HTFFbVr2MLo5DMRhrjB4AjAJ5Hvv
+	 7Id+IOVztuFNws85boy6HIOIwqdWFEdWaIAsa4LGY9oROE+bGu4UdbBj2zqXuZj6/semm
+	 Ftz4Vv1kMl7QGmPXQONXg70j2v85A6eLQPJnBl8rFbLUCpUFCjCgU6Z+luFgzi4WYRtYy
+	 o45ff5NjVi2LkwojUWVPoNjjTxNgdCqTLFWJv8WYF7SwWzDD+XOmv17jfmdxhENllCbiP
+	 DLuzbPxLRD/3VkPwT6BY3SgIFYnfnlPjF1Ufu+IK2j1KN7D4md8XczNWegCAEf7vb/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFdksKWT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2813B606A32D;
-	Fri, 18 Dec 2026 20:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B35606A32D;
+	Sat, 19 Dec 2026 00:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEFC81F000D9;
-	Fri, 18 Dec 2026 20:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFdksKWT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247681F000D9;
+	Sat, 19 Dec 2026 00:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625090;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=doq6RUleBnjW/IO8/Bh8G35OCOgaUtNY0CN92iQSL9FYBH0FI0yusShIuryIVH6uL
-	 4L/uCk3ZI7ajLYVkCuTxl8OUR/vgNNIIfAMrnYngeZdD61Wj+rMVW/yQ9thC0YibHA
-	 EUGMYx7YuzT3YVtVZoqRk6ST4YFuLm/nkF5NLSb6P/mlsz8drQ5vnU3EE9AZhcIqAK
-	 M7FyDagLhd/DrwRLJ2Anpye8BEXAOVfQBcy7AUdADz/wI0B7j/UCoeAJtRpwJKXYfI
-	 Nze+fNXjmFFe5tnBsDFW1HpIo6ISbGBz2FFjZC0iT2UqtYAwJP47okkQXPcua1z2fT
-	 U7/TZkJikmu0w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 133F0F40068;
-	Fri, 18 Dec 2026 15:18:09 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 15:18:09 -0500
-X-ME-Sender: <xms:AZUla8L6Y6wcKaDzMSxbKxn1JTumDFUrisbPznxnsPUBQxiiO45hkQ>
-    <xme:AZUla2_kQnwNRghe9Rp10h_8hs8u45lGjHgTYeFxyY4XkyZYm35NDzTjZN4Bbjh34
-    ZmoH0ML9vZLTISgL3Yi0Ph-sL57IaioMrnDKpM_IH8ZpxseucdORd89Bg>
-X-ME-Proxy-Cause: dmFkZTEi5ZuZHXafZe5lfW9+WIRAiXw60XHWg+mnPx7MMRaCakMRIfQ0Ph3REIcTk/whDg
-    nLBMkS2JbUGEhPGJMmraWR2WVgldEj8hd07jyfUW9XbCfRR/s+2QhOpvuz2BH9fauV+B6K
-    vjY5OqGX0611BVsk0THSySgQHbnjcPw4Ee5S5InWriTyeXdfD76YbV3XDtmmWYrdqPUoum
-    iKa/CwSigxAh2Rr6TN52KI258dE5ApigNQVAFnbVHG7dxNFw2GDIA/I979enDPFetpyDjH
-    1ybbOxmhKTizksM0CGmtzHZdEKSyNG7Wtbyl+QuD0DizER3V/+ngqNwr4WxSqnAaPPinIk
-    xuRirPsxb/cSi8Js/aA15Flw6diQpVzQdOkeuNld4waWr7FlEVEv6cz9X2Nq2JIUrfuUZp
-    qJHEHDgYDXLhn6kKSQUeboTiE7Wv2QDJ5VJ50y8u5UaALFQQYWHQF3z9t/tiEdUWxVxEe2
-    Q9qg2qC4lZqQxtUP4bLkS8imeOBJX2o6D+9zffWqKBtON0sfzeeEZJXcZkFd65n1IlcuH0
-    hTbepQVKbzGsGRnxxxGCHXECF0/jszTnd+1ngNBt2AgbOT25Z5YFzqOpevAVHESxQAd936
-    Vwgr5e1i1SX7wyyFwYpHbA9YvaBO4gJMESecloBeUle6nv1KeZYJDCkJrbBA
-X-ME-Proxy: <xmx:AZUla-oxeEE6SuZ5aFZxNBsPomHmCEeVv5J7BJ_gyUAehUXZLVSS2g>
-    <xmx:AZUla5NjiUSb1tLhwHsOyT62B-AjFFqZeLXoHY8E_BEOAhwwb2hT0g>
-    <xmx:AZUla3qwH1eEBr72pKpyTi_h2rfWWPrnBkOG9B6dDmzEzgvnQKdy8g>
-    <xmx:AZUla0vB-D3hUcTUkwTKtbTQjuczusNM3PCuPy_GTc8QaOpyAVFqAg>
-    <xmx:AZUla-2G1XcK6sf9k144oXd4zeOx5bt1Z-zx3y9jujJFjUFExOE47X64>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EC28B780070; Fri, 18 Dec 2026 15:18:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797641547;
+	bh=8kDRhrR586KlFEJGBi4OsfDlAIuQGQfNDF1sd2823dQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YFdksKWT6OgD0rBddheYQa5UEUzQjRJpxsFHpBdzF9DQywq+DZ6Pp2ih8vZ1rbEId
+	 N4+zniWgaWhRuc0IYaxawho+fmEc6gLY2KawdgrtfRp4kL5U97t8S/BjBXBe6tut1w
+	 KtTZ8KVNcFY0Tq8xDqPNYV2rHme5F+sHCX5poE8Au5bcugDhz0c/kDKDIf1syNr/6C
+	 KfFm3eZ4D9wBib2xG7MiNX5037uk5ln4ve2+1nZYfOTpNUgJNtzn4FC0fvHmCTBs0/
+	 oWY6Embzm4KN2f7vTpbsE5aux3Ah4M13E3Dqs7IinY5poP2AXU/x6wYAETXUIBnSp/
+	 RktH+H0UQJZ3g==
+From: Chuck Lever <cel@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>,
+	Andrew Stellman <bugs@stellman-greene.com>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] SUNRPC: Add a locked cache flush and purge helper
+Date: Fri, 18 Dec 2026 19:52:23 -0500
+Message-ID: <179764153580.634059.1899250571741794596.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218182805.61393-1-bugs@stellman-greene.com>
+References: <20261218182805.61393-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,54 +66,26 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AV6qjDbwlYzB
-Date: Fri, 18 Dec 2026 15:17:48 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <c1fe4e01-a635-4d0e-9400-bb0229666121@slotpi15m67>
-In-Reply-To: <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
- <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-Subject: Re: [PATCH v4 13/13] selftests/nfsd: test timestamp delegations as a local
- process sees them
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026, Jeff Layton wrote:
-> +open_with_deleg() {
-> +	for _ in $(seq 1 60); do
-> +		exec 3<>"$WORK/mnt/$1"
+On Fri, 18 Dec 2026 13:28:04 -0500, Andrew Stellman wrote:
+> Add cache_flush_and_purge(), which advances flush_time under hash_lock
+> and then purges the cache, for NFSD's netlink flush. Make write_flush()
+> use the same locked update, because a netlink flush could otherwise
+> update flush_time at the same time as a procfs flush.
+> 
+> The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+> OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
+> 
+> [...]
 
-The NFS client waits for this OPEN in TASK_KILLABLE and bash catches
-SIGTERM to run the EXIT trap, so the runner's timeout cannot end the
-test if NFSD stops replying. Maybe a child process could hold the file
-open instead, so that SIGTERM kills the child and cleanup() still
-restores LOCALIO?
+Applied to nfsd-testing, thanks!
 
+[1/2] SUNRPC: Add a locked cache flush and purge helper
+      commit: a7a8ff995f19dcea5bb1fb6756aca084633350b4
+[2/2] NFSD: Advance flush_time and purge the file cache on netlink flush
+      commit: f3346b0428fbafb9b633b3a4910efb1dcb0ef726
 
-> +	# Private copies of the state nfs-utils keeps in files
-> +	mount -t tmpfs tmpfs /run || return 1
-
-NFSD calls svc_bind() even when only NFSv4 is enabled, so on a host
-where /var/run is a real directory the kernel can reach the host's
-rpcbind through /var/run/rpcbind.sock and remove the host's NFS
-registrations. nfsd_netlink_listener.c mounts a tmpfs on /var/run in
-that case, and this script needs the same mount.
-
-
-> +	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
-> +		if [ -e "$conf" ]; then
-> +			mount --bind /run/empty.conf "$conf" || return 1
-
-nfs-utils loads /usr/etc/nfs.conf and /usr/etc/nfs.conf.d before the
-/etc files, and an empty /etc/nfs.conf does not unset a
-state-directory-path, port, or lease-time found there. Should this
-loop mask the /usr/etc paths as well?
-
-
--- 
-Chuck Lever
+--
+Chuck Lever <cel@kernel.org>
