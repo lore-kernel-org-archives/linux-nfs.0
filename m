@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697779;
-	b=bEXtA7Ffr/krH/SMYMrhjfCCGsfOdDmZSAZXNJZiVDqQj+n8wqRszmEhkVx1/jT1A45P
-	 9rkGvx2vEbv6LgIdRk6l+wTokkGmlPEa/Igk01GydUwgUT+fbtSeuKFalKqkZNhaF32pL
-	 EfrFo5s+beeFHnhyVqOfrHb11GHmF6ekMYGiybz3yzyS1z4RealeyhzhQVcuZwVJxuuik
-	 L6qHVKeT68j/dyorxhHVd8SwaP8VHp5c2xo5zf0mP10c4A8Et9DCJnO/sE+/qSig/51sJ
-	 7XH2mKOGud5UjoaU6++w+og8LP2nMXJ5QtjX7ibrbOTTlhXoAMLeGOFBDcLNo5qExsQ==
+	t=1797697920;
+	b=fHtyEBOka0VviBQNGtoKp+iEE2DFJgmYtTkue1jnJ2S4xbtv6YyiYG4E3fZx9zO5BwIg
+	 N+EuIuFjWRK6gbgyKdihbJuIkrPWPha0w2o1ea4tjrWpeZS1WCivb9UWnLOcYIGIrxgYf
+	 sin/wpkj283mXW9p5k//KsAjEMOEf17rnVu1iW2iCsstrLcV8Ypga3JoA4COE1Im50Cu8
+	 hJXs4KJWVT3m8nlI6/qmbpYk9oLB/yh4+NQxdokSYs8YpwAZ9lIBbLfsj6dMAFDA6pQZq
+	 Ks3H+fuxDOUm24VFQhwhUoiGMFtYmdvoeIM0lhjSijNJFK2ZmVt2k3zftudEk6sR/ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697920;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zQhYlnLvdyOdZJFgKALLozfxOsDAy29JILxm/cAFZtA=;
-	b=FOt5LmBBqwq9mr8edRveHlnrXZlSF1LtvLvC1Q8vaQwsEIoZ9rOVNDmIIyreAGCIyQXq
-	 pkQpHaEu4Ao34DBTTi5TcO7LH1BTax3i1JN1uZgzOKmdSH9NSWkNsYAZuf53kGjSAoVNz
-	 g1yxKyGvAFdlDfFF6bSUKYRmoUU2B9mmXZDjm6o24/mW6juTXr4bte/Ceio8U60BfqtVZ
-	 eCZmgx5RtmqO4dBjp/zDe6SrIWlsqS+4vbzCRBdqzHNMlSPIyZsSpggihd0S2Zl5dVor7
-	 OPKjGJwB/zp/Ja0DZx9BP2gWY8hqKmkjhstD9Dqw+DRmm1dJoI4IfFEPi3CK31E9J+Q==
+	bh=cn3oJbeY+X8jOVUwJk6qVK23+LhJsUXaOyisst6tX94=;
+	b=Dp5TCzsBAUKgQk1RQumB9JgMDvg07n3ouii6DuZMAhV2Zt41qDPk4hDG6vLYctPfs0xm
+	 +DjcDa7LWzN+BHD9wJ45ULAVPDRKKb5enBboSSIqMSrxIfimWlWjCVZVQOHpwK7zF/3Xb
+	 sc7VkvNrJIjS/GDB0lczIHY9T+3CFbTImU5EzFDiwmhwGxPH162xR18DTCRAktd11pgUF
+	 oTNlL7isc+KwpV+7+e5HlyrdZ2oVw27z+PrNO2Qx5qhhgdk26eTGdeScH+QPyCnT/4sn7
+	 CgUqCZ5KJFTM5U4EQGoMYaKipZ/lfyHQBkGi4MtmXqYru7jw9Wu1Gyxpsq6qhlSIRAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKid2g6N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgjiuCkp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4CA606A336;
-	Sat, 19 Dec 2026 16:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BA5606A32F
+	for <linux-nfs@vger.kernel.org>; Sat, 19 Dec 2026 16:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKid2g6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E20EC1F000DD;
-	Sat, 19 Dec 2026 16:29:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgjiuCkp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0673E1F000D9
+	for <linux-nfs@vger.kernel.org>; Sat, 19 Dec 2026 16:31:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797697779;
-	bh=zQhYlnLvdyOdZJFgKALLozfxOsDAy29JILxm/cAFZtA=;
+	s=k20260515; t=1797697920;
+	bh=cn3oJbeY+X8jOVUwJk6qVK23+LhJsUXaOyisst6tX94=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=dKid2g6NHFiX7pRYOc4fjgpJcqPbEqBZjxTLVwaJjeGrJypDdUftl8fGoC3AZWF+P
-	 YrUr2fx3c460muP6rR+ZFhr9rR0uZFFrH1NBrQ0hEn7inKcCu17Jvj3GL1yhCf8Zia
-	 LDqS3h/YvSEhpQVkssu2PyBJDG0qpH1PLS19Xb/W45mA63FREUlRnUswJcrBmSjP6j
-	 D5Ie0uYoGkM7XWvgi8WB/EAQgmaE7TOIs+E4J8M+lrEZnme5CdEl2sifKEb+4MdYCd
-	 MzNEMgeT8ienFTKQdXUq4984tbsaW1KF1cjg2PM4KPG86okPpg1smOH8T7/OW7w/rH
-	 Gt+WujeAtd5QA==
+	b=IgjiuCkpTkZZfzExlhhUHTeRuETDNd0fo+cuYAZa9gOw04QfkbZlM5USPdzsqCi3t
+	 RitPoTYcdS9Ck+m+dFnrxsz5+mAetQtafRn57Ra0DShZp5+/FEWHiydPfGN05lCsUG
+	 IuXU7lWjMN/+oKWmJ0EnR1Ytbc7GyNJSKSWgWsQ3+v3sqifeHd5yz+jwwgUZ8Mofrg
+	 /mON5ssfVAWIgFn7XC91tisEEnbHy1kl/7twHOfb0DY+yNL7BUE2eLBuAKxy9pPrD3
+	 Y2LJJJw4gNwc0cixNj2e/b376gkhPzVC4OVB1uFVRCbetueT5JM6ifuLzYxNMxSlsd
+	 cbkb3BBTIVT8g==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 24EF5F40066;
-	Sat, 19 Dec 2026 11:29:38 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id 5D232F40066;
+	Sat, 19 Dec 2026 11:31:59 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Sat, 19 Dec 2026 11:29:38 -0500
-X-ME-Sender: <xms:8rAma03B_dxiBT6J7jWt9spDpqKFToUdO6JxGRa6A5FXYqswSW6itA>
-    <xme:8rAma55PQej6SF6MQG87N20asI9BapYS2SNq804XmCq9Ww3MnvW2SHuGwv0bygScf
-    tlkN-J9-2tLDZSoHubCJTeD0frkY14ZuSiaefWBG_DZx0_NQZ7k6wZM>
-X-ME-Proxy-Cause: dmFkZTGAq6glrkR56qoUv0GyzSmgevn9iZJNH4vKGgz1voyjPvZJ0D3UkJ768Yb1pbpjej
-    2564vTjf6dNmhDiBVawVGzCDaddBUvv4XysLNh1SmMujbhgwFerz8CWOLKNVifJ0sCIE10
-    EZaLYV1tEuIoHHZGV0VexgIMuPHAxppIze+SpHR84pSKZbRCqyeqNYR3ydU8kcNaG6OeDj
-    vZE4h7QlHwvFcUO520KwySn9UhZ46oiZNOw3T9tl+oIew+qk4QQYSd/8mISyWbin6dnWiB
-    ocqiGiho6vd8hJ2YUS3gMcm8AH1sDIdxqB/77zWxIRLgz9kQkz7vzhohF7UQuiy4+fRsDh
-    zt5FDG36QuwrQHafxb4r/u4dWJpooUygFGUCLHv4XnykO88CuruEu53k7ptq+pKtiDu2pR
-    pZB19nlN79j/KbsrTbt8i3Wi8b4dsDCFoKMVVqDgjSin/y6QSbFZrj7T7dmE4aku62095Q
-    ATVBAGZZb9Wc7r4PKMZKHQQ+XGyxG0vSEHmGyh4HjzzAh5WxIaxGIspKOOxL9xRP7jWcG2
-    EjhOgrOueHnVDcoIt/hE1Bb8AjxuxbEuG4E3VmgkG1tUJc1vRDN9kxnxidbXbT3xUIbPsF
-    VaOkmCrKaTxXQsjSTJ4x9jopzr19bBZwmpyNSn+3dW76meluARBFQ4slavxw
-X-ME-Proxy: <xmx:8rAma3YckGFYWbVmrfEwQMdsSBspjW8gz4vkQrBpGu-62o1mK5dKGQ>
-    <xmx:8rAma0N_IpmofS4diNKJrUJho_eJH4gbpBuAWENHIss3GF8I-RrR2g>
-    <xmx:8rAma63grL5oimNqq6tlPwQmU8ehmqaWbqqYr1rDPNWWyJwFTn5wIQ>
-    <xmx:8rAma4key_1gpYJEvNs4dZQUISaWzsIsRxEQ6kLVqroMoRps7BQ9fg>
-    <xmx:8rAma47N52gZSaeRUINL0wkk6YLWUCTRcvxcALHsUu2cWWc7VGDv-Jl2>
+  by phl-compute-10.internal (MEProxy); Sat, 19 Dec 2026 11:31:59 -0500
+X-ME-Sender: <xms:f7EmaxORfeVZD21syF5fH9dvIcyocO8p1sndYM-jj7zYLcVW4jsLAw>
+    <xme:f7Ema-yq4Jm-EsUseepF4RIfqDELneIO_3iDcNjoO50SGsyiEoMEZ1YgXe7paedLm
+    eNiLMpByzKoUsl_sKcZwE-zN1FM1-C0nPrIN9segHl4PVOggBNpDKHg>
+X-ME-Proxy-Cause: dmFkZTGRHttMDQHdz3jiQBKp1Xt3IBnX5eZrf4YrqGH9begnnimNJnsVJjqbWjmDThAVxP
+    rG9SWThNDTC48MjWrVxmY1ZkRmZH3SkDZxdZx/ZVzsIUPpdcN88xdnHVU/mTkqCONvcZ45
+    Fd1RcJai4k+ZDG8Z3x1ZXj/NBFngabB5wvq6pUGsZ9qmA/h/+16P2cyr0qycb+cainaLz3
+    bfHYRIzF4He+uWQK/YrbkKLev/6Te649aon8+FLcUgr+GurQSCGbHn5mkq3iaVdh/TITBI
+    iLBlq1RsH5vJZ7VH2QW7lj98BQtnGrM9R065q1QQ4AepHZxKb0HGD3BJgFW5iBkTMT3nrq
+    XS1hSytBqQh29iWtlXrPCxmZRc3IvrnwzGVB/ioYW7vEBrMqtyGNJ9dU4Xnblp/V+nFXlr
+    t4IwB+vxTCmpaLWOjC6bp8gI1IYQ0x7oepLUNiulWV44IbkmY30TVVPHMrn1gyyBI7TI91
+    hgdjvBR2PHBph2DwGdLJO4AWNHrCfopyytCg8IyNw5rbuxpCkuSsnoe8aGq0O0tiWXBLlz
+    2cXZXij4qA8jVik/BlkLhk4GjJRQu1FfQw/Hg0tZgryA0uNgVh4ntu9mC4Z+5AQfDqYR7L
+    xJsTLQs26fHKGDdo/NisQb5n4ZeUId91c8gr3ua+icgqp103qulAsaY7JDgw
+X-ME-Proxy: <xmx:f7Ema_5i6hcn3iDrcexoDe3b9LJtS8hNAUJ018LZ6DfjdIemWWZtow>
+    <xmx:f7Emay2jvnHKUCmW_ibuuFDre9n0Y5ioZMEbwCVwDvT7G3ZrZF6cSQ>
+    <xmx:f7Ema-BlCBJudYl85ZR4DPUjLwSILRkxpOEI0c6Nk4dE6x29QGJPIw>
+    <xmx:f7Ema82LMgGD1WRmRqs3Rt-9C4AWdvlvbyWxCxUHYiIuf9WY_rEQLQ>
+    <xmx:f7EmawtnsG6dIG4RjrOdKi92-3bL9m-cL7ZMu2-Hdz6hCVuZTntbp8vY>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EB135780075; Sat, 19 Dec 2026 11:29:37 -0500 (EST)
+	id 41CA3780070; Sat, 19 Dec 2026 11:31:59 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,57 +77,45 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AJpH3gwN2XOk
-Date: Sat, 19 Dec 2026 11:29:17 -0500
+X-ThreadId: A5CVKzIX8g2g
+Date: Sat, 19 Dec 2026 11:31:39 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Donald Hunter" <donald.hunter@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>, "Keith Busch" <kbusch@kernel.org>,
- "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>,
- "Sagi Grimberg" <sagi@grimberg.me>, "Chaitanya Kulkarni" <kch@nvidia.com>,
- "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>, "Eric Dumazet" <edumazet@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
- linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org,
- linux-security-module@vger.kernel.org, "Paul Moore" <paul@paul-moore.com>,
- "Hannes Reinecke" <hare@kernel.org>
-Message-Id: <a16d3966-9329-4b87-bfa9-300f8a9f2b31@app.fastmail.com>
-In-Reply-To: <20261219082257.1864d693@kernel.org>
-References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
- <20261219082257.1864d693@kernel.org>
-Subject: Re: [PATCH net-next v4 00/10] Deliver TLS session tags to upper-layer
- consumers (NFSD)
+To: "Zorro Lang" <zlang@kernel.org>
+Cc: linux-nfs@vger.kernel.org
+Message-Id: <1611afd6-7c26-4a02-bb74-8f23be117cff@app.fastmail.com>
+In-Reply-To: <ayaYVlwRROTT4Hac@zlang-mailbox>
+References: <ax5zKS6O7HHO6mLH@zlang-mailbox>
+ <a3232380-e06d-4573-a61c-1f9fb8ab89a8@slotpi15m67>
+ <ayaYVlwRROTT4Hac@zlang-mailbox>
+Subject: Re: [Possible Bug] NFSv4 20+ min client recovery stall after server-side
+ exportfs -u
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
-On Sat, Dec 19, 2026, at 11:22 AM, Jakub Kicinski wrote:
-> On Fri, 11 Dec 2026 09:48:01 -0500 Chuck Lever wrote:
->> NFSD controls remote access to its exports today by IP address and
->> hostname. Neither of these are cryptographically secure. For
->> instance, a MitM can replace the response to a server's plaintext
->> DNS query. As a result, a malicious NFS client can pretend to be a
->> client whose hostname matches one that has access to exports it
->> would otherwise be denied access to.
->
-> Hi! Sorry for the delay, I went on a long vacation shortly after
-> responding to v1. Came back this week and didn't get to this in
-> time. Now it's a bit late, Linus may be displeased to see extra 
-> lib/ code and uAPI that never hit linux-next.
->
-> I kicked off the AI review (was gated by YNL bug):
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-tls-session-tags-v4-5-849356f6c73c@kernel.org
-> We fixed the YNL problem so hopefully next time it will just run.
->
-> Let's revisit / repost after new year, please
+On Sat, Dec 19, 2026, at 9:58 AM, Zorro Lang wrote:
+> On Fri, Dec 18, 2026 at 11:27:30AM -0500, Chuck Lever wrote:
+>> Hi Zorro, thanks for the detailed report.
+>> 
+>> On Sun, Dec 13, 2026, at 9:46 PM +0800, Zorro Lang wrote:
+>> > When an NFS export is removed (exportfs -u) and re-created while the
+>> > client keeps another mount of the same server alive, the server sets
+>> > SEQ4_STATUS_ADMIN_STATE_REVOKED (0x20) for the affected state.  The
+>> > client's state manager then enters a recovery retry storm
+>> 
+>> NFSD sets that flag in every SEQUENCE reply until the client has sent
+>> FREE_STATEID for each revoked stateid. Each time the NFS client sees
+>> the flag, it schedules another state recovery pass, and opens wait for
+>> the state manager to finish.
+>> 
+>> My guess is that the NFS client has forgotten one of the revoked
+>> stateids.
 
-No worries! But do let me know if you'd like some of the other
-suggested improvements like specifying the exact character set
-for the tags, or the tlshd documentation changes.
+> Looking at what we've found so far, I think I might be able to try
+> fixing this, if you don't mind.
+
+I don't mind at all. I'm pleased I was able to be helpful!
+
 
 -- 
 Chuck Lever
