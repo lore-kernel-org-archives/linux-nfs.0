@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801192;
-	b=mwpL1irfO8wmUgMTopfpVjgiAFRyEHto84L2Hb9taGYyCSA5ggHe7xTtB32bph7jYx5c
-	 7kSOdfdJBGNqE/wBZvLkbRpVs/8p+zabrbv6l8pMNqBTK78eyWYSQfxI3U2at74mZUa9a
-	 OS4oDaFgD1WofTUfGzxZkpQRAs0v3drI+sfiFSQe2G6PrU3Z0nc56z9X48AMvVv9hq4z3
-	 xDF2ZJg1L7eQb836u0/gj4wp/BdFo+gn2okTv4TeM1aRJicKImGsuzjPuH5FFvp7bw+bi
-	 87zoIS4KJ8IAnGcZAKCrzNqgkvY2v7dHtq/hHzFD86coBo2hkA3GagGdGkQgMF6BxdQ==
+	t=1797801193;
+	b=vG6x5Z02Tc5g7BXXYdlhmoMalKgAPPkmETGomjdjXUUVt4ZvMma474oOvVGmcLTnJeJE
+	 xHJe890ioGSDjZtbNElQfEG665XB49n++muqZEnAEH104eYHPGb8q6PinPwqbm7f+y7EX
+	 ObzXHZ8+KEWXoXwAFMdEOmeIceCVV8PLuiVdrDHTdgBJb/1NHgs59fq0GBB615I6awS5C
+	 Cl99oo8vBvourcnh+OdQFG4NrQGkWKGLEk/iGV0hTamaDN5SazRVWhCTMf/bXUyLNSr8I
+	 u3It9fCdEvds2i6ft4K9aCgYAbXm7rTrC/hal5VPcsoGi5Ua7NuruiSsi0BxjTsm5/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797801193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CmemE7UMjteYoc/iPMFTWSyflzOJ0SSnqJAMoq93hAE=;
-	b=PQoHit50qdpTpf19tEs7MUo/t7DItb4vROHXhPebh+elbXhQkoISaCEEIiNEVM+lTXuh
-	 c8oot9bgncJ67dvNjm4byJSHNMjs131atu8qpF8zWWZ37Qjt4oh/hz1hK4GnTwel49KCm
-	 bKbrQJAC5mpp5RDtP3tqDKjJDwmvvnPstgYF89Svkdb3o02Q0REGWFmLOR37nRv6tbjQW
-	 xPFGmjkVoQMwqQomofj+CpZysjNQiszsxO7kN3PsALLoXRlv8AZAELQC+dpk5T9/bY4XC
-	 +U/EPTxIvgO20yBa3Na0KyA1ziPzRb+L+/xZBgYx8f9O0g2ugSODjjcy1y0Y0k2DODg==
+	bh=qzt8H8P+duGqoy7OMQwwUhFc4Trp9CQHIf9limOs+P4=;
+	b=JFKIe+looRp+tVONXRQEo1P1c/X36Pgz0ToWUJtrd7OUYkUxXQefwof5uqBirlcIRWt+
+	 6Psb85BjEy9Jjzs5KBYhVEcVItRluMHfrQfRyk4oY1JRUo2uvW6qaFVtmypPwVUNphNGd
+	 TmnxClNw+0aGBTwNbyo6j6Q7MpCm4kNABCupPtT/rdKalzqgIPUh5xX5uj2Zy2QPkvBBK
+	 LPJEfORmq6NQF7leseaeP0/7LgdCOO7brgTq/2t/w3vK+HxmnEZAIEcsdniZxifFf9AyA
+	 gC7gIL0G4cNs+ITHaXo2qhccJsKBfTyItXFwzh8WR823wtfnDz2ZJ96iJ0TCOTMBllQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWpmvK+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IU1zYw3T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D919606A31A;
-	Sun, 20 Dec 2026 21:13:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C2E606A31A;
+	Sun, 20 Dec 2026 21:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWpmvK+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C7B1F000DA;
-	Sun, 20 Dec 2026 21:13:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IU1zYw3T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C2C1F000DD;
+	Sun, 20 Dec 2026 21:13:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797801191;
-	bh=CmemE7UMjteYoc/iPMFTWSyflzOJ0SSnqJAMoq93hAE=;
+	s=k20260515; t=1797801193;
+	bh=qzt8H8P+duGqoy7OMQwwUhFc4Trp9CQHIf9limOs+P4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWpmvK+v8KGguCB624DIImI4d//3SE08h7kVQdmCIW0idqYGAyCb7WCVbHEnel3Zi
-	 wLTWq4dZoraHkLYh1i/XL09NgNFRG2zBo/Qw2JsQM/OnjaW3g00VJzgogM4vdBrxfh
-	 JK2F6WwGQWq744UcOgyaSzrVh1AOFhgG0Z941OabwMzdgcvoYyWPh9fYsGDy12bLbE
-	 llgc7yutZBvRPAac30K9mwmp6L0/8bH4zKTra/wc/Hcg5UuR2VFbmuisDRxXYMkPVD
-	 mgIFfhhDNtxMyq+Y68l+GdpwZ/GCo0NVHiE9U82XWBRjPAT7CWCS4rEcdmj89GYE3T
-	 8erouURFetDxQ==
+	b=IU1zYw3TM+A9d3xoG2sMHXILWJ1ystP6HeyTToukWFYzHGZ6mVnspoKnbIcfvf+9v
+	 iZZBerxIEnVK+XO1Ly4i2PfSe9Yvwj3c1saVbvBlvBryH8+QA/L3L7nqOF1G7Rn+1x
+	 mBoh9RmxlxHxLGKphhy2GPG82oUUB/ij5NSBQ7F0VHsHXhTX58U1omItM2SwsR807q
+	 SeSKbzY0y0Nf8RgTmECFjOWaO3hAaN7hCLNBetHVkmPuhUbvrKd6LrONq3YK2sVaeA
+	 vnqBKDcREShNUtrjRX10epjQqjnsPbsyh2x4X9qOxJreR712j6EI5BVw/Ig4bgr+Z1
+	 IU5r5NYSzmnag==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH 2/4] common: initialize NFS_SERVER from the config or TEST_DEV
-Date: Mon, 21 Dec 2026 05:12:56 +0800
-Message-ID: <20261220211258.1701920-3-zlang@kernel.org>
+Subject: [PATCH 3/4] common: add multihost server-side exec helpers
+Date: Mon, 21 Dec 2026 05:12:57 +0800
+Message-ID: <20261220211258.1701920-4-zlang@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220211258.1701920-1-zlang@kernel.org>
 References: <20261220211258.1701920-1-zlang@kernel.org>
@@ -60,90 +60,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-NFS_SERVER was hardcoded to localhost in common/config, which breaks
-legacy nfs setups whose server is remote and whose config file does
-not set NFS_SERVER explicitly, and leaves no way to run managed nfs
-against a remote server.
-
-Add _init_nfs_server() to common/config and call it from
-_nfs_config_override() before NFS_SERVER is consumed, and from
-_source_specific_fs() after the config file has been parsed.  It
-honors an explicit NFS_SERVER from the config file; otherwise it
-derives the server from a legacy TEST_DEV of the form server:/path
-(a bracketed IPv6 address is kept bracketed), and defaults to
-localhost, as before, for managed nfs where the base filesystem is a
-local block device.  NFS_SERVER is reset when switching config
-sections, so a value derived for one section cannot leak into the
-next.
+Tests that need to inspect server-side state (e.g. knfsd's
+/proc/fs/nfsd for the nfs client) can now do so both on managed
+setups, where client and server share a host, and on remote servers
+reachable via ssh.  Add _get_server_addr(), which selects the server
+for the current filesystem type, _server_user_exec() and
+_server_root_exec(), and _require_server_side_reachable(), sourced
+for nfs in _source_specific_fs().  The helpers are structured so
+that other network filesystems can be added later.
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
- common/config | 31 +++++++++++++++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+ common/config    |  1 +
+ common/multihost | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 common/multihost
 
 diff --git a/common/config b/common/config
-index 7ca980be..6bd29091 100644
+index 6bd29091..828ed623 100644
 --- a/common/config
 +++ b/common/config
-@@ -79,8 +79,25 @@ export UNIONMOUNT_TESTSUITE=${UNIONMOUNT_TESTSUITE:=$here/src/unionmount-testsui
- # some constants for nfs setup
- export NFS_MNT="nfs-mnt"
- export NFS_EXPORT="nfs-export"
--# The nfs server exporting the base fs dirs, localhost for now
--export NFS_SERVER="localhost"
-+# The server exporting the base filesystem dirs.  Set it in the config
-+# file to override _init_nfs_server()'s default, which derives it from
-+# TEST_DEV for legacy nfs (server:/path) and falls back to localhost
-+# for managed nfs.  It is reset when switching config sections, so a
-+# value derived for one section does not leak into the next.  A
-+# remote multi-server setup requires an explicit NFS_SERVER.
-+export NFS_SERVER=${NFS_SERVER:-}
-+
-+# Initialize NFS_SERVER when it was not set explicitly.
-+_init_nfs_server()
-+{
-+	[ -n "$NFS_SERVER" ] && return 0
-+
-+	case "$TEST_DEV" in
-+	\[*\]:*)	export NFS_SERVER="${TEST_DEV%%\]:*}]" ;;
-+	*:*)	export NFS_SERVER="${TEST_DEV%%:*}" ;;
-+	*)	export NFS_SERVER="localhost" ;;
-+	esac
-+}
- 
- # From e2fsprogs/e2fsck/e2fsck.h:
- # Exit code used by fsck-type programs
-@@ -537,6 +554,7 @@ _source_specific_fs()
+@@ -554,6 +554,7 @@ _source_specific_fs()
  		;;
  	nfs)
  		. ./common/nfs
-+		_init_nfs_server
++		. ./common/multihost
+ 		_init_nfs_server
  		;;
  	afs)
- 		;;
-@@ -1085,6 +1103,12 @@ _nfs_config_override()
- 	#    mounts.
- 	[ -b "$TEST_DEV" ] || [ -c "$TEST_DEV" ] || return 0
- 
-+	# NFS_SERVER is consumed below to build the nfs TEST_DEV, so
-+	# initialize it first.  This function can run before
-+	# _source_specific_fs() sources common/nfs, hence the helper
-+	# lives here in common/config.
-+	_init_nfs_server
+diff --git a/common/multihost b/common/multihost
+new file mode 100644
+index 00000000..3ce72aac
+--- /dev/null
++++ b/common/multihost
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Hammerspace, Inc.  All Rights Reserved.
++#
++# Helpers for tests that need to run commands on the server side of a
++# network filesystem, either because client and server share a host
++# (managed setups, server == localhost) or because the server can be
++# reached via ssh.  Sourced by _source_specific_fs() for network
++# filesystems.
 +
- 	# A managed base fs is exported by the local nfs server
- 	[ -n "$EXPORTFS_PROG" ] || \
- 		_fatal "nfs support requires exportfs (install nfs-utils)"
-@@ -1182,6 +1206,9 @@ get_next_config() {
- 	unset MKFS_OPTIONS
- 	unset FSCK_OPTIONS
- 	unset USE_EXTERNAL
-+	# NFS_SERVER is derived from TEST_DEV per section, so reset it
-+	# here like the other derived options above.
-+	unset NFS_SERVER
- 
- 	# We might have deduced SCRATCH_DEV from the SCRATCH_DEV_POOL in the previous
- 	# run, so we have to unset it now.
++# The address of the server for the current filesystem type, with any
++# IPv6 brackets stripped for ssh(1) and the localhost comparison.
++_get_server_addr()
++{
++	local addr
++
++	case $FSTYP in
++	nfs)	addr=${NFS_SERVER:-localhost} ;;
++	*)	addr=localhost ;;
++	esac
++	addr=${addr#[}
++	echo "${addr%]}"
++}
++
++# Run a command on the current filesystem's server as the given user.
++# Locally this executes directly when the user is root, otherwise via
++# runuser(1); a remote server is reached via ssh.  SERVER_SSH_OPTS is
++# reserved for overriding the ssh defaults (e.g. -i IdentityFile, -p
++# port); it is applied before the -o options, which take the first
++# value they see, so it can override them.  Returns the command's
++# exit status.
++_server_user_exec()
++{
++	local server=$(_get_server_addr)
++	local user=$1
++
++	shift
++	case "$server" in
++	""|localhost|127.*|::1)
++		if [ "$user" = "root" ]; then
++			eval "$@"
++		else
++			runuser -u "$user" -- sh -c "$*"
++		fi
++		;;
++	*)
++		ssh -n ${SERVER_SSH_OPTS:-} -o BatchMode=yes -o ConnectTimeout=5 \
++			"$user@$server" "$@"
++		;;
++	esac
++}
++
++# Run a command on the current filesystem's server as root.
++_server_root_exec()
++{
++	_server_user_exec root "$@"
++}
++
++# Require that the server's command line is reachable from this host,
++# either because it is local or because ssh to it as root works.
++_require_server_side_reachable()
++{
++	local server=$(_get_server_addr)
++
++	case "$server" in
++	""|localhost|127.*|::1)	return 0 ;;
++	esac
++	_require_command "$(type -P ssh)" ssh
++	_server_root_exec true 2>/dev/null ||
++		_notrun "server $server is not reachable via ssh"
++}
 -- 
 2.56.1
 
