@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797005;
-	b=wDY+4dlmkthcz46/5W5BXjSttXychvMUp9Wlud+8vmmB7q+YXWGEewlfs8WYhV03qoKv
-	 bjgqHZKtEyQwW6MDnmSmG6ekM/rL8/j9jCXuHFLM5qX0p91r5P1JJ5vi1hFSQ426ayojt
-	 A+U6FS6d/uIW6fSsa/kIDi1+iIB7E0qD7FhWaOv7/e060vW02jNcMzqVJ3nT2+9Y03VDK
-	 S/4iLoMGWy4YUoMEKdho5KARWnCd9ZoB6wmYKcwvsax8GfNz/2HjVoaSASq7O820avoxa
-	 JWoWGYaus1LObzoeNJMLcXo6z/QU07p5rHxZnk+wBswd5hOBJocmXpicUF7PeSicjCw==
+	t=1797797008;
+	b=KVDWNuaVkMwB0Vfj1qFBWTAB/4BIIaWbRWftuwr1GfNGmtZYRs14d2fj2DQbOFY3ZrpB
+	 QN2GljXZzJrV8Hq+sP5qa0yAlplyU2dQwXlz5AwyBQ+VpjE0ICUw86Eb75Xmt9f6gUuSI
+	 KkFSnRJDdoWPSit6xjb2LZdDqZpiQSBfmuhDbQkxS93fe/iO73tdjVVuER/caGi4S6eJb
+	 CQ/tVyqvspf3jiU5sWZ1w+bNoVRwJLNVGjuPXKs8CmqZJWTlGYFvRYB7UsVhFIklfxBED
+	 aguobqMKqfYjw8VzMuF7WOc+FuE8vmgAW8c9cRNFKeOyQsZy10G5F7FOJFFsVLYwUQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797008;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
-	b=o92t7naSRkdTKSAlWHkZGMMhmSMlXg8R98/bGHV845l/2Zex2CNQOiVD5eqXyu/0Fm86
-	 sNzZBds7JsgMqfodJH5Tpx3scaV+eXCjIUaO8cf3WJ/DZEsaD80yOxrx9VTfTj82QewLy
-	 j27p3zqdFDCKY8bqFuPrTYIVtOLpigkRMlvKlDHZrDhYyf3rx8Rtz3obpNFkM7znN6TjL
-	 MYYfbMfxYxLXguMKXvhrALGtm3oL4iPhSoCcTMRGTTfv+Jn3bk3nc/y7JpFTz3COY8Zhc
-	 EO9lPXIlRJnDVuv+Y3WcFXkOtK+CTKGWYazZE7ERU+PikY8iOMdbR1P11XOWyudpPrw==
+	bh=OTviilJTU+IPn5xzGtsspRoo/BrBzE+ESLq9jY8f2/c=;
+	b=nHwVsGWPNpiELXy5N1QswbhSUGmhCtqcofBPdIG/XqkJGNWIVVuonvwpLfuPNkAGKuNb
+	 TMw3G8VWpfN/Sac8ohPgbJVlNfTyw0KWzLv48uIzzdaMf0k+2lcouXNgM8z+gmEVP6GBo
+	 qigKyZWWSk7nLLWDzBE0fsqTb1yWHa4f38dfTmVs3VAytZA6DMK2pP2j73fuhru9zCAib
+	 TLNVstMPUdmM4vlejYt0FktsT4hZEsAm5OfQR6awfpVR6SB/hU7uYhCKnMVX4vsFQSj73
+	 nPN2ksio7CM2sq2a04asLm27l1OVRBvNUNC1EOdI5RFdpnmYuub5xXUMTvUFKgYdvqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6+d8ERE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWmEc2db;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14FDF606A32F;
-	Sun, 20 Dec 2026 20:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ACD3D606A33C;
+	Sun, 20 Dec 2026 20:03:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6+d8ERE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E574A1F000DA;
-	Sun, 20 Dec 2026 20:03:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWmEc2db
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D20DB1F000DB;
+	Sun, 20 Dec 2026 20:03:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797004;
-	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
+	s=k20260515; t=1797797008;
+	bh=OTviilJTU+IPn5xzGtsspRoo/BrBzE+ESLq9jY8f2/c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M6+d8EREU24UwTV5NOnk3yqdbRZ7HiXYnIrdVkstjvDGxCAtDQ6nMP5mPqdx2gnmg
-	 mDZJlzeiKoMZ3K2g7T0ddWDeQttd0SdoWUr6JFsxSBCXyaSeA2QuglZVCjVw14wucu
-	 t87j0pGdUFLRa5XXnfGW3gIE8mTL/NuWT9dPxHSj5Cr/WN3gEPMyFPfAmuf4e0AT0O
-	 3JyjLVe6GHwfxFiaCKwEHnlm86KUT86OgX+o8rdk2z/jwP29axOtIIfcv5IeoRVHSy
-	 Aj1SjbNKvT6KTGALBFSWjBHzBw/4TKJ8yZfGI1yChPxOXkr4oHt3fe/EBKpd5ZFCPF
-	 mBCtJVupbjkBw==
+	b=EWmEc2db9vFn4nH7gieXsDVbDub3dx8ECMxHXppvIFL0nPOs/PQnt9hYTUU9WobZ9
+	 1Nv24K9iI/DqTitoNpyC97Sz9EIHZTl9gQrH/wSvOQ5dOHdpYq8vr8UFg+FHA56Qkq
+	 qVE2elkQJJE/84ynlb0bkY4vGmTfteX2YzM2EmdnhkPTGYmyn/nGW//+ykH/jboLte
+	 +oeqV9U8Mb94M0+FXEBs5GbZWOQc/mH8kp23tCaqtESf0+GKEooPnc0X03t0Gu71fl
+	 nr3xm0/iaeYFUoOrn53QqbjPEPW1k4Z8bh5qqMea+nyrA7o977WXgq1FTT7wT+UGwC
+	 387Ks8E+4Ut1Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -85,10 +85,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Tom Talpey <tom@talpey.com>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v9 02/15] rxrpc: Release conn->key when init_connection_security() fails
-Date: Sun, 20 Dec 2026 22:02:55 +0200
-Message-ID: <20261220200308.2963925-3-jarkko@kernel.org>
+	Willem de Bruijn <willemb@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: [PATCH v9 03/15] KEYS: Move key garbage collection to a dedicated workqueue
+Date: Sun, 20 Dec 2026 22:02:56 +0200
+Message-ID: <20261220200308.2963925-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
@@ -103,97 +104,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clear conn->key before calling key_put() when init_connection_security()
-fails, publish conn->key with smp_store_release(), and read its serial
-under rcu_read_lock() in rxrpc_connection_seq_show().
+key_gc_work is currently scheduled on the default system workqueue,
+sharing execution and flush domains with unrelated system work items.
 
-Fixes: 17926a79320a ("[AF_RXRPC]: Provide secure RxRPC sockets for use by userspace and kernel both")
+Allocate a dedicated key_gc workqueue in key_init() with WQ_PERCPU to
+preserve the per-CPU bound execution and cache locality of
+schedule_work(), and queue key_gc_work onto key_gc_wq.
+
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- net/rxrpc/conn_event.c | 7 ++++++-
- net/rxrpc/key.c        | 3 ++-
- net/rxrpc/proc.c       | 6 +++++-
- net/rxrpc/rxgk.c       | 3 ++-
- 4 files changed, 15 insertions(+), 4 deletions(-)
+ security/keys/gc.c       | 10 ++++++----
+ security/keys/internal.h |  1 +
+ security/keys/key.c      |  6 +++++-
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
-index 611c790bc6d0..096807f13354 100644
---- a/net/rxrpc/conn_event.c
-+++ b/net/rxrpc/conn_event.c
-@@ -298,8 +298,13 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
- 
- 		ret = conn->security->init_connection_security(
- 			conn, conn->key->payload.data[0]);
--		if (ret < 0)
-+		if (ret < 0) {
-+			struct key *key = conn->key;
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index 61cb2b9a7aaf..a095e5d48529 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -19,6 +19,8 @@ unsigned key_gc_delay = 5 * 60;
+  * Reaper for unused keys.
+  */
+ static void key_garbage_collector(struct work_struct *work);
 +
-+			WRITE_ONCE(conn->key, NULL);
-+			key_put(key);
- 			return ret;
-+		}
++struct workqueue_struct *key_gc_wq __ro_after_init;
+ DECLARE_WORK(key_gc_work, key_garbage_collector);
  
- 		spin_lock_irq(&conn->state_lock);
- 		if (conn->state == RXRPC_CONN_SERVICE_CHALLENGING) {
-diff --git a/net/rxrpc/key.c b/net/rxrpc/key.c
-index cbd26da44951..8fb30848011d 100644
---- a/net/rxrpc/key.c
-+++ b/net/rxrpc/key.c
-@@ -686,7 +686,8 @@ int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
- 	if (ret < 0)
- 		goto error;
+ /*
+@@ -59,7 +61,7 @@ void key_schedule_gc(time64_t gc_at)
  
--	conn->key = key;
-+	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
-+	smp_store_release(&conn->key, key);
- 	_leave(" = 0 [%d]", key_serial(key));
- 	return 0;
+ 	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
+ 		kdebug("IMMEDIATE");
+-		schedule_work(&key_gc_work);
++		queue_work(key_gc_wq, &key_gc_work);
+ 	} else if (gc_at < key_gc_next_run) {
+ 		kdebug("DEFERRED");
+ 		key_gc_next_run = gc_at;
+@@ -87,7 +89,7 @@ void key_set_expiry(struct key *key, time64_t expiry)
+ void key_schedule_gc_links(void)
+ {
+ 	set_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags);
+-	schedule_work(&key_gc_work);
++	queue_work(key_gc_wq, &key_gc_work);
+ }
  
-diff --git a/net/rxrpc/proc.c b/net/rxrpc/proc.c
-index e9a27fa7b25d..8c17514c0c57 100644
---- a/net/rxrpc/proc.c
-+++ b/net/rxrpc/proc.c
-@@ -146,6 +146,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 	struct rxrpc_connection *conn;
- 	struct rxrpc_net *rxnet = rxrpc_net(seq_file_net(seq));
- 	const char *state;
-+	key_serial_t kserial;
- 	char lbuff[RXRPC_PROC_ADDRBUF_SIZE], rbuff[RXRPC_PROC_ADDRBUF_SIZE];
+ /*
+@@ -121,7 +123,7 @@ void key_gc_keytype(struct key_type *ktype)
+ 	set_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags);
  
- 	if (v == &rxnet->conn_proc_list) {
-@@ -168,6 +169,9 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 	scnprintf(lbuff, sizeof(lbuff), "%pISpc", &conn->local->srx.transport);
- 	scnprintf(rbuff, sizeof(rbuff), "%pISpc", &conn->peer->srx.transport);
- print:
-+	rcu_read_lock();
-+	kserial = key_serial(READ_ONCE(conn->key));
-+	rcu_read_unlock();
- 	state = rxrpc_is_conn_aborted(conn) ?
- 		rxrpc_call_completions[conn->completion] :
- 		rxrpc_conn_states[conn->state];
-@@ -182,7 +186,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 		   refcount_read(&conn->ref),
- 		   atomic_read(&conn->active),
- 		   state,
--		   key_serial(conn->key),
-+		   kserial,
- 		   conn->tx_serial,
- 		   conn->hi_serial,
- 		   conn->channels[0].call_id,
-diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
-index 77a67ace1d24..ad0c883ab5d8 100644
---- a/net/rxrpc/rxgk.c
-+++ b/net/rxrpc/rxgk.c
-@@ -1255,7 +1255,8 @@ static int rxgk_verify_response(struct rxrpc_connection *conn,
- 	if (ret < 0)
- 		goto out_gk;
+ 	kdebug("schedule");
+-	schedule_work(&key_gc_work);
++	queue_work(key_gc_wq, &key_gc_work);
  
--	conn->key = key;
-+	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
-+	smp_store_release(&conn->key, key);
- 	key = NULL;
- 	ret = 0;
- out_gk:
+ 	kdebug("sleep");
+ 	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
+@@ -335,7 +337,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	}
+ 
+ 	if (gc_state & KEY_GC_REAP_AGAIN)
+-		schedule_work(&key_gc_work);
++		queue_work(key_gc_wq, &key_gc_work);
+ 	kleave(" [end %x]", gc_state);
+ 	return;
+ 
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..423c317eb0b7 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -172,6 +172,7 @@ extern void key_change_session_keyring(struct callback_head *twork);
+ 
+ extern struct work_struct key_gc_work;
+ extern unsigned key_gc_delay;
++extern struct workqueue_struct *key_gc_wq;
+ extern void keyring_gc(struct key *keyring, time64_t limit);
+ extern void keyring_restriction_gc(struct key *keyring,
+ 				   struct key_type *dead_type);
+diff --git a/security/keys/key.c b/security/keys/key.c
+index c08082443418..21a9d67f7f57 100644
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -742,7 +742,7 @@ void key_put(struct key *key)
+ 			}
+ 			/* Mark key as safe for GC after key->user done. */
+ 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
+-			schedule_work(&key_gc_work);
++			queue_work(key_gc_wq, &key_gc_work);
+ 		}
+ 	}
+ }
+@@ -1366,6 +1366,10 @@ void __init key_init(void)
+ 	key_jar = kmem_cache_create("key_jar", sizeof(struct key),
+ 			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
+ 
++	key_gc_wq = alloc_workqueue("key_gc", WQ_PERCPU, 0);
++	if (!key_gc_wq)
++		panic("Cannot create key_gc workqueue\n");
++
+ 	/* add the special key types */
+ 	list_add_tail(&key_type_keyring.link, &key_types_list);
+ 	list_add_tail(&key_type_dead.link, &key_types_list);
 -- 
 2.47.3
 
