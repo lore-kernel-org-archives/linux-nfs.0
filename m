@@ -1,54 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801195;
-	b=giQwXyvMIeww1oBTsA9nVDmVgLCp7Wfu0znkuuFXYLRn7JtgABTF7QcAy5454GG2+S3o
-	 D6O1M7GePzrV31D3cWc8yfIjtcOZOK2m32Xv49YVOq7kFhYOJ1pmYX7Ec3K7HB/eddLmw
-	 86oAGzuRGyZaGZEu9Ld7PgrxtfON61uDYcGXCMTywY9w5bF4N4XkuC3a2cdXFHc+L2fcs
-	 q+9JMkbEdr2SMdpX025t2jV5MvvutDVidpSt9y9ecqJCSgbvzyG++pi1UTK8PiJbvX7h0
-	 kZowoBQhS6R2srJ8+olDdTXASPdLsy2pT+3hrdFZuP3cWXx4UhFgG0aLYZYKT1W8sDA==
+	t=1797811636;
+	b=LiYetnuRG95gL/rfvGCnHEecqmylsRGdMs6Sc22V+lNnBGnjWNAoXVNv0UoKq0e7NMBB
+	 wq9I+pFeBL9waMp9Q7uhfi053MJIyKHOwJnkqg5c4jLz4TFMleFpiAB7NvbzrMprJftTe
+	 rKivGSPYfqXT6UHBvAKDFoOOODtQz13Z/dqb/Bp+eJQpwzpV32GVXDvuPFS6993QpIhBy
+	 K+/yJsrTHYxCj58vil7klkK1/4rb4/d5HNZL6R8FjzFkgLKzi6c1FrPttcBOapmuaJal4
+	 CcqVKiGq4imB/3rKJLIp63hnfLNSCRDtU96ZcYSWxxDPHn8yujzYB3lYGugSGbH+zjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=77kRxT09fmGKF+ZQ2xqAxhN6wdjNBt4wXSygCvh4tGk=;
-	b=0BNfWsI+26kPodXUC60GPufrK4VHhYfSiY6JBUjWZg5XOM+YbG5f7cGZ5eI3zz200e0M
-	 CztgN2kwhNi3IR/yMYVyWBWoXKM3mdiyMc6IgPcifxSWR5sDv3Y9GcQ8U11XEuYHQrX+o
-	 Y2ASzioBdpE23vnDxDoPPzrXCnTkCN+4nw5uxWSAtLFcYUt4GJNp3BEYpqqGSPqzn1X8m
-	 ODfRioiIsHFkvc994GSXbYYReSje2mrLo9ygf06pd9VgGJ0q6wd8JMsY4Q0E47NLbOXbj
-	 PaLm3yzAT/kloMPiAvRzQMPHSQ4k7DTiU3Wbi7jb1Tw8w7Vin1Ue/dtkHdfmzVTTMXw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=T2E/FwKP468gsChxAtyBxeCxtU3qDyNp43eWHIuU7q8=;
+	b=5NHiqORv3bKyeBZt98GAHAbiywzoo/teR9NkjgXMWbUylKIRY4YXzgsIcZ3/IyC8mArC
+	 NEsvfWs2X6DgiraMts5iLujJNuog/8azJJbwgUans2rKG8rI+3v7fH5TqOgKrFm/oOtqG
+	 t9Q0fzYJjAuHTJ2YwLSeCIYUVqXDhp+ytrFJ3JkamkYWIC69+Dr7uVDeu5Dz6JyvIC0ab
+	 doJoJi8p0xHO4fj4OGI7VXlBLM9WKjQs973Gan455Ox6uSyCFfoEyGRZEEcxE0CR7qh0+
+	 XFcpwE+6DiCLlSse3KaGyiJOfK1r+S6nNM9ci4pKuBVbsebreqVWSfdpwhehjPokZBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwWVGNRx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dC7J2HaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B1A606A333;
-	Sun, 20 Dec 2026 21:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6ED78606A31A;
+	Mon, 21 Dec 2026 00:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwWVGNRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421951F00AE7;
-	Sun, 20 Dec 2026 21:13:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dC7J2HaV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 746701F000D9;
+	Mon, 21 Dec 2026 00:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797801195;
-	bh=77kRxT09fmGKF+ZQ2xqAxhN6wdjNBt4wXSygCvh4tGk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cwWVGNRxMi4o6yjevZkNRYp+ReRsfaX4f4/6QBAp46SNZl6xWgkDe3bopM4F+90op
-	 T87bmRy/e+xA//AIpwYWrOZM9fZGxL8vOEkhv7v7npGST93c/ZOEuoOe1jigeXT/w3
-	 NplXLs3wN2cFqP0FKN0n28ooPNSgqTkgMSCpDGQsr0uGz/ReoJyDGz40m05LsqC9sq
-	 TOzpMbqraAYa/uotDftkfylNNCa3QQjGzu8LhLcmw2R94HZdH25FPW9f1G6qLl8saz
-	 bCs58hEYkHI0FiY9UyoOCIdpOniawaREATdkeC0yIzk7T+zba98/Pwo7rnd1nqFpwg
-	 59QpKYAxbFOmA==
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org,
-	Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH 4/4] nfs: verify explicit utimensat under delegated timestamps
-Date: Mon, 21 Dec 2026 05:12:58 +0800
-Message-ID: <20261220211258.1701920-5-zlang@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220211258.1701920-1-zlang@kernel.org>
-References: <20261220211258.1701920-1-zlang@kernel.org>
+	s=k20260515; t=1797811636;
+	bh=T2E/FwKP468gsChxAtyBxeCxtU3qDyNp43eWHIuU7q8=;
+	h=From:To:Cc:Subject:Date;
+	b=dC7J2HaVz82EhFUcbr//fmtHnxSLJmcWp/4+En2+0ONrQbOHmwqHuEOOng1NO8xB+
+	 fewcv3Zun9MCrGXxzPzSg6L7/lSRBmt9r632mF1Mu3MiCfS/uyPYNv0JV2rRXHsCRf
+	 hDiOGL4odaQwsinmXWnJ3aioKDVdpaHY7qUwB0lGHVL1AjfSgudKLLG/N8dhXAAxb7
+	 mvgyWnge6oDkkKbuFXR2gUTOPD3SnXeXMsrqN0oiyWqz7Huf4wfOqrHWJPWzPtvmsu
+	 lUwglP0hKk2TfQuh9soCUT/lTXvd2Y6nlQB+0piS2ZDmv6b4FrRGVFVqbxebnBDxye
+	 wKg5MPRWCVN5w==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v10 00/15] KEYS: Drop key_type_dead
+Date: Mon, 21 Dec 2026 02:06:42 +0200
+Message-ID: <20261221000657.335245-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -58,215 +99,258 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Server-assisted variant of generic/816: confirm on the server that
-an OPEN_DELEGATE_WRITE_ATTRS_DELEG (RFC 9754) delegation has
-actually been granted before running the explicit utimensat
-scenarios, and _notrun when the server cannot be inspected or
-grants no delegation.  A granted delegation turns the
-lost-timestamp failure of generic/816 into a deterministic one:
-while the delegation is held the client caches explicit times
-locally and flushes them at delegation return via TIME_DELEG_*,
-where knfsd ignores values that predate the original time and
-clamps future values to the current server time.
+When a module unregisters a key type, the garbage collector makes several
+passes over the serial tree to find live keys of that type, change their
+type to key_type_dead and destroy their payloads.
 
-The grant check and the server inspection live in the new
-_require_nfs_server_delegation() (common/nfs) and
-_require_server_procfs() (common/multihost) helpers.
+Let keys and keyring restrictions pin the module that provides their key
+type. This prevents module unload while the type is in use and removes
+the need for key_type_dead.
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
----
- common/multihost  |  10 +++++
- common/nfs        |  35 +++++++++++++++
- tests/nfs/002     | 107 ++++++++++++++++++++++++++++++++++++++++++++++
- tests/nfs/002.out |   2 +
- 4 files changed, 154 insertions(+)
- create mode 100755 tests/nfs/002
- create mode 100644 tests/nfs/002.out
+Release cached keys before module unload. Where keys can outlive their
+users, move the key type into a separate module so that the keys do not
+pin the client module.
 
-diff --git a/common/multihost b/common/multihost
-index 3ce72aac..fc3b94cd 100644
---- a/common/multihost
-+++ b/common/multihost
-@@ -68,3 +68,13 @@ _require_server_side_reachable()
- 	_server_root_exec true 2>/dev/null ||
- 		_notrun "server $server is not reachable via ssh"
- }
-+
-+# Require that the server exposes /proc/<entry> (e.g. "fs/nfsd/clients").
-+_require_server_procfs()
-+{
-+	local path="/proc/${1#/}"
-+
-+	_require_server_side_reachable
-+	_server_root_exec "test -e '$path'" 2>/dev/null || \
-+		_notrun "server does not expose $path"
-+}
-diff --git a/common/nfs b/common/nfs
-index 3cc10a3f..153a8c3a 100644
---- a/common/nfs
-+++ b/common/nfs
-@@ -252,3 +252,38 @@ _require_scratch_nfs_version()
- 	fi
- 	_scratch_unmount
- }
-+
-+# Require that the NFS server actually grants delegations on the given
-+# mountpoint/directory (defaults to $TEST_DIR).  This is a server-assisted
-+# check that creates a probe file under $dir and inspects knfsd's
-+# /proc/fs/nfsd/clients/*/states on the server for a "type: deleg" state.
-+_require_nfs_server_delegation()
-+{
-+	local dir=${1:-$TEST_DIR}
-+	local probe="$dir/deleg-probe-$$"
-+	local granted=0
-+	local i
-+
-+	[ -d "$dir" ] || _fail "Usage: _require_nfs_server_delegation [dir]"
-+	_require_server_procfs fs/nfsd/clients
-+
-+	# On a fresh mount (or new clientid), knfsd's CB_NULL callback probe
-+	# is asynchronous and the first OPEN often arrives before the callback
-+	# channel is marked UP, so no delegation is granted yet.  Retry a few
-+	# times with a short sleep to give the probe time to complete; this
-+	# also warms up the callback channel for the test that follows.
-+	for i in 1 2 3 4 5; do
-+		rm -f "$probe"
-+		echo "probe" > "$probe"
-+		if _server_root_exec \
-+		   'grep -q "type: deleg" /proc/fs/nfsd/clients/*/states 2>/dev/null'; then
-+			granted=1
-+			break
-+		fi
-+		sleep 0.5
-+	done
-+	rm -f "$probe"
-+
-+	[ $granted -eq 1 ] || \
-+		_notrun "NFS server did not grant a delegation on $dir"
-+}
-diff --git a/tests/nfs/002 b/tests/nfs/002
-new file mode 100755
-index 00000000..b10082a9
---- /dev/null
-+++ b/tests/nfs/002
-@@ -0,0 +1,107 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Hammerspace, Inc.  All Rights Reserved.
-+#
-+# FS QA Test No. 002
-+#
-+# Server-assisted variant of generic/816: confirm on the server that
-+# an OPEN_DELEGATE_WRITE_ATTRS_DELEG (RFC 9754) delegation has
-+# actually been granted before running the explicit utimensat
-+# scenarios, and _notrun when the server cannot be inspected or
-+# grants no delegation.  A granted delegation turns the
-+# lost-timestamp failure of generic/816 into a deterministic one:
-+# while the delegation is held the client caches explicit times
-+# locally and flushes them at delegation return via TIME_DELEG_*,
-+# where knfsd ignores values that predate the original time and
-+# clamps future values to the current server time.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick bigtime
-+
-+_cleanup()
-+{
-+	cd /
-+	rm -r -f $tmp.*
-+	rm -f $delegts_files
-+}
-+
-+_require_test
-+_require_negative_timestamps
-+# The grant assertion is the point of this test, so require an
-+# inspectable knfsd server on an NFSv4.2 mount.
-+_require_test_nfs_version 4.2
-+_require_nfs_server_delegation
-+
-+testfile=$TEST_DIR/timestamps-deleg-$seq
-+delegts_files=$testfile.*
-+
-+# Epoch values, timezone-independent.  The future time is computed
-+# dynamically so the test never ages into a past value and stops
-+# exercising the clamp path.
-+past_neg=$(date -d "1960-01-01 01:01:00" +%s)
-+past_pos=$(date -d "2020-01-01 01:01:00" +%s)
-+future=$(( $(date +%s) + 86400 * 365 ))
-+
-+# Clean up files from a previous aborted run, so that every file is
-+# created fresh below.
-+rm -f $delegts_files
-+
-+# 1. File with dirty data, then an explicit time: this exercises the
-+#    writeback vs explicit SETATTR ordering, as flushing the data must
-+#    not overwrite the explicit time afterwards.
-+echo "some data" > $testfile.f1
-+touch -d "@$past_neg" $testfile.f1
-+
-+# 2. Positive time before the original time.
-+touch -d "@$past_pos" $testfile.f2
-+
-+# 3. Future time.  Write data first so that the open can obtain a
-+#    write delegation.
-+echo "some data" > $testfile.f3
-+touch -d "@$future" $testfile.f3
-+
-+# 4. Explicit atime only.
-+touch -a -d "@$past_neg" $testfile.f4
-+
-+# 5. UTIME_NOW must still advance the time (through the delegation
-+#    return).  Give the file an old time first, then plain touch.
-+touch -d "@$past_pos" $testfile.f5
-+touch $testfile.f5
-+
-+# Client-side sanity: the touches took effect locally.
-+ts1=$(stat -c %Y $testfile.f1)
-+[ "$ts1" -eq "$past_neg" ] || \
-+	_fail "failed to set f1 mtime locally ($ts1)"
-+
-+_test_cycle_mount
-+
-+# After the cycle mount every explicit time must have reached the
-+# server unchanged, the dirty data must be there, and UTIME_NOW must
-+# have advanced well past the old time.
-+check_time()
-+{
-+	local file=$1 field=$2 expected=$3
-+	local got=$(stat -c $field $file)
-+
-+	[ "$got" -eq "$expected" ] || \
-+		_fail "$file: expected $field=$expected, got $got"
-+}
-+
-+check_time $testfile.f1 %X $past_neg
-+check_time $testfile.f1 %Y $past_neg
-+[ $(stat -c %s $testfile.f1) -eq 10 ] || \
-+	_fail "f1: dirty data lost across cycle mount"
-+check_time $testfile.f2 %X $past_pos
-+check_time $testfile.f2 %Y $past_pos
-+check_time $testfile.f3 %X $future
-+check_time $testfile.f3 %Y $future
-+[ $(stat -c %s $testfile.f3) -eq 10 ] || \
-+	_fail "f3: dirty data lost across cycle mount"
-+check_time $testfile.f4 %X $past_neg
-+ts5=$(stat -c %Y $testfile.f5)
-+[ "$ts5" -gt "$past_pos" ] || \
-+	_fail "f5: UTIME_NOW did not advance mtime ($ts5)"
-+
-+echo "Silence is golden"
-+# success, all done
-+_exit 0
-diff --git a/tests/nfs/002.out b/tests/nfs/002.out
-new file mode 100644
-index 00000000..61705c7c
---- /dev/null
-+++ b/tests/nfs/002.out
-@@ -0,0 +1,2 @@
-+QA output created by 002
-+Silence is golden
+CHANGES
+=======
+
+v10:
+- Pinned the module from key_type_lookup() to key_type_put() so that
+  callbacks such as preparse() cannot race with module exit.
+- Moved the GC request flags to a separate cache line and batched
+  counter updates for consecutive keys of the same type.
+- Moved keyring index teardown to a separate workqueue and dropped the
+  GC locks between chunks of the serial tree scan.
+- Reaped the requested key types first in key_gc_flush(). Limited
+  nested keyring teardown to the keyring search depth.
+- Drained request-key authorisation keys and the RCU callbacks that
+  release the target key and credentials after an upcall.
+- Dropped the calling task's cached key before decrementing the NFSv4
+  client or SMB session count. Rechecked the count before flushing.
+
+v9:
+- Split the quota fix out of the s390 patch and moved both fixes to the
+  start of the series. The quota update now holds a keyring reference
+  to prevent a double refund.
+- Avoided queueing another GC pass when one is already pending.
+- Changed key_gc_flush() to accept multiple key types and serialize
+  flushes per type. It now reaps keyrings first and waits for index
+  cleanup.
+- Limited last-user cache clearing to unloadable NFSv4 and SMB modules
+  and moved GC flushes outside the cache and session mutexes.
+- Distinguished -EPERM from an uninitialized s390 certificate store.
+- Detached the device from Turris signing keys on unbind.
+- Added cleanup of the trusted key type on TEE driver registration
+  failure.
+- Hid key types from lookup until module initialization completes.
+- Flushed pending keys in unregister_key_type().
+- Reserved the former 'D' column in /proc/keys.
+
+v8:
+- Updated the series for the switch from assoc_array to rhashtable.
+- Rebased on next-20261210.
+- Updated the keygcbench results.
+- Checked KEY_FLAG_USER_ALIVE before reading keyring restrictions in
+  key_gc_flush() to avoid racing with restriction changes (Guicai Ma).
+- Protected the restriction reference drop on keyring allocation failure
+  with RCU. In unregister_key_type(), wait for outstanding RCU readers
+  before warning about a nonzero key count (Guicai Ma).
+- Unlinked the s390 cert_store keyring from its parent before invalidating
+  it so that GC cannot remove the link first (Anastasia Eskova).
+- Refunded link quota in keyring_gc() when removing invalidated keys
+  (Anastasia Eskova). After 50 invalidations, an empty keyring no longer
+  accounts for an extra 200 bytes.
+
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
+v5:
+- Moved TEE session lifetime synchronization before suppression of the
+  sysfs bind attributes.
+- Released conn->key in rxrpc_process_event() on failure of
+  init_connection_security().
+- Updated Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Stored the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
+
+v4:
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
+
+v3:
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
+
+v2:
+- Adapted the client subsystems to module pinning.
+
+VERSIONS
+========
+
+- v9:
+  https://lore.kernel.org/keyrings/20261220200308.2963925-1-jarkko@kernel.org/
+- v8:
+  https://lore.kernel.org/keyrings/20261212225653.4053928-1-jarkko@kernel.org/
+- v7:
+  https://lore.kernel.org/keyrings/20261129170543.2915157-1-jarkko@kernel.org/
+- v6:
+  https://lore.kernel.org/keyrings/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/keyrings/20261108222719.304712-1-jarkko@kernel.org/#t
+- v4:
+  https://lore.kernel.org/keyrings/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/keyrings/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/linux-integrity/20261103030226.2685251-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
+
+Jarkko Sakkinen (15):
+  KEYS: Refund quota for links removed by keyring_gc()
+  rxrpc: Release conn->key when init_connection_security() fails
+  KEYS: Move key garbage collection to a dedicated workqueue
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Clear idmap keyring cache when the last client unloads
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  36 +-
+ arch/s390/kernel/cert_store.c               | 190 ++++----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  63 +--
+ drivers/nvme/common/psk_key.c               |  74 +++
+ drivers/platform/cznic/turris-signing-key.c |  24 +-
+ fs/nfs/nfs4idmap.c                          |  48 ++
+ fs/smb/client/cifs_spnego.c                 |   6 +
+ fs/smb/client/cifsacl.c                     |   8 +-
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |  11 +
+ fs/smb/client/misc.c                        |  52 ++-
+ include/linux/key-type.h                    |  18 +-
+ include/linux/key.h                         |  15 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  64 +++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  19 +-
+ net/rxrpc/ar-internal.h                     |  53 +--
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 ++----
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +--
+ net/rxrpc/rxkad.c                           |  47 --
+ net/rxrpc/security.c                        | 185 ++++++++
+ net/rxrpc/server_key.c                      | 260 ++++++-----
+ security/keys/gc.c                          | 474 ++++++++++++--------
+ security/keys/internal.h                    |  24 +-
+ security/keys/key.c                         | 264 +++++------
+ security/keys/keyring.c                     | 101 ++---
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/request_key.c                 |  14 +
+ security/keys/trusted-keys/trusted_tee.c    |  30 +-
+ 43 files changed, 1393 insertions(+), 1057 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.56.1
+2.47.3
 
