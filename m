@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811667;
-	b=Nlp7jGFqrNshVCuHqzOCQaBM4fcXN/Y0JsYq4LosELU0ACs3u4xC4XScS3wDUVdLWRp+
-	 tZYAJOTbwG91FBzLyvdFlrLSsFHixMjFNKAZQ0tnDp6XIqN2Gx5AEfazlbqlzRlg9dsge
-	 h/9UXO5utpuyKbOlmWbNZimZDpPTPXa1q7t+VsdPt9psVqm20+wzqGvIqm1Sj5XcsZGag
-	 AyuACNIq/jbQraUn/wboohZyTzc0VHNkTw0oZ5hqnVx3z4VDLESx/UpF3gG1vNRo+zuxs
-	 e9DKJmSW2oS1PMVc7y5HZql9I3u8V+hEQQ3kylgZtn+ks4gKZtF5/kiq/TIJCgDykIw==
+	t=1797811663;
+	b=xDPhVcE1ZI+HhouxlRs4mhpK1uPnMl2LwRVK0u1TCNPucXatfex7H66AjapTGBY77EeP
+	 jXAs374pR8qJyZkYk6CZuKT0eioHLeogmDkAr/DIuWXggh1FX46JBze5IWjb/mq9eOEMA
+	 4gCbQPbhAcoZaYaUQuIEco1tqBi0E6YrfH4ILQk0M5c+/aXwQFEqCJjVSipX9K/9LBWLa
+	 wgQMv5odyNpFkqTMScXrXlZ0Q0Sq2wDglMV75x2RRyq+XYfGoI6ebNcrCLmku9gvDimgi
+	 H9hQf1Nt6slurNJ/b6fHIFYZ+S5zPKabX+esZ63nwcHTesKwj92JAyN29eNa3eyveQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pssXxe5bqpA2BfveGjxpEvRcWO8hyZdv+a8FTExjX80=;
-	b=lb1Y5Ri+ok6cxxdjq/HAcn3uQUgO34fciwWBAOGDfx5nyBIlV3Nq7XzpA9ElLHoAW6Ps
-	 mMx1Rwa4SmJczuY/4wqCN9IegubQ6auMPvDwmfjyDM8/j7zczRuFoTapmI3n+knRfDQUX
-	 jrjT6rw38fouMgyhjEN07rLh9uHedISWXGerTTasvlwzTY4wGRDllVzuga7S8Jmo4z/zB
-	 ZDo7MjobvC8A4S/PoMEk+UIuMwgaVc8E+bZaz9waP9cEawNfKMlcIQSl2mtmvacrBVz/Y
-	 9i0LgaYYRh4WCr6tJQUdDrAfCBap3ymrh9Q+zlI+Gyy08ANKa+dwdzmMpM5vjXdScJg==
+	bh=lxrkDPyQpSs+zt0GdngK2+yaRGp9wUH7MXZfmYbk/KY=;
+	b=zekTB1JfNFO5IVlLuAAJ4giHPQmeDxA22TsHZwYiwFJgwsDSK/Nx3je0hVaj4NCF4nlS
+	 nbkV4aMVMIGJKFB/emeEx58LjcXVF/gRj7SvCfC+7Y97i42PlPChfgZD2PCmlodYO0CEF
+	 XyTNWDjQQlLLWDwO4UChAjYLrqbhGPeNClSyFPkICFwF4x2pBLtOCZdg2LBqmzfjO9YYZ
+	 VI5uK3K/L2Nz9cbMEdnKAmTBkBLxF1nt2q/a49NPECgBkf//Jca2Di7N2aAttQp2ZuIKL
+	 2wSw84K23q4+juI4K3ncM3qZtRwWJkHlJvklcIHT6c48BbZFWyI3rkoBUksztBghzqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6wePuZc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NX/lT5oh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B2DB6606A32F;
-	Mon, 21 Dec 2026 00:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15F18606A680;
+	Mon, 21 Dec 2026 00:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6wePuZc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5EFD81F000DD;
-	Mon, 21 Dec 2026 00:07:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NX/lT5oh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E4C801F000DB;
+	Mon, 21 Dec 2026 00:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811667;
-	bh=pssXxe5bqpA2BfveGjxpEvRcWO8hyZdv+a8FTExjX80=;
+	s=k20260515; t=1797811662;
+	bh=lxrkDPyQpSs+zt0GdngK2+yaRGp9wUH7MXZfmYbk/KY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k6wePuZc+b6tIqRAIBftqkyMs+z5R95XtdI20GmbMSwyQgHHeINeohrCvgWPHWckS
-	 i/Dk2HNH54SFLovDzOtu5P9UabbswybTGWjm+PgM9xrRBM48yFx51WKn9MgnZS5cvN
-	 gfZv/IqHmaTlpskg/cJ0ER2OUsnbaCtO9QgtbrrWylcwHSL4TkFZKgX/Plf83VCbQi
-	 6dz2zwpDKiqLnfVKrPPOfZMqUiv4rf1bvkvkT3S+KMr8mS4z9gB89idDFXDmmJkqTe
-	 Rnh9rC2MWSbKuM3lOQFlOX6M8B+ROp9ZOWzn8c4+sYWVdQpluuiRMB1H6fNNVvLQRS
-	 GyN2BGsgx+bEw==
+	b=NX/lT5ohipOxI1TfuuU2igFv/i647vgODnYIb005LgOEkqg7fZdBsF6znrlZgt2cy
+	 PxoVw8Kj4a4bXBeStYFt38900CXTQJaquPaIrrRDJsnTvJON3bFy+vliJYpRqK0M+Y
+	 plFLg6kt0qlDWr1l9689m6w5hQM+DWC5Qls1gJPsbJs8TcZlkFAjxI0qAysy7dq16Z
+	 lBmloydFAkxYxb8cT7Hc129wGSDM0IrU3GwroR+KzUkXCPw6zmW6Z7tVBwxUm7LaOy
+	 4caUvGI5UGszS0ZMxiJYMDlzU0kFkLqjkeOuYQJIb/2JqkM+Cb/DPU85gGGiyJDFxH
+	 MBC+ZAkGp9Uew==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v10 08/15] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
-Date: Mon, 21 Dec 2026 02:06:50 +0200
-Message-ID: <20261221000657.335245-9-jarkko@kernel.org>
+Subject: [PATCH v10 07/15] NFSv4: Clear idmap keyring cache when the last client unloads
+Date: Mon, 21 Dec 2026 02:06:49 +0200
+Message-ID: <20261221000657.335245-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
@@ -103,218 +103,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CIFS caches idmap and SPNEGO keys until module exit. Once the keys pin
-CIFS, the module cannot unload to release them.
+The idmap cache retains keys until nfs_idmap_quit(). Once these keys
+pin nfsv4, they prevent module exit from releasing the cache.
 
-For unloadable builds, drop any matching key from the current task
-before decrementing the session count. Clear the caches when the last
-session is freed and flush both key types outside cifs_session_mutex.
-Wait for the work in normal process context, but not from a worker or
-reclaim path.
+For unloadable builds, drop each departing task's cached idmap key
+before decrementing the client count. Otherwise a concurrent last
+unmount can flush the cache while the first task still holds a key.
+
+Skip cleanup if neither resolver type is in use. On the last unmount,
+clear the cache unless a new client has arrived. Recheck the count
+before flushing outside the mutex. Wait for the work in normal process
+context, but not from a worker or reclaim path.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/smb/client/cifs_spnego.c |  6 +++++
- fs/smb/client/cifsacl.c     |  8 +++++-
- fs/smb/client/cifsfs.c      |  4 +++
- fs/smb/client/cifsproto.h   | 11 ++++++++
- fs/smb/client/misc.c        | 52 +++++++++++++++++++++++++++++++++++--
- 5 files changed, 78 insertions(+), 3 deletions(-)
+ fs/nfs/nfs4idmap.c          | 48 +++++++++++++++++++++++++++++++++++++
+ include/linux/key-type.h    |  5 ++++
+ include/linux/key.h         |  6 +++++
+ security/keys/gc.c          |  2 +-
+ security/keys/request_key.c | 14 +++++++++++
+ 5 files changed, 74 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
-index 3088f3643406..34575ca7e745 100644
---- a/fs/smb/client/cifs_spnego.c
-+++ b/fs/smb/client/cifs_spnego.c
-@@ -200,6 +200,12 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
- 	return spnego_key;
- }
- 
-+struct key_type *cifs_spnego_clear_cache(void)
-+{
-+	keyring_clear(spnego_cred->thread_keyring);
-+	return &cifs_spnego_key_type;
-+}
-+
- int
- init_cifs_spnego(void)
- {
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index fd5a0b72f574..6ac8100bcaee 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -114,7 +114,7 @@ cifs_idmap_key_vet_description(const char *description)
- 	return 0;
- }
- 
--static struct key_type cifs_idmap_key_type = {
-+struct key_type cifs_idmap_key_type = {
- 	.name        = "cifs.idmap",
- 	.vet_description = cifs_idmap_key_vet_description,
- 	.instantiate = cifs_idmap_key_instantiate,
-@@ -539,6 +539,12 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
- 	return 0;
- }
- 
-+struct key_type *cifs_idmap_clear_cache(void)
-+{
-+	keyring_clear(root_cred->thread_keyring);
-+	return &cifs_idmap_key_type;
-+}
-+
- int
- init_cifs_idmap(void)
- {
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 3ff7295908f4..59fdd0a50fe0 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -2293,6 +2293,7 @@ init_cifs(void)
- 
- out_clean_proc:
- 	cifs_proc_clean();
-+	cifs_cancel_session_cache_clear();
- 	exit_cifs_idmap();
- out_cifs_swn_init:
- #ifdef CONFIG_CIFS_SWN_UPCALL
-@@ -2341,6 +2342,9 @@ exit_cifs(void)
- 	unregister_filesystem(&smb3_fs_type);
- 	cifs_proc_clean();
- 	cifs_release_automount_timer();
-+	flush_workqueue(serverclose_wq);
-+	flush_workqueue(cifsiod_wq);
-+	cifs_cancel_session_cache_clear();
- 	exit_cifs_idmap();
- #ifdef CONFIG_CIFS_SWN_UPCALL
- 	cifs_genl_exit();
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index df5837ace319..580e8486c7e2 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -58,8 +58,19 @@ do {									\
- } while (0)
- int init_cifs_idmap(void);
- void exit_cifs_idmap(void);
-+extern struct key_type cifs_idmap_key_type;
-+struct key_type *cifs_idmap_clear_cache(void);
-+void cifs_cancel_session_cache_clear(void);
- int init_cifs_spnego(void);
- void exit_cifs_spnego(void);
-+#ifdef CONFIG_CIFS_UPCALL
-+struct key_type *cifs_spnego_clear_cache(void);
-+#else
-+static inline struct key_type *cifs_spnego_clear_cache(void)
-+{
-+	return NULL;
-+}
-+#endif
- const char *build_path_from_dentry(struct dentry *direntry, void *page);
- char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
- 					       void *page, const char *tree,
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index e0110f2a8a1b..4976b2e4c32b 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -9,9 +9,13 @@
- #include <linux/slab.h>
- #include <linux/ctype.h>
- #include <linux/mempool.h>
+diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+index f629c397557d..886ded10446f 100644
+--- a/fs/nfs/nfs4idmap.c
++++ b/fs/nfs/nfs4idmap.c
+@@ -47,6 +47,9 @@
+ #include <keys/request_key_auth-type.h>
+ #include <linux/module.h>
+ #include <linux/user_namespace.h>
 +#include <linux/mutex.h>
 +#include <linux/sched.h>
- #include <linux/vmalloc.h>
 +#include <linux/workqueue.h>
- #include "cifsglob.h"
- #include "cifsproto.h"
-+#include "cifs_spnego.h"
- #include "cifs_debug.h"
- #include "smberr.h"
- #include "nterr.h"
-@@ -33,6 +37,11 @@ struct tcon_list {
- 	struct cifs_tcon *tcon;
- };
  
-+/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
-+static DEFINE_MUTEX(cifs_session_mutex);
-+static void cifs_cache_clear_workfn(struct work_struct *work);
-+static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
-+
- /* The xid serves as a useful identifier for each incoming vfs request,
-    in a similar way to the mid which is useful to track each sent smb,
-    and CurrentXid can also provide a running counter (although it
-@@ -74,7 +83,6 @@ sesInfoAlloc(void)
+ #include "internal.h"
+ #include "netns.h"
+@@ -58,6 +61,12 @@
+ static const struct cred *id_resolver_cache;
+ static struct key_type key_type_id_resolver_legacy;
  
- 	ret_buf = kzalloc_obj(struct cifs_ses);
- 	if (ret_buf) {
--		atomic_inc(&sesInfoAllocCount);
- 		spin_lock_init(&ret_buf->ses_lock);
- 		ret_buf->ses_status = SES_NEW;
- 		++ret_buf->ses_count;
-@@ -86,10 +94,36 @@ sesInfoAlloc(void)
- 		spin_lock_init(&ret_buf->chan_lock);
- 		get_random_bytes(&ret_buf->enc_nonce_high,
- 				 sizeof(ret_buf->enc_nonce_high));
++/* Serializes new idmap admission with deferred idmap cache clearing. */
++static DEFINE_MUTEX(nfs_idmap_cache_mutex);
++static atomic_t nfs_idmap_users = ATOMIC_INIT(0);
++static void nfs_idmap_clear_workfn(struct work_struct *work);
++static DECLARE_WORK(nfs_idmap_clear_work, nfs_idmap_clear_workfn);
 +
-+		mutex_lock(&cifs_session_mutex);
-+		atomic_inc(&sesInfoAllocCount);
-+		mutex_unlock(&cifs_session_mutex);
- 	}
- 	return ret_buf;
+ struct idmap_legacy_upcalldata {
+ 	struct rpc_pipe_msg pipe_msg;
+ 	struct idmap_msg idmap_msg;
+@@ -242,6 +251,7 @@ int nfs_idmap_init(void)
+ 
+ void nfs_idmap_quit(void)
+ {
++	cancel_work_sync(&nfs_idmap_clear_work);
+ 	key_revoke(id_resolver_cache->thread_keyring);
+ 	unregister_key_type(&key_type_id_resolver);
+ 	unregister_key_type(&key_type_id_resolver_legacy);
+@@ -469,6 +479,11 @@ nfs_idmap_new(struct nfs_client *clp)
+ 	if (error)
+ 		goto err_destroy_pipe;
+ 
++	if (IS_MODULE(CONFIG_NFS_V4) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
++		mutex_lock(&nfs_idmap_cache_mutex);
++		atomic_inc(&nfs_idmap_users);
++		mutex_unlock(&nfs_idmap_cache_mutex);
++	}
+ 	clp->cl_idmap = idmap;
+ 	return 0;
+ err_destroy_pipe:
+@@ -479,6 +494,22 @@ nfs_idmap_new(struct nfs_client *clp)
+ 	return error;
  }
  
-+static void
-+cifs_cache_clear_workfn(struct work_struct *work)
++static void nfs_idmap_clear_workfn(struct work_struct *work)
 +{
-+	struct key_type *idmap = NULL, *spnego = NULL;
++	struct key *keyring = id_resolver_cache->thread_keyring;
 +
-+	mutex_lock(&cifs_session_mutex);
-+	if (!atomic_read(&sesInfoAllocCount)) {
-+		idmap = cifs_idmap_clear_cache();
-+		spnego = cifs_spnego_clear_cache();
++	mutex_lock(&nfs_idmap_cache_mutex);
++	if (atomic_read(&nfs_idmap_users)) {
++		mutex_unlock(&nfs_idmap_cache_mutex);
++		return;
 +	}
-+	mutex_unlock(&cifs_session_mutex);
++	keyring_clear(keyring);
++	mutex_unlock(&nfs_idmap_cache_mutex);
 +
-+	if (idmap && !atomic_read(&sesInfoAllocCount))
-+		key_gc_flush(idmap, spnego);
-+}
-+
-+void
-+cifs_cancel_session_cache_clear(void)
-+{
-+	cancel_work_sync(&cifs_cache_clear_work);
++	if (!atomic_read(&nfs_idmap_users))
++		key_gc_flush(&key_type_id_resolver, &key_type_id_resolver_legacy);
 +}
 +
  void
- sesInfoFree(struct cifs_ses *buf_to_free)
+ nfs_idmap_delete(struct nfs_client *clp)
  {
-@@ -101,7 +135,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
- 	}
- 
- 	unload_nls(buf_to_free->local_nls);
--	atomic_dec(&sesInfoAllocCount);
- 	kfree(buf_to_free->serverOS);
- 	kfree(buf_to_free->serverDomain);
- 	kfree(buf_to_free->serverNOS);
-@@ -117,6 +150,21 @@ sesInfoFree(struct cifs_ses *buf_to_free)
- 		kref_put(&iface->refcount, release_iface);
- 	spin_unlock(&buf_to_free->iface_lock);
- 	kfree_sensitive(buf_to_free);
+@@ -493,6 +524,23 @@ nfs_idmap_delete(struct nfs_client *clp)
+ 	rpc_destroy_pipe_data(idmap->idmap_pipe);
+ 	put_user_ns(idmap->user_ns);
+ 	kfree(idmap);
 +
-+	if (IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-+		key_drop_cached_request(&cifs_idmap_key_type);
-+		if (IS_ENABLED(CONFIG_CIFS_UPCALL))
-+			key_drop_cached_request(&cifs_spnego_key_type);
-+	}
++	if (!IS_MODULE(CONFIG_NFS_V4) || !IS_ENABLED(CONFIG_MODULE_UNLOAD))
++		return;
 +
-+	if (atomic_dec_and_test(&sesInfoAllocCount) &&
-+	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-+		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
-+		if (!(current->flags &
-+		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-+		       PF_MEMALLOC_NOIO)))
-+			flush_work(&cifs_cache_clear_work);
-+	}
++	key_drop_cached_request(&key_type_id_resolver);
++	key_drop_cached_request(&key_type_id_resolver_legacy);
++	if (!atomic_dec_and_test(&nfs_idmap_users))
++		return;
++
++	if (!key_type_in_use(&key_type_id_resolver) &&
++	    !key_type_in_use(&key_type_id_resolver_legacy))
++		return;
++
++	queue_work(system_dfl_long_wq, &nfs_idmap_clear_work);
++	if (!(current->flags & (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
++				PF_MEMALLOC_NOIO)))
++		flush_work(&nfs_idmap_clear_work);
  }
  
- struct cifs_tcon *
+ static int nfs_idmap_prepare_message(char *desc, struct idmap *idmap,
+diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+index ad49fffb7351..2a2893b6e38c 100644
+--- a/include/linux/key-type.h
++++ b/include/linux/key-type.h
+@@ -173,6 +173,11 @@ struct key_type {
+ 
+ extern struct key_type key_type_keyring;
+ 
++/* Includes restrictions and keys awaiting destruction. */
++static inline bool key_type_in_use(const struct key_type *type)
++{
++	return atomic_read_acquire(&type->nr_keys) != 0;
++}
+ extern int register_key_type(struct key_type *ktype);
+ extern void unregister_key_type(struct key_type *ktype);
+ 
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 79864e86d5ec..a4a610f9b0d5 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -429,6 +429,12 @@ void __key_gc_flush(struct key_type * const *types);
+ #define key_gc_flush(...) \
+ 	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
+ 
++#ifdef CONFIG_KEYS_REQUEST_CACHE
++void key_drop_cached_request(const struct key_type *type);
++#else
++static inline void key_drop_cached_request(const struct key_type *type) {}
++#endif
++
+ extern key_ref_t keyring_search(key_ref_t keyring,
+ 				struct key_type *type,
+ 				const char *description,
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index cf7037d2ddcf..5297574dd482 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -299,7 +299,7 @@ static void key_gc_reap(struct key_type *type)
+ static bool key_gc_needed(struct key_type * const *types)
+ {
+ 	for (; *types; types++)
+-		if (atomic_read_acquire(&(*types)->nr_keys))
++		if (key_type_in_use(*types))
+ 			return true;
+ 	return false;
+ }
+diff --git a/security/keys/request_key.c b/security/keys/request_key.c
+index 40fbcd15be43..b8bbe6b5ea72 100644
+--- a/security/keys/request_key.c
++++ b/security/keys/request_key.c
+@@ -47,6 +47,20 @@ static void cache_requested_key(struct key *key)
+ #endif
+ }
+ 
++#ifdef CONFIG_KEYS_REQUEST_CACHE
++/* Drop the current task's reference before flushing a key type. */
++void key_drop_cached_request(const struct key_type *type)
++{
++	struct key *key = current->cached_requested_key;
++
++	if (key && key->type == type) {
++		current->cached_requested_key = NULL;
++		key_put(key);
++	}
++}
++EXPORT_SYMBOL_GPL(key_drop_cached_request);
++#endif
++
+ /**
+  * complete_request_key - Complete the construction of a key.
+  * @authkey: The authorisation key.
 -- 
 2.47.3
 
