@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852454;
-	b=e4eS2gcAlv6hhS/W0KFUTy1xFHXT1diZ8bRQYK3uPOrhO6Ro1tKlL6RNExuQe7h81Bqo
-	 LS33TgjFJ/5XDqtWo0bxE8Qi13ofouDrl9RT4qMCiiRIMwfLaJNEui70D+iu5xr/h5hTI
-	 kpqqDs8Vb68mCiR3Gf18totHdC6KX8tf2JdW5uZm3/y5IZGfZ8UkFgKLLTkS2ImJhEm3/
-	 JTape1BtHYaIfjMum9L1uaOUl+ILN3rdndJkJToXzxzS+91hDthR+yhJReuP6Ln+E+3jq
-	 +NNUe4u62B0/CKJQmXDdSRpvNZpZX+RKBnQPsrOCNDe0ik59ApyWxh43NT06WT+jDnA==
+	t=1797852455;
+	b=1lmj9vUuzEw6soAThe2mSpqt9cpuFdQU4PaIWoyBlo49hHXC9GuehRmM7HWBe63cXcvp
+	 JOUMIs/hW+CUHTsIZkNSMvyuYpDh5JQX3AnVlTgX75eOrABJ6RioVS86ZzWuF3mjqTfG1
+	 OVEQfFuXQEH+e/oBQUHGCx+aKUdYVwsAhMJGLkGlr6XqhQACDOsmo6R3rqR5EJHZKgkZw
+	 6uQgeSqVTy3WxIA4Cx/Q7p4ugl7Z+C0trgLXc4BfrVE0kTDH9bZWSpw+z/8VbOjKzml9y
+	 JAG3vlILO/SQhVHlOGovD9vjEPLYlMSgjzwnyd8a3XeoaBZMh33n3sgDfyszgOoX3yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852455;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CgbSE+Fz42MQjbK8W1EjoyGX413SW2ynQvUkUX62EDY=;
-	b=NCT34G24yFWNMsmhv7m3MK8Lv4PypxrZnKnHkoloTxXHqZxwWsc2uKBcYUapIYr3LXN/
-	 s+nL97nM26jBby7pjP/2CM220NOwlrKUfHCCezDOAnhEud56s6VXTIK/O8qtzK549tfDw
-	 DeL764Gr+E2tS71ynxPvDbzAamXQqA8QMwqDVgiJAE3ou2Kiz9iaBggYYOWKCdaJ/pXU+
-	 vpvfkH5EVDwAwUTrksmYubP6HxS9J4hs19B2mDD3lUhrmYeRW6g8G6qgbzRIb2BHJ+Cjo
-	 aJRECEz3cuCXzbjAtYh06a6IPY7BIkpQ4jxodwj82Je0dO7iYJoXUZm+524t6WB3ZmQ==
+	bh=35GjkfZBUe3YfzqtyS9ul0/7z+1dz19WpOUTZxN7z2w=;
+	b=L9GFBchp2ZHsWU55fYoU/rcVsRYrcL+b4jSR1oXSNp+y3FMbeVXBAtXgHcl9GhmtMRUa
+	 YCcaz64vI/kq+CD4fBMX97YZe1Lm+9ObXM/R6B7jB79c2D9PQURRpCpiALWSo87idvxoT
+	 9fDAuQawnACCUa+Ep93XdN67cOXTxUqrB9T6Ni9GdTZPDBCq3ZZVBkbtb7jClbiw8G4kb
+	 OBbavCKOek/mgLmo7UE97oWOIjtciW0cdTUNfZwbKtpmZJz4KI3Ja8pYYSC7v1sNV37wV
+	 6WTdEchK1GEtZ1cc4639g34+RvyKmVHIRBEtZf4cAI4x6fdhxWEju8rzzlw3YuMJRyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=u4GvRDSx;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=fyAfg2Ro;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C980A606A333;
-	Mon, 21 Dec 2026 11:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C980A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25978606A334;
+	Mon, 21 Dec 2026 11:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25978606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=u4GvRDSx
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=fyAfg2Ro
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id F3F06C9336; Mon, 21 Dec 2026 20:27:32 +0900 (JST)
+	id 38953C9357; Mon, 21 Dec 2026 20:27:32 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
 	s=bambi; t=1797852453;
-	bh=/k+vR4+TEuUyrSS1UIZzBLsuhTpCcyor24wHofr5zZw=;
+	bh=CtnZbOhi2FZJ+4AdrVFSCjHdisLVxFolQy0Tiouc8rY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=u4GvRDSxNeGnyu0XHwd3I0pcoENIWctVHnst10x7Zn3uwi5CfeyHR5qEGOuIVXfYQ
-	 NS5luff93Gr/cD0O5MSH9NC/n/NFRBC71O64YUTLPLwcHExgBNq7UFiqecTnhoJeIH
-	 SOvkaibgwFK11QeVIQC3J++fyMh63EE4IVcmF1IQvqC0QJfgQSvrY4n6DIIQJDWLnN
-	 7PM7tSeYcA5632CnRKo93gtHHcwOTxnwj6VCqPb5sv8SViYO3qRF6L1nMC8lzZoZ2L
-	 k59IZ3N6h3UW8Wx3XL+U8SPQ5t7woqt41zbg3QRzdBH7PW0pVzWKm0KCNdn4H7fnb6
-	 vQwUD7095sRTw==
+	b=fyAfg2RobTqRanXdUBVn3+wG4iJQokHtTCReyw7jhUPqbZyMpIfoOgbYAc1YrClOX
+	 aDSOaWug8cB+Sef8O2mDnTltukRm0oBD3htfWVnGraIgn1JufrS7rtnpnGA5MqBR9b
+	 fX+43T+OeknunzsyXcJlhSGeqImdH/NFZU+wTUPVOqjIX7DG05MKgqPbgQJbxh8xC4
+	 KVGDaC/52y2r4DiVkD9RkiwMtbOQuxzLAYxkWsBbmEoN2vNDGYsVrPjZ9JLQdVA72n
+	 uKwGYIIzqEcUd/1wRgPsFpHkQVfR4waLt1nlOBZOe/spWgl0JD17Ie/HmOZqXSFI8O
+	 n3IyK364/dYhA==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: linux-nfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org
@@ -62,9 +62,9 @@ Cc: linux-kernel@vger.kernel.org,
 	bfields@fieldses.org,
 	hch@lst.de,
 	snitzer@kernel.org
-Subject: [RFC PATCH v2 1/3] fs: add inode operations for NFSv4 ACLs
-Date: Mon, 21 Dec 2026 20:27:30 +0900
-Message-ID: <20261221112732.23296-2-zakinko@snowrabbit.org>
+Subject: [RFC PATCH v2 2/3] NFSv4: implement the NFSv4 ACL inode operations
+Date: Mon, 21 Dec 2026 20:27:31 +0900
+Message-ID: <20261221112732.23296-3-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221112732.23296-1-zakinko@snowrabbit.org>
 References: <20261221112732.23296-1-zakinko@snowrabbit.org>
@@ -79,444 +79,392 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A filesystem whose ACLs are NFSv4 ACLs has no way to hand them to an
-in-kernel user.  The only route is the system.nfs4_acl xattr, whose value
-is the XDR of the protocol, and a kernel user would have to parse it.
-POSIX ACLs left that shape behind for ->get_acl and ->set_acl.  Do the same
-here with struct nfs4_acl, which moves to a header of its own so that a
-filesystem need not take in the protocol definitions.
+Translate between the ACL attributes and struct nfs4_acl, and set
+SB_I_NFS4ACL and SB_I_NFS41ACL from what the server supports.  The xattr
+handlers stay: they pass the server's XDR through unparsed.
 
-A principal is a uid, a gid, a special identifier or a string.  The string
-is for a principal with no local id: replacing it with nobody would change
-what the ACL says.
+A principal the client cannot map is kept as the string it arrived as.
+nfsidmap answers an unknown name with nobody, so that counts as no mapping.
 
-SB_I_NFS4ACL says the filesystem has an acl attribute, SB_I_NFS41ACL
-that it has dacl and sacl as well.  For NFS this depends on the server,
-so the operations alone cannot say it.
+The cached ACL is one per inode, whoever read it, and nfsd reads on
+behalf of many users, so ->get_nfs4_acl always asks the server and does
+not fill the cache, from which getxattr(2) would hand the ACL to anyone.
 
-LSMs are asked about the xattr that presents the same object, so that a
-policy does not depend on the route taken.  The set side expects the inode
-lock held because nfsd_setattr() holds it, and breaks delegations as
-__vfs_setxattr_locked() does.
+->set_nfs4_acl encodes the names itself, so unlike system.nfs4_acl it
+takes the NFS4ERR_BADOWNER retry that turns the idmapper back on, unless
+the ACL carries a name kept as a string.  An ACL over XATTR_SIZE_MAX
+gets -E2BIG, as getxattr(2) and setxattr(2) give.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- Documentation/filesystems/locking.rst |   2 +
- Documentation/filesystems/vfs.rst     |  17 ++++
- fs/nfsd/nfs4xdr.c                     |   7 ++
- fs/xattr.c                            | 125 ++++++++++++++++++++++++++
- include/linux/fs.h                    |  17 ++++
- include/linux/fs/super_types.h        |   2 +
- include/linux/nfs4.h                  |  24 +----
- include/linux/nfs4_acl.h              |  53 +++++++++++
- include/linux/nfs_xdr.h               |   7 --
- include/linux/xattr.h                 |  14 +++
- 10 files changed, 238 insertions(+), 30 deletions(-)
- create mode 100644 include/linux/nfs4_acl.h
+ fs/nfs/nfs4proc.c | 273 ++++++++++++++++++++++++++++++++++++++++++++--
+ fs/nfs/super.c    |   7 ++
+ 2 files changed, 271 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/filesystems/locking.rst b/Documentation/filesystems/locking.rst
-index f7363ad770..3dcd5dfc27 100644
---- a/Documentation/filesystems/locking.rst
-+++ b/Documentation/filesystems/locking.rst
-@@ -115,6 +115,8 @@ setattr:	exclusive
- permission:	no (may not block if called in rcu-walk mode)
- get_inode_acl:	no
- get_acl:	no
-+get_nfs4_acl:	no
-+set_nfs4_acl:	exclusive
- getattr:	no
- listxattr:	no
- fiemap:		no
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 1824462a43..665e5d812a 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -441,6 +441,8 @@ As of kernel 2.6.22, the following members are defined:
- 		int (*tmpfile) (const struct mnt_idmap *, struct inode *, struct file *, umode_t);
- 		struct posix_acl * (*get_acl)(const struct mnt_idmap *, struct dentry *, int);
- 	        int (*set_acl)(const struct mnt_idmap *, struct dentry *, struct posix_acl *, int);
-+		struct nfs4_acl *(*get_nfs4_acl)(const struct mnt_idmap *, struct dentry *, enum nfs4_acl_type);
-+		int (*set_nfs4_acl)(const struct mnt_idmap *, struct dentry *, enum nfs4_acl_type, const struct nfs4_acl *);
- 		int (*fileattr_set)(const struct mnt_idmap *idmap,
- 				    struct dentry *dentry, struct file_kattr *fa);
- 		int (*fileattr_get)(struct dentry *dentry, struct file_kattr *fa);
-@@ -634,6 +636,21 @@ otherwise noted.
-         filesystem must define this operation to use
-         simple_offset_dir_operations.
- 
-+``get_nfs4_acl``
-+	called by the VFS to get an NFSv4 ACL of an inode, on a filesystem
-+	that sets SB_I_NFS4ACL.  The type is NFS4ACL_ACL, or NFS4ACL_DACL or
-+	NFS4ACL_SACL where it also sets SB_I_NFS41ACL.  The ids in the result
-+	are the filesystem's, as for get_acl.  The result comes from kvmalloc(),
-+	and any who_str in it lives in the same allocation.
-+
-+``set_nfs4_acl``
-+	called by the VFS to set an NFSv4 ACL, with the inode locked.  The VFS
-+	has already translated the ids from the mount's idmapping into the
-+	filesystem's, as for set_acl.  Who may do so is the filesystem's
-+	decision.  The filesystem keeps the mode and
-+	the ACL consistent: RFC 8881 6.4.1.1 and 6.4.1.2 say how.
-+
-+
- The Address Space Object
- ========================
- 
-diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
-index 86fee595f4..19a27fe014 100644
---- a/fs/nfsd/nfs4xdr.c
-+++ b/fs/nfsd/nfs4xdr.c
-@@ -340,6 +340,13 @@ nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
- 		 * going on:
- 		 */
- 		return nfserr_fbig;
-+	/*
-+	 * A decoded ACE is larger than 20 bytes, so a large enough request
-+	 * would otherwise ask kmalloc() for more than it can give.
-+	 */
-+	if (count > (KMALLOC_MAX_SIZE - sizeof(struct svcxdr_tmpbuf) -
-+		     sizeof(struct nfs4_acl)) / sizeof(struct nfs4_ace))
-+		return nfserr_fbig;
- 
- 	*acl = svcxdr_tmpalloc(argp, nfs4_acl_bytes(count));
- 	if (*acl == NULL)
-diff --git a/fs/xattr.c b/fs/xattr.c
-index 0acea1ad77..9c67efa966 100644
---- a/fs/xattr.c
-+++ b/fs/xattr.c
-@@ -13,6 +13,7 @@
- #include <linux/slab.h>
- #include <linux/file.h>
- #include <linux/xattr.h>
-+#include <linux/nfs4_acl.h>
- #include <linux/mount.h>
- #include <linux/namei.h>
- #include <linux/security.h>
-@@ -357,6 +358,130 @@ vfs_setxattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 6759fa61b9..bdf64e2fef 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -6120,7 +6120,8 @@ static void nfs4_write_cached_acl(struct inode *inode, struct page **pages,
+  * the server, this time with the input buf of the required size.
+  */
+ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
+-				       size_t buflen, enum nfs4_acl_type type)
++				       size_t buflen, enum nfs4_acl_type type,
++				       bool cache)
+ {
+ 	struct page **pages;
+ 	struct nfs_getaclargs args = {
+@@ -6179,8 +6180,9 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
+ 		ret = -ERANGE;
+ 		goto out_free;
+ 	}
+-	nfs4_write_cached_acl(inode, pages, res.acl_data_offset, res.acl_len,
+-			      type);
++	if (cache)
++		nfs4_write_cached_acl(inode, pages, res.acl_data_offset,
++				      res.acl_len, type);
+ 	if (buf) {
+ 		if (res.acl_len > buflen) {
+ 			ret = -ERANGE;
+@@ -6200,14 +6202,15 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
  }
- EXPORT_SYMBOL_GPL(vfs_setxattr);
  
-+static const char *nfs4_acl_xattr_name(struct inode *inode,
-+				       enum nfs4_acl_type type)
+ static ssize_t nfs4_get_acl_uncached(struct inode *inode, void *buf,
+-				     size_t buflen, enum nfs4_acl_type type)
++				     size_t buflen, enum nfs4_acl_type type,
++				     bool cache)
+ {
+ 	struct nfs4_exception exception = {
+ 		.interruptible = true,
+ 	};
+ 	ssize_t ret;
+ 	do {
+-		ret = __nfs4_get_acl_uncached(inode, buf, buflen, type);
++		ret = __nfs4_get_acl_uncached(inode, buf, buflen, type, cache);
+ 		trace_nfs4_get_acl(inode, ret);
+ 		if (ret >= 0)
+ 			break;
+@@ -6236,7 +6239,7 @@ static ssize_t nfs4_proc_get_acl(struct inode *inode, void *buf, size_t buflen,
+ 		/* -ENOENT is returned if there is no ACL or if there is an ACL
+ 		 * but no cached acl data, just the acl length */
+ 		return ret;
+-	return nfs4_get_acl_uncached(inode, buf, buflen, type);
++	return nfs4_get_acl_uncached(inode, buf, buflen, type, true);
+ }
+ 
+ static int __nfs4_proc_set_acl(struct inode *inode, const void *buf,
+@@ -7886,7 +7889,257 @@ int nfs4_lock_delegation_recall(struct file_lock *fl, struct nfs4_state *state,
+ 	return nfs4_handle_delegation_recall_error(server, state, stateid, fl, err);
+ }
+ 
+-#define XATTR_NAME_NFSV4_ACL "system.nfs4_acl"
++static int nfs4_acl_decode_ace(const struct nfs_server *server,
++			       const __be32 **pp, const __be32 *end,
++			       struct nfs4_ace *ace, char **strs)
 +{
-+	if (!IS_NFS4ACL(inode))
-+		return NULL;
-+	switch (type) {
-+	case NFS4ACL_ACL:
-+		return XATTR_NAME_NFSV4_ACL;
-+	case NFS4ACL_DACL:
-+		return IS_NFS41ACL(inode) ? XATTR_NAME_NFSV4_DACL : NULL;
-+	case NFS4ACL_SACL:
-+		return IS_NFS41ACL(inode) ? XATTR_NAME_NFSV4_SACL : NULL;
-+	default:
-+		return NULL;
-+	}
-+}
++	/* nfs_map_name_to_uid() makes ids in the idmapper's namespace. */
++	struct user_namespace *ns =
++		server->nfs_client->cl_rpcclient->cl_cred->user_ns;
++	const __be32 *p = *pp;
++	const char *who;
++	u32 len;
++	int ret;
 +
-+/**
-+ * vfs_get_nfs4_acl - get an NFSv4 ACL of an inode
-+ * @idmap: idmap of the mount
-+ * @dentry: the dentry of the inode
-+ * @type: acl, dacl or sacl
-+ *
-+ * The ACL is the one system.nfs4_acl presents, so LSMs are asked about that
-+ * attribute.  As with vfs_get_acl(), the ids are the filesystem's, and a
-+ * caller on an idmapped mount maps them with make_vfsuid() and
-+ * make_vfsgid().  The caller must kvfree() the result.
-+ *
-+ * Return: the ACL, or an ERR_PTR.
-+ */
-+struct nfs4_acl *vfs_get_nfs4_acl(const struct mnt_idmap *idmap,
-+				  struct dentry *dentry,
-+				  enum nfs4_acl_type type)
-+{
-+	struct inode *inode = d_inode(dentry);
-+	const char *name = nfs4_acl_xattr_name(inode, type);
-+	int error;
++	if (end - p < 4)
++		return -EIO;
++	ace->type = be32_to_cpup(p++);
++	ace->flag = be32_to_cpup(p++);
++	ace->access_mask = be32_to_cpup(p++);
++	len = be32_to_cpup(p++);
++	if (len > (end - p) * XDR_UNIT || len == 0)
++		return -EIO;
++	who = (const char *)p;
++	*pp = p + XDR_QUADLEN(len);
 +
-+	if (!name)
-+		return ERR_PTR(is_bad_inode(inode) ? -EIO : -EOPNOTSUPP);
-+	error = security_inode_getxattr(dentry, name);
-+	if (error)
-+		return ERR_PTR(error);
-+	return inode->i_op->get_nfs4_acl(idmap, dentry, type);
-+}
-+EXPORT_SYMBOL_GPL(vfs_get_nfs4_acl);
-+
-+/*
-+ * Translate the ids of @acl from the mount's idmapping into the filesystem's,
-+ * as vfs_set_acl_idmapped_mnt() does for POSIX ACLs.
-+ */
-+static int vfs_set_nfs4_acl_idmapped_mnt(const struct mnt_idmap *idmap,
-+					 struct user_namespace *fs_userns,
-+					 struct nfs4_acl *acl)
-+{
-+	for (u32 i = 0; i < acl->naces; i++) {
-+		struct nfs4_ace *ace = &acl->aces[i];
-+
-+		if (ace->whotype != NFS4_ACL_WHO_NAMED)
-+			continue;
-+		if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP) {
-+			ace->who_gid = from_vfsgid(idmap, fs_userns,
-+						   VFSGIDT_INIT(ace->who_gid));
-+			if (!kgid_has_mapping(fs_userns, ace->who_gid))
-+				return -EINVAL;
-+		} else {
-+			ace->who_uid = from_vfsuid(idmap, fs_userns,
-+						   VFSUIDT_INIT(ace->who_uid));
-+			if (!kuid_has_mapping(fs_userns, ace->who_uid))
-+				return -EINVAL;
++	ace->who_uid = INVALID_UID;
++	if (len == 6 && !memcmp(who, "OWNER@", 6)) {
++		ace->whotype = NFS4_ACL_WHO_OWNER;
++	} else if (len == 6 && !memcmp(who, "GROUP@", 6)) {
++		ace->whotype = NFS4_ACL_WHO_GROUP;
++	} else if (len == 9 && !memcmp(who, "EVERYONE@", 9)) {
++		ace->whotype = NFS4_ACL_WHO_EVERYONE;
++	} else {
++		ace->whotype = NFS4_ACL_WHO_NAMED;
++		if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
++			ret = nfs_map_group_to_gid(server, who, len,
++						   &ace->who_gid);
++		else
++			ret = nfs_map_name_to_uid(server, who, len,
++						  &ace->who_uid);
++		/*
++		 * nfsidmap answers an unknown name with nobody, which is not
++		 * who the ACL names.  The id of nobody and any failure are
++		 * the same here: the name itself is all that is known.
++		 */
++		if (ret || (ace->flag & NFS4_ACE_IDENTIFIER_GROUP ?
++			    from_kgid(ns, ace->who_gid) == overflowgid :
++			    from_kuid(ns, ace->who_uid) == overflowuid)) {
++			/* Keep the name: nobody would be a different ACL. */
++			ace->whotype = NFS4_ACL_WHO_STRING;
++			ace->who_str = memcpy(*strs, who, len);
++			ace->who_strlen = len;
++			*strs += len;
 +		}
++		return 0;
 +	}
++	/* RFC 8881 6.2.1.5 */
++	ace->flag &= ~NFS4_ACE_IDENTIFIER_GROUP;
 +	return 0;
 +}
 +
-+/**
-+ * vfs_set_nfs4_acl_locked - set an NFSv4 ACL of an inode
-+ * @idmap: idmap of the mount
-+ * @dentry: the dentry of the inode
-+ * @type: acl, dacl or sacl
-+ * @acl: the ACL to set, with ids as seen through @idmap
-+ * @delegated_inode: as for __vfs_setxattr_locked()
-+ *
-+ * The ids of @acl are translated in place into the filesystem's, as
-+ * vfs_set_acl() does.  The caller holds the inode lock.  Who may set the ACL
-+ * is the filesystem's decision: the ACL itself can grant it to someone other
-+ * than the owner.
-+ *
-+ * Return: 0 or a negative errno.
-+ */
-+int vfs_set_nfs4_acl_locked(const struct mnt_idmap *idmap,
-+			    struct dentry *dentry, enum nfs4_acl_type type,
-+			    struct nfs4_acl *acl,
-+			    struct delegated_inode *delegated_inode)
++static struct nfs4_acl *nfs4_acl_decode(const struct nfs_server *server,
++					const void *buf, size_t buflen,
++					enum nfs4_acl_type type)
++{
++	const __be32 *p = buf, *end = p + buflen / XDR_UNIT;
++	struct nfs4_acl *acl;
++	char *strs;
++	u32 i, naces, flag = 0;
++	int ret;
++
++	if (buflen % XDR_UNIT)
++		return ERR_PTR(-EIO);
++	if (type != NFS4ACL_ACL) {
++		if (end == p)
++			return ERR_PTR(-EIO);
++		flag = be32_to_cpup(p++);
++	}
++	if (end == p)
++		return ERR_PTR(-EIO);
++	naces = be32_to_cpup(p++);
++	/* An ACE is at least five words. */
++	if (naces > (end - p) / 5)
++		return ERR_PTR(-EIO);
++	/* Any names kept follow the array; they cannot outgrow @buf. */
++	acl = kvmalloc(struct_size(acl, aces, naces) + buflen, GFP_KERNEL);
++	if (!acl)
++		return ERR_PTR(-ENOMEM);
++	acl->flag = flag;
++	acl->naces = naces;
++	strs = (char *)&acl->aces[naces];
++	for (i = 0; i < naces; i++) {
++		ret = nfs4_acl_decode_ace(server, &p, end, &acl->aces[i],
++					  &strs);
++		if (ret)
++			goto out_free;
++	}
++	if (p == end)
++		return acl;
++	ret = -EIO;
++out_free:
++	kvfree(acl);
++	return ERR_PTR(ret);
++}
++
++static struct nfs4_acl *nfs4_get_nfs4_acl(const struct mnt_idmap *idmap,
++					  struct dentry *dentry,
++					  enum nfs4_acl_type type)
 +{
 +	struct inode *inode = d_inode(dentry);
-+	const char *name = nfs4_acl_xattr_name(inode, type);
-+	int error;
++	struct nfs4_acl *acl;
++	size_t size = NFS4ACL_MAXPAGES * PAGE_SIZE;
++	ssize_t len;
++	void *buf;
 +
-+	if (!name || !inode->i_op->set_nfs4_acl)
-+		return is_bad_inode(inode) ? -EIO : -EOPNOTSUPP;
-+	error = may_write_xattr(idmap, inode);
-+	if (error)
-+		return error;
-+	error = security_inode_setxattr(idmap, dentry, name, NULL, 0, 0);
-+	if (error)
-+		return error;
-+	/* Before the ids change: the caller passes @acl again to retry. */
-+	error = try_break_deleg(inode, 0, delegated_inode);
-+	if (error)
-+		return error;
-+	/* An id the filesystem cannot map, as posix_acl_valid() refuses it. */
-+	error = vfs_set_nfs4_acl_idmapped_mnt(idmap, i_user_ns(inode), acl);
-+	if (error)
-+		return error;
-+	error = inode->i_op->set_nfs4_acl(idmap, dentry, type, acl);
-+	if (error)
-+		return error;
-+	fsnotify_xattr(dentry);
-+	security_inode_post_setxattr(dentry, name, NULL, 0, 0);
-+	return 0;
++	if (unlikely(NFS_FH(inode)->size == 0))
++		return ERR_PTR(-EOPNOTSUPP);
++	if (!nfs4_server_supports_acls(NFS_SERVER(inode), type))
++		return ERR_PTR(-EOPNOTSUPP);
++	/*
++	 * The cached ACL is one per inode, whoever read it.  nfsd asks
++	 * on behalf of each of its clients, so let the server decide
++	 * each time, and leave the cache alone: what one of them may
++	 * read is not for getxattr(2) to hand to another.  This also
++	 * keeps a length the server reports from sizing an allocation:
++	 * the bound is that of getxattr(2).
++	 */
++	buf = kvmalloc(size, GFP_KERNEL);
++	if (!buf)
++		return ERR_PTR(-ENOMEM);
++	len = nfs4_get_acl_uncached(inode, buf, size, type, false);
++	if (len == -ERANGE)
++		len = -E2BIG;
++	acl = len < 0 ? ERR_PTR(len) :
++		nfs4_acl_decode(NFS_SERVER(inode), buf, len, type);
++	kvfree(buf);
++	return acl;
 +}
-+EXPORT_SYMBOL_GPL(vfs_set_nfs4_acl_locked);
 +
- static ssize_t
- xattr_getsecurity(const struct mnt_idmap *idmap, struct inode *inode,
- 		  const char *name, void *value, size_t size)
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 016eeea5da..1d881e148f 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -52,6 +52,8 @@
- #include <uapi/linux/fs.h>
++static ssize_t nfs4_acl_encode(const struct nfs_server *server,
++			       const struct nfs4_acl *acl,
++			       enum nfs4_acl_type type, __be32 *buf,
++			       size_t size)
++{
++	__be32 *p = buf, *end = buf + size / XDR_UNIT;
++	char name[IDMAP_NAMESZ];
++	const char *who;
++	u32 i, len;
++	int ret;
++
++	if (type != NFS4ACL_ACL)
++		*p++ = cpu_to_be32(acl->flag);
++	*p++ = cpu_to_be32(acl->naces);
++	for (i = 0; i < acl->naces; i++) {
++		const struct nfs4_ace *ace = &acl->aces[i];
++
++		switch (ace->whotype) {
++		case NFS4_ACL_WHO_OWNER:
++			who = "OWNER@";
++			len = 6;
++			break;
++		case NFS4_ACL_WHO_GROUP:
++			who = "GROUP@";
++			len = 6;
++			break;
++		case NFS4_ACL_WHO_EVERYONE:
++			who = "EVERYONE@";
++			len = 9;
++			break;
++		case NFS4_ACL_WHO_STRING:
++			who = ace->who_str;
++			len = ace->who_strlen;
++			break;
++		default:
++			if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
++				ret = nfs_map_gid_to_group(server, ace->who_gid,
++							   name, sizeof(name));
++			else
++				ret = nfs_map_uid_to_name(server, ace->who_uid,
++							  name, sizeof(name));
++			if (ret < 0)
++				return ret;
++			who = name;
++			len = ret;
++		}
++		/* As setxattr(2) answers a value over XATTR_SIZE_MAX. */
++		if (end - p < 4 + XDR_QUADLEN(len))
++			return -E2BIG;
++		*p++ = cpu_to_be32(ace->type);
++		*p++ = cpu_to_be32(ace->flag);
++		*p++ = cpu_to_be32(ace->access_mask);
++		p = xdr_encode_opaque(p, who, len);
++	}
++	return (char *)p - (char *)buf;
++}
++
++static int nfs4_set_nfs4_acl(const struct mnt_idmap *idmap,
++			     struct dentry *dentry, enum nfs4_acl_type type,
++			     const struct nfs4_acl *acl)
++{
++	struct inode *inode = d_inode(dentry);
++	struct nfs_server *server = NFS_SERVER(inode);
++	struct nfs4_exception exception = { };
++	bool strings = false;
++	ssize_t len;
++	__be32 *buf;
++	size_t size;
++	int ret;
++	u32 i;
++
++	if (unlikely(NFS_FH(inode)->size == 0))
++		return -EOPNOTSUPP;
++	/*
++	 * Names looked up through idmap are only known one at a time, so
++	 * allocate for the worst case but refuse only what does not fit.
++	 */
++	size = 2 * XDR_UNIT + acl->naces * (4 * XDR_UNIT +
++					    XDR_QUADLEN(IDMAP_NAMESZ) * XDR_UNIT);
++	for (i = 0; i < acl->naces; i++) {
++		if (acl->aces[i].whotype != NFS4_ACL_WHO_STRING)
++			continue;
++		size += XDR_QUADLEN(acl->aces[i].who_strlen) * XDR_UNIT;
++		strings = true;
++	}
++	size = min_t(size_t, size, NFS4ACL_MAXPAGES * PAGE_SIZE);
++	buf = kvmalloc(size, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++	/*
++	 * Where the kernel encodes every name, a server that refuses a
++	 * numeric one clears NFS_CAP_UIDGID_NOMAP, so encode them again
++	 * and try once more.  A name kept as a string is the caller's, as
++	 * in nfs4_proc_set_acl(), and its refusal must not change how the
++	 * mount sends ids.
++	 */
++	do {
++		len = nfs4_acl_encode(server, acl, type, buf, size);
++		if (len < 0) {
++			ret = len;
++			break;
++		}
++		ret = __nfs4_proc_set_acl(inode, buf, len, type);
++		trace_nfs4_set_acl(inode, ret);
++		if (strings && (ret == -NFS4ERR_BADOWNER ||
++				ret == -NFS4ERR_BADNAME)) {
++			ret = -EINVAL;
++			break;
++		}
++		ret = nfs4_handle_exception(server, ret, &exception);
++	} while (exception.retry);
++	kvfree(buf);
++	return ret;
++}
  
- struct bdi_writeback;
-+enum nfs4_acl_type;
-+struct nfs4_acl;
- struct bio;
- struct io_comp_batch;
- struct fiemap_extent_info;
-@@ -2039,6 +2041,12 @@ struct inode_operations {
- 				     int);
- 	int (*set_acl)(const struct mnt_idmap *, struct dentry *,
- 		       struct posix_acl *, int);
-+	struct nfs4_acl *(*get_nfs4_acl)(const struct mnt_idmap *idmap,
-+					 struct dentry *dentry,
-+					 enum nfs4_acl_type type);
-+	int (*set_nfs4_acl)(const struct mnt_idmap *idmap,
-+			    struct dentry *dentry, enum nfs4_acl_type type,
-+			    const struct nfs4_acl *acl);
- 	int (*fileattr_set)(const struct mnt_idmap *idmap,
- 			    struct dentry *dentry, struct file_kattr *fa);
- 	int (*fileattr_get)(struct dentry *dentry, struct file_kattr *fa);
-@@ -2162,6 +2170,15 @@ extern loff_t vfs_dedupe_file_range_one(struct file *src_file, loff_t src_pos,
- #define IS_POSIXACL(inode)	0
- #endif
+ static int nfs4_xattr_set_nfs4_acl(const struct xattr_handler *handler,
+ 				   const struct mnt_idmap *idmap,
+@@ -7909,7 +8162,6 @@ static bool nfs4_xattr_list_nfs4_acl(struct dentry *dentry)
+ 	return nfs4_server_supports_acls(NFS_SB(dentry->d_sb), NFS4ACL_ACL);
+ }
  
-+/*
-+ * The flag says the filesystem can, the operation says this inode can: an
-+ * NFSv4 symlink has neither ACL nor operation.
-+ */
-+#define IS_NFS4ACL(inode)	(((inode)->i_sb->s_iflags & SB_I_NFS4ACL) && \
-+				 (inode)->i_op->get_nfs4_acl)
-+#define IS_NFS41ACL(inode)	(IS_NFS4ACL(inode) && \
-+				 ((inode)->i_sb->s_iflags & SB_I_NFS41ACL))
-+
- #define IS_DEADDIR(inode)	((inode)->i_flags & S_DEAD)
- #define IS_NOCMTIME(inode)	((inode)->i_flags & S_NOCMTIME)
+-#define XATTR_NAME_NFSV4_DACL "system.nfs4_dacl"
  
-diff --git a/include/linux/fs/super_types.h b/include/linux/fs/super_types.h
-index b09e8b2087..193972144b 100644
---- a/include/linux/fs/super_types.h
-+++ b/include/linux/fs/super_types.h
-@@ -360,5 +360,7 @@ struct super_block {
- #define SB_I_ALLOW_HSM	0x00004000	/* Allow HSM events on this superblock */
- #define SB_I_NO_DATA_INTEGRITY	0x00008000 /* fs cannot guarantee data persistence on sync */
- #define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
-+#define SB_I_NFS4ACL	0x00020000	/* inodes have NFSv4 ACLs */
-+#define SB_I_NFS41ACL	0x00040000	/* ... and a dacl and a sacl */
+ static int nfs4_xattr_set_nfs4_dacl(const struct xattr_handler *handler,
+ 				    const struct mnt_idmap *idmap,
+@@ -7932,7 +8184,6 @@ static bool nfs4_xattr_list_nfs4_dacl(struct dentry *dentry)
+ 	return nfs4_server_supports_acls(NFS_SB(dentry->d_sb), NFS4ACL_DACL);
+ }
  
- #endif /* _LINUX_FS_SUPER_TYPES_H */
-diff --git a/include/linux/nfs4.h b/include/linux/nfs4.h
-index 41b7cdcc67..d01e769b6b 100644
---- a/include/linux/nfs4.h
-+++ b/include/linux/nfs4.h
-@@ -16,32 +16,10 @@
- #include <linux/list.h>
- #include <linux/uidgid.h>
- #include <uapi/linux/nfs4.h>
-+#include <linux/nfs4_acl.h>
- #include <linux/sunrpc/msg_prot.h>
- #include <linux/sunrpc/xdrgen/nfs4_1.h>
+-#define XATTR_NAME_NFSV4_SACL "system.nfs4_sacl"
  
--enum nfs4_acl_whotype {
--	NFS4_ACL_WHO_NAMED = 0,
--	NFS4_ACL_WHO_OWNER,
--	NFS4_ACL_WHO_GROUP,
--	NFS4_ACL_WHO_EVERYONE,
--};
--
--struct nfs4_ace {
--	uint32_t	type;
--	uint32_t	flag;
--	uint32_t	access_mask;
--	int		whotype;
--	union {
--		kuid_t	who_uid;
--		kgid_t	who_gid;
--	};
--};
--
--struct nfs4_acl {
--	uint32_t	naces;
--	struct nfs4_ace	aces[];
--};
--
- #define NFS4_MAXLABELLEN	2048
- 
- struct nfs4_label {
-diff --git a/include/linux/nfs4_acl.h b/include/linux/nfs4_acl.h
-new file mode 100644
-index 0000000000..1157c051f1
---- /dev/null
-+++ b/include/linux/nfs4_acl.h
-@@ -0,0 +1,53 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * An NFSv4 ACL as the VFS sees it.  Filesystems include this without what
-+ * linux/nfs4.h brings in for the protocol.
-+ */
-+#ifndef _LINUX_NFS4_ACL_H
-+#define _LINUX_NFS4_ACL_H
-+
-+#include <linux/types.h>
-+#include <linux/uidgid.h>
-+#include <uapi/linux/nfs4.h>
-+
-+enum nfs4_acl_whotype {
-+	NFS4_ACL_WHO_NAMED = 0,
-+	NFS4_ACL_WHO_OWNER,
-+	NFS4_ACL_WHO_GROUP,
-+	NFS4_ACL_WHO_EVERYONE,
-+	NFS4_ACL_WHO_STRING,	/* a principal with no local id */
-+};
-+
-+enum nfs4_acl_type {
-+	NFS4ACL_NONE = 0,
-+	NFS4ACL_ACL,
-+	NFS4ACL_DACL,
-+	NFS4ACL_SACL,
-+};
-+
-+/* RFC 8881 6.4.3.2: the flag of a dacl or sacl */
-+#define NFS4_ACL_FLAGS		(NFS4_ACL_AUTO_INHERIT | NFS4_ACL_PROTECTED | \
-+				 NFS4_ACL_DEFAULTED)
-+
-+struct nfs4_ace {
-+	u32		type;
-+	u32		flag;
-+	u32		access_mask;
-+	int		whotype;
-+	union {
-+		kuid_t	who_uid;
-+		kgid_t	who_gid;
-+		struct {
-+			const char	*who_str;
-+			u32		who_strlen;
-+		};
-+	};
-+};
-+
-+struct nfs4_acl {
-+	u32		flag;		/* dacl and sacl only */
-+	u32		naces;
-+	struct nfs4_ace	aces[];
-+};
-+
-+#endif /* _LINUX_NFS4_ACL_H */
-diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
-index c0e29b4dfa..163f0d36cc 100644
---- a/include/linux/nfs_xdr.h
-+++ b/include/linux/nfs_xdr.h
-@@ -835,13 +835,6 @@ struct nfs_setattrargs {
- 	const struct nfs4_label		*label;
+ static int nfs4_xattr_set_nfs4_sacl(const struct xattr_handler *handler,
+ 				    const struct mnt_idmap *idmap,
+@@ -10879,6 +11130,8 @@ static const struct inode_operations nfs4_dir_inode_operations = {
+ 	.setattr	= nfs_setattr,
+ 	.listxattr	= nfs4_listxattr,
+ 	.fileattr_get	= nfs_fileattr_get,
++	.get_nfs4_acl	= nfs4_get_nfs4_acl,
++	.set_nfs4_acl	= nfs4_set_nfs4_acl,
  };
  
--enum nfs4_acl_type {
--	NFS4ACL_NONE = 0,
--	NFS4ACL_ACL,
--	NFS4ACL_DACL,
--	NFS4ACL_SACL,
--};
--
- struct nfs_setaclargs {
- 	struct nfs4_sequence_args	seq_args;
- 	struct nfs_fh *			fh;
-diff --git a/include/linux/xattr.h b/include/linux/xattr.h
-index 4cc4257de0..60ef922adf 100644
---- a/include/linux/xattr.h
-+++ b/include/linux/xattr.h
-@@ -76,6 +76,20 @@ struct xattr {
- 	size_t value_len;
+ static const struct inode_operations nfs4_file_inode_operations = {
+@@ -10887,6 +11140,8 @@ static const struct inode_operations nfs4_file_inode_operations = {
+ 	.setattr	= nfs_setattr,
+ 	.listxattr	= nfs4_listxattr,
+ 	.fileattr_get	= nfs_fileattr_get,
++	.get_nfs4_acl	= nfs4_get_nfs4_acl,
++	.set_nfs4_acl	= nfs4_set_nfs4_acl,
  };
  
-+#define XATTR_NAME_NFSV4_ACL "system.nfs4_acl"
-+#define XATTR_NAME_NFSV4_DACL "system.nfs4_dacl"
-+#define XATTR_NAME_NFSV4_SACL "system.nfs4_sacl"
-+
-+enum nfs4_acl_type;
-+struct nfs4_acl;
-+struct nfs4_acl *vfs_get_nfs4_acl(const struct mnt_idmap *idmap,
-+				  struct dentry *dentry,
-+				  enum nfs4_acl_type type);
-+int vfs_set_nfs4_acl_locked(const struct mnt_idmap *idmap,
-+			    struct dentry *dentry, enum nfs4_acl_type type,
-+			    struct nfs4_acl *acl,
-+			    struct delegated_inode *delegated_inode);
-+
- ssize_t __vfs_getxattr(struct dentry *, struct inode *, const char *, void *, size_t);
- ssize_t vfs_getxattr(const struct mnt_idmap *, struct dentry *, const char *,
- 		     void *, size_t);
+ static struct nfs_server *nfs4_clone_server(struct nfs_server *source,
+diff --git a/fs/nfs/super.c b/fs/nfs/super.c
+index 99e883e7a4..99d9030db3 100644
+--- a/fs/nfs/super.c
++++ b/fs/nfs/super.c
+@@ -1075,6 +1075,13 @@ static void nfs_fill_super(struct super_block *sb, struct nfs_fs_context *ctx)
+ 		break;
+ 	case 4:
+ 		sb->s_iflags |= SB_I_NOUMASK;
++#if IS_ENABLED(CONFIG_NFS_V4)
++		if (server->attr_bitmask[0] & FATTR4_WORD0_ACL)
++			sb->s_iflags |= SB_I_NFS4ACL;
++		if ((server->attr_bitmask[1] & FATTR4_WORD1_DACL) &&
++		    (server->attr_bitmask[1] & FATTR4_WORD1_SACL))
++			sb->s_iflags |= SB_I_NFS41ACL;
++#endif
+ 		sb->s_time_gran = 1;
+ 		sb->s_time_min = S64_MIN;
+ 		sb->s_time_max = S64_MAX;
 -- 
 2.54.0 (Apple Git-157)
 
