@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862439;
-	b=1udFjSwuudwUZLt2+nDvnypPjomD9Gm8Mng3DlMS5N80TaojCWuwMcBiyaSi7BtP6RZo
-	 /6R72BxAsEKEtIhqQ4aKa7nxE56jzGL/oRvD4hP4tzFqyvB8eTojB9cLiTTM02nYUM7g/
-	 LeDhbRT2maeo0rMZNmbMuDztSxgeUUW6HZRyBEUlaset2zOC2fZFdi4wuDiX5/N16K48q
-	 W8HqdPHZBTh4J0DrcYeJNRWugT33jXBpxsCzhB+4Ba1QQdsEEe4QlwOAQpOYZszqVkEDt
-	 FV0KzXGLIBFiDluhG7cTEWkh8iY3ifnk4dw0cJ1oNk0Li8WGR2tsavvEkHPdGdM3sLQ==
+	t=1797871196;
+	b=tRoW3aeYgrljaSFbtUK0AX2HRxsNozUfSTlQLu7+aqkP32ZxXcZNa9/YSb/bpOPlM43+
+	 i11IXA4FzlnMeeXuekH/UtwtiAW4NiCk/klCxvh5p3ncscdUwWjxOzF9cBIhXOZC5BjQf
+	 Vf2WJCtXYVl3I1t3jnf+z5yJh8dzbisU7L19SaJm9zbv6JB+W9dviJH/2x9kp65Bj0gAG
+	 rmPuGclbHJLSt78zFOg/5002S6ZgdXkd9EIbNVQDaNNMZo/QPzFdQVI0XhdofuUIy2OjC
+	 w+eYK6MuZ41fKGy9Xk0/eqozCai8h4bllGpWxo83M3zx1bfrje1iiuV3KlUCeKzDKLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862439;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=2mlbl80tlFHI4ugu4+xrTvzA+U4OEDKkoVm/Sq7v1x8=;
-	b=tgDik0WZgp2zhTHKdObup5yGFPrZec4o1bSyFyKRYU7HZ7KbxGky7409c320muYGk/RS
-	 r+abw997V1lNceOnGDCTB2t/NS6yheIg7rf9jP4DoWzY/GpcrjhgPzjnRkoAFvCMhT3uR
-	 FRGDHCYMP4GAC9m4MbdnBF3V6jWJiBEgz2169jWO812I6+vAGHK6dcvcuaexiI9q9V7QJ
-	 cLgD1xYd9TcEnkebNXS8dwL9dAL9kBKA6GKdpG92ZYMetzAag1rsnoKA/Voo58GurAVNV
-	 g3iUmDvrEbOVv7ZiikeQVRWFd2azGUV6Ig2/I7DlYItLPuMFbqCdvQYYZUYsg6GgJgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871196;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3Ihjafsw0bLZ1P0r7srSi/5eOYvZG08JPuPfMDGEhmw=;
+	b=0O2M3W1SIdFvHJ905Nui//wl0kfPXvo93ye+s7jtQeiWTRckQ5aVagPsiNQkjvIBtmW0
+	 4XA1aoZjkIPuJSSfsFCAJUwmvGJKMF5E1926WgNxzEhnF1rLlxR2KQ033od2sngnmDqz8
+	 54lh7DjCSBOdMIIpv9503cKiixfC0UjX7tOfPzh/CWpNM/jCSHbVrLgAb1zAZ7SP4vAos
+	 xpkVEaeQj7LMtNVQFsBqqx/1pTrTNR1DgyZ2XeDpHGduJO0W4DiJ/O/lrQ0pWBVHyF2xY
+	 FUIEWckEeqWceeVXgM5K4ba3VHCOa2hXOYisf2KQhoiLkpEJ0AfdN77q23G7lKpgQ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHhONlcO;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgQP4wM1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC43606A31A;
-	Mon, 21 Dec 2026 14:13:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC43606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39046606A31A
+	for <linux-nfs@vger.kernel.org>; Mon, 21 Dec 2026 16:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHhONlcO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=2mlbl80tlFHI4ugu4+xrTvzA+U4OEDKkoVm/Sq7v1x8=; b=vHhONlcOFCuSsBUDfJtsxE9UbQ
-	9kZm2LuLRl32Vla698cOt/ZfZlMAkubocYeAGU+Qt+f5vlJb+uQIXZ5zwE8xmW+znfT1ED/Euu3ZJ
-	YHVcU+n/BGb7Qz7+rzKbXbSxaHUUoRa+P7kFc0iw4hfj5i1YLnC6uo84DN5KSmYueAXMneHtE9g1U
-	f0AuaL173r+U9ysyOmEHtJzQCHX45LMQyjwjCvSN2sJoprUB3lVMVnv2m6+ctwnXNhbgx/MSZCgbP
-	aEk5RReamEJLpjCyXf+j3Gpp3GvizjSROnwi4xePfSYCUR/MRo086vrS5F0n+CQWQQYyXTS1de9Q8
-	+rSP8DEQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfe9E-00000008G6t-0dhA;
-	Mon, 21 Dec 2026 14:13:56 +0000
-Date: Mon, 21 Dec 2026 06:13:56 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Chuck Lever <cel@kernel.org>
-Cc: Showta Ishizaki <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgQP4wM1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703E91F000DA;
+	Mon, 21 Dec 2026 16:39:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797871196;
+	bh=3Ihjafsw0bLZ1P0r7srSi/5eOYvZG08JPuPfMDGEhmw=;
+	h=From:To:Cc:Subject:Date;
+	b=hgQP4wM18dW7FOgyqXSE/3q95ThbFJ3eLKcchYdYVSD4Y2CW+7jh8kWeCBzohVsOo
+	 LbFU/QFSwyT11Vqflbxx1PJEpuAshRZQpvHGBqpI6NzaMQqOKonQ0EiKMP+BNd+PEF
+	 O04JHOZAxqEcRkGr6XbMWDlq3Jw10kD1gCU/UJD42yBsF+oxZ+1dtFRA04hfdNDZpH
+	 pU3tD4EWctLbIfkRuW7zW5rBHd1m0PsFpz9kwFzQCbe+XeQY4scHlTweoTsvkNLy6X
+	 2GsNwdEGgqyzFKsUlxHQPqBu8yh11RMaXk6zvT396nReEHFyjY4IUJw8+eZI9M0kJj
+	 gwu2gyaV0bruQ==
+From: Chuck Lever <cel@kernel.org>
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
 	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	"J. Bruce Fields" <bfields@fieldses.org>,
-	Christoph Hellwig <hch@lst.de>, Mike Snitzer <snitzer@kernel.org>
-Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
-Message-ID: <ayk0JP-aCenlzl6h@infradead.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
- <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-nfs@vger.kernel.org>
+Subject: [PATCH] NFSD: Mark the lockless accesses to fi_fds[]
+Date: Mon, 21 Dec 2026 11:39:54 -0500
+Message-ID: <20261221163954.100799-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -74,30 +59,74 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 08:55:31AM -0500, Chuck Lever wrote:
-> IIUC Christoph's objection was not about the code. It was that the
-> kernel shouldn't be in the business of handling NFSv4 ACLs at all.
-> 
-> So that needs to be resolved before we can consider any kind of
-> NFSv4 ACL support outside of the in-kernel NFS client and server.
-> Nothing in this series addresses that issue, AFAICT.
+nfsd4_check_conflicting_opens() loads fi_fds[O_WRONLY] and
+fi_fds[O_RDWR] without holding fi_lock. __nfs4_file_put_access()
+and nfs4_get_vfs_file() store to the same two slots under fi_lock,
+so the loads race with the stores. Both sides use plain C accesses.
+KCSAN reports such a pair as a data race, and the compiler may tear
+or repeat a plain access. No misbehavior has been observed.
 
-Yes.  IFF we agree we want NFSv4 ACLs (or rather a NFSv4-like version
-that is reasonably compatible to out preferred of the various
-incompatible versions), they must be in the core VFS, integrated
-with the existing ACL code, etc.  And we'd rather have a really good
-reason now that the WG is making some slight progress on a non-stupid
-ACL model for NFS.
+Use READ_ONCE() for the two lockless loads and WRITE_ONCE() for the
+stores that race with them. swap() cannot carry the annotation, so
+open-code the two clears in __nfs4_file_put_access(). Leave the
+store in nfsd4_add_rdaccess_to_wrdeleg() unmarked, because every
+load of fi_fds[O_RDONLY] holds fi_lock.
 
-Something that is just a thinly disguised attempted to create an
-illegal derivate work by combining with license-incompatible code bases
-is a complete no-go.
+Signed-off-by: Chuck Lever <cel@kernel.org>
+---
+ fs/nfsd/nfs4state.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-For the NFS re-export use can I can only recommend everyone to a
-userspace protocol implementation, as translating to and back from the
-Linux VFS semantics will always be a losing proposition.
+This follows up on today's patch from wangyang
+<wangyang25@otcaix.iscas.ac.cn>.
+
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index c9bcd3334627..fb5820b3d745 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -845,12 +845,15 @@ static void __nfs4_file_put_access(struct nfs4_file *fp, int oflag)
+ 	might_lock(&fp->fi_lock);
+ 
+ 	if (atomic_dec_and_lock(&fp->fi_access[oflag], &fp->fi_lock)) {
+-		struct nfsd_file *f1 = NULL;
++		struct nfsd_file *f1;
+ 		struct nfsd_file *f2 = NULL;
+ 
+-		swap(f1, fp->fi_fds[oflag]);
+-		if (atomic_read(&fp->fi_access[1 - oflag]) == 0)
+-			swap(f2, fp->fi_fds[O_RDWR]);
++		f1 = fp->fi_fds[oflag];
++		WRITE_ONCE(fp->fi_fds[oflag], NULL);
++		if (atomic_read(&fp->fi_access[1 - oflag]) == 0) {
++			f2 = fp->fi_fds[O_RDWR];
++			WRITE_ONCE(fp->fi_fds[O_RDWR], NULL);
++		}
+ 		spin_unlock(&fp->fi_lock);
+ 		if (f1)
+ 			nfsd_file_put(f1);
+@@ -6882,7 +6885,7 @@ static __be32 nfs4_get_vfs_file(struct svc_rqst *rqstp, struct nfs4_file *fp,
+ 
+ 		spin_lock(&fp->fi_lock);
+ 		if (!fp->fi_fds[oflag]) {
+-			fp->fi_fds[oflag] = nf;
++			WRITE_ONCE(fp->fi_fds[oflag], nf);
+ 			nf = NULL;
+ 		}
+ 	}
+@@ -7015,9 +7018,9 @@ static int nfsd4_check_conflicting_opens(struct nfs4_client *clp,
+ 	 */
+ 	smp_rmb();
+ 
+-	if (fp->fi_fds[O_WRONLY])
++	if (READ_ONCE(fp->fi_fds[O_WRONLY]))
+ 		writes--;
+-	if (fp->fi_fds[O_RDWR])
++	if (READ_ONCE(fp->fi_fds[O_RDWR]))
+ 		writes--;
+ 	if (writes > 0)
+ 		return -EAGAIN; /* There may be non-NFSv4 writers */
+-- 
+2.56.1
+
