@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871196;
-	b=tRoW3aeYgrljaSFbtUK0AX2HRxsNozUfSTlQLu7+aqkP32ZxXcZNa9/YSb/bpOPlM43+
-	 i11IXA4FzlnMeeXuekH/UtwtiAW4NiCk/klCxvh5p3ncscdUwWjxOzF9cBIhXOZC5BjQf
-	 Vf2WJCtXYVl3I1t3jnf+z5yJh8dzbisU7L19SaJm9zbv6JB+W9dviJH/2x9kp65Bj0gAG
-	 rmPuGclbHJLSt78zFOg/5002S6ZgdXkd9EIbNVQDaNNMZo/QPzFdQVI0XhdofuUIy2OjC
-	 w+eYK6MuZ41fKGy9Xk0/eqozCai8h4bllGpWxo83M3zx1bfrje1iiuV3KlUCeKzDKLQ==
+	t=1797874343;
+	b=tJCuny3B7/1Hhm3jacUyYEMPhIU5VdabsUraBfj8Jyn2r8td6Yk8WvqDg7Br/KAV3XTr
+	 1pKZAauKIHWwjixA+FumZEPO1UQ6z1/x3D5W9ODMIHzEujHtQwOIw3BPb9iI/xSFONvut
+	 xzHzobM17FvBqV54G2kDGjOzTryPfZAaOA+jUyb+bs+UAhhNlV33YLEPjwTs7Gxrc5cE6
+	 Zvqg0lLZp3TmwPv60gJpGZ5LokqQbpNbh7oNvuh7LinA8upfsyfQ4dVQzXZKlOAXN3ZS4
+	 yrIy2SijLM5CwUqcervVKveCr6dmuJ5gazAwLb/3KjjRXNnDlgpr8D9AltRDCEXpyhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871196;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3Ihjafsw0bLZ1P0r7srSi/5eOYvZG08JPuPfMDGEhmw=;
-	b=0O2M3W1SIdFvHJ905Nui//wl0kfPXvo93ye+s7jtQeiWTRckQ5aVagPsiNQkjvIBtmW0
-	 4XA1aoZjkIPuJSSfsFCAJUwmvGJKMF5E1926WgNxzEhnF1rLlxR2KQ033od2sngnmDqz8
-	 54lh7DjCSBOdMIIpv9503cKiixfC0UjX7tOfPzh/CWpNM/jCSHbVrLgAb1zAZ7SP4vAos
-	 xpkVEaeQj7LMtNVQFsBqqx/1pTrTNR1DgyZ2XeDpHGduJO0W4DiJ/O/lrQ0pWBVHyF2xY
-	 FUIEWckEeqWceeVXgM5K4ba3VHCOa2hXOYisf2KQhoiLkpEJ0AfdN77q23G7lKpgQ4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874343;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=KeEROkS6rP3zt+xYGyTptl2lgyuITp0hCaeIi5G3WPw=;
+	b=KpJgA3bioj3YwZVZhkSrUDCM4HzSRskpJqcvHBWh1XT4d6XTyR86C+3s40fXL4xLrjpN
+	 mSrsDI9MfDN4JIfzc4UY0kyRPFKqRrmNqmQ24c518yKSVlgc12x6IpUTf+wvc1B/WcG1k
+	 ymwLORP56NokaGiUP0F0Sn1y79Ab6sGs7vg+v9Ohq0UcpMW8wgXKlQ788x676PTO0otNR
+	 bWVlPuexdLBfi7GGU9pMwjfU/j9kEteOo6dPeIvKLzfUsZMN6mCxK2t8HR1zsZ/1tum/2
+	 Ue97zJf5oSHDX7dhDZ4Mi/iT3VF3n5Zf96BO3HSpbA8w20e0LG/vU96fPS5ZVqz46Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgQP4wM1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=VYYl5JiB;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39046606A31A
-	for <linux-nfs@vger.kernel.org>; Mon, 21 Dec 2026 16:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D593610A065
+	for <linux-nfs@vger.kernel.org>; Mon, 21 Dec 2026 17:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D593610A065
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgQP4wM1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703E91F000DA;
-	Mon, 21 Dec 2026 16:39:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871196;
-	bh=3Ihjafsw0bLZ1P0r7srSi/5eOYvZG08JPuPfMDGEhmw=;
-	h=From:To:Cc:Subject:Date;
-	b=hgQP4wM18dW7FOgyqXSE/3q95ThbFJ3eLKcchYdYVSD4Y2CW+7jh8kWeCBzohVsOo
-	 LbFU/QFSwyT11Vqflbxx1PJEpuAshRZQpvHGBqpI6NzaMQqOKonQ0EiKMP+BNd+PEF
-	 O04JHOZAxqEcRkGr6XbMWDlq3Jw10kD1gCU/UJD42yBsF+oxZ+1dtFRA04hfdNDZpH
-	 pU3tD4EWctLbIfkRuW7zW5rBHd1m0PsFpz9kwFzQCbe+XeQY4scHlTweoTsvkNLy6X
-	 2GsNwdEGgqyzFKsUlxHQPqBu8yh11RMaXk6zvT396nReEHFyjY4IUJw8+eZI9M0kJj
-	 gwu2gyaV0bruQ==
-From: Chuck Lever <cel@kernel.org>
-To: NeilBrown <neil@brown.name>,
-	Jeff Layton <jlayton@kernel.org>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <dai.ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: <linux-nfs@vger.kernel.org>
-Subject: [PATCH] NFSD: Mark the lockless accesses to fi_fds[]
-Date: Mon, 21 Dec 2026 11:39:54 -0500
-Message-ID: <20261221163954.100799-1-cel@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=VYYl5JiB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1797874335;
+  bh=KeEROkS6rP3zt+xYGyTptl2lgyuITp0hCaeIi5G3WPw=;
+  h=From:To:Cc:Subject:Date;
+  b=VYYl5JiBTTMUb1P8dghK6tel43tUGd0vWdMRyohhc7XWubrVdmPN7wOJmOiqcf7g1
+  kUdkeyOaYMdXpubgSsDVrM5J2jilyfjCgCNJ2P0brvpY9NUQuRpH/xtrmcpzkEvgVM
+  XMhISuDLIcz2VKwfyUn36BGUvBovhv9RSo+McSiIP0GFiOoiijMLpE0yZ6Ja5YLTdF
+  SVzEEwp03IvJrSTrlGbBkyCUQyWHEw7jxmxclM3aaECrUp4dmHUmKrmNu1hw35JsIc
+  YAS6hAd94I8XtZ5s/uFqWAzuGHTfAq37xKmI0nRbZG11RaBtw/5O0mBYwBdTGE43Zi
+  YmkXZJapdWnVA==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+ 	Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org,
+ 	Benjamin Coddington <bcodding@redhat.com>,
+ 	Eric Hagberg <ehagberg@janestreet.com>,
+ 	stable@vger.kernel.org
+Subject: [PATCH] NFS: Don't cut the first readdir pass short after a cache fill
+Date: Mon, 21 Dec 2026 12:32:06 -0500
+Message-ID: <20261221173206.2438935-1-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -61,72 +64,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfsd4_check_conflicting_opens() loads fi_fds[O_WRONLY] and
-fi_fds[O_RDWR] without holding fi_lock. __nfs4_file_put_access()
-and nfs4_get_vfs_file() store to the same two slots under fi_lock,
-so the loads race with the stores. Both sides use plain C accesses.
-KCSAN reports such a pair as a data race, and the compiler may tear
-or repeat a plain access. No misbehavior has been observed.
+Commit 85aa8ddc3818 ("NFS: Trigger the "ls -l" readdir heuristic sooner")
+makes the first pass through nfs_readdir() stop after a few entries, so
+that userspace can prime the counters of the readdirplus heuristic before
+the rest of the directory is emitted.  That fixed "ls -l" of a directory
+whose page cache was already populated.
 
-Use READ_ONCE() for the two lockless loads and WRITE_ONCE() for the
-stores that race with them. swap() cannot carry the annotation, so
-open-code the two clears in __nfs4_file_put_access(). Leave the
-store in nfsd4_add_rdaccess_to_wrdeleg() unmarked, because every
-load of fi_fds[O_RDONLY] holds fi_lock.
+The first pass is also cut short when the page cache is empty.  In that
+case the entries have just been fetched with READDIRPLUS, because
+nfs_use_readdirplus() always selects it for ctx->pos == 0, so there is
+nothing to prime.  The early return then only helps a reader that calls
+stat() between its getdents() calls.  A reader that reads the whole
+directory before it stats anything, such as GNU find and other users of
+fts(3), reports no cache hits or misses before its second getdents()
+call, so the client reads the rest of the directory with READDIR.  Before
+that commit, such a reader got READDIRPLUS for its whole first getdents()
+buffer.
 
-Signed-off-by: Chuck Lever <cel@kernel.org>
+With NFSv3, entries from READDIR have d_type == DT_UNKNOWN, so find has
+to stat() each of them, which costs one LOOKUP per entry.  For a "find"
+over a tree of about 270,000 entries on an NFSv3 mount, with nothing
+cached on the client:
+
+                     LOOKUP  READDIRPLUS  READDIR  seconds
+  v6.18.70          256,154          393     2083      221
+  v6.18.70 patched   92,336         1731      745       82
+
+A v6.1 kernel, which does not have 85aa8ddc3818, makes the same calls
+as the patched kernel.  A second run with the client's caches still
+populated makes 257k GETATTR and LOOKUP calls in 98 seconds unpatched,
+and 96k in 20 seconds patched.
+
+Only cut the first pass short when the first folio was served from the
+page cache, that is, when this call did not have to fill it from the
+server.
+
+"ls -l" of a directory that is already in the page cache behaves as
+before: with the patch, the first pass returns 19 entries, the GETATTR
+calls for them (18 in total) trigger the heuristic, and the rest of a
+6,782 entry directory is read with READDIRPLUS.
+
+The cost is that a reader which never calls stat(), such as a plain
+"ls", again uses READDIRPLUS for its first getdents() buffer when the
+directory is not in the page cache.  For the same 6,782 entry directory
+that is 22 READDIRPLUS and 32 READDIR calls, instead of 1 and 53.
+
+Fixes: 85aa8ddc3818 ("NFS: Trigger the "ls -l" readdir heuristic sooner")
+Cc: stable@vger.kernel.org # v6.2+
+Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
 ---
- fs/nfsd/nfs4state.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Tooling: the analysis, this patch and its changelog were written with
+an AI coding assistant.  I reviewed them, and built and tested the patch
+myself on v6.18.70 with an NFSv3 mount (results above).  It has not been
+built or run on mainline; fs/nfs/dir.c is the same there around this
+change.
 
-This follows up on today's patch from wangyang
-<wangyang25@otcaix.iscas.ac.cn>.
+ fs/nfs/dir.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index c9bcd3334627..fb5820b3d745 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -845,12 +845,15 @@ static void __nfs4_file_put_access(struct nfs4_file *fp, int oflag)
- 	might_lock(&fp->fi_lock);
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 8ea0cbec6aa9..f296a3043530 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -1073,7 +1073,17 @@ static void nfs_do_filldir(struct nfs_readdir_descriptor *desc,
+ 	struct file	*file = desc->file;
+ 	struct nfs_cache_array *array;
+ 	unsigned int i;
+-	bool first_emit = !desc->dir_cookie;
++	bool first_emit;
++
++	/*
++	 * Only cut the first pass short when it is served from the page
++	 * cache, so that userspace can prime the readdirplus heuristic
++	 * before the rest is emitted.  If this call had to fill the cache
++	 * from the server, ctx->pos == 0 has already selected READDIRPLUS,
++	 * and returning early would only make a reader that does not
++	 * stat() between getdents() calls fall back to READDIR.
++	 */
++	first_emit = !desc->dir_cookie && !desc->buffer_fills;
  
- 	if (atomic_dec_and_lock(&fp->fi_access[oflag], &fp->fi_lock)) {
--		struct nfsd_file *f1 = NULL;
-+		struct nfsd_file *f1;
- 		struct nfsd_file *f2 = NULL;
- 
--		swap(f1, fp->fi_fds[oflag]);
--		if (atomic_read(&fp->fi_access[1 - oflag]) == 0)
--			swap(f2, fp->fi_fds[O_RDWR]);
-+		f1 = fp->fi_fds[oflag];
-+		WRITE_ONCE(fp->fi_fds[oflag], NULL);
-+		if (atomic_read(&fp->fi_access[1 - oflag]) == 0) {
-+			f2 = fp->fi_fds[O_RDWR];
-+			WRITE_ONCE(fp->fi_fds[O_RDWR], NULL);
-+		}
- 		spin_unlock(&fp->fi_lock);
- 		if (f1)
- 			nfsd_file_put(f1);
-@@ -6882,7 +6885,7 @@ static __be32 nfs4_get_vfs_file(struct svc_rqst *rqstp, struct nfs4_file *fp,
- 
- 		spin_lock(&fp->fi_lock);
- 		if (!fp->fi_fds[oflag]) {
--			fp->fi_fds[oflag] = nf;
-+			WRITE_ONCE(fp->fi_fds[oflag], nf);
- 			nf = NULL;
- 		}
- 	}
-@@ -7015,9 +7018,9 @@ static int nfsd4_check_conflicting_opens(struct nfs4_client *clp,
- 	 */
- 	smp_rmb();
- 
--	if (fp->fi_fds[O_WRONLY])
-+	if (READ_ONCE(fp->fi_fds[O_WRONLY]))
- 		writes--;
--	if (fp->fi_fds[O_RDWR])
-+	if (READ_ONCE(fp->fi_fds[O_RDWR]))
- 		writes--;
- 	if (writes > 0)
- 		return -EAGAIN; /* There may be non-NFSv4 writers */
+ 	array = kmap_local_folio(desc->folio, 0);
+ 	for (i = desc->cache_entry_index; i < array->size; i++) {
 -- 
-2.56.1
+2.43.7
 
