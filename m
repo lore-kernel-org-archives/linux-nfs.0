@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811640;
-	b=ABkZt9Wbc+iynLPEXNH/SfZRidP4JWkfWrlyCpy7tHr5hmdG109ltoS74oTl5iSlVjk/
-	 4UfmgvScbeIEQKAZplBpIE4EvzjSNYv1ifQQaK08YA3z1GesouS1p/fUTAvVjgwCk3UBV
-	 hQBWAynlMKA+0WvTSYjx736MVjVotxHa3y3Gmju1qS9RyaCxR9onqK0Vsitd/8uRcvI23
-	 /9vWCD/sXyE4AVJQq4FtIo4IPTs4/vbBx/4MYYuLxX6spcrCDTP1qBIzKCpKCqZVVksiE
-	 CCDJozjopl1w6+9JZZw0unVHDF40Qefhkx5WdV1U8qZuBpufNJQKxgDp1MUM5oJg1YA==
+	t=1797811644;
+	b=tmUS4HZUC8znbtW1lUSkQFSzfaCTJvYYKYTHbHezGoogIz8BLAVxF3TlHbeqOjpnBJYW
+	 BYiza/CF7MMUtlAPtp2JqII0a/p5bqV3BsCCOCJRS0MquwOP4sks8KiGBKQVefO2ivjTz
+	 5s8Z8NerbfUDuG4rsYeb6KHXB4b7sdEU13DExEkm0v+gW155zlLUIZ7eqIlZ6kzy00DlG
+	 eUJ5wUIeMDR6biyrSVnMMBeEaw46AT+sGdgFDigt4kv1i8PBdRGfyripASdcG0n0weh4k
+	 y9YqkmfC4m+/cSx0LGvLmDZK5oOQxbmD6w4Pp7bM1D2kOjXvhiX6Ssr7AXyk+BCJG/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nparL/f1oJ+Z/wQVikhtHTd8peOiDZfQZUg58xUNQNI=;
-	b=qlsC2nys45iZtxLgiDtNB9mOla7o5msLRnI/A1Pdwo7pS5pOfOX/T3JJzT+1Nm+1eWvt
-	 9SrS3O8ntR1nf9VF6vgarS443a3cQjb+iBJ99GAuxBAIZFNthFVaicWkKour4FF20Q+8k
-	 nBjBynprHoJs27Hv9G4yTShS/70+z2WSEt1/PjYKwih4UbZlBBcM+Yuh2x4frgItPeMQp
-	 8kaHvQ6PS1S1fiakezfnFYHns6dzs1tqK/cLqi9KHQI+M9t8ouN5klUq8pJHnUgZ8HKLh
-	 Rwtsnn8Az/PfkjL5rt84lnLW2aE1zi0ivk+9sdsKAGp97ttA6Vtes/YpAyJ3aqCiSsA==
+	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
+	b=RisgIQL1KEVDEWJqR63byGrwB7diWFT4E/5Nm7sXqX06fIutS+ckAF5r8Oq8V8gEW4ye
+	 6/NV3Bld12IKnMRbQ0qsluh0BUDL9ENj9ovE3VbccBa+Oj31bxH20WptcfY7HxHL7hicx
+	 vj1UBbQlHMe8x01LgCEBNFoWVnf1mcQlmg/wSdH+dBMTzem0VYpvnocstcasSOIjEcjeS
+	 PNn9rrvLejq4lr3rPTSoE4+GxaKysgqrR7p+tWreyCnrS9nndxHeJnR29flRwQd+8JlaV
+	 IWsGe3b6EHL6EUNJBdgT6DyqiJsO27ySfQPz2Uj+3nnyi0cm25dApauwCUA+FSzK5Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV1QNLm2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSXI2JMW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 67F26606A32F;
-	Mon, 21 Dec 2026 00:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E84E606A337;
+	Mon, 21 Dec 2026 00:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV1QNLm2
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4AAF61F000DB;
-	Mon, 21 Dec 2026 00:07:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSXI2JMW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0B2A21F008B3;
+	Mon, 21 Dec 2026 00:07:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811640;
-	bh=nparL/f1oJ+Z/wQVikhtHTd8peOiDZfQZUg58xUNQNI=;
+	s=k20260515; t=1797811643;
+	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HV1QNLm23w7lsKCvkgp/9HrkiaMeCOYnk7TlrzPR0eO8dQlZLAmZURvt0D7iAOFvg
-	 BJUwaRc1/1ohMrI5ael5xg+l/NM2tyQACV19FqgHU0uL691WqiKuOSIKDeUE4kZsvF
-	 LAFoj1PkB11FUyylMv5L9kwq/oq6dNIYRPy4LphypqDavzGYmEweApINprQ9hW2wwv
-	 Gzl1tPastE1yXgLC5rSUY0U/pahSIZeL4V0xr+KU4li1YNf0r6xqldX4h/rArV3ajs
-	 JZZDpsRf/Ddf1xq8oPiMwPFThEWlXoCIJKWft6AUlh8mrN+dBcadZuJo8TvMBM3bE7
-	 EAv9zJF9669wg==
+	b=XSXI2JMWRZgotMCnpkHUj9NL6EsQrrU0EY+KxnsYlzyOVYI7bO8rI0p86/9v5+Mie
+	 Mpkkuz6I9pT4omwhghL57nGNb6VPsKm3vu7Hrea+1OrEx3bFgw6ZoYujWEzwSk++Bf
+	 1xiyVuTUDNTBD2h4Olo/SCb1hScBMCKCOJMz+z+RGq6gsSkgXeJ8qeq6d40Qn/0PVu
+	 o/xvLBfUJ2nYr/IKB2qlN4TjtC37NfSi0+vMJfP+lfMgV+HRvAmGgPwtoUimFtJK/h
+	 qYTT1uofwCiUXO8jH3Iapg7HYpsNMB0gY2sHN+zWPZzFy9T7UcJlLWKUcbIvHf0w1b
+	 YsIb94+BnR3cA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v10 01/15] KEYS: Refund quota for links removed by keyring_gc()
-Date: Mon, 21 Dec 2026 02:06:43 +0200
-Message-ID: <20261221000657.335245-2-jarkko@kernel.org>
+Subject: [PATCH v10 02/15] rxrpc: Release conn->key when init_connection_security() fails
+Date: Mon, 21 Dec 2026 02:06:44 +0200
+Message-ID: <20261221000657.335245-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
@@ -103,47 +103,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unlike key_unlink(), keyring_gc() decrements the link count without
-adjusting keyring->datalen. For example, invalidating all 50 keys in a
-keyring leaves the owner charged for 200 bytes of links even after the
-garbage collector empties the keyring.
+Clear conn->key before calling key_put() when init_connection_security()
+fails, publish conn->key with smp_store_release(), and read its serial
+under rcu_read_lock() in rxrpc_connection_seq_show().
 
-Call key_payload_reserve() once after the scan to charge only for the
-remaining links. Hold a reference to the keyring until then. Otherwise,
-the final key_put() could refund the full quota before keyring_gc()
-refunds the removed links a second time.
-
-Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+Fixes: 17926a79320a ("[AF_RXRPC]: Provide secure RxRPC sockets for use by userspace and kernel both")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/keyring.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/rxrpc/conn_event.c | 7 ++++++-
+ net/rxrpc/key.c        | 3 ++-
+ net/rxrpc/proc.c       | 6 +++++-
+ net/rxrpc/rxgk.c       | 3 ++-
+ 4 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae4d7..ee83038d6ed4 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -1651,6 +1651,8 @@ void keyring_gc(struct key *keyring, time64_t limit)
- 	return;
+diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
+index 611c790bc6d0..096807f13354 100644
+--- a/net/rxrpc/conn_event.c
++++ b/net/rxrpc/conn_event.c
+@@ -298,8 +298,13 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
  
- do_gc:
-+	if (!refcount_inc_not_zero(&keyring->usage))
-+		return;
- 	down_write(&keyring->sem);
- 	index = keyring_index_locked(keyring);
- 	if (index) {
-@@ -1667,9 +1669,11 @@ void keyring_gc(struct key *keyring, time64_t limit)
- 			WRITE_ONCE(index->nr, index->nr - 1);
- 			call_rcu(&link->rcu, keyring_link_free_rcu);
- 		}
-+		key_payload_reserve(keyring, index->nr * KEYQUOTA_LINK_BYTES);
- 	}
+ 		ret = conn->security->init_connection_security(
+ 			conn, conn->key->payload.data[0]);
+-		if (ret < 0)
++		if (ret < 0) {
++			struct key *key = conn->key;
++
++			WRITE_ONCE(conn->key, NULL);
++			key_put(key);
+ 			return ret;
++		}
  
- 	up_write(&keyring->sem);
-+	key_put(keyring);
- 	kleave(" [gc]");
- }
+ 		spin_lock_irq(&conn->state_lock);
+ 		if (conn->state == RXRPC_CONN_SERVICE_CHALLENGING) {
+diff --git a/net/rxrpc/key.c b/net/rxrpc/key.c
+index cbd26da44951..8fb30848011d 100644
+--- a/net/rxrpc/key.c
++++ b/net/rxrpc/key.c
+@@ -686,7 +686,8 @@ int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
+ 	if (ret < 0)
+ 		goto error;
  
+-	conn->key = key;
++	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
++	smp_store_release(&conn->key, key);
+ 	_leave(" = 0 [%d]", key_serial(key));
+ 	return 0;
+ 
+diff --git a/net/rxrpc/proc.c b/net/rxrpc/proc.c
+index e9a27fa7b25d..8c17514c0c57 100644
+--- a/net/rxrpc/proc.c
++++ b/net/rxrpc/proc.c
+@@ -146,6 +146,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 	struct rxrpc_connection *conn;
+ 	struct rxrpc_net *rxnet = rxrpc_net(seq_file_net(seq));
+ 	const char *state;
++	key_serial_t kserial;
+ 	char lbuff[RXRPC_PROC_ADDRBUF_SIZE], rbuff[RXRPC_PROC_ADDRBUF_SIZE];
+ 
+ 	if (v == &rxnet->conn_proc_list) {
+@@ -168,6 +169,9 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 	scnprintf(lbuff, sizeof(lbuff), "%pISpc", &conn->local->srx.transport);
+ 	scnprintf(rbuff, sizeof(rbuff), "%pISpc", &conn->peer->srx.transport);
+ print:
++	rcu_read_lock();
++	kserial = key_serial(READ_ONCE(conn->key));
++	rcu_read_unlock();
+ 	state = rxrpc_is_conn_aborted(conn) ?
+ 		rxrpc_call_completions[conn->completion] :
+ 		rxrpc_conn_states[conn->state];
+@@ -182,7 +186,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
+ 		   refcount_read(&conn->ref),
+ 		   atomic_read(&conn->active),
+ 		   state,
+-		   key_serial(conn->key),
++		   kserial,
+ 		   conn->tx_serial,
+ 		   conn->hi_serial,
+ 		   conn->channels[0].call_id,
+diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
+index 77a67ace1d24..ad0c883ab5d8 100644
+--- a/net/rxrpc/rxgk.c
++++ b/net/rxrpc/rxgk.c
+@@ -1255,7 +1255,8 @@ static int rxgk_verify_response(struct rxrpc_connection *conn,
+ 	if (ret < 0)
+ 		goto out_gk;
+ 
+-	conn->key = key;
++	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
++	smp_store_release(&conn->key, key);
+ 	key = NULL;
+ 	ret = 0;
+ out_gk:
 -- 
 2.47.3
 
