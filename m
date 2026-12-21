@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855150;
-	b=Oi8obsRZ+bvbClqhiVsYilpGdPIAGFb0Eq/jhYLDNhclZZb2WSrq3hiIVIEzT8kGFCug
-	 yWDi3NzxTS+3qVEyPnn4uVwMpCays8l8X6zoFXH3w4AYRt0ZMEPXYL3Zjq1oi/6b6gQAE
-	 uuhG1HFCHtCiGnWWLSN5/TrNHbTXiHoFpLsbgpcovPRutxW7XpMeSd4iANcqtS6E6Hnk6
-	 O6qy4+s2JcSdOgYjpX+JH0/c1Eb3L9Fdx8D2fgzKG3dYwYGM6k9hcar6h7qVZJFQFOnuQ
-	 prrKzI+UCXck4NBa7qkbzg0O0crGpXVWiQnSLefxzZYKYZsZVS5EngLC3CFi4t1D8DQ==
+	t=1797855233;
+	b=TidhY8FjKmdreVJn/rNKHWFN4gbkx5dW1JEKcJACxszlh4AWd6R/TtsY53Ga6Puta7qn
+	 4NpsMhuwP5jTMCONlXGW/fIQg9ejTO8lg5cBd4MI7PSqUkQbR1qmHWx+Q6K6jLWY8szI3
+	 9Sc786O5y2YCSdkOYSCok36Z7nz7i/n8hEZze8e9icqMyl1bYez2d+m4cCHZF0uLDIRxR
+	 k8xtugnyAzxpcgUj5xBwkkTBxbOyQFDrAhRiK/s02gqP0jpDOgLX0r6ksRG4dO5FVnnxR
+	 iDAbmmm5LROefgavjjWXND7zQZ19KlB6/AnV79qVluMjx6VO12cw9uEZoVKMqWbJCcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855150;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=QwKoIztiv9miEQv1M76SjfTm3bDzShxrWLDqfTw4jJc=;
-	b=4ogyCu3hzTgncE5ChCKtgYqoLjmBzSNzPb9vmiOk2y3DXua6RczL+k7+NYjYiga6W/xl
-	 MifIOBCLe86iSM9hiNrbo5QEjHuVQazTAxeTg6BfJTDta+eduAboRBMNtY0K7EMzlhe4B
-	 MbM/t+kdT3R+LY0saA1j9Q6A1HWiZV5RVTQa97mkJMPZHClEXKu87PF7HL/c7zgy0TesO
-	 m2sGwZYbMOCx7FJHmz/YQBgSMy2rMBTHwKohtqBuzpA8sIh/eYX45xL83VoTEWOQGxmsy
-	 r812BKF8ClKFrPSkz+bjlzIRJgD2K7PlXO6gTapVCGvlT3D37Iy4XzGV5KPM8aWsEPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855233;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=d35IEkKz6BcsiD4g2MxkJoxE7LBGcee/jDazZetXfcc=;
+	b=t1hiBpzyP8D8xOoHr4eKsdetQrblGN1og03cSiyHNE0XgRS3xcuWbdohZR1pOFxou6Zj
+	 ez9+ZJq6OJzpE+TpcZaorOR1SptQXSTjza+NXBVmhJbChnU2P3KgPn06gDivHGZUX5nDF
+	 AEiyceqdOB7nTeOeVupc+TCPOwUvfmM6Sf6WygG4oPJHTEgjWB5D1YtwBWGNZiHziJ9ME
+	 GhNW836BFitW+W5AULnbi2haK30hByIOtqB5BvPFmowrZywBSd3xuPT1G2uP9JfTtQhSN
+	 +C20nYObEsHs7Ed+64oeBCnJfhh0kNwkx1eWZG2yp6XtdJHNWDd3cI1jH8SUzCxd1rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPUXuDMn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fg/Qrgj+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B282F606A33D
-	for <linux-nfs@vger.kernel.org>; Mon, 21 Dec 2026 12:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F7260A2609
+	for <linux-nfs@vger.kernel.org>; Mon, 21 Dec 2026 12:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPUXuDMn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151081F000DE;
-	Mon, 21 Dec 2026 12:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fg/Qrgj+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9521F000D9;
+	Mon, 21 Dec 2026 12:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855150;
-	bh=QwKoIztiv9miEQv1M76SjfTm3bDzShxrWLDqfTw4jJc=;
-	h=Subject:From:To:Date:In-Reply-To:References;
-	b=JPUXuDMn7xsth89viFvOA2O6Z2VgkmYE12xMDe+z8kH6aJ9VcQ3x9+u41JseJEXoZ
-	 J1Ll+PHk2nMYhu/eAd0Dx7zEqvaALkY84v+r9FK96MQEGANVQeiq8ztskUASf0RWhV
-	 vtmTRplwonJp9IzQDm98a/wtLbbHcyJl1lHifsibwDJ6ayg/q7j0ZPYDb3YmYQ0E68
-	 /r5a6mkhT0Cn7t5vAkVdv5zz3lzRgGAL8mYBVaRKVcXpRilNjxQjVIZl7lWhpSzB+X
-	 J9qC+sdRDV1YrG+BW7DwudO/YAnFFizCD5ctlFCZ8QQRV9GEVrM+Z0w2r/d9cZbLCO
-	 krAmQOkiHSM1A==
-Message-ID: <f2dcc87c1b34392a3a83e54930f53a2f09150009.camel@kernel.org>
-Subject: Re: [PATCH] NFSv4: stop proxying explicit utimensat times via
- TIME_DELEG
+	s=k20260515; t=1797855233;
+	bh=d35IEkKz6BcsiD4g2MxkJoxE7LBGcee/jDazZetXfcc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fg/Qrgj+GyT4ejEKxdzYf+qspSRaLLGPGE9X556gfaxccAE6+ukfOyaTUjBGIrHQO
+	 CQPmTPnbuoE6hdIuXWx49TS4j7DzowXS6qU2/C0DO4l/a+XTMaSxHsrskLnTK21ziA
+	 maK9Up8EaKVSsgtr9FDO2w20D+FxGW3S11yvXR7F3qxtg0le3ciHW5GYHatn3Nj3Xi
+	 014nCCR8XVVxb3HUywbXX1EUDYb2lqjROm+KuapQJM3+oonbkCBWP/FOL3sC37hAuu
+	 fs7JyG6h0Eed6Oit1yk+THo89iAY2nYR5QNX6Lz7hi5eUKDVHnuOIo3pUC0nXR3PRL
+	 l7hikVIqcRpBg==
+Message-ID: <9657b3bdd5318b89edbc0218666c1d33bdde67f9.camel@kernel.org>
+Subject: Re: [PATCH] nfsd: replace smp_mb__after_atomic() with smp_rmb() in
+ nfsd4_check_conflicting_opens()
 From: Jeff Layton <jlayton@kernel.org>
-To: Zorro Lang <zlang@kernel.org>, linux-nfs@vger.kernel.org
-Date: Mon, 21 Dec 2026 07:12:27 -0500
-In-Reply-To: <20261220204443.1696189-1-zlang@kernel.org>
-References: <20261220204443.1696189-1-zlang@kernel.org>
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>, Chuck Lever <cel@kernel.org>
+Cc: linux-nfs@vger.kernel.org
+Date: Mon, 21 Dec 2026 07:13:47 -0500
+In-Reply-To: <179782992657.3852368.8033146309864761630@otcaix.iscas.ac.cn>
+References: <179782992657.3852368.8033146309864761630@otcaix.iscas.ac.cn>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -135,256 +136,52 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, 2026-12-21 at 04:44 +0800, Zorro Lang wrote:
-> When the server grants an OPEN_DELEGATE_WRITE_ATTRS_DELEG (RFC 9754)
-> delegation, the client is the authority for the file's times and
-> passes them back at delegation return in a SETATTR carrying the
-> fattr4_time_deleg_access/modify attributes.  Per RFC 9754, those
-> attributes only carry I/O-driven time progression: the server
-> ignores a presented time that predates the original time, and clamps
-> a future time to the current server time.
+On Mon, 2026-12-21 at 05:12 +0000, wangyang wrote:
+> Replace `smp_mb__after_atomic()` with `smp_rmb()` in `nfsd4_check_conflic=
+ting_opens()` (`fs/nfsd/nfs4state.c`) because `atomic_read(&ino->i_writecou=
+nt)` is not an atomic RMW.
 >=20
-> nfs_setattr() routed every mtime update into this channel while a
-> delegated-mtime delegation was held, including explicit-time
-> utimensat calls (ATTR_MTIME_SET/ATTR_ATIME_SET).  Such values are
-> arbitrary and frequently fall outside the RFC 9754 window, so they
-> were silently lost at delegation return (reproduced by xfstests
-> generic/258): with touch -t 196001010101 the server answered
-> NFS4_OK to the return flush yet never applied the time, and a
-> future time such as 2030 was clamped to the current time instead
-> of being stored.
+> Affected Location:
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+> - File: `fs/nfsd/nfs4state.c:6621`
 >=20
-> Stop caching explicit time setattrs locally.  With an explicit time,
-> nfs_setattr() now leaves the attributes set and falls through to the
-> normal SETATTR path, bringing delegated-mtime in line with
-> delegated-atime.  When a delegated-mtime delegation is held,
-> _nfs4_do_setattr() returns it first so the return flush carries the
-> pre-setattr I/O-driven times and cannot re-send the explicit values
-> through the RFC 9754 window check, where a future time would be
-> clamped and overwrite the value just applied.  If the return fails,
-> the setattr aborts with that error instead of proceeding with the
-> delegation still attached.  Because this is gated on
-> nfs_have_delegated_mtime(), plain write delegations and other
-> setattrs are unaffected.
+> ```c
+> =09=09return -EAGAIN;
+> =09/*
+> =09 * If there's a close in progress, make sure that we see it
+> =09 * clear any fi_fds[] entries before we see it decrement
+> =09 * i_writecount:
+> =09 */
+> =09smp_mb__after_atomic();
 >=20
-> Plain touch (utimensat with NULL times) and writeback are unchanged:
-> they are still cached locally and flushed at delegation return as
-> designed.
+> =09if (fp->fi_fds[O_WRONLY])
+> =09=09writes--;
+> =09if (fp->fi_fds[O_RDWR])
+> =09=09writes--;
+> =09if (writes > 0)
+> ```
 >=20
-> Link: https://lore.kernel.org/linux-nfs/ax67vIXN5bMM6c6y@zlang-mailbox/
-> Fixes: aba41e90aade ("NFSv4.2: fix setattr caching of TIME_[MODIFY|ACCESS=
-]_SET when timestamps are delegated")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zorro Lang <zlang@kernel.org>
+> Analysis:
+> LKMM violation in `fs/nfsd/nfs4state.c:6621` (`smp_mb__after_atomic()` af=
+ter non-RMW `atomic_read(&ino->i_writecount)`).
+>=20
+> Verification:
+> Verified directly against the target source tree; full project build and =
+hardware test were not executed in this environment.
+>=20
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 > ---
->=20
-> Tested on v7.4-rc7, NFSv4.2 over XFS, fs.leases-enable=3D1:
->  - Explicit times (1960, 2020, 2030): applied immediately on the
->    server without unmount; future time (2030) is stored intact
->    without clamping, and all values persist across cycle mount.
->  - Plain touch (UTIME_NOW): still cached locally and flushed on
->   delegation return.
->  - atime-only (touch -a -t 1960) and mixed utimensat (explicit atime
->    + mtime=3DUTIME_NOW): both reach the server as expected.
->  - Writeback ordering (32K dirty write without fsync + touch -t
->    1960): server observes both size=3D32768 and mtime=3D1960 with no
->    delayed-writeback clobbering.
->  - Wire capture: touch -t triggers DELEGRETURN (with TIME_DELEG_*
->    flush) followed by a plain SETATTR (TIME_ACCESS_SET /
->    TIME_MODIFY_SET); no TIME_DELEG_* flush occurs at unmount.
->  - xfstests: generic/258 passes 6/6 runs (previously 3/6 and 8/9
->    failures), and the nfs "-g quick" group passes with no
->    regressions.
->=20
-> New xfstests coverage for the explicit past/future times,
-> atime-only, UTIME_NOW, and writeback-ordering cases above (both
-> generic and NFSv4.2 delegation-checked variants) is in progress.
->=20
-> Thanks,
-> Zorro
->=20
->  fs/nfs/delegation.c | 23 +++++++++++++++++++----
->  fs/nfs/delegation.h |  1 +
->  fs/nfs/inode.c      | 42 ++++++++----------------------------------
->  fs/nfs/nfs4proc.c   | 15 +++++++++++++++
->  4 files changed, 43 insertions(+), 38 deletions(-)
->=20
-> diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-> index ad774316f716..f6fe8ffbcd15 100644
-> --- a/fs/nfs/delegation.c
-> +++ b/fs/nfs/delegation.c
-> @@ -808,7 +808,7 @@ void nfs_inode_evict_delegation(struct inode *inode)
->  }
+> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+> --- a/fs/nfsd/nfs4state.c
+> +++ b/fs/nfsd/nfs4state.c
+> @@ -6618,7 +6618,7 @@
+>  =09 * clear any fi_fds[] entries before we see it decrement
+>  =09 * i_writecount:
+>  =09 */
+> -=09smp_mb__after_atomic();
+> +=09smp_rmb();
 > =20
->  /**
-> - * nfs4_inode_return_delegation - synchronously return a delegation
-> + * __nfs4_inode_return_delegation - synchronously return a delegation
->   * @inode: inode to process
->   *
->   * This routine will always flush any dirty data to disk on the
-> @@ -817,21 +817,36 @@ void nfs_inode_evict_delegation(struct inode *inode=
-)
->   *
->   * Returns zero on success, or a negative errno value.
->   */
-> -void nfs4_inode_return_delegation(struct inode *inode)
-> +int __nfs4_inode_return_delegation(struct inode *inode)
->  {
->  =09struct nfs_inode *nfsi =3D NFS_I(inode);
->  =09struct nfs_delegation *delegation;
-> +=09int err;
-> =20
->  =09delegation =3D nfs_start_delegation_return(nfsi);
->  =09if (!delegation)
-> -=09=09return;
-> +=09=09return 0;
-> =20
->  =09/* Synchronous recall of any application leases */
->  =09break_lease(inode, O_WRONLY | O_RDWR);
->  =09if (S_ISREG(inode->i_mode))
->  =09=09nfs_wb_all(inode);
-> -=09nfs_end_delegation_return(inode, delegation, true);
-> +=09err =3D nfs_end_delegation_return(inode, delegation, true);
->  =09nfs_put_delegation(delegation);
-> +=09return err;
-> +}
-> +
-> +/**
-> + * nfs4_inode_return_delegation - synchronously return a delegation
-> + * @inode: inode to process
-> + *
-> + * Wrapper that discards the return status of
-> + * __nfs4_inode_return_delegation() for callers that do not care,
-> + * such as nfs_rpc_ops.return_delegation.
-> + */
-> +void nfs4_inode_return_delegation(struct inode *inode)
-> +{
-> +=09__nfs4_inode_return_delegation(inode);
->  }
-> =20
->  /**
-> diff --git a/fs/nfs/delegation.h b/fs/nfs/delegation.h
-> index cd6142939d34..3f763108cd56 100644
-> --- a/fs/nfs/delegation.h
-> +++ b/fs/nfs/delegation.h
-> @@ -46,6 +46,7 @@ int nfs_inode_set_delegation(struct inode *inode, const=
- struct cred *cred,
->  void nfs_inode_reclaim_delegation(struct inode *inode, const struct cred=
- *cred,
->  =09=09=09=09  fmode_t type, const nfs4_stateid *stateid,
->  =09=09=09=09  unsigned long pagemod_limit, u32 deleg_type);
-> +int __nfs4_inode_return_delegation(struct inode *inode);
->  void nfs4_inode_return_delegation(struct inode *inode);
->  void nfs4_inode_return_delegation_on_close(struct inode *inode);
->  void nfs4_inode_set_return_delegation_on_close(struct inode *inode);
-> diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-> index 5a682f74d7d1..4591ff434817 100644
-> --- a/fs/nfs/inode.c
-> +++ b/fs/nfs/inode.c
-> @@ -663,24 +663,6 @@ void nfs_delegated_ctime_raise(struct inode *inode,
->  }
->  EXPORT_SYMBOL_GPL(nfs_delegated_ctime_raise);
-> =20
-> -static void nfs_set_timestamps_to_ts(struct inode *inode, struct iattr *=
-attr)
-> -{
-> -=09unsigned int cache_flags =3D 0;
-> -
-> -=09if (attr->ia_valid & ATTR_MTIME_SET) {
-> -=09=09/* The stamp is always after the old ctime */
-> -=09=09inode_set_ctime_to_ts(inode, nfs_delegated_stamp(inode));
-> -=09=09inode_set_mtime_to_ts(inode, attr->ia_mtime);
-> -=09=09inode_maybe_inc_iversion(inode, true);
-> -=09=09cache_flags |=3D NFS_INO_INVALID_CTIME | NFS_INO_INVALID_MTIME;
-> -=09}
-> -=09if (attr->ia_valid & ATTR_ATIME) {
-> -=09=09inode_set_atime_to_ts(inode, attr->ia_atime);
-> -=09=09cache_flags |=3D NFS_INO_INVALID_ATIME;
-> -=09}
-> -=09NFS_I(inode)->cache_validity &=3D ~cache_flags;
-> -}
-> -
->  static void nfs_update_atime(struct inode *inode)
->  {
->  =09inode_update_time(inode, FS_UPD_ATIME, 0);
-> @@ -732,8 +714,6 @@ nfs_setattr(const struct mnt_idmap *idmap, struct den=
-try *dentry,
->  =09struct nfs_fattr *fattr;
->  =09loff_t oldsize;
->  =09int error =3D 0;
-> -=09kuid_t task_uid =3D current_fsuid();
-> -=09kuid_t owner_uid =3D inode->i_uid;
-> =20
->  =09nfs_inc_stats(inode, NFSIOS_VFSSETATTR);
-> =20
-> @@ -756,21 +736,15 @@ nfs_setattr(const struct mnt_idmap *idmap, struct d=
-entry *dentry,
->  =09=09=09attr->ia_valid &=3D ~ATTR_SIZE;
->  =09}
-> =20
-> -=09if (nfs_have_delegated_mtime(inode) && attr->ia_valid & ATTR_MTIME) {
-> +=09if (nfs_have_delegated_mtime(inode) &&
-> +=09    (attr->ia_valid & ATTR_MTIME) &&
-> +=09    !(attr->ia_valid & (ATTR_MTIME_SET | ATTR_ATIME_SET |
-> +=09=09=09=09ATTR_TIMES_SET))) {
->  =09=09spin_lock(&inode->i_lock);
-> -=09=09if (attr->ia_valid & ATTR_MTIME_SET) {
-> -=09=09=09if (uid_eq(task_uid, owner_uid)) {
-> -=09=09=09=09nfs_set_timestamps_to_ts(inode, attr);
-> -=09=09=09=09attr->ia_valid &=3D ~(ATTR_MTIME|ATTR_MTIME_SET|
-> -=09=09=09=09=09=09ATTR_ATIME|ATTR_ATIME_SET);
-> -=09=09=09}
-> -=09=09} else {
-> -=09=09=09if (attr->ia_valid & ATTR_MTIME)
-> -=09=09=09=09nfs_update_mtime(inode);
-> -=09=09=09if (attr->ia_valid & ATTR_ATIME)
-> -=09=09=09=09nfs_update_atime(inode);
-> -=09=09=09attr->ia_valid &=3D ~(ATTR_MTIME|ATTR_ATIME);
-> -=09=09}
-> +=09=09nfs_update_mtime(inode);
-> +=09=09if (attr->ia_valid & ATTR_ATIME)
-> +=09=09=09nfs_update_atime(inode);
-> +=09=09attr->ia_valid &=3D ~(ATTR_MTIME | ATTR_ATIME);
->  =09=09spin_unlock(&inode->i_lock);
->  =09} else if (nfs_have_delegated_atime(inode) &&
->  =09=09   attr->ia_valid & ATTR_ATIME &&
-> diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-> index 6759fa61b9b4..76cbe9f89bdc 100644
-> --- a/fs/nfs/nfs4proc.c
-> +++ b/fs/nfs/nfs4proc.c
-> @@ -3347,6 +3347,21 @@ static int _nfs4_do_setattr(struct inode *inode,
->  =09/* Servers should only apply open mode checks for file size changes *=
-/
->  =09truncate =3D (arg->iap->ia_valid & ATTR_SIZE) ? true : false;
->  =09if (!truncate) {
-> +=09=09/*
-> +=09=09 * An explicit time setattr must reach the server as a
-> +=09=09 * plain SETATTR.  If a delegated-timestamps delegation
-> +=09=09 * (RFC 9754) is held, return it first so that the return
-> +=09=09 * flush carries the pre-setattr I/O-driven times, instead
-> +=09=09 * of re-sending the explicit values through the TIME_DELEG
-> +=09=09 * window check, where a future time would be clamped and
-> +=09=09 * overwrite the value just applied.
-> +=09=09 */
-> +=09=09if (nfs_have_delegated_mtime(inode) &&
-> +=09=09    (arg->iap->ia_valid & (ATTR_MTIME_SET | ATTR_ATIME_SET))) {
-> +=09=09=09status =3D __nfs4_inode_return_delegation(inode);
-> +=09=09=09if (status)
-> +=09=09=09=09return status;
-> +=09=09}
->  =09=09nfs4_inode_make_writeable(inode);
->  =09=09goto zero_stateid;
->  =09}
-
-I think this is probably the right thing to do. An explicit SETATTR
-needs to be applied on the server without the guardrails that delegated
-timestamps have.
-
-In principle, we could probably cache times that the client realizes
-are inside the server's window, but it doesn't seem worthwhile to do
-so.
-
-The big question is whether this has conflicts with the other delegated
-timestamp patches I have. One of us will probably have to respin.
+>  =09if (fp->fi_fds[O_WRONLY])
+>  =09=09writes--;
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
