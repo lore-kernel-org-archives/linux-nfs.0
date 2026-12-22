@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935643;
-	b=Xhj2nuet3pNU20+6bHPHS9UA7uJnAPF8Eiazzr9t5onmttQ2auZc//2q1qBF5yu4DUIL
-	 wJj2OuqYnhfp4h0y+JB6mDgmH4mwV7mcFv64NwW4hBWW3s86Qmicuko+9JVFDQJ689Ulf
-	 wY4wGub5IpX31HYpa0w5P8ti9/6NVkQ5hxdS5yEgpE+CcrffljPe73Ak+5EyvVfePc4JS
-	 oNtgh3vGHzwNI3Rr9cjXsXrylkX5Tx8lGfb8h+jX/KZZqvrgB7y4K35oslO4MpdZk94G5
-	 xQ3izwKr52NlVlcH+KmZlnr5kz8Roo92m/gtLZQvFkMCe9GqxqW2LdHXMRtVMTWN9Uw==
+	t=1797935650;
+	b=FCtwS7/xdJ8KM+KrMe5Kzup9IKCP83pS2ES6dciRXf4UaNdME6wuvEoDcsj/rJTUxJXC
+	 cNwXNj/wvJnVvDEhAWcUS8B+S8WwpBb86B9wzOgTM7HC7QsVzhlgSFz/Ptv/2YKAftrMh
+	 xmVJ34EkLBJpTQDT1TRcISCG6mnZnIvU4GcPGtRMdmEUgXsG9AcZVIOsp1793oLH3ZVZl
+	 zaW5Wse41mYbKpoGoV7NsRtSIOL6ukzPzV+VomWu9Pb7r8Z4Oj560tP159xoLzCFSVRwo
+	 J1QaonHyY/Guk9ADl2hJdYB5ve7ovS1WOYgwz4NZc2ZNL0c4mAhCREo9RzDKd1viCSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935650;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XXXExCeUUcgz+QSUeTj3YccE7IkEFhyge7dMJf0dyIg=;
-	b=MOccD5KcDp7yv/9V/U20hOxINESOnpHGWv7dX1Emev4yYoLLvY6t4Zy6Q3o1CLR0qQfK
-	 6N0lr78uvZRHs+QtcrnKkUdZNQsM2Ud9sAoyB2f0Ueq0bTUgvwtlkDOhwBEOlYJ0KIRdV
-	 /Vet7nLPevQM+6Ukh2OKwpA+biVXGEMpM39Zjyb6r/WWB4nZbo2zAzQHeeLG5FPpHr/3+
-	 OhJAklK2CQBgBH90AEgKVgqTjpnp9TNYVzJcNGgd7K+gkwphLfNzHpeZPmQGu3GbXjHx8
-	 gPFAe4Sp/Zy2LeKrO+ZzUncvuRx6bxnbFr2veDt6Dx9P6B+VjwfIkGpaja7rvkkG47Q==
+	bh=xrKfrItuJvtAnMXsFzNhPHjgxNNu83HumecZ6OJHtW8=;
+	b=N3HOHReQQIY21daV9eyk5gApjZ7/8MrekBdy+2+Nz1WhU89XRZxAum4eQK4/tQ1wzntX
+	 rDmGDVxhdBL3OP9LHNjJb/1+YFmJIp+uek1nCL+MH8fzZH3UTlJHOz7IRto6w3qJVxGAo
+	 0XLQKDWfJ8BENr+5zksXaOVwbKRgFjx1wZu4dCJePGqTTwWh/IwFSM+HLNYh9hJlWPIxT
+	 ibPOU5qqSDZyMmogAuZT0vDrbNMUIPuOlKQojZrm+O7gJb585mzgXS6RZ8rrDxUANHwcp
+	 XDJ6Foe1SXGbpg+ED+yr8qDWEWgRlI8qjVocPTmrnOdFVc0mvdHrX3TKIVCTOu4pUCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwT9yi+N;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6B3UEfd;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A626606A31A
-	for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 10:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A626606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03AB606A333
+	for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 10:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D03AB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwT9yi+N
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso529556a12.2
-        for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 02:34:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6B3UEfd
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so957806a12.0
+        for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 02:34:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935641; x=1798540441; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797935648; x=1798540448; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XXXExCeUUcgz+QSUeTj3YccE7IkEFhyge7dMJf0dyIg=;
-        b=NwT9yi+Np3uSQjH88O2H4Z+Bk4yv5ZKJ5F8frPChJxO87BBOiFXLEVpOGqzSVLyDES
-         jVQFBfv2jGwq3C6w1AbKsamUvsHwodtDyOGyl6gtbXIGdHCAVa08tZcoAKjcNkwrL3Mg
-         5f6yGc3HT27GKm0xoPqPkxNU0ObTUD9YLjyX+yWJd6L+9Cph7lFtc+Sd6MYb+703X0WT
-         r5M9zu0lKt+Y6UM5PqMAi74mtR+7njisi8bLkVl5sLlbPhWmAlB+6BUsyCf5b+/5JnUJ
-         f+ogsKiDXKFzk5Y3AhlPxoTLgxZUv6L57iFuyE/G15J9UIN3TH1QC7ZYv5KnNKN9dmWI
-         kvGA==
+        bh=xrKfrItuJvtAnMXsFzNhPHjgxNNu83HumecZ6OJHtW8=;
+        b=G6B3UEfdwDEpdpP0wndO00af/ZGF/v+j00pnoELXHsd1xEGDBGLX/XWiRLzc2On2Or
+         GJ7W0+MIKYqWa8Zn80EDHIBVm8do2hJk7irr7xe2wSfWNsUyIg4b/DodBktzplsRRhq+
+         CUmYnbF54jlyytP1P5f+3XiwB7DGMz+gbMVk1Umcqr2a0dHP2s8i1+qa0sx6MwpYO2EW
+         Tep2b1qpIHAQEEWPP7eSHQm4exIyvqM+BtzZodC4r9qE/RSuKwL35ELG3bsYWyankTqj
+         b6FDkILFM2k1AyyDVZOke6p89BKsxUEGnzAkEpHpmBItQqPBkDnx9Q138fADPiv5YKS2
+         +8ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935641; x=1798540441;
+        d=1e100.net; s=20260707; t=1797935648; x=1798540448;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XXXExCeUUcgz+QSUeTj3YccE7IkEFhyge7dMJf0dyIg=;
-        b=VnGKckQfKblYzfSjCsNT1OcwSR7qZ7rwy+la6QnNChNCeEVDpnBKc09191Q5WscW66
-         3qgs3gpUzJm8F5DUllD0rPeCCu0lPJ7+k4YVxg10bLGjyi1jtqmRS+HsvmuGvcfTYjjL
-         fylCeywcgkIhFlU0LOMJ8gACzN4OtDdltbC4s0o7DXpjJq1Lvi71iA9+iTDx+yj0mJ79
-         VquJmSMNIUbHwFWxuXfbipkr28klacvf/lHZ8io1xy4dcPmtwS/q8MuXr/9lHIi+2+G/
-         Aj2cWkmY7D+UY7nxDoxtwL2V60JJu8/G/2a+7kC6cJzZnEag7BrAFfh6uT99dxGfj3qR
-         oK8A==
-X-Forwarded-Encrypted: i=1; AL+hErHuzfR6i72GrzsgwUwt4ixs9NdY1UAOtjmxZwjTv8GKzEF8ZXWHJAw82GikZQQxEELIgrHEO+pR7Xw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkEiny3wsRVOifsdky92yMTGc5KOvJj3CESDbqQnoMIZz1ibyu
-	CtOMhB21h1yHXNdS58jX4Y2cu9u1XKw40Xqhd71U1PZVP+o92hOSjktI
-X-Gm-Gg: AZFdTZe79gIatt659zI/CGexBPjREVhKlAaJokvgR8MMKswC7p91PnIHWlBIbV9XIog
-	w5pVaEIxamK4D42AW7uHAE+gey1ZpwcrBWCrlIGC3/QneaCwgi+U6d9/MT5WCWz21hNwlN0ddiS
-	J/9EuXAy6lWYzyhFD63zI4FR/snDKdm6OlJUrfw+aep7cN8RESXNMpp1tg7hp4dPTCM2R0j3tud
-	5yhgN1SKKphBXTceuMwQ3TCv2P657uNBcDLKLCKm6Hi3NtvdugY5mD1q7lSTBuw6gST7U/kjNer
-	kF+8Cf58XtdJNTt5+Tsh3/ippaO7VS13vxKZcVsYb/mDuygt04SxXSm3EdSdWIldnFCgWkVtZG3
-	gDtAg+cvDA4qPG/W71LJI3hg76YuHBNAQvtfoSUrpAb+G/kmaHqnkVY1Gt6fK6cTdA3fl2bZB/I
-	XH675AMrIRQWfqxQou6zNDpuavGJ1PrzaW5nfNJRwPL1fXeeCNQ6cBhv3R+7GS2V6xuax1fO4vH
-	kuDIq+8zAPmyDqUHjynv7zD6iFTxGcE4eWlXqDM3GHWsz+VEtnZgmcbs72p5ipXgm9qjCgpza80
-	np16F59smgJqL5FguumX8uxEM8Z1qfR6K7gBBllz12zs28shHtdHwuTJId9pM5mgHUYM6tnOVva
-	AF0MZ20E=
-X-Received: by 2002:a05:6402:4597:b0:6ba:6ec7:abed with SMTP id 4fb4d7f45d1cf-6d2ffcac909mr934263a12.27.1797935640746;
-        Tue, 22 Dec 2026 02:34:00 -0800 (PST)
+        bh=xrKfrItuJvtAnMXsFzNhPHjgxNNu83HumecZ6OJHtW8=;
+        b=D2LAoEEGdcL7vAoGXMmZtctXwx7Pd4zZld/bs/P0qGXv/XN9BFO9GQg9VYPgYIazdL
+         Ch1LTuF4FrRoH0io2DxXNDzZH2FL1zlHd/V6kuED40uGsCIxaNsbOb+qldvE8PVZigzL
+         y7DK1PUuCBIA5SsMJMkq95b23/qu3nIlt8MyenQ8wqabGzKzTQoGYvrA4cA4Lx11dTXp
+         63uRt5N/4hUuFMQLNgmUkgHRZZB/Lx2o3cVh/47Pq2mOsCfVV6LI2yVHOXfYP8raQNH+
+         YUtsUfdRgoVsTu8oosPj8G8P6aRT2p3q5blLEa7J65MSCQ+Q138uxU/U8+8rN3/uTZt0
+         4Obg==
+X-Forwarded-Encrypted: i=1; AL+hErFs2PnDxHvGeaiAKNA91RAATI/K6h59/pDlQT/TQAv23j9TynLvnAaGbn0u9QSyjM5kPVnb0lL/LRg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnJKvqq4dcg+ypSIfzGqVjFCFdlrciN8OBlgrKbSv4oshklx8h
+	XNlX6h4W7w4PkvYJ2bmul6rkVP7r3eMDgaNynr+QRHrB2506zlPc0fGY
+X-Gm-Gg: AZFdTZfj4x7pha7K6+JuZj0Yp0GVOp/DJ24tQW3jgF+aoKyfo4Crnv62Gy0h1rkc0YU
+	p0TMFfJ6w5uD1XSVFf2XjUC7OH+dY8GpsnGkvfaovhO0wGSkxCPIX8MRWAmSV5sZj2HGQSmdP3o
+	feZVaJqp/xPfxgqmreSattDbFv3dbPNVR04p6JD5ENKKfPp0l2WeydWBqr4VEAYfD2LHTr7WGoK
+	OSABpryeYhZOoqNjCb4jItAwwQvqpBCRN84eQl2xJHTR8YlmzSRmeVQhOAUbS+mm1UngzwxuxcE
+	9HKPHK8jDWHKHOMjLfDSqWmjpmvINb8/2aa4pSEOfxuWBunhX3ph8PdBkpg5gralwdzEC+biRIU
+	O7rW/9uqJ/dtuNlxYBx2VL+SEMiUFgBkCn5+dkBFC/U0zE/808Ub1YQHPCTJlhv29GHFPN2AefH
+	4xyQQXF2bCwD7Q2PSK3mdp/lgM9VEjNLbnEmewT7C0SstKHJ5bDI5ADHLxKI12LtLtEdhxhITH8
+	QX6gIy7e9iwqPYd+/k8W0lqfQdMrMDlQtSTv39MP8agitAnPgXMaSzehBneIBZ/bkwsk3FMG86u
+	MFHjzqJv8F8Q4f6JwThzcR4MmtcgfjiO94wCz1MjOr9tgYVwJQGHY1vgfRAMDg==
+X-Received: by 2002:a05:6402:1f0b:b0:6d0:af82:896e with SMTP id 4fb4d7f45d1cf-6d268370da5mr1728265a12.21.1797935647865;
+        Tue, 22 Dec 2026 02:34:07 -0800 (PST)
 Received: from localhost.localdomain ([179.253.227.1])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm1796593a12.5.2026.12.22.02.33.57
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm1796593a12.5.2026.12.22.02.34.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:34:00 -0800 (PST)
+        Tue, 22 Dec 2026 02:34:06 -0800 (PST)
 From: Haibo Zeng <coderzeng@gmail.com>
 To: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
@@ -88,9 +87,9 @@ Cc: Christoph Hellwig <hch@lst.de>,
 	Werner Kasselman <werner@verivus.com>,
 	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/4] pnfs/blocklayout: Validate decoded volume count in bl_alloc_deviceid_node()
-Date: Tue, 22 Dec 2026 18:33:20 +0800
-Message-ID: <20261222103322.8260-3-coderzeng@gmail.com>
+Subject: [PATCH v2 3/4] pnfs/blocklayout: Enforce topological volume ordering and non-empty concat
+Date: Tue, 22 Dec 2026 18:33:21 +0800
+Message-ID: <20261222103322.8260-4-coderzeng@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222103322.8260-1-coderzeng@gmail.com>
 References: <20261222103322.8260-1-coderzeng@gmail.com>
@@ -105,80 +104,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bl_alloc_deviceid_node() reads nr_volumes into a signed int without
-checking for zero or comparing against the remaining XDR stream length.
-When nr_volumes is 0, kzalloc_objs() returns ZERO_SIZE_PTR and
-bl_parse_deviceid(..., nr_volumes - 1) indexes volumes[-1], causing a
-page fault. Negative or oversized values attempt a large allocation
-before failing during volume decoding.
+RFC 5663 Section 2.2.2 and RFC 8154 Section 2.3.2 require compound
+volumes (slice, concat, stripe) in a device address to reference lower
+indices in the volume array. bl_parse_slice(), bl_parse_concat(), and
+bl_parse_stripe() pass decoded child indices directly to
+bl_parse_deviceid() without bounds or ordering checks, which permits
+out-of-bounds reads on volumes[] and cyclic recursion.
+bl_parse_concat() also accepts volumes_count == 0 and allocates
+ZERO_SIZE_PTR for d->children.
 
-Make nr_volumes u32 and require both a non-zero count and at least two
-__be32 words per volume in xdr_stream_remaining(&xdr). Do not bound
-total nr_volumes by PNFS_BLOCK_MAX_DEVICES (64): that constant only
-sizes the direct child array of a single concat or stripe volume, and
-a multi-layer topology (for example 32 simple/SCSI volumes, 32 slices,
-and a top-level stripe) can exceed 64 total entries.
+Change idx to u32, check that every child index is strictly less than
+idx before recursing, and reject empty concat volume lists before
+allocating d->children.
 
 Found by static analysis (Invar Verifier).
 
 Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
 ---
 Changes in v2:
-- Added Christoph Hellwig's Reviewed-by tag.
-- v1: https://lore.kernel.org/linux-nfs/20261214104059.215469-2-coderzeng@gmail.com/
+- Preserved the existing two-tab parameter indentation in
+  bl_parse_deviceid() and bl_parse_slice(), and dropped the unrelated
+  re-indentation of the recursive bl_parse_deviceid() calls in
+  bl_parse_concat() and bl_parse_stripe() (Christoph Hellwig).
+- v1: https://lore.kernel.org/linux-nfs/20261214104059.215469-3-coderzeng@gmail.com/
 
-Related threads on linux-nfs:
-- Piyus Kedia and Kapil Vaswani (Dec 7):
-  https://lore.kernel.org/linux-nfs/20261207170716.2905979-1-piyus@iiitd.ac.in/
-- Christoph Hellwig's review of Werner Kasselman's April series (use
-  unsigned nr_volumes; do not cap total volumes at 64):
-  https://lore.kernel.org/linux-nfs/20260421100338.1227152-1-werner@verivus.com/
+Follows up on Piyus Kedia and Kapil Vaswani's Dec 7 bounds-check patch
+(https://lore.kernel.org/linux-nfs/20261207170716.2905979-1-piyus@iiitd.ac.in/),
+which noted that cyclic self-references still needed a separate check.
 
-Invar Verifier excerpt:
-  error[E0101]: out-of-bounds buffer read in `bl_alloc_deviceid_node`
-    --> fs/nfs/blocklayout/dev.c:631:8
-  631 |     ret = bl_parse_deviceid(server, top, volumes, nr_volumes - 1, gfp_mask);
-      |           ^^^^^^^^^^^^^^^^^ read of 592B exceeds object bounds (0B)
-  note: memory object allocated here
-    --> fs/nfs/blocklayout/dev.c:617:12
-  617 |     volumes = kzalloc_objs(struct pnfs_block_volume, nr_volumes, gfp_mask);
-      |               ~~~~~~~~~~~~ allocated 0 bytes (idx = -1 -> &volumes[-1])
+Verification summary:
+  Entry:    bl_parse_slice() (:490), bl_parse_concat() (:513), bl_parse_stripe() (:548)
+  Property: 0 <= child_idx < idx < nr_volumes and v->concat.volumes_count > 0
+  Path:     unchecked XDR child index -> bl_parse_deviceid() -> volumes[idx] (:573)
 
-Tested on 7.4.0-rc6 in QEMU (CONFIG_KASAN=y): nr_volumes == 0
-(previously faulted at 0xfffffffffffffdc0) and nr_volumes == 100 in a
-16-byte buffer now return NULL; a 65-volume 3-layer slice+stripe
-topology decodes as before.
+Tested on 7.4.0-rc6 in QEMU (CONFIG_KASAN=y): out-of-bounds child
+indices in slice/concat/stripe, forward references
+(vol[2]->vol[0]->vol[1]), self-cycles (vol[1]->vol[1]), and empty
+concat volumes all return -EINVAL.
 
- fs/nfs/blocklayout/dev.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/nfs/blocklayout/dev.c | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
 diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
-index 3522e69f7..b966186bd 100644
+index b966186bd..6a415061c 100644
 --- a/fs/nfs/blocklayout/dev.c
 +++ b/fs/nfs/blocklayout/dev.c
-@@ -599,7 +599,8 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
- 	struct xdr_stream xdr;
- 	struct xdr_buf buf;
- 	struct folio *scratch;
--	int nr_volumes, ret, i;
-+	u32 nr_volumes, i;
+@@ -301,7 +301,7 @@ static bool bl_map_stripe(struct pnfs_block_dev *dev, u64 offset,
+ 
+ static int
+ bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask);
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask);
+ 
+ #ifdef CONFIG_PNFS_BLOCK_LAYOUT
+ static int
+@@ -482,11 +482,14 @@ bl_parse_scsi(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	int ret;
+ 
++	if (v->slice.volume >= idx)
++		return -EINVAL;
++
+ 	ret = bl_parse_deviceid(server, d, volumes, v->slice.volume, gfp_mask);
+ 	if (ret)
+ 		return ret;
+@@ -498,11 +501,19 @@ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	u64 len = 0;
+-	int ret, i;
++	u32 i;
 +	int ret;
- 	__be32 *p;
++
++	if (!v->concat.volumes_count)
++		return -EINVAL;
++	for (i = 0; i < v->concat.volumes_count; i++) {
++		if (v->concat.volumes[i] >= idx)
++			return -EINVAL;
++	}
  
- 	scratch = folio_alloc(gfp_mask, 0);
-@@ -613,6 +614,9 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
- 	if (!p)
- 		goto out_free_scratch;
- 	nr_volumes = be32_to_cpup(p++);
-+	if (!nr_volumes ||
-+	    nr_volumes > xdr_stream_remaining(&xdr) / (2 * sizeof(__be32)))
-+		goto out_free_scratch;
+ 	d->children = kzalloc_objs(struct pnfs_block_dev,
+ 				   v->concat.volumes_count, gfp_mask);
+@@ -530,14 +541,19 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
  
- 	volumes = kzalloc_objs(struct pnfs_block_volume, nr_volumes, gfp_mask);
- 	if (!volumes)
+ static int
+ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	u64 len = 0;
+-	int ret, i;
++	u32 i;
++	int ret;
+ 
+ 	if (!v->stripe.chunk_size || !v->stripe.volumes_count)
+ 		return -EINVAL;
++	for (i = 0; i < v->stripe.volumes_count; i++) {
++		if (v->stripe.volumes[i] >= idx)
++			return -EINVAL;
++	}
+ 
+ 	d->children = kzalloc_objs(struct pnfs_block_dev,
+ 				   v->stripe.volumes_count, gfp_mask);
+@@ -568,7 +584,7 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	d->type = volumes[idx].type;
+ 
 -- 
 2.43.0
 
