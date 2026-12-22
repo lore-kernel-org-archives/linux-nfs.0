@@ -1,73 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975270;
-	b=ftDF54HTBNWD0rCfWFliM4FU8JLGTcfgx3aF46W7JCTZDpIjY4QjIbFfXkSRX2NRkMX+
-	 pcmrPzEG9Nq1x1u4vcRFU32Pe19tf59VqT9/JiTqGDt4+GpWeW0VkhbJBzcr0O1eNVF7v
-	 BCmx2HwGV9efd34egA/xOiqmTr2aqg0yBA+Sersx9hvmsXZljzOg6930DAuf7ZYYD9+BZ
-	 sk6bbHzqfxLAA1wxi9cW9s70hj9o8IJMNLfOaaJ4Tu4eDMVU9cRx+OxzV1x+XRL1Qt8e2
-	 QKQGpwKIMC6y1RlfLkJ1k351u1K0eIJER5RNkSXtpt4CkSceNhBXZfxR/mWKgljwzDg==
+	t=1797982826;
+	b=Flsmi9Dh7590sFFdiPLv4g+G7mIstkcwct7ZHZm/6khX2Dr3JWMNL2SX3Iav7NdVCXYI
+	 mcNwSabitod4BqKMii0OlJeq1KWklzJj/0dLDAQwv32fMqEO0ntR/djF8HPU+Ke9icDcG
+	 RGDo7/ExyabmowqeWDTwDLSRuUo9U90e/kjZMoQXfKqE5B59zJ13FGVLpsqqLVjPDOKFI
+	 ZaUyasZuN1qaiN/fDg+DcijcK7W3DAUanOwQBhyJucSRUfxD/GwpiC2dH6ku5MfKHraR3
+	 lsBC3Xx16MaTdIwpEDmjChhHtggjY2ivtMhVpKtwVh4c1U46ZKUwT0S7dpcjwQBdjNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975270;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dDYAxa1iASQhpNAnCNHXHbjSnYeEU5Lsy0krpGLAAQU=;
-	b=zy9Un3Fz0sQlJ+MiNjbUcoVwlgBR2F3RxErgdkGP05FTGY3JiZi8OVBjHgudRiIRoDPo
-	 IOUjVq2a2pmB2EhnOz1FjZe//T0Unvs7KV4CGnjeBIL7ptLZVWb5GAq3J9zpyZurfR/FI
-	 d/ZeNphEN0sHVFkOUE2PwXpsZbOO6nvScJYXgNg28LI000v+Q9dPu+9lgkyT1BM3jT8ZI
-	 0hbonrDahjwMLkQiJ5y7rqVOvdMvMs8t/ayUvI+hj7+si58P3yGdOFgI7zTNnCYtAjIcA
-	 QWPdTVCb3mbSUHK+eZRZ6RgWeU7WzWvshdOlKhSpSJU/bmolj8+hhyr80ww/fJMxxKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797982826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Wk9nm613WQP3R9RRFTBE9a6Vi3A4OQxCYMxwidxhsSc=;
+	b=fy0RTKePMdWXNThuBaxjmkXc8zQnZNsbAWRYlcTpwGPOffGQ6zKNqW4x724XJrgPQwqD
+	 BU2UBPxIJiF4qHT1Ua95iiLiWhF+u5jcZr8J6KgL0imXuTpaB0iXHu4aMYcKLN83xz3R4
+	 KMMUv7B6OutY1xVEUT2mMJzZ5L5dTCT2gcRhfWgYa+tssYef1aG7RbvshCb6RJXiUgxGj
+	 5m75d4CfnaOJ4DrPBVjgNH3JUAhu5h48TxPE8/Zb/RBiM/8WcQxen+RSM4oPWW3mpN93X
+	 iN/H+5Nw+zKdLZVkgjv8Mx1c6Sa84OkscncFqnO8avkLvET8maeAgcI20mV1EiGWxUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqttcfco;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pw3aEaAh;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EA5606A31A
-	for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 21:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B80606A31A
+	for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 23:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B80606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqttcfco
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C2F1F000D9;
-	Tue, 22 Dec 2026 21:34:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975269;
-	bh=dDYAxa1iASQhpNAnCNHXHbjSnYeEU5Lsy0krpGLAAQU=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Kqttcfco0xf9+btqysvpEJ60OZw++wUhDGOaYPMI5SaBRlEjE4ZuowAmkYpmRhEat
-	 nSU3Gh/Wl7FeTCsnNLtyCmzI11nqUHfHywn/L+AX8rYrax0hWJK0hsK5MJh+X8My4m
-	 TYTNzOajCSRAOH32du07oadYnhKLNjdWRQ7Yf9Skrg8ikqtJA3GutpEbQVwdh3rfLk
-	 u/MO3bLp75EqIvfcNYwJyDT68vKTcOC+Jk+CC6+DzofBDdTjbD/KtckLRJE4g5DdpS
-	 rw5bGRnDke2dcA/7AYe13c2vYxFznJ3Zd937qBYKzrxJaAIANUx1AyB19Dzfx5Bbga
-	 R3+Q3tFUi6CDw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 8EBB1F40066;
-	Tue, 22 Dec 2026 16:34:28 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Tue, 22 Dec 2026 16:34:28 -0500
-X-ME-Sender: <xms:5Owqa57R8DuVuqtUd4Ib8CF6J_fC-Gy4h_tuCYn6-rS3ZicXyfuxqQ>
-    <xme:5OwqaxsIFP-ztDZIi6Th8P3VqhS8sslwdYjUOi99kV6cuEiQdpSznMlsxL0zYxUp4
-    nYSFeuhu1JkX0zrTaT1FaI25khDX0bAhzGPINtZLSAY3_m0Qgc5Fm7G>
-X-ME-Proxy-Cause: dmFkZTGId6D4OicrO09f6p6p7L5y547pgIHIgF6ORbYNU3dLhSN3a2hh6yhC01g/hMXXSA
-    Fu9LDP5QK1BOsVYXMhDHmhE6PfUGu4SJk1ksHtV/Q8nCJ3tIFPhZbFQgnOW26eG9PYsaYN
-    78kKzuISKak3UCuweotyUVbUQfJjJekbqdYnr35lYmzL6ehvcpRMTbxyyRFIexKUj+TUw0
-    iNqmeRCn4xWy76+KKtnJGLXuXGN+XEp/qom40jlcdYCyjfrdSSSTeIf2BuXRnV5OVNiuXK
-    xGCifgLyXSmlcpEsaMHiD1ASHfngskTtbKGffPZUuFs4RbQZnGCBwhdbmE7u4ITrT43Bbm
-    c/rI6ro+QS1T+pQlnTaMwGfQJT7qRY5nh0jWOw0QSTDJRZA/bE+ppJoBRPlUEUEFURazkC
-    /o6MgI7hkXUmP3ZAB0WF7cR2nlgd8QyMuyUk+mOXP20BNVyY6yeigTvQaof1p882cdICNQ
-    uXdwxBEH4a4jzX83kbam+zfSSLNVLWWNHaimwBYqJbicSBEBufKLaIjcdOXXa+3ZkQulZJ
-    0s1ndLyJq2bqonUzqrWMGQ3Aef6k1NmhPnchH4LUGv7xtVlxodcVAIC/PvlBbQ90NtPvHJ
-    YIqmwuczV2ZUqHVHZIo0AkbLm95K4Uh+1vYRnw9vBO5hahT82T20fQjK7Fdw
-X-ME-Proxy: <xmx:5Owqa2igMtozZaZ6WyMoeu7MICPOEI80dZGlmctZLKBzCHKDL3i4qA>
-    <xmx:5Owqa03Kq0yFI7LNVvGvyPZFGxGA0jpa_FSBMibOPn1f9sK2nIjx3w>
-    <xmx:5Owqa4iGI-9o68n0Mu8ZIygrHDN9dwszzCbmulZagNBsYaVmcT3Kiw>
-    <xmx:5Owqa8fF9AAg3t9Kb1O8vG1O0UN3XcUrJZALhEeeo4PLOVVVG9VwRA>
-    <xmx:5OwqazkTSL_Of0e4HT6MonJwzS7xWiYzp410_zpWD2qd9STHLq6JkQd9>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 68A90780070; Tue, 22 Dec 2026 16:34:28 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pw3aEaAh
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38abd922fc3so2074484eec.0
+        for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 15:40:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797982825; x=1798587625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wk9nm613WQP3R9RRFTBE9a6Vi3A4OQxCYMxwidxhsSc=;
+        b=pw3aEaAhyLTwkkLQiexmLsPWFomtTFH381luda822nF5wdZN404xYnLG6LwH8pRxfK
+         WrcBX9kt9Uu+qw4cEuuj9wVDtYc2bMvkQQnmbrCfZRn37UNG1bNYwXlA80hqWfiwjZlH
+         2WmA1g90PKOiaqG//a8djVjqPZ7t9iAuH5SYSJjU8z1aVG9Ma4h1md+8FKTI/XH/aFsk
+         6Y6AyIEWunRVhoKtneZhN4dW4BDUs+gVZbW8d7zZOOr0uGGHt3QYJzGE6b+SR+rVsXsT
+         Y4g/4oSP3LqvsAYxrRAfGkS4bfN57OmqJYTIZyLDqEZ+M8HRavMe/uJoQdpdvJlMhoPh
+         oOPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797982825; x=1798587625;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Wk9nm613WQP3R9RRFTBE9a6Vi3A4OQxCYMxwidxhsSc=;
+        b=ptiVAcki0A9P1l9LeD9n3FRv3PGn2rmywjTS0s2ZGM+KFcoYn2VAw2R1NTQVOl4AOH
+         A7VGDUTEFEbqauPtsuk8tscNASUTJM6nKcWHoA+n6/7k9ToGyjzi4SWu1JQLpf8W6X53
+         Y+QgZ6Bupf5FCI3dK7KmGZb8fRDKZk8t2nq2mB0YZAv4OMFxxlN4BzVzceqW7ctvaw6u
+         25J8Q+ZUkcGZTvtOyew9kh9sNW4R57I/mAIpqwx0CS5KvX7/VHANUhzK3gTDuEzHAjUG
+         bZtPBjg6Hp/QghPR+tp99bhGiAF2h/ZiRn3CyEIqOPCYBPoxKEVq10LQHIOWteauTq+U
+         yRnA==
+X-Gm-Message-State: AB4q+uGRkGUDOq/DOqWFPRBGuIWWNsRSDNLIwimwFfvOpiedsPD3+dRA
+	fFIkh639tvJnWWfKgqPD1Fc6uq5KwDeukQrC1OO3Iq3xXHPTYEBFCxppYDLkCMSd
+X-Gm-Gg: AZFdTZeV0Rb2tQDyHwm1Y9x559F2GRvdnsjJqoyWDOsPaR1xOfMqxIrKPcFie+90/+F
+	n3NAjKzluRJEXd+HiabL/cTO96N5FyBnoPCKsvZw8K/4qwHLKai9ST6K2NR5OkK9WZklJC68H1g
+	TosjKdtP/7Wi8ppHByEhnQ1ta1IgdwRmzNWYBfXG8EMB5tJrwUKh+cTn9BYsCM/gZTe7kRr856/
+	SPlSRhzcNZrOPzj75zS/gEOOYHWFlTpVFgrDFSOGrND/PC+DhHjo6i5vzlJqgHIa52XDowfTx0G
+	9E6GfNDgkKTWAhWNRmFPO5nfN+tBhSwioDlJHhfaqLv+zYhLvoHlY3PMLHcuozE7aJk9uFaoK76
+	Tolo/bsE1x3JXp+UBLajZDXk3CGnzb38v8QctDw8PrwnkpAdM2YxmQkAIdoTXHvqbAlDJDH0V6B
+	BNoEt66F0NSRFTwaLq/Alt1UjXHXvej1pkckFIlarT6CaR3WWBLIuraVuWxEe3uPzRiuRGxyIVP
+	VNWTZL/dBCR+QP5YR+yjAHWKl1Mbj1DloquMATrMjJEgmuJNWdhuFKzjNYsSuA5JreyszsWDnBq
+	uHR2N8KHBQArPVb3wjczXai5QpRdZGumZz4QhuKR8oi1YXTd8ZMa0G3JxtUVaxdG3aywCqkQmRf
+	ZgQZAguBztkoqtSpfeAjd3euanVmkhHXZ7NZRDbxomvxurRygPZeSDZGIW4rcDB0X0Ru4QTlUJ2
+	uGWrnW+aXf6vAc
+X-Received: by 2002:a05:7300:6d21:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-38b27881b72mr4843449eec.16.1797982825110;
+        Tue, 22 Dec 2026 15:40:25 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm36757825eec.20.2026.12.22.15.40.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 15:40:24 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: linux-nfs@vger.kernel.org
+Cc: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Chuck Lever <cel@kernel.org>,
+	Dan Carpenter <error27@gmail.com>
+Subject: [PATCH] NFSv4: Fix fattr cleanup on allocation failure in nfs4_try_migration()
+Date: Tue, 22 Dec 2026 15:40:24 -0800
+Message-ID: <20261222234024.3373473-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,37 +97,70 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AkK9xiJcrb7R
-Date: Tue, 22 Dec 2026 16:34:08 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Rida Shamasneh" <ridahani@gmail.com>
-Cc: "Calum Mackay" <calum.mackay@cdmnet.org>,
- "Jeff Layton" <jlayton@kernel.org>, linux-nfs@vger.kernel.org
-Message-Id: <930d1da5-6e74-406b-990c-92491cd43e9f@app.fastmail.com>
-In-Reply-To: 
- <CANkg2rMRTCf7Rn0-TD5Dqe0pu4o_0oqafOKd-FUiC3V3q-TfEw@mail.gmail.com>
-References: 
- <CANkg2rNRVyYLYLaVnCz75nYvC0DAKrphNazX1Asacf8MuBnxAg@mail.gmail.com>
- <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com>
- <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
- <CANkg2rMdsNvRnccvEQLAcMw6udvLOggpumNWXdL4MSRKwn4xTQ@mail.gmail.com>
- <CANkg2rO8NOJmUph8AGc81_HhY8p=awDm=9iNPbJ8f_AfuDsj1A@mail.gmail.com>
- <CANkg2rOxaRAr+mfH3hP79pj-0NrGDkbZEf7B=CaXc12qvi+7Ag@mail.gmail.com>
- <26c6d72f-d5a3-43df-abda-8aa5a9ff5f4b@app.fastmail.com>
- <CANkg2rMRTCf7Rn0-TD5Dqe0pu4o_0oqafOKd-FUiC3V3q-TfEw@mail.gmail.com>
-Subject: Re: RFC: RPC-over-RDMA client transport for pynfs (testserver.py --rdma)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+nfs4_try_migration() allocates a page, locations and fattr before
+checking whether any of the allocations failed. It only assigns
+locations->fattr after all three allocations succeed.
 
+If the page or locations allocation fails, a successfully allocated
+fattr is leaked. If locations was allocated but either of the other
+allocations failed, the cleanup path also passes an uninitialized
+locations->fattr to kfree().
 
-On Tue, Dec 22, 2026, at 3:22 PM, Rida Shamasneh wrote:
-> I noticed that pynfs-0.6 was released today. Would this be a good time
-> to start discussing merging the RDMA support?
+The locations structure is about 90 KB, so its allocation is the most
+likely of the three to fail, and in that case only the fattr leaks.
+The uninitialized kfree() needs the page or fattr allocation to fail
+while the larger one succeeds, which I do not expect outside fault
+injection.
 
-The next two weeks are holidays in the US. As I suggested before, starting
-in January would be best.
+The free through locations->fattr came in with commit c3ed222745d9
+("NFSv4: Fix free of uninitialized nfs4_label on referral lookup.").
+The leak came in with commit 37ffe06537af ("NFSv4: Fixup smatch
+warning for ambiguous return"), which moved the fattr allocation
+above the check.
 
+Free fattr directly. The local variable is assigned before every
+jump to out, and kfree(NULL) is a no-op.
 
+This leaves the return value on allocation failure unchanged.
+Returning 0 there is intended, as the thread linked below explains.
+
+Found with borrIR (https://github.com/fzakaria/borrir) and confirmed
+by code inspection.
+
+Fixes: c3ed222745d9 ("NFSv4: Fix free of uninitialized nfs4_label on referral lookup.")
+Fixes: 37ffe06537af ("NFSv4: Fixup smatch warning for ambiguous return")
+Link: https://lore.kernel.org/linux-nfs/4f6f3f08-3d46-42ae-ad8d-175e3ae4b4af@moroto.mountain/
+Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+---
+Built fs/nfs with LLVM=1 allmodconfig on v7.4-rc4. The borrIR
+allocation leak diagnostic in nfs4_try_migration() disappears with
+this change. Neither failure path has been reproduced at runtime.
+
+Backports to trees without 37ffe06537af will need adjustment as
+that commit introduced the local fattr variable.
+
+Claude assisted with finding the issue and drafting the patch.
+Codex assisted with review and the commit message.
+
+ fs/nfs/nfs4state.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+index 8cd178f1da4c..cd9a3b8522ed 100644
+--- a/fs/nfs/nfs4state.c
++++ b/fs/nfs/nfs4state.c
+@@ -2157,8 +2157,7 @@ static int nfs4_try_migration(struct nfs_server *server, const struct cred *cred
+ out:
+ 	if (page != NULL)
+ 		__free_page(page);
+-	if (locations != NULL)
+-		kfree(locations->fattr);
++	kfree(fattr);
+ 	kfree(locations);
+ 	if (result) {
+ 		pr_err("NFS: migration recovery failed (server %s)\n",
 -- 
-Chuck Lever
+2.56.0
+
