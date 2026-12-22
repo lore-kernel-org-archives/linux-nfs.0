@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797970988;
-	b=sN0cxjgtSkfGxLFWDVwNyq1sH0r8NVmxWCvOPr0BgFx7BN0Cf+dLTT8Ryv5tuZyjodkd
-	 U1hmgBv6VEVh3gWO6ChPRm6QQX8d62NpqmvBwit9/Bnrojw4oAy0q5Kd+Qb5AyltqphUh
-	 7P4g7tlObPJ2rWfhz7mFNlnTUEQG8bHYuGjP3K84jM31KXTbZ0IbhVRYOgr3Zpu7eGx+5
-	 Br5HQeqpaAzjAwpun9LzvY1KPOvNdZCXkSvrB2MOw6SDj27YtREsAjBDN7kFH8tO0kck0
-	 GZwXFv4ieMVBPgyCI5IpKK8a3j7AdsmAl1oUHqKlTqi+9/gqGz6fcmxGA2QenhbI2aw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=egJO+HCZL8gePi7fe7n+uZb2eSPhKa1gnRLS21BS2eI=;
-	b=jYrZj+UCnZZuMwbQdtfXHEHvUaJ1wMpwHNkZcxngwJhWzszwKPxeOc8CYlRwcx5D3ist
-	 EUgPyB8CIUULp+vK8bUJqM7HmZuRs3J8ODagrgPfGafC3YSy9Hw5T05odmaegha01aZo+
-	 PirOMnmaLTBdinej/N5Grty41ORPoa/54Bz91CebS+mut9S98fmlgLzzvRN8YmKjM00oB
-	 Z7UwqUiKNG4d6n5xSCdpLKST7i0oAAn+/A0MzaQLgrJhlKVemRqZwJbNve1MwQO632YcS
-	 NIbQsJWJqoChiEBzKUX0BT5JWGSjOY2QnTY1rAS8UrAl2877/twwSBGW6wKQI5+UNjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Da/o8zhB";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797971556;
+	b=VaneVXg78seMfidd0J7FP4T+PgIYkzPA3x9gvBJGdVL6vdAqKy9s5Zz3x8sch0kpKql/
+	 0JAoqVU+RIZDKJs2YJWzUHiMkCF7kxUAeIwzoWiBdgI1RNfdvRwFzX4N1csVUsX9ufUDx
+	 8JPqTD+xRzEbQij1uD4hs0hCVp0zcCUZlHkEVjHvJZ3c+ZoA6TtTVt6OmNP1dZEo77KRh
+	 2svNWFLjrqivrkA0c2gXJePk5wCznmO/e2ZLKFPke8eAv/l2c8CpKatHGi1ODF+/5EG5s
+	 m2wbK1RuL7JkcfP4iXp3bTSdy6zM633j/VM9aHc4wEG/ANpvp9uGrz++2kpKka+TLzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971556;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=TS871WWjIn59pF5VyF0kbqsiuTng9dm6O2upf9fYvDg=;
+	b=zdQgxqTbVdw/Qujl+Y49FWYIwdjqRtFUkq4IydGN3IvXLcDojxInsCEpux9gXoQD7hpt
+	 UTNW/wtMBh+nHuISx5groCRnKWwZGI2GwGzxuF6qFjlRbuVog5W5HVUPT7mb8EqDEoi+b
+	 uKUM3NiWS6wCBivph0xBuE0dcOUU+iod6blfZIzrNAg5WdHREmkPbnEMF5AkmCpRQZFwv
+	 UoEOapjwD7qQaq6RLhEqsw6PA6Z1/9aPzKaJu7c2b5m8VfwCQhsy+IiDpEVs/uZhHY61G
+	 USOp45iEszUIeBjNTrsFns5ywHWG8TrEtjJVirJswnySnFJfABklRBlYFRaJ9Mv0gyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4bXABd7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F795606A334
-	for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 20:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F795606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EDF606A31A;
+	Tue, 22 Dec 2026 20:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Da/o8zhB
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681f81f3580so1073730d50.1
-        for <linux-nfs@vger.kernel.org>; Tue, 22 Dec 2026 12:23:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797970987; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hU7CFDEsTZjdoqeOLCXlzDgy+FSgmMMpYtTMKVNLm+Zmd8K/fJnxNV1lrsqWbE2oR6
-         UNn12HpYrEpLdIa7iFOF/gmi3nlzAg6l85BrQeqPZZaV1coR1zjFPU9z9LA5UdmVUJEF
-         nMRYBqVk7D685/LrdpjMX3Dr85/3b0YFGUiontd39+LOWLr3qbnCy315H5NC9y/IoNGw
-         Ok6ntece7uZVj51ZnoXkllCGWvVa8vhF1LyL662oz68aMkvIH63fxO06Y4+XyFtoN+Kw
-         4bUAGoOlGEeZsaalNl+sQUVG8+wdwawFunjpU+W95RkgbaCDWFDAUbvO84kXd0asLErh
-         PGUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=egJO+HCZL8gePi7fe7n+uZb2eSPhKa1gnRLS21BS2eI=;
-        fh=jqSmkS5cP143Prag7qhCmPA2nCM0+Pxm4Bmmnasumm4=;
-        b=DZyIt0QYEVaeAAZF99TsFwyraX17vqI0w0+WTOxO+81oeI7QSMppn1r/PB8Igswl6T
-         4c9kvJTinDV4XXHiJvZt0DxqHKVi2Ytk/ThcaAn9RbCeiAjhAJkgIW+0B3v/EwHU+epZ
-         aFhBXZySHFCUmdxEXQymY4bBjPXTKQiJtaBzWrt3dvJdV03xaExNhFev7kiP/CwkyGbV
-         v+CCADvBZV7JbJPrySVnSYy5rLFjnnWOtoIFqD8Og19JBXpaUX4c6PRQb13uwUTjKacf
-         nU0i2/RBnBUcUa7Y07MB8XyGqcA1dg1H1zieTwy7sfV5wiST1a8sFJKJvIzKACPkf0Hu
-         ZYJw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970987; x=1798575787; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=egJO+HCZL8gePi7fe7n+uZb2eSPhKa1gnRLS21BS2eI=;
-        b=Da/o8zhBsUhJYEExVkgD3vtXXPmj3TDwFChoktdlDs/E0Oqet51O8TTgqj0dluwF3v
-         5ku63QXleRF1Y7LCrPeNa571uvUrVRpKIeylEC9Qq/3ZWzAyRhe//+g5EhtE/3yhkgZj
-         HBCahUPCW5fBBK2pekpi+r2o4x6uXWNzl7Mt3TKZcyz/fk+WEkf90dSuBLnlIredNoh7
-         DTIzRaI8w7U8hkpxjJJTqVdeUnsv8EgZAJ7zLNiWtZNV6l/LkW7jgAiFu3UvheyrUpyE
-         276FwaMQPJm/Y6jAumNP0B6Rb4H2qfvVonzBgR685rJdUFRMQpddf6uqAo+QoN066s0V
-         k5pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970987; x=1798575787;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=egJO+HCZL8gePi7fe7n+uZb2eSPhKa1gnRLS21BS2eI=;
-        b=0CU6bERjVgz0mid7ITizvW1n+ZCpK4qAGde96/Q1pdjXTFUb8Q+kHW2QIKS2VfgcBf
-         IoAYRyEoH+8pm2eD0qjHGKXqyRj4LbFOAx092MrpEmAG7AbbDX4FmZ2QsC8VYf2c3ioj
-         YdThxQh0SRYCymeXrywriwDpVkcP92fvGLCz0TK/v9YLSm3cA3SNN4TLq7BlzZKfrd7Z
-         TgyiXfwVAwXTr3NcH3aUa2SuAHeHrpXjgiHDsu2DfMK6qMjil0DtQ87hcOYXfc50Hs2E
-         aPVdMoxpFqqXv4u0FV8hlFdxwCmsImISI/n842oWTU82Lz0pVWx7/Qu66HoyYYWn35bg
-         OLTA==
-X-Forwarded-Encrypted: i=1; AL+hErE+1Pyi5szw4WJVGWsYKLQtxMEzyhS8KeAYPBknN0dcX9QtvvOKTmKf+yLqu4a+9t+089qdf9cTo0o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET7LRshhuyx8z39SfPA853wsYnWU1rGApdoFeLKys1y6IeQ0J4
-	Ukccywa+kYCPG8kvnuI7GcZWZusdX8YEtMRS8syc791LImAAkQQZW2/zWtnwiY0XD0o8D7s+SvH
-	s6YOC52r5iai0E+JsGhSjPiMGApPtWDA=
-X-Gm-Gg: AZFdTZdtGp11MaZBXDap0Mr4++7Iu/ne+g+r0rxurhGgNwMVQjpE2XjX9NBZFBf8Pvr
-	g32MFyAQb3Xvy2aFI/FGPwxNo6U5YRdK4viKzJa2Dd+B6T+irN6ATLD8HsMdvtQiI5YrfulAONl
-	sASKztPucHUCn0wIrUbknrpPiodalat6dAPFwsH9t+iDdm1DLNw2mjC/LCtjgzQJveSYVT/5gWP
-	EoQBQfS3hhJjEmsoukq5RmmOJ1zXgxJxYkcd9u6IzpLO/FJ7/AOfhdaUNuTdgXhRwg78RUwzDjL
-	0YDT7ksPPWx2k39civt/RFxVybDZkivxt5nD+/QQ57+zE36cUNks8O8EWf1fNVbGy/IbnYJUGri
-	cwjHrMUdn62FYh1sobXfSgLa7gJ6baqofNtemswk2/U44gQSkTkE7J1H4m5ti4HWR0iVQ+PR+AX
-	e9KHonjsnCdNXg
-X-Received: by 2002:a05:690e:1c1d:b0:679:941a:5b74 with SMTP id
- 956f58d0204a3-6820e991e1emr1216495d50.9.1797970986701; Tue, 22 Dec 2026
- 12:23:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4bXABd7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F961F000DA;
+	Tue, 22 Dec 2026 20:32:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797971556;
+	bh=TS871WWjIn59pF5VyF0kbqsiuTng9dm6O2upf9fYvDg=;
+	h=Subject:From:To:Cc:Date;
+	b=O4bXABd7+gFXQdkDBzB7r4Sk9VdzMupu4ycuINfTRBgyhb732gv5bA/seBtaAZiPw
+	 wdp1SNArr5KY6D6Vf5T2iajej3CIDolfutx5xPKZ7On307p6muEjBm9+4KxXFUjgF4
+	 G1iXDK1Kx32apQfWNzubLrMDLa5d30mQIW6HLKCEWIRWUdc6Tiu1e6eIiuwonUPLF8
+	 HS6LuCWXRUW2NEKdsPuXGd8lfXkGR9mN5Oh7IAvq3THjL0Qt1diW5DGtW5i98NqkAo
+	 Bw1VDXzfXJi+4W7PyEd3K0vs6HagRXxy+c23d9sNt/RkFWLtoeCVdg7yL+aDCDi//X
+	 H+BxzCWhyivMg==
+Message-ID: <3899eef826fc3c1717c5ba1c961c8b4db654aa65.camel@kernel.org>
+Subject: [GIT PULL] Please pull NFS client changes for Linux 7.5
+From: Trond Myklebust <trondmy@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux NFS mailing list <linux-nfs@vger.kernel.org>, Linux Kernel
+ Mailing List <linux-kernel@vger.kernel.org>
+Date: Tue, 22 Dec 2026 15:32:35 -0500
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -105,76 +58,285 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CANkg2rNRVyYLYLaVnCz75nYvC0DAKrphNazX1Asacf8MuBnxAg@mail.gmail.com>
- <525d6d4a-f015-415a-a4b9-9ffdbb8966be@app.fastmail.com> <e3e8abb9-caa1-432a-ad3f-335106fce817@app.fastmail.com>
- <CANkg2rMdsNvRnccvEQLAcMw6udvLOggpumNWXdL4MSRKwn4xTQ@mail.gmail.com>
- <CANkg2rO8NOJmUph8AGc81_HhY8p=awDm=9iNPbJ8f_AfuDsj1A@mail.gmail.com>
- <CANkg2rOxaRAr+mfH3hP79pj-0NrGDkbZEf7B=CaXc12qvi+7Ag@mail.gmail.com> <26c6d72f-d5a3-43df-abda-8aa5a9ff5f4b@app.fastmail.com>
-In-Reply-To: <26c6d72f-d5a3-43df-abda-8aa5a9ff5f4b@app.fastmail.com>
-From: Rida Shamasneh <ridahani@gmail.com>
-Date: Tue, 22 Dec 2026 22:22:49 +0200
-X-Gm-Features: Aa3M54oU0dTx9yIxlR9tvVY4zHFkUXdKVOHYhz16yKnc4JHiddic4xRGaXo4ozM
-Message-ID: <CANkg2rMRTCf7Rn0-TD5Dqe0pu4o_0oqafOKd-FUiC3V3q-TfEw@mail.gmail.com>
-Subject: Re: RFC: RPC-over-RDMA client transport for pynfs (testserver.py --rdma)
-To: Chuck Lever <cel@kernel.org>
-Cc: Calum Mackay <calum.mackay@cdmnet.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-I noticed that pynfs-0.6 was released today. Would this be a good time
-to start discussing merging the RDMA support?
+Hi Linus,
 
-On Sun, Dec 6, 2026 at 3:15=E2=80=AFAM Chuck Lever <cel@kernel.org> wrote:
->
->
->
-> On Sat, Dec 5, 2026, at 5:43 PM, Rida Shamasneh wrote:
-> > Hi Chuck,
-> >
-> > A short update on the RDMA work for pynfs:
-> >
-> > You can get a quick overview from the following PR:
-> > https://github.com/RidaShamasneh/pynfs/pull/1
-> >
-> > WHERE IT STANDS
-> > I plan to share it as a series of 6 patches:
-> >  1. rpc: add an RPC-over-RDMA client transport
-> >     (rpc/rdma.py and rpc/rdma_verbs.py)
-> >  2. rpc: pass transport hints through send_call and add connect_rdma
-> >  3. nfs4.1: add --rdma to testserver.py to run the tests over RDMA
-> >  4. nfs4.1: add unit tests of the RDMA transport
-> >  5. nfs4.1: add server tests for NFS over RDMA
-> >  6. nfs4.1: document running the tests over RDMA
-> >
-> > Over TCP nothing changes. RDMA is only used with --rdma, and the
-> > librdmacm and libibverbs libraries are loaded through ctypes when the
-> > first RDMA connection is made, so there is no new Python dependency.
-> >
-> > TESTING
-> > Against Linux nfsd 5.15 over soft-RoCE and soft-iWARP, and also against
-> > NFS-GaneshaV15.13 (source with RDMA support) the testserver.py --rdma
-> > run with --minorversion=3D1 or --minorversion=3D2
-> >
-> > LIMITATIONS
-> > Client side only, NFSv4.1/4.2 only, no reconnect, and tested only
-> > against nfsd over soft-RoCE/iWARP (No real hardware or RPCSEC_GSS).
-> > Some behaviour is nfsd-specific and described in nfs4.1/README.
-> > I also have a branch that adds --rdma to the NFSv4.0 tests; I would
-> > send that after this series.
-> >
-> > When do you think I should submit this patch series?
->
-> I expect a fresh pynfs release might appear the first half of January.
-> When you see the new release, we can start working on merging this.
->
->
-> --
-> Chuck Lever
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244=
+:
 
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
+are available in the Git repository at:
+
+  git://git.linux-nfs.org/projects/trondmy/linux-nfs.git tags/nfs-for-7.5-1
+
+for you to fetch changes up to 089be476fb959ce5a348be492fbb8b707e976f7e:
+
+  NFS: don't release the open context from nfs_redirty_request() (2026-12-0=
+8 14:23:59 -0500)
+
+----------------------------------------------------------------
+NFS client updates for Linux 7.5
+
+This is mostly a bugfix pull, with a few scalability and usability
+improvements on top.
+
+The most important fixes are for writeback. If a write, commit or
+layoutcommit completed or failed early, the flusher thread could end
+up dropping the last reference to the file's open context, and then
+deadlock waiting for a superblock lock or inode state that it was
+itself holding. That work is now handed off to nfsiod.
+
+With pNFS block layouts, fsync() and close() could return success for
+data that later read back as zeroes, because a failed LAYOUTCOMMIT was
+never reported. We now return the error. Two other cases where
+reads could miss data that had already been written are fixed too.
+
+For Kerberos mounts, krb5i and krb5p requests could fail with EIO
+after a dropped connection, even though the server had executed them.
+The krb5i code could also decode reply data that was not covered by
+the integrity checksum, so tampering on the wire could go unnoticed.
+
+Restarting a flexfiles data server could send the client into a loop
+of returning layouts and reconnecting, hundreds of times a second.
+That is fixed, as are a number of use-after-free bugs and races in the
+pNFS, sunrpc and RDMA code, and a buffer overrun when nfsd receives
+the reply to a callback.
+
+As for new behaviour, pNFS now keeps idle data server connections
+around for two minutes by default, instead of tearing them down with
+the last layout and paying for a reconnect on the next I/O. The
+busiest sunrpc and flexfiles statistics locks have been split up,
+since profiles showed around half of the CPU time being spent
+spinning on them under heavy read loads. Finally, NFSv4.1 mounts
+should now survive hibernation, where previously they could hang on
+resume until the server was restarted.
+
+----------------------------------------------------------------
+Abhinandan Ekande (1):
+      NFS: only fall back to the legacy read path when fscache is absent
+
+Achilles Gaikwad (1):
+      NFS: accept the 'nosoftreval' mount option
+
+Andrew Pam (3):
+      SUNRPC: freeze rpciod and xprtiod across system sleep
+      NFSv4: run lease renewal on a freezable workqueue
+      SUNRPC: reconnect client transports after resuming from hibernation
+
+Anna Schumaker (3):
+      NFS: Have decode_pnfs_layout_types() use XDR's decode_uint32_array()
+      NFS: Modernize the callback decode_bitmap() function
+      NFS: Modernize decode_getdevinfo() bitmap decoding
+
+Benjamin Coddington (14):
+      NFSv4/pnfs: Give the data server cache its own reference
+      NFSv4/pnfs: Let unused data server connections linger
+      pnfs/blocklayout: don't mark extents committed after a failed LAYOUTC=
+OMMIT
+      pnfs/blocklayout: report data lost to a failed LAYOUTCOMMIT
+      NFSv4: add a tracepoint for bulk CB_LAYOUTRECALL replies
+      pNFS: clear NFS_LAYOUT_BULK_RECALL when an invalid layout's last segm=
+ent is freed
+      pNFS: don't leak layout segments when prepare_layoutcommit fails
+      pNFS: don't send _NOMATCHING_LAYOUT if still doing IO on a layout
+      MAINTAINERS: add Benjamin Coddington as NFS client reviewer
+      pNFS/flexfiles: don't delay or restart an rpc_task that LOCALIO never=
+ ran
+      pNFS/flexfiles: read the layout hdr under i_lock in pg_get_mirror_cou=
+nt_write
+      NFS: don't use a mirror after pg_init can free it
+      pNFS/flexfiles: end a write when a signal interrupts the DS connect
+      NFS: don't release the open context from nfs_redirty_request()
+
+Bo Cao (1):
+      pNFS: Fix use-after-free of layout header in pnfs_update_layout()
+
+Chengyu Liu (1):
+      nfs: fix cl_acceptor replacement racing the callback reader
+
+Chuck Lever (16):
+      NFSv4.1: reject a minor version 0 CB_COMPOUND on the backchannel
+      SUNRPC: Use atomic_t for XID allocation
+      SUNRPC: Split recv_lock out of xprt->queue_lock
+      SUNRPC: Set WQ_SYSFS on rpciod and xprtiod
+      NFS: Set WQ_SYSFS on nfsiod
+      NFS: Return NFS4ERR_BADXDR for a callback with a short op header
+      NFS: Return NFS4ERR_DELAY when CB_SEQUENCE decoding runs out of memor=
+y
+      NFS: Return NFS4ERR_BADXDR for a callback with truncated arguments
+      NFS: Return NFS4ERR_REP_TOO_BIG for an oversized NFSv4.1 callback rep=
+ly
+      NFS: Discard a partial callback result when encoding fails
+      NFS: Require room for a result header before executing a callback
+      SUNRPC: Bound a backchannel reply by its buffer length
+      SUNRPC: Fix integer overflow in gss_unwrap_resp_integ() bounds check
+      SUNRPC: Discard cached GSS sequence numbers on credential renewal
+      SUNRPC: Check a GSS reply body against the verifier's sequence number
+      SUNRPC: Limit the size of a GSS reply checksum
+
+Daejun Park (2):
+      pnfs/blocklayout: don't let a READ layout hide written extents
+      pnfs/blocklayout: commit the layout before reading through the MDS
+
+Dan Aloni (1):
+      sunrpc: don't dereference a destroyed credcache from the cred shrinke=
+r
+
+Drif Abdelmalek Mohamed Said (1):
+      sunrpc: fix null-ptr-deref Read in xprt_reserve
+
+Elkin Cruz (1):
+      nfs/blocklayout: use div64_u64() for chunk_size in bl_map_stripe()
+
+Jeff Layton (1):
+      NFS/localio: complete a write outside of file_start_write()
+
+Jiwoong Wi (1):
+      SUNRPC: account for reply size in TCP backchannel allocation
+
+Joas Antonio dos Santos (1):
+      SUNRPC: serialize pipedir removal on the rpc_client_register() error =
+path
+
+Jonathan Flynn (2):
+      NFSv4/flexfiles: move layoutstats accounting to a per-stripe lock
+      NFSv4/flexfiles: drop the now-unused per-mirror lock
+
+Joseph Qi (1):
+      NFS: don't raise i_size for DEALLOCATE in _nfs42_proc_fallocate()
+
+J=C3=A9r=C3=A9my Jean (2):
+      SUNRPC: restrict integrity replies to authenticated payload
+      NFS: blocklayout: reject oversized SCSI designators
+
+Li Xiasong (2):
+      rpcrdma: Serialize notification registration with device removal
+      rpcrdma: Serialize removal callbacks with unregister
+
+Liu Chao (1):
+      nfs/blocklayout: reject stripe volume with zero chunk_size
+
+Marco Elver (1):
+      SUNRPC: Use TASK_FREEZABLE_UNSAFE in __rpc_execute()
+
+Maria Sheikh (1):
+      sunrpc: Remove unused rpc_socket_reset_connection tracepoint
+
+Mike Snitzer (12):
+      NFS: don't release the open context of a failed write from writeback
+      NFS: don't run the release of a WRITE or COMMIT in the submitter
+      NFSv4/pnfs: don't run the release of a LAYOUTCOMMIT in the submitter
+      NFS/localio: don't run the release of a failed COMMIT in the submitte=
+r
+      NFSv4/flexfiles: cacheline align the per-stripe layoutstats
+      NFSv4/flexfiles: make dss_info->start_time write-once
+      NFSv4/flexfiles: drop the redundant atomic from the busy timer
+      NFSv4/flexfiles: pair the in-flight count with the layoutstats update=
+s
+      NFSv4/flexfiles: derive ffil_ops_requested rather than storing it
+      NFSv4/flexfiles: give each direction its own lock and cacheline
+      NFSv4/flexfiles: take the report decision out of the critical section
+      nfs/localio: remove the localio_O_DIRECT_semantics documentation
+
+Mohammad Shahid (1):
+      NFS: idmap: handle zero return from nfs_idmap_get_key()
+
+Olga Kornievskaia (2):
+      pNFS: don't set NFS_LAYOUT_DRAIN when there is nothing to drain
+      pNFS: trace the NFS_LAYOUT_DRAIN wait in pnfs_update_layout()
+
+Sasha Levin (1):
+      pnfs/blocklayout: include linux/pagemap.h in extent_tree.c
+
+Temitope obabi (2):
+      NFSv4: Remove unused nfs4_rename tracepoint
+      NFSv4: Remove unused nfs4_renew tracepoint
+
+Tim Menninger (3):
+      NFSv4/pNFS: Don't cancel I/O when re-checking a deferred layoutreturn
+      NFS/flexfiles: Don't treat a locally aborted read as a DS failure
+      xprtrdma: Retire the connection generation when a connect attempt fai=
+ls
+
+Trond Myklebust (1):
+      SUNRPC: Handle short record fragments
+
+Vasileios Almpanis (1):
+      NFS: sysfs: fix use-after-free on delayed kobject release
+
+Wentao Liang (2):
+      lockd: drop the host reference if the reclaimer cannot be started
+      nfs: release the state owner reference in __nfs42_ssc_open()
+
+Xingyuan Mo (1):
+      NFSv4: Fix nr_active_delegations underflow on a duplicate delegation
+
+Yalagada Pavan Kumar (1):
+      NFS: Destroy callback transports on initialization failure
+
+ Documentation/filesystems/nfs/localio.rst  |  24 +--
+ MAINTAINERS                                |   1 +
+ fs/lockd/clntlock.c                        |   5 +-
+ fs/nfs/blocklayout/blocklayout.c           |  16 +-
+ fs/nfs/blocklayout/blocklayout.h           |   2 +-
+ fs/nfs/blocklayout/dev.c                   |  16 +-
+ fs/nfs/blocklayout/extent_tree.c           |  42 +++++-
+ fs/nfs/callback.c                          |  18 ++-
+ fs/nfs/callback_proc.c                     |   9 +-
+ fs/nfs/callback_xdr.c                      | 105 +++++++------
+ fs/nfs/client.c                            |   2 +-
+ fs/nfs/delegation.c                        |   3 +-
+ fs/nfs/file.c                              |   3 +
+ fs/nfs/flexfilelayout/flexfilelayout.c     | 230 +++++++++++++++++++------=
+----
+ fs/nfs/flexfilelayout/flexfilelayout.h     |  31 ++--
+ fs/nfs/fs_context.c                        |   2 +-
+ fs/nfs/inode.c                             |  40 ++++-
+ fs/nfs/internal.h                          |   1 +
+ fs/nfs/localio.c                           |  38 ++++-
+ fs/nfs/nfs42proc.c                         |   4 +-
+ fs/nfs/nfs4file.c                          |   1 +
+ fs/nfs/nfs4idmap.c                         |   2 +-
+ fs/nfs/nfs4proc.c                          |  18 ++-
+ fs/nfs/nfs4renewd.c                        |   2 +-
+ fs/nfs/nfs4trace.h                         | 135 +++++++++++------
+ fs/nfs/nfs4xdr.c                           |  55 ++-----
+ fs/nfs/pagelist.c                          |  11 +-
+ fs/nfs/pnfs.c                              | 118 ++++++++++++---
+ fs/nfs/pnfs.h                              |   5 +
+ fs/nfs/pnfs_nfs.c                          | 110 +++++++++++++-
+ fs/nfs/read.c                              |   2 +-
+ fs/nfs/super.c                             |   3 +
+ fs/nfs/sysfs.c                             |   8 +
+ fs/nfs/write.c                             |  12 +-
+ include/linux/nfs4.h                       |   1 +
+ include/linux/nfs_fs.h                     |   2 +
+ include/linux/nfs_fs_sb.h                  |   2 +-
+ include/linux/sunrpc/rdma_rn.h             |  27 +++-
+ include/linux/sunrpc/svc.h                 |  12 +-
+ include/linux/sunrpc/xprt.h                |   9 +-
+ include/linux/sunrpc/xprtsock.h            |  10 +-
+ include/trace/events/sunrpc.h              |   1 -
+ net/sunrpc/auth.c                          |  12 +-
+ net/sunrpc/auth_gss/auth_gss.c             |  31 ++--
+ net/sunrpc/clnt.c                          |  73 ++++++++-
+ net/sunrpc/sched.c                         |   8 +-
+ net/sunrpc/sunrpc.h                        |   2 +
+ net/sunrpc/sunrpc_syms.c                   |   7 +
+ net/sunrpc/svcsock.c                       |   6 +-
+ net/sunrpc/xprt.c                          |  85 ++++++-----
+ net/sunrpc/xprtmultipath.c                 |   1 +
+ net/sunrpc/xprtrdma/ib_client.c            |  86 ++++++++---
+ net/sunrpc/xprtrdma/rpc_rdma.c             |  14 +-
+ net/sunrpc/xprtrdma/svc_rdma_backchannel.c |   8 +-
+ net/sunrpc/xprtrdma/svc_rdma_transport.c   |  24 ++-
+ net/sunrpc/xprtrdma/transport.c            |   7 +-
+ net/sunrpc/xprtrdma/verbs.c                |  22 ++-
+ net/sunrpc/xprtsock.c                      | 165 ++++++++++++++++-----
+ 58 files changed, 1233 insertions(+), 456 deletions(-)
 
 --=20
---=20
-Thanks,
-Rida Shamasneh
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
