@@ -1,64 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.23.38.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010559;
-	b=Nadbk8WRxO69lWQQ6l/eUej1t5FU8uCgEmazbo+RiNQN6rt+OSpvcIHx9Mm7sFbKbaQt
-	 rT/iIxL0kqvHq6aycposeP6YKRlutdZ8SoAoE1nxBUGW/FUfwiKqYAm9jxZGzXSrndDfF
-	 l0DHaQ3RMfrgfumJk/qWsi8szi2nXsL1XLE0vBpHXopreeYdc7nFcAk0VGOxdplP4lU1q
-	 5QEH3rO8H7h86bVYi4crNlkT+o0FKtVYfg5EAyyaLVOXFX+qL72fDFx9NHyd4C/tL0JuG
-	 AzwXEy5ioqzuXmq7uG8P/Dn6ZBTCJU50Rh4AoHmUrYDzzRanJIBJ6ngqljsSU6IeTcg==
+	t=1798010566;
+	b=a/uOQRphbH6ffYQ8AOaPhFwIJoFP9lybrZTALhWvEMgiIp7JDvsDbuhNm06vWmYDqYEg
+	 yTU935H8Q/IuXgGm69Fg3ugMYurwAjAQFeHoTHobTDt1y7xQ0DoMlBaXWRFHKSRVdTS42
+	 h6ul1LNQ3qBQdvqZr3h8fFJomPYsBob5+mvLi2146cMsYHn67KhQZUdS9XQXoH4nJTpaW
+	 6CBNGWhKu/d4VEtY9kuuEFYfOYf0wsUmZUwt7fVIN8t+DarYvyZ4gZEoe98DyRtExQzM5
+	 Gu/xMR65gGh/aEtabwZQgCZc6e3YvsYaeHOmVTGfUhbvgYjUfBqCQl4oLZnndK5hmcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010566;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Synology-Spam-Status:X-Synology-Spam-Flag:X-Synology-Virus-Status:
-	 X-Synology-MCP-Status:X-Synology-Auth:Content-Type;
-	bh=ofSal4FF+i6us7pI1/8OJr2SgOV4bATncXAczYIA1UI=;
-	b=mOKCicIi+566yWLAQIH/Yh2N/hXPOpILDfogYvLo1BW85HHKHlm2Sdlb+o6aLVF8QUEA
-	 4tA823C5j4khRQyhZL5+0c0jGbD1cl74ey9WVvuHe8r6QF+G2PLYt96tu2Ki2JQwgeVPn
-	 DjmK5wOwgONmM7nVsw/A/rlqLKqQv9NKXYYKJeEAZkFIlS42r8F8joNWt/lcla46BcJQe
-	 mEoVGJ2obCgF//onncBYgDMs5CFohxXqDWNb5ooiiDilc2TrTef93+qcJt7FRsrAtm/Bb
-	 Hjx4HhlEF+oeA1AB3CQuH+7sdD0iSS8uxHhkI0oV5HM41CzaP8+UUA5spiV6z3zAibA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Synology-Spam-Status:X-Synology-Spam-Flag:
+	 X-Synology-Virus-Status:X-Synology-MCP-Status:X-Synology-Auth:
+	 Content-Type;
+	bh=APxatwHwi7s8tgoeXxeHFhewFqr/l8msZu10Ukcyp7A=;
+	b=And51qpRQbOHY5AtfQbnhakIkmAbgXElI2ExQ0qRyvT0rf8EY/vqhGoh/z4368VFuUPU
+	 6SoJK4xKLH22ttcQayAfI6dFUfdErgcyn8ou08LlKD0R/9G5ngoPMPoBDBf6Z9N6QrSuC
+	 qcDsKfAzeCho+S3Au4nYICkw6Xv6SmAYDCIsqWH7QUriZpaimBVIxIx0pmHOBxIy2gyhL
+	 WzkCR4RXhFaZ7JPHbrOGssx77m1zWvaQTU1npIIiiEXHlN6LV2H71G30Bb+EMAixkFLqg
+	 iJ1Du54X9Jzhqb1m8Rou0/L5YHCspMnKRwAngj/JDlqkB6g+szH2mTTbfYYlqxvpxXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=synology.com;
 	spf=pass smtp.mailfrom=synology.com;
-	dkim=pass header.d=synology.com header.i=@synology.com header.a=rsa-sha256 header.s=123 header.b=jGNIu5DC;
+	dkim=pass header.d=synology.com header.i=@synology.com header.a=rsa-sha256 header.s=123 header.b=azlG6DEj;
 	arc=none smtp.remote-ip=211.23.38.101
 Received: from mail.synology.com (mail.synology.com [211.23.38.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15061606A31A
-	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 07:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15061606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C9C606A31A
+	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 07:22:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C9C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synology.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synology.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=synology.com header.i=@synology.com header.a=rsa-sha256 header.s=123 header.b=jGNIu5DC
+	dkim=pass (1024-bit key) header.d=synology.com header.i=@synology.com header.a=rsa-sha256 header.s=123 header.b=azlG6DEj
 Received: from vbm-oscarou.test.local (unknown [10.17.211.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.synology.com (Postfix) with ESMTPSA id 4jvNjy30phzMtq6Gg;
-	Wed, 23 Dec 2026 15:22:30 +0800 (CST)
+	by mail.synology.com (Postfix) with ESMTPSA id 4jvNkC3KlszMtq6LY;
+	Wed, 23 Dec 2026 15:22:43 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synology.com;
-	s=123; t=1798010550;
+	s=123; t=1798010564;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ofSal4FF+i6us7pI1/8OJr2SgOV4bATncXAczYIA1UI=;
-	b=jGNIu5DCieXRxGwEPwWtnWsUUo0ZHXuFprshovPsIvu5k+keJo44rzCP3KITqftaivWQeS
-	bzdkVa9SYCEbMTqAaF3BAlFQ1kLm5A4a1Yo+VxIs3hKrq5JOKrAzFBHLlrx9LjucK4E3xe
-	o5RVJl2WIi39qFNrqBYzrNDY+D9c2Ew=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=APxatwHwi7s8tgoeXxeHFhewFqr/l8msZu10Ukcyp7A=;
+	b=azlG6DEjERdibK5BTl849bQYbE0+eCQbmG+2Qweb1F/V/xfDd+zfd3HhtPGnEd5yWfNJeO
+	/mY5STazm27TPk7nzBKTm13/XLfPjjv+Xbzv8FS3VFYwL8YgysCit/GEbZQQRak4QctXZH
+	berT2Rek727kAjNk/SLTFmRNaTJru8g=
 From: oscarou <oscarou@synology.com>
 To: calum.mackay@cdmnet.org,
 	jlayton@kernel.org,
 	cel@kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	Oscar Ou <oscarou@synology.com>
-Subject: [PATCH 1/3] server41tests: add SEEK tests
-Date: Wed, 23 Dec 2026 15:21:07 +0800
-Message-ID: <20261223072109.3464636-1-oscarou@synology.com>
+Subject: [PATCH 2/3] server41tests: add DEALLOCATE tests
+Date: Wed, 23 Dec 2026 15:21:08 +0800
+Message-ID: <20261223072109.3464636-2-oscarou@synology.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223072109.3464636-1-oscarou@synology.com>
+References: <20261223072109.3464636-1-oscarou@synology.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -78,165 +82,144 @@ Content-Type: text/plain
 
 From: Oscar Ou <oscarou@synology.com>
 
-Add tests for the NFSv4.2 SEEK operation (RFC 7862 section 15.11):
+Add tests for the NFSv4.2 DEALLOCATE operation (RFC 7862 section 15.4):
 
-SEEK1  SEEK for data from the start of a hole returns the start of the
-       data that follows it
-SEEK2  SEEK for a hole from the start of data returns the start of the
-       hole that follows it
-SEEK3  SEEK for a hole in a file without holes returns the virtual hole
-       at EOF, with eof set
-SEEK4  SEEK from beyond EOF fails with NFS4ERR_NXIO
-SEEK5  SEEK on a directory fails with NFS4ERR_ISDIR
+DEALLOC1  a deallocated range reads back as zeros, and the rest of the
+          file and its size do not change
+DEALLOC2  a range not aligned to a block boundary still reads back as
+          zeros
+DEALLOC3  a range extending past EOF does not change the file size
+DEALLOC4  DEALLOCATE on a directory fails with NFS4ERR_ISDIR or
+          NFS4ERR_WRONG_TYPE
+DEALLOC5  a stateid from a read-only OPEN fails with NFS4ERR_OPENMODE
+DEALLOC6  after deallocating a whole block, SEEK for a hole finds it
 
-SEEK1 and SEEK2 report unsupported if the file system does not report
-holes.
-
-SEEK4 expects NFS4ERR_NXIO, which section 15.11.3 requires for an
-offset beyond EOF, although the section 11.2 table does not list it
-for SEEK.
+DEALLOC6 reports unsupported if the file system does not report holes.
 
 Signed-off-by: Oscar Ou <oscarou@synology.com>
 ---
- nfs4.1/server41tests/st_sparse.py | 121 ++++++++++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
+ nfs4.1/server41tests/st_sparse.py | 104 ++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
 
 diff --git a/nfs4.1/server41tests/st_sparse.py b/nfs4.1/server41tests/st_sparse.py
-index ca2a610..f8b2b48 100644
+index f8b2b48..4b50526 100644
 --- a/nfs4.1/server41tests/st_sparse.py
 +++ b/nfs4.1/server41tests/st_sparse.py
-@@ -1,6 +1,7 @@
- from .st_create_session import create_session
+@@ -2,6 +2,7 @@ from .st_create_session import create_session
  from xdrdef.nfs4_const import *
  from .environment import check, fail, create_confirm, close_file
-+from .environment import create_obj, use_obj, write_file
+ from .environment import create_obj, use_obj, write_file
++from .environment import read_file, do_getattrdict
  import nfs_ops
  op = nfs_ops.NFS4ops()
  import nfs4lib
-@@ -56,3 +57,123 @@ def testAllocateStateidOne(t, env):
- 
-     res = close_file(sess, fh, stateid=stateid)
-     check(res)
+@@ -177,3 +178,106 @@ def testSeekDir(t, env):
+     VERS: 2-
+     """
+     _testDirOp(t, env, op.seek(env.stateid0, 0, NFS4_CONTENT_DATA), "SEEK")
 +
-+def _fail_support(t, msg, sess, fh=None, stateid=None):
-+    """Report the test as unsupported, closing fh first so that the
-+       client can be destroyed"""
-+    if fh is not None:
-+        check(close_file(sess, fh, stateid=stateid))
-+    t.fail_support(msg)
++def _testDeallocate(t, env, offset, length):
++    sess, fh, stateid, contents = _create_test_file(t, env, 0, 6144, 6144)
 +
-+def _check_supported(t, res, name, sess, fh=None, stateid=None):
-+    """Report the test as unsupported if the server does not support name"""
-+    if res.status == NFS4ERR_NOTSUPP:
-+        _fail_support(t, "%s is not supported" % name, sess, fh, stateid)
-+
-+def _create_test_file(t, env, data_start, data_end, size):
-+    """Create a size-byte file whose only data is [data_start, data_end);
-+       return the session, filehandle, stateid and expected contents"""
-+    sess = env.c1.new_client_session(env.testname(t))
-+    fh, stateid = create_confirm(sess, env.testname(t))
-+    data = b'\xaa' * (data_end - data_start)
-+    done = 0
-+    while done < len(data):
-+        res = write_file(sess, fh, data[done:], data_start + done, stateid)
-+        check(res)
-+        if res.count == 0:
-+            fail("WRITE made no progress at offset %d" % (data_start + done))
-+        done += res.count
-+    if size > data_end:
-+        res = sess.compound([op.putfh(fh),
-+                             op.setattr(stateid, {FATTR4_SIZE: size})])
-+        check(res)
-+    contents = b'\0' * data_start + data + b'\0' * (size - data_end)
-+    return sess, fh, stateid, contents
-+
-+def _testDirOp(t, env, dirop, name, stat=NFS4ERR_ISDIR):
-+    """Send dirop on a new directory; it must fail with stat"""
-+    sess = env.c1.new_client_session(env.testname(t))
-+    path = sess.c.homedir + [env.testname(t)]
-+    check(create_obj(sess, path))
-+
-+    res = sess.compound(use_obj(path) + [dirop])
-+    _check_supported(t, res, name, sess)
-+    check(res, stat, "%s on a directory" % name)
-+
-+def _seek(t, sess, fh, stateid, offset, what):
-+    res = sess.compound([op.putfh(fh), op.seek(stateid, offset, what)])
-+    _check_supported(t, res, "SEEK", sess, fh, stateid)
++    res = sess.compound([op.putfh(fh), op.deallocate(stateid, offset, length)])
++    _check_supported(t, res, "DEALLOCATE", sess, fh, stateid)
 +    check(res)
-+    return res.resarray[-1].sr_offset, res.resarray[-1].sr_eof
 +
-+def testSeekData(t, env):
-+    """SEEK for data from the start of a hole must return the start of
-+       the data that follows it
-+
-+    FLAGS: all sparse
-+    CODE: SEEK1
-+    VERS: 2-
-+    """
-+    sess, fh, stateid, _ = _create_test_file(t, env, 4096, 6144, 6144)
-+    offset, _ = _seek(t, sess, fh, stateid, 0, NFS4_CONTENT_DATA)
-+    if offset == 0:
-+        _fail_support(t, "the file system does not report holes",
-+                      sess, fh, stateid)
-+    if offset != 4096:
-+        fail("SEEK for data returned offset %d, expected 4096" % offset)
++    end = min(offset + length, len(contents))
++    expect = contents[:offset] + b'\0' * (end - offset) + contents[end:]
++    got = b''
++    while len(got) < len(contents):
++        res = read_file(sess, fh, len(got), len(contents) - len(got), stateid)
++        check(res)
++        got += res.data
++        if res.eof or not res.data:
++            break
++    if got != expect:
++        fail("READ after DEALLOCATE returned unexpected data")
++    size = do_getattrdict(sess, fh, [FATTR4_SIZE])[FATTR4_SIZE]
++    if size != len(contents):
++        fail("File size changed from %d to %d after DEALLOCATE" %
++             (len(contents), size))
 +    check(close_file(sess, fh, stateid=stateid))
 +
-+def testSeekHole(t, env):
-+    """SEEK for a hole from the start of data must return the start of
-+       the hole that follows it
++def testDeallocateZeroes(t, env):
++    """DEALLOCATE part of a file; the range must read back as zeros
++       and the rest of the file and its size must not change
 +
 +    FLAGS: all sparse
-+    CODE: SEEK2
++    CODE: DEALLOC1
 +    VERS: 2-
 +    """
-+    sess, fh, stateid, _ = _create_test_file(t, env, 0, 4096, 6144)
++    _testDeallocate(t, env, 0, 4096)
++
++def testDeallocateUnaligned(t, env):
++    """DEALLOCATE a range not aligned to any block boundary; bytes that
++       cannot be deallocated must still read back as zeros
++
++    FLAGS: all sparse
++    CODE: DEALLOC2
++    VERS: 2-
++    """
++    _testDeallocate(t, env, 100, 1000)
++
++def testDeallocatePastEOF(t, env):
++    """DEALLOCATE a range that extends past EOF; the file size must
++       not change
++
++    FLAGS: all sparse
++    CODE: DEALLOC3
++    VERS: 2-
++    """
++    _testDeallocate(t, env, 4096, 1 << 20)
++
++def testDeallocateDir(t, env):
++    """DEALLOCATE on a directory must return NFS4ERR_ISDIR or
++       NFS4ERR_WRONG_TYPE
++
++    FLAGS: all sparse
++    CODE: DEALLOC4
++    VERS: 2-
++    """
++    _testDirOp(t, env, op.deallocate(env.stateid0, 0, 1), "DEALLOCATE",
++               [NFS4ERR_ISDIR, NFS4ERR_WRONG_TYPE])
++
++def testDeallocateReadOnlyOpen(t, env):
++    """DEALLOCATE with a stateid from a read-only OPEN must fail,
++       because the stateid is not valid for WRITE
++
++    FLAGS: all sparse
++    CODE: DEALLOC5
++    VERS: 2-
++    """
++    sess = env.c1.new_client_session(env.testname(t))
++    fh, stateid = create_confirm(sess, env.testname(t),
++                                 access=OPEN4_SHARE_ACCESS_READ)
++
++    res = sess.compound([op.putfh(fh), op.deallocate(stateid, 0, 1)])
++    _check_supported(t, res, "DEALLOCATE", sess, fh, stateid)
++    check(res, NFS4ERR_OPENMODE, "DEALLOCATE with a read-only stateid")
++    check(close_file(sess, fh, stateid=stateid))
++
++def testDeallocateHole(t, env):
++    """DEALLOCATE a whole block; SEEK for a hole must then find it
++
++    FLAGS: all sparse
++    DEPEND: SEEK2
++    CODE: DEALLOC6
++    VERS: 2-
++    """
++    sess, fh, stateid, _ = _create_test_file(t, env, 0, 6144, 6144)
++    res = sess.compound([op.putfh(fh), op.deallocate(stateid, 0, 4096)])
++    _check_supported(t, res, "DEALLOCATE", sess, fh, stateid)
++    check(res)
 +    offset, _ = _seek(t, sess, fh, stateid, 0, NFS4_CONTENT_HOLE)
 +    if offset == 6144:
 +        _fail_support(t, "the file system does not report holes",
 +                      sess, fh, stateid)
-+    if offset != 4096:
-+        fail("SEEK for a hole returned offset %d, expected 4096" % offset)
++    if offset != 0:
++        fail("SEEK for a hole after DEALLOCATE returned offset %d, "
++             "expected 0" % offset)
 +    check(close_file(sess, fh, stateid=stateid))
-+
-+def testSeekHoleAtEOF(t, env):
-+    """SEEK for a hole in a file without holes must return the virtual
-+       hole at EOF
-+
-+    FLAGS: all sparse
-+    CODE: SEEK3
-+    VERS: 2-
-+    """
-+    sess, fh, stateid, _ = _create_test_file(t, env, 0, 6144, 6144)
-+    offset, eof = _seek(t, sess, fh, stateid, 0, NFS4_CONTENT_HOLE)
-+    if offset != 6144 or not eof:
-+        fail("SEEK for a hole returned offset %d eof %s, "
-+             "expected offset 6144 eof True" % (offset, eof))
-+    check(close_file(sess, fh, stateid=stateid))
-+
-+def testSeekPastEOF(t, env):
-+    """SEEK from beyond EOF must return NFS4ERR_NXIO
-+
-+    FLAGS: all sparse
-+    CODE: SEEK4
-+    VERS: 2-
-+    """
-+    sess, fh, stateid, _ = _create_test_file(t, env, 0, 6144, 6144)
-+    res = sess.compound([op.putfh(fh),
-+                         op.seek(stateid, 8192, NFS4_CONTENT_DATA)])
-+    _check_supported(t, res, "SEEK", sess, fh, stateid)
-+    check(res, NFS4ERR_NXIO, "SEEK from beyond EOF")
-+    check(close_file(sess, fh, stateid=stateid))
-+
-+def testSeekDir(t, env):
-+    """SEEK on a directory must return NFS4ERR_ISDIR
-+
-+    FLAGS: all sparse
-+    CODE: SEEK5
-+    VERS: 2-
-+    """
-+    _testDirOp(t, env, op.seek(env.stateid0, 0, NFS4_CONTENT_DATA), "SEEK")
 -- 
 2.56.1
 
