@@ -1,178 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798061503;
-	b=1jyDWNtBrhj2D5NZlPmGPSGJEu5NWV/QYSiG3CvKWMqOI51zPW+5DEmqbPv22mZXbvrV
-	 6JfAEbslPo+LjFJI/t/LZvmFnMOyS8ESicZZhtL0YX6a+j/UAl73pYUKi+tS4dxwewxRi
-	 9tA+vjuczqnqxTzbD+UDm5sUfyiH2O6TFHXjPsrYZUOlntCYE+Trgbhg9sdAx0nm5vVjA
-	 6LplWJn9ZChk1lyLFYsbz7FBPKZj7QVZU560b86hm0rI0nbVfj9X0r5KFCCdI2Qbi56A5
-	 aoElOaMXfga4mtJ5DE5t1NokVTxQK2pRE8XMh4vierKH/oZgBZGel/Wggo1MOfCX70g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798061503;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-traffictypediagnostic:
-	 x-ms-publictraffictype:client-request-id:request-id:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XVLn/otrTJrHOjHrdT8313vbIxZV9lJTmeIGi/YxQDU=;
-	b=GjK6TG7YEg3MBHxqP0AXCmyr+KYcEqW0OJfAOf/RzUhbzKtxtIAKy189wp1+sO241WMP
-	 6hr3Y54KQhrjDrY1bl9nkzP6ZzmMuS3FbUonScQ2y2Kpd9as1UVEPXDROAfllHb/tvlFU
-	 A69OF3FKun+3KqYL6iYlcfjVeG+bPF/DC/20O5Pi59I9mnb7KO9RZ0phX0shDc/m5OVnF
-	 m/8nUo0YeI4Y/pN7IkdCtLrAcKK61akIO8GjY4Pi870F16Jf3JuaM1oEqEGxQI+1oGXqh
-	 EAydpZ07+Be5SXgC9Rlu31qO3RG914T+2Dh+dYzn742b06nLfn9X+3vluB2EeE+mf4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=k22w75ik;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.13
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013013.outbound.protection.outlook.com [52.103.33.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798066115;
+	b=Wqos1jL9Uxmf3g8fYTyEJAvBgvPJLE7DnLr71Bgx9gjinnD7Xu/fEVWIEitgPmBSSGUY
+	 LhZUua8Ln4zOx4EKrfTdHcWec4sEEAVP+gc5Kgji/DTA1Bh7HCLIZqGoQxxCKiUT6D/rk
+	 QNtJfYXA/RTHeh5sNXepWBXuk41B1sKgQRzsauYkoTnpr/JSCgTWnIrzhTyVyCAlNq16F
+	 esPaLwVe2W8Zh8ySz0hnzH5Eni11YLnXpI2xkEqL9ugLO9lKqNDlcWk0IpdMbp64dvPs8
+	 QblZkd2rLLMKT2zCPV4hTaf198MSww8ZxdirtDu1DrFnwwufVhbuEDHrEiyVRVtymUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
+	 Message-ID:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DXbHaIueU9vYG4/rw6tZP3w58LbeGHD/RBqioziFIl8=;
+	b=B8asseF1QBVBALW8qPFf8QbKC8Jq29no8iLk/7xKL/2mDHVE2YQjq9QS3vj3iQGIJrXy
+	 LSWZLPsAMNsObXwmXLwLK1xVBlHPLJLUrVy7FDrLx3xrSFrXD0bSZbpNoxlAlCUoqz0Tp
+	 qn0TshWx3bpeA+KgGwAqw4i4/7C4psqxv2cHOw5nTq8rYexhgzJv9yLap7Ymzds17q7Fy
+	 9mCmceNBr7CaTZdqX4gdMuq+syJ0LmJUUAB8Jni/ulUU/hTXvH2TonstiC73pAtKvMUla
+	 Imz8fb+uL+FJxTUrhtkVnicum/TmnKK5f+fKqhamUHGkztyoCROC2jRw+AAJ/XISn0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=PqlTnkWz;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDF1606A33A;
-	Wed, 23 Dec 2026 21:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDF1606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0566C606A31F
+	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 22:48:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0566C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=k22w75ik
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v43SLXsRweumVW7cm5ZYoTGQpAMysEs8CvtFs2NOE3iw8/zpRMNW4mjkxdJViLTUEZDPH5xEewO5/wUT94BxL3AAcV54RLmK06uuSjb0Zf8rGvoE8l7VCLn3bA8AYuOw/+hbCPX62cd67hDe6yH4sw9mfJ7BIh6kah066yAfkuJlRTUdsSyUpWjSdc5VAeDnz+8rHQ6SUv+RVer6ElDdzZRlk/jRPe3k7K1j/OQEJhLSC0hQq+dN3hjDBKKIzIWdHmwypVN/+dadLDw+bUZnu0MUZF9Hq2lHXB1rsR65uFHYx5M7qQ3CYqpECrTrSp9GYZRkTMXpQIprNVGS3DgVGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XVLn/otrTJrHOjHrdT8313vbIxZV9lJTmeIGi/YxQDU=;
- b=AF7nRsuFREKnYgB+DxTGhiY2OG1zHIftH5QTz0Vv9nJeCVHSkJNoi5Yot3iNgShi1D0fLofod47wd+HUIzw8c0ZnA2g7a3afkfj7uSMplxnV25me8p7/fSXghiv0v9gG/4YPQf/r8IOJXJX3Iv6hZ8kVMxAQmHaMokZAeeiKZLjXKIQ+LO6CnDP3svJjrVEUbUNUQi/J7Hk9uWseT4k8KbzYlz0JGhx3H4keD0+PjkQkihdR1wI0jS82a0AqaKVJva8jYcA08wnIeTjgw9NPE2GNQF8cleiV5knhFNJSj6wEyZXBHd7wPzRTgUfTlAt6tOs1RqeKIOJ1vBIp6J2Sbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XVLn/otrTJrHOjHrdT8313vbIxZV9lJTmeIGi/YxQDU=;
- b=k22w75ik/vp7qnQPx7ZbFWNgCh8qQ2ZCJMvuSKSPq/Zzv832JZbCHisgPngmivKr1WJcktoTPndm0viKVJE0azxEjITZPcs4EdKrFQKu7Bl8XsIJLJi0NvjJVLlB3+3D7vmX9TsasFMBcR74fTsCj6gYaSl/KZXUUPYl5eJZl09dOKlfwHAvU3Y97RejIGH/0BPJ3sEtUMVn5z9utPbIdewQYFHfCo8K4J3ezKtNSOr2aOqVQ3tAlrx7qDw6776WYqUdwIDuEPqmEgSVpRPHsI8+L0CZPe2lwFfiKytRU+UcuTUIaKHQxGeKSuimmIObo4LT6rvogyCVclUu0uHuDA==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by VI1P194MB0670.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 23 Dec 2026
- 21:31:40 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 21:31:40 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: James Sawyer <james@jamessawyer.co.uk>, Trond Myklebust
-	<trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Chuck Lever
-	<cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown
-	<neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo
-	<Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, "David S.Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, "linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
-Thread-Topic: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
-Thread-Index: AQHdkyT+cG84VC+Zy0iA8OusQj5nfw==
-Date: Wed, 23 Dec 2026 21:31:39 +0000
-Message-ID:
- <DU4P194MB29710186D7993F6ED630E585A727A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References:
- <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
- <20261223211833.GJ6642@quark>
-In-Reply-To: <20261223211833.GJ6642@quark>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|VI1P194MB0670:EE_
-x-ms-publictraffictype: Email
-client-request-id: 5570ccdd-6a9e-4834-a226-c8c45ab51bcd
-request-id: e83dc726-8b82-4a6d-deea-08df613c219c
-x-ms-office365-filtering-correlation-id: e83dc726-8b82-4a6d-deea-08df613c219c
-x-ms-exchange-slblob-mailprops:
- zZTkHIKWWP9ynys4vMVANsqrUe+CJJVrakOOIJgBxrOF4H+zBj/eejUW8ElMZp/WM/5vzQ4+yo/FNLGxUk74LSeqvY4pNqeOgkuNzAGvvjrv3JJPVMslXPJZLfUSx34sn1COLa5AkgB4ZrhETD+16rVN3CSgIDpleK4FVSRBI9ZIjcrtQ312DPiLZ+Emx8D8shU+UYDbVs0j5OscYITFjkvELwXeHrXW1jBCgu44wRZO07UUWU6K2G2iszFXw2z9DtU6l+/klmjBK85ZK3f05YxmxzU5BDxAqTp+K/DVqu95eZlOfdmup9DAipu/MQwSqXkQen3CVGS7JyR+7ixQTagWrHlXXbPYdeBcbb/8a4TS8BCPN39/j7CduKv7sqmsEtNbpPU2/4+2qqwqEsNelXdt4xttrlr0BxVHM3VsAuUlgtBm32+k4TKb0+D38dJiqTTWpfhs4wYpR4L59mXJV3C/LTe5Gmv/yGR/IZdhVMuG970ckZYcgxS2C4STl5BLOq9E4llu1bh5jq9NeBVHEE9Bpbyt5sANHpZjB3NDQIY9TKNMGhbizpA0QIfW70ldAfBfJ1rFrtjb5vDX9NW6IeTMe5KrRjzftixLdMAcgjZ7v/fygVpz1VovudxnZfkO00dXUhXEu6OsDHDc2t3iBDBrW0VAEB2gtDMUY0ceWsLXNAMoBNNG9g==
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|19110799012|8062599012|8060799015|38102599003|31061999003|2604032031799003|25010399006|4140399003|16051099003|24021099003|22091999003|15080799012|25031999004|37011999003|24121999003|55001999006|40105399003|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?utf-8?B?UzhMQVJDTDZhMnNqMjNlV0lVVDJTMVl3NUR6V1hONkNiWkpnK0JKTDJBaTdy?=
- =?utf-8?B?Z1JyZzNzckdEUW9NNU13bmxRK2VkVXAvMm1kNW93Qmh1c044S29tYnBSSE5s?=
- =?utf-8?B?N0M0d1hrck5sVUM5bTAzVFppMDJGRjUwTHBTU1pIb3lGbExIczRvWDB5eFN4?=
- =?utf-8?B?VTZySDJBbzlPNE9uVjZiOGw0WENieWJ2V054bHhld2ltcHRLV2xiYTROM1B4?=
- =?utf-8?B?eXo0RUVpOTlTZWprUlphMlh2UnN1WGlBbWlYSUY2a25uZ3VSVXpYNDlQTlgv?=
- =?utf-8?B?YXBidFVIMTlZeWtiODRQUDQ3cFpuMDJ1WWZDVXR1R3d0L214M0VMaUxXMEFh?=
- =?utf-8?B?eCs0elRlck1nMDR3Y1FQNTdVbmZrKzgyc1dPVlZxMVo2TUgxVVpadHdHY2Nw?=
- =?utf-8?B?MUw1UFAyV0pWR0I4ZTZESGlQS0dHakNLZ25ScVpKeHg1dG01L3ZnYldqc203?=
- =?utf-8?B?NDdraEp0ZTJEUFFsb1prMGE5STNKQjViRGVpSDdRcXlqMmtDK2VNTXcxckc1?=
- =?utf-8?B?OFdSTFFjVjlBU21XQUxHcFU0ZTFVM0JHTnphdmRHSlV2MkRuZkc0bUM0WHN5?=
- =?utf-8?B?Ukh5WFcrN3BnOXhzUDNYaGVDNlJPMGVybGxMRjEyMXNlZmNMLzFCMnEvTFQ5?=
- =?utf-8?B?N0ZMcnEvaDEwV3g3bTFqRVJVN1lmcWFoeWJYT1czRVNZWm1SZEJHZExIL2JK?=
- =?utf-8?B?WXc4QWlSalJQdnFOb3Q0UFBWd2RvYW1tUkJvTm5oRWZBQlFkRk0vMzFEYzlL?=
- =?utf-8?B?WDAwaWN1S2VDRWY1bHhCTEZPbzBPeUlaQlNZc09SaHdYT2dEckJVOXFVUTVM?=
- =?utf-8?B?N1RtOXVpS2RMNG5KUkxHVXZHdjNNVHg3V09uVmlaRVQxZm9RbDlXV1pBYjEx?=
- =?utf-8?B?eW5acUVJSlhpSTlwYUVGSDBYU241WnVBU3pYZk41RWFJR2IvaUg3eHg5ZnhW?=
- =?utf-8?B?cGtiaElCa29kTU9IWWRPMWV5dFNxU3BIOGR4ZXl1MlFrTWF4YUJGYXhOMlU2?=
- =?utf-8?B?SjdrRUk3RnRSWDZWa3JiSm5tcFF5TkdydVhZZDNhY2pRQzFnOHd1ZDViR3o0?=
- =?utf-8?B?VnVlK1BxeWhTMEhpajlEMmVxdm1nT1dsQWlFbTFQMm5qU2Fua0RNSlpCb3U1?=
- =?utf-8?B?Rkk3aG5nOUoydDdEa1RFeFBZVkhGWXFkbXNONkloMGRzaGlpU1JGTDlobGZJ?=
- =?utf-8?B?TEZVd0huejlLblhkWFZ1MTdGL2lKK1hlQ0tyMmtaZU9VK0tPMTJ2eG5lN3p1?=
- =?utf-8?B?eUtycklPQzM0NzcwZTI5WGJyR2NHbWx1ZzgydUJMVGpHSVQzb3NwbHFkZnlx?=
- =?utf-8?B?a3k4eEcyOHgxK2NQcVhjTWdLa1BBQ2oxKzR1Q21KUnhMWkd3RXhQaG56WVJw?=
- =?utf-8?B?YjFYcisrcUp1NnBlcmxuVGFWdWVRNnVDWG0rbXRJREtSODV1UFUyMWJ6UGto?=
- =?utf-8?B?Yk9nUWlEQU1qdkw2bTJLWWZlWDJ4eExhdWh2Zy84Vm1LbkhlbitXKzJIWWFK?=
- =?utf-8?B?V2NES0h5VWpCOEZPQUpnMVlYa3Z2QmFrbFQxWUtnSFI4YlRNbDVjU3JBSmsw?=
- =?utf-8?Q?W+rwY+9ttXXFrAIzssjFOGc3NyiPIKaZOfDmydKh2ifP2Y?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?dU4zVUFzSm1IS0x2U1o4RVcza09mMkovbE1RTFcwQlg5S3pEWFlKNGJnU3dE?=
- =?utf-8?B?YmJhOHpUNHFYVGwrSFc4Vnl1WXp6WHNNUVI4cVg1WWJRT01WYnBCSjBFOFVF?=
- =?utf-8?B?aGJ2c0wySlc5K3l0dzNja3RVb0dEYnM2UUdwcm45MWVERGVNWDYrajJTUXVw?=
- =?utf-8?B?dWkxNVMzOGhpOTN6S0l3cm1FMEtXQTVsRnFMeHlyemRXMEdMS01UVmVwQjQv?=
- =?utf-8?B?MVFYWnFvMVdrbldLWXlnaTJBbFdqMlZTWGg4dkZ0OUUwUjN4S2xnME1hZGNq?=
- =?utf-8?B?N1VKVHlXTEEzZ29qYURZSDA0YUJiZ3FveksxSjdCVjgvamJFZFFZOHVoZkF5?=
- =?utf-8?B?b2hwT0VIaks5NmdLS3BuTTE5ZlVRdCszL2F1NkxJaXllMEdTN2JHOWJGeE5D?=
- =?utf-8?B?dHgvL09abjBNbStUVUxpRm5xTlFIa3RJS1BaSWE3QVlNeGdDZzlRUC9IS2ND?=
- =?utf-8?B?N093TnZONlNkaEtKLzFVcEZ0ZUFZeFJHQjRURGhxcXM5MkEyOHVkc0hGR3Bh?=
- =?utf-8?B?M01FVU5OV0EwM05wZFlvNThBbXBFNjRVTnoxMUhGSTJHQkhIdWhZNDFjbFNU?=
- =?utf-8?B?aHd1c0xreVp2by9EWm9WZ3FvbHFIMmxMNFlZL1g0RGVQOVFwSHBuUFNxK2Ja?=
- =?utf-8?B?RkN5OHdBVWlZWWtuc1pENW1HalhScGFxUzdQL3VITnJERk5ibCtSeG5EdVlK?=
- =?utf-8?B?aTNZc1o0dStndGh2dThMMG5oL2JTa3M1ZEI4bWlCekRtOXJUU0VheUFCU1Jl?=
- =?utf-8?B?dU5Zam80Y1VsRG0rczJyajVQOVYrYXU1OVpCWDIxQWt5Wlk1SlB1OGJNVU9y?=
- =?utf-8?B?S0dWa29GcDBtR0J0NGxKQjE1bnlNRDJwU3ZoWlhyakgwWDNLMHRrSGRZdVlN?=
- =?utf-8?B?K2RxZ2ErNmdXWjRlYWNIOVRnUHYvaVE0cTJNYXQ2TjFERE5tczk1Q1d0bHVY?=
- =?utf-8?B?RDVFb1ZnL1FLSWE5MG1GYjdZYmxmRUJGQ2NBeXFwMjZGMG82ZDFSMDhZeUhZ?=
- =?utf-8?B?UE00WU9wZ1Ywb1oxN01MVlhuajVhT2wxMk80T0V0MDZEYmVWWU9MNnVqWE1H?=
- =?utf-8?B?TDZtdmhBb3oxNTMwdWJPK3FTOWJha09pU095dWFGOERuWUJWdlpJQm52Vlc1?=
- =?utf-8?B?M0JZYVFqbkc5d3BzWVFwQzR4Y2c2L0NocDZzTndLb3hVVGNkT3RVOHFCeEZj?=
- =?utf-8?B?dUpMeVRCN1JTc0hVNmNJbTZLSGVHbmJuekRrUzlFc3BnUE5zRzdvMHl4ZW1M?=
- =?utf-8?B?N2laWWxWL1Rvdzk4Z2R1eXQ0V1lQVWhnZFMxdDZaRVZxNENFb09wRzc3cFdr?=
- =?utf-8?B?N1lTZGgvSTBmSDM4Yy9KQW9VdC95b1dMRk9VRkxWSlRkblZvanpHaFYrcVNH?=
- =?utf-8?B?OGl1VzJXalA1d3AyRHdGZ0djZG5iYXFDbFFoSUxtRERnb2NTVHBjQU1GazhD?=
- =?utf-8?B?dUkrdm1YUVZZcWJpQzg2d2U5L0tCWC9sdDE5VkQxU1ZONzcxd0h4c2dQY2dP?=
- =?utf-8?B?UWNlb1BnMEc5T0tEcXJ0S0FMN0hQUmZvRittOEJHdVBxQmI4MlJNSStsd2Jz?=
- =?utf-8?B?YXZlL0daWHgwWTlJajRjT0tQRUZuUG1aZEFUc3oydndXMmNvdFVPbEZSVzk3?=
- =?utf-8?B?akI0T1Q1N3lwZGpsQlo4bHpRVGNaREE5VlRFSFZGSWtpM1BKZHovaWtWU1RM?=
- =?utf-8?B?Y2lZUU9jdFBnLzQyZ2szOGtGaGJWb0ZsNFJqZzJLV3lubzdId0x4WDlGWnZH?=
- =?utf-8?B?cStQY1hhRm1YeUJnUk82bklES1Z1QytYM2xKTzdtaXpodVdSaFNXamJyVTZU?=
- =?utf-8?B?NW01azloNlBDdCtBL3VjWHN5MGRkTHY4NDM2V2E3dkExZEhoSGR4VlNHUXlU?=
- =?utf-8?Q?poTdkGRwH3TJn?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <14C42BC8930F4342A2E917DAAAD2786F@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=PqlTnkWz
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f76f7542edso16230025ad.1
+        for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 14:48:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798066113; x=1798670913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:message-id:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DXbHaIueU9vYG4/rw6tZP3w58LbeGHD/RBqioziFIl8=;
+        b=PqlTnkWzlKWEDg5GMDjJMIr4V6yWhyhebmh+W7cNCgYRmHaj5DlWxS2X/JpjcnGV0r
+         6HlTyKpOd2ymcv+Lv8u7/I7Zqn3dllsqsJ7hW36regESt4g+zz66EtZp9rridj3SSs0j
+         DObQPJLd2rotE6duTVWV81Q3HKyFI/nc+rlsI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798066113; x=1798670913;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DXbHaIueU9vYG4/rw6tZP3w58LbeGHD/RBqioziFIl8=;
+        b=pC2Tlixey0Wrc3+3lkYKnllxFu80zoDmIYpI5n8C+ag1zq8KfsltioOCBuLKSZO51g
+         vKZHk9avTZ3CKYLualnRZ7OJ5o9rKWtlBiP2H2pI/+gQoOywzi5Betfda8XhhwW15X2u
+         nc8WpI6IqdFe0/XpDS2b99xD/PxKauo7zT/9dEvyUDXaoFVjHvpFa9wmdVXa+4NZE7MV
+         mM702Qj8030ZG413BRthssZkW60AKi7jujAtt38MrAWiEhyMezzC7H0ZLKtivKKw2xax
+         BJeLnJu80wxj3kCKFE3+FZ8Cp19Fh/irVu2SbFjPeRHBRW2Jta4tql/pfJWVJpH7qHak
+         NSIw==
+X-Gm-Message-State: AB4q+uGyxoK02rh72SZEglVyu6J47PzN/PdLUT/isxD7CbDTiIaWgdJc
+	rSnqV/FPyu+U4uO+ktscYWZVLC7bJ59X09LpkE5V+4FugOeQuIiMNsGMRwMICMAeB0c=
+X-Gm-Gg: AZFdTZfTBpdtx0i9F9go/KCMqyUl4Zz07m23bDkW110wZWvH3NZKxcmKgG05O9VGcGb
+	HmdcVb2q2jugs5zwIDJGLavhU3gAqA+Lkj8nrPFk9DFxFEqzkMO+A+/YKRyE4VvCnlGG8ldBegg
+	F624jnA82i7PaA4R9bPhX8c/csyBI+3vud12HeQ533LYZwWtD6kLw+hj6KaOAoHhipJubvGFu8C
+	J4JT14clkUBcZI80bhr60imevcb6/8euI9SBrE3AbSn+vDb9hrFHDtjI0bSQV5WsmH9Rcg2d9Il
+	hdVPhS6wZtgWqFCRu9PMUN7j/hioVCjL3IRaVBLjC9QDMUnfQ/vb7UgtFN15CI/qc28+HDTsQbr
+	ZA7sD5BnJYxlnhusKvAP09W0sbwNHc4eJKryRQ9lMJdO8rbyRBLoTeM0/8rNIdaC3q2WlgzmWtq
+	u9rkhvxYhrvSKIGCI4QyUavEBLNadQr0xPDawHOGJlBlSR7BfarhzV9oSfsTQVql3iTD1SLfYaG
+	4u973wqboOswIO1PZ39eAsVpC/EmNUtcpXpSx1Xs9z5ea1Pb0WTzRGiyS2xypnB8OQwWCcmC9jn
+	/6PRqdoZdTQodKnvQTeeJj4qs9/lMNwQJPswfTAJpD1OjRnS3niD6w6TYFfYojM3ImtZENb666M
+	07aX9Tm1LPaK8R7b+IrRElklN21U=
+X-Received: by 2002:a17:90a:6096:b0:3bb:bdc2:58c0 with SMTP id 98e67ed59e1d1-3bbbdc25906mr3289644a91.34.1798066113160;
+        Wed, 23 Dec 2026 14:48:33 -0800 (PST)
+Received: from localhost (c-71-236-167-169.hsd1.or.comcast.net. [71.236.167.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm23404257a91.12.2026.12.23.14.48.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 14:48:31 -0800 (PST)
+From: Linus Torvalds <torvalds@linux-foundation.org>
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Chuck Lever <cel@kernel.org>, Tim Menninger <tmenninger@everpuredata.com>
+Cc: Linux NFS mailing list <linux-nfs@vger.kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Date: Wed, 23 Dec 2026 14:48:15 -0800
+Message-ID: <gmail-patch-my0q4mnq.r44ax03t45gu@linux-foundation.org>
+Subject: Re: [GIT PULL] Please pull NFS client changes for Linux 7.5
+In-Reply-To: <CAHk-=wi7UjOGpZo25=pBqwdT2bZmHk7j9AJ-eD7ehuCZZ-zbHg@mail.gmail.com>
+References: <3899eef826fc3c1717c5ba1c961c8b4db654aa65.camel@kernel.org> <CAHk-=wi7UjOGpZo25=pBqwdT2bZmHk7j9AJ-eD7ehuCZZ-zbHg@mail.gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -182,22 +93,164 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: e83dc726-8b82-4a6d-deea-08df613c219c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 21:31:39.9220
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1P194MB0670
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-T24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMDE6MTg6MzNQTSAtMDgwMCwgRXJpYyBCaWdnZXJzIHdy
-b3RlOg0KPiBUaGlzIGNvbW1lbnQgaXMgd3JpdHRlbiBpbiB0aGUgcGFzdCB0ZW5zZSBhbmQgcmVm
-ZXJzIHRvIHJlbW92ZWQgY29kZS4NCj4gUHJlZmVyIHByZXNlbnQgdGVuc2UgZGVzY3JpYmluZyB0
-aGUgY3VycmVudCBiZWhhdmlvcg0KWy4uLl0NCj4gRm9yIElQdjYgYWRkcmVzc2VzLCB1c2luZyBz
-aXBoYXNoXzR1MzIoKSB3b3VsZCBiZSBhIGJpdCBmYXN0ZXINCg0KVGhhbmtzLiB2MiB3aWxsIHRh
-a2UgYm90aDogeW91ciBjb21tZW50IHRleHQsIGFuZCBzaXBoYXNoXzR1MzIoKSBvdmVyDQp0aGUg
-Zm91ciBzNl9hZGRyMzIgd29yZHMuDQoNCi0tDQpKYW1lcyBTYXd5ZXINCg==
+
+
+On Wed, 23 Dec 2026 at 12:38, Linus Torvalds <torvalds@linux-foundation.org> wrote:
+>
+> And my trusty little helper noticed something I never would have [..]
+
+So while testing this (which I *also* would never have done without the
+ability to just say "test this" to an LLM) Opus found a livelock that
+was unrelated. 
+
+And I asked for a root cause.  This is it. 
+
+NOTE NOTE NOTE! I have signed off on this, because it looks believable. 
+But I don't know pNFS from a hole in the ground.  Somebody who actually
+knows this code needs to look at it.  Unlike the merge resolution with
+the obvious locking issue, this is way above my pay grade.
+
+So I'm not committing this, I'm just sending it on as a "this looks
+real, but I don't know the code".
+
+You can go "I'm already on the Christmas vacation you told me to take"
+and ignore it - or just tell me to commit it and take the blame and stop
+bothering you. 
+
+Or go "yeah, that looks real" and take it into one of your trees.
+
+           Linus
+
+---
+
+Subject: [PATCH] pNFS: Don't queue lsegs from an old layout stateid for return
+
+An lseg with I/O in flight stays on plh_segs when its layout stateid is
+invalidated, and can still be there when a LAYOUTGET has installed a new
+one.  If it is then marked NFS_LSEG_LAYOUTRETURN, the final put moves it
+to plh_return_segs, to be returned with a stateid it was never part of.
+
+pls_seq only means something together with the stateid it came from.  The
+old lseg typically has a higher pls_seq than the new stateid's seqid, so
+when the LAYOUTRETURN completes, pnfs_free_returned_lsegs() skips it as
+"newer", and pnfs_reset_return_info() requests another return.  The
+server has nothing left to return, so the seqid never advances.  And
+nobody gets to send a LAYOUTGET, because everybody in
+pnfs_update_layout() is waiting for the return to finish.
+
+The result is a livelock: thousands of successful LAYOUTRETURNs a second,
+and all I/O to the file stuck behind them.  Seen with flexfiles over
+loopback, with the DS failing some of the I/O with EACCES.
+
+Remember the whole stateid in the lseg, and only queue the lseg if it
+belongs to the current one.  Otherwise just free it, as we already do
+when the layout is invalid.  The flexfiles DS errors are not lost, they
+are on the layout header, not on the lseg.
+
+Before the commit below, the stale lseg was queued too, but nothing
+requested another return for it.
+
+Fixes: 6d6d7f91cc8c ("NFSv4/pnfs: Reset the layout state after a layoutreturn")
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+---
+ fs/nfs/nfs4trace.h |    9 ++++++---
+ fs/nfs/pnfs.c      |   13 +++++++++----
+ fs/nfs/pnfs.h      |    2 +-
+ 3 files changed, 16 insertions(+), 8 deletions(-)
+
+diff --git a/fs/nfs/nfs4trace.h b/fs/nfs/nfs4trace.h
+index 6b8b920bb4f7..945417fdc3a3 100644
+--- a/fs/nfs/nfs4trace.h
++++ b/fs/nfs/nfs4trace.h
+@@ -1724,7 +1724,8 @@ DECLARE_EVENT_CLASS(nfs4_read_event,
+ 				be32_to_cpu(state->stateid.seqid);
+ 			__entry->stateid_hash =
+ 				nfs_stateid_hash(&state->stateid);
+-			__entry->layoutstateid_seq = lseg ? lseg->pls_seq : 0;
++			__entry->layoutstateid_seq = lseg ?
++				be32_to_cpu(lseg->pls_stateid.seqid) : 0;
+ 			__entry->layoutstateid_hash =
+ 				NFS4_LSEG_LAYOUT_STATEID_HASH(lseg);
+ 		),
+@@ -1796,7 +1797,8 @@ DECLARE_EVENT_CLASS(nfs4_write_event,
+ 				be32_to_cpu(state->stateid.seqid);
+ 			__entry->stateid_hash =
+ 				nfs_stateid_hash(&state->stateid);
+-			__entry->layoutstateid_seq = lseg ? lseg->pls_seq : 0;
++			__entry->layoutstateid_seq = lseg ?
++				be32_to_cpu(lseg->pls_stateid.seqid) : 0;
+ 			__entry->layoutstateid_hash =
+ 				NFS4_LSEG_LAYOUT_STATEID_HASH(lseg);
+ 		),
+@@ -1859,7 +1861,8 @@ DECLARE_EVENT_CLASS(nfs4_commit_event,
+ 			__entry->offset = data->args.offset;
+ 			__entry->count = data->args.count;
+ 			__entry->error = error < 0 ? -error : 0;
+-			__entry->layoutstateid_seq = lseg ? lseg->pls_seq : 0;
++			__entry->layoutstateid_seq = lseg ?
++				be32_to_cpu(lseg->pls_stateid.seqid) : 0;
+ 			__entry->layoutstateid_hash =
+ 				NFS4_LSEG_LAYOUT_STATEID_HASH(lseg);
+ 		),
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index 2d155ed75772..2fcdb653a1b8 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -598,7 +598,7 @@ pnfs_init_lseg(struct pnfs_layout_hdr *lo, struct pnfs_layout_segment *lseg,
+ 	set_bit(NFS_LSEG_VALID, &lseg->pls_flags);
+ 	lseg->pls_layout = lo;
+ 	lseg->pls_range = *range;
+-	lseg->pls_seq = be32_to_cpu(stateid->seqid);
++	nfs4_stateid_copy(&lseg->pls_stateid, stateid);
+ }
+ 
+ static void pnfs_free_lseg(struct pnfs_layout_segment *lseg)
+@@ -632,8 +632,13 @@ static bool
+ pnfs_cache_lseg_for_layoutreturn(struct pnfs_layout_hdr *lo,
+ 		struct pnfs_layout_segment *lseg)
+ {
++	/*
++	 * An lseg from an earlier layout stateid can't be returned with this
++	 * one: its seqid never matches, and we'd retry the return forever.
++	 */
+ 	if (test_and_clear_bit(NFS_LSEG_LAYOUTRETURN, &lseg->pls_flags) &&
+-	    pnfs_layout_is_valid(lo)) {
++	    pnfs_layout_is_valid(lo) &&
++	    nfs4_stateid_match_other(&lseg->pls_stateid, &lo->plh_stateid)) {
+ 		pnfs_set_plh_return_info(lo, lseg->pls_range.iomode, 0);
+ 		list_move_tail(&lseg->pls_list, &lo->plh_return_segs);
+ 		return true;
+@@ -731,7 +736,7 @@ pnfs_match_lseg_recall(const struct pnfs_layout_segment *lseg,
+ 		const struct pnfs_layout_range *recall_range,
+ 		u32 seq)
+ {
+-	if (seq != 0 && pnfs_seqid_is_newer(lseg->pls_seq, seq))
++	if (seq != 0 && pnfs_seqid_is_newer(be32_to_cpu(lseg->pls_stateid.seqid), seq))
+ 		return false;
+ 	if (recall_range == NULL)
+ 		return true;
+@@ -771,7 +776,7 @@ pnfs_mark_matching_lsegs_invalid(struct pnfs_layout_hdr *lo,
+ 		if (pnfs_match_lseg_recall(lseg, recall_range, seq)) {
+ 			dprintk("%s: freeing lseg %p iomode %d seq %u "
+ 				"offset %llu length %llu\n", __func__,
+-				lseg, lseg->pls_range.iomode, lseg->pls_seq,
++				lseg, lseg->pls_range.iomode, be32_to_cpu(lseg->pls_stateid.seqid),
+ 				lseg->pls_range.offset, lseg->pls_range.length);
+ 			if (mark_lseg_invalid(lseg, tmp_list))
+ 				continue;
+diff --git a/fs/nfs/pnfs.h b/fs/nfs/pnfs.h
+index bbe56b682dc0..8a720fd6c842 100644
+--- a/fs/nfs/pnfs.h
++++ b/fs/nfs/pnfs.h
+@@ -77,7 +77,7 @@ struct pnfs_layout_segment {
+ 	struct list_head pls_commits;
+ 	struct pnfs_layout_range pls_range;
+ 	refcount_t pls_refcount;
+-	u32 pls_seq;
++	nfs4_stateid pls_stateid;	/* from the LAYOUTGET reply */
+ 	unsigned long pls_flags;
+ 	struct pnfs_layout_hdr *pls_layout;
+ };
