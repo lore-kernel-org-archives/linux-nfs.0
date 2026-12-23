@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032211;
-	b=IKvuyN8l+1D2qkdYcclGSkcBSLXywc7Oad2peGiwb5oYfOTZ0YeqXYmeBrtAUqp3mIXx
-	 WWraqE960Hf5QPchTOWIIm4x3BKSymof/q9jhyRIR9WNTLTV7xeu8d3NeNpzYC5kYWOpv
-	 0tltLwh1r3qfmmh7qpSCKjktSv++oAMx7BMD53qOFiZfWKL5NwiMETJDGGJdlHMGPKP7Z
-	 ekx8OOZrTYqOokeG1ApoPiqCF1XuiskLG0y50v9tB2Md7MPUT+my1yfLI2dyVAInSWi1n
-	 +N88gjAKuQJjNOzjrf54kRA5R6L+LX5xdoc14GFqnspQOWdyFeQrgtBnGZTpv2T1P6g==
+	t=1798032212;
+	b=FRO8q1gYms1WLfICx5QksMoxs+VkWzru0N0LO8auZSSb7zNX9qm81sno/VbmcAxmldGU
+	 GMVQgwe+EWKZVD0V/EtM12kB3LQeLwHXaGBUR0yLCNFzbEMz0xWaxLsCymUfIKr+lDz1C
+	 cBC1Hhjr5moATeywGcqyNwtp5ZDs9khYTFS2+7rhBNof1JwLTgD6WbfyVDSpBxokg5Rrj
+	 MoPIaBOIu7zx4ZQHjl3LWect85FOmHy2ZK9btrJq+scNfimka8+dPxwjvwmQyseCbMFQ+
+	 yCqzl4Vihq1hrAK8X08XK0ozt/0efH48gkTCyAEP3ySZENLjigFKHNtopBPtYGXgAdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032212;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=jTwvoIbA9bIN5dgb8blqkxwujL0DBlwnzcJDZPBnv7I=;
-	b=xnCsYy5OG/F3DRmIDXAQS5ekxKZjBPPhQweNZSqGa/LkHf77c0i0M6AosLZPA5h+xKdA
-	 xXaKrsmDTgFqJUKeU9DXG/Hb7EQLKeuIi1RO6c+3NWKmW9ARip1gyrQkp3qgQGulouMmf
-	 DjyaApFP7dcs5sZoqSnYN3CHMOX7EmQANyWSKfUETelxaQQJAZtTVFyjQOKck9vjStPNC
-	 LHJTirkyHqQPiYXwRKv8oVo/BpySlAc8DQe8TwuD2TKRUHTshFT8+vVg/3VEpM7bNErog
-	 KCqAqg2tmGwhSQaO2395Hgzik0u6sP/Wc2U4K21jat1bETgi7H+fkgv+u4Ta9qbkhLg==
+	bh=XEE8L5z7Vmu54uJlvdyrToc8VAPrXemoF8Pa6xbQPr4=;
+	b=gIo+E1lkCDQZsohRRK0m7KLFOwo3ZydQbhKrpWS6MHuB7aBrQ0y+y124bF6h80P6MqSU
+	 7e6+fXMNz37BXq9KcdLYXBX77HoCOY5TnvaQxQiE5xlUTkrOM0xWEi7KHGkuN+VArRca/
+	 DznAJxsP0Twx+zg4aOHUQsgGkKP7EaB3X9uHUzw/e9mVg7f6xkSlikXR+LiWLGJ5+zP/U
+	 z257IYEXL5yxnzg/74L5I3oEG3yfJ4KvkkW0Y7bpi6lQn+YcmuzMaFpvaA00v8AtuNUUP
+	 tDRQ7Z3Kd0qn1FTZV1xT+KCTq0U/yuNIX92pXLheyz5b2v8WGeV90ar8WwxdYi0zYtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWOzABFk;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYiZju8N;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CC8606A31F
-	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 13:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CC8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E10606A338
+	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 13:23:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E10606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWOzABFk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYiZju8N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798032211; x=1829568211;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=jTwvoIbA9bIN5dgb8blqkxwujL0DBlwnzcJDZPBnv7I=;
-  b=RWOzABFkRmiULZfMSsqshnWJAjNg4GfuNXC4rgyY04INrG+VcIQW/PHg
-   //++69PCpEK5XL86ebsJBJFEUrWs0S9MT92/v+HfbFSL1ZDOz7f/J0lrB
-   +ZthW75WK2Km9AasqEUD/vFco064ChaRmYt8vaiZeSkCEuAppEhQt5jNE
-   x3jwhBfVb4Dhg2uasSHZQ+AbB/WJ7OxROkZ5Qv8ks74fPq6cCfe6+rR4l
-   w7CfqJUa6lEs24T3gUsHqhSfevrgt6IHF6DGb/ubjY6T3awKikkKRM/2C
-   54Ol4IyTxqVDhfN0zXDtfPrwn+8dcfeJrVeub2u8gS6CmBAjn6sU+QouJ
-   w==;
-X-CSE-ConnectionGUID: rI9ytPYnQnWk+M8/x3q5pQ==
-X-CSE-MsgGUID: EqHNFUPLRl6h8Gy7h9cegQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7121051"
+  bh=XEE8L5z7Vmu54uJlvdyrToc8VAPrXemoF8Pa6xbQPr4=;
+  b=AYiZju8NW6k+dH6jNb/Rg6F9sMh+zqfoMwDYb2TYatF3T4Kj5BAg0wN7
+   TogLhqb97Sy1GXixsVWuHqHT4xAhOggxvwqyEdKATFV1JWQ3vCuFFc9nr
+   IVW41SfbOY1BhxpQrCxhgfFxLmJV/rWUUDU71JG5wgy7TsezyJR3ohJ+h
+   dOgwqq/zzn/l2VUKm2XIrjonD1/TDafnF/AHg8wPgG8VVK+bOJBSkX4Dh
+   csZumOAWvoZc2HyNYKiO5WAAqbZWcxoLIQ6apP63IRuHvJJU5H5v5JBTz
+   tC3Br/9Q4g4ZA0x0TCg6g5qitBI/xzs/9iThZ/3mspnUrFbL1h4ecD7C1
+   Q==;
+X-CSE-ConnectionGUID: ZaL/2m8TR2K7xKW5P40KdA==
+X-CSE-MsgGUID: KNp7vpB/RSG9MIMkl8D5fw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7121054"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7121051"
+   d="scan'208";a="7121054"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
   by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:23:30 -0800
-X-CSE-ConnectionGUID: qCEpdyZeRhKXgqxQBQtfCg==
-X-CSE-MsgGUID: l2di3yxyQVWds4U3qP9bdA==
+X-CSE-ConnectionGUID: F/wsufqKQOmIZ0QfHTIm9w==
+X-CSE-MsgGUID: YNIJIiCvTcOYQghS0WjfhA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19620859"
+   d="scan'208";a="19620860"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
   by fmviesa007.fm.intel.com with ESMTP; 23 Dec 2026 05:23:28 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgMJS-000000001Jr-2yKd;
+	id 1xgMJS-000000001Jt-38iX;
 	Wed, 23 Dec 2026 13:23:26 +0000
-Date: Wed, 23 Dec 2026 14:22:38 +0100
+Date: Wed, 23 Dec 2026 14:22:41 +0100
 From: kernel test robot <lkp@intel.com>
 To: Mike Snitzer <snitzer@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-nfs@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-nfs@vger.kernel.org
 Subject: Re: [PATCH] NFS: Commit O_DIRECT writes to the DS when the layout
  came late
-Message-ID: <20261223141334.mZ3zeGKT-lkp@intel.com>
+Message-ID: <20261223141737.D1d2KWph-lkp@intel.com>
 References: <20261223025404.99246-1-snitzer@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -97,21 +98,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Mike-Snitzer/NFS-Commit-O
 base:   089be476fb959ce5a348be492fbb8b707e976f7e
 patch link:    https://lore.kernel.org/r/20261223025404.99246-1-snitzer%40kernel.org
 patch subject: [PATCH] NFS: Commit O_DIRECT writes to the DS when the layout came late
-config: openrisc-defconfig (https://download.01.org/0day-ci/archive/20261223/20261223141334.mZ3zeGKT-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223141334.mZ3zeGKT-lkp@intel.com/reproduce)
+config: hexagon-defconfig (https://download.01.org/0day-ci/archive/20261223/20261223141737.D1d2KWph-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223141737.D1d2KWph-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223141334.mZ3zeGKT-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223141737.D1d2KWph-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   fs/nfs/direct.c: In function 'nfs_direct_write_completion':
->> fs/nfs/direct.c:790:41: error: 'struct pnfs_ds_commit_info' has no member named 'ops'
+>> fs/nfs/direct.c:790:35: error: no member named 'ops' in 'struct pnfs_ds_commit_info'
      790 |         if (hdr->lseg && !dreq->ds_cinfo.ops)
-         |                                         ^
+         |                           ~~~~~~~~~~~~~~ ^
+   1 error generated.
 
 
 vim +790 fs/nfs/direct.c
