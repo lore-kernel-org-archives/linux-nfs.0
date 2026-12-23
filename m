@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010618;
-	b=GqtytmlPGlSV4tEzUZ/3Hqp3LWUvFJNefl/MA41lCgk8LO59GQaMSJM1qpgcevPVKmjW
-	 Qs2hVM5wrHwmWLVXYPgl8J527ga0FrirybfE3kNc0MixgTkAGC1ocblxA30SRu3SWEpWw
-	 40qhqjSnOz49hrcAQu0F8LmbQR2zweoX8BY/H79JLJq7e8hDb2vA/gvHv+PVub2oS6aC+
-	 a9nMGiuIIGeYvMBdcj9825b1HEBX0k78G2UEJp1hkGBJAfpr6hDmpWce9+m01QH0Kz5Yq
-	 q8/oNrrbHmBt5LBmoeZLNfl1gvIH7PnSv5JbaZEg8KUPUOXx7BmoAX7NY60QC4yitiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010618;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
-	b=Sd3uIruf7QO2i3w0G9yhmkANnr1GC/PLhjXigHpr6ffXwzQPRnIhRPDzg73+f1GHjFOq
-	 XvVTtEWheLir0fR2QMWr95QacKrGk3qjBr0VsnRaZ+M9lLg9IJES8/Qk1VK+9EIVxPd2C
-	 ZjaBWyGzNGX7LugVbbe2IjdCqhJsR/hFsGbBevIBQl8sorJy6D+4st0FUeoHKhATDHurg
-	 6PBHuWj/uQK/A2U2DUtmvc6Kyz/Urd0uzA4tMlCPV+w0uRqHVyvb3Yb3g1DxgK1ywqrlZ
-	 KZdHf/9qc9Y7ksxkcV4Szh0459B3N72Qt1A9RqNLi0+lzupzHxNgRKSHzShDkUeqZpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798017847;
+	b=OwcmPRnC7FSvg00PnPb3nrGqCm2UJlyU0G1+cNVdG7UaBE9ZN6JwNykTjwEAKOzoEZVB
+	 X4C3kvOSR00pf3eQdXe+SDZ7MatqUkqvqlJFSSZ8Ah7bKicSWP4s/scUpmlm73KB1YVIY
+	 0FAEzenOYDV5uErYJjsUwLqdgY0GzeunvbGEhRGhVrZu2GMLLmQ2es/1DKJtXC6M2SGEZ
+	 EbGJ4bSXb+kB1kzrRHNGl6yFrmItS0EjuMiUChTcO9/IyOlSUR+WdelrAelwd3j8G6aoH
+	 jOpbBKBxUc49ewVvmI6hApUZd1LsEhGUXAzVGOgv/eobVvumtYj/yVrq1uWctuYwfaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017847;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LEuASTNUS7caXlFrPYUeMj3NtkOuAd95H6xXyPqFQi4=;
+	b=GBKQfpxFSaBva4qOYkRsu4mbxj282JuNjT0lNzPpRCx+qFtfhiUKuoFqkeh04JljVq+O
+	 b/NW/D+B7EVl4VlFjXnsed/Fih7fvWBW7A0WozjFqFXleBR3UFTXFUQH29/cjnQdoykRt
+	 kbE49awyDg76llsESutEFaxcci+DbOkdLVWknfMrYQ/6LDDDAEZf9uMXVu+Qy6dHwzVFN
+	 Sz74s4BYjZ/INck7kBbUK80rxIG+IhECWBJU8um7XmyhQbY2Jhi5YA8dO1497ztkPga3c
+	 PT/x654TgYht0YaK8YxzkgCH/jCBKpzb6Ja96pOdUVAU8nFqTMcHc+TAnYZpBSLRzVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnY9KSdx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A086B606A333;
-	Wed, 23 Dec 2026 07:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A086B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56542606A33A;
+	Wed, 23 Dec 2026 09:24:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798010617; x=1829546617;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding:in-reply-to;
-  bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
-  b=XstZPBhnpCa2jTAn5ClSt2te5TLicsaOvA6PPdIDgxV3Bdcu5yCu9iJs
-   WPyD8GB76rpKZj10qcWupKCpC+MHPU2f68/hy4Fv1aejo3tNEvtACxAwW
-   RWjp3/aEDudc/dDeXs4zzMQEU+OwakNao69OYa+IZrQpyzr/NWDPd2AOS
-   akxFEwWaqgCYjOAS+EV7E+wNoCxFKDiZIPHjd2FTusFsNNq6ecpyoM+nc
-   2He9NdJZv2Lz1jdjuCGbzvOt5fz1Ge4t62BCxcGOsT6WuksAjRzivGPEv
-   UTD0VSxVub11Hn26MbIIYHE1VsEP3TYplm/Pwjw4AUhHwdKIkA4qwagyk
-   g==;
-X-CSE-ConnectionGUID: 2tl1uT4kRv+ZmJAL1tFPNw==
-X-CSE-MsgGUID: p3nY7p9CTUOufNEN7YhlIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7061557"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7061557"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:37 -0800
-X-CSE-ConnectionGUID: 8YAzaXpvSwq7QPJANnpgdw==
-X-CSE-MsgGUID: Ba9jzO2HQZ+3bSsOQ5+0+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19484332"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:33 -0800
-Date: Wed, 23 Dec 2026 15:23:30 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Gary Kim <gakim@janestreet.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-nfs@vger.kernel.org,
-	gakim@janestreet.com, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Eric Hagberg <ehagberg@janestreet.com>, stable@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: Re: [PATCH] nfs: account for folio support in nfs writeback
- congestion
-Message-ID: <20261223150624.c305e9ad-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnY9KSdx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798017847;
+	b=f8cJmDuysHXz5sXltU0xFDiKr9QUTHJu9PkRjj7zXykrM8CdB3ZjLBsm+JAp1BQb8X8i
+	 ogizIs2VWlIri5ar69EmZkjFu/QNrfw6JtT48JS3CG4hG/btEpXzdLchOwEF0dMPeNvpF
+	 Nxm4QPAuvNtDkpCYdN9fBJ9cARQtqK8D6+njJXyrekm5QhkmbE1v62Nw1zevBVtx3kulz
+	 5O/r3yBrF7pAomx9YQE2MgHByz35vZk9XU/iyBAH1f48AO7m+43RrMrdWnDELGS5DPcvt
+	 xjEGh6Q9PlXghxg314uqUCOFdr9mHTxrZ0Zl4GppO7p2T+LUKUycgALvywrgiGC55Sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798017847;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LEuASTNUS7caXlFrPYUeMj3NtkOuAd95H6xXyPqFQi4=;
+	b=e8X0X0ykxfHtPqjfDTLzq35j48jcw5+pVFIo0lhqTjo8vM47qqiS4mttI+knIG6zHJbV
+	 ftR3wEegE2gA6lVf2qSetjxqhVeSIA0qLb9vDV/FeXyi6zyWP4OdKE4UiJrYq1XQ7Ab+p
+	 wJVzQbTkUbCCQLtQ7Ni86KwXUF1sniMuZEtIQROuQ/4dhc602VI+eZuFMFczlnrhb+m+q
+	 G7pHkpyb0Oy57CAXlXxnejRo5g2If2gqvfqBXhzmkBt/TM9TmcVppoCc8anI7roi4VEpf
+	 jU6EN4C9mG3I3E//FLBJmi/mQUilR/IKHEEgerHDUw2wacqpPlT1KrspXwkM0tHjUqw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6669C1F000DE;
+	Wed, 23 Dec 2026 09:24:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798017846;
+	bh=LEuASTNUS7caXlFrPYUeMj3NtkOuAd95H6xXyPqFQi4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OnY9KSdxx/+gvamPGhwNEebgdQPab2iDeO7IzQVuikmhPpBzriTZbrlGzu43Iu/js
+	 FTf9wteQBPqW9hx2A2gk9r7rH5n5qgcENbHlhRpaTsa+jsRp8Drip388zwPMhfM5S7
+	 tnlTsBiXPUfbMQuCW+oVmrJs20NfbKEPGTfGQekgwxfyfS76uMm1sLIAGPWei/9WQd
+	 gYIyHopCWCA2enBiTyqXfg9RcOsm0vZErxOMChmu/RTsfyNvupsBhw+FpKkg6EuytF
+	 tXkOTU8mxw0x4zdq5//QgnxxmsxLGbVUmyyfBMhUJCV6QoYG97+bkDry+ixIk7AlH0
+	 RnVLxAf7YLkNw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E20E856EFE;
+	Wed, 23 Dec 2026 09:24:05 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Wed, 23 Dec 2026 18:24:07 +0900
+Subject: [PATCH 3/3] nfsd: ask again when a layout recall gets
+ NFS4ERR_RETRY_UNCACHED_REP
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -82,82 +83,84 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217163125.1923680-1-gakim@janestreet.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-nfsd-layout-recall-lost-v1-3-8ba00d1a531e@samsung.com>
+References: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
+In-Reply-To: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: Christoph Hellwig <hch@lst.de>, linux-nfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798017844; l=2305;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=/ij2a29nShEkiz1PO2VmLTT0d2RepftBPPol1v194ko=;
+ b=t+AecYF9xCPEqK3jnYiALiNViljKsT++cxiDyRSi5L7dPkqHPzlQMj54BV9yhvkRfPl5Ie5H8
+ 1SGrMwWvSFSD/Gu5yeuI2yBcYZzKO1s8gXaMIzuenA1wkJLCf8aBwcq
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
+From: Daejun Park <daejun7.park@samsung.com>
 
-Hello,
+When the reply to a layout recall is lost, nfsd sends the recall again
+with the same slot sequence ID, and the client answers
+NFS4ERR_RETRY_UNCACHED_REP. nfsd4_cb_layout_done() takes this for a
+client that does not respond, fences it and drops the layout. With the
+default lease time, a client that stalls for 20 seconds is enough.
 
-kernel test robot noticed a 22.2% regression of filebench.sum_operations/s on:
+The error does not say what the client answered, or that it has seen
+this recall: another callback can use the slot and sequence ID first.
+CB_SEQUENCE itself succeeded, so the next request on the slot is a new
+one. Ask again, as for NFS4ERR_DELAY, for up to two lease periods.
 
+This needs the previous patch: nfsd marks the backchannel faulty when no
+reply comes, and a Linux client then replaces its session. A recall that
+finds no backchannel at that time would drop the layout without a fence.
 
-commit: 4e9834f171f4443bbff26f89d78ec07a99eeca38 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
-url: https://github.com/intel-lab-lkp/linux/commits/Gary-Kim/nfs-account-for-folio-support-in-nfs-writeback-congestion/20261217-113104
-base: https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
-patch link: https://lore.kernel.org/all/20261217163125.1923680-1-gakim@janestreet.com/
-patch subject: [PATCH] nfs: account for folio support in nfs writeback congestion
+Fixes: 43b02dba110e ("NFSD: Retransmit callbacks after client reconnects")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+Tested by stopping a client VM for 20 seconds in the middle of its
+O_DIRECT writes, and truncating the file on the server. The base ran the
+fence script, which only logged, in 8 of 8 runs, and the client wrote to
+freed blocks in 7. This series had neither in 8 runs.
 
-testcase: filebench
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
-parameters:
+Dai Ngo posted a patch for this error in 2025, which ended the recall.
+This one keeps the layout until the client has answered:
+https://lore.kernel.org/linux-nfs/20251101185220.663905-3-dai.ngo@oracle.com/
 
-	disk: 1SSD
-	fs: xfs
-	fs2: nfsv4
-	test: fivestreamwrite.f
-	cpufreq_governor: performance
+Other callbacks still end on this error. The laundromat revokes a
+delegation whose CB_RECALL ended this way.
+---
+ fs/nfsd/nfs4layouts.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261223150624.c305e9ad-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261223/20261223150624.c305e9ad-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/disk/fs2/fs/kconfig/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/1SSD/nfsv4/xfs/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/fivestreamwrite.f/filebench
-
-commit: 
-  14f0bcf302 ("Merge tag 'hardening-v7.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux")
-  4e9834f171 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
-
-14f0bcf3021bd53d 4e9834f171f4443bbff26f89d78 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-      2982 ±  2%     -22.2%       2321 ±  2%  filebench.sum_bytes_mb/s
-    178996 ±  2%     -22.2%     139297 ±  2%  filebench.sum_operations
-      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_operations/s
-      1.68 ±  2%     +28.6%       2.15 ±  2%  filebench.sum_time_ms/op
-      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_writes/s
-    203.11           -11.2%     180.40        filebench.time.elapsed_time
-    203.11           -11.2%     180.40        filebench.time.elapsed_time.max
- 3.771e+08 ±  2%     -21.6%  2.958e+08 ±  2%  filebench.time.file_system_outputs
-     20196            -5.1%      19174        filebench.time.minor_page_faults
-     13.00 ±  4%     -17.9%      10.67 ±  4%  filebench.time.percent_of_cpu_this_job_got
-     27.11 ±  3%     -23.8%      20.65 ±  4%  filebench.time.system_time
-     14644 ± 13%     -26.5%      10757 ±  4%  filebench.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
+diff --git a/fs/nfsd/nfs4layouts.c b/fs/nfsd/nfs4layouts.c
+index e3bf39d628f..d7930799f44 100644
+--- a/fs/nfsd/nfs4layouts.c
++++ b/fs/nfsd/nfs4layouts.c
+@@ -1010,6 +1010,12 @@ nfsd4_cb_layout_done(struct nfsd4_callback *cb, struct rpc_task *task)
+ 			trace_nfsd_layout_recall_new_seqid(&ls->ls_recall_sid);
+ 		}
+ 		fallthrough;
++	case -NFS4ERR_RETRY_UNCACHED_REP:
++		/*
++		 * The client has seen this slot sequence ID before. That may
++		 * have been this recall, whose reply was lost, or another
++		 * callback. Ask again with the next slot sequence ID.
++		 */
+ 	case -NFS4ERR_DELAY:
+ 	case 0:
+ 		if (!task->tk_status)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
 
