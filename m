@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036005;
-	b=zRDSiO3eOpx4sHv/TwBsYUby1bktTAJZ8ZlRlomPQXY/ENZYozhMzcxOyZXmNevxFab4
-	 DHzxhcW5miS1Tz5/usrnLFdQRP9X5c/DJH6zarQlp3XndJlkhMGR6GxNxrPDO2ty3uKQT
-	 LuHhACh5uUlNISEghuz8WQNC3A9xgHmN4NQH/mlgTbVBWgkbOjB1nIGxShznNY2A81Xx3
-	 MgboTruZHWaFHRDVb8H401w1ievjNbJA/lio3xZ3NjdBLX0wEbRk7xX3aJdpr0peHSVih
-	 fFolr3miochc2RGlwrIfcjk+qP/URhC+GA3Z7lVnXQJ2WfOhjket2/wWAuUl4cB5PaA==
+	t=1798036972;
+	b=P1geflnhALNMzIbqHuifeg7DVaSfB5pnuFqrFoWo3z9KiOpHtDTNm8n8L6/QZT3BlI3+
+	 yr3cs2rw+3wAT3GMpjgsdmQUsDo3rM7cvoAWsOCidv1HiK4U94q+MwjH6fYr7XMoyFYT8
+	 ejjuS2U9k0qQOXvxZXmhdiMLvQ1MgxbdPefZdGvqv9Zg4zTuPHL5YOv9Jv/TTGZ6uEZ9Q
+	 fMzVNhMR6k2l0U02WxCTqUpcwgae/p2WB/bAbC4r6EwJ8HIvnfM2NT7xjVRAyqB3qOu6C
+	 Xo2Do0iPWWnkOqEhSK8mLgbGg0WbNtlnyyrpysIgvTy8oc9LBeNnj7m3N7Yx/e85RfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036972;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=nPwUcvgMekhOseCuyq5v+PMieATi/2faoWVSzinsfkE=;
-	b=gvQMerWNTcZ+YPInhjXW41qOJqPWYYa1D5Cx7uX4aXCRLpgJhPfJC16XBme9hPqUMGbv
-	 mzuwUlVYUfpmQCtmC34lwQVRxRu5eU+gsMGWH00FtcI9slYMIYj+iR24YyJxf0OWA6mjb
-	 e8gslmkHSx9EGpGMti5iOwwhD/59NDxJrJYD+MtuiSZ1aXkZbDzvVdW2EYaTf6nrBeeGL
-	 WvjACnsZcpdNSeaI4Xp9tN3anLOZzUGEQ2gbHWHY3ywKdujm5rjJWAU7UxcjismLbqFis
-	 AKGwsIGo/xl1MioncrApNwVSWLEUUMetvwCTz25BfArtACsIwQ18cfWtP2xejdPjang==
+	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
+	b=kjX+8fnVuS0DHZOxW8LTETmiEbt8yTeS4l46DWy59jjPnF1U/gbIooG0Eq5cv3jcMj/d
+	 nXH91slyb0L/y/CLJFTq+tEJrgeC6LBkzjBPYEHfUK/VSZZg/gt/QF8fn41GBWKM6k4bW
+	 kA3Y9vwwquaxl9dtTtC1ZUmS+V9RTF1dLgH6Nz6CFFHqnnyKGRQDOCHTpEUInS2s9U4nh
+	 c6dZhIR6g/eM6OX8kmS/VZpgZDfWGNBTJXPlqcjMz9GDLCoQMcJd87Ht8saOf51bEreSy
+	 Sk72PYHA3AHruVNR5LMzwq2CPVEcPvNMgvtDBBzqkW3+oPRJ9blN/DGEYyxr8ayPn/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdOHEQth;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E564A606A31F;
-	Wed, 23 Dec 2026 14:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE15606A31A
+	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdOHEQth
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B461F000D9;
-	Wed, 23 Dec 2026 14:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223C31F000DA;
+	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036004;
-	bh=nPwUcvgMekhOseCuyq5v+PMieATi/2faoWVSzinsfkE=;
+	s=k20260515; t=1798036972;
+	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=RdOHEQthAcksEVf97FvtEFyJEgSz+Tbq06QiHDJzhL/syZhpQqgk/tCVevjpMsskD
-	 c38MqW8OvqNY3PaPac8zN3k1Wlk1nZB9lQMgsoUsYL2iBeblf5LGpOkEi9MRhaQw2i
-	 7Gr2iKQDoOe6DMfmki0xaWAIobEZEN83ay+EAGJSnvcCcneB3THuT413xnCUp2aKr3
-	 Ay/csl3P6RjnwqE8i6TNnyTdIKOXIvLkUFnif4jF419Yon8HcER5+cTt6jqwiTUJMI
-	 qHso8QiLNgT8koUJW9MwgF8740tsqGWikeAbyeufOMg2Gdl0MkKOzZtB1SwaaA2wMh
-	 EGMspbSph6tSQ==
+	b=euJrQWeGTZxtv2bQxdd1Cv2Su/8bujHnI/ZV6QKW8vq8jXlSZkIzpXFX2HckL5hM3
+	 JkSdPh+uJFnk1zbiDXWApxyTmNOtDxsyXBJD4xarNZl+EWhGz52e5PHpjmFE+53R2V
+	 ZUjDQpJYIUyM4Tt+nhb7FK92YwNavotxuKD/ShoK2Ue0zVEqPjAVxmdsaSusJz63+J
+	 dH4bKqtIVxEDE0/Fg4pAqmjY2kp1hzLskgcakFULNBsjg6F9sD8nyRE6PRbfVma9nV
+	 4GvZpTsmXafe903jjwtj/y7wdtjv48qDMpHRYAaJl7bWJSE5JbntbEfVGDaoI+EOTU
+	 Bw/gnRgzSYyTg==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 80C2FF40066;
-	Wed, 23 Dec 2026 09:26:43 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id 6DDBEF40068;
+	Wed, 23 Dec 2026 09:42:51 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:26:43 -0500
-X-ME-Sender: <xms:I9ora_MBR_I29id5GFoDJzfBp2Rws4FZSxDErLBTiw9lEKjn0its_A>
-    <xme:I9ora0z6jlWh2vJDSMjF6dSDcj0x_7ENoldDtcC1W12avR0933xc1kB4vu8EF8FIw
-    Vp7zwcQf9nodjBpGKtdf_x0AfocDSN1mqyLIP1YwYPeZUBsNodXjJU>
-X-ME-Proxy-Cause: dmFkZTFjZAV4To2hqO6Y47ik8O0MqLX6B6mVN76ApBLwBygQ60NfFxqAd0RUaTtWk/jtLj
-    6XJSKUKSIiLEvaZ/RIBbTOlXlHEYtTyy2+HVFbyR7iCcuRO4CNSyjju/kvRyH+4sSXcNPl
-    zaBXiiloidu3yrT3SocSluqCxoNmkjJ7x0jewRRL+aU7RsDrkgk1aaTSK2voc1Twf7OHGv
-    +LmEZrnOcS7th+C7xPr4F0UvFEbTTEyYfrizP/Yp9/9yxAyKs8JdwQKMwPPL5AzPshmltP
-    Gv/+rQ4IiFR3o0+fXOpWUl20N/JqUPx4kmY+08X3HN1V1V9xvNDg/8wkI/lO/Oi+YH1jeh
-    cZWcb2sijg9GwuBq071L6/TQd6O66s+VTGInMiYBh7H14F7waGrPOQl2t/ebRQAejplDVQ
-    sXinxlY+QGh0R1I6PbVo9bdvrCJX9ntV+1AEHqqY5kllv5qHZaDk/+wdNBIbl8OR+PcHS8
-    6NGbNEo5ZMqlGb8Zf65wj3hMhy6gleKkvuAbxaq86u9y+LS3QEOP0IidN0cCQzkohTCtHI
-    gm7Q/FTMnO/h8GZVlXYsjiqpS20QtctLFRoNwp3Pkvy9AMBtHKHy4ASqtV+shBWfp3MKnc
-    YEeUBn2e9rAWUbAWx3//4dKR7VDgasj6eH/PWXIyb5vFQDRqCBrkSBTIoNIA
-X-ME-Proxy: <xmx:I9ora-HDLX2cFOxxiHkUOc_H8DxRVL04ThTTgGsRIfnnRsGjkIGUiw>
-    <xmx:I9ora0NktpgWSdDVNvrzE0gukOc9ZaF0R83qGXGBGkcLRAnO4egqiA>
-    <xmx:I9orawsrzZ6cWbZQURiXe1bEbh0ZhWuqvlYgdsjMiEOWo7vLfc5ylA>
-    <xmx:I9ora5WELgYU8XADSoYxoEPJQM6kk1D3FfgUSzOoZqfON-MLU04Cmw>
-    <xmx:I9ora3Q4XOXI2R999umWBqA9XFJO8XzCPyE3574tt4RPJc3vy8GEwm_w>
+  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:42:51 -0500
+X-ME-Sender: <xms:690ra5DdVMHVSRa2SxZ_sw_hokFs4kSbDSo7DqTxcWYYTRQOUcozOw>
+    <xme:690rayWKgIw-8y1YbcbDTXagP-0_0H1ue_DpwFBwmSnw-xa-3a-7iwr6IswntKif4
+    uqrKCqygEc11VL3laW03wVJXYPCr4nXAflZsF0MJ3X2UwcbI-nfEQY>
+X-ME-Proxy-Cause: dmFkZTF4EvLtLAWX0REz2Z/Nqsw5PwtyRjFo3megf1j6IZRHz0fo0t+qA8NJpfl8qQQWzb
+    50uy41kXqVv4fC0BoQPaIfy9EGKiffTE5jo7OSRdx8uHYuR0bOkLxmkpYeiPlAbuv7wK0m
+    XJofbD8VPJJwwa6P2Fpq5a4jN5PSUQWQWF/LMpteMKaaTOAcrH8petKDB5Tksp9XqZNYSK
+    C8Wb1f2FgKCrfqXaKVb0Nfn6iCGdSYs7zDrigWvJy0GjCD54mmpYy+0TTClGuWCbkQ6OJp
+    a5m57KQuN6KOwmJP1poiCtaaLJ1vpJ/67XPbQ8NFw8PxiDdY+DGysN3TUuqq9oouwXfSNr
+    EqouxCPiPc4ANbCs7jG7QXBKXrazRAjogfqoASzDG5s8yUoAcM1GQIIbQZT3k/PzQGxnRK
+    TrOJbOxy6LVhOmRUtZ81Ic18PrrPz84UjyjQwJuP/CzYq4MeaPjpJrLg/WRujTtFwN1pFB
+    rZUbR/1kzGLBQmjX/KT/E8nezjvKAiyUsYQmtb3zFKgZRHldt2d4SQ1ZsgWUM5rXdixANO
+    C0VJm/LWpLoxy8C744PamVic2i35Tx/lWBcgpL2ymtWdUnaWxNuArF6hEnobYQ7vnm1X+I
+    Rs/zrkqhyUyxpSomtTWkta+cgbQ0W6mfP3Rgm10XRFs8JbS4CHA84bl/XDRA
+X-ME-Proxy: <xmx:690ra2tHWPfeKVDLx3EE15sNmXIs3wt9PmCxJ7dHJCMQO8oXENVXTQ>
+    <xmx:690raxcCZxrPbOM95LGD0ti0vUqv2dAx_At7vkH74F2l30b1hScXmw>
+    <xmx:690ra8n2sDyuma9yFHXdpkzQGtBaEmDH-FmAtIil0THLS-77YE9UzQ>
+    <xmx:690ra0C6z2bKfLK6wyy-1yb_f5Se5ToN0ggvGL95W3Coc6MMbxP5zg>
+    <xmx:690ra2OPQiRF1TYdvfrqclPpxL8YEh1foxaw3nQp0EyiOu4041mCCc25>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 5611B780070; Wed, 23 Dec 2026 09:26:43 -0500 (EST)
+	id 50BA2780075; Wed, 23 Dec 2026 09:42:51 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,76 +77,57 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AtPiKpnLDvzk
-Date: Wed, 23 Dec 2026 09:26:23 -0500
+X-ThreadId: A0V41plNWars
+Date: Wed, 23 Dec 2026 09:42:31 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>,
- "Christoph Hellwig" <hch@infradead.org>
-Cc: linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- "Andreas Gruenbacher" <agruenba@redhat.com>,
- "J. Bruce Fields" <bfields@fieldses.org>, "Christoph Hellwig" <hch@lst.de>,
- "Mike Snitzer" <snitzer@kernel.org>
-Message-Id: <0f7d4e48-6c6b-4c71-9436-09410421d935@app.fastmail.com>
-In-Reply-To: <20261223-acl-reply-hch-1@snowrabbit.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
- <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
- <ayk0JP-aCenlzl6h@infradead.org> <20261223-acl-reply-hch-1@snowrabbit.org>
-Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
+To: "Benjamin Coddington" <ben.coddington@hammerspace.com>,
+ "Christoph Hellwig" <hch@lst.de>
+Cc: "Mike Snitzer" <snitzer@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
+ linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
+ linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
+ linux-nfs@vger.kernel.org
+Message-Id: <b3f82396-2c2c-4e21-ae13-8d9b06692b6b@app.fastmail.com>
+In-Reply-To: <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
+References: <20261208040551.94273-1-snitzer@kernel.org>
+ <aybV-VcjXdxKfNNf@kernel.org> <20261222070233.GA7845@lst.de>
+ <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
+Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip redundant
+ DONTCACHE kicks
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
+Hi Ben!
 
-
-On Wed, Dec 23, 2026, at 5:28 AM, Showta Ishizaki wrote:
-> Hi Christoph, Chuck,
+On Wed, Dec 23, 2026, at 7:55 AM, Benjamin Coddington wrote:
+> On 22 Dec 2026, at 2:02, Christoph Hellwig wrote:
 >
-> Thank you both for explaining this.
->
-> I did mention ZFS in the cover letter, and the inode operations in v2
-> would have been open to any filesystem. I understand now that this is
-> not acceptable, and I am dropping them. I am not proposing NFSv4 ACLs
-> for the VFS or for local filesystems.
->
-> I would still like to ask about the re-export alone. Christoph, you
-> recommend a userspace server for it, because translating to the VFS
-> semantics and back does not work out. For the ACL I tried to avoid that
-> translation. I have reworked the series so that nfsd hands the ACL to
-> the NFSv4 client directly, without going through the VFS or a POSIX ACL,
-> and the server underneath decides what it means. All of the code is in
-> the client, nfsd and nfs_common, and it has no interface for other
-> filesystems.
->
-> Chuck, in March you wrote that you recognize the need to avoid ACE
-> mapping when NFSv4 is re-exported, and that you would accept a clean
-> implementation of that. Is that still something you would look at, given
-> what Christoph says here? If so, I will post the reworked series. If
-> not, I will leave it there.
+>> On Sat, Dec 19, 2026 at 02:07:37PM -0500, Mike Snitzer wrote:
+>>> Can a maintainer please pick these fixes up for the 7.5 merge?
+>>
+>> Only 1 and 2 qualify as fixes, the rest is still as controversial
+>> as ever.
 
-IMHO, the community's need here is handling the ACL re-export case.
-Re-exporting NFS is something lots of hyperscalers already do, and
-they carry out-of-tree patches to implement some of this. It would be
-better to have a well-maintained implementation built in to the
-kernel instead of the current menagerie of floaters.
+Breaking up the series and moving 1/5 and 2/5 first makes sense to me.
 
-The common approach to security labels like ACLs is to provide VFS
-APIs that enable filesystems to publish support for them, and NFSD
-would then consume those APIs. So my hope is we can see a way to
-navigate the minefield of protocol standards to get the Linux VFS to
-support NFSv4 ACLs.
 
-The next step might be to understand the specific concerns and issues
-around introducing NFSv4 ACL APIs to the VFS before proposing a
-particular approach.
+> 3/5 reports the counter that 2/5 repairs, in debugfs. Jan and Jeff have
+> reviewed it. What is the objection to that one?
 
-PS: Supporting Windows ACLs should be a separate discussion. I do
-not deny there is interest in that, but adding that larger scope
-to the NFSv4 API question will not serve either cause well.
+This isn't an objection, but pedantically speaking that isn't a fix.
+Neither are the other two: you even used the words "clean up".
+
+But I agree that these need MM maintainer attention. <nudge nudge>
+
+
+> Mike, you might add that to the 5/5 changelog, with the kick counts and
+> throughput on nfsd-next.. I think 4 and 5 should probably go through Chuck
+> with an ack from Christian on 4/5.
+
+NFSD is lower on the totem pole. Generally subsystem maintainers (eg,
+VFS, MM) prefer to handle broader changes themselves rather than Acking,
+these days. That's why I asked that these to go through MM rather than
+my tree.
 
 
 -- 
