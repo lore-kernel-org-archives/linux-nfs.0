@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036972;
-	b=P1geflnhALNMzIbqHuifeg7DVaSfB5pnuFqrFoWo3z9KiOpHtDTNm8n8L6/QZT3BlI3+
-	 yr3cs2rw+3wAT3GMpjgsdmQUsDo3rM7cvoAWsOCidv1HiK4U94q+MwjH6fYr7XMoyFYT8
-	 ejjuS2U9k0qQOXvxZXmhdiMLvQ1MgxbdPefZdGvqv9Zg4zTuPHL5YOv9Jv/TTGZ6uEZ9Q
-	 fMzVNhMR6k2l0U02WxCTqUpcwgae/p2WB/bAbC4r6EwJ8HIvnfM2NT7xjVRAyqB3qOu6C
-	 Xo2Do0iPWWnkOqEhSK8mLgbGg0WbNtlnyyrpysIgvTy8oc9LBeNnj7m3N7Yx/e85RfA==
+	t=1798037348;
+	b=LCsHvfrgjb82xytcbelXHutT5cAIDmJ68gjMX6CG3tGJUNoynFPUrrDQdsq/tI9XU02H
+	 z2eMCr9ab9ijh1foDT4ZADj9vEypC976LMCDAGTabolEeZ0+Bf7cuqqbshIicY18qNJL0
+	 25QFxwoFpk/D2PrARbbAhdSp1dgylYc/Oaf3JvDRN8FBgSPbez0aV3Hp5RCCyVexeX5TT
+	 8y5HdLYI/+UOxevzlnkU8m7QF+nrmXHeGXaDSsZdQjMT0ZkXR9eeoVHlf0ry2sUz68Dib
+	 5JXmVSVKDiAfZvHpS/6n9D/SSex7j4mewRL3ZfmPCVo6dsRxUW8xGV/XoGGgdkN8lWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037348;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
-	b=kjX+8fnVuS0DHZOxW8LTETmiEbt8yTeS4l46DWy59jjPnF1U/gbIooG0Eq5cv3jcMj/d
-	 nXH91slyb0L/y/CLJFTq+tEJrgeC6LBkzjBPYEHfUK/VSZZg/gt/QF8fn41GBWKM6k4bW
-	 kA3Y9vwwquaxl9dtTtC1ZUmS+V9RTF1dLgH6Nz6CFFHqnnyKGRQDOCHTpEUInS2s9U4nh
-	 c6dZhIR6g/eM6OX8kmS/VZpgZDfWGNBTJXPlqcjMz9GDLCoQMcJd87Ht8saOf51bEreSy
-	 Sk72PYHA3AHruVNR5LMzwq2CPVEcPvNMgvtDBBzqkW3+oPRJ9blN/DGEYyxr8ayPn/Q==
+	bh=Q7ymAezgrCecCIOWnFsyt56uZlu3fpD/o8J3xxDrfME=;
+	b=TbccgvTlSNoXn0no5Km+LUKE7eYDtFy/fwlBdk4jjE6sn4X7a8iyO/04dMR4CY2VY7ZH
+	 nKilsL6fcdB0n7HiJj75drUaAF6FdsVcOqVM2k7sLbpAxPSFLfYuaHhY73SDP0bcY1GFR
+	 vUO1svc1AvSMCFGGNlnp0PiYpTbvaUHVSShGeNHSTGg+Oh2E7X0WfH9n/ZOHGxvXwX0ol
+	 ABl/leea17smwqjZf04rjz7B5fWh5f+olyBVd0zL4y7Xx2asiEogu1Dh0tkFDSBvA6U5v
+	 eB3v/l5Lr5YisqyKXFSlmc5du56DW1i4u88l9tt8XfCuTQC+EGsVRxs6IZSGGPLI2kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkNRjBao;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE15606A31A
-	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCCF606A31F
+	for <linux-nfs@vger.kernel.org>; Wed, 23 Dec 2026 14:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euJrQWeG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223C31F000DA;
-	Wed, 23 Dec 2026 14:42:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkNRjBao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9682E1F000DC;
+	Wed, 23 Dec 2026 14:49:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036972;
-	bh=EgNKiE+ZpDXOQOji1dNNm8aZUNykRTDNa87gTfNGgR8=;
+	s=k20260515; t=1798037347;
+	bh=Q7ymAezgrCecCIOWnFsyt56uZlu3fpD/o8J3xxDrfME=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=euJrQWeGTZxtv2bQxdd1Cv2Su/8bujHnI/ZV6QKW8vq8jXlSZkIzpXFX2HckL5hM3
-	 JkSdPh+uJFnk1zbiDXWApxyTmNOtDxsyXBJD4xarNZl+EWhGz52e5PHpjmFE+53R2V
-	 ZUjDQpJYIUyM4Tt+nhb7FK92YwNavotxuKD/ShoK2Ue0zVEqPjAVxmdsaSusJz63+J
-	 dH4bKqtIVxEDE0/Fg4pAqmjY2kp1hzLskgcakFULNBsjg6F9sD8nyRE6PRbfVma9nV
-	 4GvZpTsmXafe903jjwtj/y7wdtjv48qDMpHRYAaJl7bWJSE5JbntbEfVGDaoI+EOTU
-	 Bw/gnRgzSYyTg==
+	b=kkNRjBaosJXMoGexK/cyHTc37C+gL78kPRokec46e+vDsyv6rPDppcjjnOx59x+bR
+	 OGCV0URUEdHOK4KqPP4nALTiqGBmiN6Tj23NiOwbSgUbUCELmnsWqWKozFGSn3QYGH
+	 76WXD6nE6libNJO5dGx7B+qBewPenK8a8z+9Z48ubyhv1hBsBN52nG+M1rnLKnPZNQ
+	 ocRkiMmAYiJxLOQVAKBks/JnWs3t3dCf/hvV9QdTuWZmHnAZBYTUCOjaxpmJISVwb9
+	 BeMePSwBSMLVHI4R2nD8spGOOvDX2jjSe5M4kkujkfI+qecs39J82H0vkprO4BWjst
+	 NYFgEwDG1JGKw==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 6DDBEF40068;
-	Wed, 23 Dec 2026 09:42:51 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id E3289F40066;
+	Wed, 23 Dec 2026 09:49:06 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:42:51 -0500
-X-ME-Sender: <xms:690ra5DdVMHVSRa2SxZ_sw_hokFs4kSbDSo7DqTxcWYYTRQOUcozOw>
-    <xme:690rayWKgIw-8y1YbcbDTXagP-0_0H1ue_DpwFBwmSnw-xa-3a-7iwr6IswntKif4
-    uqrKCqygEc11VL3laW03wVJXYPCr4nXAflZsF0MJ3X2UwcbI-nfEQY>
-X-ME-Proxy-Cause: dmFkZTF4EvLtLAWX0REz2Z/Nqsw5PwtyRjFo3megf1j6IZRHz0fo0t+qA8NJpfl8qQQWzb
-    50uy41kXqVv4fC0BoQPaIfy9EGKiffTE5jo7OSRdx8uHYuR0bOkLxmkpYeiPlAbuv7wK0m
-    XJofbD8VPJJwwa6P2Fpq5a4jN5PSUQWQWF/LMpteMKaaTOAcrH8petKDB5Tksp9XqZNYSK
-    C8Wb1f2FgKCrfqXaKVb0Nfn6iCGdSYs7zDrigWvJy0GjCD54mmpYy+0TTClGuWCbkQ6OJp
-    a5m57KQuN6KOwmJP1poiCtaaLJ1vpJ/67XPbQ8NFw8PxiDdY+DGysN3TUuqq9oouwXfSNr
-    EqouxCPiPc4ANbCs7jG7QXBKXrazRAjogfqoASzDG5s8yUoAcM1GQIIbQZT3k/PzQGxnRK
-    TrOJbOxy6LVhOmRUtZ81Ic18PrrPz84UjyjQwJuP/CzYq4MeaPjpJrLg/WRujTtFwN1pFB
-    rZUbR/1kzGLBQmjX/KT/E8nezjvKAiyUsYQmtb3zFKgZRHldt2d4SQ1ZsgWUM5rXdixANO
-    C0VJm/LWpLoxy8C744PamVic2i35Tx/lWBcgpL2ymtWdUnaWxNuArF6hEnobYQ7vnm1X+I
-    Rs/zrkqhyUyxpSomtTWkta+cgbQ0W6mfP3Rgm10XRFs8JbS4CHA84bl/XDRA
-X-ME-Proxy: <xmx:690ra2tHWPfeKVDLx3EE15sNmXIs3wt9PmCxJ7dHJCMQO8oXENVXTQ>
-    <xmx:690raxcCZxrPbOM95LGD0ti0vUqv2dAx_At7vkH74F2l30b1hScXmw>
-    <xmx:690ra8n2sDyuma9yFHXdpkzQGtBaEmDH-FmAtIil0THLS-77YE9UzQ>
-    <xmx:690ra0C6z2bKfLK6wyy-1yb_f5Se5ToN0ggvGL95W3Coc6MMbxP5zg>
-    <xmx:690ra2OPQiRF1TYdvfrqclPpxL8YEh1foxaw3nQp0EyiOu4041mCCc25>
+  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:49:06 -0500
+X-ME-Sender: <xms:Yt8rawezcE-ubvZ4wjQFFGv4Tk430MjJoHbzGZNkbps80p6g83AMHg>
+    <xme:Yt8ra9BX1wsvGgFy3mTWYuMZBaT0cVW0ecLMaY3i62CL2XWktn-F21kbx_-ZlkmEt
+    hQbbQZfRXgCUQVek_iNcBfZuGHIjWEXdREmQKOcnnvMQ5NnXzANCFQ>
+X-ME-Proxy-Cause: dmFkZTFW91yNTPVrx3eab0Lgzg01u3oxY+bhIeWR5Wy+BvGKdXm93gfMCA6YEwtUSrD8sn
+    980KPA/qlF/NBrXTfPXxPKxlwK0D3W263nKixv+0Ja2aImdnlPadBDWexzrjS56ProDwyG
+    cvtKpXAtZvcQCrQjUTVxfP2HJDj6S0O1m5x8qcWa5hb13jbPekBcTxBIJ7lvytloOcyBSy
+    i/sSLYZLyp0vdgEoE7qHCe8t51zWib7tTWMRuDYAUUkcmyXBn94dW1uOIRlwN5ohdbrK1w
+    ioZ1XUGov0jbnGBsvgG0YN7vsuS94+CJpSpztecXpcNVzOzm3Sp8xlHXCttk7YKpVP4sYK
+    i/Y6UnnJzCZQT2N4PES79e3QqWLnRWn6noJpW4dz0gUfJhtdTaNqNw2Om9EAUUGbPU8+Zs
+    xxAF0eeXqm7zwaeHxmM6QSlUQotxCYzWcVZsySk7NJ8FpwbNOnJ5bl5JoEZC0NEXr/p/+u
+    qdHQ7Q6wNwxxQ/SHLodTbIVqFL/kVBOaL/WwliiTPOt5tcdck5BffdPq5WAfe/6BWKMVyc
+    w9LIVNEOuOIKUd3UTk2tmFHb8R8n8PFDLz4KI+H670esVnMePioWMdJeoceOmxdeYrzIVF
+    ISBI2MSAGEgjEdV9QcErsejtacQuF2ajFoLhQE6SDuu/qxpfm/RAmREjV3Vw
+X-ME-Proxy: <xmx:Yt8ra6v2Sc0jjcnv0NnaOPuWWjnd8wGr1s2UlQF8y_YWPIDZ8ld3ZQ>
+    <xmx:Yt8ra_5eYZ3YcV2vu3dA-byzQrI9pIG_vM2tlSwr57odUggf6qZPgQ>
+    <xmx:Yt8ra2ei_ByJMi9SVO9VA8qih4r9ROxAxyfgLTHVqCmVMinygEYBJg>
+    <xmx:Yt8ra8yWOdJRjmj0lzxgATxl_kd8CSdMipMO81uL16_rrnJQ9mPYDA>
+    <xmx:Yt8ra7-1tp_K3MvIyB8Dp7lDKu7qhXiGST_8DG_8-rV-LNhCeT_9yIAf>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 50BA2780075; Wed, 23 Dec 2026 09:42:51 -0500 (EST)
+	id BFC8C780070; Wed, 23 Dec 2026 09:49:06 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,57 +77,83 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A0V41plNWars
-Date: Wed, 23 Dec 2026 09:42:31 -0500
+X-ThreadId: A76Lf7sXhiFN
+Date: Wed, 23 Dec 2026 09:48:46 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: "Benjamin Coddington" <ben.coddington@hammerspace.com>,
- "Christoph Hellwig" <hch@lst.de>
-Cc: "Mike Snitzer" <snitzer@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
- linux-mm@kvack.org, "Christian Brauner" <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- linux-nfs@vger.kernel.org
-Message-Id: <b3f82396-2c2c-4e21-ae13-8d9b06692b6b@app.fastmail.com>
-In-Reply-To: <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <aybV-VcjXdxKfNNf@kernel.org> <20261222070233.GA7845@lst.de>
- <41D6A2D4-26C6-4DD1-8A5C-5974BD17E975@hammerspace.com>
-Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip redundant
- DONTCACHE kicks
+To: "Greg KH" <greg@kroah.com>, "Mike Snitzer" <snitzer@kernel.org>
+Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
+ "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>
+Message-Id: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
+In-Reply-To: <93c8176f-7d08-4c26-9c87-f814d89e3eb3@app.fastmail.com>
+References: <20261217204309.93718-1-snitzer@kernel.org>
+ <2026121807-body-wildcat-dfd2@gregkh>
+ <8032ac28-50bd-4fef-831b-b3f63c14c45e@app.fastmail.com>
+ <93c8176f-7d08-4c26-9c87-f814d89e3eb3@app.fastmail.com>
+Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
+ nfsd_unlink()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi Ben!
 
-On Wed, Dec 23, 2026, at 7:55 AM, Benjamin Coddington wrote:
-> On 22 Dec 2026, at 2:02, Christoph Hellwig wrote:
->
->> On Sat, Dec 19, 2026 at 02:07:37PM -0500, Mike Snitzer wrote:
->>> Can a maintainer please pick these fixes up for the 7.5 merge?
+
+On Fri, Dec 18, 2026, at 10:17 AM, Chuck Lever wrote:
+> On Fri, Dec 18, 2026, at 10:12 AM, Chuck Lever wrote:
+>> On Fri, Dec 18, 2026, at 2:50 AM, Greg KH wrote:
+>>> On Thu, Dec 17, 2026 at 03:43:07PM -0500, Mike Snitzer wrote:
+>>>> nfsd_unlink() looks up the entry to be removed, then collects the
+>>>> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
+>>>> fails, the error path unlocks the directory but never drops the
+>>>> reference that the lookup took on the entry.
+>>>> 
+>>>> fh_fill_pre_attrs() fails when getattr on the directory fails, for
+>>>> instance with -EIO once the underlying filesystem has shut down. Each
+>>>> REMOVE of an existing name then leaks a reference to that name's
+>>>> dentry. The leaked reference pins no mount, so the exported
+>>>> filesystem can still be unmounted, and generic_shutdown_super() then
+>>>> finds the dentry in use (the last line only with
+>>>> CONFIG_BUG_ON_DATA_CORRUPTION):
+>>>> 
+>>>>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
+>>>>   VFS: Busy inodes after unmount of dm-1 (xfs)
+>>>>   kernel BUG at fs/super.c:647!
+>>>> 
+>>>> Drop the reference before taking the error path.
+>>>> 
+>>>> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
+>>>> start_removing() and end_removing()") removed this leak as part of a
+>>>> larger rework that is not suitable for stable kernels.
+>>>
+>>> Why is that rework not ok?
+>>>
+>>>> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs more sanely")
+>>>> Cc: stable@vger.kernel.org # v6.6+
+>>>> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+>>>> ---
+>>>> This is a stable-only fix: there is no upstream commit to backport.
+>>>> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
+>>>> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
+>>>> end_removing()") reworked nfsd_unlink() so that its error path ends in
+>>>> end_removing(), which drops the dentry.  That rework belongs to a VFS
+>>>> directory-locking series and is not suitable for stable.
+>>>
+>>> Again, why not?  How many patches is needed to do that?
 >>
->> Only 1 and 2 qualify as fixes, the rest is still as controversial
->> as ever.
+>> This is the start_creating / end_creating series.
+>>
+>> For 6.18.y, I'm estimating 8b45b9a88233, 4037d966f034, 7ab96df840e6,
+>> bd6ede8a06e8, eeec741ee0df, 8c256fba2b46, and 24c975bbdd56.
+>>
+>> For 6.12.y and 6.6.y, those plus several groundwork patches, and
+>> would require significant testing.
+>
+> Plus I expect these older two kernels would not be clean backports.
 
-Breaking up the series and moving 1/5 and 2/5 first makes sense to me.
+Hi Greg, where do we stand with this?
 
-
-> 3/5 reports the counter that 2/5 repairs, in debugfs. Jan and Jeff have
-> reviewed it. What is the objection to that one?
-
-This isn't an objection, but pedantically speaking that isn't a fix.
-Neither are the other two: you even used the words "clean up".
-
-But I agree that these need MM maintainer attention. <nudge nudge>
-
-
-> Mike, you might add that to the 5/5 changelog, with the kick counts and
-> throughput on nfsd-next.. I think 4 and 5 should probably go through Chuck
-> with an ack from Christian on 4/5.
-
-NFSD is lower on the totem pole. Generally subsystem maintainers (eg,
-VFS, MM) prefer to handle broader changes themselves rather than Acking,
-these days. That's why I asked that these to go through MM rather than
-my tree.
+Applying those seven patches to v6.18 might work, but the older two
+LTS kernels should get Mike's surgical fix, IMO.
 
 
 -- 
