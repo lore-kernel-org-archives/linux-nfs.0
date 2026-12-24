@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798088651;
-	b=G9NvZYqN5qrAdhaI7ac54F40G4KpPHaKYBxxSRv6NGcQB1+vrCVY6fIkrcPd/+86P0xf
-	 eGREl2YFQvjAI5kN2LZF8zQZOnuQflI270WmZgwmfzX+IHWqhOdaN6famJ3oQd2MMDzDB
-	 1clxda3nwaekkeqLHBKSh9uw5KkX/WgzGDGcbjXas46dmIV35JdCgTPm+9emslpnItIhw
-	 GkxBkx1WlmcNG60sIF8tVIXvoqu8KC0FdXcdTUl3ABTZnYznKmcvs0ELlLMpeK/IhgL1k
-	 MAgKV8h5Xgwz2PFExCc28S7M1afSzXIy+HFo0the3lD36MGcUUtfMEBM0sSxxY37xKA==
+	b=qNGj4DcnwpawXuS3ivvcpt5q7L/S6l22LDXci8KJxaBHZ0iuz5f3sMvCT5643h0Sf5nr
+	 HG6tQRB0tWvAbOJ0cNnc2RJizLid0N/jsvDVasIij1/hQCKO9P5TrDDKL/4uzA8iWZ5Hx
+	 csqZQpoNb7e5Ax3VFdl534rFsaPCxg0N6eomkWrg/68MF/V15T8G1DLpoqVwJdgvJghH/
+	 2C2alr80N/AwrNfVo7SDegiAaEE4MCRrHsF5KJy00Mk5a6IeRXa58ENHA71l1cNEtEhiD
+	 ROgXCI0AfxIoIDjpPaXtNo1nGAJ/QzVTfyyf00AXGPiXIZEN0q7Nc2q1c+g+ahAIBsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798088651;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OusrIpbF2aMSdg0E4aYFkHO1UaxrXw/GvpEVmRJfgG4=;
-	b=EwiurEFEcfxZMvgVnyZ5Jo9uYD1nMb6YXaAa7tnizwRIHU1faGEEm7jlHmh7i++23Cfg
-	 SXXaaWeQRN/kBdtP8LN87vUMMuh5nb99oyTjZ8K/4TgfTnKheeP4MuyhcWbghwlvTmnS2
-	 I24Z613lOWWPD/mOwc0EU5x3pBPeLBu4QWZpFe6RmEWrTi/noSiAXE3ie/jjVy4OVp9yu
-	 d0wkYcVtul6f1EDT5CzQOgA6IDawj5gCPvBT/LfYdmznvJPOlA350llyv9cnXqn+/4EyC
-	 hYI9Gq6f+554d3xPCUYqx1IXq7vjYXpMHgOmnaFRFkguuKfShLMb6FHYEKgPeq5isPw==
+	bh=q4AtsO8YgrnFXe9iCsrhp9VyGHF8gy3k5sraJ3cd9fY=;
+	b=TrFVSGQAdq92yDfznGFebTT/U2KcDLwwf0QCvPEQQ9ZuYHD/a6eEtVEJG6XBhcwmUB5N
+	 eg/4ftLkmmeLtPgWHMYvHN28cW01YSeVNas3d8DHP1OEOeVc/tBzABQeJ95/zgwxops46
+	 +/sXqa+gEc6fFqHr1jgY8y9V6HBYwdi6GbjYcBdkXPhja6JVof6+Bf5RyqRB2lILlPPUe
+	 pRkuVWbWgF8ob+sKpcOJJSHRNwbTkfC12cA+GSOZRiTEHtk50hR/ZZOBtra/OSE1BB0js
+	 5B39/A+p/haoOBideXUYuQHmUxe99BeUxOczLeO7+K+h3Jq2tLRmgYLtZ/klKvH4m3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=UKT81oSk;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zS4OCWYu;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10143606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11CB8606A334
 	for <linux-nfs@vger.kernel.org>; Thu, 24 Dec 2026 05:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10143606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11CB8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=UKT81oSk
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zS4OCWYu
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A70BDC9358; Thu, 24 Dec 2026 14:04:08 +0900 (JST)
+	id F3668C935A; Thu, 24 Dec 2026 14:04:08 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798088648;
-	bh=UclpptrZ5Y4OJJmsY4/9mTGc/WTjrzkXNh6zDfpwv1U=;
+	s=bambi; t=1798088649;
+	bh=KC2MKcYLnezstjmR+1OG1c2pDnEn9H3LUZYTcbxG1vA=;
 	h=From:To:Cc:Subject:Date:From;
-	b=UKT81oSkGkrZY0o57mJkNdlnZV23nksAGRjy3PXfap9BJRUlsYofG1wcOlftnHROB
-	 qplIxKA3HS/dn455amm8M4ThGZpaeA8KuS/9VoSc0kGdDJHgH0+SDwGq+Fnsju+lHK
-	 0bqwOV6eC3cNVy3cphyfAVVOUq/ppNEWUkjOtxBPFp+pKCfgbXTl+0NObZaeh/pehh
-	 6q5FfJJjbTJlI76aOtjWfcBhZ1m4j6k5yTZ7BcZ/et0af27HYpIyS3ehQsOIrMQFE0
-	 ezeGTSMCnK+12khwvE50HXBWEccglckBW81QafIgirZRDo0vqNJMUM+77gdvbClZiM
-	 Y/hc0kB8u76Gg==
+	b=zS4OCWYuKPrfU4FxTPj3qW+v+AZ4zGR4JM0GZ1JAw/wX4DA2E7Z4aePHN9GZcbMzb
+	 9z0K5+V/s8yLNFMPCXPJOe2eSQ00gbC/LpHc325EAnlbL2hMRvFaXRatfYihUL2oTH
+	 m2H87kxsygccJ1nnhlT4oVtLHjuMtyn8rUUEcNs297hSrI07fVvNZD1jSrTnr2j3F1
+	 Z45yP+IEZloWOY8Hm7ogRfL/SWibuTRqDEFBjT0QPbs2uPZwaPCBONMUvRBJRWilNz
+	 nn9laVpV8NvcQJ5SGYL9FnXnDrSwhv+a1ZwoLFDFSlParJ3a4Wy8ftbw5rYie0qZiQ
+	 Y5Rgylm4atH5g==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: trondmy@kernel.org,
-	anna@kernel.org
+To: steved@redhat.com
 Cc: linux-nfs@vger.kernel.org,
 	zakinko@snowrabbit.org
-Subject: [PATCH] NFSv4: do not cut a numeric owner down to 32 bits
+Subject: [PATCH] libnfsidmap: do not cut a numeric name down to 32 bits
 Date: Thu, 24 Dec 2026 14:04:08 +0900
-Message-ID: <20261224050408.8586-1-zakinko@snowrabbit.org>
+Message-ID: <20261224050408.25022-1-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -61,99 +60,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfs_map_string_to_numeric() parses an owner or group that the server sent
-as a number into an unsigned long and stores that in a __u32.  On a 64-bit
-machine "4294967296" becomes 0, so a file whose owner cannot be a valid uid
-shows up as root's.  The flexfiles layout driver decodes the uid and gid
-for its data servers with the same function, and would use 0 there.
+When no plugin can map an owner or group, id_as_chars() takes it as a
+number.  It stores the result of strtol() in a 32-bit id, so where long
+has 64 bits "4294967296" becomes 0, and nfsidmap tells the kernel that
+the owner is root.  With a 32-bit long, strtol() stops at 2147483647
+instead, which is wrong for every larger uid.
 
-Parse into 32 bits, and treat a number that does not fit as an owner
-without a local id.  Do not ask the idmapper about it, because nfsidmap
-reads numbers too and cuts them down in the same way.  A string of 16 or
-more characters still goes to the idmapper, as before; nfsidmap needs a fix
-of its own for those.
+Parse into 64 bits and refuse what no uid can hold.  Such a name is then
+nobody, like any other that cannot be mapped.
 
-Fixes: 5cf36cfdc8ca ("NFSv4: If the server sends us a numeric uid/gid then accept it")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-I found this by reading the code, not with a real server.  nfsd cannot
-send such an owner, so to test it I put a small proxy in between that
-changes the number in the reply.  stat showed 0:0 before and
-4294967294:4294967294 with the patch; ordinary ids and 4294967294 are
-unchanged.  I have not run the flexfiles part.
+I called nfs4_owner_to_uid() and nfs4_group_owner_to_gid() directly, on
+x86_64.  4294967296 gave uid 0 and 4294968296 gave uid 1000; with the
+patch both are nobody.  0, 1000, -2, 4294967294 and 4294967295 give the
+same as before.  I have not run it with a 32-bit long.
 
-The nfs-utils side is sent separately.
+ support/nfsidmap/libnfsidmap.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
- fs/nfs/flexfilelayout/flexfilelayout.c |  2 +-
- fs/nfs/nfs4idmap.c                     | 19 +++++++++----------
- 2 files changed, 10 insertions(+), 11 deletions(-)
-
-diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-index 5c2897373..7d0e857d3 100644
---- a/fs/nfs/flexfilelayout/flexfilelayout.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-@@ -159,7 +159,7 @@ decode_name(struct xdr_stream *xdr, u32 *id)
- 	if (unlikely(!p))
- 		return -ENOBUFS;
+diff --git a/support/nfsidmap/libnfsidmap.c b/support/nfsidmap/libnfsidmap.c
+index 5377a0e..1f673ca 100644
+--- a/support/nfsidmap/libnfsidmap.c
++++ b/support/nfsidmap/libnfsidmap.c
+@@ -41,6 +41,7 @@
+ #include <sys/types.h>
+ #include <errno.h>
+ #include <unistd.h>
++#include <stdint.h>
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+@@ -110,17 +111,20 @@ int idmap_verbosity = 0;
  
--	if (!nfs_map_string_to_numeric((char *)p, len, id))
-+	if (nfs_map_string_to_numeric((char *)p, len, id))
- 		return -EINVAL;
+ static int id_as_chars(char *name, uid_t *id)
+ {
+-	long int value;
++	long long value;
  
- 	return 0;
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index bc397110d..79c254a8e 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -162,19 +162,16 @@ void nfs_fattr_map_and_free_names(struct nfs_server *server, struct nfs_fattr *f
- 		nfs_fattr_free_group_name(fattr);
+ 	if (name == NULL)
+ 		return 0;
+-	value = strtol(name, NULL, 10);
++	value = strtoll(name, NULL, 10);
++	/* Cut down to 32 bits, 4294967296 would be root. */
++	if (value > UINT32_MAX || value < INT32_MIN)
++		return 0;
+ 	if (value == 0) {
+ 		/* zero value ids are valid */
+ 		if (strcmp(name, "0") != 0)
+ 			return 0;
+ 	}
+-	*id = (int)value;
++	*id = (uid_t)value;
+ 	return 1;
  }
  
-+/* Returns -EINVAL if @name is not a number, -ERANGE if it is too large. */
- int nfs_map_string_to_numeric(const char *name, size_t namelen, __u32 *res)
- {
--	unsigned long val;
- 	char buf[16];
- 
- 	if (memchr(name, '@', namelen) != NULL || namelen >= sizeof(buf))
--		return 0;
-+		return -EINVAL;
- 	memcpy(buf, name, namelen);
- 	buf[namelen] = '\0';
--	if (kstrtoul(buf, 0, &val) != 0)
--		return 0;
--	*res = val;
--	return 1;
-+	return kstrtou32(buf, 0, res);
- }
- EXPORT_SYMBOL_GPL(nfs_map_string_to_numeric);
- 
-@@ -733,9 +730,10 @@ int nfs_map_name_to_uid(const struct nfs_server *server, const char *name, size_
- {
- 	struct idmap *idmap = server->nfs_client->cl_idmap;
- 	__u32 id = -1;
--	int ret = 0;
-+	int ret;
- 
--	if (!nfs_map_string_to_numeric(name, namelen, &id))
-+	ret = nfs_map_string_to_numeric(name, namelen, &id);
-+	if (ret == -EINVAL)
- 		ret = nfs_idmap_lookup_id(name, namelen, "uid", &id, idmap);
- 	if (ret == 0) {
- 		*uid = make_kuid(idmap_userns(idmap), id);
-@@ -750,9 +748,10 @@ int nfs_map_group_to_gid(const struct nfs_server *server, const char *name, size
- {
- 	struct idmap *idmap = server->nfs_client->cl_idmap;
- 	__u32 id = -1;
--	int ret = 0;
-+	int ret;
- 
--	if (!nfs_map_string_to_numeric(name, namelen, &id))
-+	ret = nfs_map_string_to_numeric(name, namelen, &id);
-+	if (ret == -EINVAL)
- 		ret = nfs_idmap_lookup_id(name, namelen, "gid", &id, idmap);
- 	if (ret == 0) {
- 		*gid = make_kgid(idmap_userns(idmap), id);
 -- 
 2.54.0 (Apple Git-157)
 
