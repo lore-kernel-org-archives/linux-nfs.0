@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798088651;
-	b=sjJXszwJXvzw2PXMaHuqT9i7brvJFOgs21YVCdqMonsWOzpIvwqxa+WMKD1MLi8Jwsf/
-	 Wv3fCwDianfuMFiGOALNDeDIDfqELZo1fhU4XfyJSvsbb6W9OZ6ZKRS5HvpXCSKvKl/qz
-	 tJs/xhlcjBIRTVkuUAB5YjGKrV2PkYN/xuQnFGh2SOVwB5qomItY0H5vBENBUwcVKGo9j
-	 o/L0jCSa5fSnsFMmK4Epfn+3ZFZh3c3l9NYhj+amvCtgU+vUgm538GFH5JA3dKXXSaaDi
-	 vuq/+QeFYMGSnluAwU7pfPsJ3h6Dc0mDYTAP2zmVz1MsA2vp7VWEnX+CPLehGctQF7w==
+	b=G9NvZYqN5qrAdhaI7ac54F40G4KpPHaKYBxxSRv6NGcQB1+vrCVY6fIkrcPd/+86P0xf
+	 eGREl2YFQvjAI5kN2LZF8zQZOnuQflI270WmZgwmfzX+IHWqhOdaN6famJ3oQd2MMDzDB
+	 1clxda3nwaekkeqLHBKSh9uw5KkX/WgzGDGcbjXas46dmIV35JdCgTPm+9emslpnItIhw
+	 GkxBkx1WlmcNG60sIF8tVIXvoqu8KC0FdXcdTUl3ABTZnYznKmcvs0ELlLMpeK/IhgL1k
+	 MAgKV8h5Xgwz2PFExCc28S7M1afSzXIy+HFo0the3lD36MGcUUtfMEBM0sSxxY37xKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798088651;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jSwwhwAVDtbVkM7u3Lc+zDGhuGuz/H5Mx41eU3RLZHg=;
-	b=GoPLS7Ud6vSJSrJPgvEEvRCnyZqLrmW0/xSOITLvE4HjpmiWQYwcoYSluGYm3IQXfmxc
-	 YmnyHAZDbEVRxhopZFWUO2IC7alnrB0HD8/yw2tHOO1xq5A0/lYifUhEWhIlJkjTBJlUo
-	 WxcgEkkrhKrEwNS5cZeK2PFqlOVA977nztuY2WrxL3JRb30g3B+HbNxIBsMZKH8kipwAU
-	 0yXkjkYxMDrcbPBzwErQni5rhTfE4i3llOCJMCGiRAxKAj2sqP+NeoOA0nqLf9l4HMe9J
-	 R95U/s78SjRwoYZdSTnlegRKR9lRWsl0ekYeqwdc8mF+suNCKXi3wxWSeuExxP7v5nw==
+	bh=OusrIpbF2aMSdg0E4aYFkHO1UaxrXw/GvpEVmRJfgG4=;
+	b=EwiurEFEcfxZMvgVnyZ5Jo9uYD1nMb6YXaAa7tnizwRIHU1faGEEm7jlHmh7i++23Cfg
+	 SXXaaWeQRN/kBdtP8LN87vUMMuh5nb99oyTjZ8K/4TgfTnKheeP4MuyhcWbghwlvTmnS2
+	 I24Z613lOWWPD/mOwc0EU5x3pBPeLBu4QWZpFe6RmEWrTi/noSiAXE3ie/jjVy4OVp9yu
+	 d0wkYcVtul6f1EDT5CzQOgA6IDawj5gCPvBT/LfYdmznvJPOlA350llyv9cnXqn+/4EyC
+	 hYI9Gq6f+554d3xPCUYqx1IXq7vjYXpMHgOmnaFRFkguuKfShLMb6FHYEKgPeq5isPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=EVBVyMG7;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=UKT81oSk;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 110B4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10143606A31F
 	for <linux-nfs@vger.kernel.org>; Thu, 24 Dec 2026 05:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110B4606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10143606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=EVBVyMG7
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=UKT81oSk
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 647F1C9313; Thu, 24 Dec 2026 14:04:08 +0900 (JST)
+	id A70BDC9358; Thu, 24 Dec 2026 14:04:08 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
 	s=bambi; t=1798088648;
-	bh=RkbgrDuCmi1ifEvildhiKLSgPMi3tq/oa0Qzijd2HAw=;
+	bh=UclpptrZ5Y4OJJmsY4/9mTGc/WTjrzkXNh6zDfpwv1U=;
 	h=From:To:Cc:Subject:Date:From;
-	b=EVBVyMG7rSh8H+lO5ZHhEHrjHVfdZrtTYUfs9KdV/s3f5/+fswrQQyvncmf4Z75/i
-	 PdP8zqQrDH4+4YLZZrZpFfDQPsQv/2vbJ6gXAGNtZA+nr4BhBck6cwOTfxGIeJb0NY
-	 jcSq7aFxOWEgMsOScsXR7ZmVqw3K7eCwgqDQud3XyxPiTv9AAL9AkWc8d1UG+TaU6m
-	 LXLdas2geFuPevg2WmnIAWw/9ujblSHG2QHW1nvzEU8pLx8TDcXXiE5Z5ywPGNSIGP
-	 VA3VTINfFAuCquynt9edzO+M2vB3/rcmRgKYDkIZvFgmnoEFS5Uih+76C+H3IP0ywl
-	 vkkXlr7npxYeQ==
+	b=UKT81oSkGkrZY0o57mJkNdlnZV23nksAGRjy3PXfap9BJRUlsYofG1wcOlftnHROB
+	 qplIxKA3HS/dn455amm8M4ThGZpaeA8KuS/9VoSc0kGdDJHgH0+SDwGq+Fnsju+lHK
+	 0bqwOV6eC3cNVy3cphyfAVVOUq/ppNEWUkjOtxBPFp+pKCfgbXTl+0NObZaeh/pehh
+	 6q5FfJJjbTJlI76aOtjWfcBhZ1m4j6k5yTZ7BcZ/et0af27HYpIyS3ehQsOIrMQFE0
+	 ezeGTSMCnK+12khwvE50HXBWEccglckBW81QafIgirZRDo0vqNJMUM+77gdvbClZiM
+	 Y/hc0kB8u76Gg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: cel@kernel.org,
-	jlayton@kernel.org
-Cc: neil@brown.name,
-	okorniev@redhat.com,
-	Dai.Ngo@oracle.com,
-	tom@talpey.com,
-	linux-nfs@vger.kernel.org,
+To: trondmy@kernel.org,
+	anna@kernel.org
+Cc: linux-nfs@vger.kernel.org,
 	zakinko@snowrabbit.org
-Subject: [PATCH] nfsd: read a crossed READDIR entry as its own export's user
+Subject: [PATCH] NFSv4: do not cut a numeric owner down to 32 bits
 Date: Thu, 24 Dec 2026 14:04:08 +0900
-Message-ID: <20261224050408.5033-1-zakinko@snowrabbit.org>
+Message-ID: <20261224050408.8586-1-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -65,83 +61,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When READDIR meets a mount point whose attributes need the mounted
-filesystem, nfsd4_encode_entry4_fattr() crosses into the child export, but
-the attributes are still read as the user that fh_verify() set for the
-directory being listed.  If the two exports squash differently, that is the
-wrong one: with no_root_squash on the parent and root_squash on the child,
-root's READDIR asks as root, and LOOKUP and GETATTR of the same object as
-nobody.
+nfs_map_string_to_numeric() parses an owner or group that the server sent
+as a number into an unsigned long and stores that in a __u32.  On a 64-bit
+machine "4294967296" becomes 0, so a file whose owner cannot be a valid uid
+shows up as root's.  The flexfiles layout driver decodes the uid and gid
+for its data servers with the same function, and would use 0 there.
 
-It makes no difference on a disk filesystem, but an NFS mount that is
-exported again passes the user on to its server with the request.
+Parse into 32 bits, and treat a number that does not fit as an owner
+without a local id.  Do not ask the idmapper about it, because nfsidmap
+reads numbers too and cuts them down in the same way.  A string of 16 or
+more characters still goes to the idmapper, as before; nfsidmap needs a fix
+of its own for those.
 
-Set the user of the child export for the entry, and put the directory's
-back for the entries that follow.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 5cf36cfdc8ca ("NFSv4: If the server sends us a numeric uid/gid then accept it")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-I noticed this while working on ACLs for re-exports.  I exported an NFSv3
-mount with an NFSv4.1 mount inside it, listed the directory as root over
-NFSv4.2, and looked at the uid in the requests that nfsd's own client
-sent for the child:
+I found this by reading the code, not with a real server.  nfsd cannot
+send such an owner, so to test it I put a small proxy in between that
+changes the number in the reply.  stat showed 0:0 before and
+4294967294:4294967294 with the patch; ordinary ids and 4294967294 are
+unchanged.  I have not run the flexfiles part.
 
-  parent          child                    before  after
-  no_root_squash  no_root_squash                0      0
-  no_root_squash  root_squash                   0  65534
-  root_squash     no_root_squash            65534      0
-  root_squash     all_squash,anonuid=7      65534      7
+The nfs-utils side is sent separately.
 
-The parent is asked as the same user as before in all four.  KASAN,
-lockdep and kmemleak have nothing to say.  I have only read the path
-where nfsd_setuser() fails, not run it.
+ fs/nfs/flexfilelayout/flexfilelayout.c |  2 +-
+ fs/nfs/nfs4idmap.c                     | 19 +++++++++----------
+ 2 files changed, 10 insertions(+), 11 deletions(-)
 
-Applies to nfsd-testing at eff2527c79d4.
-
- fs/nfsd/nfs4xdr.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
-index 86fee59..65a19d2 100644
---- a/fs/nfsd/nfs4xdr.c
-+++ b/fs/nfsd/nfs4xdr.c
-@@ -4651,6 +4651,7 @@ nfsd4_encode_entry4_fattr(struct nfsd4_readdir *cd, const char *name,
- 			  int namlen)
- {
- 	struct svc_export *exp = cd->rd_fhp->fh_export;
-+	const struct cred *saved = NULL;
- 	struct dentry *dentry;
- 	__be32 nfserr;
- 	int ignore_crossmnt = 0;
-@@ -4686,6 +4687,18 @@ nfsd4_encode_entry4_fattr(struct nfsd4_readdir *cd, const char *name,
- 			goto out_put;
- 		crossed = true;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c2897373..7d0e857d3 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -159,7 +159,7 @@ decode_name(struct xdr_stream *xdr, u32 *id)
+ 	if (unlikely(!p))
+ 		return -ENOBUFS;
  
-+		/*
-+		 * fh_verify() has set the user that the directory's export
-+		 * maps the client to.  Another export can map it to someone
-+		 * else.
-+		 */
-+		if (exp != cd->rd_fhp->fh_export) {
-+			saved = get_current_cred();
-+			nfserr = nfserrno(nfsd_setuser(&cd->rd_rqstp->rq_cred,
-+						       exp));
-+			if (nfserr)
-+				goto out_put;
-+		}
- 	}
- out_encode:
- 	/*
-@@ -4697,6 +4710,8 @@ nfsd4_encode_entry4_fattr(struct nfsd4_readdir *cd, const char *name,
- 				     cd->rd_bmval, ignore_crossmnt,
- 				     crossed ? NULL : &cd->rd_case_cache);
- out_put:
-+	if (saved)
-+		put_cred(revert_creds(saved));
- 	dput(dentry);
- 	exp_put(exp);
- 	return nfserr;
+-	if (!nfs_map_string_to_numeric((char *)p, len, id))
++	if (nfs_map_string_to_numeric((char *)p, len, id))
+ 		return -EINVAL;
+ 
+ 	return 0;
+diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+index bc397110d..79c254a8e 100644
+--- a/fs/nfs/nfs4idmap.c
++++ b/fs/nfs/nfs4idmap.c
+@@ -162,19 +162,16 @@ void nfs_fattr_map_and_free_names(struct nfs_server *server, struct nfs_fattr *f
+ 		nfs_fattr_free_group_name(fattr);
+ }
+ 
++/* Returns -EINVAL if @name is not a number, -ERANGE if it is too large. */
+ int nfs_map_string_to_numeric(const char *name, size_t namelen, __u32 *res)
+ {
+-	unsigned long val;
+ 	char buf[16];
+ 
+ 	if (memchr(name, '@', namelen) != NULL || namelen >= sizeof(buf))
+-		return 0;
++		return -EINVAL;
+ 	memcpy(buf, name, namelen);
+ 	buf[namelen] = '\0';
+-	if (kstrtoul(buf, 0, &val) != 0)
+-		return 0;
+-	*res = val;
+-	return 1;
++	return kstrtou32(buf, 0, res);
+ }
+ EXPORT_SYMBOL_GPL(nfs_map_string_to_numeric);
+ 
+@@ -733,9 +730,10 @@ int nfs_map_name_to_uid(const struct nfs_server *server, const char *name, size_
+ {
+ 	struct idmap *idmap = server->nfs_client->cl_idmap;
+ 	__u32 id = -1;
+-	int ret = 0;
++	int ret;
+ 
+-	if (!nfs_map_string_to_numeric(name, namelen, &id))
++	ret = nfs_map_string_to_numeric(name, namelen, &id);
++	if (ret == -EINVAL)
+ 		ret = nfs_idmap_lookup_id(name, namelen, "uid", &id, idmap);
+ 	if (ret == 0) {
+ 		*uid = make_kuid(idmap_userns(idmap), id);
+@@ -750,9 +748,10 @@ int nfs_map_group_to_gid(const struct nfs_server *server, const char *name, size
+ {
+ 	struct idmap *idmap = server->nfs_client->cl_idmap;
+ 	__u32 id = -1;
+-	int ret = 0;
++	int ret;
+ 
+-	if (!nfs_map_string_to_numeric(name, namelen, &id))
++	ret = nfs_map_string_to_numeric(name, namelen, &id);
++	if (ret == -EINVAL)
+ 		ret = nfs_idmap_lookup_id(name, namelen, "gid", &id, idmap);
+ 	if (ret == 0) {
+ 		*gid = make_kgid(idmap_userns(idmap), id);
 -- 
 2.54.0 (Apple Git-157)
 
