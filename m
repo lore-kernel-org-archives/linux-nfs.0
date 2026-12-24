@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119766;
-	b=JzOj75cZBHk3OUZBkRWo6EBfD6xh90mihTt9dfWJZZEmDKq+TbnyWIW4V1N1z8pmiZWF
-	 OHmp8Zsjydk/Am2ZtoXB6dmnkOlx+XGx6e1f3Bi5e0i7L/yjHhQykDuhJz70tvlNBjb+g
-	 uuYydiIUkOEV6f4Lzi9yert52QiaoefGDYJpf3PaIeo58UjjPTubxpdv7oDbXGacLK84v
-	 N6kt0NJ43jUR2GMnv0my2FaH6fXV0e9dkEXfkPIeIv4uhCovJAjweU9NY07QIVRif4ym3
-	 DOKoihgYxnidwuX5Q/r9tEWOFPAIvO+toTZtJWkAzYHyPCxwEyvlYN+VWpkHAY0hiiQ==
+	t=1798119769;
+	b=rkkj8c5bpgNLNB2shcIIbsfWU99hbWft7ACyaded+sKP/bKxDkHVfMgtUdGv8z4bPmuA
+	 bglwuQ7WCdLhR+kWpK3jbPIRoZWF5Ut/cuj8vPshSH/UK4SuZfSJJkwtEAiiu3hILUCY3
+	 xYa02FUoTeg5XP1Mi0ewCUZf2Gw1RskyGZpzwgbaPX4QAbjGB6adiFeO5krjF5ML8zgkT
+	 zQprXw/YJnCXvbcCC6TynMXgJMoECxaFOdQtD+aUVHvja8gtKG0iZmf/8SqsIyZSSpggf
+	 03eTnAVkwm8KP0VM0WgPgv/lxhHWxiFMbHOdgdn8t8ta32EP+qAyoq5UBLeIIDtJMMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Q6r7g4c1hx4rXlANjTYjWMUbly0IT1lRhK/g5oXd7vQ=;
-	b=p0HjU3M1sXoznZd38zsk2zhTWHku24USk7Whr4ZhuAERY6yK6hbIHiS3UgAOxRavwxM5
-	 2hlRowzGTz5o6r+p5jqjQOl9m/hniq9j5JsXTWBP4FFfUgHSEjc5qk6nJ+O/2fPKTlRvl
-	 DwLFWxigF53M9aRyxI4HLaZDYFzEDmmRs/Cfbk/l+ERBN+3sNPhPDeyhWms3O/JaRMx1Q
-	 JDYM7pptYIzGETxdCvknZfxXjwpjzQ1T7ldHCcQSL7RcrZHucvE72HKTe63KPiY4f4H7/
-	 IXDN00OwZSRIXOPROCjAkYh1vgdnb6CNfbtRh6nuuhbr+kcoo+rfqoiNrjf/eas3lQw==
+	bh=nDyzwCmsGhIdA6PdHQFGXsWW6v5I6SG51rWWcV89Bt0=;
+	b=dj4nkQ/BQryOcEC7yzIg8HPJI13gkaN/HKDpTgNJCfwQrRrkwhOoHvFfX0slgXbVkxGb
+	 pnGlSEKl85ocrgkJX+M3LvkrwrkONXqP/iLoRhCk1HBCVIBgN6QzrROZNL/FkTfskOVGm
+	 P8ZVUfaxY2qtqKQbcrH98UEgPubN5pIW16t3a0uoAd6L3rdaGWaUP/HNTdp/2QUBHxe6l
+	 tIDLUhWT1DamPymsd/Q/X565OOKdn79LsSpLXnw7CHUoFDRF7hXcE1dfuflrkiim0tqdb
+	 dmo/EDMilODlsjtLDlsxRH92srXcub1wXbIFZeoPB7eSV65N1vvDbiJDHd+pxhfThdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTO+dBnB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTXJwWUg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B295606A31A
-	for <linux-nfs@vger.kernel.org>; Thu, 24 Dec 2026 13:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F898606A31A
+	for <linux-nfs@vger.kernel.org>; Thu, 24 Dec 2026 13:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTO+dBnB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D3951F000DA;
-	Thu, 24 Dec 2026 13:42:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTXJwWUg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11AA71F000DC;
+	Thu, 24 Dec 2026 13:42:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119766;
-	bh=Q6r7g4c1hx4rXlANjTYjWMUbly0IT1lRhK/g5oXd7vQ=;
+	s=k20260515; t=1798119769;
+	bh=nDyzwCmsGhIdA6PdHQFGXsWW6v5I6SG51rWWcV89Bt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NTO+dBnBehwtVaoqgDwOdn/OqiVpcJm5OuTELDkzqb5yc93RVpVJsXXyynGXSdQed
-	 gGE2iV2bxT+0cojf5wupnjHo6RJafSe7vWFhow3gdYoGjVNwwhDJupjrL05ZQzijCN
-	 hz4qNw9f62fnpGj3QMwJswOdBQznCTIgc9ThXPdPu5qA7vecJnJcv7bp75Ilmzh979
-	 MqSv6xkauJ8niqs+/RdXhM9oBhX3eXN9u8cncGLYQ7oUt5pBopuaL3HRYd4eWSu45/
-	 Nqh1YhB2ZSf8/ZNR7nXBJXYbMty+ZJtyeNKHAQyR4LbDPC8I1dNThx2zBUQ97XLtN8
-	 ULkLw4Qhypm+g==
+	b=PTXJwWUg/U/M29C06jOO01dCuDGD9F2lYbcRrC9HPBWBQH8mQMcRvLzpZLuOeNF5t
+	 r5QUSrAVGUWnLomzjLnplpFxW3XaMpnCjgCbPAHL1ZifCME/pHElhRFa8MaFqvI+Cg
+	 HmBymhQk/l/AhGJJEvFaSJBFZysCnIYfGpS5xkiRp95Sdj35/xtWEeNCpDuv3tH2/0
+	 nh7b2Gs/yT+BWeSXzrw89k1pEbi5O8NQlyU+ANe4Ec1K7Fbi+XpXdApPoaFnpmgkYy
+	 cpNT9hhg65vx9o9Kd4xNvy+eeuvbeUxm58Z4r3DocV6zXuCh7h1XZuJ1W/1sDEcnZ3
+	 T4XV8qtxUSRpg==
 From: Zorro Lang <zlang@kernel.org>
 To: linux-nfs@vger.kernel.org
 Cc: Trond Myklebust <trondmy@kernel.org>,
 	Anna Schumaker <anna@kernel.org>,
 	Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH 1/2] NFSv4: return the eviction-time delegation asynchronously
-Date: Thu, 24 Dec 2026 21:42:37 +0800
-Message-ID: <20261224134238.1266498-2-zlang@kernel.org>
+Subject: [PATCH 2/2] nfsd: keep a two-slot floor when the session slot shrinker runs
+Date: Thu, 24 Dec 2026 21:42:38 +0800
+Message-ID: <20261224134238.1266498-3-zlang@kernel.org>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261224134238.1266498-1-zlang@kernel.org>
 References: <20261224134238.1266498-1-zlang@kernel.org>
@@ -62,135 +62,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfs4_evict_inode() waits synchronously for the DELEGRETURN RPC while
-the inode is still I_FREEING.  An OPEN whose slot is held until
-_nfs4_opendata_to_nfs4_state() finishes (2e80dbe7ac51) can be
-blocked in nfs_fhget() -> __wait_on_freeing_inode() on that same
-inode, holding the last session slot; the eviction's DELEGRETURN
-then cannot get a slot and the whole mount freezes permanently when
-the server has shrunk the session to a single slot, as seen with
-fstests generic/795.
+The shrinker currently lets the target maxslots drop to a single
+slot ("Retain one slot so the session can make forward progress").
+A single slot can deadlock state-recovery RPCs: the client's
+eviction-time DELEGRETURN needs a slot while an OPEN holds the last
+one and is blocked on an inode the reclaim pass is evicting
+(__wait_on_freeing_inode).  generic/795 on a localhost NFSv4.2 mount
+with periodic drop_caches reproduces the deadlock 100% of the time
+within 2-4 minutes once the session is shrunk to max_slotid=0.
 
-Return the delegation asynchronously instead: the RPC is
-self-contained (fh/stateid/cred copies), data->inode is NULL when
-the evicting inode can no longer be pinned, and the done/release
-handlers already cope with that, with a guard in
-nfs4_delegreturn_prepare() against a NULL data->inode.  Pin the
-superblock (nfs_sb_active) across the asynchronous RPC so the
-nfs_server survives a racing unmount, and fall back to the
-synchronous return when the superblock is already being torn down,
-where no concurrent OPEN can be blocked on this freeing inode.  On
--NFS4ERR_OLD_STATEID with no inode, give up instead of bumping the
-seqid: the server has already advanced the stateid to the new
-OPEN's delegation, and retrying would revoke it.
+Keep NFSD_SLOT_SHRINK_FLOOR (2) slots per session instead, and make
+the shrinker count callback use the same floor so scan does not spin
+on unreclaimable slots.  This is a mitigation, not a root-cause fix:
+K concurrent OPENs can still deadlock with a floor of K; the
+client-side fix is in the eviction path.
 
-Fixes: 2e80dbe7ac51 ("NFSv4.1: Close callback races for OPEN, LAYOUTGET and LAYOUTRETURN")
-Cc: stable@vger.kernel.org
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
 
-This patch targets the NFS client tree (fs/nfs/) and is independent of
-the nfsd mitigation (2/2).
+This patch targets the nfsd tree (fs/nfsd/) and is independent of the
+NFSv4 client fix (1/2).
 
-Tested with the generic/795 workload: 0 freezes in 20+ minutes against
-an unpatched nfsd whose shrinker still cuts the session to a single
-slot; 30,571 DELEGRETURNs with zero OLD_STATEID/BAD_STATEID;
-umount/remount cycles clean.  Two localhost NFSv4.2 fstests auto-group
+Tested: this patch alone with an unpatched client: 23 minutes of the
+generic/795 workload with drop_caches, 0 freezes; both patches
+together: 20 minutes, 0 freezes. Two localhost NFSv4.2 fstests auto-group
 runs on the patched kernel showed no regressions compared to the
 unpatched baseline (see the cover letter for the full comparison).
 
 Thanks,
 Zorro
 
- fs/nfs/delegation.c |  9 ++++++++-
- fs/nfs/nfs4proc.c   | 26 +++++++++++++++++++++++++-
- 2 files changed, 33 insertions(+), 2 deletions(-)
+ fs/nfsd/nfs4state.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index ad774316f716..aeb8e9b24198 100644
---- a/fs/nfs/delegation.c
-+++ b/fs/nfs/delegation.c
-@@ -802,7 +802,14 @@ void nfs_inode_evict_delegation(struct inode *inode)
- 		return;
- 
- 	set_bit(NFS_DELEGATION_RETURNING, &delegation->flags);
--	nfs_do_return_delegation(inode, delegation, 1);
-+	/*
-+	 * Return asynchronously: waiting synchronously for a session slot
-+	 * under I_FREEING can deadlock against an OPEN holding the last
-+	 * slot while blocked in __wait_on_freeing_inode().
-+	 * _nfs4_proc_delegreturn() pins the superblock (or falls back to
-+	 * the synchronous return during umount).
-+	 */
-+	nfs_do_return_delegation(inode, delegation, 0);
- 	nfs_mark_delegation_revoked(server, delegation);
- 	nfs_put_delegation(delegation);
- }
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index d9fd7abf2925..3264dd44ff35 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -6734,6 +6734,9 @@ struct nfs4_delegreturndata {
- 	struct nfs_fattr fattr;
- 	int rpc_status;
- 	struct inode *inode;
-+	struct super_block *sb;	/* pinned via nfs_sb_active() for the
-+				 * async eviction path
-+				 */
- };
- 
- static void nfs4_delegreturn_done(struct rpc_task *task, void *calldata)
-@@ -6797,6 +6800,18 @@ static void nfs4_delegreturn_done(struct rpc_task *task, void *calldata)
- 		task->tk_status = 0;
- 		break;
- 	case -NFS4ERR_OLD_STATEID:
-+		if (!data->inode) {
-+			/*
-+			 * Eviction-time asynchronous return: the server has
-+			 * already advanced this stateid to a newer seqid,
-+			 * owned by the new OPEN/inode.  Retrying with an
-+			 * incremented seqid would revoke the new inode's
-+			 * valid delegation, so give up on this stale
-+			 * return.
-+			 */
-+			task->tk_status = 0;
-+			break;
-+		}
- 		if (!nfs4_refresh_delegation_stateid(&data->stateid, data->inode))
- 			nfs4_stateid_seqid_inc(&data->stateid);
- 		if (data->args.bitmask) {
-@@ -6840,6 +6855,8 @@ static void nfs4_delegreturn_release(void *calldata)
- 					 inode_peek_iversion_raw(inode));
- 		nfs_refresh_inode(inode, &data->fattr);
- 		nfs_iput_and_deactive(inode);
-+	} else if (data->sb) {
-+		nfs_sb_deactive(data->sb);
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 4795d4072481..c021e57a3689 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -2341,6 +2341,15 @@ free_session_slots(struct nfsd4_session *ses, int from)
  	}
- 	kfree(calldata);
  }
-@@ -6851,7 +6868,8 @@ static void nfs4_delegreturn_prepare(struct rpc_task *task, void *data)
  
- 	d_data = data;
++/*
++ * Keep at least this many target slots per session: a single slot can
++ * deadlock state-recovery RPCs (e.g. the client's eviction-time
++ * DELEGRETURN) against an OPEN that holds the last slot while waiting
++ * on an inode being reclaimed.  This is a mitigation, not a root-cause
++ * fix -- the client-side fix belongs in the eviction path.
++ */
++#define NFSD_SLOT_SHRINK_FLOOR	2
++
+ /*
+  * This interface can be used by a shrinker to reduce the target max-slots
+  * for a session so that some slots can eventually be freed.
+@@ -2356,11 +2365,13 @@ reduce_session_slots(struct nfsd4_session *ses, int dec)
+ 					  nfsd_net_id);
+ 	int ret = 0;
  
--	if (!d_data->lr.roc && nfs4_wait_on_layoutreturn(d_data->inode, task)) {
-+	if (!d_data->lr.roc && d_data->inode &&
-+	    nfs4_wait_on_layoutreturn(d_data->inode, task)) {
- 		nfs4_sequence_done(task, &d_data->res.seq_res);
- 		return;
+-	if (ses->se_target_maxslots <= 1)
++	if (ses->se_target_maxslots <= NFSD_SLOT_SHRINK_FLOOR)
+ 		return ret;
+ 	if (!spin_trylock(&nn->client_lock))
+ 		return ret;
+-	ret = min(dec, ses->se_target_maxslots-1);
++	if (ses->se_target_maxslots <= NFSD_SLOT_SHRINK_FLOOR)
++		goto out_unlock;
++	ret = min(dec, ses->se_target_maxslots - NFSD_SLOT_SHRINK_FLOOR);
+ 	ses->se_target_maxslots -= ret;
+ 	atomic_sub(ret, &nfsd_total_target_slots);
+ 	ses->se_slot_gen += 1;
+@@ -2372,6 +2383,7 @@ reduce_session_slots(struct nfsd4_session *ses, int dec)
+ 			slot->sl_generation = 0;
+ 		}
  	}
-@@ -6920,6 +6938,12 @@ static int _nfs4_proc_delegreturn(struct inode *inode, const struct cred *cred,
- 	data->timestamp = jiffies;
- 	data->rpc_status = 0;
- 	data->inode = nfs_igrab_and_active(inode);
-+	if (!data->inode && !issync) {
-+		if (nfs_sb_active(inode->i_sb))
-+			data->sb = inode->i_sb;
-+		else
-+			issync = 1;
-+	}
- 	if (data->inode || issync) {
- 		data->lr.roc = pnfs_roc(inode, &data->lr.arg, &data->lr.res,
- 					cred, issync);
++out_unlock:
+ 	spin_unlock(&nn->client_lock);
+ 	return ret;
+ }
+@@ -2565,12 +2577,13 @@ nfsd_slot_shrinker_count(struct shrinker *s, struct shrink_control *sc)
+ 	int count;
+ 
+ 	/*
+-	 * To prevent session deadlock, one slot of each session (slot 0)
+-	 * is not reclaimable while the session is active. Thus the number
+-	 * of sessions is subtracted from the total number of target slots.
++	 * To prevent session deadlock, NFSD_SLOT_SHRINK_FLOOR slots of
++	 * each session are not reclaimable while the session is active.
++	 * Thus NFSD_SLOT_SHRINK_FLOOR times the number of sessions is
++	 * subtracted from the total number of target slots.
+ 	 */
+ 	count = atomic_read(&nfsd_total_target_slots) -
+-		atomic_read(&nfsd_total_sessions);
++		NFSD_SLOT_SHRINK_FLOOR * atomic_read(&nfsd_total_sessions);
+ 
+ 	return count > 0 ? count : SHRINK_EMPTY;
+ }
 -- 
 2.52.1
 
