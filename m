@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798121466;
-	b=3fDTXyLP0fBmAcTPL7jnMW9oUNF0wiEKYxCdOyNvh9lhlkGUhOAnsorXKIJT7x7Vr96M
-	 ltZAudDywVr6o4XnIKKLyY/FJHUIlkHRtxqyfNuVhEsvupTDZVmGX51BF/V6u8Tli9vuT
-	 kANwdO9dBDvUiyZezL4WGQQx3jUr5U0E5qtQSZnhkw8bo2j17gb/+Qae8vlG+sknHseRp
-	 Py83d2XEGnMf8K+vWQIlBQa7rmBFEv4HXiVH0WpR2tjGRHefoU/WtIIhhDYyPZPl4tLYM
-	 MEoq63soQWEyKdYjtuvqJlQGYRoC41s8ZSxOaaIHTjs+XEwXPqC33WI1qIYYP+SaY+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121466;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=vVnE4sj6RgIrR6H9ldZynb1d878Lk1N5sJwhZLfM/jLCUgqNeH7mR/cQNP9Rl1MGnrJ3
-	 VsPj3rVSNnWMpQtYlD63vXIGjnMbFNonWy6F1184lns9TtAPqALH4gAHMGHWtQsKAH+Vx
-	 EwjNOGFlbLsIZWZjvmMN3E91ZbqXN7exmUQN7ULLuXnbyWLukNyB2U8gUxoeHXskvAJqN
-	 eVssheQ+9DtkPJj6qMh7yYCUbx+s9sGAePYtSGPGJ7gh1n7y7YsCrAet/OrO+mJRmKHJP
-	 yAl3Mxw44mou+eGDybRmTcdNC8cx26wXz+98RXHWNEobYxUOpwRm4uo2I5+5kQ7TgbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798122056;
+	b=fGYix45NFOGA3Qfcn83CDHGky5am6cR8IMO3QGDrjlShMP0etszZgRIYuRRNcqhydleF
+	 0VLLJZUWjNDSErmSR0+jNrPx/rucZewy+XGKYVQSdM2CCRmrQrBOQkXJ8tloqY26SFK9Q
+	 wyV5Lg0PCtcjdc6rPM/vd0ocoRybXbFDG/kKDW8B1mHCfch4oF2TDV85VqCGifMmffJF0
+	 dIgH75FOE835cdr3PdB+WBQDuZ5mXPh2/Yw2+ATck8aqlygW6rtWB79mEppcCgnmBhGqw
+	 f+ZlbLa/gZEUdz57qgxeUKOmJrlBaEjuNADvc65RP6RvRmksbBB/iHEUmRwI39qGF5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122056;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=LuX8lWmEBSquOyU+RFk7NdkJu2akRrrpuuVF7AWhFuU=;
+	b=Akyk4hYpfopMEmT9piQ5WSkiUET2iwjWtMzakVZjnETLGzg1IHa8Ta7cFXU/Dfn4WtkB
+	 PPtK98lKNl7x3cA2jA3MGv1ZfT1E6pTOjhY6ByTtEJsiAnM8y5BN0Uq7U3OnwGl9bWK5h
+	 Va+aZcvsaAcVs+rgo97Eg6cvDardxj4hd3+LEgx7Vlo20zmz+CJFq6i0fvJ10UpoaweGO
+	 V7eX45cPeoZTczqUyuDfDxmyMjpzDbVF81Yg8ICK4hBhKoJzMAfOkmiwGWU6dSQoXHH33
+	 eTMz2pXEK2MR0E8+BdNNrFnWkLRGkp5apO9Ove5T47/FxLdKnJ6LtaWgbhevp11bTYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ip/iLqzg";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCE606A31A;
-	Thu, 24 Dec 2026 14:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152CA606A31A
+	for <linux-nfs@vger.kernel.org>; Thu, 24 Dec 2026 14:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798121465;
-	b=zG46UC2jYRcjAPY4qhSnYDKR+ZQy9aCX3DWW4RunKRjNQ3zpPCtAeXjErvsFWTo97cRz
-	 CK1HW7LvL5EI+KEgHxVkYyokyvKT2slpTYNPQNcyhYjUIbfBg16WhVAB4dM8zLkodGlhl
-	 aZG2NE8Rx/Huphba5SXJ1/t5Iy7D6Trq6Y+2WWc4agDCAoy1qTwOgvfCRNMHqmRMmmcAk
-	 LBOMDhkvBbCZMspbbU2Pyc+kXCuaX1ip7/34GAq1yh9R8/1Iq+rtDNWE9fGJ7JYDfXWBG
-	 6qAwwEfZHSTClzPdCseUxEHn5R18Tc4VBsCs3KWBZaiGRi//dDDN3jOiKlnKMbKAbWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798121465;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=ayfiiJN8AXylCyEXfZuE9MYxo7zGlKxpbc16pMAfeXb+/J5B4Zv7q2XsDfO2PEGGsV8X
-	 XhffzKpBp/hU/R0Pvits3muPoGdcygTJ4IDSey06Y2mP8TJIz7QhE1yp06s7BectPRzcv
-	 dpxsg9QQWY2gUuKNxzz93J3DRjwMtI1SR7WLxccqjWcE5WTF89dKQuqY6MEYBArOH3cr3
-	 mH43jEkxOUGF6syzGdGfuWbyGqlTLMgzJ2py4jCMVm2zpWLUTo4SQf+WFYZ6JmYT5BxQt
-	 iP8ofz0B/+uLYaTnNj65c3labsLgiEzTkxY9hww1l0YqXHTkcYwG5xA5LyIC8ak0hUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 567651F000D9;
-	Thu, 24 Dec 2026 14:11:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ip/iLqzg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBE81F000DA;
+	Thu, 24 Dec 2026 14:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798121465;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gUqRafTfbgSJzAghlsVM6W35ohAxysV7BcA0NhYgOPYApzDtC0DstT0KNJDhxbS/9
-	 bIJSmUSrVa+kTdhJXSK8/ZpIAF7WXWor0MuYKrfQRAkbNaQaaO7bR5AEaOw52JRRA0
-	 RZUywzdbkXx4xge00mtoGUs9nBQ0kYgmu5k7OGHL8I+yv8c/+4sryS7QVDc/vU3Ool
-	 BsR54b6sndzSSperWvkkDo1sm8dlrXGWhqXNxLECuEn2/9cPZ8wcVwce7vIbl3Ze0u
-	 MVKnYHLTwZ4EaqP9Ry2zhA0A7FRW8P2pFO9IwzJmllFObAXft2ZFmENIJ/Q5Hlj3VV
-	 syMRAga4zPIyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D818B5758A;
-	Thu, 24 Dec 2026 14:11:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 14:11:03 +0000
-Subject: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
+	s=k20260515; t=1798122055;
+	bh=LuX8lWmEBSquOyU+RFk7NdkJu2akRrrpuuVF7AWhFuU=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ip/iLqzgk0fGD8Q/1iiI7N2Q02bhpmFtwq4gCxD+Uh6DceM4ASX8poKFnQ71SKsvF
+	 lOLWKchNTqPhgVLJ0NISNytwvHv0h7PTZ/gDvqjK35BMh8YoHNk6C48IFDhwtiVVua
+	 ivfVDf5vkFHhv/vFpygTEetYzpbnox0sBQuOZISk0fp89HdUVVRQeUME+pC3Os/hr0
+	 43BMWT7R6WfxHeASLbSczesd/96SOLXFHgXUgcuKCZv0KhjaOzZ9v0W3UXfMyaea9j
+	 Iqw3YB4xRoXS3FmKC34uvkW/atHGs+Z48zvewHRWK55PQwJTxgreSIKj0YyaQGP/E8
+	 vnd8nunk8mlmQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 93C30F40066;
+	Thu, 24 Dec 2026 09:20:54 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Thu, 24 Dec 2026 09:20:54 -0500
+X-ME-Sender: <xms:Riota7IWXtz50AybtxXvWqWnj7ZO8l0Pkstic1MfWrLa3acJKPqS5Q>
+    <xme:Riota59pGoCgAD3lLcWe26BqwRUnVDJph_qqD8zkGXtJBYJP5HWC1JO8NL0R5oUDQ
+    cPHvqDtxfqONG__jz6pww_vmX2ouJeRds-JXPgQQmOjBfOmabh5MBs>
+X-ME-Proxy-Cause: dmFkZTGUran5PPrfbq4r7tawzrRmTObPx+5z/8aLrJ7RzudgWvVGiM0MriE4xDbMwkbpoh
+    I83w1Xyf+bRbzlT8Id7NeSJeJ5zgKo+lvHcHYuJG1AzECtY7L66p55Injh5qbL9ilBlo9n
+    W2NBB1d1IEVxzaw3N9JKWUy4DGQTkfvscyQO8R4jR8Rd/y7Yg059BcGOuCZeY1JF6mEaSU
+    tnNeeO7VkDcHQm3x4QkDEnfAlsgAaw2sgZ2eg0lUlyOXDCBeDhwuHpCB4joETwM9dBV0ux
+    ZVJkTvHPsE2fZzxfRZXPqe4ujFoI9w3yX2mtitWTeEjtwdyBSaXWCunUoTzC/GqOufhzme
+    cp6rhVtwM7xCY254NZhdnqykQity+bRrfcIVOLFvH6cWogzc/Mn4bt/BHxTpsigJ2G/cax
+    ofAt97qKO4gIK2NbUBqGZ0er+eNuOpOKchjnGnoRFv6a6IYMnFK88fmJXLKTzvQTou01sx
+    d6NXj+wY1jOYVp6lemeJvcpP1k248EDMO9l7PwvYBH3xkVP5qZXYDDIpvhhjoAoR10yeyk
+    R5p8OCjMYqOmRK0c23eGBmaAc+9Jc6/zd1jRtoUNyQAFkaWMS9nyGP8h5I91bPTv+KpQa5
+    M/l/KJ3angGtlKAjtpepFLcTLyrcQuwbrcwmVqgpS9OGDz1LKlJz67Hl1UMg
+X-ME-Proxy: <xmx:Riota1No0q9SLlgiX3F_4qesXINMGkWExOvkod0D-NIwZ22NMxvyDw>
+    <xmx:Riota5cndpJcOe4y5cOMNCznoDBgojEdtj0oIko_h6gpJSQz7iU56Q>
+    <xmx:Riota0VCKiprycoH95xVQ0w772g2emIf-XKwkf-0DjPL_zM9RsCb4w>
+    <xmx:RiotaxiPIN1ETusKwvwnczD9W9490eEudXbH1v__hTsT8HlbtXihlw>
+    <xmx:Riotaz_FxXfL3HvnTreCVO7d12Yuppq6FA1FB2WOdCsZcnu-wbvFlE_->
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 67E33780070; Thu, 24 Dec 2026 09:20:54 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -83,121 +77,102 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr2K6dggtsSauvIdhMZSpHQzQdAAlh
- LsLeACXL3n//UUJJSZRt9OiEk0s3HcbmPNJuYDdk4DrjZXJjdXGFCBjl6IDji1GEI4BJQDqS0G
- 5rXOrUW3TmMjz58g+yh/LWDXkhr21G4Fl6NN8/E569/5cTBo0eLKVcdeiRu/vDbYkgu+ZUub6b
- Hypcl3XL6EhC/nSAAAA
-X-Change-ID: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798121464; l=3337;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=p4SeQG9bmowxMvB8OKOagJnV4t6u898Nw1i+qfzzqM8=;
- b=aKBnXbs1g1mHZrSJoncyUE8f+QIPjRAr5XnLL+wFv1QEEzkpTYj9qZUnvmRLAUlgdpm27fQD0
- Wnp0CY2/pHIAyzXZpAqX0OpL8PFMoxneAI/sFja3yxs8mcgUoYUPaf0
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+X-ThreadId: AnEHeCRZdlT7
+Date: Thu, 24 Dec 2026 09:20:34 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Zorro Lang" <zlang@kernel.org>, linux-nfs@vger.kernel.org
+Cc: "Trond Myklebust" <trondmy@kernel.org>,
+ "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+Message-Id: <3331ce4e-4f3f-4917-972a-2d46a6408429@app.fastmail.com>
+In-Reply-To: <20261224134238.1266498-1-zlang@kernel.org>
+References: <20261224134238.1266498-1-zlang@kernel.org>
+Subject: Re: [PATCH 0/2] Fix NFSv4 single-slot eviction/OPEN deadlock
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
-
-hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-XOR-folds the four words of the address and hash_32() has no key, so a
-client that owns a /64 can pick source addresses with the same fold and
-put every one of them in the same one of the 256 buckets.
-
-Entries are created for any client address that sends an RPC with a
-non-zero procedure, before export permission is known: rpc.mountd
-answers "no domain" and the negative entry stays for its ttl, 30
-minutes by default. Every lookup of a new address walks the bucket,
-and insertion walks it again under the cache-wide hash_lock.
-
-On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-for a new address took on average 14 us when the addresses were random
-and 689 us when they shared a fold.
-
-Hash the whole address with siphash and a random key.
-
-The problem was found with an AI coding assistant (Claude, Anthropic)
-while auditing unkeyed hash tables in the kernel. The assistant also
-wrote the patch and this changelog and ran the measurements above. I
-have reviewed all of it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found by reading the source with LLM assistance. The timings above are
-from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-timing comparison between patched and unpatched kernels.
----
-Changes in v2:
-- Disclose AI assistance in the changelog.
-- Reword the comment to describe the current behaviour (Eric Biggers).
-- Hash with siphash_4u32() over the four address words (Eric Biggers).
-- Link to v1: https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
----
- net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index a68fe44d1f62..dd259da7dcdf 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -11,6 +11,8 @@
- #include <linux/err.h>
- #include <linux/seq_file.h>
- #include <linux/hash.h>
-+#include <linux/net.h>
-+#include <linux/siphash.h>
- #include <linux/string.h>
- #include <linux/slab.h>
- #include <net/sock.h>
-@@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
- 	kfree_rcu(im, m_rcu);
- }
- 
-+static siphash_key_t ip_map_hash_key __read_mostly;
-+
-+/*
-+ * Hash the full address with a secret key so that a client controlling
-+ * a /64 cannot choose addresses that all land in the same bucket.
-+ */
- static inline int hash_ip6(const struct in6_addr *ip)
- {
--	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-+	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-+	return siphash_4u32((__force u32)ip->s6_addr32[0],
-+			    (__force u32)ip->s6_addr32[1],
-+			    (__force u32)ip->s6_addr32[2],
-+			    (__force u32)ip->s6_addr32[3],
-+			    &ip_map_hash_key) & (IP_HASHMAX - 1);
- }
- static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
- {
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
 
 
+On Thu, Dec 24, 2026, at 8:42 AM, Zorro Lang wrote:
+> When the server's session slot shrinker cuts a session down to a single
+> slot (max_slotid=0), the client's synchronous eviction-time DELEGRETURN
+> and an OPEN that holds the last slot while blocked in
+> __wait_on_freeing_inode() form an AB-BA deadlock and the whole mount
+> freezes permanently.  The two patches have zero code dependency: 1/2 is
+> the NFS client root-cause fix (fs/nfs/), 2/2 is the nfsd mitigation
+> (fs/nfsd/); each can be reviewed and merged independently.
+>
+> Reproduction: generic/795's run_test (4 rm/cp workers, 6 cmp readers,
+> sync && drop_caches roughly every 2 s, 3 fsstress) over a localhost
+> NFSv4.2 mount, on mainline 7.4.0 (19a5241d15ae) with the Fedora
+> 7.4.0-59 config.  First observed on 7.4.0-59.fc46 (an rm stuck for 46
+> minutes in a localhost NFSv4.2 generic/795 run), then reproduced at will
+> as frozen mkdir/open paths.  Control group: with drop_caches the freeze
+> reproduces 7/7 within 2-4 minutes; without drop_caches the same
+> workload ran ~50 minutes with 0 reproductions under strict liveness
+> checks (voluntary_ctxt_switches advancing continuously and tk_pid/xid
+> sets rotating).
+>
+> Mechanism: drop_caches drives both the NFSD session slot shrinker
+> (single slot) and the client's VFS inode eviction.  The OPEN RPC claims
+> its slot in kworker context, and by design (2e80dbe7ac51) the slot is
+> kept on the opendata until the user thread finishes
+> _nfs4_opendata_to_nfs4_state() -> nfs_fhget(), where it blocks in
+> __wait_on_freeing_inode() on the very inode the reclaim pass is
+> evicting; that eviction thread is synchronously waiting for a
+> DELEGRETURN slot under I_FREEING.  Commit dfe1fe75e00e ("NFSv4: Fix
+> deadlock between nfs4_evict_inode() and nfs4_opendata_get_inode()")
+> (privileged DELEGRETURN preempting DRAINING) does not help: at freeze
+> time DRAINING=0 -- the physically last slot is held by the OPEN, not by
+> a drain.
+>
+> Core evidence from a live capture:
+>
+>   A (bash 1365, drop_caches):
+>     nfs4_evict_inode -> nfs_inode_evict_delegation ->
+>     nfs_do_return_delegation -> nfs4_proc_delegreturn ->
+>     _nfs4_proc_delegreturn -> rpc_wait_bit_killable
+>
+>   B (cmp 819755, openat):
+>     _nfs4_opendata_to_nfs4_state -> nfs_fhget -> iget5_locked ->
+>     ilookup5 -> find_inode -> __wait_on_freeing_inode
+>
+>   Slot-0 ledger (bpftrace, frozen across three 10 s snapshots):
+>     claim:   seq 1131063, kworker/u19:5, OPEN
+>     done:    seq 1131063, error=0, highest=0, target=0
+>     release: seq 1131062    (1131063 was never released; the kworker
+>     claims the slot, the cmp user thread holds it across nfs_fhget())
+>
+>   An earlier independent freeze also showed the table state:
+>   state=0 used0=1 highest=0 max=0 srv=0 tgt=1 gen=639 waitq qlen=14.
+>
+> Verification summary: 1/2 (client fix) alone against an unpatched nfsd
+> whose shrinker still cuts the session to a single slot: 20+ minutes of
+> the same stress, 0 freezes; 30,571 DELEGRETURNs with zero
+> OLD_STATEID/BAD_STATEID; umount/remount cycles clean.  2/2 (nfsd
+> mitigation) alone with an unpatched client: 23 minutes, 0 freezes.
+> Both patches together: 20 minutes, 0 freezes.  Two localhost NFSv4.2
+> fstests auto-group runs on the patched kernel showed no regressions
+> compared to the unpatched baseline: 3 pre-existing teardown failures
+> (generic/103, 811, 815) with localio enabled; with localio disabled,
+> the same 3 plus 2 flaky teardown failures (generic/258, 634) and the
+> storage-bound generic/155 (which also stalls unpatched).
+>
+> Questions for the maintainers:
+>  - Client side: is relaxing the I_FREEING serialization acceptable,
+>   e.g. against a misbehaving server that re-grants the same
+>   delegation without bumping the seqid?  Should the
+>   pnfs_return_layout() that follows nfs_inode_evict_delegation()
+>   in nfs4_evict_inode() get the same treatment?
+>  - Server side: is NFSD_SLOT_SHRINK_FLOOR = 2 the right floor, and is
+>   the mitigation worth backporting to 6.14+ stable?
+
+My nfsd-testing branch already contains patches that remove the
+session slot table shrinker. Commit 9aeacf38e450 ("NFSD: Remove
+the session slot shrinker") is Cc'd to stable.
+
+A server-side check to ensure a new session has at least two slots
+sounds useful, though.
+
+
+-- 
+Chuck Lever
