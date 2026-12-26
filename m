@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798280573;
-	b=l5uqcr6hlLHm6uWA5kR/6xyEkogShjC0zGYHTLHxuDtUav8yzpz1+e7d9m9i56/AfE7m
-	 24u16TaGRUdDkDqmMccvAGhBjbGc86krpwFogGe1E8jce+nzAZa5WgEDbkIr0DEy0j2F2
-	 WaaEiT7HVxzlaYV/X/41NA/70waidsuKclyTFAHeGKl2CQH1UdDFfLwef3yFClX3WHfuO
-	 afuHD7y9sLTqns0VpxfQPMUi2w0rHtd1IpmPIWAFVrE8/4soxzWrwYenry7chmnCMB6SF
-	 LiMTy6VHLWNSL+d40iVmqJDICPyrV45/q1BfRGXMZ3ZxT6ylnIUlS1UPk6zPmNMovvg==
+	t=1798281029;
+	b=Ie88qN6qT/IYMvO816vznIpZtXvG27kXmt1b3iu28chdb9o8cjkmi+4C/fW1z0FieUMe
+	 8fYvct51+SwXM140x9R6eeiVKlHa9QSpg3Q0rs/C4MMv4jL7qbs70CDw0+m46136bHmbO
+	 kVsfy5VQfJpcQviKvWaIuWjv+EOu7N9okLbq+H7v0twAvGGA3+Jzka1GM1QgtsV7fOxCm
+	 RRvaJz263xsY6btzU4T0KQGDQIGXrVL1jbs1SdwcmgS1fnuKkPDooxbRk1qHip9jQe0jn
+	 vdTTtBc3bQyN2YhIxKEZ6AFJUrtkSKb4DGicMBN1mzdkFqQ5PwzlzcNVQ6jfjfR/gQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798280573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4Pkl27YNF9/u5bXn8czRt3mR+A5BFkJT7ghrhECFSfs=;
-	b=G3BT3vWaz3s8zlt1srmBBlr7CapwTgw3+Gjg8yzBHCbrKMDZ0j/ToI1h4jaSfmE1DONX
-	 6FbTlZYEB+COvIYbX5jcXdx+Tu3XN8D63+oA2vkLhM0wsfnW8F7nzX9M5SoT+WsGmGX0K
-	 QizaXvkFn3MDO09EYEFYkDnht57Z2KysYcVFEV03gYDui2MkwSrTtvmaa9VEGszl6W6A9
-	 fzYR6t0nQfYSisDXRUgb/OBpZHtKnODZwxfocxERpBKedAxnzLIKfLP7MICKaQFyNVOa9
-	 kRlnKeAIVK1CicxpVQ47PopNIXLahTtV29+sXGM+rX+kiAXN9Fm5K0HnTrDGWgBst6A==
+	bh=TugANiAjW7dzZ+uql7Z3U1Ib/oTjqzxJLjuIHREzthY=;
+	b=S6mKUj7K6KzFmfc1ampSmr0vbP5hfYJY+qbbmW/t/DYW0tLhoS5jUpM637P3jMWAIs/4
+	 1UTHnfEbQGyx9fTtteqgmw2X3cfVs8VUCJJMr4weqew11c5qSYnkIhU0tp/TRcfeh+Y/d
+	 0vd8fVXfeClY7fYRTwEy/qEsUCVhwiLvIZSQJgI2tiIDh6Qnn+N8cxk9AEWRMzk3lcDam
+	 48rpVVe7pgDY/ERpro747m0ss0zIzT7qrc2oiZdOBhMLxHGL31Z+KfFUjrGauVWhpiRtc
+	 xTtDzdS7IB7ILXG6vrML4Lcb0lbo/+O7dsLNffJwEckvncWsIVbFKuoZpnoSBwWdYHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBDXnaHd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5DC1zr+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1123A606A31A
-	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 10:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F31D606A31F
+	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 10:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBDXnaHd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADCA01F000D9;
-	Sat, 26 Dec 2026 10:22:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5DC1zr+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230AF1F000DA;
+	Sat, 26 Dec 2026 10:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798280572;
-	bh=4Pkl27YNF9/u5bXn8czRt3mR+A5BFkJT7ghrhECFSfs=;
+	s=k20260515; t=1798281029;
+	bh=TugANiAjW7dzZ+uql7Z3U1Ib/oTjqzxJLjuIHREzthY=;
 	h=From:To:Cc:Subject:Date;
-	b=UBDXnaHdutlDnzYyNHVBH9SRFm5c9pS4TAms4TpzWnXsC7rdnjCWCduAo8BbDHE+H
-	 U6LAa6ajA7beiJDFxxcDXRz16xTZqG/aC4TIUsXnUIBsvtiPRWi+mfcu+jrmLPacOM
-	 ltkBBD+OeH5lk/9st/certBnJRrDOxCGrEDARdeXKFbqhDVMs2owA9nD6pxwLhYXUj
-	 TavxSiEUAUloa0bPTq3KEtHVuJf63a/y47MS8CLdhk138sYTvBr+wo5TvvdQgYrl5D
-	 onm5bUIoipZfYDEFXKGX7jcV0kXz/LgYu26116d7opOet5n6vysa/kRM92QMu7UPD4
-	 xH8EviojrhrcQ==
+	b=Z5DC1zr+nRy4vBjmevgJxzFtL8cDXhthpcQuEQ8DJyGgahoynQ5S68SNetikFL/WP
+	 u3Kge0NJJePmHI/JNQipw7n3/wkx+cpquoj0YNILMmEJH+xr7zQiVYJP365qXS6gJI
+	 CjW3kit/Wwj31yIErJ+yS5bZXAggC4yd/3N0nlzaQkXyayjnDzJ/FCNpCy9ySWHB20
+	 g+skBNr9sw+aOGSaXTgyScxLMnoL7/+txILlrRcoj8O2MurCa9IExaDkhTi5zIdz/v
+	 JrubhM1Bjoh8BRkcv7uKyPl6CB0w4i0lJbo/4zfmMpzpLyizG3b/s56KzmZo+kJ9Sx
+	 kxeBOKEKpxukg==
 From: Zorro Lang <zlang@kernel.org>
 To: linux-nfs@vger.kernel.org
-Cc: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Subject: [PATCH] NFSv4: fail cleanly when the server rejects a too-small session
-Date: Sat, 26 Dec 2026 18:22:49 +0800
-Message-ID: <20261226102249.1985753-1-zlang@kernel.org>
+Cc: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH] NFSD: Require at least two slots for new NFSv4.1+ sessions
+Date: Sat, 26 Dec 2026 18:30:25 +0800
+Message-ID: <20261226103025.1987656-1-zlang@kernel.org>
 X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -58,111 +58,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a server rejects CREATE_SESSION with NFS4ERR_TOOSMALL (RFC 8881
-Section 18.36.3), such as when mounting with max_session_slots=1,
-nfs4_stat_to_errno() maps the error to -ETOOSMALL before it reaches
-nfs4_handle_reclaim_lease_error().  With no case for -ETOOSMALL, it
-falls into the default arm and returns without marking the client
-ready; the state manager exits and mount.nfs hangs indefinitely in
-nfs_wait_client_init_complete().
+A single-slot forechannel session leaves no room for concurrent
+state recovery: a single OPEN blocked in __wait_on_freeing_inode()
+while holding the only slot can deadlock an eviction-time DELEGRETURN
+trying to free that same inode.
 
-Handle -ETOOSMALL alongside -ENOSPC: mark the client ready and
-return -EIO, because ETOOSMALL is a kernel-internal errno
-(include/linux/errno.h) that must not leak out through mount(2).
+Even with the session slot shrinker removed, a new forechannel
+session can still end up with a single slot when nfsd runs with one
+thread, when a client requests ca_maxrequests == 1, or under memory
+pressure in alloc_session().
 
-Also have nfs41_discover_server_trunking() fetch
-nfs_client_init_status() after nfs_wait_client_init_complete(), which
-only reports completion and not success; otherwise the mount proceeds
-with an uninitialized client and hits an unrelated error (this fixes
-the same dropped error for -ENOSPC as well).  Finally, accept -EIO in
-nfs4_discover_server_trunking() so it does not log a redundant
-"unhandled error -5" warning after the state manager has already
-reported the failure.
+Require at least NFSD_MIN_SLOTS_PER_SESSION (2) slots for every new
+forechannel session:
 
-Leave the default arm unchanged: it passes through raw -NFS4ERR_*
-values from the exchange-id path, and fatal cases here have
-historically been handled individually.
+ * Reject ca_maxrequests < 2 with NFS4ERR_TOOSMALL (RFC 8881 Section
+   18.36.3 forbids granting more slots than requested).
+ * Floor the svc_serv_maxthreads() ceiling at 2 so a single-threaded
+   nfsd does not clamp valid clients down to one slot.
+ * Allocate the mandatory slots in alloc_session() without
+   __GFP_NORETRY, failing session creation if they can't be obtained.
 
-Cc: stable@vger.kernel.org
+This is a mitigation rather than a root-cause fix: K concurrent OPENs
+can still exhaust a K-slot session, as fstests generic/795 reproduces
+even with a 2-slot session on a single-threaded nfsd.  The underlying
+client-side synchronous eviction DELEGRETURN is being addressed
+separately.
+
+Backchannel sessions are unaffected.
+
+Suggested-by: Chuck Lever <cel@kernel.org>
+Link: https://lore.kernel.org/linux-nfs/5697cd18-23fe-46ff-8bae-1b594dd39f23@app.fastmail.com/
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
 
-Note: No "Fixes" tag is included because -ETOOSMALL has been missing
-from nfs4_handle_reclaim_lease_error() since it was introduced, and
-the mount hang spans multiple older commits with no single commit to
-attribute it to. Feel free to drop the Cc: stable tag if maintainers
-don't think it fits.
+For the motivation behind this patch, see the Link in the commit log.
+This patch has been tested on a Fedora Rawhide VM running nfsd-testing
+kernel plus this patch:
 
-This issue was found while developing and testing another patch:
-  [PATCH] NFSD: Require at least two slots for new NFSv4.1+ sessions
-
-Tested against an nfsd that rejects a one-slot CREATE_SESSION with
-NFS4ERR_TOOSMALL (a separate NFSD patch enforcing a minimum of two
-forechannel slots, on nfsd-testing):
-
- * With this patch, mounting with max_session_slots=1 fails
-   immediately: strace shows mount(2) returning -1 EIO, no D-state
-   tasks.  Without the patch, mount.nfs hangs in D state indefinitely.
- * /proc/fs/nfsfs/servers is empty before and after the failed mount:
-   no leaked nfs_client.
- * dmesg shows only the state manager's one-line error report; the
-   previous "unhandled error -5" warning from
-   nfs4_discover_server_trunking() is gone.
- * Default max_session_slots=64: mount, I/O and umount are clean, and
-   an xfstests batch over localhost NFSv4.2 (20 passed, 6 skipped,
-   0 failed) shows no mount/umount regressions.
+ * pynfs NFSv4.1 "all": 244/244 PASS both with and without this
+   patch (no regressions).
+ * Boundary cases (custom pynfs cases): CREATE_SESSION with a
+   forechannel ca_maxrequests=1 returns NFS4ERR_TOOSMALL with the
+   patch and NFS4_OK without it; ca_maxrequests=2 is granted two
+   slots either way; a single backchannel slot is accepted either
+   way.
+ * tshark capture with a single-threaded nfsd (threads=1) and a
+   stock NFSv4.2 client mount: the CREATE_SESSION reply grants
+   max reqs: 2 with the patch, and max reqs: 1 without it.
  * Full xfstests regression with this patch applied: local_v42
    -g auto (generic/795 and generic/155 excluded), localio on and
    off, no regressions against the known-issues baseline.
 
+Also observed while testing: a stock client mounting with
+max_session_slots=1 hangs in nfs_wait_client_init_complete() when
+the server returns NFS4ERR_TOOSMALL. I've sent a separate client
+patch to address it, feel free to check:
+
+  https://lore.kernel.org/linux-nfs/20261226102249.1985753-1-zlang@kernel.org/T/#u
+  [PATCH] NFSv4: fail cleanly when the server rejects a too-small session
+
 Thanks,
 Zorro
 
- fs/nfs/nfs4state.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ fs/nfsd/nfs4state.c | 40 +++++++++++++++++++++++++++++++++-------
+ fs/nfsd/state.h     |  2 ++
+ 2 files changed, 35 insertions(+), 7 deletions(-)
 
-diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index 8cd178f1da4c..399583b82d7c 100644
---- a/fs/nfs/nfs4state.c
-+++ b/fs/nfs/nfs4state.c
-@@ -332,6 +332,15 @@ int nfs41_discover_server_trunking(struct nfs_client *clp,
- 	}
- 	nfs4_schedule_state_manager(clp);
- 	status = nfs_wait_client_init_complete(clp);
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 5e589d00da0b..7b87c63bf919 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -2448,11 +2448,21 @@ static struct nfsd4_session *alloc_session(struct nfsd4_channel_attrs *fattrs,
+ 		return NULL;
+ 	xa_init(&new->se_slots);
+ 
+-	slot = nfsd4_alloc_slot(fattrs, 0, GFP_KERNEL);
+-	if (!slot || xa_is_err(xa_store(&new->se_slots, 0, slot, GFP_KERNEL)))
+-		goto out_free;
 +	/*
-+	 * The wait reports only that initialization finished, not
-+	 * whether it succeeded; the state manager records failures
-+	 * via nfs_mark_client_ready().  Fetch the actual status so
-+	 * the caller can fail the mount instead of proceeding with
-+	 * a client that is not ready.
++	 * The first NFSD_MIN_SLOTS_PER_SESSION slots are mandatory: a
++	 * session with fewer can deadlock state-recovery RPCs.  Allocate
++	 * them without __GFP_NORETRY and fail the whole session if one
++	 * cannot be had, so that memory pressure cannot trim a new
++	 * session below the minimum slot count.
 +	 */
-+	if (status == 0)
-+		status = nfs_client_init_status(clp);
- 	if (status < 0)
- 		nfs_put_client(clp);
- 	return status;
-@@ -2019,6 +2028,13 @@ static int nfs4_handle_reclaim_lease_error(struct nfs_client *clp, int status)
- 				__func__, -EPROTONOSUPPORT, clp->cl_hostname);
- 		return -EPROTONOSUPPORT;
- 	case -ENOSPC:
-+	case -ETOOSMALL: /* errno for CREATE_SESSION's NFS4ERR_TOOSMALL */
-+		/*
-+		 * The server will not create the session we asked for,
-+		 * and retrying cannot help.  Mark the client so that a
-+		 * mount in progress fails cleanly instead of waiting
-+		 * forever in nfs_wait_client_init_complete().
-+		 */
- 		if (clp->cl_cons_state == NFS_CS_SESSION_INITING)
- 			nfs_mark_client_ready(clp, -EIO);
- 		return -EIO;
-@@ -2299,6 +2315,7 @@ int nfs4_discover_server_trunking(struct nfs_client *clp,
- 	case 0:
- 	case -EINTR:
- 	case -ERESTARTSYS:
-+	case -EIO: /* init failed; the state manager logged the reason */
- 		break;
- 	case -ETIMEDOUT:
- 		if (clnt->cl_softrtry)
++	for (i = 0; i < NFSD_MIN_SLOTS_PER_SESSION; i++) {
++		slot = nfsd4_alloc_slot(fattrs, i, GFP_KERNEL);
++		if (!slot ||
++		    xa_is_err(xa_store(&new->se_slots, i, slot, GFP_KERNEL)))
++			goto out_free;
++	}
+ 
+-	for (i = 1; i < numslots; i++) {
++	for (; i < numslots; i++) {
+ 		const gfp_t gfp = GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN;
+ 		slot = nfsd4_alloc_slot(fattrs, i, gfp);
+ 		if (!slot)
+@@ -2471,6 +2481,8 @@ static struct nfsd4_session *alloc_session(struct nfsd4_channel_attrs *fattrs,
+ 	return new;
+ out_free:
+ 	kfree(slot);
++	while (i-- > 0)
++		kfree(xa_load(&new->se_slots, i));
+ 	xa_destroy(&new->se_slots);
+ 	kfree(new);
+ 	return NULL;
+@@ -4676,20 +4688,34 @@ nfsd4_replay_create_session(struct nfsd4_create_session *cr_ses,
+ static __be32 check_forechannel_attrs(struct nfsd4_channel_attrs *ca, struct nfsd_net *nn)
+ {
+ 	u32 maxrpc = nn->nfsd_serv->sv_max_mesg;
++	u32 maxslots;
+ 
+ 	if (ca->maxreq_sz < NFSD_MIN_REQ_HDR_SEQ_SZ)
+ 		return nfserr_toosmall;
+ 	if (ca->maxresp_sz < NFSD_MIN_RESP_HDR_SEQ_SZ)
+ 		return nfserr_toosmall;
++	/*
++	 * A single forechannel slot can deadlock state-recovery RPCs.
++	 * RFC 8881 Section 18.36.3 forbids granting more slots than the
++	 * client requested, so reject the request rather than bump it up.
++	 */
++	if (ca->maxreqs < NFSD_MIN_SLOTS_PER_SESSION)
++		return nfserr_toosmall;
+ 	ca->headerpadsz = 0;
+ 	ca->maxreq_sz = min_t(u32, ca->maxreq_sz, maxrpc);
+ 	ca->maxresp_sz = min_t(u32, ca->maxresp_sz, maxrpc);
+ 	ca->maxops = min_t(u32, ca->maxops, NFSD_MAX_OPS_PER_COMPOUND);
+ 	ca->maxresp_cached = min_t(u32, ca->maxresp_cached,
+ 			NFSD_SLOT_CACHE_SIZE + NFSD_MIN_HDR_SEQ_SZ);
+-	/* The same ceiling bounds slot table growth in nfsd4_sequence(). */
+-	ca->maxreqs = min3(ca->maxreqs, NFSD_MAX_SLOTS_PER_SESSION,
+-			   svc_serv_maxthreads(nn->nfsd_serv));
++	/*
++	 * The same ceiling bounds slot table growth in nfsd4_sequence().
++	 * Floor it at NFSD_MIN_SLOTS_PER_SESSION so that a single-threaded
++	 * nfsd cannot clamp a new session below the minimum.
++	 */
++	maxslots = clamp_t(u32, svc_serv_maxthreads(nn->nfsd_serv),
++			   NFSD_MIN_SLOTS_PER_SESSION,
++			   NFSD_MAX_SLOTS_PER_SESSION);
++	ca->maxreqs = min(ca->maxreqs, maxslots);
+ 
+ 	return nfs_ok;
+ }
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index e6def89366f1..60bfd4380082 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -395,6 +395,8 @@ static inline struct nfs4_delegation *delegstateid(struct nfs4_stid *s)
+  * A large number can be needed to get good throughput on high-latency servers.
+  */
+ #define NFSD_MAX_SLOTS_PER_SESSION	2048
++/* Minimum number of forechannel slots per session */
++#define NFSD_MIN_SLOTS_PER_SESSION	2
+ /* Maximum  session per slot cache size */
+ #define NFSD_SLOT_CACHE_SIZE		2048
+ /* Maximum number of NFSD_SLOT_CACHE_SIZE slots per session */
 -- 
 2.52.1
 
