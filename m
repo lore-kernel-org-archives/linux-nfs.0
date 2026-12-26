@@ -1,58 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299602;
-	b=bCsVvw2y16d6cvpAoPUcUGgnlG3sWIuQ8mmASEjEfitaL7vmUhdGIw4kQrzmVPsRtSjf
-	 FWue38vkKzULXPQx+qOrt7SZHFs583M5mfioDsG/AjIA2AYHhM21xU0Dnd6TcCTxNA2Cr
-	 HFNsHAK+u+KCUtvkr0JMGiioCgeOMtGKSqR1nofSmxHJIwfhNZVu4jbDv5suUjOSvekQd
-	 invZbJ1WP0pDHudctzdUbSoIzaBDhHuWnKhZ35Jz++8bGrVJC2M//vrAUphnPB4TZRIRr
-	 NAam2mnudbOW4+gIhjN/QvypTLjuk0l+d/uLsf925VnN9a1v7HsZVjc5lZxThNnDI8g==
+	t=1798300657;
+	b=C4WOTlc4wLHLzKdY0pAybP+rrTGeoTb9dKP2Q1HYVFTtr7y/3+PK8Zkwr7DnH1Xl2had
+	 tpC3m7hyHBo/4QoAbGCcNjoWrx3dSL1yWzoiUwXRHX51m8RPkH6g7WRciGXP5hqq2KIou
+	 jGSPPgaj9MgcK3/+1PNr1b29n6ua0zXrpPN3UCyht6DerpNqY9xynh+UeyxI/K8Ls1AeE
+	 QXTgBEYeIJw9+/myUFYzEOd+qJXvmQHy/Qs+45Gmpvem4qiulolIJBIiCJr05Nr8jVOhZ
+	 zqmzM6cf30C78AH6qciMgRRXLE0UClkaIltq4mtr/6mf0oww8wNpYEmzyVKlz/M9t4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299602;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c5XaNUX9VTA4/nmnLKaYpff5M3SascUIt/QUBwvEOco=;
-	b=q6E1MV6K7t8FyXK2NQLt0EdHA+nSsX3iTTmrPiZNaYW0QnaxZBzBQuvIWH6gfWxIT4C5
-	 4NHW3ml1Vm8BILXjJfY2ATxevZyZs00G17FoIliTvXmYi5we9lM7DW4DkNrKOmSBMzZyS
-	 DOrrefbJsKpiTThAjyh5IelKHS1zce+L7pudtmzJ8L2iX0bQzyElIO2q5JyHFAb9h7dkO
-	 iRf12QHvKMQQIeDaZkvlzmtcv6rvdmsORyFDoqq2Pu0qt8N8+XrxqyZJfizSacZJ23kts
-	 DVsObZ9U+Zy/1dsxz/ouf54lxRj4+MnQ8K4CjNVeJvfbGQPi19OWsaUHBXjqZ8zOBCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300657;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=X0LybZIokSE3dm63v5/ngPEb5l78z9fPGZzV7YV4tZw=;
+	b=rgK4w2LuXr/0nczZcsSv8g+Z8Fd7BAomzWTPI0wKbnjZ54YsVH4nJMJU1fI03bJse811
+	 6bMhbWHQZ1LNS5EfHyj7QbBX7HiDR0F74VyMQ1C+6AQH0vYXKWQvKOEnwbNToufs0bM98
+	 ACVD9189gfdORtEIuvGKb7lIz983qeogjdr8YSVEkxRehIyS/sHxnajB201XHvSOrrIDV
+	 koPHogAIOB/yBNatnhF5qlAUCUHzhAzCizn241OxneWpjLlvDnGdMENyfD2vGQoyEQics
+	 oVqDjcbz6WqrZMEXIE+OIEDwgVu88rfw9SXNQbXieZ3En2F05owBAky7gmlWwP0EGNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlaf6t6r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJjqd18d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B091B606A322
-	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 15:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2D3606A31A
+	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 15:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mlaf6t6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98B51F000D9;
-	Sat, 26 Dec 2026 15:40:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJjqd18d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85DF71F000DB;
+	Sat, 26 Dec 2026 15:57:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798299602;
-	bh=c5XaNUX9VTA4/nmnLKaYpff5M3SascUIt/QUBwvEOco=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mlaf6t6r9+zZAMynCzIUQquuBilc8tOfwu/EsxELXIpHgsIAzJvfu70WhFnISuGdi
-	 y9w/p3bJ3gh0NF+bJYc+FoRtWjkJlL3Y8bfPpl4C7spzGHAS162axxWzZWtxUJ8Wpz
-	 DFHfA0sFY5o9norz+gsO1Lii7oiVmV7zp4tUTZoroXNImVzVU2elrij2utHQ0TQ81l
-	 gAh6qcRsZ1XQsFB9VS0SXHkBXDKY8pIgm8DH5nx6n1IGErBqH/yJBmf92ZkvAMzJHX
-	 ZlCNB+qnu1smYTcosEse9uKdWS1SY0fLl67iY1nW3Sx+53+zMzwxC9Fvgn9edo8TqN
-	 w7gCvlsicJpIQ==
-From: Chuck Lever <cel@kernel.org>
-To: NeilBrown <neil@brown.name>,
-	Jeff Layton <jlayton@kernel.org>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <dai.ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Cc: <linux-nfs@vger.kernel.org>,
-	dwdnlzj@gmail.com
-Subject: [PATCH 3/3] NFSD: Wait for callback RPCs before releasing the backchannel svc_xprt
-Date: Sat, 26 Dec 2026 10:39:59 -0500
-Message-ID: <20261226153959.1898064-3-cel@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261226153959.1898064-1-cel@kernel.org>
-References: <20261226153959.1898064-1-cel@kernel.org>
+	s=k20260515; t=1798300656;
+	bh=X0LybZIokSE3dm63v5/ngPEb5l78z9fPGZzV7YV4tZw=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=CJjqd18dxGijw3zsFEjU3pjzKLYUPS6coKYqjh5l+lLmtpH3+lxVyKhhDPIgqwRSx
+	 MFpUc1Oql3YhliWjS69Q7DnPBseQTj+3OIyScsBIss1pAgq5KV2nzmcan3oWijew/9
+	 BIhoZLCfjGxZQuo4i+K6cT7G5dkOPs09tw2nO/9fkDdXKHBGDBr0WfFD406pkYm8JV
+	 tNUlHChyqWrDl5/qZSvD8I9aPe62ApymQazAyS5QfmcHIl2lHr1Nzlv3DPgBj4BjE9
+	 ILusOEawbm2DvP8YSQ28PCCgxmtyMBw0h1ddtmHY0eQVOtLt3oFRwD1Kk7ZUF0fYoY
+	 xT3bXWSlletcQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id C989CF40066;
+	Sat, 26 Dec 2026 10:57:35 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 10:57:35 -0500
+X-ME-Sender: <xms:7-Mva782k6hiO9ToaK7LZUIXD7evOuiBlFkWFsgb2YQqbegpU1cf2Q>
+    <xme:7-Mvayi9gP_tCDW31iVI0i2E2SffDHrwP3UWFUcPc1GAE_HeKKy50tvN9rWv-6wFu
+    rDUtVF_W8L2ibCa5oN7N7_7ZtnvECddO4TbOVxt7v1hmDpKST-YbsB_>
+X-ME-Proxy-Cause: dmFkZTGKtBeIDxn2U8j4OoiptZvheOraZvwhyhXG4BeKXbiN1A5uu4N5HDdxXgtO5oN4aM
+    aR0bU0UDXU5Vpi+ZMFS4Lyz3OAbP6ORYouT1B1q4hGQzWh5Q8VxwxYK17/NjF3vJeuV6n+
+    P1ynLI4T/I4oTTiqx26mt5mNPsbXtNt+H5xtUjU7dsdlPNXpY+kLVKR2NsSrmToJ7XBell
+    9l5hCJ5US4+LQyDF5fGp+7/YC2QgpElq+sNy6IEWHe3c0vDA33ABKX+Q3G11TO2iO6c+Rx
+    HoG4TZBNYjdEWC+aD01VutTeojqS4/+OXvrHMyGhgLUCrmdRBnxHSvxbgePO4gdi4vjfOK
+    Ux6zMsqzDUi0PSrjbAktLW1wIhDk3Bfje6Mm4b/HUgjG8z2z3QjZsmk4Llo2gCMSZvbY1X
+    Q3nKLK61ipXLDU5fypYrERO2dodbVmsY6lAO6qBP7LhVFkFq4oNdh9VXJJ0odQGjAmwaJ3
+    2gH7OEoZnJXLGDazlg0VbsdQvRNafu0ElwJfpVXqYqAZ7XMEbAUynLSRQOHFMD0LPJaoeJ
+    R82OG42x2NCwlYKO1E658nOVlpR+uMTy8J1+SP58NkGr2mxdWavQ2Wyi2bzD3AOYllBb7v
+    GiRtnXr56oU852+/mFW4gNt6FuMCjn3+zMnq3ldA1U+EhmLeBeJ9hqjQMvPA
+X-ME-Proxy: <xmx:7-Mva7LQj2kY-eLx-L_Rvo1dHMwKHh4jt1xF33DSPoiGDF-qCQVQMg>
+    <xmx:7-Mva1I_1sBjgQjMMC37-VBd-dxlkhAd-wk_UoQivJQBSFhleua4vA>
+    <xmx:7-Mva-gKdaeOhWo46AIqAIX5o2vD_n1ec7z1vzAfezzcls1oM0BT9A>
+    <xmx:7-Mva3Ml9HTHMiwaBmAsK3Nc_wcQ2ANxSWYRA2dBDe7ztCgkmvkGuw>
+    <xmx:7-MvaxoGGO-r4uICDyXMvYiqmzEiOVUjEtSS_-VtpFfUjMb4CSQ5Cn4s>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id AB39F78101A; Sat, 26 Dec 2026 10:57:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -62,269 +77,35 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A76Lf7sXhiFN
+Date: Sat, 26 Dec 2026 10:57:15 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Sasha Levin" <sashal@kernel.org>, "Greg KH" <greg@kroah.com>,
+ "Mike Snitzer" <snitzer@kernel.org>
+Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
+ "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>
+Message-Id: <c35d24ab-73c2-44be-b764-e7bcca4b2ff8@app.fastmail.com>
+In-Reply-To: <2026-12-24-1-daily-reply-0006@kernel.org>
+References: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
+ <2026-12-24-1-daily-reply-0006@kernel.org>
+Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
+ nfsd_unlink()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-bc_send_request() uses the svc_xprt named by rpc_xprt->bc_xprt without
-taking a reference. The reference in cl_cb_conn.cb_xprt keeps that
-svc_xprt valid, and nfsd4_process_cb_update() puts the reference once
-rpc_shutdown_client() returns. Commit e0537c9f828d ("SUNRPC: only put
-task on cl_tasks list after the RPC call slot is reserved.") made
-rpc_shutdown_client() wait at most one second for an rpc_task that has
-not yet reserved an rpc_rqst. A callback that reserves its rpc_rqst
-after rpc_shutdown_client() gives up can call bc_send_request() when
-the svc_xprt has already been freed.
+On Thu, Dec 24, 2026, at 4:51 PM, Sasha Levin wrote:
+> On Wed, Dec 23, 2026 at 09:48:46AM -0500, Chuck Lever wrote:
+>> Hi Greg, where do we stand with this?
+>>
+>> Applying those seven patches to v6.18 might work, but the older two
+>> LTS kernels should get Mike's surgical fix, IMO.
+>
+> Queued Mike's fix for 6.18, 6.12 and 6.6, thanks.
 
-The window was found by code inspection and has not been reproduced.
-The connection has to close after the late rpc_task finds the rpc_xprt
-connected.
+Thank you, Sasha!
 
-Count each nfs4_client's callback rpc_tasks, and wait until the count
-is zero before calling rpc_shutdown_client(). Record each callback's
-rpc_task when the rpc_task first runs nfsd4_cb_prepare(), and signal
-each recorded rpc_task. Have nfsd4_cb_prepare() end an rpc_task that
-starts later instead of letting it wait for a session slot. NFSD
-requeues a callback ended either way, as it does when there is no
-session. NFSv4.0 callbacks do not use a svc_xprt, so shutdown of an
-NFSv4.0 callback client does not change.
 
-rpc_killall_tasks() does not reach an rpc_task that waits on
-xprt->backlog for an rpc_rqst, and every nfs4_client with a session on
-the connection shares that queue. A loop that relies on
-rpc_killall_tasks() waits for the callbacks of those other
-nfs4_clients to time out. nfsd4_probe_callback_sync() flushes
-cl_callback_wq, so an nfsd thread processing CREATE_SESSION,
-BIND_CONN_TO_SESSION, or DESTROY_SESSION waits as long. Export
-rpc_signal_task() so that NFSD can end an rpc_task on any queue.
-
-The wait does not have a time limit, since giving up would release the
-svc_xprt under a running rpc_task.
-
-Fixes: e0537c9f828d ("SUNRPC: only put task on cl_tasks list after the RPC call slot is reserved.")
-Signed-off-by: Chuck Lever <cel@kernel.org>
----
- fs/nfsd/nfs4callback.c | 83 +++++++++++++++++++++++++++++++++++++++++-
- fs/nfsd/nfs4state.c    |  1 +
- fs/nfsd/state.h        | 10 +++++
- net/sunrpc/sched.c     |  8 ++++
- 4 files changed, 100 insertions(+), 2 deletions(-)
-
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index 0e8fc8b41679..01af99ff7bff 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1201,6 +1201,42 @@ static void nfsd41_cb_inflight_end(struct nfs4_client *clp)
- 	atomic_dec_and_wake_up(&clp->cl_cb_inflight);
- }
- 
-+static void nfsd4_cb_task_end(struct nfs4_client *clp)
-+{
-+	atomic_dec(&clp->cl_cb_tasks);
-+	/* Order the decrement ahead of wake_up_var()'s test for a waiter */
-+	smp_mb__after_atomic();
-+	wake_up_var(&clp->cl_cb_tasks);
-+}
-+
-+/*
-+ * nfsd4_cb_prepare() tests NFSD4_CLIENT_CB_SHUTDOWN after cl_lock is dropped
-+ * here, so a task that nfsd4_end_cb_tasks() does not find on cl_cb_task_list
-+ * sees the flag.
-+ */
-+static void nfsd4_cb_task_track(struct nfsd4_callback *cb,
-+				struct rpc_task *task)
-+{
-+	struct nfs4_client *clp = cb->cb_clp;
-+
-+	spin_lock(&clp->cl_lock);
-+	if (list_empty(&cb->cb_task_link)) {
-+		cb->cb_task = task;
-+		list_add(&cb->cb_task_link, &clp->cl_cb_task_list);
-+	}
-+	spin_unlock(&clp->cl_lock);
-+}
-+
-+static void nfsd4_cb_task_untrack(struct nfsd4_callback *cb)
-+{
-+	struct nfs4_client *clp = cb->cb_clp;
-+
-+	spin_lock(&clp->cl_lock);
-+	list_del_init(&cb->cb_task_link);
-+	cb->cb_task = NULL;
-+	spin_unlock(&clp->cl_lock);
-+}
-+
- static void nfsd41_cb_inflight_wait_complete(struct nfs4_client *clp)
- {
- 	wait_var_event(&clp->cl_cb_inflight,
-@@ -1336,6 +1372,9 @@ static void nfsd4_cb_probe_release(void *calldata)
- {
- 	struct nfs4_client *clp = container_of(calldata, struct nfs4_client, cl_cb_null);
- 
-+	/* nfsd41_cb_inflight_end() can let the nfs4_client be freed */
-+	nfsd4_cb_task_end(clp);
-+
- 	/*
- 	 * nfsd4_cb_probe_done() does not run when rpc_call_async()
- 	 * fails. Outside the probe's own work item, a later probe can already
-@@ -1613,7 +1652,9 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
- 	cb->cb_seq_status = 1;
- 	cb->cb_status = 0;
- 	if (minorversion) {
--		if (!rcu_access_pointer(clp->cl_cb_session)) {
-+		nfsd4_cb_task_track(cb, task);
-+		if (test_bit(NFSD4_CLIENT_CB_SHUTDOWN, &clp->cl_flags) ||
-+		    !rcu_access_pointer(clp->cl_cb_session)) {
- 			rpc_exit(task, -EIO);
- 			return;
- 		}
-@@ -1768,8 +1809,12 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- static void nfsd4_cb_release(void *calldata)
- {
- 	struct nfsd4_callback *cb = calldata;
-+	struct nfs4_client *clp = cb->cb_clp;
- 
--	trace_nfsd_cb_rpc_release(cb->cb_clp);
-+	trace_nfsd_cb_rpc_release(clp);
-+
-+	nfsd4_cb_task_untrack(cb);
-+	nfsd4_cb_task_end(clp);
- 
- 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
- 		nfsd4_queue_cb(cb);
-@@ -1817,6 +1862,35 @@ static struct nfsd4_conn * __nfsd4_find_backchannel(struct nfs4_client *clp)
- 	return NULL;
- }
- 
-+/*
-+ * rpc_shutdown_client() gives up after one second on an rpc_task that is not
-+ * on cl_tasks. Such a task can still use the svc_xprt, so end every callback
-+ * task before the caller releases cb_xprt. cl_callback_wq is ordered, so no
-+ * task starts during the loop.
-+ *
-+ * rpc_killall_tasks() does not reach a task that waits on xprt->backlog for
-+ * an rpc_rqst. Every nfs4_client on the connection shares that queue, so
-+ * signal each task directly.
-+ */
-+static void nfsd4_end_cb_tasks(struct nfs4_client *clp)
-+{
-+	struct nfsd4_callback *cb;
-+	int tasks;
-+
-+	set_bit(NFSD4_CLIENT_CB_SHUTDOWN, &clp->cl_flags);
-+	while ((tasks = atomic_read(&clp->cl_cb_tasks))) {
-+		spin_lock(&clp->cl_lock);
-+		list_for_each_entry(cb, &clp->cl_cb_task_list, cb_task_link)
-+			rpc_signal_task(cb->cb_task);
-+		spin_unlock(&clp->cl_lock);
-+		/* Not expected to time out: see nfsd4_cb_task_track() */
-+		wait_var_event_timeout(&clp->cl_cb_tasks,
-+				       atomic_read(&clp->cl_cb_tasks) != tasks,
-+				       HZ);
-+	}
-+	clear_bit(NFSD4_CLIENT_CB_SHUTDOWN, &clp->cl_flags);
-+}
-+
- /*
-  * Note there isn't a lot of locking in this code; instead we depend on
-  * the fact that it is run from clp->cl_callback_wq, which won't run two
-@@ -1848,6 +1922,8 @@ static void nfsd4_process_cb_update(struct nfsd4_callback *cb)
- 	 */
- 	if (clp->cl_cb_client) {
- 		trace_nfsd_cb_bc_shutdown(clp, cb);
-+		if (clp->cl_cb_conn.cb_xprt)
-+			nfsd4_end_cb_tasks(clp);
- 		rpc_shutdown_client(clp->cl_cb_client);
- 		clp->cl_cb_client = NULL;
- 		put_cred(clp->cl_cb_cred);
-@@ -1936,6 +2012,7 @@ nfsd4_run_cb_work(struct work_struct *work)
- 
- 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
- 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
-+	atomic_inc(&clp->cl_cb_tasks);
- 	/* On failure, the release callback has already disposed of cb. */
- 	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
- 		       cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
-@@ -1953,6 +2030,8 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
- 	INIT_WORK(&cb->cb_work, nfsd4_run_cb_work);
- 	cb->cb_status = 0;
- 	cb->cb_held_slot = -1;
-+	cb->cb_task = NULL;
-+	INIT_LIST_HEAD(&cb->cb_task_link);
- 	cb->cb_nr_referring_call_list = 0;
- 	INIT_LIST_HEAD(&cb->cb_referring_call_list);
- }
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index b036765b448c..7fa45ef8656f 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -2771,6 +2771,7 @@ static struct nfs4_client *alloc_client(struct xdr_netobj name,
- 	mutex_init(&clp->cl_fence_mutex);
- #endif
- 	INIT_LIST_HEAD(&clp->async_copies);
-+	INIT_LIST_HEAD(&clp->cl_cb_task_list);
- 	spin_lock_init(&clp->async_lock);
- 	spin_lock_init(&clp->cl_lock);
- 	rpc_init_wait_queue(&clp->cl_cb_waitq, "Backchannel slot table");
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 87898ab13c9a..65f20293dc8c 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -116,6 +116,10 @@ struct nfsd4_callback {
- 
- 	int cb_nr_referring_call_list;
- 	struct list_head cb_referring_call_list;
-+
-+	/* cb_clp->cl_lock protects cb_task and cb_task_link */
-+	struct rpc_task *cb_task;
-+	struct list_head cb_task_link;
- };
- 
- struct nfsd4_callback_ops {
-@@ -609,6 +613,8 @@ struct nfs4_client {
- 					 1 << NFSD4_CLIENT_CB_KILL)
- /* nfsd4_retry_probe() resends a CB_NULL probe that got no rpc_task */
- #define NFSD4_CLIENT_CB_REPROBE		(6)
-+/* While set, nfsd4_cb_prepare() ends each callback rpc_task with -EIO */
-+#define NFSD4_CLIENT_CB_SHUTDOWN	(7)
- 	unsigned long		cl_flags;
- 
- 	struct workqueue_struct *cl_callback_wq;
-@@ -648,6 +654,10 @@ struct nfs4_client {
- 	struct list_head	async_copies;	/* list of async copies */
- 	spinlock_t		async_lock;	/* lock for async copies */
- 	atomic_t		cl_cb_inflight;	/* Outstanding callbacks */
-+	/* Callback rpc_tasks not yet released */
-+	atomic_t		cl_cb_tasks;
-+	/* Callbacks whose rpc_task has run nfsd4_cb_prepare(), under cl_lock */
-+	struct list_head	cl_cb_task_list;
- 
- 	unsigned int		cl_state;
- 	atomic_t		cl_delegs_in_recall;
-diff --git a/net/sunrpc/sched.c b/net/sunrpc/sched.c
-index 016f16ca5779..f96f53962362 100644
---- a/net/sunrpc/sched.c
-+++ b/net/sunrpc/sched.c
-@@ -854,6 +854,13 @@ void rpc_exit_task(struct rpc_task *task)
- 	}
- }
- 
-+/**
-+ * rpc_signal_task - end an rpc_task with -ERESTARTSYS
-+ * @task: task to end; the caller prevents its release during the call
-+ *
-+ * Wakes @task when it sleeps on an rpc_wait_queue. Has no effect on a task
-+ * that is not active or that already carries an RPC status.
-+ */
- void rpc_signal_task(struct rpc_task *task)
- {
- 	struct rpc_wait_queue *queue;
-@@ -868,6 +875,7 @@ void rpc_signal_task(struct rpc_task *task)
- 	if (queue)
- 		rpc_wake_up_queued_task(queue, task);
- }
-+EXPORT_SYMBOL_GPL(rpc_signal_task);
- 
- void rpc_task_try_cancel(struct rpc_task *task, int error)
- {
 -- 
-2.56.1
-
+Chuck Lever
