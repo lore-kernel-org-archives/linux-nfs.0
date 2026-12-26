@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798300657;
-	b=C4WOTlc4wLHLzKdY0pAybP+rrTGeoTb9dKP2Q1HYVFTtr7y/3+PK8Zkwr7DnH1Xl2had
-	 tpC3m7hyHBo/4QoAbGCcNjoWrx3dSL1yWzoiUwXRHX51m8RPkH6g7WRciGXP5hqq2KIou
-	 jGSPPgaj9MgcK3/+1PNr1b29n6ua0zXrpPN3UCyht6DerpNqY9xynh+UeyxI/K8Ls1AeE
-	 QXTgBEYeIJw9+/myUFYzEOd+qJXvmQHy/Qs+45Gmpvem4qiulolIJBIiCJr05Nr8jVOhZ
-	 zqmzM6cf30C78AH6qciMgRRXLE0UClkaIltq4mtr/6mf0oww8wNpYEmzyVKlz/M9t4Q==
+	t=1798302773;
+	b=JHJyHPh0F318KVkgM7WKaK7tyq0EvIKDBY7iLVKoyX+x3DVyRWl3B0+oI9iXekP8QZP4
+	 vlXbAqPIMJ/tQM7GgXSs5uARhoyAYpsnjFidZ4Hvnl/ypK7Lnkq0uT++6gbo+N6LIMOi9
+	 2e75r9PSqADLd0tkxCriBloANnzAxFabnghmEQMyuwNiKZlGRJo3rfIAwt93GfoFEgEGu
+	 PmVDBNykiRj7AKDlTBGnZiAGyu+6NB+XetpUB4USILcH3lBYA56Ly7opJHMcMuEopWN9I
+	 bcNiCyz2+GzCFYyblUIXFBeVsE1a4eqaCq5kR3twlv/aA8mtvYMSDYN6ine1eKXyOIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798300657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302773;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=X0LybZIokSE3dm63v5/ngPEb5l78z9fPGZzV7YV4tZw=;
-	b=rgK4w2LuXr/0nczZcsSv8g+Z8Fd7BAomzWTPI0wKbnjZ54YsVH4nJMJU1fI03bJse811
-	 6bMhbWHQZ1LNS5EfHyj7QbBX7HiDR0F74VyMQ1C+6AQH0vYXKWQvKOEnwbNToufs0bM98
-	 ACVD9189gfdORtEIuvGKb7lIz983qeogjdr8YSVEkxRehIyS/sHxnajB201XHvSOrrIDV
-	 koPHogAIOB/yBNatnhF5qlAUCUHzhAzCizn241OxneWpjLlvDnGdMENyfD2vGQoyEQics
-	 oVqDjcbz6WqrZMEXIE+OIEDwgVu88rfw9SXNQbXieZ3En2F05owBAky7gmlWwP0EGNQ==
+	bh=qFExx9Ylp8UM+6fL0XSUeydFpH8cildF1ju9pt+kun0=;
+	b=M6tKnK0hLtrrKsOd3l2NQ2RpoSuB3wRU4SiyQh+hq+YqAXW89ckOhKJPc+nwpUKWtNtu
+	 z6wlYyWZtS69f1gRugPwZRa2DwYIM7oBS7bAB7rJAj5mQzlrnZVcxb6vofwBqef1RZnJ9
+	 TLEcR8H6nn60dQJjH2/r8NqsXKGcudLZNRX/Q2fpsCoAT98inzGP6SHjPoiysuLU+oECo
+	 zWdSWEkUv/SDpUItm093mJ+c7YzJQovOEzOGDJZVkEwPDmIXjouJ///J/z4ec97lSpxEC
+	 pgD5jeZa41tkdhaM5rpxuG7qrZjEHsR6QF2AlHl3gmTYGRMM1indfm/CXajcLMg0/kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJjqd18d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfDs37of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2D3606A31A
-	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 15:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB800606A326
+	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 16:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJjqd18d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85DF71F000DB;
-	Sat, 26 Dec 2026 15:57:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfDs37of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2B01F000DE
+	for <linux-nfs@vger.kernel.org>; Sat, 26 Dec 2026 16:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798300656;
-	bh=X0LybZIokSE3dm63v5/ngPEb5l78z9fPGZzV7YV4tZw=;
+	s=k20260515; t=1798302773;
+	bh=qFExx9Ylp8UM+6fL0XSUeydFpH8cildF1ju9pt+kun0=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=CJjqd18dxGijw3zsFEjU3pjzKLYUPS6coKYqjh5l+lLmtpH3+lxVyKhhDPIgqwRSx
-	 MFpUc1Oql3YhliWjS69Q7DnPBseQTj+3OIyScsBIss1pAgq5KV2nzmcan3oWijew/9
-	 BIhoZLCfjGxZQuo4i+K6cT7G5dkOPs09tw2nO/9fkDdXKHBGDBr0WfFD406pkYm8JV
-	 tNUlHChyqWrDl5/qZSvD8I9aPe62ApymQazAyS5QfmcHIl2lHr1Nzlv3DPgBj4BjE9
-	 ILusOEawbm2DvP8YSQ28PCCgxmtyMBw0h1ddtmHY0eQVOtLt3oFRwD1Kk7ZUF0fYoY
-	 xT3bXWSlletcQ==
+	b=mfDs37ofoSW4i0I97w3Gn4sXCBhl2RKY32qGFc26436rSnszhiaxEVzQkmerR++hQ
+	 WoJgJiXMHzucoSsz4/f2KJ0M4EAw3LAgnV7oauR9+xfDEas0bFKC/MFA/W7mxF3dBG
+	 PpTYSF/82PTH7jaHicU2zNmrQAQVyb7NotMhYFebO5HUXJEBjCYCYGvhizozDNnc7K
+	 3p/LNXpVLV3KWgFrHxDddaD1tbIAyHb1+Lb736UoOUb5mNci8ukrTokAJeTua9y11L
+	 znZx2nzmxRKvZZOf2o3C7/eswMCjSUoBL9tphBb4s/yVeaR/SzGCK31uZgi+8wiPmP
+	 yLv35HWn6QIrg==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id C989CF40066;
-	Sat, 26 Dec 2026 10:57:35 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id CDA85F40066;
+	Sat, 26 Dec 2026 11:32:52 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 10:57:35 -0500
-X-ME-Sender: <xms:7-Mva782k6hiO9ToaK7LZUIXD7evOuiBlFkWFsgb2YQqbegpU1cf2Q>
-    <xme:7-Mvayi9gP_tCDW31iVI0i2E2SffDHrwP3UWFUcPc1GAE_HeKKy50tvN9rWv-6wFu
-    rDUtVF_W8L2ibCa5oN7N7_7ZtnvECddO4TbOVxt7v1hmDpKST-YbsB_>
-X-ME-Proxy-Cause: dmFkZTGKtBeIDxn2U8j4OoiptZvheOraZvwhyhXG4BeKXbiN1A5uu4N5HDdxXgtO5oN4aM
-    aR0bU0UDXU5Vpi+ZMFS4Lyz3OAbP6ORYouT1B1q4hGQzWh5Q8VxwxYK17/NjF3vJeuV6n+
-    P1ynLI4T/I4oTTiqx26mt5mNPsbXtNt+H5xtUjU7dsdlPNXpY+kLVKR2NsSrmToJ7XBell
-    9l5hCJ5US4+LQyDF5fGp+7/YC2QgpElq+sNy6IEWHe3c0vDA33ABKX+Q3G11TO2iO6c+Rx
-    HoG4TZBNYjdEWC+aD01VutTeojqS4/+OXvrHMyGhgLUCrmdRBnxHSvxbgePO4gdi4vjfOK
-    Ux6zMsqzDUi0PSrjbAktLW1wIhDk3Bfje6Mm4b/HUgjG8z2z3QjZsmk4Llo2gCMSZvbY1X
-    Q3nKLK61ipXLDU5fypYrERO2dodbVmsY6lAO6qBP7LhVFkFq4oNdh9VXJJ0odQGjAmwaJ3
-    2gH7OEoZnJXLGDazlg0VbsdQvRNafu0ElwJfpVXqYqAZ7XMEbAUynLSRQOHFMD0LPJaoeJ
-    R82OG42x2NCwlYKO1E658nOVlpR+uMTy8J1+SP58NkGr2mxdWavQ2Wyi2bzD3AOYllBb7v
-    GiRtnXr56oU852+/mFW4gNt6FuMCjn3+zMnq3ldA1U+EhmLeBeJ9hqjQMvPA
-X-ME-Proxy: <xmx:7-Mva7LQj2kY-eLx-L_Rvo1dHMwKHh4jt1xF33DSPoiGDF-qCQVQMg>
-    <xmx:7-Mva1I_1sBjgQjMMC37-VBd-dxlkhAd-wk_UoQivJQBSFhleua4vA>
-    <xmx:7-Mva-gKdaeOhWo46AIqAIX5o2vD_n1ec7z1vzAfezzcls1oM0BT9A>
-    <xmx:7-Mva3Ml9HTHMiwaBmAsK3Nc_wcQ2ANxSWYRA2dBDe7ztCgkmvkGuw>
-    <xmx:7-MvaxoGGO-r4uICDyXMvYiqmzEiOVUjEtSS_-VtpFfUjMb4CSQ5Cn4s>
+  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 11:32:52 -0500
+X-ME-Sender: <xms:NOwvazTuE2MQDk1UTytcDJ3GiLwZIGl6h5Vl9n8K9PlOgWTUUwTOhg>
+    <xme:NOwva_n3_aI7TFr4TO9vCO4Y6k7DWDXRMgZYi_8iqLfdKHIPCAsdP4mZqDfkOzDDX
+    xeZDf_5LWvqpK1o7Lp9jf_yGD-ZL7ntb1Gxg1D5LaxlknOztJeUk17F>
+X-ME-Proxy-Cause: dmFkZTF9GM8VhDLF5OH+4/JGexYkDXFqwVrTxAt7dHRigHygbBdGnh1TMvu4FIYkDMzvd+
+    b54xBO6sEMp2BthlAczYi5OtBHFhGyPPjGSBLjOdkW7j2+wKJlw3AekSfhRJfpSq0BSCYq
+    lWY/uBTsvN5FyU4mkM2v5ksUl274uhG+a3J5QPiBGHE+el53/DCjvLzWvTlIhyLNk+Zjqu
+    7NViuedLkj3yNqJ0M3GnwpUy2Rd2NZJkCbiXuikA4NVIvZLW445O1wu6as3jcacqiSJISw
+    E0Gchk95e33ZBSdToorAYpF2X6+rpLp8S39/Bo5FPg5U7ip1+zrGjZhtOKzw3SzqLojBP2
+    Jj0mfnmw/242UT/YFXAy3VS4jzpPqv4tdqqGnCHHSDdnmb95xidBJ59TshjCj+i5Zjrwkw
+    SiXIcaOLMDOiBM+4FrmITZb8bAXD3nlNDPBn8JImPkGTO761Be1l2sogT+D4adch/lSHeR
+    hk+V6bBBEjzOwcbtwbrMBVRejGmCHqF9zZFfjjs5JmVXtpdNjwrj7hnhGU/vRioDzcWIi9
+    p5E0QqRF170TH5Wf5FVij25YaAinqX119BzL1dHqn7m3hviiO8pqftedlw/huuI5CXriKc
+    9m09q27U/EzfG0envGofeFtPgG7TL8sgpG7jZZEqsMC23jj4f9TrSh9pkXkw
+X-ME-Proxy: <xmx:NOwva-tW7w-2NO041o1ToeMQuE9cau-tk_hU-as_Z-nTzqXsURtTWQ>
+    <xmx:NOwva7OnbaRBdA_eGFsMDYwyW1S_w3pbgTcKxLAozrNSGfsYDWv0EA>
+    <xmx:NOwva820wMRvzO19kwIgFYy6TuW6ZNIBvQuLyJGLdegx1f1me2R_4A>
+    <xmx:NOwva3OqCmb5MOW6PrzU7CDFMaW6urgUGWGfmao7vu49uf11sxIaZw>
+    <xmx:NOwva83uhFGi5BPAdYXeAeHs5RZ9Vy0LGGrMenyRlIOryrJqw5CV3bnM>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id AB39F78101A; Sat, 26 Dec 2026 10:57:35 -0500 (EST)
+	id B7A0B78103C; Sat, 26 Dec 2026 11:32:52 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
@@ -77,34 +77,91 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A76Lf7sXhiFN
-Date: Sat, 26 Dec 2026 10:57:15 -0500
+X-ThreadId: AeMjIuMjB5Sc
+Date: Sat, 26 Dec 2026 11:32:32 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: "Sasha Levin" <sashal@kernel.org>, "Greg KH" <greg@kroah.com>,
- "Mike Snitzer" <snitzer@kernel.org>
-Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
- "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>
-Message-Id: <c35d24ab-73c2-44be-b764-e7bcca4b2ff8@app.fastmail.com>
-In-Reply-To: <2026-12-24-1-daily-reply-0006@kernel.org>
-References: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
- <2026-12-24-1-daily-reply-0006@kernel.org>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
- nfsd_unlink()
+To: "Zorro Lang" <zlang@kernel.org>
+Cc: linux-nfs@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>
+Message-Id: <b053f9f7-527e-4803-be8e-043e45c89f9a@slotpi15m67>
+In-Reply-To: <20261226103025.1987656-1-zlang@kernel.org>
+References: <20261226103025.1987656-1-zlang@kernel.org>
+Subject: Re: [PATCH] NFSD: Require at least two slots for new NFSv4.1+ sessions
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 24, 2026, at 4:51 PM, Sasha Levin wrote:
-> On Wed, Dec 23, 2026 at 09:48:46AM -0500, Chuck Lever wrote:
->> Hi Greg, where do we stand with this?
->>
->> Applying those seven patches to v6.18 might work, but the older two
->> LTS kernels should get Mike's surgical fix, IMO.
+On Sat, Dec 26, 2026, Zorro Lang wrote:
+> Require at least NFSD_MIN_SLOTS_PER_SESSION (2) slots for every new
+> forechannel session:
 >
-> Queued Mike's fix for 6.18, 6.12 and 6.6, thanks.
+>  * Reject ca_maxrequests < 2 with NFS4ERR_TOOSMALL (RFC 8881 Section
+>    18.36.3 forbids granting more slots than requested).
 
-Thank you, Sasha!
+I agreed to NFS4ERR_TOOSMALL in the earlier thread, but I should have
+checked the RFC first. I don't find that prohibition in Section
+18.36.3. For ca_maxrequests, the RFC permits the server to change the
+fore channel value in either direction:
+
+   ca_maxrequests:
+      The maximum number of concurrent COMPOUND or CB_COMPOUND
+      requests the requester will send on the session.  Subsequent
+      requests will each be assigned a slot identifier by the
+      requester within the range zero to ca_maxrequests - 1
+      inclusive.  For the backchannel, the server MUST NOT change the
+      value the client offers.  For the fore channel, the server MAY
+      change the requested value.
+
+The "MAY decrease this value, but MUST NOT increase it" language in
+that section applies to ca_headerpadsize, ca_maxrequestsize,
+ca_maxresponsesize, ca_maxresponsesize_cached, and ca_rdma_ird. It
+does not appear under ca_maxrequests.
+
+
+> @@ -4676,20 +4688,34 @@ nfsd4_replay_create_session(struct nfsd4_create_session *cr_ses,
+>  static __be32 check_forechannel_attrs(struct nfsd4_channel_attrs *ca, struct nfsd_net *nn)
+>  {
+>  	u32 maxrpc = nn->nfsd_serv->sv_max_mesg;
+> +	u32 maxslots;
+>
+>  	if (ca->maxreq_sz < NFSD_MIN_REQ_HDR_SEQ_SZ)
+>  		return nfserr_toosmall;
+>  	if (ca->maxresp_sz < NFSD_MIN_RESP_HDR_SEQ_SZ)
+>  		return nfserr_toosmall;
+> +	/*
+> +	 * A single forechannel slot can deadlock state-recovery RPCs.
+> +	 * RFC 8881 Section 18.36.3 forbids granting more slots than the
+> +	 * client requested, so reject the request rather than bump it up.
+> +	 */
+> +	if (ca->maxreqs < NFSD_MIN_SLOTS_PER_SESSION)
+> +		return nfserr_toosmall;
+
+After reading the relevant RFC passages, I wonder if NFS4ERR_TOOSMALL
+is the right status code for this case.
+
+Section 15.1.1.7 defines NFS4ERR_TOOSMALL for returned data that cannot
+fit within a limit the client specified. Section 18.36.3 recommends it
+in a CREATE_SESSION reply only when ca_maxresponsesize is too small for
+the replier to send any response. A slot count is not a size limit on
+returned data.
+
+The Linux NFS client does not handle this status from CREATE_SESSION.
+
+Since the RFC permits the server to raise ca_maxrequests, can
+check_forechannel_attrs() raise a request for fewer than two slots
+instead of rejecting it? Something like:
+
+	maxslots = clamp_t(u32, svc_serv_maxthreads(nn->nfsd_serv),
+			   NFSD_MIN_SLOTS_PER_SESSION,
+			   NFSD_MAX_SLOTS_PER_SESSION);
+	ca->maxreqs = clamp(ca->maxreqs, NFSD_MIN_SLOTS_PER_SESSION,
+			    maxslots);
+
+nfs4_verify_fore_channel_attrs() accepts a max_reqs larger than the
+client sent, and nfs4_setup_session_slot_tables() sizes the slot table
+from the CREATE_SESSION reply.
+
+NFSD already grants more slots than a client requested. For example,
+nfsd4_sequence() can increase se_fchannel.maxreqs up to the thread
+ceiling without consulting the ca_maxrequests value from CREATE_SESSION.
 
 
 -- 
