@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477033;
-	b=jCmA9RGPE/L0sbusGQNYWWxrfzqpoPASJC6IararzOOy0NP5n/bhTzhHV/u+7cJXwyun
-	 5JKlwwPt9+rVa9Mtb1KUwDOv2OQ03jWhai3BLEK/4+PVxFavhMZhWA6WYA/Lxeafg8aju
-	 FU6xFPSXsG+tDrcHwxw2M78Z+H6PUNCh4mAbJTvDxXayr2CIvP2K/3tYbWKcU8Dxzc2zM
-	 JXMahBitlJy+4xnamoy1Z2oyW8gQUpb886sL8Fo1NlBUt3/KWJvek/fsepRWz7KwfOp6O
-	 G8s95yxVelk1HG/5QbKjQexwg8boPlECKSM64uJOg+0ndNs0m9l2XMn//cBUUmIIjLg==
+	t=1798477035;
+	b=waDLaRVbfdl9/1+FPylN/hXUfjyjXMthyj38o0PEJcQqR72USXSaqDUd1lVXzJnbGBwm
+	 9D/ByJa0M+FHlTqcVSkrknJZt+Wy9j76ArSZBeWzk8ux/QoieRZ0WCKweOeBGfCgtvB1+
+	 DWLtvGlDCUPJ73Gt9//KVNSwVvxbAaZ/b46eYXBYRXDWJjQaBJahevcV8B2o6ynFfDSZl
+	 fSbJcWpZ+LoipygiSA/0ILBN36UgTN5QJtpfWSYxEL4j2slvUnbh8GeeGlNc7JfENkZys
+	 +Il9o5/MB97s35db2nHWNJZYfOkhY57J0KTEE4dKWjJFNcDUeoV0vE6Vsmon3Ybr1Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kkh+n6nb6KqutjEOa7v3kXYNHw5rPCaHAieOI54WxoY=;
-	b=0qwhGB8t+UCYT0mTULdY4LV/Slk1cpaTyiy9W+ihCbr0OF7XiX3vLTyZ/rbf5jli/X40
-	 d+QbePCC0f9GjBCCCGBhFga1XaO9lbImqonaCWHcjH7QFKN9krLIbtElvTm5PG8fUN52g
-	 LS8WPsg7602mtyWWAbjL6MpakBEMYW86YJt6UG5kFsEb0CCJJdQaiNJNWnPJrbUBOiufh
-	 hwZ7L4zLbawnveR1EeiO/u9mGEB0CzZFSfIGGmDf26othGgt+XEj0uIfd78+sXB/hEQkp
-	 f9WcoJUsngt87xd4QBbYpI9M7r7MJhHNGK8DqFsCBUq74y7wdYKjTe+JQlKrv6aKJvA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/nRMlXo5TUcNTOKMni6nm7B7sNlYxthQKwvewr/0OaM=;
+	b=3D+GhiE4jdkHYPYHePUWAWLUULsLybKCAeTKgYBYZ27gsAqWBH6WV3YKJ+b0eiMKxWBp
+	 qNd7iWgL6a00Yf0oNXWnqr4UU+OFGQvJriYZ3Sj+fNW06YEv4EC4DyYlskPDGF35iBLzX
+	 DpGEMyIBc/AfwhS6DvWq6BkUuMVdABxo36FHH5oN+QjU+dqW8bVs+EK1hxaVfpFEbXdbT
+	 ZmKihQvwhcpcC0YpeCgCjz5CF6UURsxhdEqr9fMiKAQ1zloCxS3ALxb0fhSPBL1RcJT9d
+	 7drloq5CEpNGAldWtwATKdoDHQCHJC9Myc6S/nGH9ZJCF2tafUsEKMpM+I4uJI1TlHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWXuwSAZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WziCuzU5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC27606A31F;
-	Mon, 28 Dec 2026 16:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8D2606A31F;
+	Mon, 28 Dec 2026 16:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWXuwSAZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC90E1F000DA;
-	Mon, 28 Dec 2026 16:57:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WziCuzU5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069BB1F000DA;
+	Mon, 28 Dec 2026 16:57:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477033;
-	bh=kkh+n6nb6KqutjEOa7v3kXYNHw5rPCaHAieOI54WxoY=;
-	h=From:To:Cc:Subject:Date;
-	b=PWXuwSAZpJXkIUtpV+5cwDGs5FFw61UqV3HH35Vk0owByEQycXXrV4gBy7y+p7+Sg
-	 AOmzsTB0BFmh4WUhPE3E6/BsI499uQJ9QLrEtkX8C7UrEvhbjKsOqbjgKI82PA4pfh
-	 NQufxt4LeDsYjJh1VFsKKmFYgvhBicIsprH0xUuZ1UCzLh5GlvYzSPI2WqScF9YU+n
-	 qhseKEV7FFSnGuMPiyoNrDj55TkKnjBWRcDc96l4RgRn+3Z+yEMaurB/0kzY54tO/4
-	 iYWjIOIo7jnul7wXD/iTTu5hZ1JL/GguiqA7C+xKcxZNdmwU9+kx4YTKPCt09MdcpT
-	 5PNgylqY9v1tA==
+	s=k20260515; t=1798477034;
+	bh=/nRMlXo5TUcNTOKMni6nm7B7sNlYxthQKwvewr/0OaM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WziCuzU5UJtlUQwkO1p+rGzdARxvT5742LJWI8HJSMA2nh+2Ad/TgHMjJVF5D+b9V
+	 GeV9sPbLjDQQU5FBro/ynt/IftG6Htpg3kgBUtokbBDZkPSZ1aBZlfLUl7AuxA4gV0
+	 5aUdKUHBKEA7cZlGuunV8uCSayUYFEzC7t5g58ICdT1LMOaGr87XhObSeAsCJJOLg6
+	 Yr1j3PERhKEKqKYQ+jXQhYbhz9Wnoz84v3ZztocKTmuQakD16QUb3zcog+oW6KTynz
+	 QP1jZAPoFA2Gb+CcaxK/kW1mqTF2uTiyAnG95qvvyUDTkvfc9tTW11h8cL0DFkrzy6
+	 kAhA7rop7eumQ==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org
-Subject: [RFC PATCH 0/3] fstests: test mounting NFSv4.1+ with max_session_slots=1
-Date: Tue, 29 Dec 2026 00:57:07 +0800
-Message-ID: <20261228165710.2851876-1-zlang@kernel.org>
+Subject: [RFC PATCH 1/3] common/rc: add shallow test mount and unmount helpers
+Date: Tue, 29 Dec 2026 00:57:08 +0800
+Message-ID: <20261228165710.2851876-2-zlang@kernel.org>
 X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261228165710.2851876-1-zlang@kernel.org>
+References: <20261228165710.2851876-1-zlang@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -57,63 +59,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an NFSv4.1+ server rejects a CREATE_SESSION requesting a
-single forechannel slot, e.g. with NFS4ERR_TOOSMALL, a buggy Linux
-NFS client parks mount.nfs in D state in
-nfs_wait_client_init_complete(); with the kernel fix it fails the
-mount immediately with EIO.  A server may also grant more slots than
-requested: RFC 8881 Section 18.36.3 permits the server to change the
-forechannel ca_maxrequests value in either direction, and the mount
-must then succeed and unmount cleanly.
+Managed upper filesystems (overlay, and nfs in base-fs mode) take
+the base fs down together with the upper mount; tests that cycle the
+upper fs by hand need the base fs (and, for nfs, the export) to stay
+alive.
 
-nfs/003 (patch 3) covers both outcomes and is aimed at the kernel
-NFS client fix:
+Extract the shallow mount logic from _test_mount() into
+_test_mount_shallow(), mirroring _try_scratch_mount_shallow(), and
+have _test_mount() fall through to it.  The ceph-fuse special case
+moves into _test_mount_shallow() along with the generic body: it is
+part of how the upper fs is mounted, not of base fs management.  Add
+the matching _test_unmount_shallow() and use it in _test_unmount().
+Use the new helper in the legacy nfs test mount as well, mirroring
+the scratch side.
 
-  NFSv4: fail cleanly when the server rejects a too-small session
-  https://lore.kernel.org/linux-nfs/20261228135337.2800154-1-zlang@kernel.org/
+Signed-off-by: Zorro Lang <zlang@kernel.org>
+---
+ common/nfs |  2 +-
+ common/rc  | 59 ++++++++++++++++++++++++++++++++++++++++++------------
+ 2 files changed, 47 insertions(+), 14 deletions(-)
 
-It also exercises the companion NFSD change, which raises a one-slot
-request to a two-slot minimum instead of rejecting it:
-
-  NFSD: Require at least two slots for new NFSv4.1+ sessions
-  https://lore.kernel.org/linux-nfs/20261228135211.2799814-1-zlang@kernel.org/
-
-Both kernel patches are still under review, so this series is sent
-as RFC; the test carries a placeholder in _fixed_by_fs_commit until
-the client fix lands.
-
-The first two patches add the small framework helpers nfs/003 relies
-on: a shallow test mount/unmount pair in common/rc (to drop just the
-upper test mount so the test's mount issues a fresh CREATE_SESSION)
-and "at least" version syntax in common/nfs's _is_nfs_version.
-
-The test was verified both ways: against a server that raises the
-slot count (with the fixed client) it passes and unmounts cleanly,
-and against a server that rejects the request combined with a client
-without the fix it fails with "mount with max_session_slots=1 hung
-instead of failing cleanly", i.e. it catches the hang it was written
-for.
-
-This patchset is based on fstests for the new NFS architecture under
-development. If you want to give this patchset a try, please see:
-  https://github.com/zorrolang/xfstests/tree/for-nfs
-
-Thanks,
-Zorro
-
-Zorro Lang (3):
-  common/rc: add shallow test mount and unmount helpers
-  common/nfs: support "at least" version syntax in _is_nfs_version
-  nfs: mounting with max_session_slots=1 must not hang
-
- common/nfs        | 28 ++++++++++++----
- common/rc         | 59 ++++++++++++++++++++++++++--------
- tests/nfs/003     | 81 +++++++++++++++++++++++++++++++++++++++++++++++
- tests/nfs/003.out |  2 ++
- 4 files changed, 151 insertions(+), 19 deletions(-)
- create mode 100755 tests/nfs/003
- create mode 100644 tests/nfs/003.out
-
+diff --git a/common/nfs b/common/nfs
+index 98e78416..26da7610 100644
+--- a/common/nfs
++++ b/common/nfs
+@@ -103,7 +103,7 @@ _nfs_test_mount()
+ 				$(_test_dev_mount_options $*)
+ 	else
+ 		# legacy: mount the user provided server:/export URL directly
+-		_mount -t $FSTYP $(_test_dev_mount_options $*) "$TEST_DEV" "$TEST_DIR"
++		_test_mount_shallow $*
+ 	fi
+ }
+ 
+diff --git a/common/rc b/common/rc
+index 77cfcda4..37c2b634 100644
+--- a/common/rc
++++ b/common/rc
+@@ -750,12 +750,7 @@ _idmapped_mount()
+ 
+ _test_mount()
+ {
+-    local mount_ret
+-
+-    if [ "$FSTYP" == "ceph-fuse" ]; then
+-        $CEPH_FUSE_BIN_PATH $TEST_FS_MOUNT_OPTS $TEST_DIR 2> /dev/null
+-        return $?
+-    elif [ "$FSTYP" == "overlay" ]; then
++    if [ "$FSTYP" == "overlay" ]; then
+         _overlay_test_mount $*
+         return $?
+     elif [ "$FSTYP" == "nfs" ]; then
+@@ -763,12 +758,50 @@ _test_mount()
+         return $?
+     fi
+ 
+-    _mount -t $FSTYP$FUSE_SUBTYP $(_test_mount_options $*)
+-    mount_ret=$?
+-    [ $mount_ret -ne 0 ] && return $mount_ret
+-    _idmapped_mount $TEST_DEV $TEST_DIR
+-    _prepare_for_eio_shutdown $TEST_DEV
+-    return 0
++    _test_mount_shallow $*
++}
++
++# Mount the upper test fs without any base fs management: the
++# overlay/nfs branches assume the base fs is already mounted and
++# prepared, e.g. after _test_mount() followed by
++# _test_unmount_shallow().  Unlike _test_mount(), remount arguments
++# are not handled specially.
++_test_mount_shallow()
++{
++	local mount_ret
++
++	if [ "$FSTYP" == "ceph-fuse" ]; then
++		$CEPH_FUSE_BIN_PATH $TEST_FS_MOUNT_OPTS $TEST_DIR 2> /dev/null
++		return $?
++	elif [ "$FSTYP" == "overlay" ]; then
++		_overlay_mount $BASE_TEST_DIR $TEST_DIR \
++			$(_test_dev_mount_options $*)
++		return $?
++	elif [ "$FSTYP" == "nfs" ]; then
++		_mount -t $FSTYP $(_test_dev_mount_options $*) "$TEST_DEV" "$TEST_DIR"
++		return $?
++	fi
++
++	_mount -t $FSTYP$FUSE_SUBTYP $(_test_mount_options $*)
++	mount_ret=$?
++	[ $mount_ret -ne 0 ] && return $mount_ret
++	_idmapped_mount $TEST_DEV $TEST_DIR
++	_prepare_for_eio_shutdown $TEST_DEV
++	return 0
++}
++
++# Unmount the upper test fs without unmounting the base fs
++# underneath (if any).
++_test_unmount_shallow()
++{
++	case "$FSTYP" in
++	overlay|nfs|btrfs|tmpfs)
++		_unmount "$TEST_DIR"
++		;;
++	*)
++		_unmount "$TEST_DEV"
++		;;
++	esac
+ }
+ 
+ _test_unmount()
+@@ -778,7 +811,7 @@ _test_unmount()
+ 	elif [ "$FSTYP" == "nfs" ]; then
+ 		_nfs_test_unmount
+ 	else
+-		_unmount $TEST_DEV
++		_test_unmount_shallow
+ 	fi
+ }
+ 
 -- 
 2.52.1
 
