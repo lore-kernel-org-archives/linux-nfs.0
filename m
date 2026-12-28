@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477036;
-	b=OWu1N2FRYIfidc/g0naIQfygFItVvPFaI2qiOlwRq/WD8tx21yiZdM8orgcdxhRS/9yc
-	 O050F2MOLFN3SMD9qVyQKdPqvjFWpx13H3+nU9FWlsGktuPM6q13T/r1BkdHsfkxbPatS
-	 t/a60q8JBz1gaVFeeNN9hceo/LDIt/o6/FVVGu50nvFkVaCFcuc9F7ejtV4QdTgXngmAJ
-	 5FdW7vhmkFRmRSM+1mqLddekyvOjcJQ0RiPemI8CkF1enXahGu8z2Hv3SSoyH41GpN7Fp
-	 06D1U2AOohvrcydlXbtrm0x/BsGnB62coH6eLHVqutBBYq55u02gY3oAOCG0xhoZBYg==
+	t=1798477037;
+	b=XicRHMH6/xzMJS6lqYEY3iDbpd2Q9ySSWbxv4tajaPt1k1jpy1g5MPHzm6lSFS2LDElb
+	 1aNOuSHEeGlipdLcKg9CbfBdEEn3bkw/VUC2og9t+10TWqWwnhCxh/xm1qVm2+XrhL/c5
+	 gAOi+/LeAXfYQi1rhpie5Jue7hD44zcT5/ippim5Ql+LCrOCYFGyQ788H1tgwTyRgiGX9
+	 Zhj4H4gvMOYBoZgxYGh7BU2Z71XkM6ZL5IK9fcCXZb766Sng/s+LT8CKuTb3SEqv7oVZq
+	 Ll2ORwBjV1c0QknKVh/8qboNvnfAjhgh1h2QOAob1EYVKUiNwEClina0BUKHjeNbh+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9ymz6odyLYkaOa8cYINZwTsQfnqHDZmBi86Idv/ZemY=;
-	b=jBqAyOKHjEgTF49JAwGFNEuRl/NG7A5mkzdZ9WMHtu4zEHSrCmwNC8zVcXLZwWnfMgFE
-	 kI93chC7iyBjtSn2dszzK/sI/+BfS7IexR5jyVkWYCzzrWrDyNl9bWOkiuxmXMVzLagW9
-	 qUY8V24+9vDE4+R5qx0xUTyda2ZmfSfEeclxblU2MhQS+9QRvQDvItHcWZLMoz8BPVuua
-	 WuPm6XhuXzjDVtdlmdXDcFl6sQlZI7oAS+kaaRR1IfJ/qvOOleDQevKzjzArtLDVeBiDu
-	 Z7t7TDSEycfT+7cW/bVZcgtujrvfnxDJGr9H8ZWaMtjb72kzNSXeyElpKJD/ITXq5TA==
+	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
+	b=DsC3yORQqscfYp3HzycK9mLWPauMo0ntEsJ8ec5UXDhRKsNqL2EV1I7GhfCR/85U347A
+	 bzXYZO0C/2kBrpWTEpR6Mutp9V1H2ARf7IlWbTb7/+8+/1ej4QysDneGihrvWlSwsRjzt
+	 9/VliSOgkzCJkhWB2NhhwPgHFqKMF3nIcTXVBWFQHY/MKaM/hRvySik8GELlly8bC1iaf
+	 CasEULj7EPtcmcpROhyHm0oxhJXC+5rqJLNo5w+Q8zb0u3CUbDtFiPXA8GPH9s1mnov71
+	 X5oMK4gy08FsmV90lVSNRD0LtktckdfdpyU38INetrx99U17Iop+kWR5wSEGRRAQP7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTPVJFb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCBB606A31F;
-	Mon, 28 Dec 2026 16:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB096606A31F;
+	Mon, 28 Dec 2026 16:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTPVJFb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447131F000D9;
-	Mon, 28 Dec 2026 16:57:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD181F000DA;
+	Mon, 28 Dec 2026 16:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477036;
-	bh=9ymz6odyLYkaOa8cYINZwTsQfnqHDZmBi86Idv/ZemY=;
+	s=k20260515; t=1798477037;
+	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMTPVJFbVHLHTVHT6e10yGLFTyBxuLWJylz38fNK+A/X4EGP8gM7oTdMJqnfxpAp+
-	 rmtiLAfvL3NM8aEL0kQIqe4nBBiboHY0T1LVLiYeGc2D8fMWTRKlHzYt5ygHTWvZz6
-	 V6F7nCRjIvpPeNelvPNxhr/LVcxNhO+gK8ZXfMikO4034ZHBhMZD2mpPTj5GSroNF/
-	 2ntzmzXb2/ROk14OvbbIh/q2CSJF/I6UNqgeCFF6WVXTTQTdcE6TOKkZ/JYwPW05vo
-	 hp6Oz9JT1JT13XZj+RWdNIr2++AaY+JBd1iNSCa0BQU1J3o8n1e7PR2vIGINAQAqsm
-	 Y7aZlj9XSc4SA==
+	b=nHRkvrlXwy8jtuKF4SgoVZtK+WcqmECXX4Or4bIIjmG4WyT1Kuk4s40/397wvAn/6
+	 WsW7PkVdedMoYMAPxGSPwigU5YBfqgaA0A2/DLsn4A06OEdsR1cI3+9WTSAwHgiXYy
+	 ElCz0Vd+pveU35uxOQWoFtDnpzwcJqCpN/3rR46OWUrXAMs/bAZpjDqwtBgnVEIOS9
+	 dfjz6jO5GcNQWgDwxUUbb+ZWvEk2CaFohVC/LzburaCcd3wg/p5caII4Tm0UlJbZ/v
+	 XgKGgT070mSTgJcbndfsK9VgO1bFLx1XzqpsRwjUeTA8YqCzHxzp7tRs90TpzTVeIO
+	 SfVeGCNtFyAxQ==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org
-Subject: [RFC PATCH 2/3] common/nfs: support "at least" version syntax in _is_nfs_version
-Date: Tue, 29 Dec 2026 00:57:09 +0800
-Message-ID: <20261228165710.2851876-3-zlang@kernel.org>
+Subject: [RFC PATCH 3/3] nfs: mounting with max_session_slots=1 must not hang
+Date: Tue, 29 Dec 2026 00:57:10 +0800
+Message-ID: <20261228165710.2851876-4-zlang@kernel.org>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261228165710.2851876-1-zlang@kernel.org>
 References: <20261228165710.2851876-1-zlang@kernel.org>
@@ -59,68 +59,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Allow an optional '+' suffix for "at least this version", e.g.
-_is_nfs_version $TEST_DEV 4.1+ matches vers=4.1 and vers=4.2.
-Without the suffix the comparison matches the version prefix, so
-4.1 matches 4.1.1 and 4 matches 4.0/4.1/4.2 as before, but 4.1 no
-longer matches 4.10.
+A server may reject a CREATE_SESSION requesting a single forechannel
+slot, e.g. with NFS4ERR_TOOSMALL; a buggy client parks mount.nfs in
+D state in nfs_wait_client_init_complete() in that case, while a
+fixed client fails the mount immediately with EIO.  A server may
+also grant more slots than requested: RFC 8881 Section 18.36.3
+permits the server to change the forechannel ca_maxrequests value in
+either direction, e.g. raising a one-slot request to a two-slot
+minimum, and the mount must then succeed and unmount cleanly.
+
+The test unmounts only the upper test mount (via the new
+_test_unmount_shallow) and then sets max_session_slots=1, so the
+mount below issues a fresh CREATE_SESSION on a regular test setup.
+It mounts with a kill timeout, since the client waits killably and
+SIGKILL makes the mount fail instead of leaving a stuck kernel
+client:
+
+ - the mount succeeds: the server accepted the one-slot request or
+   granted more slots; unmount cleanly (pass)
+ - the mount times out: the client hangs, which is the bug this
+   test catches (fail)
+ - the mount fails within the timeout: the required clean failure
+   (pass)
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
- common/nfs | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ tests/nfs/003     | 81 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/nfs/003.out |  2 ++
+ 2 files changed, 83 insertions(+)
+ create mode 100755 tests/nfs/003
+ create mode 100644 tests/nfs/003.out
 
-diff --git a/common/nfs b/common/nfs
-index 26da7610..76ae1818 100644
---- a/common/nfs
-+++ b/common/nfs
-@@ -224,17 +224,32 @@ _nfs_scratch_unmount()
- 	fi
- }
- 
--# given an NFS export and a NFS version number, return 0 if
--# the mounted NFS is the given version. e.g.
-+# Given an NFS export and an NFS version number (with an optional '+'
-+# suffix for "at least this version"), return 0 if the mounted NFS
-+# matches. e.g.
- # _is_nfs_version $SCRATCH_DEV 4.2
-+# _is_nfs_version $SCRATCH_DEV 4.1+
- _is_nfs_version()
- {
- 	local nfs_exp=$1
- 	local nfs_ver=$2
--	_fs_options $1 | grep -q "vers=$2"
-+	local cur_ver
+diff --git a/tests/nfs/003 b/tests/nfs/003
+new file mode 100755
+index 00000000..4109970a
+--- /dev/null
++++ b/tests/nfs/003
+@@ -0,0 +1,81 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Zorro Lang. All Rights Reserved.
++#
++# FS QA Test No. 003
++#
++# Mounting an NFSv4.1+ test device with max_session_slots=1 must
++# never hang.  A server may reject the CREATE_SESSION, e.g. with
++# NFS4ERR_TOOSMALL, and the client must fail the mount quickly
++# instead of hanging forever in nfs_wait_client_init_complete().
++# A server may also grant more slots than requested: RFC 8881
++# Section 18.36.3 permits the server to change the forechannel
++# ca_maxrequests value in either direction, e.g. raising a one-slot
++# request to a two-slot minimum, and the mount must then succeed
++# and unmount cleanly.  Only a hung mount or failed unmount fails
++# the test.
++#
++. ./common/preamble
++_begin_fstest auto quick mount
 +
-+	cur_ver=$(_fs_options "$nfs_exp" | \
-+		sed -nE 's/(^|.*,)vers=([0-9]+(\.[0-9]+)*)(,.*|$)/\2/p')
-+	[ -n "$cur_ver" ] || return 1
-+	[ -n "${nfs_ver%+}" ] || return 1
-+
-+	if [[ "$nfs_ver" == *+ ]]; then
-+		printf '%s\n%s\n' "${nfs_ver%+}" "$cur_ver" | \
-+			LC_ALL=C sort -C -V
-+	else
-+		[[ "$cur_ver" == "$nfs_ver" || "$cur_ver" == "$nfs_ver".* ]]
++# Override the default cleanup function.
++_cleanup()
++{
++	cd /
++	# Restore the module parameter first, so the test device is
++	# remounted below with the original session size.
++	if [ -n "$orig_slots" ]; then
++		echo $orig_slots > $SLOTS_PARAM 2>/dev/null
 +	fi
- }
- 
--# require $TEST_DEV mounted as a given NFS version
-+# require $TEST_DEV mounted as a given NFS version (an optional '+'
-+# suffix means "at least this version")
- # e.g. _require_test_nfs_version 4.2
- _require_test_nfs_version()
- {
-@@ -244,7 +259,8 @@ _require_test_nfs_version()
- 	fi
- }
- 
--# require $SCRATCH_DEV mounted as a given NFS version
-+# require $SCRATCH_DEV mounted as a given NFS version (an optional
-+# '+' suffix means "at least this version")
- # e.g. _require_scratch_nfs_version 4
- _require_scratch_nfs_version()
- {
++	# Return a mounted test device to the framework, with a normal
++	# (non single-slot) session.  Only unmount if still mounted, so
++	# _unmount() does not record a spurious failure in $seqres.full.
++	if [ "$test_unmounted" = "1" ]; then
++		_nfs_is_mounted "$TEST_DIR" && _test_unmount_shallow
++		_test_mount_shallow
++	fi
++	rm -r -f $tmp.*
++}
++
++_fixed_by_fs_commit nfs xxxxxxxxxxxx \
++	"NFSv4: fail cleanly when the server rejects a too-small session"
++_require_test
++# The forechannel slot minimum is an NFSv4.1+ session property.
++_require_test_nfs_version 4.1+
++_require_command "$TIMEOUT_PROG" timeout
++
++SLOTS_PARAM=/sys/module/nfs/parameters/max_session_slots
++[ -w "$SLOTS_PARAM" ] || _notrun "$SLOTS_PARAM is not writable"
++
++orig_slots=$(cat $SLOTS_PARAM)
++[ "$orig_slots" -gt 1 ] || _notrun "max_session_slots is already $orig_slots"
++
++# Unmount only the upper test mount: keep the base fs (and, for nfs,
++# the export) alive, and drop the nfs_client so the mount below
++# issues a fresh CREATE_SESSION.
++_test_unmount_shallow || _fail "failed to unmount TEST_DIR"
++test_unmounted=1
++
++echo 1 > $SLOTS_PARAM
++
++# Kill on timeout: the client waits killably, so SIGKILL wakes it
++# and the mount fails instead of leaving a stuck kernel client.
++mount_opts=$(_test_dev_mount_options)
++$TIMEOUT_PROG -s KILL 30 $MOUNT_PROG -t $FSTYP \
++	$mount_opts "$TEST_DEV" "$TEST_DIR" >>$seqres.full 2>&1
++rc=$?
++
++if [ $rc -eq 0 ]; then
++	# The server accepted the one-slot request or granted more
++	# slots than requested (RFC 8881 Section 18.36.3 permits the
++	# server to change the forechannel value in either direction).
++	_test_unmount_shallow || \
++		_fail "umount after a max_session_slots=1 mount failed"
++elif [ $rc -eq 124 -o $rc -eq 137 ]; then
++	_fail "mount with max_session_slots=1 hung instead of failing cleanly"
++fi
++
++# The mount either succeeded and unmounted cleanly or failed within
++# the timeout: both are clean outcomes, as required.
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/nfs/003.out b/tests/nfs/003.out
+new file mode 100644
+index 00000000..6895fc80
+--- /dev/null
++++ b/tests/nfs/003.out
+@@ -0,0 +1,2 @@
++QA output created by 003
++Silence is golden
 -- 
 2.52.1
 
