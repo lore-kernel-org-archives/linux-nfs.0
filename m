@@ -1,55 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471242;
-	b=cRr9Ap4+OX3x9EYUQvKPAD0nhaK1jO6xXg0pgt+CXqm9VokVKLfLXo5vMzHdnB7jEt5S
-	 4UprU4Z0jQMiIBYJZqmucUjMbcZcFbrdtUZBY2XtPQPp8Fm0w0r/aPRIfbtBtI3MnvfJa
-	 wuYtXTqRrkU4N55xwf+pKjYnhJVbAXWR1SkIbMmIDfcFySdkZag9bNBSOUW1P8nCa7y5P
-	 H/nf6+giOPPSaH99Tk8VYY2s4GmrUZMNd3QpL+Ddus+VEPQKWSJu0eTQmLHSJq2yNCbfI
-	 kNqBxNkQN1O+wvs95Bs+oEL2vrN0UlnO8IlDiK2q7cEN5qHamb2uEkJcNs0d7dRm+Dg==
+	t=1798471233;
+	b=YLpfcAHDmScEVEX1FC2aIrOJBAbklYM/eRoVbT3G9p3d5sSSZfqlko+ME57EBb8XsBlW
+	 UPaW9ZwBJ0Naq+ffA9q7TSL+vgAM2IjMGNrIkzrHtHADFFA4jUEoixPWMhzd8vW9jBnfq
+	 kuP3DU+QG9DHlT/pWI/yDBGBun2LaGyZ9pjrIC8BdxuMz/ria2hH+tAQJ/iiM/6+ZikXu
+	 /H31Xu3IeiMyH8I0vJnk3tuebQq3W31JhSXnPGuXzRVVyKdIOGRiCN4hVMQGWLSDayPy8
+	 HXg8+0VJf2/ApUC8K53udt8apkML/hMW5g4Zy5uWAMNBVj5qNHwrCFhcJu9c9XHXpQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cAOU7HUkGuHMAgSTdDm8CVTdS/eEAIBv2MA0mXK247U=;
-	b=i3S0YvlSjaT1JlcbKafh6+LdsS6k3ixVpe1xPk6IkWJR+IIRqLj4g7hk8DKp7jHAb4pz
-	 L+pDcBYoz3Ctn32D7GSKeZoURzdPTF4epjij1tZIO4k/AOMWnuF8eZwgHtQPG6G49kFoR
-	 0v9GjIbC28rq46eSk6r6cvp0T3G4mcfnMU1VbpZwnkblYLlVUUN+911HNkJWOhgxBDghO
-	 L+2Z2+kEfRIWThlOk0ETfooIWLO8Xvm6w5axuERkqOFKWaXJYLQPq4oDIDYdReRATeVDT
-	 5dtlsaXJyfzq3HEzDmxgdJLuQWlcf6JT8r3ztXjNePyG8jg3cBs3UVrB4cv0DHLHQcA==
+	bh=d4xhPf+fHGSZiBH1XXHGJqs+YIvOvqzT190P3UJn5NA=;
+	b=iObSDW51twQIDVaCGQzVjB94EXT8VWgBqlvCWrjIPRWUIgbwnsEZwdGEzU3w2rQaubMh
+	 FsB9EyVAaO7p2gLn55vzroyczgjXs8/WbVSY/mJxdyAUBjq1Ge8VDiaX0zTMxUoihiiDh
+	 vjxHqxwDg2uE9Ycdc74YS3R+5Z1Czm3ml/hFwA+JLB+0abmMynj3QTQHNcX0rbCOrWxLv
+	 wX3g8LroBMa/9Okt65AsyLdBMPNC+VJSQAvCj/OuZeq+y3oQFRFidnUswy6vVc6Xrpxrd
+	 MzPQRErFIMpbzq45G2o2vx8LXsFTn6EmF1FpbFefU3Y5kGLflon2wxyZs8jX4++L5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2vu+eXt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrWYWpp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF61606A682
-	for <linux-nfs@vger.kernel.org>; Mon, 28 Dec 2026 15:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB07606A31F;
+	Mon, 28 Dec 2026 15:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2vu+eXt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21CE51F000DB;
-	Mon, 28 Dec 2026 15:20:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrWYWpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0411F000DA;
+	Mon, 28 Dec 2026 15:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798471242;
-	bh=cAOU7HUkGuHMAgSTdDm8CVTdS/eEAIBv2MA0mXK247U=;
+	s=k20260515; t=1798471232;
+	bh=d4xhPf+fHGSZiBH1XXHGJqs+YIvOvqzT190P3UJn5NA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K2vu+eXtdYipNy62vUQDqsIeuuYlGtNe9P93PSu5/uGaQhz8bnbiSmuQqG1NkxTZV
-	 cRLNF0Y/bh3O5ga4BLpLq9IdhY/0pXof3eNP1cL8OOk2Rt69EEVQqzqW6QAleNjhMN
-	 5NS6m+l9zzGcC50aCGeaJn2TzycXjW2WRU4+2InLOyUY+DkZrBtL8/TqtjQaV8SsOY
-	 pdeqLh0fnpnMs+h5HfcAMxDFEAKI5fS0FK+ddZGP4p40ILFpN/RR6P1OvR+bd5R/yE
-	 Di3Ox/JQC11bWERHbkxLETpo/DpGH2bIsuIgDfcEpkp3l1WErTEYrytbo4gFuofi+t
-	 Zsk36OuRQuNgg==
+	b=SKrWYWppwp4S269Av/+NR7rJxXuLGMqdMgkx4W0v83AcnzXECIf7ZQCx5lQDw0EuV
+	 VfXS/qeGrx5/5b31uHa4ag5oF3KQ9iiNR7rgwvznrcTpESGCBnzwcX0quE1BbRBDPb
+	 HddCyXiD9v0Iv4z10ZY7GNE1ykriVBNBufaJoZINHLLAKz5DKgSB0EepotitsmyIOI
+	 HPNoreioL5eP0NrbZDcLRAYhQmAierY+rjhcTOnKYJwCDhArCBzv+U9wZX0xPO2yxA
+	 BkvSYskuSb+OrighqWyJHTPt35zhZZjJWqa0goOpPgH4RBg+IJ8HsV8VkcBd7ssuDt
+	 hOfHds1cLlDaw==
 From: Chuck Lever <cel@kernel.org>
-To: linux-nfs@vger.kernel.org,
-	Zorro Lang <zlang@kernel.org>
-Cc: Jeff Layton <jlayton@kernel.org>
-Subject: Re: [PATCH v2] NFSD: Require at least two slots for new NFSv4.1+ sessions
-Date: Mon, 28 Dec 2026 10:20:38 -0500
-Message-ID: <179847122082.2467742.3724386224647109370.b4-ty@b4>
+To: jlayton@kernel.org,
+	trondmy@kernel.org,
+	anna@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	l1za0.sec@gmail.com
+Cc: neil@brown.name,
+	okorniev@redhat.com,
+	Dai.Ngo@oracle.com,
+	tom@talpey.com,
+	horms@kernel.org,
+	yebin10@huawei.com,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] svcrdma: allow initialization when sysctl is disabled
+Date: Mon, 28 Dec 2026 10:20:28 -0500
+Message-ID: <179847122082.2467742.11128369881139326318.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228135211.2799814-1-zlang@kernel.org>
-References: <20261228135211.2799814-1-zlang@kernel.org>
+In-Reply-To: <20261219044818.3929348-1-l1za0.sec@gmail.com>
+References: <20261219044818.3929348-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -62,23 +78,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 21:52:11 +0800, Zorro Lang wrote:
-> A single-slot forechannel session leaves no room for concurrent
-> state recovery: a single OPEN blocked in __wait_on_freeing_inode()
-> while holding the only slot can deadlock an eviction-time DELEGRETURN
-> trying to free that same inode.
+On Sat, 19 Dec 2026 12:48:18 +0800, l1za0.sec@gmail.com wrote:
+> When CONFIG_SYSCTL is disabled, register_sysctl() returns NULL even
+> though no registration was attempted. Treating this as an allocation
+> failure prevents the RPC/RDMA module from loading.
 > 
-> Even with the session slot shrinker removed, a new forechannel
-> session can still end up with a single slot when nfsd runs with one
-> thread, when a client requests ca_maxrequests == 1, or when memory
-> pressure in alloc_session() trims a new session down to one slot.
+> Only treat NULL as an error when sysctl is enabled. Always destroy the
+> counters at cleanup, including when there is no sysctl table.
 > 
 > [...]
 
 Applied to nfsd-testing, thanks!
 
-[1/1] NFSD: Require at least two slots for new NFSv4.1+ sessions
-      commit: 3680e91eef4d9990df3fa4c8eb2da1f8d0f16a9a
+[1/1] svcrdma: allow initialization when sysctl is disabled
+      commit: 52fde7f35ca8d2ff9eaa1da99c85a980cf736a08
 
 --
 Chuck Lever <cel@kernel.org>
