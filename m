@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476104;
-	b=3cwnMs5keGzNA3Mi00+CyIv8E3EvMaVYMGidJ7GfNLjHzUsT1tq7JOf7bKmjVpZ7m/tS
-	 Q5VuHy95FMGKcbDGn8b54sS8bsdiMQFrcy6mrAZ+4vyXLUfG/ykTMdzzJ8Dedb+qk32f4
-	 a0xrR7nASp9gW44jLvKvaPP7GARV423VcX7Zfz7im2O6EAgZWmiFs0m5LXTsah0e7n4yo
-	 YJ5iSLHQTbCTHA6vrCGTwKJhm+iYbi5FYdv96uuU11lK0MY6vxZHlgrFP3Odwqigc/2me
-	 Papsbw39aaQUCh3WGSqEZmtFhCqhnCDErEGb8an/ZhbFRkRm+cFlvZUvCWn5XD2Bq1w==
+	t=1798477033;
+	b=jCmA9RGPE/L0sbusGQNYWWxrfzqpoPASJC6IararzOOy0NP5n/bhTzhHV/u+7cJXwyun
+	 5JKlwwPt9+rVa9Mtb1KUwDOv2OQ03jWhai3BLEK/4+PVxFavhMZhWA6WYA/Lxeafg8aju
+	 FU6xFPSXsG+tDrcHwxw2M78Z+H6PUNCh4mAbJTvDxXayr2CIvP2K/3tYbWKcU8Dxzc2zM
+	 JXMahBitlJy+4xnamoy1Z2oyW8gQUpb886sL8Fo1NlBUt3/KWJvek/fsepRWz7KwfOp6O
+	 G8s95yxVelk1HG/5QbKjQexwg8boPlECKSM64uJOg+0ndNs0m9l2XMn//cBUUmIIjLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476104;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mugb6aio3agyGRvgwzYh6GhImNvb6slvTMcRoAerUgA=;
-	b=C7XcJr6jGZERahfWmMmNxViF3luyUy+me+XIzX5NvVRCrXIXUAd2MyVZSSORrVctW9gS
-	 +r5q9I4nVz7LiM6CtU26ScsRk7Clp/GCwU9TpzdWyO/z1VKpRSY1cFedct0qK+9iZhmCK
-	 rEV1AE84jWRcfdrVX/Cbtd7SnyzAK0f5b+5e9L2fyvvDo1OwKOGMyjX7ACMO+FTuqMzfu
-	 Mvm0NwG6YMBMUScDIQ8mgQ2r94GwxvtxjKbj7F7taqNbvmM0lNOfQn4k6M2PIy5aDw9hw
-	 FvzyYQp+9x7hoEyYRunEymPzXWa4jgnLu86Ze2jmBlgX1jC+KsMlUxDAakxZe5RuoIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477033;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kkh+n6nb6KqutjEOa7v3kXYNHw5rPCaHAieOI54WxoY=;
+	b=0qwhGB8t+UCYT0mTULdY4LV/Slk1cpaTyiy9W+ihCbr0OF7XiX3vLTyZ/rbf5jli/X40
+	 d+QbePCC0f9GjBCCCGBhFga1XaO9lbImqonaCWHcjH7QFKN9krLIbtElvTm5PG8fUN52g
+	 LS8WPsg7602mtyWWAbjL6MpakBEMYW86YJt6UG5kFsEb0CCJJdQaiNJNWnPJrbUBOiufh
+	 hwZ7L4zLbawnveR1EeiO/u9mGEB0CzZFSfIGGmDf26othGgt+XEj0uIfd78+sXB/hEQkp
+	 f9WcoJUsngt87xd4QBbYpI9M7r7MJhHNGK8DqFsCBUq74y7wdYKjTe+JQlKrv6aKJvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBUkHedV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWXuwSAZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C928606A31F
-	for <linux-nfs@vger.kernel.org>; Mon, 28 Dec 2026 16:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC27606A31F;
+	Mon, 28 Dec 2026 16:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBUkHedV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D83F1F000DA;
-	Mon, 28 Dec 2026 16:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWXuwSAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC90E1F000DA;
+	Mon, 28 Dec 2026 16:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476103;
-	bh=mugb6aio3agyGRvgwzYh6GhImNvb6slvTMcRoAerUgA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IBUkHedVNwpfd4qJ/Q39OVcHdJ2OfZJuxi84cvLEeJw8NYet3u3MCN3mq4l0m6PFO
-	 MZ7wzS+e2+Yo6noTX87jdCqudJFSD8yfGhAL4pvUfr1lEvBSzNvNfEfDCwTnum4Wmi
-	 LB2pt6ZMiPPyHkQxZnjbDA2E2fZDxmPiNoM0uuBCUY8mcijQarefPf9O+6w7EitqmB
-	 bhAJU8MVrEZ6d/h2vKioWvvPySV9jtomHPkaM5WXlGQ9bI9tRzBsFpnuqiA93SHZFI
-	 QH5JuQsg0UAq0Y6G1d0O8G4Xw2VRC1Ai9uqdVP7wPsBW7VnWi+pWTkOAjjnCEjR1my
-	 y32ll1SrbZlWw==
-From: Chuck Lever <cel@kernel.org>
-Date: Mon, 28 Dec 2026 11:41:28 -0500
-Subject: [PATCH 3/3] NFSD: Remove unreachable fh_spo_allowed handling
+	s=k20260515; t=1798477033;
+	bh=kkh+n6nb6KqutjEOa7v3kXYNHw5rPCaHAieOI54WxoY=;
+	h=From:To:Cc:Subject:Date;
+	b=PWXuwSAZpJXkIUtpV+5cwDGs5FFw61UqV3HH35Vk0owByEQycXXrV4gBy7y+p7+Sg
+	 AOmzsTB0BFmh4WUhPE3E6/BsI499uQJ9QLrEtkX8C7UrEvhbjKsOqbjgKI82PA4pfh
+	 NQufxt4LeDsYjJh1VFsKKmFYgvhBicIsprH0xUuZ1UCzLh5GlvYzSPI2WqScF9YU+n
+	 qhseKEV7FFSnGuMPiyoNrDj55TkKnjBWRcDc96l4RgRn+3Z+yEMaurB/0kzY54tO/4
+	 iYWjIOIo7jnul7wXD/iTTu5hZ1JL/GguiqA7C+xKcxZNdmwU9+kx4YTKPCt09MdcpT
+	 5PNgylqY9v1tA==
+From: Zorro Lang <zlang@kernel.org>
+To: fstests@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Subject: [RFC PATCH 0/3] fstests: test mounting NFSv4.1+ with max_session_slots=1
+Date: Tue, 29 Dec 2026 00:57:07 +0800
+Message-ID: <20261228165710.2851876-1-zlang@kernel.org>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -52,114 +55,65 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-nfsd-spo-must-allow-gap-v1-3-8a703e677eb1@kernel.org>
-References: <20261228-nfsd-spo-must-allow-gap-v1-0-8a703e677eb1@kernel.org>
-In-Reply-To: <20261228-nfsd-spo-must-allow-gap-v1-0-8a703e677eb1@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Andrew Elble <aweits@rit.edu>
-Cc: linux-nfs@vger.kernel.org, Chuck Lever <cel@kernel.org>
-X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3562; i=cel@kernel.org;
- h=from:subject:message-id; bh=lvallW6cECeKvB3FV42O18luzNmpArKm8fRfkO+qOvY=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrMpFE9A5Y3GAv3bGu2S3g8Hx6RdYrBYM+KXZPY
- J5AWyfVYaKJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazKRRAAKCRAzarMzb2Z/
- l4T7D/4u0nl6aQUkRtjNCGQcr0gf2OGFYIbOcw3QTrPiCzKkyMersxYhPHfDHhqAsQR7zjicUni
- hnl3IDVvfSoQBhJYeen15g2yG8IcbImnjbKphjU/krrSk2Q9ip2WAlZh74L4R1+SkO79u8Rvkvb
- XBZQLjCrGYdfKMBi4lzlHaHhjDOXAKPS6lpy17RZhWBp0u7PwrFfyBoZYj+aNusq2nIIVMDf87/
- Gg/qGcZuJJWpyElp7JN+funvaPagoVyemYBMd0uzzeAsiZZAt01trSowGovZt0ZVYiGcHMz1ZTy
- 2L1SrL4sYRm1TWuYNDe3cuC9lG/EtFeKsTh2vxjjZmFTpESovFG3ZbLmKUuPne2sj3f3VF2++LH
- /tMAmaT28+g/Ep/STPT3nWFRRgaKzcxCKWncc46jSaqVhPb1oJHOr91qVygsRc2tjePGIvJ45n7
- rjv97VQpj7KyUZ233N9ctIyoLoIqfH1kpA/uyQxudH2ELDIEN8xhaX5Q2+yAuw04btRnM+lf+ld
- h0ZfPH4JBuO6FXF+J2FnyeCZYiYm+Gamew46qBTjmGp2zSETbqMlIaAXaYkOdFEGNWa+oqJwHi6
- I+iZfYY0vf0a0n6kAYuYOBWh5ESsGo0jg2GjezGh49M3z7YfJoxmjpCBdTpOYzkUP9LOcfVqs7T
- k8YeAChfU01zuAQ==
-X-Developer-Key: i=cel@kernel.org; a=openpgp;
- fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
+Content-Transfer-Encoding: 8bit
 
-Commit 37aa4fe1a592 ("NFSD: Move the spo_must_allow check out of
-check_security_flavor()") let an exempt subseries contain any
-operation, so it carried fh_spo_allowed along with the filehandle.
-fh_compose() copies the flag to a filehandle in the same export,
-nfsd4_verify_copy() tests the flag in the saved filehandle, and
-nfsd4_proc_compound() clears the flag in the saved filehandle when a
-put filehandle operation starts a new subseries.
+When an NFSv4.1+ server rejects a CREATE_SESSION requesting a
+single forechannel slot, e.g. with NFS4ERR_TOOSMALL, a buggy Linux
+NFS client parks mount.nfs in D state in
+nfs_wait_client_init_complete(); with the kernel fix it fails the
+mount immediately with EIO.  A server may also grant more slots than
+requested: RFC 8881 Section 18.36.3 permits the server to change the
+forechannel ca_maxrequests value in either direction, and the mount
+must then succeed and unmount cleanly.
 
-nfsd4_spo_must_allow() now rejects a subseries that contains an
-operation other than a spo_must_allow operation, SAVEFH, LAYOUTRETURN,
-GETATTR, or SETATTR, and nfsd4_savefh() clears the flag in the saved
-filehandle. The NFSv4 operations that reach fh_compose() with the
-current filehandle as its reference are OPEN, LOOKUP, LOOKUPP, CREATE,
-and SECINFO_NO_NAME. nfsd4_proc_compound() clears the flag before it
-dispatches LOOKUP, LOOKUPP, SECINFO_NO_NAME, or an OPEN by component
-name, and nfsd4_spo_must_allow() rejects a subseries that contains
-CREATE or any other OPEN.
+nfs/003 (patch 3) covers both outcomes and is aimed at the kernel
+NFS client fix:
 
-Remove the copy from fh_compose(), the test from nfsd4_verify_copy(),
-and the clearing in nfsd4_proc_compound() of the saved filehandle's
-flag.
+  NFSv4: fail cleanly when the server rejects a too-small session
+  https://lore.kernel.org/linux-nfs/20261228135337.2800154-1-zlang@kernel.org/
 
-Signed-off-by: Chuck Lever <cel@kernel.org>
----
- fs/nfsd/nfs4proc.c | 8 +-------
- fs/nfsd/nfsfh.c    | 6 ------
- 2 files changed, 1 insertion(+), 13 deletions(-)
+It also exercises the companion NFSD change, which raises a one-slot
+request to a two-slot minimum instead of rejecting it:
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 424fb6020c00..d10f0c859312 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1623,9 +1623,7 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		return nfserr_nofilehandle;
- 
- 	/* A cached open stateid does not authorize the saved source export. */
--	status = check_nfsd_access(cstate->save_fh.fh_export, rqstp,
--				   cstate->save_fh.fh_spo_allowed ?
--				   NFSD_MAY_BYPASS_FLAVOR : 0);
-+	status = check_nfsd_access(cstate->save_fh.fh_export, rqstp, 0);
- 	if (status)
- 		return status == nfserr_wrongsec ? nfserr_acces : status;
- 	crossed = cstate->save_fh.fh_export != cstate->current_fh.fh_export;
-@@ -3689,10 +3687,6 @@ nfsd4_proc_compound(struct svc_rqst *rqstp)
- 		if (op_handles_wrongsec(op))
- 			current_fh->fh_spo_allowed = false;
- 
--		/* A new subseries ends the saved filehandle's exemption. */
--		if (op->opdesc->op_flags & OP_IS_PUTFH_LIKE)
--			cstate->save_fh.fh_spo_allowed = false;
--
- 		if (op->opdesc->op_get_currentstateid)
- 			op->opdesc->op_get_currentstateid(cstate, &op->u);
- 		op->status = op->opdesc->op_func(rqstp, cstate, &op->u);
-diff --git a/fs/nfsd/nfsfh.c b/fs/nfsd/nfsfh.c
-index 9faecec08d6f..725c225fe45e 100644
---- a/fs/nfsd/nfsfh.c
-+++ b/fs/nfsd/nfsfh.c
-@@ -709,7 +709,6 @@ fh_compose(struct svc_fh *fhp, struct svc_export *exp, struct dentry *dentry,
- 
- 	struct inode * inode = d_inode(dentry);
- 	dev_t ex_dev = exp_sb(exp)->s_dev;
--	bool spo_allowed;
- 
- 	dprintk("nfsd: fh_compose(exp %02x:%02x/%llu %pd2, ino=%llu)\n",
- 		MAJOR(ex_dev), MINOR(ex_dev),
-@@ -726,13 +725,8 @@ fh_compose(struct svc_fh *fhp, struct svc_export *exp, struct dentry *dentry,
- 	/* If we have a ref_fh, then copy the fh_no_wcc setting from it. */
- 	fhp->fh_no_wcc = ref_fh ? ref_fh->fh_no_wcc : false;
- 
--	/* The sec= check is per export, so its result holds for @fhp too. */
--	spo_allowed = ref_fh && ref_fh->fh_export == exp &&
--		      ref_fh->fh_spo_allowed;
--
- 	if (ref_fh == fhp)
- 		fh_put(ref_fh);
--	fhp->fh_spo_allowed = spo_allowed;
- 
- 	if (fhp->fh_dentry) {
- 		printk(KERN_ERR "fh_compose: fh %pd2 not initialized!\n",
+  NFSD: Require at least two slots for new NFSv4.1+ sessions
+  https://lore.kernel.org/linux-nfs/20261228135211.2799814-1-zlang@kernel.org/
+
+Both kernel patches are still under review, so this series is sent
+as RFC; the test carries a placeholder in _fixed_by_fs_commit until
+the client fix lands.
+
+The first two patches add the small framework helpers nfs/003 relies
+on: a shallow test mount/unmount pair in common/rc (to drop just the
+upper test mount so the test's mount issues a fresh CREATE_SESSION)
+and "at least" version syntax in common/nfs's _is_nfs_version.
+
+The test was verified both ways: against a server that raises the
+slot count (with the fixed client) it passes and unmounts cleanly,
+and against a server that rejects the request combined with a client
+without the fix it fails with "mount with max_session_slots=1 hung
+instead of failing cleanly", i.e. it catches the hang it was written
+for.
+
+This patchset is based on fstests for the new NFS architecture under
+development. If you want to give this patchset a try, please see:
+  https://github.com/zorrolang/xfstests/tree/for-nfs
+
+Thanks,
+Zorro
+
+Zorro Lang (3):
+  common/rc: add shallow test mount and unmount helpers
+  common/nfs: support "at least" version syntax in _is_nfs_version
+  nfs: mounting with max_session_slots=1 must not hang
+
+ common/nfs        | 28 ++++++++++++----
+ common/rc         | 59 ++++++++++++++++++++++++++--------
+ tests/nfs/003     | 81 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/nfs/003.out |  2 ++
+ 4 files changed, 151 insertions(+), 19 deletions(-)
+ create mode 100755 tests/nfs/003
+ create mode 100644 tests/nfs/003.out
 
 -- 
-2.56.1
+2.52.1
 
