@@ -1,53 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477037;
-	b=XicRHMH6/xzMJS6lqYEY3iDbpd2Q9ySSWbxv4tajaPt1k1jpy1g5MPHzm6lSFS2LDElb
-	 1aNOuSHEeGlipdLcKg9CbfBdEEn3bkw/VUC2og9t+10TWqWwnhCxh/xm1qVm2+XrhL/c5
-	 gAOi+/LeAXfYQi1rhpie5Jue7hD44zcT5/ippim5Ql+LCrOCYFGyQ788H1tgwTyRgiGX9
-	 Zhj4H4gvMOYBoZgxYGh7BU2Z71XkM6ZL5IK9fcCXZb766Sng/s+LT8CKuTb3SEqv7oVZq
-	 Ll2ORwBjV1c0QknKVh/8qboNvnfAjhgh1h2QOAob1EYVKUiNwEClina0BUKHjeNbh+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477037;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
-	b=DsC3yORQqscfYp3HzycK9mLWPauMo0ntEsJ8ec5UXDhRKsNqL2EV1I7GhfCR/85U347A
-	 bzXYZO0C/2kBrpWTEpR6Mutp9V1H2ARf7IlWbTb7/+8+/1ej4QysDneGihrvWlSwsRjzt
-	 9/VliSOgkzCJkhWB2NhhwPgHFqKMF3nIcTXVBWFQHY/MKaM/hRvySik8GELlly8bC1iaf
-	 CasEULj7EPtcmcpROhyHm0oxhJXC+5rqJLNo5w+Q8zb0u3CUbDtFiPXA8GPH9s1mnov71
-	 X5oMK4gy08FsmV90lVSNRD0LtktckdfdpyU38INetrx99U17Iop+kWR5wSEGRRAQP7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798477188;
+	b=NcFmJHR6nauEbvWaoOyUS+BU5Jmn6Pnqb2/VC+QXcasM9MEYeT/bdNz16qMYYoradDdn
+	 RU0Dg5+6goC6tAPSzHkuq0CiSi+JfsOKihJ9FOtAco+onhZu7xnEeqRaQAKUAA84qpswP
+	 C97msf2bRBwe65xtPBpgy9Oi5Jv2GDumtg9pwoSMFCEq9/jQPbi519TZwL1OrLlcRqraS
+	 VgbSreCd/tC0kp6DD0vxski8uxl6NZkSWkGC26ChSJZf9z9Q8ifLNQ81vSiFae2KXtpLN
+	 lTwFSzlMaOC6y7e7T6MPu0C9vjBo4A9XhytlVbVqdLQ3sJoPVLks2YIdhUzOaACkkDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:Received:Received:Received:Received:
+	 From:X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+	b=mKX/ZcuM2ip2ipi/rm30W+Ejs9WCNds7bNG0Xn7Y4MeJNvANa8K8dRY1jbPsLnWjnFyS
+	 skMh66QJQb9vskfmGeE3Q9Psilz0TcHGDTJ7OI8FeQmf4eazS09picEZTWprcDmUULtDH
+	 kYBffQryhR/LcAa6WzbhoGHWhtBJkmaXy+8M0WXNDvdumOik9K2H1fqEJahEJhr4mFoHI
+	 a2jMggz1WXrMVOFE0orRw7OpEER1/SjYfwpstSPvEIxThLOFq2n9MA56YZgJU/Vbvr3wk
+	 TYHDevFkOv9uNLKk9XrnmFPfiBKqaLa0oc1fLdDhRo3U8em+uMVVzDGnd9MdZEZwXDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IckgOinf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB096606A31F;
-	Mon, 28 Dec 2026 16:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C12606A335
+	for <linux-nfs@vger.kernel.org>; Mon, 28 Dec 2026 16:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C12606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHRkvrlX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD181F000DA;
-	Mon, 28 Dec 2026 16:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477037;
-	bh=kP0eqfemk56k4jA/fv7OWoNVpJOXlhd+pMTBioKP8NI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nHRkvrlXwy8jtuKF4SgoVZtK+WcqmECXX4Or4bIIjmG4WyT1Kuk4s40/397wvAn/6
-	 WsW7PkVdedMoYMAPxGSPwigU5YBfqgaA0A2/DLsn4A06OEdsR1cI3+9WTSAwHgiXYy
-	 ElCz0Vd+pveU35uxOQWoFtDnpzwcJqCpN/3rR46OWUrXAMs/bAZpjDqwtBgnVEIOS9
-	 dfjz6jO5GcNQWgDwxUUbb+ZWvEk2CaFohVC/LzburaCcd3wg/p5caII4Tm0UlJbZ/v
-	 XgKGgT070mSTgJcbndfsK9VgO1bFLx1XzqpsRwjUeTA8YqCzHxzp7tRs90TpzTVeIO
-	 SfVeGCNtFyAxQ==
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org
-Subject: [RFC PATCH 3/3] nfs: mounting with max_session_slots=1 must not hang
-Date: Tue, 29 Dec 2026 00:57:10 +0800
-Message-ID: <20261228165710.2851876-4-zlang@kernel.org>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261228165710.2851876-1-zlang@kernel.org>
-References: <20261228165710.2851876-1-zlang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IckgOinf
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94b0361b7cfso535055985a.3
+        for <linux-nfs@vger.kernel.org>; Mon, 28 Dec 2026 08:59:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477187; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XDNIPAUfqY9Ihldbp1dpyF8FBqnA8FxtVpPV5MbO57tRyeFszCPu/+7N4xTnOO32Wq
+         AGkkWaIPO4Y9V7s8DY1a9U8Nl4J+vNXaQ+/Ew66bYCeFsHvVAFWHs5PzwMRF4frqyfR6
+         ocZvlXkrV7xEEzPkP8FVtkssXiUgIA58MGHFsqCD5NJ2C5Cy6pVfbttab3Tfy98wv8/Z
+         td//LFR95uaC2U5rYujUc1cK/XE+DiU5sxogtDzNxzavQI/Kpy1imWeRXSI6Gv8OHAk/
+         5fYcXcYEFCwEyxClpWqQcvZejtZvGDXPF+XC0FTazlq2mw6X5aTBGLXr9H7F4cDjhtcB
+         uIbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        fh=bFx8oyTTt//N+YiVjZyeshcmDumyQFXIMLoE4S9h1wI=;
+        b=cDN6fSJLxNFcjBreNGaVu1j8tlTrG/nFAQ+9fd0uUocST7vYi2wLJAEj3NQb3g8/0X
+         iAmqqZpdtiZyvBy79sKTmNi8l7B0tMlo2zJR9tGfPSPEeR3Kw54lT/6AZs9AszZV5Thn
+         rt5/rdSrOuJs4pBLnnJPbA7pFAYiNJfuVrQmrLhQHSG1aM+m0RTpiTqEGVgtLdJwZ4yq
+         zfTsQc2DPFYU8L7fEop2bESdHjgP06KaaOpTIjwgWh1EcaGchiRvH76pIkSfMuaSIck6
+         1LqevXdp3c+uC1FjqXWaVeaL9x9H80iQY7rCyGgMUpmGP0p/SV1thZicOgogeGrD3L2N
+         yqww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798477187; x=1799081987; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        b=IckgOinfnVXP46XiBC9z7JPNP8m/lHpYCyqZtyA+GcmnA5o+CwpsEX03HFab/5f/kG
+         5OuOuWOehasCDT5nJkwpvITgTFBQN4iCtKKBvzCVuMVEJ8ujNaPLmycQtymhk/BgjXzQ
+         CrW0zt9xvRw0dY+OdmrlNLqIOHSVVwjKJO6utV7nSyqLlre2zt/nAErsoZi2Q8qr9d55
+         ddlyjfRKCZZkLJeft0rz8jcsHvsMZyj1c+ProYJVo8wie4HWYCXn+37nwIugSbwBN7qe
+         TGPC+98iMbt2ktwjPq/vHoZje2r3ZaalsmLXTtpEcppxOAGvyM14jCTJUw7Wq93LtFpo
+         jeSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798477187; x=1799081987;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        b=uRlLtEfpqamZBPlvaqxuMgqjRZIdD3HeuI6hLdJ+Y4/nJUhIMmxORHaAM4DlcQgcva
+         QXiWnBiAmBY/YBVJHRFf7g4Yv0BT6drYORBD/2tDFQx8P1ED3LPsSPPH0yd8agLDjtcW
+         jLjueY1e7E0C5Juc13YDUyE4rhr259QG01pRjmXiZeYhHjJBLS8GbANda73edHjpP4kw
+         I6Q8DoMgSGCD2gYEc2nuctiYU1clmkZ08WJY4wJ2MK7yCT8ZWs2YYLs5evcq9OlJtc7v
+         c0z3dw3k8SgpILRoDEbj6p2FftYpXN8+4UBI7/m2eQ1OqSprQ2UhwmU+9PynQQbUh95t
+         376w==
+X-Forwarded-Encrypted: i=1; AL+hErG0Vic8syFVgxC9HeZwt0jv3t8EUybmi4siFNBdxehodbM2oxTP+h4cKbw/DFwSFR8s9N+BsC7CbYc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEp/gO/NgFBIkNOP61uWZkH7n6CMBlfB912sIfF1U01SlHB/cd2
+	2v1p8dt0YS3FZXfl9w/TwU3AxfMEZHIgMXNCSpCDJlR+xxjiK9gBdENYas9io+PPB8ZUaQMPx/7
+	gqPL0LKAHN7W5q6coWLe8Kb+fIJUhySo=
+X-Gm-Gg: AZFdTZctL5Xf0BUHK9r05lxz3KUg0WQQk90YAyP0CQ2ZFCmKkTbsm4ullM4SeWHZzRM
+	yJv6NkyXNKEITWe+LD5y0JXSJ6I2ofsOkkF7YCPY/c30B5KbOVgo/8jZdK8Tb/Eb4DJ87J7cWD9
+	NKqs8jtcU3IuqGDmrORT1W4sGxQvXZccr/ii8P6i1074Hi9c2ANrBLGkUmNNEl+ED4uHGBIET/L
+	ts5krEh8gcyUWRSTAb7bYC1Qk3Y3Sovx64dXbOU99qO4EcbN6b03Le3+YpzuHBbGc0XtijfMaT+
+	aLdXxR0hnF9MFy0xNS147YudAIXJ+57o4+3jcTL5ZcCIOR0KIc3/5gdQCT++iXrCjZydDEgnrUo
+	r3ct17ctStFoWPiECOVxZqYrqRzH0XRC3C8HPdGNIvIE4rvZH8hb/3F9lkA==
+X-Received: by 2002:a05:620a:2848:b0:955:3565:6e7 with SMTP id
+ af79cd13be357-9562ac99be5mr3696016485a.36.1798477186663; Mon, 28 Dec 2026
+ 08:59:46 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:59:45 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:56:52 -0500
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -57,134 +106,97 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:40:15 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:38:44 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:13:25 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 09:05:51 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 08:53:36 -0500
+From: liu1298662399@gmail.com
+X-Google-Nh-Sender: AW_J_UqEIkhYOITZZsRiFt3p4n7MHQ97C68QvQ8MmK9t9GKO6ObrA6Jp0Mu-eIBOimkiFJbRrZpkg6AMRk5Ep4c56QF6ypvWQdoPqpK_mz5sqG5kObk_-qKl3XM0vmtozSyw_eBBvu1ziUwFFN8x9f_uo8YrSqKYZ72q9MEUHArUctoAVgnjLGNKz5BL6eXdpMEwkp294QuojfZmwGVqkRVv2K19Xq0AAnzEaT_uyBiLYY1jYMb2nbFj3IAo4SwhFGLCfg
+Date: Mon, 28 Dec 2026 11:59:45 -0500
+X-Gm-Features: Aa3M54qravSl0cTz9q_tSpglZVD0pgVRiPts9YA7dmLEp1MY9r9-FBqEj0Vr1Gc
+Message-ID: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
+Subject: [PATCH 6.1.y] exportfs: release get_name() file synchronously
+To: stable@vger.kernel.org
+Cc: cel@kernel.org, jlayton@kernel.org, amir73il@gmail.com, 
+	linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A server may reject a CREATE_SESSION requesting a single forechannel
-slot, e.g. with NFS4ERR_TOOSMALL; a buggy client parks mount.nfs in
-D state in nfs_wait_client_init_complete() in that case, while a
-fixed client fails the mount immediately with EIO.  A server may
-also grant more slots than requested: RFC 8881 Section 18.36.3
-permits the server to change the forechannel ca_maxrequests value in
-either direction, e.g. raising a one-slot request to a two-slot
-minimum, and the mount must then succeed and unmount cleanly.
+From: Chuck Lever <cel@kernel.org>
 
-The test unmounts only the upper test mount (via the new
-_test_unmount_shallow) and then sets max_session_slots=1, so the
-mount below issues a fresh CREATE_SESSION on a regular test setup.
-It mounts with a kill timeout, since the client waits killably and
-SIGKILL makes the mount fail instead of leaving a stuck kernel
-client:
+[ Upstream commit 49184daab01674ca400cbef58ee101dba6dbbb9d ]
 
- - the mount succeeds: the server accepted the one-slot request or
-   granted more slots; unmount cleanly (pass)
- - the mount times out: the client hangs, which is the bug this
-   test catches (fail)
- - the mount fails within the timeout: the required clean failure
-   (pass)
+get_name() opens the parent directory with dentry_open() and
+releases it with fput(). From a kernel thread, fput() defers the
+final __fput() to the delayed_fput work item. NFSD threads are
+kernel threads, and NFSD reaches get_name() through
+exportfs_decode_fh() whenever a file handle's dentry is not
+connected to the root.
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
+On a filesystem with more directories than the dcache retains,
+nearly every READDIRPLUS needs a reconnect. The deferred releases
+arrive faster than the work item retires them, and each pending
+file pins the directory's readdir state. On ext4 that state is the
+htree fname cache for the last leaf block read. A 64-thread NFSv3
+server under a parallel tree walk showed unreclaimable slab growing
+by about 90 MB per second, and the same workload on a 5.15 kernel
+ended in a global OOM.
+
+Commit 5ff318f645eb ("nfsd: use __fput_sync() to avoid delayed
+closing of files.") stopped NFSD's own closes from feeding the
+delayed_fput queue but did not cover the exportfs reconnect path.
+
+Release the file with __fput_sync(). get_name() opened the file
+itself, read-only, on a directory, so __fput() involves nothing
+that could wait on the caller.
+
+Note for LTS backports: Kernels before v6.6 need the __fput_sync()
+call guarded by current->flags & PF_KTHREAD, with a plain fput()
+otherwise.
+
+Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
+Cc: stable@vger.kernel.org # see above, needs adjustments for < v6.2
+Reported-by: Danny Pidutti <danny_pidutti@hotmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/DS4PR04MB9846BA3C16BC5ACED8B589228D952@DS4PR04MB9846.namprd04.prod.outlook.com/
+Tested-by: Danny Pidutti <danny@lightningiq.io>
+Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261008140903.2784-1-cel@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ jiawen: Guard __fput_sync() with PF_KTHREAD as required in 6.1. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- tests/nfs/003     | 81 +++++++++++++++++++++++++++++++++++++++++++++++
- tests/nfs/003.out |  2 ++
- 2 files changed, 83 insertions(+)
- create mode 100755 tests/nfs/003
- create mode 100644 tests/nfs/003.out
+Backport validation: A 6.1.196 QEMU probe called get_name() from a kthread
+and observed the final __fput() before return after the fix. It did not
+measure NFSD slab growth under sustained load.
 
-diff --git a/tests/nfs/003 b/tests/nfs/003
-new file mode 100755
-index 00000000..4109970a
---- /dev/null
-+++ b/tests/nfs/003
-@@ -0,0 +1,81 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Zorro Lang. All Rights Reserved.
-+#
-+# FS QA Test No. 003
-+#
-+# Mounting an NFSv4.1+ test device with max_session_slots=1 must
-+# never hang.  A server may reject the CREATE_SESSION, e.g. with
-+# NFS4ERR_TOOSMALL, and the client must fail the mount quickly
-+# instead of hanging forever in nfs_wait_client_init_complete().
-+# A server may also grant more slots than requested: RFC 8881
-+# Section 18.36.3 permits the server to change the forechannel
-+# ca_maxrequests value in either direction, e.g. raising a one-slot
-+# request to a two-slot minimum, and the mount must then succeed
-+# and unmount cleanly.  Only a hung mount or failed unmount fails
-+# the test.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick mount
-+
-+# Override the default cleanup function.
-+_cleanup()
-+{
-+	cd /
-+	# Restore the module parameter first, so the test device is
-+	# remounted below with the original session size.
-+	if [ -n "$orig_slots" ]; then
-+		echo $orig_slots > $SLOTS_PARAM 2>/dev/null
-+	fi
-+	# Return a mounted test device to the framework, with a normal
-+	# (non single-slot) session.  Only unmount if still mounted, so
-+	# _unmount() does not record a spurious failure in $seqres.full.
-+	if [ "$test_unmounted" = "1" ]; then
-+		_nfs_is_mounted "$TEST_DIR" && _test_unmount_shallow
-+		_test_mount_shallow
-+	fi
-+	rm -r -f $tmp.*
-+}
-+
-+_fixed_by_fs_commit nfs xxxxxxxxxxxx \
-+	"NFSv4: fail cleanly when the server rejects a too-small session"
-+_require_test
-+# The forechannel slot minimum is an NFSv4.1+ session property.
-+_require_test_nfs_version 4.1+
-+_require_command "$TIMEOUT_PROG" timeout
-+
-+SLOTS_PARAM=/sys/module/nfs/parameters/max_session_slots
-+[ -w "$SLOTS_PARAM" ] || _notrun "$SLOTS_PARAM is not writable"
-+
-+orig_slots=$(cat $SLOTS_PARAM)
-+[ "$orig_slots" -gt 1 ] || _notrun "max_session_slots is already $orig_slots"
-+
-+# Unmount only the upper test mount: keep the base fs (and, for nfs,
-+# the export) alive, and drop the nfs_client so the mount below
-+# issues a fresh CREATE_SESSION.
-+_test_unmount_shallow || _fail "failed to unmount TEST_DIR"
-+test_unmounted=1
-+
-+echo 1 > $SLOTS_PARAM
-+
-+# Kill on timeout: the client waits killably, so SIGKILL wakes it
-+# and the mount fails instead of leaving a stuck kernel client.
-+mount_opts=$(_test_dev_mount_options)
-+$TIMEOUT_PROG -s KILL 30 $MOUNT_PROG -t $FSTYP \
-+	$mount_opts "$TEST_DEV" "$TEST_DIR" >>$seqres.full 2>&1
-+rc=$?
-+
-+if [ $rc -eq 0 ]; then
-+	# The server accepted the one-slot request or granted more
-+	# slots than requested (RFC 8881 Section 18.36.3 permits the
-+	# server to change the forechannel value in either direction).
-+	_test_unmount_shallow || \
-+		_fail "umount after a max_session_slots=1 mount failed"
-+elif [ $rc -eq 124 -o $rc -eq 137 ]; then
-+	_fail "mount with max_session_slots=1 hung instead of failing cleanly"
-+fi
-+
-+# The mount either succeeded and unmounted cleanly or failed within
-+# the timeout: both are clean outcomes, as required.
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/nfs/003.out b/tests/nfs/003.out
-new file mode 100644
-index 00000000..6895fc80
---- /dev/null
-+++ b/tests/nfs/003.out
-@@ -0,0 +1,2 @@
-+QA output created by 003
-+Silence is golden
--- 
-2.52.1
+ fs/exportfs/expfs.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
+diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
+index 3204bd33e4e8..2ebdf2cc26ca 100644
+--- a/fs/exportfs/expfs.c
++++ b/fs/exportfs/expfs.c
+@@ -337,7 +337,14 @@ static int get_name(const struct path *path, char
+*name, struct dentry *child)
+ 	}
+
+ out_close:
+-	fput(file);
++	/*
++	 * @file is the read-only directory opened above, so __fput()
++	 * cannot block on anything the caller holds.
++	 */
++	if (current->flags & PF_KTHREAD)
++		__fput_sync(file);
++	else
++		fput(file);
+ out:
+ 	return error;
+ }
