@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477035;
-	b=waDLaRVbfdl9/1+FPylN/hXUfjyjXMthyj38o0PEJcQqR72USXSaqDUd1lVXzJnbGBwm
-	 9D/ByJa0M+FHlTqcVSkrknJZt+Wy9j76ArSZBeWzk8ux/QoieRZ0WCKweOeBGfCgtvB1+
-	 DWLtvGlDCUPJ73Gt9//KVNSwVvxbAaZ/b46eYXBYRXDWJjQaBJahevcV8B2o6ynFfDSZl
-	 fSbJcWpZ+LoipygiSA/0ILBN36UgTN5QJtpfWSYxEL4j2slvUnbh8GeeGlNc7JfENkZys
-	 +Il9o5/MB97s35db2nHWNJZYfOkhY57J0KTEE4dKWjJFNcDUeoV0vE6Vsmon3Ybr1Jg==
+	t=1798477036;
+	b=OWu1N2FRYIfidc/g0naIQfygFItVvPFaI2qiOlwRq/WD8tx21yiZdM8orgcdxhRS/9yc
+	 O050F2MOLFN3SMD9qVyQKdPqvjFWpx13H3+nU9FWlsGktuPM6q13T/r1BkdHsfkxbPatS
+	 t/a60q8JBz1gaVFeeNN9hceo/LDIt/o6/FVVGu50nvFkVaCFcuc9F7ejtV4QdTgXngmAJ
+	 5FdW7vhmkFRmRSM+1mqLddekyvOjcJQ0RiPemI8CkF1enXahGu8z2Hv3SSoyH41GpN7Fp
+	 06D1U2AOohvrcydlXbtrm0x/BsGnB62coH6eLHVqutBBYq55u02gY3oAOCG0xhoZBYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477036;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/nRMlXo5TUcNTOKMni6nm7B7sNlYxthQKwvewr/0OaM=;
-	b=3D+GhiE4jdkHYPYHePUWAWLUULsLybKCAeTKgYBYZ27gsAqWBH6WV3YKJ+b0eiMKxWBp
-	 qNd7iWgL6a00Yf0oNXWnqr4UU+OFGQvJriYZ3Sj+fNW06YEv4EC4DyYlskPDGF35iBLzX
-	 DpGEMyIBc/AfwhS6DvWq6BkUuMVdABxo36FHH5oN+QjU+dqW8bVs+EK1hxaVfpFEbXdbT
-	 ZmKihQvwhcpcC0YpeCgCjz5CF6UURsxhdEqr9fMiKAQ1zloCxS3ALxb0fhSPBL1RcJT9d
-	 7drloq5CEpNGAldWtwATKdoDHQCHJC9Myc6S/nGH9ZJCF2tafUsEKMpM+I4uJI1TlHw==
+	bh=9ymz6odyLYkaOa8cYINZwTsQfnqHDZmBi86Idv/ZemY=;
+	b=jBqAyOKHjEgTF49JAwGFNEuRl/NG7A5mkzdZ9WMHtu4zEHSrCmwNC8zVcXLZwWnfMgFE
+	 kI93chC7iyBjtSn2dszzK/sI/+BfS7IexR5jyVkWYCzzrWrDyNl9bWOkiuxmXMVzLagW9
+	 qUY8V24+9vDE4+R5qx0xUTyda2ZmfSfEeclxblU2MhQS+9QRvQDvItHcWZLMoz8BPVuua
+	 WuPm6XhuXzjDVtdlmdXDcFl6sQlZI7oAS+kaaRR1IfJ/qvOOleDQevKzjzArtLDVeBiDu
+	 Z7t7TDSEycfT+7cW/bVZcgtujrvfnxDJGr9H8ZWaMtjb72kzNSXeyElpKJD/ITXq5TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WziCuzU5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTPVJFb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8D2606A31F;
-	Mon, 28 Dec 2026 16:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCBB606A31F;
+	Mon, 28 Dec 2026 16:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WziCuzU5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069BB1F000DA;
-	Mon, 28 Dec 2026 16:57:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTPVJFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447131F000D9;
+	Mon, 28 Dec 2026 16:57:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477034;
-	bh=/nRMlXo5TUcNTOKMni6nm7B7sNlYxthQKwvewr/0OaM=;
+	s=k20260515; t=1798477036;
+	bh=9ymz6odyLYkaOa8cYINZwTsQfnqHDZmBi86Idv/ZemY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WziCuzU5UJtlUQwkO1p+rGzdARxvT5742LJWI8HJSMA2nh+2Ad/TgHMjJVF5D+b9V
-	 GeV9sPbLjDQQU5FBro/ynt/IftG6Htpg3kgBUtokbBDZkPSZ1aBZlfLUl7AuxA4gV0
-	 5aUdKUHBKEA7cZlGuunV8uCSayUYFEzC7t5g58ICdT1LMOaGr87XhObSeAsCJJOLg6
-	 Yr1j3PERhKEKqKYQ+jXQhYbhz9Wnoz84v3ZztocKTmuQakD16QUb3zcog+oW6KTynz
-	 QP1jZAPoFA2Gb+CcaxK/kW1mqTF2uTiyAnG95qvvyUDTkvfc9tTW11h8cL0DFkrzy6
-	 kAhA7rop7eumQ==
+	b=jMTPVJFbVHLHTVHT6e10yGLFTyBxuLWJylz38fNK+A/X4EGP8gM7oTdMJqnfxpAp+
+	 rmtiLAfvL3NM8aEL0kQIqe4nBBiboHY0T1LVLiYeGc2D8fMWTRKlHzYt5ygHTWvZz6
+	 V6F7nCRjIvpPeNelvPNxhr/LVcxNhO+gK8ZXfMikO4034ZHBhMZD2mpPTj5GSroNF/
+	 2ntzmzXb2/ROk14OvbbIh/q2CSJF/I6UNqgeCFF6WVXTTQTdcE6TOKkZ/JYwPW05vo
+	 hp6Oz9JT1JT13XZj+RWdNIr2++AaY+JBd1iNSCa0BQU1J3o8n1e7PR2vIGINAQAqsm
+	 Y7aZlj9XSc4SA==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org
-Subject: [RFC PATCH 1/3] common/rc: add shallow test mount and unmount helpers
-Date: Tue, 29 Dec 2026 00:57:08 +0800
-Message-ID: <20261228165710.2851876-2-zlang@kernel.org>
+Subject: [RFC PATCH 2/3] common/nfs: support "at least" version syntax in _is_nfs_version
+Date: Tue, 29 Dec 2026 00:57:09 +0800
+Message-ID: <20261228165710.2851876-3-zlang@kernel.org>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261228165710.2851876-1-zlang@kernel.org>
 References: <20261228165710.2851876-1-zlang@kernel.org>
@@ -59,123 +59,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Managed upper filesystems (overlay, and nfs in base-fs mode) take
-the base fs down together with the upper mount; tests that cycle the
-upper fs by hand need the base fs (and, for nfs, the export) to stay
-alive.
-
-Extract the shallow mount logic from _test_mount() into
-_test_mount_shallow(), mirroring _try_scratch_mount_shallow(), and
-have _test_mount() fall through to it.  The ceph-fuse special case
-moves into _test_mount_shallow() along with the generic body: it is
-part of how the upper fs is mounted, not of base fs management.  Add
-the matching _test_unmount_shallow() and use it in _test_unmount().
-Use the new helper in the legacy nfs test mount as well, mirroring
-the scratch side.
+Allow an optional '+' suffix for "at least this version", e.g.
+_is_nfs_version $TEST_DEV 4.1+ matches vers=4.1 and vers=4.2.
+Without the suffix the comparison matches the version prefix, so
+4.1 matches 4.1.1 and 4 matches 4.0/4.1/4.2 as before, but 4.1 no
+longer matches 4.10.
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
- common/nfs |  2 +-
- common/rc  | 59 ++++++++++++++++++++++++++++++++++++++++++------------
- 2 files changed, 47 insertions(+), 14 deletions(-)
+ common/nfs | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
 diff --git a/common/nfs b/common/nfs
-index 98e78416..26da7610 100644
+index 26da7610..76ae1818 100644
 --- a/common/nfs
 +++ b/common/nfs
-@@ -103,7 +103,7 @@ _nfs_test_mount()
- 				$(_test_dev_mount_options $*)
- 	else
- 		# legacy: mount the user provided server:/export URL directly
--		_mount -t $FSTYP $(_test_dev_mount_options $*) "$TEST_DEV" "$TEST_DIR"
-+		_test_mount_shallow $*
+@@ -224,17 +224,32 @@ _nfs_scratch_unmount()
  	fi
  }
  
-diff --git a/common/rc b/common/rc
-index 77cfcda4..37c2b634 100644
---- a/common/rc
-+++ b/common/rc
-@@ -750,12 +750,7 @@ _idmapped_mount()
- 
- _test_mount()
+-# given an NFS export and a NFS version number, return 0 if
+-# the mounted NFS is the given version. e.g.
++# Given an NFS export and an NFS version number (with an optional '+'
++# suffix for "at least this version"), return 0 if the mounted NFS
++# matches. e.g.
+ # _is_nfs_version $SCRATCH_DEV 4.2
++# _is_nfs_version $SCRATCH_DEV 4.1+
+ _is_nfs_version()
  {
--    local mount_ret
--
--    if [ "$FSTYP" == "ceph-fuse" ]; then
--        $CEPH_FUSE_BIN_PATH $TEST_FS_MOUNT_OPTS $TEST_DIR 2> /dev/null
--        return $?
--    elif [ "$FSTYP" == "overlay" ]; then
-+    if [ "$FSTYP" == "overlay" ]; then
-         _overlay_test_mount $*
-         return $?
-     elif [ "$FSTYP" == "nfs" ]; then
-@@ -763,12 +758,50 @@ _test_mount()
-         return $?
-     fi
- 
--    _mount -t $FSTYP$FUSE_SUBTYP $(_test_mount_options $*)
--    mount_ret=$?
--    [ $mount_ret -ne 0 ] && return $mount_ret
--    _idmapped_mount $TEST_DEV $TEST_DIR
--    _prepare_for_eio_shutdown $TEST_DEV
--    return 0
-+    _test_mount_shallow $*
-+}
+ 	local nfs_exp=$1
+ 	local nfs_ver=$2
+-	_fs_options $1 | grep -q "vers=$2"
++	local cur_ver
 +
-+# Mount the upper test fs without any base fs management: the
-+# overlay/nfs branches assume the base fs is already mounted and
-+# prepared, e.g. after _test_mount() followed by
-+# _test_unmount_shallow().  Unlike _test_mount(), remount arguments
-+# are not handled specially.
-+_test_mount_shallow()
-+{
-+	local mount_ret
++	cur_ver=$(_fs_options "$nfs_exp" | \
++		sed -nE 's/(^|.*,)vers=([0-9]+(\.[0-9]+)*)(,.*|$)/\2/p')
++	[ -n "$cur_ver" ] || return 1
++	[ -n "${nfs_ver%+}" ] || return 1
 +
-+	if [ "$FSTYP" == "ceph-fuse" ]; then
-+		$CEPH_FUSE_BIN_PATH $TEST_FS_MOUNT_OPTS $TEST_DIR 2> /dev/null
-+		return $?
-+	elif [ "$FSTYP" == "overlay" ]; then
-+		_overlay_mount $BASE_TEST_DIR $TEST_DIR \
-+			$(_test_dev_mount_options $*)
-+		return $?
-+	elif [ "$FSTYP" == "nfs" ]; then
-+		_mount -t $FSTYP $(_test_dev_mount_options $*) "$TEST_DEV" "$TEST_DIR"
-+		return $?
++	if [[ "$nfs_ver" == *+ ]]; then
++		printf '%s\n%s\n' "${nfs_ver%+}" "$cur_ver" | \
++			LC_ALL=C sort -C -V
++	else
++		[[ "$cur_ver" == "$nfs_ver" || "$cur_ver" == "$nfs_ver".* ]]
 +	fi
-+
-+	_mount -t $FSTYP$FUSE_SUBTYP $(_test_mount_options $*)
-+	mount_ret=$?
-+	[ $mount_ret -ne 0 ] && return $mount_ret
-+	_idmapped_mount $TEST_DEV $TEST_DIR
-+	_prepare_for_eio_shutdown $TEST_DEV
-+	return 0
-+}
-+
-+# Unmount the upper test fs without unmounting the base fs
-+# underneath (if any).
-+_test_unmount_shallow()
-+{
-+	case "$FSTYP" in
-+	overlay|nfs|btrfs|tmpfs)
-+		_unmount "$TEST_DIR"
-+		;;
-+	*)
-+		_unmount "$TEST_DEV"
-+		;;
-+	esac
  }
  
- _test_unmount()
-@@ -778,7 +811,7 @@ _test_unmount()
- 	elif [ "$FSTYP" == "nfs" ]; then
- 		_nfs_test_unmount
- 	else
--		_unmount $TEST_DEV
-+		_test_unmount_shallow
+-# require $TEST_DEV mounted as a given NFS version
++# require $TEST_DEV mounted as a given NFS version (an optional '+'
++# suffix means "at least this version")
+ # e.g. _require_test_nfs_version 4.2
+ _require_test_nfs_version()
+ {
+@@ -244,7 +259,8 @@ _require_test_nfs_version()
  	fi
  }
  
+-# require $SCRATCH_DEV mounted as a given NFS version
++# require $SCRATCH_DEV mounted as a given NFS version (an optional
++# '+' suffix means "at least this version")
+ # e.g. _require_scratch_nfs_version 4
+ _require_scratch_nfs_version()
+ {
 -- 
 2.52.1
 
