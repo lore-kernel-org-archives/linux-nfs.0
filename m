@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798541258;
-	b=wdK8qfLPowARbChVKCasOQ1b+/jLqK2NFqteJNofoMUFEZjZmcVmSMJZL4UFjTZY3HpN
-	 eppUPjsfyRwAciIr9hdG+mRDFqIPCATae9N+nMXLC5qHJhkPH72jlcN73f0fzllHyzzXh
-	 joeX1zN8UFaAibHGvpMwq28FAEAMHxnSGj+++evRtvmG4msJ/tGLD19FVLgLwUxKyBP1M
-	 uktCQ2crKgI7bphfywg43kfceLYTf2D0+xGzP0q+WeT5t3ldedGlxZjPHN5n1VgDElcXy
-	 Ir+2Inwd7DaAF3S7QIE7Shc2iFeGRWJH63cfkMCj6mVI5hsx9QVTQu9z/+U+t3x/SuQ==
+	t=1798548486;
+	b=E307hvSi/r+rGpNfWA2Ud6OzLaNB2LAeH3YF6RJAmWNehxOqWHEOd8r6UrtY4CZ/GB9C
+	 3NwuUAeHPOxkDyAUB14xVgNseV5P26WAXq4BXUx6e5jkNJ0OwQcC4YEP/Ys5aADSzH2vk
+	 EsFwoJ30sETaqqIP0+oybq8Uq/CjPxeyCngqMQEMobReAUJeqXAWKX2IGhaZ2YKVD5rQv
+	 Xb15eQNFtfGLWZt8VosNmaOWxjspzZHDkA843cKolkEKFy3X0lF5ij7IJzfTDUGQzypLZ
+	 Dn/DruXZw+AwWso+JaKUrxGwkJArkH3YgFqFZDQDWV5TmX1Wq7j8J+fkfTyktnGdozw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541258;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
-	b=aQ4wqzzO9huc+VFc/+eBe+36ifHN0L01bn+lXO8ll5Mv2zoCm2b5L5rfwQgUB8YtVYyQ
-	 201N61aNqKvG8Ynuqp035jOcnVrT6UF6rdQQtGGWObRZ6C1npoa+5N0lPORkEoRsDQWFn
-	 f/wVMOpcPIGxU8WPc26V+1Ld2WnQ1HPz84XBp/9hw8orJH+C6vcSvgDTs2AToyzAmDE8I
-	 0vFl2BoSyKE3eNuLEXT+5+FUnVGzXHiSQrA79jA2ZZ+FUb2TlW42PRpbXRrXhAJWGVUg6
-	 P0ZEguCkdRXSL7ZErFvVc1bw4EaFSIqGgD9d4GmTBORvhzwnTnlPjXVK7pGkT89TbXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548486;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
+	b=4PmN1PTZAvYdVGK23o9GvjTUOLW5utc81PhXexUFgnTLnJ73KADocb09Xa6GeLKrnWjQ
+	 nqHtY7ua4buc3hkCoBM8VNhGVhQ89bKAL/fAHp9EFG6kI1JIvqvRokUFPWRsWjZ5UJVkT
+	 UUxMzIGYew/KVCAZyEUJ4xTLPnnicUfEFBlkHhKlZEbzPp7HoK7TDxFvTg/Tirm+UNjkP
+	 X2Y7snzdySzT5xenVz2DZRxPyU3f2MgxaF52oAt0iTlnAcbEQPkhZfCcdL3ajAx1QZKdB
+	 yRl0tgtnbNjfi/H6Ik5Er4n6UvVUGS28p8iGenVtWCGWzskve8q6cRSvub2bkjPHAGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igNqSQJG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJOgYwRF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6F6606A31F;
+	Tue, 29 Dec 2026 12:48:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJOgYwRF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548485;
+	b=eQEAMQwRdJznjJ5gmckycizKGycJgurivZWxG2UkFfc6QtiEPs/BZ6JlFQcFOXT189D1
+	 KOqf69FQ2IT7VOciTvvf/SLYECvt4LBwM/T8TXy/Ss1ND3ARntK1Q10yLKRn3AQ577uzn
+	 K0ub5RHYMpbsJWgvnQ/idW2W9bzJau74RMy8h/vb9vHvldwDny1Sj1TO2BaMGqAC3YYET
+	 yyekCLymElgZLSwOP/gCKArTyf40Lexzj9CGZf5x/dbwMzZTyv+7uDtxRlxGfSJE3GnD5
+	 pv5q4kuJM1dY2mc48K3X+nMB08fxqpNLEbWUGtJ0HDafdf052TFg4cUtyeqejrwla/g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
+	b=DT30a5tZ+DOW2zh9ebmS2Z+BXvRgbx9KyED/1lE+xaBQvA2r08UcaV098b/77icGtb7Y
+	 RupChLoRHiS+CitgJkKwko6J0rXDAJhYvxjoL5rl47zaVOOiZqDo0XIeFGooUfu8uxGpo
+	 9qPCLp9FOKpR4/+QzoszViZ4iXVBCFbC825NahzUC4UCpsmm/yoU0bo4gSMbsZU0IxOfr
+	 j/qMEV3w0kSn371JpyXHQl51zpOSQllkZL1nTLMG/EGS1XpdcxnWJ6HWZZxEq5KFC2pWQ
+	 2v0gPCg4JVJkNxDhu3Yb3aTtlhcn+Q8gnzKijJCq5TlpgS/ikt4pNv1lEB+5ClK6lMg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9158606A31F
-	for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 10:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9158606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igNqSQJG
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-730d908d5bdso3311393eaf.0
-        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 02:47:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798541257; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BYu+VSbkFVh5yzqUktaSCEUqkWjdObl3QiQa4SuE6ucsciZhcbcrxYTJKkyDqo4HO2
-         mHEX9ydfxa4pd0Qr6TMn9XrqJH+ulQbqqKzTIL0ldt+W7GbMxJmdLz9piQGGoq/v/mlD
-         JMS7zdRvxw49mlchs7IlsksKjkUBDWeZNQKOyXovGy9vkZWUr9wfkwNuZqjJJI0cMNvd
-         wS0f2jt9UBgQrQ/DEev4e3qAWeLS6SNYb091DprLC9BSxD0T7GojFjxPO+2aITwTttxQ
-         1qtSJTuCtuIVZb4OLXs0X2xUGi5kZgG3aKIw+nQbqGW4HLc9JFGGLbGgNY1cTc4bT67E
-         +N6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
-        fh=QZBDkM2MTKxg27SDjz/jRS30qFJHth+1+pgRZP4iJfk=;
-        b=mUq54mDllW/rnlhi1VxoYkxerQ1ScU+sfJLQyATNleCSRefGrXBmGs+tE7i69/zFi9
-         Hs536WF4o+yfDCZSPXR+fims5sGsuuaA7Ddqkhv+vAjoCMbYYa+fsiXEJmlK/fZXopKM
-         jLf4wtVuHlXvQDo4Lju8HlvR9cDAcPLq2VEiETXv0qmjnQg6iWTjvLCqI3lSELpwoqWv
-         uoxl5NjtiJQ6J+fbxn+FGXLE0cGYeUmm6+yAlYK+j1EpcxfzwcbiAIagFhpc+1YeRR3X
-         OhEfKg7LA/dM2sTX7JtL9671BEWVYW8x/b5AmfWQ63RZPpiz6sqBmaCRK1IJx9UMfTc0
-         fe4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798541257; x=1799146057; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
-        b=igNqSQJG5RqAaoH0QoVfQtmTcrgNsRUUYsrjHbKu6B+COWx/hpra/EgyyUJ+D/dq5A
-         LZYyucUZTvqnFN46KgBavhWT8ZRW/8/E+OW9/thOOTFl98/kMB/tpX4r0SXalv5M1SZF
-         ZtzvibtaOjle10ZhSGOUcqWeq59KmL+QC/pvaQGFw0OrR4xrTBXNYWGJgLPnX1bMz8bC
-         aTOXFebjk+PwbM8Q4tqu0Nk1V2GOmv3j309T0TzQiTRsy8+B3/vzFC6lKzYOAtOV1QTK
-         cRnpA8vaegfkw6pQBLSituedv4Ttn61ACUh0xz+u6IUTImw5VP2T3kVdQ412WAhFCNoZ
-         61lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798541257; x=1799146057;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
-        b=GI4tYbuTwG1NAporyX1F5L3ZDYbQfjonFU3VbJxa0ESWQlyR9PCrwnwqi6OnYZmvNa
-         mPoHyQE4Dj/O7V0imQJqrU1uuxWf/sry6dswPHaTJdBV6w64Szy5pDe2AV+V+Bj3DyA1
-         9gJ4kMOZ+LH+XnoUfPAcGgbr8Lc0PwKUh7VJ++jB6mlv7ByH/f0HK3q/vzSf1LOj9/Ri
-         eH37raJGvfM/NoF8mr15rpFDDCSFUqN+KzRR1cKslVkUKv7CsYdG/JKPC4gv17rJgfra
-         tc6b/FjuiEqfPHmCtcapAcyJCuPSYkfZcNc6zuVtmpQ7shhJC6kYo9SAynCQaXRj8dR9
-         ISJg==
-X-Forwarded-Encrypted: i=1; AL+hErFtZBpbfzrCI3yBeYJGsb0zqFt2xrTqGBPb/X+l0+ThSUP4iukIiHdLySNOXOxBvnIllD28VJo0Rys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdYQa/No/+5DOlfZda3NwJEK00vy7iDuDvoOFTAyr6n9F8ZxPp
-	rJRjghK4QImD0SEOCo2/pTqBvwbU/BaZg17q8xIUXNQyDZcVNtEzgozWHZ+qBt3abySguHdCDxn
-	CEPImQ5eNmYahF8MAH1icMbKvpBEIEQQ=
-X-Gm-Gg: AZFdTZf6qxeM8L1b6dnFcge2ESoCpogSHZMRnNvwNGydg0V5G8XZ6osfxntHmKW28xB
-	BdneYpJLkd8CuLhropRXRCEPeCdaWvRu1zlkx5LDvuoxGUvHY/K5bsCy+joaZEvL4Osd8y+v1V5
-	zs+bJmz5v7iaVaaos27F4uRkQ1joCgSXn+edxJBWN3f6hzeDM39BTCd4Ot2JdQa/BixVziABhGG
-	RfY8kLMe/yMwsxDPpIMJoPhiYhp2aZXvJppBxD693fub983A7IiyZnCuHlJBlUNV71KirODa5VJ
-	LIU8p5FMd1/nhBhbgS8QyEpam9hhNG8zoYslLLxzid/22xHupr28whh2DWItJAE4yXlxHTxmRwQ
-	gOR8hGNz5UC9gi3e2h+S8EkIn5eTmrlUvRum3KEHczcBkARoSN1GuofIBcpsl
-X-Received: by 2002:a05:6820:8587:20b0:724:59ff:1d51 with SMTP id
- 006d021491bc7-73ac5cdaa87mr12468966eaf.57.1798541256692; Tue, 29 Dec 2026
- 02:47:36 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 56C041F000DB;
+	Tue, 29 Dec 2026 12:48:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548485;
+	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RJOgYwRFnpEWolYrvosa5jpoFqwNXL4dxeHrluF0quCU91f2spdrbLeQSZBByDXb1
+	 B2ZTsJvpQAZUMgOOIe2zUGBrpQtwin+j/QxJtlBcMfq83Lcmq7BCBm2hDXwnwoPUcz
+	 cda4SNsiW58HwT8bF0fejWqylPbGMYw5HdC+Rc1GsyxVvkkXmiPE/BV0dY2c+E9AG1
+	 0lafvbbNr8AY8MwgVbk0ZL+T+eE7uKEfDI/lwZ9D4AFrRH/ED4hCsH30AYEG5Mdr+y
+	 hF70axtRijBF1klufZG0ZKCY6Ja/zNO9aPHi4h6LAUi3CwQIZ746L2cyOr4WhS+CCB
+	 0eFLhIhJTfCyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DB7305863F;
+	Tue, 29 Dec 2026 12:48:04 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:48:05 +0200
+Subject: [PATCH] NFS: free the losing client of nfs_get_client() via
+ nfs_put_client()
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -103,47 +83,104 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228143238.2810738-1-zlang@kernel.org>
-In-Reply-To: <20261228143238.2810738-1-zlang@kernel.org>
-From: Cedric Blancher <cedric.blancher@gmail.com>
-Date: Tue, 29 Dec 2026 11:46:00 +0100
-X-Gm-Features: Aa3M54qTbSO22wqPpJ3soCy20AJzFjBppuu2IPtVlRRSfXywFBeq4J-T0cNLqDY
-Message-ID: <CALXu0UfH+OxT4JtxGMJLNNRMGeVNcb_svcosmpRUdz8dY8MkSg@mail.gmail.com>
-Subject: Linux NFSv4.1 client, only one backchannel? Re: [pynfs RFC PATCH]
- server41tests: test CREATE_SESSION forechannel slot minimums
-To: Zorro Lang <zlang@kernel.org>
-Cc: calum.mackay@cdmnet.org, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Linux NFS Mailing List <linux-nfs@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-09-v1-1-5a795cf685a2@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAASsM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdA0tdM8s0C6MUc3MLA+NUJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAEy+/JZoAAAA
+X-Change-ID: 20261228-p-09-69f82d77803e
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Benjamin Coddington <bcodding@hammerspace.com>, 
+ Andy Adamson <andros@netapp.com>
+Cc: Trond Myklebust <Trond.Myklebust@netapp.com>, linux-nfs@vger.kernel.org, 
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
+ Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548484; l=3006;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=U2Y6hYFqqbjACdz1wiJX3uJPKt+zjhgm6EFiZR+/1Xo=;
+ b=28mvjEjDrWLqukJADvS6aGKL9AhJrWQekNURCEBk2qjn8Xlhnb/9eMdbus/pCtliXcEnu5PEU
+ kI7jB+MlNUZDNqbtybaNOkxaC6VE/184yx7wKq9OIdX+CwTUBusDJ+1
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 at 15:32, Zorro Lang <zlang@kernel.org> wrote:
->
-> Add min_slots-gated tests for servers enforcing a minimum forechannel
-> slot count, plus a backchannel case in the create_session all group.
->
-> Per RFC 8881 Section 18.36.3 a server may change the forechannel
-> ca_maxrequests value in either direction, so a server enforcing a
-> minimum raises a request for zero or one slot to at least two instead
-> of rejecting it:
->
->  * CSESS30 (zero slots): NFS4_OK with ca_maxrequests >= 2
->    (min_slots flag).
->  * CSESS31 (one slot): NFS4_OK with ca_maxrequests >= 2
->    (min_slots flag).
->  * CSESS32 (two slots): NFS4_OK with ca_maxrequests == 2, guarding
->    against a server that ignores ca_maxrequests entirely
->    (min_slots flag).
->  * CSESS33 (one backchannel slot): NFS4_OK with
->    CREATE_SESSION4_FLAG_CONN_BACK_CHAN set and a backchannel
->    ca_maxrequests == 1 (create_session all flag); Linux clients
->    request one backchannel slot by default, so a server must not
->    over-restrict the backchannel.
+From: Shahak Morag <smorag@akamai.com>
 
-Why do Linux clients only request one backchannel? I thought the Linux
-client supports more than one backchannel?
+When two mounts of the same server race in nfs_get_client(), the one
+that finds the other's client in nfs_match_client() frees the client
+it allocated with ->free_client(). For NFSv4.0, nfs4_alloc_client()
+has already registered that client in cb_ident_idr, and only
+nfs_put_client() removes it from there, so the IDR keeps a pointer to
+the freed client. A later CB_COMPOUND carrying that callback ident
+makes nfs4_find_client_ident() take a reference on freed memory.
+->free_client() also ignores any reference that such a lookup took
+while the new client was still registered.
 
-Ced
--- 
-Cedric Blancher <cedric.blancher@gmail.com>
-[https://plus.google.com/u/0/+CedricBlancher/]
-Institute Pasteur
+Commit d05c2007b3d8 ("NFSv4: remove callback IDR entry on client
+allocation failure") fixed the nfs4_alloc_client() error path, but not
+this one.
+
+Release the losing client with nfs_put_client(), which removes the
+callback ident under nfs_client_lock and frees the client only when
+the last reference is dropped. The client was never added to
+nfs_client_list, so initialise cl_share_link in nfs_alloc_client() to
+make the list_del() in nfs_put_client() safe.
+
+Found with an AI-assisted code review (Claude Code). Tested on a KASAN
+kernel in QEMU with a reproducer (fake NFSv4.0 server, two racing
+mounts, then a CB_COMPOUND for the loser's callback ident): before
+this patch KASAN reported a slab-use-after-free in
+nfs4_find_client_ident(); with it that CB_COMPOUND gets the same error
+reply as an unknown ident, with no KASAN report in 6 runs (3 with the
+loser racing, 3 with it killed while waiting in nfs_match_client()).
+
+Fixes: f4eecd5da342 ("NFS implement v4.0 callback_ident")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+reproduces without this patch and does not with it.
+A reproducer is available to the maintainers on request.
+---
+ fs/nfs/client.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/nfs/client.c b/fs/nfs/client.c
+index 400539cdb0ec..a724b8e2aa23 100644
+--- a/fs/nfs/client.c
++++ b/fs/nfs/client.c
+@@ -161,6 +161,7 @@ struct nfs_client *nfs_alloc_client(const struct nfs_client_initdata *cl_init)
+ 	clp->rpc_ops = clp->cl_nfs_mod->rpc_ops;
+ 
+ 	refcount_set(&clp->cl_count, 1);
++	INIT_LIST_HEAD(&clp->cl_share_link);
+ 	clp->cl_cons_state = NFS_CS_INITING;
+ 
+ 	memcpy(&clp->cl_addr, cl_init->addr, cl_init->addrlen);
+@@ -454,8 +455,7 @@ struct nfs_client *nfs_get_client(const struct nfs_client_initdata *cl_init)
+ 		clp = nfs_match_client(cl_init);
+ 		if (clp) {
+ 			spin_unlock(&nn->nfs_client_lock);
+-			if (new)
+-				new->rpc_ops->free_client(new);
++			nfs_put_client(new);
+ 			if (IS_ERR(clp))
+ 				return clp;
+ 			return nfs_found_client(cl_init, clp);
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-09-69f82d77803e
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
+
