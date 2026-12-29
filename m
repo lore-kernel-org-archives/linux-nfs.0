@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561991;
-	b=BFi3UQePMuWAK0VQ/WzOhwCmgV9j1ttCKpgHPqDCCrLEWlkpf9U4d5ArKo2APC1q2bjD
-	 v0Yb2DFLjIf70I73jOZXsVyyLy31yOdTNBJFdcYvgNrkgNoYxvmmFMuEU1eqd1wyTT/na
-	 Y7+MuL5h5SeG7TpXDHS6XL0v6GuUQf63PlkJr0scfhhFmOIzCtleafVEQW8TaLN4/cXmL
-	 yH7530uXfHrgEzTPe3A+JDFRj21lRSaKnCi6M9Wr2x2XN6QNNfNXIVy5IIF0NjeJnsXiz
-	 a/RMom5Ow6NXe4NPTe9H5z5+tTwC9MqtEimEZ2Zzb0kqnFwZAV4Z7sj0LirfpcdZAGg==
+	t=1798561996;
+	b=voprEYE/enBKkg5nFdrL0oMrAKdBY+j0dJq2p2Gm/DOdHJyNHrrMDh/J+v5PpgU4MyCd
+	 r7Wm8fvCRofQNgqzid/HluyZi959nP1XsW3cf7sz7xiILeUyomlsqRFmuQL3spZ4M9RoX
+	 YvjGYY3AbBLelFtKAUUUIrVlGgMess6yna1PPMha/xKZ5gJkNEqfJ9uoCl2rcagsET1RD
+	 Cz2QfTorpgrLQc/v/TqTsGqWw4OnGkF7lH2YTVkBmsRP3IFUoiFG+XrSCYfCKeSlcFiAT
+	 eRxNyNLX1jMiOapwwb2g6JkfhI4JUbhJaOebhEJTsPxjKQDfbv/VNlXA+Moi1etMU/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZSs4pqWWoO+doZtJ4b14efvhp6+xtV0ZPndNywpHGko=;
-	b=m5MtooVR8IwG3DGinbOW18EcrN+7OU++B8IN7y6DYsd7eyh79AbB0kutNFub32kdVpgB
-	 5tYlbhy3xKAHpnETjQDELgWm3O2T2CXWdUzXxU1RxBknwsgFGvpcFgJgXixScAS5WTMbp
-	 gpywYqJyegiAqIku4It4dvDPF4aK1JkpaBbP+TSgxdvANNZb42w+6+6NQF5xAEmhYljMN
-	 3N3sGGMxOfHKNZwntOcxZs0GQZfAjlaYr2pn3sganLXztOFVgHeXclcmyoEP73CKQbZBV
-	 BkgbHPEinYCU0Q3xU7JXgeTcMVzCdOX21RmgV90Prex3aCp/6gSLPXesRz5B6hHrEMw==
+	bh=kEGtPRwk3W1DEu/XEA49gAcQkbx0tqGtemms/cDEajM=;
+	b=qSGOw22ttrijnnIXCVXPb2j1KdpT9DvuRk5kEizsfNVvHrbiThW0WtFiRzvp1eb+5AeY
+	 +jRm3UHXSOwg3nu4ACuCK4NfeFhA0r7sSZ4Jeirg6PZEKGEM6QvS4WxXXyCcU0T2krtDW
+	 Kfnik620g49EDSGORTxEkYFrk0WPmdPWzvbAPSlVpJzndYOS7liczzlRgi4WnwrT9xNwi
+	 jte1m6dK3LvmCdMjDcicNFNjisobegtZtK++YwwQCXkynighybVDxVGr2PdQCqPc5ARJZ
+	 CRw7wh7h/9lawmv31VTrM90xJ9S2cBbfmZOy462ZQ0ZjfkCGCIXogiEKtr2DK66/36g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZAOW5Pw;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocPci0jn;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA47F606A31F
-	for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 16:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA47F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCFA606A68A
+	for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 16:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCFA606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZAOW5Pw
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso3357845a12.0
-        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 08:33:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocPci0jn
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so1272476a91.0
+        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 08:33:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798561990; x=1799166790; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798561995; x=1799166795; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZSs4pqWWoO+doZtJ4b14efvhp6+xtV0ZPndNywpHGko=;
-        b=cZAOW5PwTb9GIU9G7EresRrZ+HES8+iInagkfoX43btKzFNtdOuxB6VWEIUWsoLXX5
-         XY+WKHRr0IBG4X2At2BZLEiNGesqT9jyGjO8h6kh3bYmj+Kh++oZuLvRHURJa/oy9OVd
-         A6AB+voIacUhiOGKBTYmfDmyZU9KfLO2fUoUeI6cBPRoRafC21NROa0nATLga5ZO/uKK
-         S/fKdzajr2etRAzBbxb//fgyM64pD5naXOE/0dFT/ibMuSgaflr+NuDEE+U7jJ53iC2b
-         KW7jTPzKvMKtnRlSKZf92mG1qSw1L2scmMPcwFiQKs0rJOyvC/Lbbxd3ftObhpraM87X
-         DTvw==
+        bh=kEGtPRwk3W1DEu/XEA49gAcQkbx0tqGtemms/cDEajM=;
+        b=ocPci0jnCKO46EixWYN3T4C3NV3OmFRr/kcV3y79oSOkwPyKS3RlprqoVWmLj6e5/k
+         WlpFi5H8nMWFOfJqjgy6jJ5+PqzPjuVbHWL5zqv1ZLZbbMvy1WWfXyNqGdlE1IBX9VPd
+         GcDoMDrx40AF4MmPmz/Ls7BqEkyxXN+UjJNrhz/8zJt39tkFAVZYiK36Ijmq1I5m37D3
+         BhOScrOD52JEe6YM5b+lE58vd2t3tsjZv288rUUO1DhPD43i9oZhSdJl5+qW1TmxK10P
+         P2PlglLgMZGbZbPDmxlQHCHvVPSOGIDpiJ22gWK+GDxZcT69nAOWpfBeOwDLD9piD8LF
+         0mew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561990; x=1799166790;
+        d=1e100.net; s=20260707; t=1798561995; x=1799166795;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZSs4pqWWoO+doZtJ4b14efvhp6+xtV0ZPndNywpHGko=;
-        b=qFwx893gkLvU4GCYOosfDJP/BCF+3xAqSaF2WSrWSl4ciD/5omyOCA2c+2QvNtFmqe
-         QJEe5d5g24AWehTduqtVf2xStue7U2BbNFIrcDro1SNKz/RX2AAWIFQn6/iA6yz4Hkb+
-         53KRF9cXREWDK5ngn93pJ8J3RwscVohI2mcipGI1tHaqRM2AAll5TPA/qgUJapFW2arO
-         Gz3ikcbY5fjraaWdimdcw4k0AwAChpXt09qZ8WqZWNJ9s+yto7W6Crrh593vH4hUgF6v
-         B6EP0oP/7+G2VkXFTgCouqh2ucgI5sQVsXQQzfNiqacZe//pockqycGo35O9drgJeRO6
-         BOqw==
-X-Gm-Message-State: AB4q+uFvebvhQdU7uVnVQukaBx9Z/ZrDbG/2u8fF70D23d457KWWYeK5
-	Wke7ft5GPyKpGF9a90rQGJNiuRlFHBcfgyD3U9LWTpH/o9w9DDbt2wn5zJJ9RA6M
-X-Gm-Gg: AZFdTZfSK9GVyxafLOBUVS0AB3MeuMUIIh+5nKrmdyLzYEc3N5vxQhwmwZ2AAQL0oFh
-	SqW9CMEkWkPh/hbPPnXxqzxQwO/6vzxg+h6e5ZITZNyH7tYzby4JR9Hc5U1upYDfoDsovpX+xym
-	KYM/waG53+e9iXMz14fUC1BK6bhPE3OO0E8JH5EGA/QmQEmMmCXKVAPCook8kGp55qfiO5UGB3H
-	+75ouwW8g0BJ/8S3fjdJ5gD3Iwg6SeSirSGL5Hrfmgv85GRaQzLq2Nf24AHw2VHAR4RjjkO5Suk
-	LhhDNUHjdpYjHoT9NuDVBFzctidWTUdMIRplm0Fv/UqI5uhik/zoIwp5LSxE5oQrodMW5P+jBcS
-	2vJN3THxhIhq/NJlhd/ZDu5/0/S4Qr+q3cyPUZ6KLM/srPwyWBkJD+sv5xqcHSoidKueLR8+17j
-	itDG/vtRQ6zkVSlDhLf2LsysQNVS8DGFUfnztq/Qn//IX/pv6KHdSd4fWwxQg0i09sUgFukDcKB
-	w2jvWsj57rMFu5ce3xIkuK/EQ/xCNWXYQyk23StvlZ1+QJoFtC54StooLWngEdwUZZ+Q7UGNUDu
-	KjpZuUFRgaUPvkseDMP8e9SB854Nx+6gWvd6LJeuUdjOhvI6FPX0XHW/ECvrm4M8I72YXWGisvT
-	JiOMs9BxClRtAlS+fC1dYI5NMWpkBis4hcXc/Z8SmjHGTrest7kRZePUGQYgROwVUy/mqe5U5vp
+        bh=kEGtPRwk3W1DEu/XEA49gAcQkbx0tqGtemms/cDEajM=;
+        b=1xVI1+jf7HwoKocIod3Ju76lhA5IApEk7cYspO2o1zEEDr4UyTHrzmgGhAnwRmmocR
+         yRsM1SM/DNBuVeUKvAseWKLvJ/6wFDEbKZ5jAyBgvFHPUDRJKkWl42JN+zrWsT4kAGs3
+         DlIwj/pXf23BUUaOhty1SCw4RBXsLSg0zOylJ4fU0nzjMb17d5cs7zY+Byyjpz2j0oE5
+         DCG8+PuXUiJvoBQoXI4PbQejXqQ1pzOYbFVwDlLZG9uLBw1siGhhDi1Rdyy2AqDj+SOh
+         QyalA9h7nUq3d0wtHpgBEiov0o98gvEfZrKP7EsuObgdGpNR3UZZEOpA60RTaLWy8xnv
+         GAhQ==
+X-Gm-Message-State: AB4q+uFp96HrffYybdsuGbDQHdbpCqwUtC4RbKVkdSkUBIPTkZkDZB6A
+	7zRUfXly2iyDNgS4Z6e72S9amy0qfKhfl9FajlsSAZAUzCungMbe0mxDSKOzT65d
+X-Gm-Gg: AZFdTZfepnO2onRCu3k0oQ1iOakQoODDYUZR01wVHyAG0an6ft75X6uJtyBperRcWUJ
+	6GHIkcVSj9L9VlTcc60HzXu0N5IgFFXpodYEWysKyrg5gr1LDfOYxMUFf5wn0nZS29WXeeQiDOU
+	1EZrKDLUX8XVyTUEIKzA9qaqZdGbcyGAwXeWo6PL2ZX/Y1ylfJHW0nk2E4AetudLG1A7oqjQOb2
+	cGCDJEc/FO94IeIBCA8IPS//fl4DPTTLcVh50Z6bZ/DeaQgg2fshE1Ko84jFa0o2mBc8U/RohYw
+	5q/8V9aAtIdaeM76eZA6xluU6a1nz3RqjUPdOvupZ7wyIu/HAldJE1m3OO4lcouciN662fYpgDq
+	KcHiQpdKdmp1pFt1rH/Il2ICmSR5PzKkLcNP+3rJJwTIDf1vK+UGZLReqSmkQtCR64Xfu+zvjbn
+	p/Iy3FwtE+swDHWS3G8ehLcJ9FKW2VGKbMu71rP2tG1AyMPT32pr5yT5d0aaggdtYhMLXMhoX0h
+	Tapm7d6Ai3utuLOYU+e36l+OPkqjnz7VwsOChPtfmNNIjV6z9tjaKR+n07SEGjHBFF/Hmo0+z6K
+	i91A/3FPZAuUFApMXUVEPwzMqjKZ13e7ndhK8BDDMw9aROl6o8cXIBJB4W3V201bgkEvOM0Iw6P
+	62TT8tp+n6FA1p9RU23llYMO7xU+u93Ox2RyVGLVNcOvoKy8JegFMDyEKlhxZWmjQxFubA28SfL
 	E=
-X-Received: by 2002:a17:90a:e7d0:b0:3b9:b5d0:5eca with SMTP id 98e67ed59e1d1-3bbbbad05e1mr19734814a91.60.1798561990076;
-        Tue, 29 Dec 2026 08:33:10 -0800 (PST)
+X-Received: by 2002:a17:90b:564d:b0:3bb:8e76:56c3 with SMTP id 98e67ed59e1d1-3bbbb7b6ffdmr19249420a91.43.1798561994878;
+        Tue, 29 Dec 2026 08:33:14 -0800 (PST)
 Received: from fedora (n49-177-87-40.rdl1.qld.optusnet.com.au. [49.177.87.40])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.33.05
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.33.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:33:09 -0800 (PST)
+        Tue, 29 Dec 2026 08:33:14 -0800 (PST)
 From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 To: linux-nfs@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	selinux@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 08/14] SUNRPC: Destroy RPCSEC_GSSv3 child handles with their parent
-Date: Wed, 30 Dec 2026 02:32:16 +1000
-Message-ID: <20261229163222.2650404-9-ronniesahlberg@gmail.com>
+Subject: [PATCH 09/14] SUNRPC: Recognize the RPCSEC_GSSv3 auth_stat values in replies
+Date: Wed, 30 Dec 2026 02:32:17 +1000
+Message-ID: <20261229163222.2650404-10-ronniesahlberg@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
 References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
@@ -105,157 +105,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RFC 7861, Section 2.7.1 says child handles must be destroyed with their
-parent. A child was refused once its parent or inner context was gone,
-but stayed in the rsc cache until it expired.
-
-Remove the children from the cache when a client destroys the context.
-This walks the whole cache, so only do it for contexts that have had a
-child.
+RFC 7861 adds four auth_stat values with which a server refuses an
+RPCSEC_GSS_CREATE. rpc_decode_header() takes them for an unparsable reply
+and fails the call with -EIO. Fail it with -EACCES instead, and add a
+tracepoint that shows which one the server sent.
 
 Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 ---
- include/linux/sunrpc/cache.h      |  2 ++
- net/sunrpc/auth_gss/svcauth_gss.c | 32 +++++++++++++++++++++++++++++
- net/sunrpc/cache.c                | 34 +++++++++++++++++++++++++++++++
- 3 files changed, 68 insertions(+)
+ include/trace/events/sunrpc.h | 40 +++++++++++++++++++++++++++++++++++
+ net/sunrpc/clnt.c             |  7 ++++++
+ 2 files changed, 47 insertions(+)
 
-diff --git a/include/linux/sunrpc/cache.h b/include/linux/sunrpc/cache.h
-index db3b3906503e..70690d018d6d 100644
---- a/include/linux/sunrpc/cache.h
-+++ b/include/linux/sunrpc/cache.h
-@@ -251,6 +251,8 @@ extern int sunrpc_cache_register_pipefs(struct dentry *parent, const char *,
- 					umode_t, struct cache_detail *);
- extern void sunrpc_cache_unregister_pipefs(struct cache_detail *);
- extern void sunrpc_cache_unhash(struct cache_detail *, struct cache_head *);
-+extern void sunrpc_cache_unhash_matching(struct cache_detail *cd,
-+		bool (*match)(struct cache_head *h, void *data), void *data);
+diff --git a/include/trace/events/sunrpc.h b/include/trace/events/sunrpc.h
+index 5b5ad7778ca4..942acbeb8e4c 100644
+--- a/include/trace/events/sunrpc.h
++++ b/include/trace/events/sunrpc.h
+@@ -543,6 +543,46 @@ DEFINE_RPC_REPLY_EVENT(stale_creds);
+ DEFINE_RPC_REPLY_EVENT(bad_creds);
+ DEFINE_RPC_REPLY_EVENT(auth_tooweak);
  
- int sunrpc_cache_requests_count(struct cache_detail *cd);
- int sunrpc_cache_requests_snapshot(struct cache_detail *cd,
-diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 7799ce23914f..9214e884ed55 100644
---- a/net/sunrpc/auth_gss/svcauth_gss.c
-+++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -397,6 +397,7 @@ struct rsc {
- 	struct rsc		*inner;		/* multi-principal child only */
- 	atomic_t		nchildren;	/* for a parent: children alive */
- 	bool			gss3;		/* set up with version 3 */
-+	bool			has_children;	/* is a parent or inner */
- 	struct rcu_head		rcu_head;
- };
- 
-@@ -476,6 +477,7 @@ rsc_init(struct cache_head *cnew, struct cache_head *ctmp)
- 	new->inner = NULL;
- 	atomic_set(&new->nchildren, 0);
- 	new->gss3 = false;
-+	new->has_children = false;
- 	init_svc_cred(&new->cred);
- }
- 
-@@ -2014,6 +2016,27 @@ static int gss3_copy_cred(struct svc_cred *dst, const struct svc_cred *src)
- 	return 0;
- }
- 
-+static bool gss3_is_child_of(struct cache_head *h, void *data)
-+{
-+	struct rsc *rsci = container_of(h, struct rsc, h);
++TRACE_DEFINE_ENUM(RPCSEC_GSS_INNER_CREDPROBLEM);
++TRACE_DEFINE_ENUM(RPCSEC_GSS_LABEL_PROBLEM);
++TRACE_DEFINE_ENUM(RPCSEC_GSS_PRIVILEGE_PROBLEM);
++TRACE_DEFINE_ENUM(RPCSEC_GSS_UNKNOWN_MESSAGE);
 +
-+	return rsci->parent == data || rsci->inner == data;
-+}
++TRACE_EVENT(rpc__gss3_refused,
++	TP_PROTO(
++		const struct rpc_task *task,
++		u32 auth_stat
++	),
 +
-+/*
-+ * RFC 7861, Section 2.7.1: child handles are destroyed with their
-+ * parent. A child also dies with the inner context it acts for. One
-+ * still in use is refused once either is gone (see rsc_gone()), but
-+ * destroy them now, so they go, and what they hold is released, when
-+ * the client destroys the context rather than when they expire. A
-+ * child holds a reference on @rsci, so its pointer cannot be reused
-+ * while one remains.
-+ */
-+static void gss3_destroy_children(struct cache_detail *cd, struct rsc *rsci)
-+{
-+	sunrpc_cache_unhash_matching(cd, gss3_is_child_of, rsci);
-+}
++	TP_ARGS(task, auth_stat),
 +
- /*
-  * Make a child of @parent for the subject @secid, and return its
-  * handle in @handle, which has room for GSS3_CHILD_HANDLE_LEN bytes.
-@@ -2045,6 +2068,10 @@ static int gss3_create_child(struct cache_detail *cd, struct rsc *parent,
- 	memcpy(handle + 4, &counter, sizeof(counter));
- 	if (dup_to_netobj(&rsci.handle, handle, GSS3_CHILD_HANDLE_LEN))
- 		goto out;
-+	/* Before hashing, and CACHE_CLEANED is tested after: a racing DESTROY misses neither */
-+	WRITE_ONCE(parent->has_children, true);
-+	if (inner)
-+		WRITE_ONCE(inner->has_children, true);
- 	rscp = rsc_lookup(cd, &rsci);
- 	if (!rscp)
- 		goto out;
-@@ -2061,6 +2088,9 @@ static int gss3_create_child(struct cache_detail *cd, struct rsc *parent,
- 
- 	rscp = rsc_update(cd, &rsci, rscp);
- 	status = 0;
-+	if (rscp && (test_bit(CACHE_CLEANED, &parent->h.flags) ||
-+		     (inner && test_bit(CACHE_CLEANED, &inner->h.flags))))
-+		sunrpc_cache_unhash(cd, &rscp->h);
- out:
- 	rsc_free(&rsci);
- 	if (rscp)
-@@ -2534,6 +2564,8 @@ svcauth_gss_accept(struct svc_rqst *rqstp)
- 			goto auth_err;
- 		/* Delete the entry from the cache_list and call cache_put */
- 		sunrpc_cache_unhash(sn->rsc_cache, &rsci->h);
-+		if (READ_ONCE(rsci->has_children))
-+			gss3_destroy_children(sn->rsc_cache, rsci);
- 		goto complete;
- 	case RPC_GSS_PROC_DATA:
- 		rqstp->rq_auth_stat = rpcsec_gsserr_ctxproblem;
-diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
-index cde7800c0ed8..d819ff914806 100644
---- a/net/sunrpc/cache.c
-+++ b/net/sunrpc/cache.c
-@@ -1925,6 +1925,40 @@ void sunrpc_cache_unhash(struct cache_detail *cd, struct cache_head *h)
- }
- EXPORT_SYMBOL_GPL(sunrpc_cache_unhash);
- 
-+/**
-+ * sunrpc_cache_unhash_matching - remove the entries a test selects
-+ * @cd: cache_detail to search
-+ * @match: returns true for an entry to remove; called under the hash
-+ *	lock, so it must not sleep
-+ * @data: passed to @match
-+ *
-+ * Walks the whole cache, so is meant for rare events.
-+ */
-+void sunrpc_cache_unhash_matching(struct cache_detail *cd,
-+				  bool (*match)(struct cache_head *h,
-+						void *data),
-+				  void *data)
-+{
-+	struct cache_head *ch;
-+	int i;
++	TP_STRUCT__entry(
++		__field(unsigned int, task_id)
++		__field(unsigned int, client_id)
++		__field(u32, xid)
++		__field(u32, auth_stat)
++		__string(servername, task->tk_xprt->servername)
++	),
 +
-+	spin_lock(&cd->hash_lock);
-+	for (i = 0; i < cd->hash_size; i++) {
-+restart:
-+		hlist_for_each_entry(ch, &cd->hash_table[i], cache_list) {
-+			if (!match(ch, data))
-+				continue;
-+			sunrpc_begin_cache_remove_entry(ch, cd);
-+			spin_unlock(&cd->hash_lock);
-+			sunrpc_end_cache_remove_entry(ch, cd);
-+			spin_lock(&cd->hash_lock);
-+			goto restart;
-+		}
-+	}
-+	spin_unlock(&cd->hash_lock);
-+}
-+EXPORT_SYMBOL_GPL(sunrpc_cache_unhash_matching);
++	TP_fast_assign(
++		__entry->task_id = task->tk_pid;
++		__entry->client_id = task->tk_client->cl_clid;
++		__entry->xid = be32_to_cpu(task->tk_rqstp->rq_xid);
++		__entry->auth_stat = auth_stat;
++		__assign_str(servername);
++	),
 +
- /**
-  * sunrpc_cache_requests_count - count pending upcall requests
-  * @cd: cache_detail to query
++	TP_printk(SUNRPC_TRACE_TASK_SPECIFIER
++		  " server=%s xid=0x%08x auth_stat=%s",
++		__entry->task_id, __entry->client_id, __get_str(servername),
++		__entry->xid,
++		__print_symbolic(__entry->auth_stat,
++			{ RPCSEC_GSS_INNER_CREDPROBLEM,	"INNER_CREDPROBLEM" },
++			{ RPCSEC_GSS_LABEL_PROBLEM,	"LABEL_PROBLEM" },
++			{ RPCSEC_GSS_PRIVILEGE_PROBLEM,	"PRIVILEGE_PROBLEM" },
++			{ RPCSEC_GSS_UNKNOWN_MESSAGE,	"UNKNOWN_MESSAGE" }))
++);
++
+ #define DEFINE_RPCB_ERROR_EVENT(name)					\
+ 	DEFINE_EVENT(rpc_reply_event, rpcb_##name##_err,		\
+ 			TP_PROTO(					\
+diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
+index 2f076b4bfd54..ad0a0d03ca76 100644
+--- a/net/sunrpc/clnt.c
++++ b/net/sunrpc/clnt.c
+@@ -2911,6 +2911,13 @@ rpc_decode_header(struct rpc_task *task, struct xdr_stream *xdr)
+ 		pr_warn("RPC: server %s requires stronger authentication.\n",
+ 			task->tk_xprt->servername);
+ 		break;
++	case rpcsec_gsserr_inner_credproblem:
++	case rpcsec_gsserr_label_problem:
++	case rpcsec_gsserr_privilege_problem:
++	case rpcsec_gsserr_unknown_message:
++		/* RPCSEC_GSSv3 refused an RPCSEC_GSS_CREATE (RFC 7861) */
++		trace_rpc__gss3_refused(task, be32_to_cpup(p - 1));
++		break;
+ 	default:
+ 		goto out_unparsable;
+ 	}
 -- 
 2.56.0
 
