@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540951;
-	b=gj49867G7fwi6OSsuYHfwre/NqGG3rg8zKCBPPTcn9P+t52WeXYc/sc2F1svHf6iCxbl
-	 uNWEhbWHRZnq2Hreod7MnMd36WWSnPvt6zOarlOb9E/GAYioTBEk8fq82l4IJ3fEuOAzm
-	 s/ravxCQsnWIOCtaJvCHvojBENXFtlMgvTUBUuNb4joM7NYYisXSBem0CvAz0NUuXi1xk
-	 4+T1p59fSBL8XPzhEmXEYgnBO7zBaYDCZ5Qeuu5lcRTX72/DVBGVzrPXemqesy3sQH3Ek
-	 XOAeVVost+gWZuXzslecZ8g731JXRWfGGWm1PWV6N6ZSGH+ZR80D8umbJeq2v/VBKFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540951;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798541258;
+	b=wdK8qfLPowARbChVKCasOQ1b+/jLqK2NFqteJNofoMUFEZjZmcVmSMJZL4UFjTZY3HpN
+	 eppUPjsfyRwAciIr9hdG+mRDFqIPCATae9N+nMXLC5qHJhkPH72jlcN73f0fzllHyzzXh
+	 joeX1zN8UFaAibHGvpMwq28FAEAMHxnSGj+++evRtvmG4msJ/tGLD19FVLgLwUxKyBP1M
+	 uktCQ2crKgI7bphfywg43kfceLYTf2D0+xGzP0q+WeT5t3ldedGlxZjPHN5n1VgDElcXy
+	 Ir+2Inwd7DaAF3S7QIE7Shc2iFeGRWJH63cfkMCj6mVI5hsx9QVTQu9z/+U+t3x/SuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bpZ3vIwxr9Go+hcc//SbpnVpkRov+cjRMnSN5RX0LNI=;
-	b=YFqOhYwiOvmtEQ3mWe4o/EyPSmHkx4HRti14uhBxTw0GtXpWwuwfVee2LbdWEKjh3kGe
-	 S/7nAxSNP3irVxFvvifLOIBx0K2YL71Elj1ymo3p/bOCea0Cc/Pc0wSnP3LFL+gT8o57n
-	 m+YzSfR1xNvFl6CGlBISnUxVeGFjEKxmLRr02CflpL3Fsrr99G43MPIKbLB8kcqYbcEPM
-	 j6Bz+pwowz+7PWwROEgyJropR5PaS8Wj2YhL/YCOf1BxEfoXR2lSDN1ngZPs5jl44PlFl
-	 etFvmYFpWHXjSGuRXpwzOfSVfBCBZvU5B/RFvsXf4n+CXX7sNltZzzrKCiY2coxUhrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
+	b=aQ4wqzzO9huc+VFc/+eBe+36ifHN0L01bn+lXO8ll5Mv2zoCm2b5L5rfwQgUB8YtVYyQ
+	 201N61aNqKvG8Ynuqp035jOcnVrT6UF6rdQQtGGWObRZ6C1npoa+5N0lPORkEoRsDQWFn
+	 f/wVMOpcPIGxU8WPc26V+1Ld2WnQ1HPz84XBp/9hw8orJH+C6vcSvgDTs2AToyzAmDE8I
+	 0vFl2BoSyKE3eNuLEXT+5+FUnVGzXHiSQrA79jA2ZZ+FUb2TlW42PRpbXRrXhAJWGVUg6
+	 P0ZEguCkdRXSL7ZErFvVc1bw4EaFSIqGgD9d4GmTBORvhzwnTnlPjXVK7pGkT89TbXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeoZJPTw;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igNqSQJG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47D3606A31F
-	for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 10:42:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47D3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9158606A31F
+	for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 10:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9158606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeoZJPTw
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c525b413cceso1002136866b.1
-        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 02:42:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igNqSQJG
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-730d908d5bdso3311393eaf.0
+        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 02:47:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798541257; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BYu+VSbkFVh5yzqUktaSCEUqkWjdObl3QiQa4SuE6ucsciZhcbcrxYTJKkyDqo4HO2
+         mHEX9ydfxa4pd0Qr6TMn9XrqJH+ulQbqqKzTIL0ldt+W7GbMxJmdLz9piQGGoq/v/mlD
+         JMS7zdRvxw49mlchs7IlsksKjkUBDWeZNQKOyXovGy9vkZWUr9wfkwNuZqjJJI0cMNvd
+         wS0f2jt9UBgQrQ/DEev4e3qAWeLS6SNYb091DprLC9BSxD0T7GojFjxPO+2aITwTttxQ
+         1qtSJTuCtuIVZb4OLXs0X2xUGi5kZgG3aKIw+nQbqGW4HLc9JFGGLbGgNY1cTc4bT67E
+         +N6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
+        fh=QZBDkM2MTKxg27SDjz/jRS30qFJHth+1+pgRZP4iJfk=;
+        b=mUq54mDllW/rnlhi1VxoYkxerQ1ScU+sfJLQyATNleCSRefGrXBmGs+tE7i69/zFi9
+         Hs536WF4o+yfDCZSPXR+fims5sGsuuaA7Ddqkhv+vAjoCMbYYa+fsiXEJmlK/fZXopKM
+         jLf4wtVuHlXvQDo4Lju8HlvR9cDAcPLq2VEiETXv0qmjnQg6iWTjvLCqI3lSELpwoqWv
+         uoxl5NjtiJQ6J+fbxn+FGXLE0cGYeUmm6+yAlYK+j1EpcxfzwcbiAIagFhpc+1YeRR3X
+         OhEfKg7LA/dM2sTX7JtL9671BEWVYW8x/b5AmfWQ63RZPpiz6sqBmaCRK1IJx9UMfTc0
+         fe4Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798540949; x=1799145749; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bpZ3vIwxr9Go+hcc//SbpnVpkRov+cjRMnSN5RX0LNI=;
-        b=LeoZJPTwRqsEl+nzmhWvXmZ8pXu/XqiLobstCUS7CGtzlT8HibvBkvTEbt95bzzJ4Z
-         SOZzqwCEn7T6nKkpDE6VTSW+fGgIwvtwHPnNlhqJEXilm6eOsDIXG1tQ8J/iIOzQrmOk
-         709QhkHzEU3sIWG+sxv1FmAlb4JVWgpluK8gXXf+oKhEBUO/awnpgYWT5CMSUo6gY083
-         Ij0NY7t1sMyhCmwBrA30+GAIwuln9mzZECsmVLsW7y/y8kE7uBsLAUiz3kcsETDkufvf
-         P27rZERlFlAhTGTIZx1oZkok8DpRgIsrTXRz1UiBDFDLxZyGzVgfLgF8iprJP76Cut3P
-         kyhQ==
+        d=gmail.com; s=20260707; t=1798541257; x=1799146057; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
+        b=igNqSQJG5RqAaoH0QoVfQtmTcrgNsRUUYsrjHbKu6B+COWx/hpra/EgyyUJ+D/dq5A
+         LZYyucUZTvqnFN46KgBavhWT8ZRW/8/E+OW9/thOOTFl98/kMB/tpX4r0SXalv5M1SZF
+         ZtzvibtaOjle10ZhSGOUcqWeq59KmL+QC/pvaQGFw0OrR4xrTBXNYWGJgLPnX1bMz8bC
+         aTOXFebjk+PwbM8Q4tqu0Nk1V2GOmv3j309T0TzQiTRsy8+B3/vzFC6lKzYOAtOV1QTK
+         cRnpA8vaegfkw6pQBLSituedv4Ttn61ACUh0xz+u6IUTImw5VP2T3kVdQ412WAhFCNoZ
+         61lA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798540949; x=1799145749;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bpZ3vIwxr9Go+hcc//SbpnVpkRov+cjRMnSN5RX0LNI=;
-        b=DO8Cb5W3jbnCRiVsHATH7KWcT7MWLlvaSka9vYK6/K9MassktfSX4Y0PhvVEUlT3Jr
-         z1zwauV71KSkEgycRUeCev7SBK4SfaFHIm7XgD8V5U+ojUt8VuOMhO1qVG8dTXM9mSyH
-         IpG7jB3bpqYzY/k0XdoGQnEkVYux6IGoUvnVs0l9nhXfgj+2BG30Xcg5HbHQFINFs8wd
-         gqiofxIYpzSEIlfsJp4+6QTj+Uy+nmHORp7j3EbpZJ3GEL8tSge3RVohNktlhwAE3u+q
-         og3BYdJIDIwg6aHmmyTsfTaPRIUiptuW7Y3j2bkhfSB7EDAXwhF1k6/EZapWdz9GnHj9
-         qVhg==
-X-Gm-Message-State: AB4q+uGns3Op5gbkF420NkMU7WC+g52Akoi6UjTPU5ynNG19Ot8x0qBh
-	fIojI+JulLj0awnHTeB6qAVm/1XE9/cVgR7YPs1Hn9lC68z1NpFMkkHo
-X-Gm-Gg: AZFdTZcPpWwDiiv+DEcg0nOdi/msj4kna57OB2b+bH5ydvUP1TIs1OcN7vQSiwVwDm8
-	fNb3Zj5PJZPnMi5aABHezrBNFafaP2+3YPWeWn1Znb1ZR3a5XWyhpos/kc4VrofKyq5Kcr/0go/
-	6PV8sNsKCLoaB+NQkABGkM3hU3yNR6HGg0Ury64PuSW3zteVhM5St21GGdTD1vc+Sok5FSxNBBH
-	n132QkpTszeMZeqf1/l6ezE5NlzV8gZaiLHdvwCsJaryItCqvGx7QHEpR1foT3R+D83t+17XKzj
-	hWq7D+SmrUximN58V3XgahLl8xVnmbLuXgDD69o8ptRO3TPU6fkmG5QS5CRNOsK4CljQeAfVgiI
-	ZVk4oma5Qxv/Q/L1FoOwn4K5Z3f5Xv7/Ca56KB2QPmpTAsuqV2dOL+1Z0h6KFrbbwWbvYXtCCXU
-	cxmvcYOwhzt15xrKjRg2GMGgyI+LasQy1i9czJtfOG3v1q9pHrBCL5CIObiRjXJKGK7MBxCuZvw
-	qu4OHU0ivg0J0/fhM5gus9M4DVkDoKhje5yEKJUu11ipmb/Nsc4LCbx/uXicSTZQZTbuMvganC8
-	7Pe9sKoxBU6ZGGp3yoOcOZz5L9pUAIugbldycFVQMimXrQDdziDGlxaWQflKL//bgNf/KwYkmmb
-	HG9H7zYGi3j+C4cyH3pO5T9L/l/lBvw==
-X-Received: by 2002:a17:907:9281:b0:c55:677c:aa17 with SMTP id a640c23a62f3a-c59ea80ccddmr1291534666b.32.1798540948889;
-        Tue, 29 Dec 2026 02:42:28 -0800 (PST)
-Received: from docker-desktop (host-145-14-240-255.wtvk.pl. [145.14.240.255])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb4bcsm863305266b.25.2026.12.29.02.42.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 02:42:28 -0800 (PST)
-From: Marcin Krystianc <marcin.krystianc@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
-	Marcin Krystianc <marcin.krystianc@gmail.com>
-Subject: [PATCH] NFS: do not fail the caller when a folio cannot be invalidated
-Date: Tue, 29 Dec 2026 10:41:36 +0000
-Message-ID: <20261229104136.3532610-1-marcin.krystianc@gmail.com>
-X-Mailer: git-send-email 2.51.0
+        d=1e100.net; s=20260707; t=1798541257; x=1799146057;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EMSS0/HvoGi2zm1drLM64T1ESZq9RP59CwR1EZmGlfw=;
+        b=GI4tYbuTwG1NAporyX1F5L3ZDYbQfjonFU3VbJxa0ESWQlyR9PCrwnwqi6OnYZmvNa
+         mPoHyQE4Dj/O7V0imQJqrU1uuxWf/sry6dswPHaTJdBV6w64Szy5pDe2AV+V+Bj3DyA1
+         9gJ4kMOZ+LH+XnoUfPAcGgbr8Lc0PwKUh7VJ++jB6mlv7ByH/f0HK3q/vzSf1LOj9/Ri
+         eH37raJGvfM/NoF8mr15rpFDDCSFUqN+KzRR1cKslVkUKv7CsYdG/JKPC4gv17rJgfra
+         tc6b/FjuiEqfPHmCtcapAcyJCuPSYkfZcNc6zuVtmpQ7shhJC6kYo9SAynCQaXRj8dR9
+         ISJg==
+X-Forwarded-Encrypted: i=1; AL+hErFtZBpbfzrCI3yBeYJGsb0zqFt2xrTqGBPb/X+l0+ThSUP4iukIiHdLySNOXOxBvnIllD28VJo0Rys=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdYQa/No/+5DOlfZda3NwJEK00vy7iDuDvoOFTAyr6n9F8ZxPp
+	rJRjghK4QImD0SEOCo2/pTqBvwbU/BaZg17q8xIUXNQyDZcVNtEzgozWHZ+qBt3abySguHdCDxn
+	CEPImQ5eNmYahF8MAH1icMbKvpBEIEQQ=
+X-Gm-Gg: AZFdTZf6qxeM8L1b6dnFcge2ESoCpogSHZMRnNvwNGydg0V5G8XZ6osfxntHmKW28xB
+	BdneYpJLkd8CuLhropRXRCEPeCdaWvRu1zlkx5LDvuoxGUvHY/K5bsCy+joaZEvL4Osd8y+v1V5
+	zs+bJmz5v7iaVaaos27F4uRkQ1joCgSXn+edxJBWN3f6hzeDM39BTCd4Ot2JdQa/BixVziABhGG
+	RfY8kLMe/yMwsxDPpIMJoPhiYhp2aZXvJppBxD693fub983A7IiyZnCuHlJBlUNV71KirODa5VJ
+	LIU8p5FMd1/nhBhbgS8QyEpam9hhNG8zoYslLLxzid/22xHupr28whh2DWItJAE4yXlxHTxmRwQ
+	gOR8hGNz5UC9gi3e2h+S8EkIn5eTmrlUvRum3KEHczcBkARoSN1GuofIBcpsl
+X-Received: by 2002:a05:6820:8587:20b0:724:59ff:1d51 with SMTP id
+ 006d021491bc7-73ac5cdaa87mr12468966eaf.57.1798541256692; Tue, 29 Dec 2026
+ 02:47:36 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -94,81 +103,47 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261228143238.2810738-1-zlang@kernel.org>
+In-Reply-To: <20261228143238.2810738-1-zlang@kernel.org>
+From: Cedric Blancher <cedric.blancher@gmail.com>
+Date: Tue, 29 Dec 2026 11:46:00 +0100
+X-Gm-Features: Aa3M54qTbSO22wqPpJ3soCy20AJzFjBppuu2IPtVlRRSfXywFBeq4J-T0cNLqDY
+Message-ID: <CALXu0UfH+OxT4JtxGMJLNNRMGeVNcb_svcosmpRUdz8dY8MkSg@mail.gmail.com>
+Subject: Linux NFSv4.1 client, only one backchannel? Re: [pynfs RFC PATCH]
+ server41tests: test CREATE_SESSION forechannel slot minimums
+To: Zorro Lang <zlang@kernel.org>
+Cc: calum.mackay@cdmnet.org, Jeff Layton <jlayton@kernel.org>, 
+	Chuck Lever <cel@kernel.org>, Linux NFS Mailing List <linux-nfs@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-[BUG]
-xfstests generic/095 fails intermittently over NFS. A buffered read()
-returns EBUSY while the same file is written through mmap and
-O_DIRECT:
+On Mon, 28 Dec 2026 at 15:32, Zorro Lang <zlang@kernel.org> wrote:
+>
+> Add min_slots-gated tests for servers enforcing a minimum forechannel
+> slot count, plus a backchannel case in the create_session all group.
+>
+> Per RFC 8881 Section 18.36.3 a server may change the forechannel
+> ca_maxrequests value in either direction, so a server enforcing a
+> minimum raises a request for zero or one slot to at least two instead
+> of rejecting it:
+>
+>  * CSESS30 (zero slots): NFS4_OK with ca_maxrequests >= 2
+>    (min_slots flag).
+>  * CSESS31 (one slot): NFS4_OK with ca_maxrequests >= 2
+>    (min_slots flag).
+>  * CSESS32 (two slots): NFS4_OK with ca_maxrequests == 2, guarding
+>    against a server that ignores ca_maxrequests entirely
+>    (min_slots flag).
+>  * CSESS33 (one backchannel slot): NFS4_OK with
+>    CREATE_SESSION4_FLAG_CONN_BACK_CHAN set and a backchannel
+>    ca_maxrequests == 1 (create_session all flag); Linux clients
+>    request one backchannel slot by default, so a server must not
+>    over-restrict the backchannel.
 
-  fio: io_u error on file .../file1: Device or resource busy:
-  read offset=268288, buflen=1024
+Why do Linux clients only request one backchannel? I thought the Linux
+client supports more than one backchannel?
 
-[CAUSE]
-nfs_clear_invalid_mapping() clears NFS_INO_INVALID_DATA, syncs the
-mapping and calls invalidate_inode_pages2(). That returns -EBUSY for
-a folio whose request is written but not yet committed. Since commit
-cce0be6eb497 ("NFS: Fix a deadlock involving nfs_release_folio()"),
-nfs_release_folio() starts the commit but does not wait for it.
-
-Such a folio appears when, after the sync, it is dirtied through mmap
-and written back without a commit.
-
-The error reaches userspace, and NFS_INO_INVALID_DATA stays clear
-although the folio was not dropped.
-
-[FIX]
-I have considered the following ideas to solve the problem:
-
-- Wait for the commit in nfs_release_folio()
-  The folio could then be released. But that is the wait that the
-  commit named above removed to fix a deadlock.
-
-- Sync and invalidate again in nfs_invalidate_mapping(), a bounded
-  number of times
-  This does not solve the problem. It only makes the error less
-  likely: the last try can still fail, and the caller then gets
-  -EBUSY.
-
-- Set NFS_INO_INVALID_DATA again and do not fail the caller
-  This is the solution used by this patch.
-
-  When nfs_invalidate_mapping() returns -EBUSY,
-  nfs_clear_invalid_mapping() sets NFS_INO_INVALID_DATA again and
-  returns 0. The caller proceeds, and the next call to
-  nfs_clear_invalid_mapping() retries the invalidation. That call
-  syncs first, which commits the request.
-
-  The flag is still cleared before the folios are dropped. A request
-  to invalidate that arrives during the drop is not lost.
-
-  Other errors from nfs_invalidate_mapping() are returned as before,
-  and NFS_INO_INVALID_DATA stays clear after them.
-
-Fixes: cce0be6eb497 ("NFS: Fix a deadlock involving nfs_release_folio()")
-Signed-off-by: Marcin Krystianc <marcin.krystianc@gmail.com>
----
- fs/nfs/inode.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-index 5a682f74d..dd0cfe4b7 100644
---- a/fs/nfs/inode.c
-+++ b/fs/nfs/inode.c
-@@ -1578,6 +1578,16 @@ int nfs_clear_invalid_mapping(struct address_space *mapping)
- 	trace_nfs_invalidate_mapping_enter(inode);
- 	ret = nfs_invalidate_mapping(inode, mapping);
- 	trace_nfs_invalidate_mapping_exit(inode, ret);
-+	if (ret == -EBUSY) {
-+		/*
-+		 * A folio was busy.  That is transient, so do not fail the
-+		 * caller; set the flag again so the next caller retries.
-+		 */
-+		spin_lock(&inode->i_lock);
-+		nfs_set_cache_invalid(inode, NFS_INO_INVALID_DATA);
-+		spin_unlock(&inode->i_lock);
-+		ret = 0;
-+	}
- 
- 	clear_and_wake_up_bit(NFS_INO_INVALIDATING, bitlock);
- out:
+Ced
+-- 
+Cedric Blancher <cedric.blancher@gmail.com>
+[https://plus.google.com/u/0/+CedricBlancher/]
+Institute Pasteur
