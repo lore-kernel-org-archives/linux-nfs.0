@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640058;
-	b=f4hU4SxA1AjiC9RLMjXYqvulSRvsajMtVcyiyKLFcb63xWdI/Am/YAY/hvWRM+Fv1jtj
-	 VnwQ+Xz7IdAuU1az/Biw11s0Oq3HXnjaBg5RM81VxY/UWhx2S6aBsInHU1uoTofk/yxpt
-	 2MqQv/elLZ/u5IM72NLQMa7w9fb8Qte9J7lbeqtpxUecbZXVDrjnr67eQ76Y6QRCsncsL
-	 g6t3oPwUUWPQ43fPk4f28ihXL1Q9o8eT37wmOF2I8zKP1Nk0NoojIi5ccQ3RuP7buFHPA
-	 mA4Zga/6ljzkfHbQsfoRKp2dCklhQE82r4sAAMDJijyvQ56OS8hIcbB09Ae2LKUjv8A==
+	t=1798642228;
+	b=C6/04aOx/shby11K5G5qI/2D7LPaFk10GDeBgCgrD7uCA7xxfCTihXbbsmLIJJ8J9Msb
+	 1JhKa7hnx3CXknVrDAtGO2DkF6LgTDHxuXGKHISy6iWgHyB1bfWMajwuOabvMAqHpKkkN
+	 Efejv6QzZ/e1MKVutlX1MIsk5F5KiIedtLymrs+LOHv31D+jEdhMBkNZhGMhxvNSYmAsN
+	 6dKIpB8WTKUbtx4ZxD9jt6Lrv+lrJ9Vvc3155292vt/fUFkbF4rcwxXTPMoG6zOof+bQo
+	 X/xuiDJhE+Aw2iZBBy4qPisQQ+V16NRu54XvuJa19T4rSD9XlNVmB54c/6e1Lq9L7jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640058;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PuIDF+NseHqH9By3CJZTiKMHWncNT6yhAMtTVW7IYlc=;
-	b=FO86rx3BoDN8FE6qS8HM7E+h4Ru71+EJ6mBlxVEt4K0iZa25x+dIOhv33v7Q5OPOrugg
-	 WqsgRKxHhggbAaS48Xu3Ljhr4NBC8ZIvmvrZyoNX/US919V1GC9soL1E3tWfeoY39XN1a
-	 xLbgIIhFCAXh06766epW6t+KZsbB4GyUSjNqVNEKTuBlE6voYzoHi74RfoVt56Wa0VHmO
-	 MoJZxNfJpKQXrFs/l4bhOfeCCEOadDJ0e9WA2o6/eqXPcAaCk59MSJNV3QcwgDERj2SLY
-	 EBjbD9rdT4/C8LuOrLTvHf+bVpQG+uc3LSppfAxFlw8jhCVbhp5KT/5RD6QdDKwaS7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642228;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7/s97q16HVhP4eul1vRJ4nXkfmeipIOc/rY35GJkpPk=;
+	b=YJ5x7OLVSrjl3LyidixgOpxv3jKv3s0l1CSjMlElZ5md0R5g7bkvMzUYGVfPfnp0KpXO
+	 aNNIBThyj2FtQik+zuz6viP+eSbBXpBPuciN0F666HcSTxfswkCfmZ/LfXCLsEYj/F+WJ
+	 3VH3PWlnhee+eeh2p5p3wEtU7tvcLkQjxxTqrS3t+/6CncAXLXh877hUE4o2C61szLAUt
+	 gcUxn6Ts3vK75Um3qQ9mtFB1ponXBcFEijMyHlBW7xYMx1/WAUSxI4NiKn3FATLkbsfIo
+	 I+ZWXxgVaeeSP6hTcacS8FFONlLWvkSgwZj46SJTZSb0JwhgliujNaWU6hsqi3YA+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfphBQw+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgvBpPz1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A72606A31F;
-	Wed, 30 Dec 2026 14:14:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B9C606A31F
+	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 14:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfphBQw+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F381F000DA;
-	Wed, 30 Dec 2026 14:14:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgvBpPz1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46C01F000D9;
+	Wed, 30 Dec 2026 14:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640058;
-	bh=PuIDF+NseHqH9By3CJZTiKMHWncNT6yhAMtTVW7IYlc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GfphBQw+RPfBx/6LvjdJ/FtWNcrlJWbhf6nMfWAuwM+DS3IjxFGY5LLk9R7R9cqtC
-	 8OLSzUK3eCZwWSoYdmQscX+/ft45nC4jpqgOb4qt/WCLtfz6gJ/+2IXj+4tIjPhKJT
-	 0+j6S6ymmmCZXWHTtkK7zVVViV12SkTXWPYKZKMMNX4fu5ac2KfGWlYm2IQbKGlAE7
-	 35dBzdt0mOeymOZO3+pjgud9SflsRh5jyMh6RgNYfM/24KshqmtjF2EU2je2YM3If9
-	 XmwskdYB2j1PZpxaeo/dpPKJD+/nsAVCj/6i3MhVjcN2x1YKCtsPqxUT56Toxynv2N
-	 ulNMrQrCk21Bw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id CDD84F40068;
-	Wed, 30 Dec 2026 09:14:16 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 30 Dec 2026 09:14:16 -0500
-X-ME-Sender: <xms:uBE1a5-aCD7MVuEyiKmIhGhrjaSch_OGz2nYwLdO3bUDNv6nkkeQ_Q>
-    <xme:uBE1a4iDt2zAdrpI71o7Sp6lc0torWJn9UwMsku-prImkSvso6sZclv_8PZkbfvBL
-    cTjq2-koFRGUc8C8yBWV44qJLVma8yjwxOHUEtz1vC0IxvKIrc6GvUdew>
-X-ME-Proxy-Cause: dmFkZTEOztANB4OTm8crWFtxUPYoBidr8xm4cFwZy9t429Srk/kklpZMB22Lc20+WJerCl
-    kqwcl8E8ABHk/PVA2Wne/rNvLsFWNIF3YjxzydkvAi1fBLT+kYvSL6E0bEkaJo+fRCdfpV
-    847WAELHsKdPJy+b/0xig7UgBXRNGMW7qswGiDWQfZuksra3BSpC4Y57eh0XaymxbAq1Qt
-    /VrmzGq50IKgDB2d6pkEP8mTfKLzSdfxOFo17uOy7vY1GBHKM7R6NI6mixpF9/grUIsS4X
-    SYOHlenyv0m11TSyuSTauvCKLBpBSruJz9EfVpuD8s1QXSEqSuuDpDpotDUthwmsAHjkLj
-    XKmLcS78uZWVPO77eXvGjUSyKMDs2db8y6gB9qLP5n+nMIW7/GuM7z6oWKBrSn+ludGJzE
-    1RQJk+CRN8oemnJbmh3IOQVE07xXczeGz/XMhpXwUEoY29dhbup8uqmKu8Y4lYZn0Aq/m+
-    cKCXbj+gnb2OPDoTVFovIYdfk0b2Rt4rdk1qDYOHj2p4DZAc/eDkMMXkzKBaJMa9X93GiB
-    mLTSrmbHqvl5tWCHQH6exYGn06VmuuanZH23P6mlGJ4JLmMgXMa2SrpU5898I7iyT7eOwA
-    +BDRBgbtrPzaPTk6iUBRtQueIaVkH2FkQScuUcafvEOedjcCQiDgKyvZ4I9A
-X-ME-Proxy: <xmx:uBE1a2sx9ZymwxBCObg1R8zdHa6RygnzWlGnVgaPElimGZEDXMXd2w>
-    <xmx:uBE1a-AMJKpqVHSK28gZD4vg8gaIXtmSuAQbMrjcKJzbLdKOx3dgvw>
-    <xmx:uBE1a1aQiHqDNCV5qUzhMhSwYMWAzQpRqTVFz7T_MojYAu1WSicirQ>
-    <xmx:uBE1axVup456cBDtewjKsjoPbeHsvU_Ak8H4sd9naHImTxGyEoIlDA>
-    <xmx:uBE1a8PsDF36uY8rWUpow7lqfYbYRIP2yG0okR84-my_HKvZuy6QwtJc>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A679E7839AC; Wed, 30 Dec 2026 09:14:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1798642228;
+	bh=7/s97q16HVhP4eul1vRJ4nXkfmeipIOc/rY35GJkpPk=;
+	h=From:To:Cc:Subject:Date;
+	b=dgvBpPz1/0rzrR1AT+j/WOyZQQq8Be4yr3ieYdeGmGjSk+yTTkrfL0gpA3wUoyxKT
+	 EZ6lV3DcF6EFBFpyrxQ4TFPu7snVOXJurIzpTV6ELc5xxBBf7ahyGW1MM/jAlfrfkU
+	 BfetF9ULiZDjIVwmy6b2eeItgM9rmFU88Q5RM4I5W2VyaoQmew9kqtQnnJmYy7kAoH
+	 /7T5PyCDeBpvq9dxE0v5F5Dlp95JKiIp+d2tKm5vk3xxjosJXEqrZnTjzg2flNu9LH
+	 zoqEj/7W0AcZpe8j7tnM/7oVwzuu63JIbnBfULYkBpIOYKBSoVNxGM8oFeqXy5VAt2
+	 mYR8nz9WYHD7g==
+From: Chuck Lever <cel@kernel.org>
+To: NeilBrown <neil@brown.name>,
+	Jeff Layton <jlayton@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <dai.ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: <linux-nfs@vger.kernel.org>,
+	Yuyan Dang <dangyuyan0427@gmail.com>
+Subject: [PATCH] NFSD: Remove the WARN_ONCE for a duplicate listener address
+Date: Wed, 30 Dec 2026 09:50:24 -0500
+Message-ID: <20261230145024.3116015-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -77,73 +60,48 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ADPQ-cziyVOc
-Date: Wed, 30 Dec 2026 09:13:56 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>, linux-nfs@vger.kernel.org
-Cc: "Jeff Layton" <jlayton@kernel.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- "Paul Moore" <paul@paul-moore.com>, selinux@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Message-Id: <4fe6854c-46eb-4f9d-8eb3-2a8e0e0032b1@app.fastmail.com>
-In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
-References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
-Subject: Re: [PATCH 00/14] Full Mode Labeled NFS with RPCSEC_GSSv3
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+When an NFSD_CMD_LISTENER_SET request removes a listener,
+nfsd_nl_listener_set_doit() destroys every listener and then creates
+the ones the request names.
 
+If the request names the same transport and address twice, the first
+entry creates the listener and svc_find_listener() finds that
+listener for the second entry. nfsd_nl_listener_set_doit() then
+fires WARN_ONCE("Transport type=%s already exists"), though it skips
+the second entry and leaves the listeners as the request asked.
 
-On Tue, Dec 29, 2026, at 11:32 AM, Ronnie Sahlberg wrote:
-> With Labeled NFS (RFC 7862), a client can store and fetch the security
-> labels of files, but the server does not know the label of the process
-> making a request. Only the clients enforce the MAC policy.
->
-> This series adds the "Full Mode" of RFC 7204: the client asserts the
-> label of the calling process with RPCSEC_GSSv3 (RFC 7861), and nfsd acts
-> as that subject, so that the server's own policy is enforced as well.
->
->  - 1-8 are the server side: label assertions, acting as the asserted
->    subject, and multi-principal authentication, with which a label is
->    only believed if a trusted host vouches for it.
->  - 9-12 are the client side, with a new mount option, gss3label=.
->  - 13-14 are documentation.
->
-> No labels are used by default: the server refuses labels unless
-> gss3_label_policy is set, and the client asserts none without the mount
-> option. The server only accepts labels with SELinux.
->
-> The client and the server can be merged separately. They are posted
-> together because neither can be tested in-tree without the other.
->
-> The client needs support for version 3 contexts in rpc.gssd and libtirpc,
-> posted separately.
+The command requires CAP_NET_ADMIN, so only a privileged caller can
+trigger the splat, but a malformed netlink request is not a kernel
+bug to warn about.
 
-Hi Ronnie!
+Remove the warning. After the change, a request with a duplicate
+entry succeeds silently, as it does when no listener is removed.
 
-The server work is intriguing. It can proceed with review and merge
-once the NFS client maintainers commit to their side, because as you
-noted, this work becomes meaningful only when there is at least one
-client and one server implementation.
+Fixes: d093c9089260 ("nfsd: fix management of listener transports")
+Reported-by: Yuyan Dang <dangyuyan0427@gmail.com>
+Closes: https://lore.kernel.org/linux-nfs/20261228025706.1990-1-2020212063001@cuc.edu.cn/
+Suggested-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Chuck Lever <cel@kernel.org>
+---
+ fs/nfsd/nfsctl.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-A set of new pynfs tests would be useful too and might count at least
-partially as a client implementation, for the purpose of having the
-ability to test the server.
-
-
-> Known limits:
->  - NFSv3 works, but has no file labels.
->  - pNFS and LOCALIO are not used on mounts with gss3label.
->  - Not tested: NFSv4 migration, and refusing labels with Smack.
->
-> Tested between two VMs with SELinux on both, NFSv3 and NFSv4.2, on normal
-> kernels and earlier versions with KASAN, lockdep and kmemleak.
->
-> AI was used to prepare this series, test and review. Claude Opus 5.6.
->
-> A follow-up series will add RPCSEC_GSSv3 structured privileges and use
-> them for server-to-server copy.
-
-
+diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+index aacfc5fc6933..1cf598edd05a 100644
+--- a/fs/nfsd/nfsctl.c
++++ b/fs/nfsd/nfsctl.c
+@@ -2293,9 +2293,6 @@ int nfsd_nl_listener_set_doit(struct sk_buff *skb, struct genl_info *info)
+ 
+ 		xprt = svc_find_listener(serv, xcl_name, net, sa);
+ 		if (xprt) {
+-			if (delete)
+-				WARN_ONCE(1, "Transport type=%s already exists\n",
+-					  xcl_name);
+ 			svc_xprt_put(xprt);
+ 			continue;
+ 		}
 -- 
-Chuck Lever
+2.56.1
+
