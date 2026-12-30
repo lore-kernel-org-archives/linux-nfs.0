@@ -1,99 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798630530;
-	b=SET9nbadrniir3LuiERxTJYrMi/LEGhjvVAxsoN4ICicLL761MTr+t19w365xei9LUeG
-	 w0Cjla5z74Jgn5K2aBm6UTbhdal3v/o/HPEFeGRQINOZEafZpyo+feuWADOTjAsRxwm9c
-	 itYcJyNF7WphM2Lv7qJIPiCoGUcFRRT+fsEzx3DSmVGlXdXIBjnZM1e5mAJIPBiv/xygx
-	 SY3uPdlc+E7WizLkRN6Gi6Z4HDwBJhc6Kdmc00QTFNgGYWYk6ugOhLdJ8z5voZBZyymXk
-	 6gHHOFGjXb1P7mIOwUoz9OfUYBbQmhyNmjJKS7XevNjWxjkhL2kquLjEVZEwGwmiK8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
-	bh=76bL1HfGjJ1URC9c7IRk/L9+PBN5ewhrAudekp1fOzU=;
-	b=nxEK2hhQsYKgxfcAupLLqMfzBo4Fjp0/y6cFAiU+DlOAPwhr53hFPMMuIcPL0KzgsVui
-	 rMRQHLT5P1mDyaG2WcM0ASuUyAZqjBR/1JdYNJTRU5nY2AmAi6h7JxnNJJBL9bGqLbtZV
-	 33XxofmqXbGIaxI+I8hnPt5WgZoOYT+1oqnpqXJYtEo3vrP3EChFr7xO4jsmBjQ/+HLxv
-	 hUn11D3Y8aQxcJcFCKiBbQwzD+cNYa0CDHxExftejG5eByIF81hmcfRpvt+1X0X0i9Fik
-	 yAjj2qZwCIYkdL20wjmP1F7wd80OecS1jGe5EPT2DqffGLRnfeFvFZhEzAqMSdJhXww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lJxkSCFD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
-Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798635000;
+	b=Ir6f37FFfkU0qQ0lAMyEh5/Y60F2Ee3kXsXurnOa9XX6tjq92+oiNMYp/nf6qgk154ow
+	 sUvLl1mS0ASEfgVi30NTMEUXGBVUIsz8Tiz5rmYr/iyR3+bD3o1oltHApXXpvb2EA7oGH
+	 O0DnjpbRbS9nKr4hzC90RILnm8a8ngyEXAmQUZP5z2hYIsHLP3X/ZuKhiCXXD4kB+i3RJ
+	 5/HC9/XNXRxElFD9S2Aa04JUT6y/ew6b3YdOvEgEckTOXu6cLezFDnxUPl4MafddMyQ/O
+	 CelFsqAlnGpE+0cOAXxrESvmgyanpIS26cOB4LcdhYu1jGfXBvLL7VL3SnOZIqkSXNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635000;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=M1QIJ6txQSfkUFfLmQ/GDjhJDPxhLXhNvwjYGZ6p/EA=;
+	b=RA7KvJW+gff7zXHImjGRBtlafL4VM67b1ptOrNU+s5rLNbqTplohy856T5kq0G5fJ7ZK
+	 Q9ZHvlvbr1nNg8he+wWRF4YCVIK8VxhV5Jlz6xWqm4Q02FaCz583/ksc5HxMv7LLsS0SX
+	 P/2ZIcJm6zIbXZnIH2pUEo2g0Gtrhq09AYGJA//Qim7PfZBRuqxiK0A9ke9fPR1y40DYr
+	 qf2TUJFdS5HEHEGxZkD5bNgY0TkSItM7PuCHBg9fK477ldWycdCGKHrXD9WLvUiud/XJs
+	 Oj2NfFeMysdxrCEx8U4VzUyo/FCt0jX/yaNSRFQmn+Q52RJ0WeyuOxFJ3bFSUllVYKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTVZWEDK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73B2606A31F
-	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 11:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A73B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0F0606A31F;
+	Wed, 30 Dec 2026 12:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lJxkSCFD
-Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-57ed36fe509so3727030b6e.3
-        for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 03:35:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798630528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eaf0azwlhp94iarO78FVqlxe+I7UU+3GWU4qoGaxrbOcHN9mavgVhmVled7nIAp6af
-         iQguMoQwyib+eTJfbjs5kec+vSIUm+Z+7ndMxmPkIrDWjY93YP/9MFugbQbS/9E+ph5m
-         BbXxhkoKhJRvVWSs2wRsklX7UZ0WzMePVbC5zfhccvgYSvCxIKQitxfSvbRkAZVK/LbN
-         aXF4kJiiB6HSdWIB98/drXOfaBBa2Pof5/EitP7G2G49o0+ebYBm/yybaEuYSfcN4RiM
-         4jt1uqgxcJDQP8Q4OnEsbU/uQLpPRmIpEW+TIQDRsoUfxTZfHYWCgVJPxcboy77XRCnV
-         0FiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=76bL1HfGjJ1URC9c7IRk/L9+PBN5ewhrAudekp1fOzU=;
-        fh=maPJsvo64+m/Ly8nbR9HQMEiaf+fj1pG4/UnGh1Z7zI=;
-        b=CaQS7g5ZzfiwHW91qS+7d6ga8bGUUqj1xma24gtYDCRKnZQki4CXIr3ontiwPpRtkT
-         WQ9bRC1vT2LBd2RzuH9zF2u5EPtyWvYO02/Z9XjeVFBD0C791ClICIS4jPRNW1kR5Vud
-         ucZnGWZCWsgiDxIce2LegW5BXvtU6hq+KPx4PYyjrdUS3XP21fWjn5nF6rwr8GbQLo9H
-         36n0SCb8HpTjaT36JKsTutUEHiDFzPZSx9KeRfSgKzhTh/DZ0j2EfQbmkg1pdMGV+waS
-         cQroO9Cnxz+0YGzPua8qSHfLtYyzzG8KPD1+PWLzJao3eWK+Jdey4T4lk/TnXUNLCqOG
-         Lb6w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630528; x=1799235328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=76bL1HfGjJ1URC9c7IRk/L9+PBN5ewhrAudekp1fOzU=;
-        b=lJxkSCFD8Gpjcp6qxcCEJQdmMk0s5pcMu90fxfxkFZSJlxPUg5DN6KbEQt/zl7OaTE
-         nv3D26lPlUaWAxOmABSUnFH6sXTGdeAsVjsDgSQgZWfjrgol6q5qp4p08P5c0J44zR2B
-         9d5Ce+vg6rdmWeXDPYCD2+4gQx7vEhRKgRtrq88gRYtf5OORPTXsTz1Oly2ewMSjQKo2
-         YtmH//Ar8+l62JrDwE+O5RXedLbwlVEVJhZsFqBwmaP8hGdJNrOGTQXNQ5QuoJ5gjSpI
-         v4sWBheFYV1LC2SWbSijYINEM+hRVL7WruGVLSV8kdJ3rWdnwT+7KR1mcuQJ29+HzVjK
-         0fEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630528; x=1799235328;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=76bL1HfGjJ1URC9c7IRk/L9+PBN5ewhrAudekp1fOzU=;
-        b=s9ihzR8Fo5WhHvXTqac+6dCG/AkGeLSuftVj/Gj/Tj+U5JEtSMqsxP/0sTlnLEGNPU
-         AYEDJ+jDM08Uj4/Xh84t0+1T1Zq+3xP01MXYrtLu71svDvv5I/Puk7cp8gVJxFzwlZCP
-         KrUp0prM75cGBoVwyhXEB9NJ2usZFEfTz4KHC+aGUMd6CAQvKsGSwUcCQ3rFTtT8lSWj
-         W+dEfvRyIy4RgS8wwgBi+HSQplSO4zjoT/Ts8BY9L+i7RFElXJqjXIPnmsUE49X+FjkB
-         VbTvHCMTlZJQTZTuIwaLqXC5dzGhOzkqzargcvzqHweIEZAOFL7HtyaEwz0vpxNvWMRl
-         nYNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSQoWKfyc5upTiLt+7ckBoh6+zBe5iPMKm74lnMW8evQDQTqlBu989OraNISWmQT6UXH8RtxBBrS8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4JxNydvWflEZRjS1RzdvKUHBqzxmBDMhXQofQCOzfMnqDrcME
-	lOZA7LbqckH6S48XGX0jSpq4ZQXqCiQRdrxotOzjkSh9fRBfG/NR6rVaIbXunjCGyXkkRomiOdg
-	D885WKF2GTYFubCdupqxims9Mu4I1rLY=
-X-Gm-Gg: AZFdTZcr+9Es5TwcWDnYfTvjBcVjAqavc2wtZFO0Gr+IO+hgRStWP6u6FvdW8zBHUGP
-	xiBO8I0TKWrGXQ34D7L1tPktGR+Nnl3psYCGxB7EtwK/1pWWiWVdX0WjbgpafA9uHy0T6ctsYKp
-	j2VwliKo10+VMD90CMH/3vr5U1G780PuCBTKUrt8qhDsiysMN+ND5hKS/b7VCTj7Kaek9oCbH7k
-	sHI9zOi8fbuxrtV6AVZyr0GOETpUO6WgXbNQpyh2kOzZ6CoHmSxi0FGdS2aGffMsFXx2NlWu141
-	2soaQZtyxwVQcGLSz1u4sjd0RZyO3oR+NCpgPaCD+JQmah53R+QpeQSx4Sa/rYR3lwIkwfC6V+n
-	H1Rd/XeU97PoEteEaVavpHNl69LwbLcZ5DLpBBRwEPU9unNhgyKPf5TeUUtg=
-X-Received: by 2002:a05:6808:4f08:b0:588:e381:5485 with SMTP id
- 5614622812f47-5899dcc8e23mr22209509b6e.27.1798630528548; Wed, 30 Dec 2026
- 03:35:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTVZWEDK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A5D1F000D9;
+	Wed, 30 Dec 2026 12:49:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798634999;
+	bh=M1QIJ6txQSfkUFfLmQ/GDjhJDPxhLXhNvwjYGZ6p/EA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nTVZWEDKGz5sfPnyHiYP4T63+bi+uInq0Ec3X2MRoBnl3quYCSyIyF6l5lWkv5Ei6
+	 4rXRVka9Tmx3m+0fcNd8OeUv00ie1pKG1kxGoZZi3+ELklTHHDQr9HL8V0FyqhvEoP
+	 tp2yOpfJHmAuqpjVNysDvDuTcpOrMRIOq7L+mkWy2U5C6DwLtx9VhWczpihOi3yqhI
+	 NFW//EAYLgVQWq0WFooj5kjkghzElTcfmELILpaMg0VfOmW8JFeWNzoVARv1EpuNeA
+	 0d9tOKRRvk8B2sP13s9pur0Ab+Jco9mTnN9IUQmMOqpCvuIjgHC3dKwjBaRQkQA+nz
+	 qaR1DMUb83F6Q==
+Message-ID: <fa53b49b5ec3f489620db0fa463b59b91e439091.camel@kernel.org>
+Subject: Re: [BUG] nfsd: user-triggerable WARN_ONCE in
+ nfsd_nl_listener_set_doit() on duplicate NFSD_A_SERVER_SOCK_ADDR
+From: Jeff Layton <jlayton@kernel.org>
+To: Chuck Lever <cel@kernel.org>, dangyuyan <dangyuyan0427@gmail.com>
+Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Wed, 30 Dec 2026 07:49:57 -0500
+In-Reply-To: <5b0c908d-b711-4f99-a98f-caa16d0b114b@app.fastmail.com>
+References: <20261228025706.1990-1-2020212063001@cuc.edu.cn>
+	 <5b0c908d-b711-4f99-a98f-caa16d0b114b@app.fastmail.com>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -103,110 +138,87 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228143238.2810738-1-zlang@kernel.org> <CALXu0UfH+OxT4JtxGMJLNNRMGeVNcb_svcosmpRUdz8dY8MkSg@mail.gmail.com>
- <CADVQ27q1sderwa8pqb2_u6C8DPeSq=aw4rBKSFNzL+Ug97hf-w@mail.gmail.com>
- <CALXu0Udh9XvX2=hA0dnZMAeGVLt7LyegdRmdeDfgZpjS=5GC+g@mail.gmail.com> <azTnbrx0bxea3Mqv@zlang-mailbox>
-In-Reply-To: <azTnbrx0bxea3Mqv@zlang-mailbox>
-From: Cedric Blancher <cedric.blancher@gmail.com>
-Date: Wed, 30 Dec 2026 12:34:50 +0100
-X-Gm-Features: Aa3M54oBFhLvq4y_5yLTIqocwb3GQDCi0eBrz02OaFVT4n1RYL6gUfSZzs6H6TE
-Message-ID: <CALXu0Ud9qnZio1-_M-AWpLZA2J19+kC7DbR13xZUpeydeb2XRw@mail.gmail.com>
-Subject: Re: Linux NFSv4.1 client, only one backchannel? Re: [pynfs RFC PATCH]
- server41tests: test CREATE_SESSION forechannel slot minimums
-To: Cedric Blancher <cedric.blancher@gmail.com>, Zorro Lang <zorro.lang@gmail.com>, 
-	calum.mackay@cdmnet.org, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Linux NFS Mailing List <linux-nfs@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 at 12:17, Zorro Lang <zlang@kernel.org> wrote:
->
-> On Wed, Dec 30, 2026 at 09:02:00AM +0100, Cedric Blancher wrote:
-> > On Tue, 29 Dec 2026 at 19:38, Zorro Lang <zorro.lang@gmail.com> wrote:
-> > >
-> > > On Tue, Dec 29, 2026 at 6:47=E2=80=AFPM Cedric Blancher
-> > > <cedric.blancher@gmail.com> wrote:
-> > > >
-> > > > On Mon, 28 Dec 2026 at 15:32, Zorro Lang <zlang@kernel.org> wrote:
-> > > > >
-> > > > > Add min_slots-gated tests for servers enforcing a minimum forecha=
-nnel
-> > > > > slot count, plus a backchannel case in the create_session all gro=
-up.
-> > > > >
-> > > > > Per RFC 8881 Section 18.36.3 a server may change the forechannel
-> > > > > ca_maxrequests value in either direction, so a server enforcing a
-> > > > > minimum raises a request for zero or one slot to at least two ins=
-tead
-> > > > > of rejecting it:
-> > > > >
-> > > > >  * CSESS30 (zero slots): NFS4_OK with ca_maxrequests >=3D 2
-> > > > >    (min_slots flag).
-> > > > >  * CSESS31 (one slot): NFS4_OK with ca_maxrequests >=3D 2
-> > > > >    (min_slots flag).
-> > > > >  * CSESS32 (two slots): NFS4_OK with ca_maxrequests =3D=3D 2, gua=
-rding
-> > > > >    against a server that ignores ca_maxrequests entirely
-> > > > >    (min_slots flag).
-> > > > >  * CSESS33 (one backchannel slot): NFS4_OK with
-> > > > >    CREATE_SESSION4_FLAG_CONN_BACK_CHAN set and a backchannel
-> > > > >    ca_maxrequests =3D=3D 1 (create_session all flag); Linux clien=
-ts
-> > > > >    request one backchannel slot by default, so a server must not
-> > > > >    over-restrict the backchannel.
-> > > >
-> > > > Why do Linux clients only request one backchannel? I thought the Li=
-nux
-> > > > client supports more than one backchannel?
-> > >
-> > > Hi Ced,
-> > >
-> > > Sorry if my wording was ambiguous, I meant one backchannel *slot*
-> > > (ca_maxrequests =3D=3D 1 on the session's backchannel), not a single
-> > > backchannel.
-> >
-> > Thanks for clarifying it.
-> >
-> > However this leads to the question:
-> > Does the Linux client not support multiple backchannel slots? Or is
-> > only the Linux server capable of supporting multiple backchannel
-> > slots?
->
-> Hi Ced,
->
-> Good catch, I just double checked the kernel code and my commit message
-> was inaccurate.
->
-> Both the Linux client and server support multiple backchannel slots.
-> On the client, CREATE_SESSION uses the max_session_cb_slots module
-> parameter (default NFS4_DEF_CB_SLOT_TABLE_SIZE =3D 16, capped by
-> rpc_num_bc_slots()), rather than hardcoding 1.
-> On the server, nfsd tracks backchannel slots via se_cb_slot_avail
-> up to NFSD_BC_SLOT_TABLE_SIZE (32), clamped to what the client
-> requested.
->
-> A client can still legitimately request a single backchannel slot
-> (e.g. with max_session_cb_slots=3D1 on Linux, or other RFC 8881
-> clients), so CSESS33 is still useful to ensure a server enforcing a
-> two-slot forechannel minimum does not over-restrict the backchannel.
-> If you feel that's right, I'll fix that wording in the commit message
-> for v2, e.g.
->
-> change:
->   "Linux clients request one backchannel slot by default, so a server
->   must not over-restrict the backchannel."
-> to
->   "RFC 8881 permits a single backchannel slot (e.g. a Linux client with
->   max_session_cb_slots=3D1), so a server enforcing a forechannel minimum
->   must not over-restrict the backchannel."
->
-> Please feel free to correct me if something wrong :)
+On Mon, 2026-12-28 at 09:13 -0500, Chuck Lever wrote:
+>=20
+> On Sun, Dec 27, 2026, at 9:57 PM, dangyuyan wrote:
+> > From: Yuyan Dang <dangyuyan0427@gmail.com>
+> >=20
+> > Hi NFSD maintainers,
+> >=20
+> > While fuzzing the nfsd generic netlink interface on Linux 7.3.10, I fou=
+nd a
+> > deterministic user-triggerable WARN_ONCE() in nfsd_nl_listener_set_doit=
+()
+> > (which panics systems running with panic_on_warn=3D1).
+> >=20
+> > Root Cause
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > In fs/nfsd/nfsctl.c, nfsd_nl_listener_set_doit() handles listener remov=
+al by
+> > setting `delete =3D true` when any existing listener is absent from the=
+ new
+> > NFSD_A_SERVER_SOCK_ADDR list, destroying all remaining listeners via
+> > svc_xprt_destroy_all(), and then iterating over the user-supplied attri=
+butes
+> > to recreate them:
+> >=20
+> >     if (delete)
+> >         svc_xprt_destroy_all(serv, net, false);
+> >=20
+> >     nlmsg_for_each_attr_type(attr, NFSD_A_SERVER_SOCK_ADDR, info->nlhdr=
+,
+> >                              GENL_HDRLEN, rem) {
+> >         ...
+> >         xprt =3D svc_find_listener(serv, xcl_name, net, sa);
+> >         if (xprt) {
+> >             if (delete)
+> >                 WARN_ONCE(1, "Transport type=3D%s already exists\n",
+> >                           xcl_name);
+> >             svc_xprt_put(xprt);
+> >             continue;
+> >         }
+> >         ret =3D svc_xprt_create_from_sa(serv, xcl_name, net, sa, flags,
+> >                                       current_cred());
+> >=20
+> > Because userspace is allowed to include duplicate NFSD_A_SERVER_SOCK_AD=
+DR
+> > entries (same transport name and sockaddr) in a single NFSD_CMD_LISTENE=
+R_SET
+> > message:
+> > 1. The first entry creates the listener via svc_xprt_create_from_sa().
+> > 2. The second identical entry in the same message finds the listener th=
+at
+> >    was just created via svc_find_listener().
+> > 3. Since `delete` is still true, it hits:
+> >    WARN_ONCE(1, "Transport type=3D%s already exists\n", xcl_name).
+> >=20
+> > The WARN_ONCE was introduced in commit 61b490d48618 ("nfsd: fix managem=
+ent
+> > of listener transports") assuming no listener could already exist after
+> > svc_xprt_destroy_all(), without accounting for duplicate attributes wit=
+hin
+> > the same netlink message.
+>=20
+> There are two reasons this is a low severity issue:
+>=20
+> 1. The only user that can trigger this issue is root.
+>=20
+> 2. Documentation/process/coding-style.rst:1256 has a section titled "Do n=
+ot
+> worry about panic_on_warn users". It says whoever enables panic_on_warn "=
+has
+> explicitly asked the kernel to crash if a WARN*() fires, and such users m=
+ust
+> be prepared to deal with the consequences." The panic in this report is s=
+elf-
+> inflicted.
+>=20
+> But I agree that the WARN here seems like a loose end that should be clea=
+ned
+> up. Jeff, thoughts?
+>=20
 
-Please also mention the current Linux backchannel default
-(NFS4_DEF_CB_SLOT_TABLE_SIZE =3D 16).
-
-Ced
+I'm fine with removing that WARN_ON.
 --=20
-Cedric Blancher <cedric.blancher@gmail.com>
-[https://plus.google.com/u/0/+CedricBlancher/]
-Institute Pasteur
+Jeff Layton <jlayton@kernel.org>
