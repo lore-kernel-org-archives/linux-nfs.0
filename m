@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660084;
-	b=N82TrmO0GqY4P52QxtMhSuAECkwtqsVQF/8btq8pqtjKHYp4hBeXaKnHZvCu+UVFiUbY
-	 q3NQzI1KOKOfh6HnKpYIvns6lz1rR88bTNFKJtIBet8wfuIXNLYRScHdJjpGjy60xvgjw
-	 OkS2mv31LDLz9W0UOKCun1dxha6QxiMWl6yRrpwAXtFO/FTrFys60s+8IZ6GjMimclwEA
-	 nu/n3AM6EjvwRlyjifRP7iPSayTeAHpFMyl5eHMwvt75AtQDg0OSOLAaAswz003CSP6cv
-	 j24ovjs7jZtGiJLU1orzBTM0zPOUSFip5V9cQsFlCHoWCKJMJ4KhtEmcm1wVtijmOMg==
+	t=1798660086;
+	b=vM41e+XU0ysZP1NAADJogSOsL506n7aavF61+0i3dMZsWh5r2hikiO9kpqV1jhcfOi2e
+	 5280daDf878+08yfvTVc/04Ixfvjp0qj6Y9VWRemLTMI6CxJ86befCE29W+proEmW6E+m
+	 hjA2F5Wyhvor/UUZ5cYgO/1zuF30L/mf7bwWSLolPKSHGVB9QnoVpKIuBeyu7aWrAG/M6
+	 8IdknxAUoIUpheEbMCKkWjfkCLUlrQZZv+d94tIBLkIjo8lYt2acUSacHFhqfFlWf2USt
+	 s0jvel6eQ5rAy3WSWtuMBx5V3OZNAQ13QAN6cnATa8p2rp32HROk0UVM5utR1NfmfRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3SSqs1aka/m9J4uuxLf0Fg+x8DVNFtrsm2oIEv/dDO8=;
-	b=xYkm9PnMnZe3aSq+8FDBjQFDnkv7QRuJNimaZMjcvscOcd9N8X63BzqiY0DBwbaxcMSC
-	 rTyoXVW5kzK2nYLcUQRVE95ejMWTbXVi3V0YHUzG/UkzomT3g5/lC8yEL6Qi24NcBU+aR
-	 usSkXnk0LNPku1sqgjr4HknsgYiR8okQ8YImjNfv4oVGnyfL+CGKSGmXVolj50FRhAbW8
-	 tRejXzGZh0Xlf8Gp4qLjgL09XniWUqq1HqWxubapO68VHQVfVQ3pTQP5rUc6MsfLKiiix
-	 n/MUkZ+Y/AvKUuFLM5W5/eyy+40P/Owr0mL+NOq82fkcgKllvWW6xyYtRoe5ETNZZIA==
+	bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
+	b=eL+/t75rroR3cbMqpvo2r83YkHHdvz7G9rnMttN5TYIiIHEiKPRhOurb2SkWrcEJ+KFQ
+	 9eNhUaNduoqNvD6NJa6I9ZTU0SFYVovcuR5KqEGF+0ipb0U/ycRLp0JMpmJwSLhg42r4l
+	 H+WsaKw0TF3BGr2vypNaeZ92juSqbgzPS8THVB5QSbxwT5lL0PVJPcP8+x3Z7SR9zB5+d
+	 d46fZ9eP2cHldMlvJAU8smv2b3YMLUtRfHG4fYILbIi+lmBbBg2DJWAKBVkT0ycPlayjG
+	 nwJURKtz5ZcFiGRiYNvymEn/AMCPGHkkqLRRvrRCKQ5QhlqD1G/VU1XF6jUDnxhWvLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QS//xtVv";
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AF9606A689
-	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 19:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AF9606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5400A606A68C
+	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 19:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5400A606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QS//xtVv
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3194986f8f.0
-        for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 11:48:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2640697f8f.1
+        for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 11:48:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660081; x=1799264881; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798660085; x=1799264885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3SSqs1aka/m9J4uuxLf0Fg+x8DVNFtrsm2oIEv/dDO8=;
-        b=QS//xtVvvMiuEzyOP1fit7l3nBchmZOcch1xUMcZZ4z6OWF7A37hwNV11y9C72hlxk
-         /pEeF5+OG2LycZ3md2uWgrk6WD9+CZ+FcGpWHiUHQD1d66BQVJnFJB6V8cXFV6ykUsEA
-         FHA7TESZJuRRw2cfGZ7/Vlk/9dxcs6EhEs36TUwrYHMy1F3wYWfJH62wm4Bl38KSu8iR
-         dVm9HloEojhu/5Fo7VNDOWIkYYCjknlqkLAYD2F1YYFmgxh3zN/ObhL/woo6ngccsIcK
-         zcMIFNPVJ4GV67MkLZYTzIbF8trrifCgGqo+ePH1hThsfQqD1FHypmltVh8SdqXFvVQn
-         ONqA==
+        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
+        b=nU77djOxdjJLUiDvC1GQ1zIDxgRya5ltKswztrYImisWhMwXPmq4R0FNiNrwMGiNu7
+         nfdHIyICvVYlbVg0PMC6pJ//580ieJKYK12Gd7hFCuPU2Tn979cqzIxclSAyO7yDO7fm
+         47iA+BAhOOdgOlsMXxZZdQ5fF47xUvryuVxrHBejbcN0J+JfzXRffIekWwdg6fKlE5xX
+         ijBjDR5RwE02k8yVoAjD569DawUk4e91bl4mPzlWQTa6stBqmA3appHVXA4iGWdoBiYC
+         YjRHmsfcuLcsaieI7uSL0NiAH23JZZkvrqbFPSDhsvE81B7m5lVrSgCK/fAsx9H3ZCkb
+         bBcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660081; x=1799264881;
+        d=1e100.net; s=20260707; t=1798660085; x=1799264885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3SSqs1aka/m9J4uuxLf0Fg+x8DVNFtrsm2oIEv/dDO8=;
-        b=NGnBXzfnOT2J7e7SeMtVVfiljB9q7RdqutuuzukdIWcIOtEbo5znKamJ7jooGr3h+T
-         k1gPjSSDYevBRWmJ4scnunIA/43pHr2REevZ+qCsd8G0k7dMsbOB95cIM+2Zvt/0v2s1
-         xhUJRgOHZGNEo/AINaYO0YBl8vc3o46GYIxnMlOvqOLaPrx2DO/zzVNq7c6o5Bz0/78G
-         s3wNL9vN8Z8dFCkn/Vnq/92caIj/fcIy1xrOddb+M/T7qbFKJi2BakQNbbVTJH8iz7kA
-         BlT+g1+eaXbJ+tePe4dyibYiEQo17Q7EQrjUlY7rc0FDa2quxthTvc3KmjgscyfzdJPd
-         tLog==
-X-Forwarded-Encrypted: i=1; AL+hErEMpM4NC289P1gV4clAlfULSBAgAQ8kKULaHg39H+FQBUe8xyvbabATNT0xYiy4L6OgD2jOiFoK7Uo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe63JxeD4fC1oxp9iFDmrbi+wFWm4SRXZZNkvJuoOICxwxZc8b
-	1ezSU6IxKkqBGOBKdw2IXh/ChvZIey7bw+7hAzOtHiSD2lO7h8p/YpEU
-X-Gm-Gg: AZFdTZdTlpsgqkpRei2jwffohDddJgJU69UYm16nFQJBhRKg75hvtpFcY6W4wEhOCTD
-	x83uTaep7YcvfOuYVLwtmcr59r2sa6sn1xCls8FlCRtuF5X3+GN8mkHNkaJz+Xv0swIcUIrn0v6
-	fCUVuz3vmAA86K0KMmI45n3plY8z7k7xGM6sofhx6akUXlDzfx2c2pcku0qFwkkjflTo1bFKzY+
-	c/30YzmCNS2CJgbJCnlpvyV6Of734Tc4T0Dbl3sVbhuXzgVfWVFxbZXFEOfefOmC3xUHgTV6+/V
-	0luLUcLeFvbikChaZMY3K3IAkEi6eKwucdpZNIcqjd8nlPnx2n2KNDCRrlCktMB13zYz/lt92Iv
-	+48TBN+tL7mxSwNkMN1unIIbX9HsWJsr7oKPVn32XSkSuXyRjaw9fEYGHQWV8mofnhWSDd91bET
-	SqgXENyHvkT4RFMqicVAvqx6ZElJwj1YsmwV9ojroKwj4UQkvn0cu4ysfzK0oDXyYaxa/nyrjbs
-	0uJcaHWkQ9Sk0aC5eolyArvQv9zx/JoON4FTY/QzVSsgBCxhXWu7OZehlKSYpA43tB/Nf1VJxPK
-	t9VHOap0HWA8wce5myR2tcb4MLZW/8cmJ8n29FoQ3jawNcYdXbsfI18ZYYbpf36CAZuzI6QN9Cf
-	1rXuJWDg2YBKLi5/BNMxjI0189qa9Gi9NpnTGJhKttJZg
-X-Received: by 2002:a05:6000:24c6:b0:4f1:532c:4823 with SMTP id ffacd0b85a97d-4f1532c4b4amr30872021f8f.11.1798660081234;
-        Wed, 30 Dec 2026 11:48:01 -0800 (PST)
+        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
+        b=GFnEE4u8dDNCWfDeqxi1iFo4rawRkmlAhOAM7cPZvwz2AUYoCxiTbeYqogYezzrBqv
+         IKnw7q+shPVGLYhCbIvkVIMNfNGgWY0MeoNhCS8QqGpfhZQPREku/qaA/tms1ywpwuyE
+         felV/TvbH6fLzGM+ota44FGKuxA8NsVBynBNgvtTBjdiN8SOAtlvW0/x2eQ+747Hfd5E
+         4TFUCwKIlXn5sh/lBUCR1gTId8f/4TUY0ulS+gW5DC24NhtDb8T75L7iOu8jqW4RaMHt
+         ZGOfmSjkJt3yH2cdubQc3OChSpIFEprg5f7j+tW8ufAR+Ab6YK/WG1uSXfKUMba2DVIg
+         7dzA==
+X-Forwarded-Encrypted: i=1; AL+hErHKlFJEFse6T8Vz+PRRUt5M1kAbpdTsRhhyIUrIoZnwGwDrFOKZBz9uSKLclHQforvQIJfq36C5vJk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFnmSI9bMeq53yePNt9bERTJPS0VpOvBK8/OU+rMF/56Tkf93d
+	lCoMohEBdjQMcFjVpbpSEvA1T7+SspQjIeCvicvinzXx1c4jm9Kxol7y
+X-Gm-Gg: AZFdTZfHnKTkvAwl9pfuU1osCHVWF3L2+4t9UR1f3RjzWzPXpbFjVhK7/m98dP8xfWB
+	Qow42UcJBH/Y+EwrT2BIBkP78E3YplDHhbJPU0aR7yfiROQu5GbcrK09raouHH2O99K1+s8QMVt
+	VSs3eLbOdGJ4PAQ5Rb0eD2XYwdtjDDG6ztToEVejIb29v9s7aJmcQbYDyZ1XGHIOIefkBFPNHz2
+	gTmntuQvJQj7NOtVf2DNAJqUjbq8BroZi6xyTd+bpujNUTXm8d3UO4nXdGpHIGwMhI6B67g2dcM
+	wEmUmJ3k9upjuWEnFtAWsxPCctkGS2DbJLDkMHlhjgLBBHUs2WCmxLbu3Y+JCgHqIu9jCPF7HzF
+	yQtpsxvCPDi2Fm2C5KK1DyczpXTlq07aqsPpthFMYI552ojkJQPBspiA4BaU4KlFDDhm3Bz3i3s
+	fkzzSuMLCsjkUDmeUF9ApuNNNiTk5bcIlghIRT3q+WuDzVLClnWp0aXnhsvRif8ULO8vVvbiED4
+	2GH0YZc7i9Yvmns3oDwRBopbxh7tkjztO0vKFC72/juyHx91T/bE2r34tHDtADcsF3U0de9b+kO
+	r8U1hjzpDIRuRUXCjF2HdXSodZdeaDt46XSGY6qZ6rDew3DiYVA4/STAd81VftqnWwCyqbtQ9kY
+	yBvJnhHogUt2np7gWlGHVURw63cJ/5Xp1Duaft5YP/MH6
+X-Received: by 2002:a05:6000:471c:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4f00e0e021bmr50047787f8f.35.1798660084803;
+        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
 Received: from nixos ([2a0d:e487:6ef:7157:76c6:b8a2:cffe:8619])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.47.57
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.48.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:47:59 -0800 (PST)
+        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
 From: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
 To: netdev@vger.kernel.org,
 	linux-nfs@vger.kernel.org,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Thorsten Blum <blum@kernel.org>,
 	BINAND Nicolas <nibi8z@proton.me>,
 	Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-Subject: [PATCH v3 1/2] keys, dns: reject dns_resolver keys not requested by the kernel
-Date: Wed, 30 Dec 2026 20:47:42 +0100
-Message-ID: <20261230194743.427843-2-titouan.ameline@gmail.com>
+Subject: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by the idmapper
+Date: Wed, 30 Dec 2026 20:47:43 +0100
+Message-ID: <20261230194743.427843-3-titouan.ameline@gmail.com>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261230194743.427843-1-titouan.ameline@gmail.com>
 References: <20261229001646.338502-1-titouan.ameline@gmail.com>
@@ -119,95 +119,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If you do a unprivileged process with a network namespace like with
-unshare and then do
+The id_resolver key type has exactly the same shape as dns_resolver. No
+vet_description() and no ->request_key(), so an unprivileged task can
+create an id_resolver key with a description it chooses, and the kernel
+runs /sbin/request-key for it.
 
-request_key(2) "dns_resolver", example.com
+This patch is more defense in depth of the same kind of patterns !
 
-The DNS query will leave the namespace boundary with init_net which is
-the initial network namespace and will resolver will be reachable.
+Did the same as first patch about publish cache credentials before 
+registering the key type so the new vet_description cant observe a 
+NULL cache during module load
 
-It is because the problem is into request_key, there is a call to
-key_alloc() that register the key with no ->vet_description()  and then
-key_alloc call construct_key() that also let ->request_key be null so it
-will let a unprivileged task create a key with the hostname it chooses and
-the kernel then runs /sbin/request-key for resolving it which is a helper
-and this helper is launched with a kernel worker tead which have the
-initial network namespace. And so it takes the real dns done on its behalf
-in init_net and read the result with keyctl.
-
-The fix is for me adding .vet_description to key_type_dns_resolver, so
-only  kernel own dns_resolver_cache credentials can create a key.
-
-I also think that we should publish cache credentials before registering
-the key type so the new vet_description cant observe a NULL cache
-during module load. 
-
-Fixes: 1a4240f4764a ("DNS: Separate out CIFS DNS Resolver code")
+Fixes: 955a857e0626 ("NFS: new idmapper")
 Reported-by: BINAND Nicolas <nibi8z@proton.me>
 Signed-off-by: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
 ---
- net/dns_resolver/dns_key.c | 18 ++++++++++++++----
+ fs/nfs/nfs4idmap.c | 18 ++++++++++++++----
  1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
-index c12bf47d6363..10a4a8dfa229 100644
---- a/net/dns_resolver/dns_key.c
-+++ b/net/dns_resolver/dns_key.c
-@@ -14,6 +14,7 @@
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/kernel.h>
-+#include <linux/cred.h>
- #include <linux/keyctl.h>
- #include <linux/err.h>
- #include <linux/seq_file.h>
-@@ -34,6 +35,13 @@ const struct cred *dns_resolver_cache;
+diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+index f629c397557d..48507091ef13 100644
+--- a/fs/nfs/nfs4idmap.c
++++ b/fs/nfs/nfs4idmap.c
+@@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
+ 	return snprintf(buf, buflen, "%u", id);
+ }
  
- #define	DNS_ERRORNO_OPTION	"dnserror"
- 
-+static int dns_resolver_vet_description(const char *description)
++static int id_resolver_vet_description(const char *description)
 +{
-+	if (current_cred() != dns_resolver_cache)
++	if (current_cred() != id_resolver_cache)
 +		return -EPERM;
 +	return 0;
 +}
 +
- /*
-  * Preparse instantiation data for a dns_resolver key.
-  *
-@@ -309,6 +317,7 @@ static long dns_resolver_read(const struct key *key,
- struct key_type key_type_dns_resolver = {
- 	.name		= "dns_resolver",
- 	.flags		= KEY_TYPE_NET_DOMAIN | KEY_TYPE_INSTANT_REAP,
-+	.vet_description = dns_resolver_vet_description,
- 	.preparse	= dns_resolver_preparse,
- 	.free_preparse	= dns_resolver_free_preparse,
+ static struct key_type key_type_id_resolver = {
+ 	.name		= "id_resolver",
++	.vet_description = id_resolver_vet_description,
+ 	.preparse	= user_preparse,
+ 	.free_preparse	= user_free_preparse,
  	.instantiate	= generic_key_instantiate,
-@@ -345,10 +354,6 @@ static int __init init_dns_resolver(void)
+@@ -217,6 +225,11 @@ int nfs_idmap_init(void)
  		goto failed_put_cred;
  	}
  
--	ret = register_key_type(&key_type_dns_resolver);
--	if (ret < 0)
--		goto failed_put_key;
--
- 	/* instruct request_key() to use this special keyring as a cache for
- 	 * the results it looks up */
- 	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-@@ -356,10 +361,15 @@ static int __init init_dns_resolver(void)
- 	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
- 	dns_resolver_cache = cred;
- 
-+	ret = register_key_type(&key_type_dns_resolver);
-+	if (ret < 0)
-+		goto failed_put_key;
++	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
++	cred->thread_keyring = keyring;
++	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
++	id_resolver_cache = cred;
 +
- 	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
+ 	ret = register_key_type(&key_type_id_resolver);
+ 	if (ret < 0)
+ 		goto failed_put_key;
+@@ -225,15 +238,12 @@ int nfs_idmap_init(void)
+ 	if (ret < 0)
+ 		goto failed_reg_legacy;
+ 
+-	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
+-	cred->thread_keyring = keyring;
+-	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
+-	id_resolver_cache = cred;
  	return 0;
  
+ failed_reg_legacy:
+ 	unregister_key_type(&key_type_id_resolver);
  failed_put_key:
-+	dns_resolver_cache = NULL;
++	id_resolver_cache = NULL;
  	key_put(keyring);
  failed_put_cred:
  	put_cred(cred);
