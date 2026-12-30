@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600789;
-	b=rJgrUr4x2zJeXtPQRRPbkvV7wJ/tyY0sEb0vLXrr3n5UENYpjs3/E+KKr9IPO250bLR6
-	 lDbik7CoZhiyAoxQUCFGoPSae3RERYtivtikzcoCvWHVZMZaA0YP31OPSqFDCGI3+/S+k
-	 cneA3bXCjNzznrfYzO7yWGubAm5+uLCGDLgWP8s7xdV5Q1cyS3lqDzldcihz++x9kbALd
-	 wpU47u2tMC7jXJNb9TIlSLqPo1hXojwjQRrBA2ynv8FDeeCFXb9HXuk4ncX6YJr2AuVKw
-	 ZTMojhkvVTHrQGrrTKp5+MVYVT25j3o/qKETFoOvc9QfRboUiScG02MLtWQVIK/5rOw==
+	t=1798600794;
+	b=HotO2w2v4PJp9zHEIDmI1sV8IAvXqpCHlEwyNBt9FGbmPDW1/0mBNoR9f/VcltAVX194
+	 FLyvDGHPVGXYR4fY3J2AoZ507GaIbNFiOtzMEDfcsYQLpeKGfP2E077/57RNAkekMyZpy
+	 lX3lbKqPEYKOo/WLhIaDRpixNJlSd4tUXiQpkuN0B5mwzOJ+fUQ79z5PR3GamWhSrrG5n
+	 250e+hEtq9vAv90hvQ/DWOyhak5dgH/uGz9oB2W8w3KXfFJymE7mSkLm7Jz9D4z320lng
+	 PUVirhXQe2g97JvUWPIVndkZuWnO+wXhPZql4UYl4rS1xbBEczei00fo5AMMw4YEO5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RiLZK1qrun27m4KPYDbMkyMzvq88FlWwxTbjU50RhCc=;
-	b=GOhdw1gpQvmZfvRzVxSaYiEH5icQjJh+tbhomd5Q6nGGfMtXgv+Jsz59KTgZLADqILyR
-	 5qpydhWXdWLDbXpR4GOOcmwIFHKQIEh7n/FMU8s/8/i2pbbgyScytEYq36EHbCC8r20D/
-	 Mc1mHjGC9o7PgCBwIIUyo/Ui+78zx/YdOmtwKaWFGDqW0s4kgwTvqeEKHNw1CT24h7gC7
-	 8fCwGtY1Cj54D0e0Ahq0IX29Mqp2qXyUOX+aKEZ3hRPkxGCQVPvj8AjFPkUc6g5+ZPruO
-	 2IsN6JrB6jj9OlNbKeQdm+wUNLAQ2jxBrO5ArpgOyVwOQHV8gsLts98H+XKq2KOWNkQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ogfFa3rqulwwIOr3x8sSuMyPSXMPScZPApWoh++7T9U=;
+	b=c9g9fKpp4h+3EWKXeXPpo3ZHtzXLc3WgahVQ6GeJnHRIjZ6KKzNo6EgQ50mataiDe0p7
+	 0c4AB/RZnl2SELAlKaJG7i0ORKWmHaFZOm5SX7x0UgETSkz5Js+9xQ3IGDxfRxfLasB0S
+	 ORJMzAQ3rMX+DHWCuDMm+q0IWmTkWkhoFD6E6olJej9o8ud0GRIpPvX0Cqy1m1neKn5Ik
+	 IjASW6UxKkyV6LzHfcCoTHKyxa+7ppEVl3h/OIDIiBS/53qMSkoTHGEB++JPWPvMEVWnH
+	 BkiZJNeGYwwb1d1sC4Xv581C/YLESzuZ4MUroR5JPn2/Hbvlgdj6D3G93hFuVXS6aTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e57X2My2;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDgNvE2d;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5895606A31F
-	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 03:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5895606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1682B606A31F
+	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 03:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1682B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e57X2My2
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce4b5e2cbadso263622a12.1
-        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 19:19:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDgNvE2d
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso2914424a12.2
+        for <linux-nfs@vger.kernel.org>; Tue, 29 Dec 2026 19:19:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798600788; x=1799205588; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RiLZK1qrun27m4KPYDbMkyMzvq88FlWwxTbjU50RhCc=;
-        b=e57X2My2c6nRgKXBK4QlhHJpedpv/CPnjqjjW/fGHGlcVl7rwd5pOuUNORC1A+9grX
-         jrrJeMkgBnnQYgsM57h/VWAqpyRDrZDTvcOucd6Qs5ZBzCYw0kFCd90bCAJNLE+RFP6C
-         B0oHC6C3MW2/qRG7SKLaY/W4VSGBPcrUJeXlJDrb4GKye9R+qXVe93fF4x8n1q5ns48t
-         ELF4+oo61llf4K5ykO9GpoBwhd3jzi4/wVArhq1sQHvO0/xZO9u/6hcdL6DS82OZ3uVK
-         BLNgIb/m58+MV6B+mY97Fiyf2pq11T/M0VEd/h9WIVpyn8yzVIV6q+WXKFLg+GRnuia9
-         My5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798600788; x=1799205588;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798600793; x=1799205593; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RiLZK1qrun27m4KPYDbMkyMzvq88FlWwxTbjU50RhCc=;
-        b=nT0KjqSb4lf9FTRqkc3XswK7ebuyOVMzkLGm+E9yRhssb0V//c7CllmT/NGCAFBMZ/
-         4Ju5fJ2OyN2z8mEnoGNXu/ltax2H3WNkoDDvuRIY1NWW18x5TypW758J20OnT3GBpPqf
-         3Eb9wWClAfIrfiATxE3fqTRajsM2q7r4EZfg4hcyR9PxXCH9r/bo10OY2W3kXxJZ8VYj
-         gwxQBJlDJbs8ArYgAPQiXGtSFFuHM6B0azVsu4YboEDfcez5tDabxKNU0FukuMxq5nb7
-         bV1i5xA9efZeLFcoIlcmjf0zy69P6s1CgduHtE0dxJhJYQzw1x5DvbZxXUIgCkYmLYk6
-         bKIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpIIRjFAq54CDvOswgp/wmu5HEPp6Z3QD96CSTXX/tGGOkoT9KIT030qaNXe9Ne0SlWkoYBLBpjCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELE9K2N4odJ5zKheAiGVvsnaEnfb2p5fY5sA651eaR+bfuYkQF
-	n4sKUdWlX9phLj4gMQAYVufg8LchAda7TTwyG9X8C/jRFzhsblgbp4um
-X-Gm-Gg: AZFdTZfzHMJ5XQoUv7uaI/uM/Qxqq1084tBTCOAXTnN5tTfyPu+91MBowmERfMJmamK
-	TQUWJHoGY6ZfraHmYXT6XvAEiV2w0T29d2ozwshzp4RYyxdLGxNtsYpfap8BM+EdkQPL+cNiEW7
-	nDt4MlLCWCGkdJrxNjs4dggIl5s0jIvwYsMNspdkpQjdrQDgV87e7/8urmtIZ5O0nB0xrJ4Bg/C
-	am6W+EOHY05RTDqqY+0kohRjVWQY5w2Y0/0rtNpTjhQ5CTvgruz7uBgLWKcSbzBrqt2oFiVUW94
-	nogiHw7r5GtgDK67fqtuoYNu7kd0uuoIFydbTVekgmu14S3fbn3utl2CTMZrQyfWcxL+NtVvN0i
-	4x60Xja2c2d0YDmnWgrdIQKZegs6ItN6fOeKukgk7SVB0Vx7t0p1tj1DpRUaUxgJn/r6D/8TFiD
-	LQj1p9ugO/2NEDLdjqu7bFJmop3mnn3nrwdbX+J4xaoUcvzLA7pIbBszEY8vINZ6gHsrUgJwX99
-	fyxzTDfGLkbJU6Boywbs869g4d41D0210nJ4Ob/KiE9w/PBprR8Ygm+VhAyFOze9+j/NdjkEbwD
-	fC/yW/YYinA8rp6/eZspCkY4OXZcJVBynPprB0Fw7RM8TX4zSFemS9VvL3tjXjhfQNVwIUh5ubt
-	XJLc3ljCClO0sHlTKJ+mAHg9PqOGYiCWC9lZpLF4sl95FSyO3zgBbRwGvDcvv5RKdjDv3wE9cyj
-	I=
-X-Received: by 2002:a05:6a20:32a5:b0:414:2f28:b3ad with SMTP id adf61e73a8af0-430df6cf6ecmr12693921637.55.1798600788068;
-        Tue, 29 Dec 2026 19:19:48 -0800 (PST)
+        bh=ogfFa3rqulwwIOr3x8sSuMyPSXMPScZPApWoh++7T9U=;
+        b=xDgNvE2d6iA/I6RIzZ8lKxJJ7eUlfweeuel6setXE3B25IclUqCI5VjGAZFmozMZn9
+         HhHybfuzt7QsK5BGyoEjxi03Y+H36kBFeoXbl28zgcT6HrCa6qwI5CyPHa4pT4jnbAZw
+         GSa48Fd2y0gQuTog13Go4bMbIHSv56IkzWmfPTT7M1Yl8IqyOx6K382si0HshYIws6ws
+         QmYr5HyfSNWJzlS4rhZq2uhwKTshqBDexG2OvxBEA0NtAgjh3DYiClX2xOVSUhkEr36f
+         /Lm2/7lKxF73lu7p5zWpqoxZxJ4d2nR0JCk1mB/C++qYlQ80MQ7S68VB7KDxho/zwv9L
+         SVBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798600793; x=1799205593;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ogfFa3rqulwwIOr3x8sSuMyPSXMPScZPApWoh++7T9U=;
+        b=Scnrnbtxj8GyBeoO2GbbYFgx1q7e/i7wtyL8RJrGJeenxa/phj0Oqrgx2Zej2yYXQ4
+         160GK+HHESs/quYqqVUyzAby83Lm747IXIPeaSlgG4fTNjoEc0kWxhCosbShBMehdi+1
+         nCjWikt8pvPLNw/Cs3zdUrCbTE0eoYDuPaxsqQeiu8loZ6s2w09Op+pO0v3qKU5nKTNN
+         7IqJauZDx86sCC31DdY9jIUu0cASr5weVqO+16PxkK9WdYr05fxCrz3oV+qlM+4edJ6i
+         3RP2k/Jk2bkPBbwAXn+LwlFrh3DRizKNjOpdLUigMRvXB2w6qionk/ZMxkRhskXGuZy4
+         0xIw==
+X-Forwarded-Encrypted: i=1; AL+hErEJq7hlnwswpSAGx7DOve4WglyBbretGHB2UE36Q4SG5MRcrAr1K8RMcfcJRSZT+c5L2H2qeyqGawA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFPd3IdfXnirmF3QvNb6iEiICQAOAXhZJ04Gnc8+QscINmI04T
+	lNCOl5Z5sXneTKZQDnJPn8DY2Ss5VSemWZBgaFzeV4s62CEtz8kRExug
+X-Gm-Gg: AZFdTZemvtO1YB7xlOfpEWAv2PhBzYI66ytbgaOwMlgdSpiZ4RotwvclIW1j057B9dG
+	nzoYRNo/arzbNA7y1yoYJGElfHgK+2l4uJftOdIvQRZOyMkgtp+/G8DOKFntGC8vT52hohoc5+O
+	g6jXlBTp62cQ6HbOnbwujLI2+VxixdBpmgni5s4PhdZ1dda6RKMrT6LJ8oh0SgKqQTyG1rxjxdw
+	DiUf+Vy8kGAyj9k+CUkGXPvZ4hmhPNhPrNSO2cXVaun7fDn4FjXfyaOEfVSJge/xWUmBosDeOEz
+	Eyp7NfOuEHSSmHkK1xbntzeCA+RsR+/CV3gGPy2jTU5WXx4No4xf71ffftgPD7MMamOPjXW/1MJ
+	7QkxObZYscViQ8+HHJ4drHheEwlc/LX4+v24bbk9wZ3xosIQrF95g7iFx8NCL9G6BFKa1Ah3nYf
+	e8JvOky6yI0jOVfziuPxixCyNE+bFp/aypSplOIHm9QES6VlaRSElUCS88ZV/i1KCLFD5imAojt
+	xRUAMUTi9dE/G2lgJdjfwZZ4YsiPb4S8tw7t8VZC60H3WmjMkpGBItZ8n9lbas7rX+i2iUKXT1N
+	rtC5OYelnpoYgSn7qBxM3z5fkNjKKiKvvIxqcGFZO71yNq1198e1D816AS5+jgd4i37M5Rcuw/w
+	FhTAjLUaK2/yTCJHimfC0n1bDcsX8tNsaWJ2dWePbpMrNjSJ7H8WBCCcPXNnz9rzuUTqS+AjnH4
+	8Wd4jIbyhkovKPUr/NgBg0
+X-Received: by 2002:a05:6a21:4ea3:b0:423:25e:2fe3 with SMTP id adf61e73a8af0-430dce3a194mr20472676637.14.1798600793248;
+        Tue, 29 Dec 2026 19:19:53 -0800 (PST)
 Received: from fedora (n49-177-87-40.rdl1.qld.optusnet.com.au. [49.177.87.40])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4633e8666sm9857200a12.10.2026.12.29.19.19.45
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4633e8666sm9857200a12.10.2026.12.29.19.19.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:19:47 -0800 (PST)
+        Tue, 29 Dec 2026 19:19:52 -0800 (PST)
 From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 To: steved@redhat.com
 Cc: libtirpc-devel@lists.sourceforge.net,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH libtirpc 0/1] RPCSEC_GSS version 3 contexts
-Date: Wed, 30 Dec 2026 13:19:33 +1000
-Message-ID: <20261230031934.3128975-1-ronniesahlberg@gmail.com>
+Subject: [PATCH libtirpc 1/1] Add rpc_gss_seccreate_version() for RPCSEC_GSS version 3 contexts
+Date: Wed, 30 Dec 2026 13:19:34 +1000
+Message-ID: <20261230031934.3128975-2-ronniesahlberg@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261230031934.3128975-1-ronniesahlberg@gmail.com>
+References: <20261230031934.3128975-1-ronniesahlberg@gmail.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,32 +101,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This adds a function to libtirpc that sets up an RPCSEC_GSS context with
-version 3 (RFC 7861). rpc_gss_seccreate() always uses version 1.
+A context can only be used with the RPCSEC_GSS version it was set up
+with (RFC 7861, Section 2.2) but rpc_gss_seccreate() always uses
+version 1. Its option structs can't take a version without breaking the
+ABI so add a new function that does. rpc.gssd needs this to set up version 3
+contexts for the kernel.
 
-It is needed by the new RPCSEC_GSSv3 support for the Linux NFS client and
-server, posted to linux-nfs as:
-
-  [PATCH 00/14] Full Mode Labeled NFS with RPCSEC_GSSv3
-
-There the kernel asks rpc.gssd for a version 3 context, and rpc.gssd uses
-this function to set it up. The rpc.gssd change is for nfs-utils and will
-be posted separately.
-
-This patch does not depend on the kernel or nfs-utils changes and can be
-merged on its own. Existing callers are not affected:
-rpc_gss_seccreate() still sets up version 1 contexts.
-
-The new symbol is in TIRPC_1.3.9, assuming that is the next release.
-
-Tested with the patched rpc.gssd and kernels, mounting with NFSv3 and
-NFSv4.2.
-
-AI was used to prepare, test and review this patch. Claude Opus 5.6.
-
-Ronnie Sahlberg (1):
-  Add rpc_gss_seccreate_version() for RPCSEC_GSS version 3 contexts
-
+Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+---
  src/auth_gss.c         | 22 +++++++++++++++++++++-
  src/libtirpc.map       |  4 ++++
  src/libtirpc.map.in    |  4 ++++
@@ -131,8 +116,109 @@ Ronnie Sahlberg (1):
  tirpc/rpc/rpcsec_gss.h |  3 +++
  5 files changed, 33 insertions(+), 1 deletion(-)
 
-
-base-commit: 7f44306728d3e7a81f1f4a1029d2a672df5798ed
+diff --git a/src/auth_gss.c b/src/auth_gss.c
+index 9d18f96..c89c764 100644
+--- a/src/auth_gss.c
++++ b/src/auth_gss.c
+@@ -770,6 +770,24 @@ AUTH *
+ rpc_gss_seccreate(CLIENT *clnt, char *principal, char *mechanism,
+ 		rpc_gss_service_t service, char *qop,
+ 		rpc_gss_options_req_t *req, rpc_gss_options_ret_t *ret)
++{
++	return rpc_gss_seccreate_version(clnt, principal, mechanism, service,
++					 qop, req, ret, RPCSEC_GSS_VERSION);
++}
++
++/*
++ * External API: Create a GSS security context, set up with RPCSEC_GSS
++ * version @version: RPCSEC_GSS_VERSION or RPCSEC_GSS_VERSION_3. A
++ * context may only be used with the version it was set up with (RFC
++ * 7861, Section 2.2); ret->rpcsec_version says which that is.
++ *
++ * Otherwise as rpc_gss_seccreate().
++ */
++AUTH *
++rpc_gss_seccreate_version(CLIENT *clnt, char *principal, char *mechanism,
++		rpc_gss_service_t service, char *qop,
++		rpc_gss_options_req_t *req, rpc_gss_options_ret_t *ret,
++		u_int version)
+ {
+ 	rpc_gss_options_ret_t options_ret;
+ 	OM_uint32 maj_stat, min_stat;
+@@ -783,6 +801,8 @@ rpc_gss_seccreate(CLIENT *clnt, char *principal, char *mechanism,
+ 
+ 	if (clnt == NULL || principal == NULL)
+ 		return _rpc_gss_seccreate_error(EINVAL);
++	if (version != RPCSEC_GSS_VERSION && version != RPCSEC_GSS_VERSION_3)
++		return _rpc_gss_seccreate_error(EINVAL);
+ 
+ 	if (rpc_gss_mech_to_oid(mechanism, &sec.mech) == FALSE)
+ 		return NULL;
+@@ -848,7 +868,7 @@ rpc_gss_seccreate(CLIENT *clnt, char *principal, char *mechanism,
+ 		gd->icb = req->input_channel_bindings;
+ 	}
+ 
+-	gd->gc.gc_v = RPCSEC_GSS_VERSION;
++	gd->gc.gc_v = version;
+ 	gd->gc.gc_proc = RPCSEC_GSS_INIT;
+ 	gd->gc.gc_svc = sec.svc;
+ 
+diff --git a/src/libtirpc.map b/src/libtirpc.map
+index 0d0f2f4..cd28246 100644
+--- a/src/libtirpc.map
++++ b/src/libtirpc.map
+@@ -300,6 +300,10 @@ TIRPC_1.3.7 {
+     rpc_gss_getcred;
+ } TIRPC_0.3.3;
+ 
++TIRPC_1.3.9 {
++    rpc_gss_seccreate_version;
++} TIRPC_1.3.7;
++
+ TIRPC_PRIVATE {
+   global:
+     __libc_clntudp_bufcreate;
+diff --git a/src/libtirpc.map.in b/src/libtirpc.map.in
+index 6c0b9b2..37a10d5 100644
+--- a/src/libtirpc.map.in
++++ b/src/libtirpc.map.in
+@@ -300,6 +300,10 @@ TIRPC_1.3.7 {
+     rpc_gss_getcred;
+ } TIRPC_0.3.3;
+ 
++TIRPC_1.3.9 {
++    rpc_gss_seccreate_version;
++} TIRPC_1.3.7;
++
+ TIRPC_PRIVATE {
+   global:
+     __libc_clntudp_bufcreate;
+diff --git a/tirpc/rpc/auth_gss.h b/tirpc/rpc/auth_gss.h
+index f2af6e9..34dcc7e 100644
+--- a/tirpc/rpc/auth_gss.h
++++ b/tirpc/rpc/auth_gss.h
+@@ -56,6 +56,7 @@ typedef enum {
+ } rpc_gss_svc_t;
+ 
+ #define RPCSEC_GSS_VERSION	1
++#define RPCSEC_GSS_VERSION_3	3	/* RFC 7861 */
+ 
+ /* RPCSEC_GSS security triple. */
+ struct rpc_gss_sec {
+diff --git a/tirpc/rpc/rpcsec_gss.h b/tirpc/rpc/rpcsec_gss.h
+index 4fcdc29..725545f 100644
+--- a/tirpc/rpc/rpcsec_gss.h
++++ b/tirpc/rpc/rpcsec_gss.h
+@@ -113,6 +113,9 @@ extern "C" {
+ AUTH	*rpc_gss_seccreate(CLIENT *, char *, char *, rpc_gss_service_t,
+ 				char *, rpc_gss_options_req_t *,
+ 				rpc_gss_options_ret_t *);
++AUTH	*rpc_gss_seccreate_version(CLIENT *, char *, char *, rpc_gss_service_t,
++				char *, rpc_gss_options_req_t *,
++				rpc_gss_options_ret_t *, u_int);
+ bool_t	rpc_gss_set_defaults(AUTH *, rpc_gss_service_t, char *);
+ int	rpc_gss_max_data_length(AUTH *, int);
+ int	rpc_gss_svc_max_data_length(struct svc_req *, int);
 -- 
 2.56.0
 
