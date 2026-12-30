@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660917;
-	b=NabkQJX6UBmmZxzmnlBqHI8HjVA8zos0ADk2RSfVKm/FnMXRbd7N7xX0EMfk8YBMqK/Y
-	 LD8dvJHO6kJPGdz70uhYppVhhq7Kk+Yx51E5yldAXDg7mum0dpp6aaj5GvHMCLkN/Gg+E
-	 EQ+HWfZqedFNO8GKpyXhVEmdjZfM+ArszBYqBkn5wN5xaGgepihB7UYDZ+1PvBEvSFq3j
-	 Bf49uBMASkyndej5J6DuI+IL/iLltFvvbbq9LOPxtxCPhRfcAabw7PtQdskhiPfIcwvNF
-	 k76LaIl7rSCOeOCRjh7bLqRqtSHRTu9zFCWoQJUJQ5x2IpiAIEtSwU3nOXchOvuJ9qg==
+	t=1798660921;
+	b=t/OhDVsR0caBJseYPQKZGpC4glVSwxSU2TE4xZOZ8XZpN2nvta5r5G2bLWjidCSAB84q
+	 rQN0cfZEUX4Ahv5qshxRjIg2QD3bousTkmFE4KetEby7HF2WN3lq8M6sQE9wsX6UOO1QH
+	 eCByBX8n3bsOTudhyDZl1qSwltwZUJ3cO1oIHcggL1i5x/0WLH3dN8ROXxeGuDBfG+I7U
+	 n4ZWmaxxPfWGGFNzErdbJHDiaAFAv/PK92YCnASwggTETSbmbXKPLVnDrCXnlyna4FOLV
+	 QkasGPrsCmOudix7G1b8bEgcJHqO4ovjCpMNZPzrfOfLHTxDSwR36X0hPovku43EfDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660921;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HwOQUMEJSt38Q289mbjK0Rl8NEn8bS6OIXtFtVtysI4=;
-	b=RvSzeqrMGT5HdZV9ON/vOfY7cWTBavV00TecVUYl1/YKH61eiZndxbzBrDzRvHW5SvSk
-	 EifQ7A6/WHC5EmjAFEXANeBG22zdNAm3nBdsz5EWbJbjxTldEN49mAhvEnPZTm3jgwnYc
-	 On4P+W24MBecqPLSA7qp21l93oveguoAXk8hlKIQf5jdPH9MoXJEjd3BahO6sAD1188p+
-	 A2GFdiv69GqNL0n8VnSDqqOBlFwNM8h6ts8hQAY7Or23ktsvutbPXWEF7UTIdiblWd4fO
-	 R9EpSLmuYfcktj35+ZpIXDTMa8DFlBZdraP5y68Q/UnLCXhlm81djvqsoqvWYbWlp/g==
+	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
+	b=PI7xe75RVjFrWsKyWWmuusmqVL/fG9eSK1tMnuS65JfGuFT1S5zQK1eoOeFS7bNLAUl5
+	 +gs7xdzzL6ViK9pFsgtgRnZJw14s1Yg9uZiwTJo8fHGKDonTgS8Uo8Bq1gtA5MeGgGx/P
+	 nBMw6lIYFf3RZD2vwp8ak0m8xJFUs+8yCGMlYswwZgJIBZhtp3Frz6hGoTf4cMwGugC4r
+	 LtYOhHPfcBTiAOKzTu2Ue1IWBP3qbKgAHxwXWMrGea3aBUc20Tzye9YSQZhuoOp9qBBd6
+	 fJ4+LEsAFdzZywAeKDUZ4CoKZyK+5Xpv8jtiO5CkR7vmFZEpuOeoBsdYPLyv32M4JPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bE5CWfxU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF39606A68F;
-	Wed, 30 Dec 2026 20:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5168F606A689;
+	Wed, 30 Dec 2026 20:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bE5CWfxU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976CE1F000E4;
-	Wed, 30 Dec 2026 20:01:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28FF1F000E4;
+	Wed, 30 Dec 2026 20:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660917;
-	bh=HwOQUMEJSt38Q289mbjK0Rl8NEn8bS6OIXtFtVtysI4=;
+	s=k20260515; t=1798660921;
+	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bE5CWfxUvFn+5gm2VrhdOIuZk2yHyQVFjW1wB2DVMDOdNZTYZm1mmfk/rZwm3auUq
-	 Q9wpxg7hfBEIHAk4sK7B0l0dKN25R7U5pFKO50ZphapCr8Ey8AY/dynVXk/hmjyEyV
-	 HcM5qKinulErGgBZ9nRe1ozyS48HSEEdXqG5+aPKzGWCp7cdPuHfXhTG+gCCuuFTPl
-	 ynlLvwI2Emwniy2eqdl05Zc0XT7lFP4O4sP1tdERODWVfBJbdoBdIWBsHnB3isJX3v
-	 vInkDOX2YUdSOwJGp0tH8FbhYvNTiFnPvl+o92hkavzet4xXglU2DVEhm2uY1TTplA
-	 Oumt8JqB92R+Q==
-Subject:
- Re: [PATCH 2/2] NFSv4: reject id_resolver keys not requested by the idmapper
+	b=A0PJ4v8i6wx0fKwFtMbN7gRnfdYfpX0fsg3553EIVIHCQmtVrmAwF0dziytjwK9il
+	 UK3Cb+v8OIiphhK75DbNtLbE2VCno9vG+p8lK1i9WLBZThc00GvMu9zI/PhfEb8J27
+	 AovdlgVAj3aDsV9coB/zN3yxSI900ieyi9qJ+V7342J2D43OAEOOiM+93Pi17kzm3D
+	 HgaAEmrgBXEcZlEMMoEE/uGOkmnG+bTBKcxMHyPYcJ84322jAUJ+wJVs7sYHHLwPiC
+	 kxfqRSQJBIoi0DRQMZ++JLt9VLVEkT7G/zLQo7OUMYIXiIr7r08wo4bshI6H9geFlw
+	 6ojnNpp6AS8Mw==
+Subject: Re: [PATCH v2 2/2] NFSv4: reject id_resolver keys not requested by
+ the idmapper
 From: netdev-bot+sashiko@kernel.org
 To: titouan.ameline@gmail.com
 Cc: dhowells@redhat.com, jarkko@kernel.org, trondmy@kernel.org,
@@ -50,10 +50,10 @@ Cc: dhowells@redhat.com, jarkko@kernel.org, trondmy@kernel.org,
  tim.bird@sony.com, x-professor@outlook.com, keyrings@vger.kernel.org,
  linux-nfs@vger.kernel.org, netdev@vger.kernel.org, nibi8z@proton.me,
  kuba@kernel.org
-Date: Wed, 30 Dec 2026 20:01:56 +0000
-Message-ID: <179866091621.2435140.7285365754015526788@kernel.org>
-In-Reply-To: <20261229000331.333645-2-titouan.ameline@gmail.com>
-References: <20261229000331.333645-2-titouan.ameline@gmail.com>
+Date: Wed, 30 Dec 2026 20:01:59 +0000
+Message-ID: <179866091951.2435140.927965135686024914@kernel.org>
+In-Reply-To: <20261229001646.338502-2-titouan.ameline@gmail.com>
+References: <20261229001646.338502-2-titouan.ameline@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,37 +73,29 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message for "NFSv4: reject id_resolver keys not
-  requested by the idmapper" has no Signed-off-by from the author,…
-- [Low] NFSv4: data race on id_resolver_cache during nfs_idmap_init()
+New issues:
+- [Low] NFSv4: nfs_idmap_init() registers key type before setting
+  id_resolver_cache
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the sibling
+  id_legacy key type (key_type_id_resolver_legacy in fs/nfs/nfs4idmap.c)…
+- [Medium] This problem wasn't introduced by this patch, but
+  nfs_idmap_lookup_id() in fs/nfs/nfs4idmap.c parses a key payload as a…
+- [Medium] This problem wasn't introduced by this patch, but
+  nfs_idmap_get_key() in fs/nfs/nfs4idmap.c performs a non-atomic read-…
 
 --
 
 NFSv4: reject id_resolver keys not requested by the idmapper
 
-This commit adds a vet_description hook to the id_resolver key type so that
-keys can only be created while running with the private id_resolver_cache
-credentials. As a result, request_key(2) and add_key(2) calls from userspace
-can no longer create id_resolver keys and fail with EPERM.
-
-> Fixes: 955a857e0626 ("NFS: new idmapper")
-> Reported-by: BINAND Nicolas <nibi8z@proton.me>
-
-[Severity: Low]
-This isn't a bug in the code, but should there be a Signed-off-by line here?
-
-The trailer block of this commit message contains only the Fixes: and
-Reported-by: tags, and no Signed-off-by: line appears anywhere else in the
-message. Documentation/process/submitting-patches.rst requires one from the
-developer submitting the patch before it can be applied.
-
-The preceding patch, "keys, dns: reject dns_resolver keys not requested by
-the kernel", appears to have the same omission. Could both be resent with the
-sign-off added?
-
-[ ... ]
+This commit adds a ->vet_description() hook to the id_resolver key type so
+that only callers running with the private id_resolver_cache credentials can
+create such keys. Userspace request_key(2) and add_key(2) calls for this type
+now fail with EPERM. The id_legacy key type is left unchanged.
 
 > diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+> index bc397110d977f..2728520d1f5e9 100644
 > --- a/fs/nfs/nfs4idmap.c
 > +++ b/fs/nfs/nfs4idmap.c
 > @@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
@@ -120,39 +112,170 @@ sign-off added?
 >  static struct key_type key_type_id_resolver = {
 >  	.name		= "id_resolver",
 > +	.vet_description = id_resolver_vet_description,
->  	.preparse	= user_preparse,
->  	.free_preparse	= user_free_preparse,
->  	.instantiate	= generic_key_instantiate,
 
 [Severity: Low]
 Can this read of id_resolver_cache race with the store in
 nfs_idmap_init()?
 
-nfs_idmap_init() calls register_key_type(&key_type_id_resolver) first,
-and only later does the plain assignment:
+nfs_idmap_init() registers the key type first and only sets the pointer
+afterwards:
 
+	ret = register_key_type(&key_type_id_resolver);
+	...
+	ret = register_key_type(&key_type_id_resolver_legacy);
+	...
+	cred->thread_keyring = keyring;
+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
 	id_resolver_cache = cred;
 
-register_key_type() adds the type to key_types_list and drops
-key_types_sem before returning. From then on, add_key(2) or
-request_key(2) for an id_resolver key can reach
-id_resolver_vet_description() through key_alloc(). That caller holds
-key_types_sem for read, but the store is done without the semaphore and
-after it was released, so nothing orders the two accesses and neither
-one is marked.
+Once the first register_key_type() drops key_types_sem, key_type_lookup()
+can find id_resolver. An add_key(2) or request_key(2) call from any task
+can then reach id_resolver_vet_description() through key_alloc() while
+nfs_idmap_init() is still running:
 
-The impact looks small. The window only exists while nfsv4 is being
-initialized, for example at module load, and the pointer is compared but
-never dereferenced. A caller that sees NULL just gets -EPERM, so the
-check fails closed. It is still a data race that KCSAN could report, and
-it is new with this patch because userspace could not reach a reader of
-id_resolver_cache this early before.
+CPU1 nfs_idmap_init()             CPU2 add_key(2)
+  register_key_type(id_resolver)
+                                    key_type_lookup()
+                                    key_alloc()
+                                      id_resolver_vet_description()
+                                        loads id_resolver_cache
+  id_resolver_cache = cred
 
-Would it make sense to finish setting up cred and assign
-id_resolver_cache before registering key_type_id_resolver, so that
-key_types_sem publishes the initialized pointer? The error unwind would
-then need to clear id_resolver_cache again. Alternatively, would
-WRITE_ONCE() in nfs_idmap_init() and READ_ONCE() here be enough?
+Both accesses are plain and nothing orders them, so KCSAN could report a
+data race here when nfsv4 is loaded as a module. No key type callback
+read id_resolver_cache before this patch, so the race is new.
+
+The practical impact looks small. The pointer is only compared, never
+dereferenced, and it is NULL until the store, so a userspace caller in
+this window should still get -EPERM. The NFS client cannot issue
+requests until register_nfs_version() runs, after nfs_idmap_init() has
+returned.
+
+Still, now that the hook depends on id_resolver_cache, would it make
+sense to finish setting up cred and assign id_resolver_cache before
+registering key_type_id_resolver? key_types_sem would then order the
+store before any lookup that can find the type.
+
+If you go that way, the error paths need some care. id_resolver_cache
+would have to be reset to NULL when registration fails, and the keyring
+must not be put twice once cred->thread_keyring owns the reference.
+
+[Severity: High]
+This is a pre-existing issue, but should key_type_id_resolver_legacy in
+fs/nfs/nfs4idmap.c get the same hook?
+
+The commit message says:
+
+> The id_legacy type is left alone: it has its own ->request_key() and
+> never runs /sbin/request-key.
+
+That is accurate for the upcall, but does it cover id_legacy keys that were
+planted beforehand with add_key(2)?
+
+For example, a uid 0 task in init_user_ns, including container root with all
+capabilities dropped, could run:
+
+    add_key("id_legacy", "uid:alice@example.com", "0", 2,
+            KEY_SPEC_USER_SESSION_KEYRING)
+
+id_resolver_cache comes from prepare_kernel_cred(&init_task), which leaves
+session_keyring NULL. search_cred_keyrings_rcu() in
+security/keys/process_keys.c then falls back to the uid 0 user-session
+keyring:
+
+	/* or search the user-session keyring */
+	else if ((user_session = get_user_session_keyring_rcu(cred))) {
+
+nfs_idmap_request_key() requests id_legacy whenever the id_resolver request
+fails, and it is the only type used when idmap->user_ns is not init_user_ns:
+
+	if (IS_ERR(rkey)) {
+		mutex_lock(&idmap->idmap_mutex);
+		rkey = request_key_with_auxdata(&key_type_id_resolver_legacy,
+						desc, NULL, "", 0, idmap);
+
+If no valid id_legacy key is already in .id_resolver, wouldn't this find the
+planted key, and nfs_idmap_get_key() then accept its payload as the mapping?
+
+That would let the caller choose the uid or gid that nfs_map_name_to_uid()
+and nfs_map_group_to_gid() report for a given name on the whole client.
+
+Both types are requested under id_resolver_cache, so could
+id_resolver_vet_description() be used for id_legacy as well?
+
+>  	.preparse	= user_preparse,
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can nfs_idmap_lookup_id() in
+fs/nfs/nfs4idmap.c read past the end of id_str[] when the key payload is not
+NUL-terminated?
+
+user_preparse() accepts any blob of 1 to 32767 bytes, with no check for a
+terminator. nfs_idmap_get_key() copies the payload by length only:
+
+	ret = payload->datalen;
+	if (ret > 0 && ret <= data_size)
+		memcpy(data, payload->data, ret);
+
+nfs_idmap_lookup_id() then parses the uninitialised 11-byte stack buffer as
+a string:
+
+	char id_str[NFS_UINT_MAXLEN];
+	...
+	data_size = nfs_idmap_get_key(name, namelen, type, id_str, NFS_UINT_MAXLEN, idmap);
+	if (data_size <= 0) {
+		ret = -EINVAL;
+	} else {
+		ret = kstrtol(id_str, 10, &id_long);
+
+With a payload of exactly 11 decimal digits, the loop in
+_parse_integer_limit() would continue beyond id_str[] until it meets a
+non-digit. With a shorter payload that has no NUL, it would parse
+uninitialised stack bytes.
+
+The legacy rpc_pipefs downcall stores the NUL explicitly. An id_legacy key
+added with add_key(2), or an id_resolver key instantiated by the request-key
+helper, has no such guarantee.
+
+Could the lookup reject payloads whose last byte is not NUL, or use a buffer
+one byte larger and terminate it at data_size?
+
+>  	.free_preparse	= user_free_preparse,
+>  	.instantiate	= generic_key_instantiate,
+
+[Severity: Medium]
+This is a pre-existing issue, but can the permission update in
+nfs_idmap_get_key() in fs/nfs/nfs4idmap.c overwrite a concurrent
+keyctl(KEYCTL_SETPERM) on the same key?
+
+The update is a non-atomic read-modify-write under rcu_read_lock() only:
+
+	rcu_read_lock();
+	rkey->perm |= KEY_USR_VIEW;
+
+keyctl_setperm_key() in security/keys/keyctl.c writes the same field while
+holding key->sem for write, which the NFS path never takes:
+
+	down_write(&key->sem);
+	...
+		key->perm = perm;
+
+Is this sequence possible when an ID lookup finds a key whose owner is
+changing its permissions?
+
+CPU1 nfs_idmap_get_key()          CPU2 keyctl_setperm_key()
+  loads old rkey->perm
+                                    down_write(&key->sem)
+                                    key->perm = perm
+                                    up_write(&key->sem)
+                                    returns 0
+  stores old perm | KEY_USR_VIEW
+
+The new mask would be lost even though keyctl reported success.
+
+Could the update be done under key->sem before entering the RCU section? It
+might also be possible to drop it, since construct_alloc_key() and
+__key_create_or_update() already set KEY_USR_VIEW by default.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229000331.333645-1-titouan.ameline%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229001646.338502-1-titouan.ameline%40gmail.com
