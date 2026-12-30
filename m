@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660921;
-	b=t/OhDVsR0caBJseYPQKZGpC4glVSwxSU2TE4xZOZ8XZpN2nvta5r5G2bLWjidCSAB84q
-	 rQN0cfZEUX4Ahv5qshxRjIg2QD3bousTkmFE4KetEby7HF2WN3lq8M6sQE9wsX6UOO1QH
-	 eCByBX8n3bsOTudhyDZl1qSwltwZUJ3cO1oIHcggL1i5x/0WLH3dN8ROXxeGuDBfG+I7U
-	 n4ZWmaxxPfWGGFNzErdbJHDiaAFAv/PK92YCnASwggTETSbmbXKPLVnDrCXnlyna4FOLV
-	 QkasGPrsCmOudix7G1b8bEgcJHqO4ovjCpMNZPzrfOfLHTxDSwR36X0hPovku43EfDw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660921;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
-	b=PI7xe75RVjFrWsKyWWmuusmqVL/fG9eSK1tMnuS65JfGuFT1S5zQK1eoOeFS7bNLAUl5
-	 +gs7xdzzL6ViK9pFsgtgRnZJw14s1Yg9uZiwTJo8fHGKDonTgS8Uo8Bq1gtA5MeGgGx/P
-	 nBMw6lIYFf3RZD2vwp8ak0m8xJFUs+8yCGMlYswwZgJIBZhtp3Frz6hGoTf4cMwGugC4r
-	 LtYOhHPfcBTiAOKzTu2Ue1IWBP3qbKgAHxwXWMrGea3aBUc20Tzye9YSQZhuoOp9qBBd6
-	 fJ4+LEsAFdzZywAeKDUZ4CoKZyK+5Xpv8jtiO5CkR7vmFZEpuOeoBsdYPLyv32M4JPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798660925;
+	b=QuxNYyDeLPgLsWd098LssHkPNB7kBhk1Ziwg9BAS7Yd7hiQjBfk2bKK1C2DDY5h9g6YP
+	 v/e1/zUXQPkyFKpwTL4ebVx94bMvTHM7er/zuBC5MxNySoEEZvhJV4dcxjdQhTmIMpsOK
+	 6JGW1aXE9tXm0VkMcaGWhilJfIAiwt9jo5nlwmIbKwQ+8wsIV9ymTKGZNiFHI5zV16LIr
+	 SXuARMVjnywM0RbmKe8RRrvqYGxvgZPr6OqigfXJBnnD/Fhdcuy7O5qI1W20gCMo0cKAp
+	 Gj0jM0TSnqnnBqVK0cEvvOvq3EO/Z5EKUnw1zPmS/Ua5g3GWijYWPFVcL9SUZ/ORXhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=QSrrQBv3WXVGjzMzG9+bW+YdccAvcXSlcSJaXtLsX74=;
+	b=QvTL5vyxIE4QQtToEMdshVQe/fw/v1KyQjAzLpbBBhID2c1ywEIfubkheJ01wkSrCywg
+	 bspTdDmpUFKKPSttDW28zgkXin6QFkppi3SjiX2yce9W04FbXY4nBri/FOuwy0DdNaXHy
+	 0qjf8TtFOMTvVr9XQyiKGr/cGcVGGh/lK/V+NQ/1Ev+SscYwcqf1XbFBZe+xuL+M1NX3K
+	 WOsWAawyM4qG96p7Q3ykzLzu8Ku0SjbCkn/a9a7weud1o4jqsV+QtbzupX/Pw3I/FRfe6
+	 inKYv6K/EFBMIgxUfpdF21hIb/to1jbCDA74jDGB0eVg/YAof2tmXAo1DASSC7qCsOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL235BvF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5168F606A689;
-	Wed, 30 Dec 2026 20:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC83606A685
+	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 20:02:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC83606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28FF1F000E4;
-	Wed, 30 Dec 2026 20:01:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660921;
-	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A0PJ4v8i6wx0fKwFtMbN7gRnfdYfpX0fsg3553EIVIHCQmtVrmAwF0dziytjwK9il
-	 UK3Cb+v8OIiphhK75DbNtLbE2VCno9vG+p8lK1i9WLBZThc00GvMu9zI/PhfEb8J27
-	 AovdlgVAj3aDsV9coB/zN3yxSI900ieyi9qJ+V7342J2D43OAEOOiM+93Pi17kzm3D
-	 HgaAEmrgBXEcZlEMMoEE/uGOkmnG+bTBKcxMHyPYcJ84322jAUJ+wJVs7sYHHLwPiC
-	 kxfqRSQJBIoi0DRQMZ++JLt9VLVEkT7G/zLQo7OUMYIXiIr7r08wo4bshI6H9geFlw
-	 6ojnNpp6AS8Mw==
-Subject: Re: [PATCH v2 2/2] NFSv4: reject id_resolver keys not requested by
- the idmapper
-From: netdev-bot+sashiko@kernel.org
-To: titouan.ameline@gmail.com
-Cc: dhowells@redhat.com, jarkko@kernel.org, trondmy@kernel.org,
- anna@kernel.org, sfrench@us.ibm.com, jlayton@kernel.org, wang840925@gmail.com,
- bjschuma@netapp.com, bcodding@hammerspace.com, blum@kernel.org,
- tim.bird@sony.com, x-professor@outlook.com, keyrings@vger.kernel.org,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org, nibi8z@proton.me,
- kuba@kernel.org
-Date: Wed, 30 Dec 2026 20:01:59 +0000
-Message-ID: <179866091951.2435140.927965135686024914@kernel.org>
-In-Reply-To: <20261229001646.338502-2-titouan.ameline@gmail.com>
-References: <20261229001646.338502-2-titouan.ameline@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL235BvF
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-680ce67bfaaso5305118d50.3
+        for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 12:02:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798660924; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gSlxYIF1lbzO6GyP+pEW56GccHxzePsQAdUrS9KAYz4btJNW3czklBSvRG4GsD4BNd
+         CR5ER5euduJYP3JcU6y+uH7LTMIBuuVe+2bnGQtDIcfR1tiGqYh6flGXu6/UrUtzXCCh
+         YdoPypbRBDmgUl2FMixZN6MqbZoXNRGk9S0DnCSq/Pa6MUK4Rfx7Xrg19yHy42xcfyRG
+         vLCaFbI3eIZtByV1akx8nSfjSLRMxK/EXc0ISh0ObXNlalH6Ym0I+Xk8zlvHapKQ9DWg
+         AoNpBRfG9YaFwEs5AeqRHyqefi72TkdpLQC0v1znot26/FBqv3DgFsiCMHCLiFZNmPSv
+         cnrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=QSrrQBv3WXVGjzMzG9+bW+YdccAvcXSlcSJaXtLsX74=;
+        fh=IABDxDoUmSg94AeZj7208J4gEmOmXP376NuGpwplj14=;
+        b=fs7FpA52BOlMlTww87Z4P2whMtUjwb5xQto+/CHoou3PTeLePv56jLOriQFZbg9etx
+         A0WK5PS9W+E/2Lce738qeOrKcATaNn1lHi7XPqbvoxwSrJD7kRQSk9XmJoB1SnKnZgQ7
+         RERUpjuPSsdICqT/bVuP/3ZTb+N4f/REnhy6o+F35VuRPrEvZ5kMw3OrJl4Bz+U4n4jb
+         /URf5bM69YZ/gjfdy6nzu6FoZH9o5AQBUeRWHbh0VIQAmPUD+uJ3Lz4OrVTcJcaiKpT0
+         flDKl4sNNoL7JavQ0/TlO1yXy25zlU8cwYbmkx9odVK677fXS/p8apCW6ALOMmhqBneU
+         Q12Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798660924; x=1799265724; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QSrrQBv3WXVGjzMzG9+bW+YdccAvcXSlcSJaXtLsX74=;
+        b=iL235BvFdnQWDQBEleAq01vDCmsoQyqkx1CeKzbhm3RI7DKB6muTxBEDQTLgof+UuR
+         EBNIC2raPn5D7Qmd4bo3i6dE2XFIU9Y6FBrkMUNKn8NOnDJo1DjM7b6xSdPAvmYJQS15
+         2PRKEZAmAA/4m4Mr0aekuanfTLD/NNfzdqr+gMs2UnFazDZ5r4qih2sa+/YDdCvs84lg
+         G/6OzV3QrUg+PdRJkjxV5OeuKrXs9IUYriXgxesIAv90c6rzU425n97oaGs3Hd21Lq+E
+         /iIhbcxD/Jy9DrmSPEvH5ehSBco97Ou+9DeO70X7OQVzh4inx2CAcdU1DwUSc6r3VUn4
+         jpXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798660924; x=1799265724;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QSrrQBv3WXVGjzMzG9+bW+YdccAvcXSlcSJaXtLsX74=;
+        b=wzpllqjMaJ9Gyx66E09C/IMP9iR1KXQaUee7cjAzTvKsvy/+NjdeE6LPhbYcAIoMbE
+         cZgmpH0hJRoaeJRPHvqLQY2faiLBehaelwyxKwfoAMpN42fPvpczgDtUzC/fn6TCTPLj
+         Lg3IwHFVToYcI0d5u5yKu7F4+Anog39z4ui+HSHSk5AZ+kDUuERJGe5LrV2oSJncNpxW
+         v4X9gc45y0IAyRdeGtMyjAQmVilorKY0S1KE2tAL+t6baV4EFP8cDftKIWgegUKCddWS
+         ywCa0DMGEIAtwa+P8GoFbW7mQUKxyziDLPNBkSYxa58+1h46OLRcFoMdn2NXrwuxz/DS
+         UMUw==
+X-Gm-Message-State: AB4q+uHb9YVBnaGDGJJTMVJdFyVtcCKntDbKVKOYSX++uXKdpmWob3wQ
+	U1LiLIT+rTOQW6zACKimHplZFTt9QD9UZvIgZq1kXmGeHRMALmCvTrjNe7b2UlyTwZwUaK6Xex8
+	6CSkwUg88XWGBDBxxISdKRmoCYwNZWxHTTw==
+X-Gm-Gg: AZFdTZd8o6m2zczC0K7DLtiHJON1quhXXCvpkz4wtCAIlrXWuW+x+GgGYrGqAt3A3yF
+	SmUmj09DPFPF29aR4a8c5Sps6UKY3k9CbkzLM9wCZmPgpxgPV004ZCEQOQMi1w+Cam8I5DANIHx
+	uJz/Hm9jwqxYsqRyUxknX09D/iFMiSseyZOsr3aFTY7ILgsqcbvVNicj3aRzAkp0q5mHhUXlwR2
+	qaFgmJ3jKLrLd+DgmCIXwbdE5vYEZUvpMhdw3wGJy9+fA6YGhE++08cfb1LSzj4yDI9OdrBb3rG
+	fIEIL6F4jM535KvT7t2fJLSjSIz1MLUehfmCL15aZY+JhQxFnA34srcS50Cq+KfiB/0NfOFwW9/
+	aSJKZIc67NoQYAaujIZFGjHgIZ1ju9cL8QvRDDGZQjI+IFaCO1tWSXBopfZH/W+CCA8IEP53n7T
+	f7DwEjali/rHoxRlTR+gDPexiR4qnzj5XvE9OJmepgwA==
+X-Received: by 2002:a05:690e:4812:b0:680:57a8:2f04 with SMTP id
+ 956f58d0204a3-6820e9c59bbmr5957561d50.1.1798660923799; Wed, 30 Dec 2026
+ 12:02:03 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -66,216 +103,89 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261229163222.2650404-1-ronniesahlberg@gmail.com> <4fe6854c-46eb-4f9d-8eb3-2a8e0e0032b1@app.fastmail.com>
+In-Reply-To: <4fe6854c-46eb-4f9d-8eb3-2a8e0e0032b1@app.fastmail.com>
+From: ronnie sahlberg <ronniesahlberg@gmail.com>
+Date: Thu, 31 Dec 2026 06:01:51 +1000
+X-Gm-Features: Aa3M54qGW9fZnparoG7ry9Y61QZIo0xNLidK82ektsmCKi8r39InhiomvMMjWuc
+Message-ID: <CAN05THS5SV0PKfqgEq4VTnmzp_QfiP9r_PuK_XCJT_va=qGkiQ@mail.gmail.com>
+Subject: Re: [PATCH 00/14] Full Mode Labeled NFS with RPCSEC_GSSv3
+To: Chuck Lever <cel@kernel.org>
+Cc: linux-nfs@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
+	Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	selinux@vger.kernel.org, linux-security-module@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Thu, 31 Dec 2026 at 00:14, Chuck Lever <cel@kernel.org> wrote:
+>
+>
+>
+> On Tue, Dec 29, 2026, at 11:32 AM, Ronnie Sahlberg wrote:
+> > With Labeled NFS (RFC 7862), a client can store and fetch the security
+> > labels of files, but the server does not know the label of the process
+> > making a request. Only the clients enforce the MAC policy.
+> >
+> > This series adds the "Full Mode" of RFC 7204: the client asserts the
+> > label of the calling process with RPCSEC_GSSv3 (RFC 7861), and nfsd acts
+> > as that subject, so that the server's own policy is enforced as well.
+> >
+> >  - 1-8 are the server side: label assertions, acting as the asserted
+> >    subject, and multi-principal authentication, with which a label is
+> >    only believed if a trusted host vouches for it.
+> >  - 9-12 are the client side, with a new mount option, gss3label=.
+> >  - 13-14 are documentation.
+> >
+> > No labels are used by default: the server refuses labels unless
+> > gss3_label_policy is set, and the client asserts none without the mount
+> > option. The server only accepts labels with SELinux.
+> >
+> > The client and the server can be merged separately. They are posted
+> > together because neither can be tested in-tree without the other.
+> >
+> > The client needs support for version 3 contexts in rpc.gssd and libtirpc,
+> > posted separately.
+>
+> Hi Ronnie!
+>
+> The server work is intriguing. It can proceed with review and merge
+> once the NFS client maintainers commit to their side, because as you
+> noted, this work becomes meaningful only when there is at least one
+> client and one server implementation.
+>
+> A set of new pynfs tests would be useful too and might count at least
+> partially as a client implementation, for the purpose of having the
+> ability to test the server.
 
-Low priority / nit picks for your consideration:
+Will add that to pynfs.
 
-New issues:
-- [Low] NFSv4: nfs_idmap_init() registers key type before setting
-  id_resolver_cache
+I should also mention that libnfs has support for labels and
+multi-principal authentication.
+I have used libnfs in manual testing against knfsd in this series.
+With pynfs client support that will make two implementations to test knfsd with.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the sibling
-  id_legacy key type (key_type_id_resolver_legacy in fs/nfs/nfs4idmap.c)…
-- [Medium] This problem wasn't introduced by this patch, but
-  nfs_idmap_lookup_id() in fs/nfs/nfs4idmap.c parses a key payload as a…
-- [Medium] This problem wasn't introduced by this patch, but
-  nfs_idmap_get_key() in fs/nfs/nfs4idmap.c performs a non-atomic read-…
+Finally, I added support a while ago for this to wireshark.  To not
+spam the list
+I can share network captures and keytabs for decryption in wireshark
+with interested
+parties off-list.
 
---
+ronnie
 
-NFSv4: reject id_resolver keys not requested by the idmapper
-
-This commit adds a ->vet_description() hook to the id_resolver key type so
-that only callers running with the private id_resolver_cache credentials can
-create such keys. Userspace request_key(2) and add_key(2) calls for this type
-now fail with EPERM. The id_legacy key type is left unchanged.
-
-> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-> index bc397110d977f..2728520d1f5e9 100644
-> --- a/fs/nfs/nfs4idmap.c
-> +++ b/fs/nfs/nfs4idmap.c
-> @@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
->  	return snprintf(buf, buflen, "%u", id);
->  }
->  
-> +static int id_resolver_vet_description(const char *description)
-> +{
-> +	if (current_cred() != id_resolver_cache)
-> +		return -EPERM;
-> +	return 0;
-> +}
-> +
->  static struct key_type key_type_id_resolver = {
->  	.name		= "id_resolver",
-> +	.vet_description = id_resolver_vet_description,
-
-[Severity: Low]
-Can this read of id_resolver_cache race with the store in
-nfs_idmap_init()?
-
-nfs_idmap_init() registers the key type first and only sets the pointer
-afterwards:
-
-	ret = register_key_type(&key_type_id_resolver);
-	...
-	ret = register_key_type(&key_type_id_resolver_legacy);
-	...
-	cred->thread_keyring = keyring;
-	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-	id_resolver_cache = cred;
-
-Once the first register_key_type() drops key_types_sem, key_type_lookup()
-can find id_resolver. An add_key(2) or request_key(2) call from any task
-can then reach id_resolver_vet_description() through key_alloc() while
-nfs_idmap_init() is still running:
-
-CPU1 nfs_idmap_init()             CPU2 add_key(2)
-  register_key_type(id_resolver)
-                                    key_type_lookup()
-                                    key_alloc()
-                                      id_resolver_vet_description()
-                                        loads id_resolver_cache
-  id_resolver_cache = cred
-
-Both accesses are plain and nothing orders them, so KCSAN could report a
-data race here when nfsv4 is loaded as a module. No key type callback
-read id_resolver_cache before this patch, so the race is new.
-
-The practical impact looks small. The pointer is only compared, never
-dereferenced, and it is NULL until the store, so a userspace caller in
-this window should still get -EPERM. The NFS client cannot issue
-requests until register_nfs_version() runs, after nfs_idmap_init() has
-returned.
-
-Still, now that the hook depends on id_resolver_cache, would it make
-sense to finish setting up cred and assign id_resolver_cache before
-registering key_type_id_resolver? key_types_sem would then order the
-store before any lookup that can find the type.
-
-If you go that way, the error paths need some care. id_resolver_cache
-would have to be reset to NULL when registration fails, and the keyring
-must not be put twice once cred->thread_keyring owns the reference.
-
-[Severity: High]
-This is a pre-existing issue, but should key_type_id_resolver_legacy in
-fs/nfs/nfs4idmap.c get the same hook?
-
-The commit message says:
-
-> The id_legacy type is left alone: it has its own ->request_key() and
-> never runs /sbin/request-key.
-
-That is accurate for the upcall, but does it cover id_legacy keys that were
-planted beforehand with add_key(2)?
-
-For example, a uid 0 task in init_user_ns, including container root with all
-capabilities dropped, could run:
-
-    add_key("id_legacy", "uid:alice@example.com", "0", 2,
-            KEY_SPEC_USER_SESSION_KEYRING)
-
-id_resolver_cache comes from prepare_kernel_cred(&init_task), which leaves
-session_keyring NULL. search_cred_keyrings_rcu() in
-security/keys/process_keys.c then falls back to the uid 0 user-session
-keyring:
-
-	/* or search the user-session keyring */
-	else if ((user_session = get_user_session_keyring_rcu(cred))) {
-
-nfs_idmap_request_key() requests id_legacy whenever the id_resolver request
-fails, and it is the only type used when idmap->user_ns is not init_user_ns:
-
-	if (IS_ERR(rkey)) {
-		mutex_lock(&idmap->idmap_mutex);
-		rkey = request_key_with_auxdata(&key_type_id_resolver_legacy,
-						desc, NULL, "", 0, idmap);
-
-If no valid id_legacy key is already in .id_resolver, wouldn't this find the
-planted key, and nfs_idmap_get_key() then accept its payload as the mapping?
-
-That would let the caller choose the uid or gid that nfs_map_name_to_uid()
-and nfs_map_group_to_gid() report for a given name on the whole client.
-
-Both types are requested under id_resolver_cache, so could
-id_resolver_vet_description() be used for id_legacy as well?
-
->  	.preparse	= user_preparse,
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can nfs_idmap_lookup_id() in
-fs/nfs/nfs4idmap.c read past the end of id_str[] when the key payload is not
-NUL-terminated?
-
-user_preparse() accepts any blob of 1 to 32767 bytes, with no check for a
-terminator. nfs_idmap_get_key() copies the payload by length only:
-
-	ret = payload->datalen;
-	if (ret > 0 && ret <= data_size)
-		memcpy(data, payload->data, ret);
-
-nfs_idmap_lookup_id() then parses the uninitialised 11-byte stack buffer as
-a string:
-
-	char id_str[NFS_UINT_MAXLEN];
-	...
-	data_size = nfs_idmap_get_key(name, namelen, type, id_str, NFS_UINT_MAXLEN, idmap);
-	if (data_size <= 0) {
-		ret = -EINVAL;
-	} else {
-		ret = kstrtol(id_str, 10, &id_long);
-
-With a payload of exactly 11 decimal digits, the loop in
-_parse_integer_limit() would continue beyond id_str[] until it meets a
-non-digit. With a shorter payload that has no NUL, it would parse
-uninitialised stack bytes.
-
-The legacy rpc_pipefs downcall stores the NUL explicitly. An id_legacy key
-added with add_key(2), or an id_resolver key instantiated by the request-key
-helper, has no such guarantee.
-
-Could the lookup reject payloads whose last byte is not NUL, or use a buffer
-one byte larger and terminate it at data_size?
-
->  	.free_preparse	= user_free_preparse,
->  	.instantiate	= generic_key_instantiate,
-
-[Severity: Medium]
-This is a pre-existing issue, but can the permission update in
-nfs_idmap_get_key() in fs/nfs/nfs4idmap.c overwrite a concurrent
-keyctl(KEYCTL_SETPERM) on the same key?
-
-The update is a non-atomic read-modify-write under rcu_read_lock() only:
-
-	rcu_read_lock();
-	rkey->perm |= KEY_USR_VIEW;
-
-keyctl_setperm_key() in security/keys/keyctl.c writes the same field while
-holding key->sem for write, which the NFS path never takes:
-
-	down_write(&key->sem);
-	...
-		key->perm = perm;
-
-Is this sequence possible when an ID lookup finds a key whose owner is
-changing its permissions?
-
-CPU1 nfs_idmap_get_key()          CPU2 keyctl_setperm_key()
-  loads old rkey->perm
-                                    down_write(&key->sem)
-                                    key->perm = perm
-                                    up_write(&key->sem)
-                                    returns 0
-  stores old perm | KEY_USR_VIEW
-
-The new mask would be lost even though keyctl reported success.
-
-Could the update be done under key->sem before entering the RCU section? It
-might also be possible to drop it, since construct_alloc_key() and
-__key_create_or_update() already set KEY_USR_VIEW by default.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229001646.338502-1-titouan.ameline%40gmail.com
+>
+>
+> > Known limits:
+> >  - NFSv3 works, but has no file labels.
+> >  - pNFS and LOCALIO are not used on mounts with gss3label.
+> >  - Not tested: NFSv4 migration, and refusing labels with Smack.
+> >
+> > Tested between two VMs with SELinux on both, NFSv3 and NFSv4.2, on normal
+> > kernels and earlier versions with KASAN, lockdep and kmemleak.
+> >
+> > AI was used to prepare this series, test and review. Claude Opus 5.6.
+> >
+> > A follow-up series will add RPCSEC_GSSv3 structured privileges and use
+> > them for server-to-server copy.
+>
+>
+> --
+> Chuck Lever
