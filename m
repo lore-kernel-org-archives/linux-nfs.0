@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798635466;
-	b=4pftgG5TAQyvWYexIqo3RfLhCSD8jYZ3iIy5TKVifO0DhwSX3EFlHiTeSbBuj/wKSMNU
-	 5xSO47CZiOjbIzALsleFnwaHMU9sTys8CHIUg/4wZt2dSepWD93awdVl1HduaM7GeGFEm
-	 S1BvEQZBiG9HxxndObm7FArUBE/jTatB0brUWgaVHUMk1CyEKwhMKUU45rJmuoCXQIAbf
-	 88oV4IsKdAkDnMcb3zBFUMnCP6AAxA7sWOcnk3wkuZ8207tS7sZ81m5HFsmxP+N4WtnKQ
-	 L/qCnAW4cz7+gyWsKkNKirD8mHRCJUKcPsQZliZZnnYCOmgtiz0a2e3151vAw31RHRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635466;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	b=Y9PJFj4iEAB3y0oqlv5+5DR39asYLyqn4AXYVzlOR9xTFMfOCXXZ0IV9Eqo68qD1I8U0
-	 8u2UaaxRsA1Q/TiGISE8A/s8a9+vI5Csxc1nuT2Lnq2BwSw5MFPRwC8URRzzQOY+GWJdF
-	 BUA6JFzvl9KvJOAZVoNK2wYwZtZO0lfw7I0rW8Wj+BWsdwYMMhvXfU/XIYL0X821+a9ib
-	 brtYIK5StCv1B4tRTO8pepZ6mymE20adldQQpQ3TfYqPI09C9aDThNRIsEbk0d4nRHqqg
-	 1n2vlHgiSF4ZziP45xkcDJNOCrF6qA1Mi9+2Xm8tFKTaaW7ztEykobagpC+22rujhQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fFfG/f5F";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798640058;
+	b=f4hU4SxA1AjiC9RLMjXYqvulSRvsajMtVcyiyKLFcb63xWdI/Am/YAY/hvWRM+Fv1jtj
+	 VnwQ+Xz7IdAuU1az/Biw11s0Oq3HXnjaBg5RM81VxY/UWhx2S6aBsInHU1uoTofk/yxpt
+	 2MqQv/elLZ/u5IM72NLQMa7w9fb8Qte9J7lbeqtpxUecbZXVDrjnr67eQ76Y6QRCsncsL
+	 g6t3oPwUUWPQ43fPk4f28ihXL1Q9o8eT37wmOF2I8zKP1Nk0NoojIi5ccQ3RuP7buFHPA
+	 mA4Zga/6ljzkfHbQsfoRKp2dCklhQE82r4sAAMDJijyvQ56OS8hIcbB09Ae2LKUjv8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640058;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=PuIDF+NseHqH9By3CJZTiKMHWncNT6yhAMtTVW7IYlc=;
+	b=FO86rx3BoDN8FE6qS8HM7E+h4Ru71+EJ6mBlxVEt4K0iZa25x+dIOhv33v7Q5OPOrugg
+	 WqsgRKxHhggbAaS48Xu3Ljhr4NBC8ZIvmvrZyoNX/US919V1GC9soL1E3tWfeoY39XN1a
+	 xLbgIIhFCAXh06766epW6t+KZsbB4GyUSjNqVNEKTuBlE6voYzoHi74RfoVt56Wa0VHmO
+	 MoJZxNfJpKQXrFs/l4bhOfeCCEOadDJ0e9WA2o6/eqXPcAaCk59MSJNV3QcwgDERj2SLY
+	 EBjbD9rdT4/C8LuOrLTvHf+bVpQG+uc3LSppfAxFlw8jhCVbhp5KT/5RD6QdDKwaS7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfphBQw+;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD0E606A31F;
-	Wed, 30 Dec 2026 12:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A72606A31F;
+	Wed, 30 Dec 2026 14:14:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFfG/f5F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798635466;
-	b=FBnkgF5YX76V3yUCjq+JpO9KxSI3akRfS1J7Ib3HQSHB3ETMEOw/WL6m174PdD7CjajG
-	 /vkUf50jP6D6C6g5s72k3nMNKz9v9CkfjpwzoTWo8MeQhaqxlkR5SopMqg18q+ItpY1Wz
-	 K4ukhVe7+AzD+3a7SEzwqRB/zTl8fOIesvmwGA237a794+nJ6UdaR3JhBuZc/9CytX9cc
-	 V8sPYyBW9XsnOKoBGCuyR2uF/hNecHOsJ1l06/42DM8ngaGw7m7KoJAEzfos22zWDztDP
-	 6gSXhvcV8NJubxJ/IvTcoY9WeKgg3NF1P1KZOPUtpVMShQIl/RA3WVUHhN4slvEB6vQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798635466;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	b=B3d/nI0M3jH3/Qc/iuOBL0zmqIuu7I/oWloAHDNWP9lEf1N78H1wsEAUV/e0XLPeMkdv
-	 c086qwgrERwGsImb1elfGLXhHbIykdnaw6DGV5JABmz/3yrYmQLCy6yV5uhkGBEq/Chem
-	 4aJ6XX3x+zLbngOVYkeOWR1333u4NY/1Xzi2NCxNVm99ffWyW/cnXmsyiBA+m0ES3WHlI
-	 UzO5e4+DTuUZV6qH0q9dAa1ESq5TZuybNP46+BG5wiOK/uYW31/kMEZMymtmae76iJl3n
-	 7Hy90Vm3TI9fKHt4bd5gt5HY7d9Hezeg6Lo4k31Up6uIaiy/8fG2Cfa0Wo+B/lgDi+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE2641F000D9;
-	Wed, 30 Dec 2026 12:57:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfphBQw+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F381F000DA;
+	Wed, 30 Dec 2026 14:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635466;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fFfG/f5FGv/tsXZaE9bACymB2eV3bUk3vf8OGkhdi8I8mFzezo0D8WStCxdKTrZEc
-	 B9cGNDY5sUQvuGxFdWWy0jSeVPZ/4dUP8SCpxo2vzJ06RGZFabZHKMn7kLHNroCCfx
-	 fXSFxKEIxvyqCaTyf9tHmSNNCusUrKI+M1O8xD7rmO6Vr4190xJ5aNLzGaIEV+Ot5q
-	 MHJKfeTgN3KTIRwe42NAQZfpsqDBL169HHOpVrEiIcbCX8rZFv3IAO1fnkPkGEDp4W
-	 4x2gO6uMlXAJysvi03+Mmyt/zfZHGeGst5qB59SjZ89ua/EcF5vS3rQPMXGqxrzYJh
-	 J/HDokRRWBqFQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 721D358B30;
-	Wed, 30 Dec 2026 12:57:45 +0000 (UTC)
-From: Henrique Carvalho via B4 Relay <devnull+haraujo-de-carvalho.tuxcare.com@kernel.org>
-Date: Wed, 30 Dec 2026 13:57:40 +0100
-Subject: [PATCH] NFSv4: remove callback ident when nfs_get_client() loses a
- race
+	s=k20260515; t=1798640058;
+	bh=PuIDF+NseHqH9By3CJZTiKMHWncNT6yhAMtTVW7IYlc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=GfphBQw+RPfBx/6LvjdJ/FtWNcrlJWbhf6nMfWAuwM+DS3IjxFGY5LLk9R7R9cqtC
+	 8OLSzUK3eCZwWSoYdmQscX+/ft45nC4jpqgOb4qt/WCLtfz6gJ/+2IXj+4tIjPhKJT
+	 0+j6S6ymmmCZXWHTtkK7zVVViV12SkTXWPYKZKMMNX4fu5ac2KfGWlYm2IQbKGlAE7
+	 35dBzdt0mOeymOZO3+pjgud9SflsRh5jyMh6RgNYfM/24KshqmtjF2EU2je2YM3If9
+	 XmwskdYB2j1PZpxaeo/dpPKJD+/nsAVCj/6i3MhVjcN2x1YKCtsPqxUT56Toxynv2N
+	 ulNMrQrCk21Bw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id CDD84F40068;
+	Wed, 30 Dec 2026 09:14:16 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 30 Dec 2026 09:14:16 -0500
+X-ME-Sender: <xms:uBE1a5-aCD7MVuEyiKmIhGhrjaSch_OGz2nYwLdO3bUDNv6nkkeQ_Q>
+    <xme:uBE1a4iDt2zAdrpI71o7Sp6lc0torWJn9UwMsku-prImkSvso6sZclv_8PZkbfvBL
+    cTjq2-koFRGUc8C8yBWV44qJLVma8yjwxOHUEtz1vC0IxvKIrc6GvUdew>
+X-ME-Proxy-Cause: dmFkZTEOztANB4OTm8crWFtxUPYoBidr8xm4cFwZy9t429Srk/kklpZMB22Lc20+WJerCl
+    kqwcl8E8ABHk/PVA2Wne/rNvLsFWNIF3YjxzydkvAi1fBLT+kYvSL6E0bEkaJo+fRCdfpV
+    847WAELHsKdPJy+b/0xig7UgBXRNGMW7qswGiDWQfZuksra3BSpC4Y57eh0XaymxbAq1Qt
+    /VrmzGq50IKgDB2d6pkEP8mTfKLzSdfxOFo17uOy7vY1GBHKM7R6NI6mixpF9/grUIsS4X
+    SYOHlenyv0m11TSyuSTauvCKLBpBSruJz9EfVpuD8s1QXSEqSuuDpDpotDUthwmsAHjkLj
+    XKmLcS78uZWVPO77eXvGjUSyKMDs2db8y6gB9qLP5n+nMIW7/GuM7z6oWKBrSn+ludGJzE
+    1RQJk+CRN8oemnJbmh3IOQVE07xXczeGz/XMhpXwUEoY29dhbup8uqmKu8Y4lYZn0Aq/m+
+    cKCXbj+gnb2OPDoTVFovIYdfk0b2Rt4rdk1qDYOHj2p4DZAc/eDkMMXkzKBaJMa9X93GiB
+    mLTSrmbHqvl5tWCHQH6exYGn06VmuuanZH23P6mlGJ4JLmMgXMa2SrpU5898I7iyT7eOwA
+    +BDRBgbtrPzaPTk6iUBRtQueIaVkH2FkQScuUcafvEOedjcCQiDgKyvZ4I9A
+X-ME-Proxy: <xmx:uBE1a2sx9ZymwxBCObg1R8zdHa6RygnzWlGnVgaPElimGZEDXMXd2w>
+    <xmx:uBE1a-AMJKpqVHSK28gZD4vg8gaIXtmSuAQbMrjcKJzbLdKOx3dgvw>
+    <xmx:uBE1a1aQiHqDNCV5qUzhMhSwYMWAzQpRqTVFz7T_MojYAu1WSicirQ>
+    <xmx:uBE1axVup456cBDtewjKsjoPbeHsvU_Ak8H4sd9naHImTxGyEoIlDA>
+    <xmx:uBE1a8PsDF36uY8rWUpow7lqfYbYRIP2yG0okR84-my_HKvZuy6QwtJc>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id A679E7839AC; Wed, 30 Dec 2026 09:14:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -83,98 +77,73 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-b4-nfs-cb-ident-v1-1-8da39dae768e@tuxcare.com>
-X-B4-Tracking: v=1; b=H4sIAMT/NGsC/x2MywqAIBAAf0X23EKuPbBfiQ5Wa+3FQiOC8N+Tj
- sMw80LiKJxgUC9EviXJEQroSsGyu7AxyloYqKZOk6lxbjD4hMtcBIcLXU+erHbGcgulOiN7ef7
- jOOX8ASeWn9phAAAA
-X-Change-ID: 20261230-b4-nfs-cb-ident-a72f291a39e5
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
- linux-nfs@vger.kernel.org, stable@vger.kernel.org, 
- Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798635465; l=2485;
- i=haraujo-de-carvalho@tuxcare.com; s=20261230; h=from:subject:message-id;
- bh=FOsIeARUp+N22KgzKZCW4kb7oC/ULm49lVD36e8yBxQ=;
- b=/GtxuNV/qSLAJZwuxzKFHA3GB38hEHzylhsJpEzFIV4HujMtocAIJdSRelX723zXPJXvjeB1m
- eP7iym7FC0fDxuVEsiipDWrCMJ6YfR0qdToxLU/DgF1YVuKPDwxEcSy
-X-Developer-Key: i=haraujo-de-carvalho@tuxcare.com; a=ed25519;
- pk=SCoN19f3P5jbeXhD7SbYFh0LcvsOFO6WM+xJsy/6O5Q=
-X-Endpoint-Received: by B4 Relay for
- haraujo-de-carvalho@tuxcare.com/20261230 with auth_id=2054
-X-Original-From: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-Reply-To: haraujo-de-carvalho@tuxcare.com
+X-ThreadId: ADPQ-cziyVOc
+Date: Wed, 30 Dec 2026 09:13:56 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>, linux-nfs@vger.kernel.org
+Cc: "Jeff Layton" <jlayton@kernel.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ "Paul Moore" <paul@paul-moore.com>, selinux@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Message-Id: <4fe6854c-46eb-4f9d-8eb3-2a8e0e0032b1@app.fastmail.com>
+In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
+References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
+Subject: Re: [PATCH 00/14] Full Mode Labeled NFS with RPCSEC_GSSv3
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
 
-nfs_get_client() drops nfs_client_lock while it allocates a new client.
-If another mount of the same server adds its client in the meantime, the
-new one is not needed and is freed with ->free_client(). The same is done
-if nfs_match_client() returns an error at that point.
 
-For NFSv4.0, nfs4_alloc_client() has already stored the new client in
-cb_ident_idr. This path never removes the entry, so the idr keeps a
-pointer to freed memory. A later callback with that ident makes
-nfs4_find_client_ident() take a reference on it:
+On Tue, Dec 29, 2026, at 11:32 AM, Ronnie Sahlberg wrote:
+> With Labeled NFS (RFC 7862), a client can store and fetch the security
+> labels of files, but the server does not know the label of the process
+> making a request. Only the clients enforce the MAC policy.
+>
+> This series adds the "Full Mode" of RFC 7204: the client asserts the
+> label of the calling process with RPCSEC_GSSv3 (RFC 7861), and nfsd acts
+> as that subject, so that the server's own policy is enforced as well.
+>
+>  - 1-8 are the server side: label assertions, acting as the asserted
+>    subject, and multi-principal authentication, with which a label is
+>    only believed if a trusted host vouches for it.
+>  - 9-12 are the client side, with a new mount option, gss3label=.
+>  - 13-14 are documentation.
+>
+> No labels are used by default: the server refuses labels unless
+> gss3_label_policy is set, and the client asserts none without the mount
+> option. The server only accepts labels with SELinux.
+>
+> The client and the server can be merged separately. They are posted
+> together because neither can be tested in-tree without the other.
+>
+> The client needs support for version 3 contexts in rpc.gssd and libtirpc,
+> posted separately.
 
-  BUG: KASAN: slab-use-after-free in nfs4_find_client_ident+0x7f/0xe0
-  Write of size 4 at addr ffff888005598000 by task NFSv4 callback/84
-  Call Trace:
-   nfs4_find_client_ident+0x7f/0xe0
-   nfs4_callback_compound+0x2f0/0x1430
-   nfs_callback_dispatch+0x85/0xf0
-   svc_process_common+0x104b/0x1950
-   svc_process+0x5ff/0xb80
-   svc_recv+0x18e6/0x2530
-   nfs4_callback_svc+0xbb/0x140
+Hi Ronnie!
 
-A similar fix, commit d05c2007b3d8 ("NFSv4: remove callback IDR entry on
-client allocation failure"), fixed the error path of
-nfs4_alloc_client(), but not this one.
+The server work is intriguing. It can proceed with review and merge
+once the NFS client maintainers commit to their side, because as you
+noted, this work becomes meaningful only when there is at least one
+client and one server implementation.
 
-Drop the new client with nfs_put_client() instead. The new client was
-never added to nfs_client_list, so initialise cl_share_link for the
-list_del() in nfs_put_client().
+A set of new pynfs tests would be useful too and might count at least
+partially as a client implementation, for the purpose of having the
+ability to test the server.
 
-Fixes: f4eecd5da342 ("NFS implement v4.0 callback_ident")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
----
- fs/nfs/client.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/nfs/client.c b/fs/nfs/client.c
-index 400539cdb0ec..fa30bbf1449b 100644
---- a/fs/nfs/client.c
-+++ b/fs/nfs/client.c
-@@ -173,6 +173,7 @@ struct nfs_client *nfs_alloc_client(const struct nfs_client_initdata *cl_init)
- 			goto error_cleanup;
- 	}
- 
-+	INIT_LIST_HEAD(&clp->cl_share_link);
- 	INIT_LIST_HEAD(&clp->cl_superblocks);
- 	clp->cl_rpcclient = ERR_PTR(-EINVAL);
- 
-@@ -454,8 +455,7 @@ struct nfs_client *nfs_get_client(const struct nfs_client_initdata *cl_init)
- 		clp = nfs_match_client(cl_init);
- 		if (clp) {
- 			spin_unlock(&nn->nfs_client_lock);
--			if (new)
--				new->rpc_ops->free_client(new);
-+			nfs_put_client(new);
- 			if (IS_ERR(clp))
- 				return clp;
- 			return nfs_found_client(cl_init, clp);
+> Known limits:
+>  - NFSv3 works, but has no file labels.
+>  - pNFS and LOCALIO are not used on mounts with gss3label.
+>  - Not tested: NFSv4 migration, and refusing labels with Smack.
+>
+> Tested between two VMs with SELinux on both, NFSv3 and NFSv4.2, on normal
+> kernels and earlier versions with KASAN, lockdep and kmemleak.
+>
+> AI was used to prepare this series, test and review. Claude Opus 5.6.
+>
+> A follow-up series will add RPCSEC_GSSv3 structured privileges and use
+> them for server-to-server copy.
 
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261230-b4-nfs-cb-ident-a72f291a39e5
 
-Best regards,
 -- 
-Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-
-
+Chuck Lever
