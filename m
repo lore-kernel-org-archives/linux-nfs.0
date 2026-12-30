@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798617772;
-	b=O0KTDGb4USd6duZi4z6xEhlayYhb1zOdfc3m3iwnqwd1Tywx8b+S5BrYb+Z/POLab/b3
-	 9W+SOBrD1IXVOXX4yKSAjHXxz6cs5sc5afSQ/35aOVHWJ4sVjcesNAFcPG/xP7Pwjtpm9
-	 Gbie7vB8vleSnLU7T6/3ma0OaVAGQZBqOgK2EmFRp2yaMe8UIUrgWE1C6E6Suh3qJJLqR
-	 1SQc2mIwLz7aVPF8QetgmAXp/IVsjRiwYoq2HO57hcN53gzaDiDEms4TKxVszq6GyOk9e
-	 jYnGR4VFuuoyroMK5ve/NuRn7VhKt80mRAkWliXMmsZNZ1HS5OpvTjyB82497/5hoqw==
+	t=1798624057;
+	b=sP69G9SopEwIkTzMN2mc0xeV84O+gB7bSW700mNZY9VyTdgR5FBi5ngHqdhPXIhBXEhK
+	 pna0ZaoR59be9LyfiPso04K0NXytEuwhhuVkxsfkVCuBcNQJeiSVb477ghiMu7k6VgJMw
+	 eviISD6upsgHKg/1rPWRFovN9DVpJGnw/KpEf48RSZbJ/NGyfbSZ+2VjoLfzFmGp0yZs7
+	 1YBCU6OJqcINW7gmOWe7+QZaso699+5799i68bu2pJY8CzMYPMKHKM04sHq34BNC0E2w3
+	 9rZ7RNpCjCwtYKi1NSeJala+dHy/uJkw4cFgbpRV8QUjZfjn5mvrsY+gGT93E3hZvDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617772;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SZJoYTbkS0KYxot2v45f+CgixMuizr54K/XjxA93Uy0=;
-	b=2TqVPXfgB7eYhkX2N061cKzhVjNd3ue6GQFbNLBPJVlKci5LWi//TPpggMCevql5in36
-	 L+QWNTvbCiSJnuNfqzgaRXfvozHsojPwGjJ7PcWl64IpT+tjt/ALb/7mJuyVAShy13C6x
-	 16BoHSdICduPoz0AsXzEIYlV1G+PleIqYZ+1VbhZydY0Wr9MRwEM1zywVY0vj457+BRJ9
-	 EspqozIOJ5DQJ684jHqZEIfFu58P0n25kQNKSomQVJv6Gc9gvydFVXwQ23GlLe/KUaWOr
-	 qCaEdFkJhw5znqW3cQGtrDfz/F/zdG1sWw+m4rvYt6vCfkGaKgH2s3aDVc1tnX4DReA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624057;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zUYR6RRFUR9mTMuyrRc4BF92TxyA2AI25+agL4PnO9A=;
+	b=anEj6gamkSR0DydVeQGDU8ecMM6KL+loD+C5Yg3xfSqmQ2QBGst6DGXcT21asNfz8pnw
+	 p6vEwySY4S97RiFBWtpXpmo7JA/rRplJSD+mcxEvaDZ2EZhKZqGEORWAwXyNyx+rPXyab
+	 QnBgg/FV+PSPiTMKjBNr6AxzbxYIcEAsi0DqzBViH6AEqveC18AVvxvKA+Vv1tlV0qw6L
+	 hSpBg/17Q/8qf0VztI3lAaILBUcsPpuPK2OISZGcSwMW8S2y6QFXev2pjH3B0xwAQEQVp
+	 MGzjA24YfX8b/NekKezVLGmi4nIl6C9DvDJqU8BldjDs1esUZehhkdNcPy6lFhgLGYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=etKcivCC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve2YWEQQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992EB606A6A9;
+	Wed, 30 Dec 2026 09:47:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve2YWEQQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798624057;
+	b=uIqxRsmm0EiraJ7RLhTXqa2uTGIkqtKAg858x0camM0StZ6zKRTmNVXZssH1UbYfE0Zv
+	 gZJl02vOD4PSBfTdv7EyZiTayS7k3yUGWl5eVmLATy2WtbZr8atAx+4UvSVV+9lcGV4DH
+	 KNlsiz5OLgUX3K2Q463QcqpJsXwWyCJRac0uNuFFuGuprO99ZHfbeTx25XMvqr/ylFS8W
+	 ebLit56R8ucgnSkdcGtMV2Lj1lWX8VCozqwTOvnIfzUh2k3XKBraJqAdgyhPYm/NXB3Pi
+	 eqoiG+5QyHL7RTszQrFaVP7SVwzdnP46OEr5G3upYnynFtYKV4Cqbo8baKuTKhMRDbg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798624057;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zUYR6RRFUR9mTMuyrRc4BF92TxyA2AI25+agL4PnO9A=;
+	b=x+sbOJ3HpjwLzypRKeUYG9eAP0VSTIQ6Vqdo0Dpb+0XcmzSqFYReLrbtek5Drt5Rg1Yj
+	 7W7mmNIP8QIyuAOy4ibF10Cj+ODVKVEzJpqXlPbMjmww73qcGxBOibsR3RYgsqf03A+Sy
+	 kPkliYnrbW9SyKokdu/ZY3i9m7nYESA9GO4PnS8Jv5SC2UHc1OR91jwuzZmghbb6ZUmL9
+	 tBNqD4hI3QX9OzHpLSoUYDr/L7nyy/yQkOTpbcasoj0AG7fbp1U61GfQZMzRFS3aYQq8J
+	 HaoJatEyg38qmGKMtwQ29diEKnPCnQuRnyd8RXaWDudtiau5BIaEj//97A0A7aWeeFA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0B6606A68F
-	for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 08:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0B6606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=etKcivCC
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-451a49abd8aso3947012fac.3
-        for <linux-nfs@vger.kernel.org>; Wed, 30 Dec 2026 00:02:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798617771; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pHKXpteO13fwBIWUy3ZEHS0oyo8HXSw1ff98ZjpEzWhwNuhGnyhMPWMCAP6wRSE2oF
-         hUVNWYEJBMvc5QqJ+05/eoVAupCiXBi8b8yMbHAXv3zuRth9BqYYybVphuRE8auYcxNz
-         iLerK+7rhpeyZQOr0y+ybsnCdx/lVgRYaBZDB1dbY+ezdijjdgJa/diQ6yDobrK1GIT0
-         dB+GhQ00sqZdIFcyoMdhIMh4S26zs+Qbmue+VBuPWSmBOOOIRnheWqGLVtPusCPaEcf9
-         30bSVqmaaX80h+5QGRqU46AzEMK6ct70AfiN8XzJSMHmchfhCY+2OCNQth9kFYnDvmtM
-         /+xA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SZJoYTbkS0KYxot2v45f+CgixMuizr54K/XjxA93Uy0=;
-        fh=HDS1+WkkLJHnLRrrmlqMw2RSslL+fx3j2t4wlih4ftU=;
-        b=TkSZhG7xKGZp/LR9qQAemuDsHTqQ+/xJmM9h8U0gF1jjrW1asHPSRILlmIBWFBDT9v
-         tz7QX9v4/1HNxR4WxFhRrkY2cE+4TGNFTgCyB1HmsGG3/5/2OHHAunw0fSIETPW12Q5Y
-         vYqISM1CdC9Qlxbyy4wzwu0ihBNFXVxTOEa+Wmyfb+91XV7TnY1Fqh8neXQPGebCj/UA
-         usHdMzWGgb8z0lhM6mg2Gs5M4wT6FZTinfg3yuEjtOCqfBJE4REYjdRvkiqKmaMSiQEw
-         jLDdcZpHmXI5gQB50u7BvL2oPKplb2tkQk/LpEFw81j7WFIcFNfGyHBnaSa+6YZr1aHr
-         XvzQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798617771; x=1799222571; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SZJoYTbkS0KYxot2v45f+CgixMuizr54K/XjxA93Uy0=;
-        b=etKcivCCppEHk4U6dY7Rxdfl6xQLzmdS9At+2fd5lo7EGsgJnj4CjFkdxhDm+RgOrG
-         v52yEre1+v4ONgC9JfVzwXU9291TvSHvCREvwjBOV6YRXyvajBjQi+usIWMKYeud5ooW
-         UZGHzcRgeDCBsc9m/dfSRtd8vjGSESv9aKeEWbCYOgDdHdyBDrLHa7qQH9To4BuOZACr
-         NHKkeQGU6+PkSsuKs6n0ps1pj7gBgeIc2QNHuYoypFdRu/Z+tshcXqGj1Q5brh3Rw+0+
-         oJwIiqkBZS9IitshFjWsUKeEF/SVWF/o5vbELEPjB6YV5PUSLemUrLsEXGKutHKBjIC1
-         eUxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798617771; x=1799222571;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SZJoYTbkS0KYxot2v45f+CgixMuizr54K/XjxA93Uy0=;
-        b=Yd9ubTTwAbrZ7zGCpP3B82UDayklHE1lgDkCOtk2ZCjcFSnPEIFbD3zUykN5NWfBeS
-         I0jIav4+sSB6h3MZlhGXbfbTPY4Fj0TKk0JKskuew+7/FzyEaAjeubDDHWWDgWLRpyuu
-         +u0iVliqr88Ujs5BDYEbrh04QcJ/MNK0tiAngGkdrbVdhQzzPhCqQa/GHFu6PiFC49Sm
-         3tCYhEHTN4XiWXbtgOseAWbzfFaoTI2mKTW/USAqcQPB8PqeG6k7+TQga66W9KeXwanS
-         ds3k5yj1zGHamo9bRuBfmy8i5vj0bTZ8PdMOaZkwllpAIJYF9v9GRDm2tfQFvgGpexD+
-         +kjA==
-X-Forwarded-Encrypted: i=1; AL+hErEtAUXcXMKcMp/ASQJErBgjh8ey3TPUa64OwzLCX6Ffm8WyU+DKZwFmORlCKdwxFf/cUsFz0eqIeyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFO0S+VOSySjpf58kg40YxP2gIbWifhwZq4eAFDEDOk1iM0BmnN
-	/4XrfWiUtbZ+pHTcU1V1NSY4KhYh80DQLe+xh3ZQWZOZWuBqrgmCB2cZMXRkMbuJrvHbbv2w4WW
-	CiVM4v4DXbgyfmgIinP29KOTHeOnZWBe0uQ==
-X-Gm-Gg: AZFdTZfqCM06UJ7HEdzea/h3AOY8HDCDCTYjUeFa5nqSCjkUqvgTUV8pG9XxnkCGcZt
-	fiHoJ62KCkDn7G+IeeJ3e9b9wHM/iHSQpdv58vEpDgkoaCyx8Pw/lJJgXwo7sX+53PUkZo7esMB
-	DKh+a2117NnvFZVQHawFqDsHg3TbB3/n+7fhhu3hiaKJ21QhedtygD+bVTF0/gTk/uMVzuhjEGi
-	jaEhIMpC5YWv9JX377SSFhil8AaxKKaqpQj1NKt6AmJP58Ww5gvrSA65x8b455tRGDCgDgphP8E
-	+M/2fy8bkfPdwn8Wkqaw+BcUzP/4Pdhm2AM2Xg/FymMTj37YzxrzugdRDyVJ1HZ6gRWmMJWrXEr
-	t6J0zmc/UwvgF4TckYU2dA5xtB0H6azE0vSIBLi/qpq0n3AZS/8FZsxonG75EzeGgtEuy1jV4mw
-	flRotV
-X-Received: by 2002:a05:6870:be8c:b0:519:3cf8:f80d with SMTP id
- 586e51a60fabf-51a71adf205mr19284364fac.3.1798617771039; Wed, 30 Dec 2026
- 00:02:51 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2CF61F000DA;
+	Wed, 30 Dec 2026 09:47:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798624057;
+	bh=zUYR6RRFUR9mTMuyrRc4BF92TxyA2AI25+agL4PnO9A=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ve2YWEQQ6DbFiEKKdiPGFVGLlUkMpR9bzI/IaWsuiUxtMIyWlq83ZOFAIQnRm2Cge
+	 9AGwMx4stSa7znXA+l9fz13wIlSJI/bNdZ0kJbOamVcwxw0kFbO/VT4NR3i+sd5NJW
+	 brMAGLCdCl4DHuFAmRHQC41e+mZmZNI6xqE3NrzJIptxIQ1NWfH6RVQsGIXNJ7ZeJH
+	 ryzg0+1X4LLC4h8ydW1EC64Bm4svDhTNVjRWw3ehE/tAS7TFjM/7d1hCnZJaEtQZfu
+	 T3+bb/9fh0N1zSZ5blr/hqq6yJ8442fjZKvQN03E+fYn7Jej0DHKFA6FyeThHccgwB
+	 M2TlJjcJLQixA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00CC658A8F;
+	Wed, 30 Dec 2026 09:47:35 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Subject: [PATCH v3 0/4] xfs: fix pNFS layouts over delalloc and in-flight
+ direct I/O
+Date: Wed, 30 Dec 2026 18:47:34 +0900
+Message-Id: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -105,68 +84,71 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228143238.2810738-1-zlang@kernel.org> <CALXu0UfH+OxT4JtxGMJLNNRMGeVNcb_svcosmpRUdz8dY8MkSg@mail.gmail.com>
- <CADVQ27q1sderwa8pqb2_u6C8DPeSq=aw4rBKSFNzL+Ug97hf-w@mail.gmail.com>
-In-Reply-To: <CADVQ27q1sderwa8pqb2_u6C8DPeSq=aw4rBKSFNzL+Ug97hf-w@mail.gmail.com>
-From: Cedric Blancher <cedric.blancher@gmail.com>
-Date: Wed, 30 Dec 2026 09:02:00 +0100
-X-Gm-Features: Aa3M54q0NX5ti6cBd7Zs4d4M2ZjLiVbS98ZJ3TPktuqxGhlqYRTfjJGVGNQyjXs
-Message-ID: <CALXu0Udh9XvX2=hA0dnZMAeGVLt7LyegdRmdeDfgZpjS=5GC+g@mail.gmail.com>
-Subject: Re: Linux NFSv4.1 client, only one backchannel? Re: [pynfs RFC PATCH]
- server41tests: test CREATE_SESSION forechannel slot minimums
-To: Zorro Lang <zorro.lang@gmail.com>
-Cc: calum.mackay@cdmnet.org, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Linux NFS Mailing List <linux-nfs@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADbTNGsC/4XNSw6CMBCA4auYrq2hAy3iynsYF30M0ARa0mqDI
+ dzdwsa4MG4m+SeZbxYSMViM5HJYSMBko/UuR3k8EN1L1yG1JjeBAgRjIOjcRjq5PAwOchi8puh
+ bWnNVgigkaqVJvp0Ctnbe3ds9d2/jw4fX/iaxbftPTIwyyovGoKobCZxfoxzj03Un7UeymQk+D
+ gD75UB2pKiqs4ISFTffzrqub3zYviEEAQAA
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
+ Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798624054; l=1708;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=wvHKga455TbPGDBVtvsEu+Jrwk0zn5TA+S+islhKLpU=;
+ b=2dKIUCdPZ2Ox/q1Fp4d+nYRM1vxEWunMREdLxytnCdzBbkwIIhcY5XJ4aYemw6SYLNGuiMuey
+ Mu3XujzOmZSAYs0n5MdcCsY8fNcajX2BDZ0WV4JIzjXCWZ85VQ0rvJz
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 
-On Tue, 29 Dec 2026 at 19:38, Zorro Lang <zorro.lang@gmail.com> wrote:
->
-> On Tue, Dec 29, 2026 at 6:47=E2=80=AFPM Cedric Blancher
-> <cedric.blancher@gmail.com> wrote:
-> >
-> > On Mon, 28 Dec 2026 at 15:32, Zorro Lang <zlang@kernel.org> wrote:
-> > >
-> > > Add min_slots-gated tests for servers enforcing a minimum forechannel
-> > > slot count, plus a backchannel case in the create_session all group.
-> > >
-> > > Per RFC 8881 Section 18.36.3 a server may change the forechannel
-> > > ca_maxrequests value in either direction, so a server enforcing a
-> > > minimum raises a request for zero or one slot to at least two instead
-> > > of rejecting it:
-> > >
-> > >  * CSESS30 (zero slots): NFS4_OK with ca_maxrequests >=3D 2
-> > >    (min_slots flag).
-> > >  * CSESS31 (one slot): NFS4_OK with ca_maxrequests >=3D 2
-> > >    (min_slots flag).
-> > >  * CSESS32 (two slots): NFS4_OK with ca_maxrequests =3D=3D 2, guardin=
-g
-> > >    against a server that ignores ca_maxrequests entirely
-> > >    (min_slots flag).
-> > >  * CSESS33 (one backchannel slot): NFS4_OK with
-> > >    CREATE_SESSION4_FLAG_CONN_BACK_CHAN set and a backchannel
-> > >    ca_maxrequests =3D=3D 1 (create_session all flag); Linux clients
-> > >    request one backchannel slot by default, so a server must not
-> > >    over-restrict the backchannel.
-> >
-> > Why do Linux clients only request one backchannel? I thought the Linux
-> > client supports more than one backchannel?
->
-> Hi Ced,
->
-> Sorry if my wording was ambiguous, I meant one backchannel *slot*
-> (ca_maxrequests =3D=3D 1 on the session's backchannel), not a single
-> backchannel.
+In-flight direct I/O and delalloc past EOF give pNFS block clients wrong
+layouts and sizes, and a page cached on the server can overwrite what a
+client appended.
 
-Thanks for clarifying it.
+Patch 2 conflicts with patch 19 of the fs-verity series v23.
 
-However this leads to the question:
-Does the Linux client not support multiple backchannel slots? Or is
-only the Linux server capable of supporting multiple backchannel
-slots?
+Changes in v3:
+ - Split the wait from the punch, and add the LAYOUTCOMMIT fixes.
+ - Share the punch and the tag clearing with xfs_free_eofblocks().
+ - Skip the punch while the extents are not read in (Sashiko).
+ - Do not take the AG lock if there is no eofblocks tag (Sashiko).
 
-Ced
---=20
-Cedric Blancher <cedric.blancher@gmail.com>
-[https://plus.google.com/u/0/+CedricBlancher/]
-Institute Pasteur
+Changes in v2:
+ - Wait for direct I/O after taking the iolock (Christoph).
+ - Clear the eofblocks tag only for preallocated and append-only files.
+
+fstests generic/013 075 091 112 127 263 over pNFS (fsx without
+copy_file_range) pass with NFSv4.1. With NFSv4.2, 075, 112 and 127 also
+fail without this series. Commit 1066b688443b ("pnfs/blocklayout: don't
+let a READ layout hide written extents") and, from the list,
+"NFSv4/pNFS: prevent i_size regression while layoutcommit is
+outstanding" fix them.
+
+---
+Daejun Park (4):
+      xfs: wait for direct I/O in the pNFS layout operations
+      xfs: split a helper out of xfs_free_eofblocks()
+      xfs: handle cached and delalloc blocks past EOF in a pNFS LAYOUTCOMMIT
+      xfs: punch delalloc blocks past EOF before mapping a pNFS layout
+
+ fs/xfs/xfs_bmap_util.c |  32 ++++++++---
+ fs/xfs/xfs_bmap_util.h |   1 +
+ fs/xfs/xfs_pnfs.c      | 142 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 166 insertions(+), 9 deletions(-)
+---
+base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+change-id: 20261126-xfs-pnfs-delalloc-eof-75b3260aecbc
+
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
+
+
