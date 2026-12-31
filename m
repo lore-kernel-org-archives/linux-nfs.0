@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748626;
-	b=UCozvclbgyNzYIgrRm2TZx5lpCNJqA5VoEmQJ/FcOC4txq04ZucYlzNaFuUD8lvW4qft
-	 JRPWMSGWUONRKdz8xVsKxUR5p9myN1d4ce+r+5GpmfW3P2gDoWDSi6pbh1xE/eaCMqE4q
-	 teyzd6LvvIo4K+kYv/uwHqhe9xxbN+YyYoKKgcgScCX53bEvTmTIAuYRbISn7lzv80gSI
-	 MgomfiUqN+DakwZ/1BLaFdZMYZ2Fm2TUiBQo0xKGDTiFY/G8D9kTZwG/y3qH++qmfX89n
-	 aQsdeDAjjnT+RrPx9RS99hNYxraXWwIClRSs/yzmmVXGPo8WF340p9MUQGBj7CbQrYg==
+	t=1798752339;
+	b=G1dY2SP7W9Br8Xhvnka0MepPfiCJekj/dDLPOQUBS3N61pfRQLHXJOXJM7xjrOHktAwO
+	 ytQoKd4U1TdZ/xFG1xTn2WTFKcs0dwzXcf97FvdIpdwEcV6ROPxKnsDgGCVOx4jTwo4tX
+	 dndoLhs8cfTcb0PSTMpbXKK2bjD1CGlBn0avgCeQsB7l8wYWtU6s8jgvpgBjuQrV2Nrg0
+	 Xm8dQpnk0Dsb2YUovDO7iCpfPx/FESqC7aQgVt+n5RawaSPEwzufp1+fNkWuk1AtYaHSK
+	 q+g677CUZZfQOWFJq0DZJVxaXMcBN/zNrX3s4UuQMDHCCtS6yXPXrM7CKzJOc/L0cRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748626;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eO4lg734ce1nSpcaw4/OYqSPt94/Le83qleAoNPxol8=;
-	b=SASQJrvVLzqMOT48znX8mMx495nTAUmUcHZHDnbYtedyRXk1Bg0rDkm57ArexQJp3VoS
-	 BYM5WtHTTEZD0rHmHeuk/7WaMbsq5kR36t/NRBPB2+QWl2EI7/leRYNljrlae/TG0o4rv
-	 2fMZZgR1tSG/jNAh57Dypby4ifDWCBdpTizclDj4d4G4SqZ+01nF8PmBSui3SCpi3cFUl
-	 zpKGiQGAISd8aJvL2JSHcQ8goH1nKKSmEeXod4EhXX0sgTBdaUZvIo5mpevjYYfSXZgN3
-	 JT2ZDHPfQMoN4vUC1ZxDhCO5cABvTwQbSFAFusu/4W3WQxbla1gNIdhWt8q5Vkascnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752339;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0LidaNC2lI7PAXz83WCMH7cNYYB8emzHQyRgv2Fjbj4=;
+	b=krFblU/6RNzcPWOHLjU8dLYRc4MaoIaA+camQsI9RJZTJCoQ+Hsvp+KPnSsc/lYKPSk5
+	 mJnkGBLC3arA6cpW5GokV9dRwjKc2DUOxLIG8J/rusy73f44fQkiv8RGl+aQmXI+JPdD/
+	 PcFw654V3e2rxvf8UHxFpz4j9n2ifgda4bPJhm1eAxxxXivbBAoD+CfwJJQarBT/XkNic
+	 j9jkaXX6iqcLteQ9mO2N4tNXacItAB4D6FD8gp81qIgE+iFUNfmlnm5rQtB9C1A8Hw48l
+	 Yw6RDnuxFUggHPfTGtxkcyuzicvZPo3tBRXL0o9RMp/1jzW54QGPM3KX7/EfH3kl8Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvT0LsU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4B56Wi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B1B606A699;
-	Thu, 31 Dec 2026 20:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615CC606A31F;
+	Thu, 31 Dec 2026 21:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZvT0LsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF65A1F000D3;
-	Thu, 31 Dec 2026 20:23:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4B56Wi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EAD1F000C4;
+	Thu, 31 Dec 2026 21:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798748625;
-	bh=eO4lg734ce1nSpcaw4/OYqSPt94/Le83qleAoNPxol8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YZvT0LsU2mRoWyNeqsJSoq3EJe2QtMkQAdNuSnWA1kEGb0SLiMNjjJsgD+vixmzzC
-	 YrSPcLaobJf9S/O0B8AQTvE0QNm9C/gaqeVSTqWiaNGkzb6q4IrcS+ctApTj/Z5m38
-	 Vl1mZN/YZVbQabnpTTKUY9U7MCQrysRzXoh5L+VDk9IYo8LLOxSteBosVNFvTG+jRa
-	 LkCJkPryHIBXf0CTXr5TY6AhHkvwaGe8RVunziHXoh8MZWkvSc0LPp4RCZZUlT/3tW
-	 nTY/qroIb0HyQn0LnL9a9eBpjKO1hZsvSdjnXXh7KxNPRW7pFD8LlLFGxBFXmD684H
-	 Z4uDE6g9gd08A==
-Subject: Re: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by
- the idmapper
-From: netdev-bot+sashiko@kernel.org
-To: titouan.ameline@gmail.com
-Cc: netdev@vger.kernel.org, linux-nfs@vger.kernel.org,
- keyrings@vger.kernel.org, dhowells@redhat.com, jarkko@kernel.org,
- trondmy@kernel.org, anna@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
- wang840925@gmail.com, willemb@google.com, horms@kernel.org,
- jlayton@kernel.org, bcodding@hammerspace.com, stfrench@microsoft.com,
- blum@kernel.org, nibi8z@proton.me
-Date: Thu, 31 Dec 2026 20:23:44 +0000
-Message-ID: <179874862443.2435140.6987144357235648048@kernel.org>
-In-Reply-To: <20261230194743.427843-3-titouan.ameline@gmail.com>
-References: <20261230194743.427843-3-titouan.ameline@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798752339;
+	bh=0LidaNC2lI7PAXz83WCMH7cNYYB8emzHQyRgv2Fjbj4=;
+	h=From:Subject:Date:To:Cc;
+	b=m4B56Wi5qZ1REubYzKoEAPMgEYSW3cm34E5MsO+bgMNMebvR4xuAjh+AVJfBUO7NI
+	 MpAuwenzCIy7EVKoPeFxfWwxHu55ipNXwrSseVevsOUSztC3Vy/LPw5tQL6V9SHWsV
+	 KeAzSyUpJlK3zoAdNmrdW8Fx4RJyQ6owhWLm4XRLdfkUMQcgFRH+hZd3/WUeLslHcn
+	 M4U6xZywbqMdn09T3k7E5Yi+lTFafEgo/0rv8sTd/UyL5JaHgizkBINJc5xj5XjMKR
+	 7mVovawOg9vFd8EIW2hwU3qm0pmdCOMO6K0r6oUC8+QNC+6l+kF/oz1HLkfzz8Oleu
+	 wbqkBb6NewOgA==
+From: Chuck Lever <cel@kernel.org>
+Subject: [PATCH v3 0/2] SUNRPC: Protect svcsock socket callbacks with RCU
+Date: Thu, 31 Dec 2026 16:25:29 -0500
+Message-Id: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -67,153 +53,123 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12OzW7EIAyEX2XFuUSYnwR66ntUPQBLNnQjssIEt
+ Vrl3Qup1ENvnvH48zwJhhwDktfLk+RQI8YtNSFeLsQvNt0CjdemCWd8BC4YjanYe6Da23mawfk
+ AgrTwI4c5fp2g949fjbv7DL70655wFgN12Sa/dCvNeKUlYInp1tdLxLLl77NIhY4hMBktlVFiA
+ jMILQaQChiMRgJjEzNcMSkG3FN+eIrV4+bv1Nt1dbYNa1cV3pwkvVDlf0wFo1Ya9CDZOCij2xP
+ QTAg+cRCqef+Q2e+08hN0HMcP/ZC2IzMBAAA=
+X-Change-ID: 20261230-intake-8caf7f1bce13
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Bin Luo <luob87709@gmail.com>
+Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev-9c833
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4165; i=cel@kernel.org;
+ h=from:subject:message-id; bh=YVqJQMgKxTeyqxZmJg4mEDD9skwc0VQpIvWwfSXGnSU=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrNshLhhQAAcfECBvhZ4uXaQzQBaCZv6Wg7ff8x
+ Mz8Sw2u4haJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazbISwAKCRAzarMzb2Z/
+ l4+fD/9AJJWW1zT/cx/3J/FUGJol3x98itXL9RGK6+ZRDJn4j50Ycc3LzT0ruAea2XavbGeUtqh
+ mi40jqLjycb3ntSEMkDzQQhnkUcknWS5tgeS0wspflgrAcrEKkdqwYgv2zlXNvq6MDNW/ZF8Lpu
+ xwqDCpZDrhZ+KJ5s8ZoHhT5MnUSKObuxE3DA0F6FrCzb2QiNo6BxwryQqhLAr/fVFXgu8ozj3+m
+ ao1+W9CrVTm2+cdXyacx8Ims363vJZ30qcRk6Z4gdvl9+j3EwpVe/10zLym/nPT/2w0Xa/mQFDN
+ 7SczwHv3S/aWxVKv3Fo5K9l+1AihLrBaREPMNhWChVW7wAqdycU9P9Fu/k19re6CGPGyGP6EbDj
+ 6oHNMwltfzKlTSg3riioc0IdBB/od6i3POcZsDTAP7J7XnLOtO43SMuQaQN4DsrHDlzrMeI9f4u
+ 62l+En03jXdei/k2ifjatGVpfmVMQOzUOd83cU+PxkSseGjk1PrQb3jwdGlNJojeQnuLyenT5/P
+ 3HfcQUJXeRIL/uqlPcpnwWLP5ehdHgGvJZrnJHJs+vmHOr6MZwxRshdN+ylY/1yWHT0CXDEw4VL
+ Zy7NzDj9lvsWeF7EfxjUXGZvfLqSO2TniSDL0m4rC/jo5TnhVmIgO3tO5mpHXKPcIzZPSPriH+m
+ KwhgZ+mv5ZcnXgg==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Bin Luo found that svcsock's socket callbacks can be run after
+svc_sock_free() has freed the svc_sock, and reproduced the
+use-after-free under KASAN. Since a solution here does not need
+to prevent concurrent socket callbacks, v2 of the series freed the
+svc_sock with kfree_rcu() and added a synchronize_rcu() to
+svc_destroy(), because a callback inside svc_xprt_enqueue() also
+reaches the svc_serv and a svc_pool.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+While reviewing Bin's patch, I found a few corner cases that need
+to be addressed before it can be applied, so I've modified the v2
+patch a bit.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The new wait in svc_destroy() is in generic code, so svcrdma and
+backchannel-only services wait for a hazard that only the socket
+callbacks create.
 
-New issues:
-- [High] Double key_put() on the `.id_resolver` keyring in the error path
-  of nfs_idmap_init() (fs/nfs/nfs4idmap.c).
-- [Low] The commit message is not self-contained and does not state the
-  impact or the full behaviour change.
+But it turns out that TCP invokes the callbacks of a connected
+socket with the socket lock held, so lock_sock() in
+svc_sock_detach() already excludes those calls. The callbacks that
+run without the socket lock belong to UDP sockets and TCP listeners.
 
---
+With v3, detaching a UDP socket or a TCP listener waits for a grace
+period after clearing sk_user_data (patch 2). No socket callback is
+running once the detach returns, so svc_sock_free() frees the
+svc_sock directly and svc_destroy() is left unchanged. Waiting on
+every socket close would put a service thread to sleep for a grace
+period each time it closes a connection, and lockd has only one
+thread.
 
-NFSv4: reject id_resolver keys not requested by the idmapper
+This costs one grace period for each UDP socket and TCP listener
+that is closed. On a kernel with KASAN and lockdep enabled, stopping
+NFSD with four socket listeners took between 50 and 100ms longer.
 
-This commit adds a vet_description() hook to the id_resolver key type so that
-keys can only be created with the idmapper's own credentials. It also moves
-the setup of the cache credentials ahead of key type registration in
-nfs_idmap_init(), so the hook does not see a NULL id_resolver_cache.
+svc_xprt_destroy_all() waits only for the transports on
+sv_permsocks and sv_tempsocks. Currently svc_age_temp_xprts() and
+svc_age_temp_xprts_now() unlink a transport before a service thread
+closes it, so shutdown can return while that close is still
+pending. I found the early unlink while auditing the close path.
 
-> The id_resolver key type has exactly the same shape as dns_resolver. No
-> vet_description() and no ->request_key(), so an unprivileged task can
-> create an id_resolver key with a description it chooses, and the kernel
-> runs /sbin/request-key for it.
->
-> This patch is more defense in depth of the same kind of patterns !
->
-> Did the same as first patch about publish cache credentials before
-> registering the key type so the new vet_description cant observe a
-> NULL cache during module load
+Bin's reported race did not reproduce unaided, so I used a kprobe to
+delay sock_def_readable() on the server port. With that delay, the
+base kernel reports the use-after-free in svc_data_ready() when a
+UDP listener is removed under a datagram flood, and when NFSD is
+stopped under UDP load. With v3 of this series applied, the same
+runs complete without a splat, and pynfs results are unchanged. A
+TCP listener under a connect flood did not reproduce the
+use-after-free on the base kernel, even with the delay.
 
-[Severity: Low]
-This isn't a bug in the code, but could the commit message be made
-self-contained and describe the full behavior change?
+---
+Changes in v3:
+- Add a patch that keeps aged transports on sv_tempsocks until closed.
+- Wait for a grace period when detaching a UDP socket or TCP listener.
+- Drop kfree_rcu() of the svc_sock and the wait in svc_destroy().
+- Rewrite the patch description; Bin Luo is now a co-developer.
+- Link to v2: https://lore.kernel.org/r/179851685818.406.5988451803327213506.sunrpc-svcsock-rcu-v2@b4
 
-"Did the same as first patch" doesn't identify the related commit. Could it be
-named by subject, "keys, dns: reject dns_resolver keys not requested by the
-kernel"?
+Changes in v2:
+- Switch from sk_callback_lock to RCU (rcu_dereference_sk_user_data /
+  rcu_assign_sk_user_data / kfree_rcu) per Chuck Lever's suggestion to
+  avoid rwlock overhead on the TCP receive path and preserve callback
+  ordering (notably sk_owspace() before svc_xprt_enqueue() in
+  svc_write_space()).
+- Add synchronize_rcu() in svc_destroy() before freeing serv/sv_pools
+  to guard svc_udp_has_wspace() reading serv->sv_max_mesg during RCU
+  grace periods.
+- Drop svc_tcp_state_change() from the list of unlocked callers in the
+  commit message (all TCP sk_state_change callers hold the socket lock).
+- Update Fixes tag to 1da177e4c3f4 ("Linux-2.6.12-rc2") and document
+  how the issue was discovered.
+- Link to v1: https://lore.kernel.org/r/179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4
 
-The message calls this "defense in depth", but it also carries Fixes: and
-Reported-by: tags and describes an unprivileged task triggering
-/sbin/request-key. What does that upcall give the caller for id_resolver, and
-is this meant as a security fix or as optional hardening?
+---
+Chuck Lever (2):
+      SUNRPC: Keep aged transports on sv_tempsocks until they are closed
+      SUNRPC: Protect svcsock socket callbacks with RCU
 
-The message only mentions unprivileged tasks, but the check in
-id_resolver_vet_description() applies to every caller:
+ net/sunrpc/svc_xprt.c | 11 ++----
+ net/sunrpc/svcsock.c  | 96 +++++++++++++++++++++++++++++----------------------
+ 2 files changed, 56 insertions(+), 51 deletions(-)
+---
+base-commit: 1c9cb9a08aea551c6a9bcd18808af955841c583c
+change-id: 20261230-intake-8caf7f1bce13
 
-	if (current_cred() != id_resolver_cache)
-		return -EPERM;
+Best regards,
+--  
+Chuck Lever <cel@kernel.org>
 
-Creating an id_resolver key with add_key(2) or request_key(2) now fails with
--EPERM for root as well, for example when testing the request-key.conf rule
-with keyctl. Can the message say that all userspace creation of this key type
-is now refused?
-
-On the reordering, the same check already returns -EPERM when
-id_resolver_cache is NULL. Could the message mention that the hook fails
-closed in that window?
-
-> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-> index bc397110d977f..e8a270fc13e8d 100644
-> --- a/fs/nfs/nfs4idmap.c
-> +++ b/fs/nfs/nfs4idmap.c
-
-[ ... ]
-
-> @@ -217,6 +225,11 @@ int nfs_idmap_init(void)
->  		goto failed_put_cred;
->  	}
->  
-> +	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-> +	cred->thread_keyring = keyring;
-> +	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-> +	id_resolver_cache = cred;
-> +
->  	ret = register_key_type(&key_type_id_resolver);
->  	if (ret < 0)
->  		goto failed_put_key;
-> @@ -225,15 +238,12 @@ int nfs_idmap_init(void)
->  	if (ret < 0)
->  		goto failed_reg_legacy;
->  
-> -	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-> -	cred->thread_keyring = keyring;
-> -	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-> -	id_resolver_cache = cred;
->  	return 0;
->  
->  failed_reg_legacy:
->  	unregister_key_type(&key_type_id_resolver);
->  failed_put_key:
-> +	id_resolver_cache = NULL;
->  	key_put(keyring);
->  failed_put_cred:
->  	put_cred(cred);
-
-[Severity: High]
-Can this error path in nfs_idmap_init() now drop the .id_resolver keyring
-reference twice?
-
-keyring_alloc() returns the keyring with a single reference, and
-
-	cred->thread_keyring = keyring;
-
-now hands that reference to the cred before either register_key_type() call,
-without an extra key_get().
-
-If registering id_resolver or id_legacy fails, for example with -EEXIST
-because a key type of the same name already exists, the unwind does:
-
-nfs_idmap_init()
-  failed_put_key:
-    key_put(keyring)                      <- drops the only reference
-  failed_put_cred:
-    put_cred(cred)
-      put_cred_rcu()
-        key_put(cred->thread_keyring)     <- second put on the same key
-
-Would this underflow the key refcount, or write to freed memory if the key
-garbage collector has already freed the keyring by the time put_cred_rcu()
-runs?
-
-Before this patch, cred->thread_keyring was only assigned after both
-registrations succeeded, so the error path did a single put.
-
-Could the key_put(keyring) be dropped here, since put_cred(cred) now releases
-the keyring, or could cred->thread_keyring be set to NULL before the
-key_put()?
-
-init_dns_resolver() in net/dns_resolver/dns_key.c has the same double put
-after the companion commit "keys, dns: reject dns_resolver keys not requested
-by the kernel":
-
-	failed_put_key:
-		dns_resolver_cache = NULL;
-		key_put(keyring);
-	failed_put_cred:
-		put_cred(cred);
-
-Does it need the same fix?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230194743.427843-2-titouan.ameline%40gmail.com
