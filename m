@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798752340;
-	b=xNxHKoXnOLwH7Y/8WCD/w23UmCSQh9BAE6HO9+20mnK6ZpNFdFxSU3QnjxVxhguslCZI
-	 gGnicCvwe0nFMA5C4fCSSNcHRcVvdaBO8KIzJNDx5qIhFU2uMao8dSDnmCxneEt1OLPiH
-	 7FF5lHoGPlxxBAPiFfbKVHQrc6rGTwWokJ2M9LcUY929PpOl1a49vzvrEU+f/Kd/2qOdA
-	 2xxKJgAy68VCELXi+kjz/jzPTbRzUvzR4H4KE1yftqRNC0Nh+5e4p10qPdn7Xe51JF3zJ
-	 96DU211Qqnr/y1VsINbbbM+LqFlQPxGbl2WtEl3RCArCXGPSsHIs0gOD4Dh3dbP70ig==
+	t=1798752341;
+	b=wr0m1ofLvisSvouBxvwKQwY9/3ZFWXdN0fhJE7jIJ5lQFQhCM7ZKoTG4VUzQ1A+YGbau
+	 /SNK1CsGFSEdyCWbhNQnPCw6IbkZuI0EQGmm7fNnYBWloXqyRtH6XczEVgL3QISguENqz
+	 4wYV/SpjKLr50BXCaPq5xkw11rNn5aNqVDWYoHQEyX/1qRdZPtcSuodnfiafgvYEybNuo
+	 jvoPp79twE21bDRB1DjH3OUfWtviYs6k6ZGlNyWwoawWNL+0RomHG5zWM1/DKJu4d7R0o
+	 9QrRbdIMxV5f420cmyzf6hV0qwm2WrBhQueai/5TuPArXjuegl8QUuRW9keEXeOVmBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798752340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752341;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eTaKGpDr14RTqQ3k2ew+pOlfAswPfjH89s74EzjWLqE=;
-	b=l25s0QC4D0rfQVRlC9GlMJyIz/ZenRonLWeeLelSU3bR0l7W0GQBZnrmxR8U4+rThhmt
-	 0ylACjSVAcslqtvQ+eWkjta/gNGi8xzZBb6vk3rs9s/g73HsbI/lM2t9XKjiTUz6R/bjS
-	 hXMGqDhMiPHklDRvtdQvb+Mxu5qSe+RDIy79hsb9bvZrseLImDHjbFg6WnT0kM050b9gl
-	 jH6sVE8T6AaI3oomn5619JVMBQye6MzXplgQMnh4p/7MUwCnsJkZzC4XWLFOB4J755RMX
-	 lOYrhB2FWEMFxOypKygUAjZ7EAhBR9M3c9n4ChDUlqRG+KkOn1pBmYyS63Z9V/FmB3w==
+	bh=9wkzSEiWNhtYY6W6kMudSokIlxcCAXR5SOR8LxUqiYI=;
+	b=IAkl+0GCkAan3vu9AwngEd+R/YZJAkbo710y7zBBb2OcW1C7OEaCCoAqfDIkVmRRMxZB
+	 JXN3kxgW3ThE5bOg2QLMSbLhLI4NkXIAPvw8oueDarFNqSXYK9au/886IK2zvk8qhk4xs
+	 KXd0ZAGGUrM2DkvYhhtU8HHWeMlS4o68U+YidETjxFmWdvtLYKTy79v55Kgxu00xTbpWJ
+	 c3DfhFFPGTLiQ+00uVzkRvjmcsB1BSJHyLHxV0pFALCRrf36S83IUL22CrreJWOyqiEnR
+	 wAUjSwQcmJUmzUIfgZYRUWIRkAP3vg7gwehnVSsjUTY+Eu3IQVnd5ZJP8WFXmBlH64g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1FU6a9Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/oEW2V3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFEF606A68B;
-	Thu, 31 Dec 2026 21:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC14606A697;
+	Thu, 31 Dec 2026 21:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1FU6a9Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1851F000D0;
-	Thu, 31 Dec 2026 21:25:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/oEW2V3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5821A1F000CA;
+	Thu, 31 Dec 2026 21:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798752340;
-	bh=eTaKGpDr14RTqQ3k2ew+pOlfAswPfjH89s74EzjWLqE=;
+	s=k20260515; t=1798752341;
+	bh=9wkzSEiWNhtYY6W6kMudSokIlxcCAXR5SOR8LxUqiYI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=T1FU6a9ZHefS0caDFiU1xnQNix6ZXYQG3mgq9LnE6HMsjN7PPjY/HsymqOv0dM3K6
-	 T/g7y1FUuzUADJzth+2BEKKvwyPCO1cEyyPYnCRVQX6zUmSu6KAQQfKDbHCmotNzkv
-	 ZLjY2OfyL+cnFvLiHnaoeVmf6dzv9gxwl4wK/O1/MlARt2QDBKXvhI1WbYYFetdklV
-	 /xUyeccaXz2wqmEvg4p01rHi0cDarUQOHFSfZQkRm2RHnzDNm9YLavGKiYEqzR7NCH
-	 mwPR6WiFW4m1307XLhSmwH/7fXRdVBYVJyib6qrAImtJSaS/DFo97uj+3V6s9CnoJW
-	 QY1F4DKIApbtA==
+	b=a/oEW2V3NwfKCYR8BcLrqIF2E3ubq42BHuMaoDTO6dER5iIjOEiLbQuYQm+qKFHEw
+	 3mWFBNA7dSLGTYLHSbjh47TsrPeh4dNU9GEhLAzl5X5Xe98vchsz7czAvmGLeHfte4
+	 1BfKT6ZcQbVcnB0gN2x5zc8jRgzfw664ll3C/7vERMIDNmPeUvkoDBuP2QIfXB3cZm
+	 wLImmQDLbiSCymLNzcpMNyBLB6dA0KsxkU1xL15Dw1+RSaHozWmx03phG6DPm1zHCu
+	 UA2Y9WR9t0aeBnap9DI3PdYmS20dSnOT229WE362lP8iV0hkJ473nQY00+VA7uz+kj
+	 XS0KOS0iKtJ0Q==
 From: Chuck Lever <cel@kernel.org>
-Date: Thu, 31 Dec 2026 16:25:30 -0500
-Subject: [PATCH v3 1/2] SUNRPC: Keep aged transports on sv_tempsocks until
- they are closed
+Date: Thu, 31 Dec 2026 16:25:31 -0500
+Subject: [PATCH v3 2/2] SUNRPC: Protect svcsock socket callbacks with RCU
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-intake-v3-1-c2bdf11f6013@kernel.org>
+Message-Id: <20261231-intake-v3-2-c2bdf11f6013@kernel.org>
 References: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
 In-Reply-To: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
 To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
@@ -66,94 +65,286 @@ Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
  linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2966; i=cel@kernel.org;
- h=from:subject:message-id; bh=vzSj8QFZolU7gp4aB5yd6KmLrbES2lwiCxR5a1Ky+Cc=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrNshRgAGsugF+Mnajr2oJUPyVjFojtVORx3b8W
- BA3Z+o1zy+JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazbIUQAKCRAzarMzb2Z/
- l967D/4/u9ohhX2MuBHh3ZTGMi9ei4ILWeh8meOY6C3d/M8+d4FNYIrDSUs/uCNT6gOQ0Ld06gs
- r5UJ+Z/D/U54fV8xPGbwyJR+m8++PETApYu4AB2Sb6tX7CVRUOLrh26i7L4NGY2wHSgl3veM4Cd
- X/c3kkcWPRGEK2AKxv+Ubv1yC0eLI23UQjHsIrn2tczfB3AENRrzyOwkwhPZfpL7epXzP+0nR9F
- lRzyslcQBrDlDBKj6HeejbXsFZueFuu0DAGCj6KFu+48XEUoyJS6mYrfpNSPVLtDzgXbIruAkrk
- IGTxjvZWDrvb6dbvPRIxJ+xDM3Lm+mN8PKdYwDvS3sDmwWjxqPdjqG2ov8cTYtBdfIZLWa7dbw2
- g4EubSlH6G5s2NiX2sjv0TLALJRsUjKd9TdAJ4lexKtTwQKMCNN/rPp1IT3MbzKBV1/jgxPVzjy
- ztlL+H45fT9ZfFg8D8D1WVsligUA0PBUFQHbImRS3r9GFhMDpmOI8aYWonpeUwt7BfjLzlvKAMK
- ou5pkHlVSCgAyBImdWx67cKVERJCubzwMGtbe0MFlIUL7uGSrpTCf0GsflYlQNdbmzCaX3/gucl
- YrnhGBBgL0Dk+FKMAZWQauu1Z4CsBFL53PWa5qy7TdrmURXRvjdkW2PmSbINM7MpTiWVoI0OeUU
- wPHF6O9heZYobOQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9272; i=cel@kernel.org;
+ h=from:subject:message-id; bh=wlhXdnwbUKBewAo1mlpX4fAeQ3vMmNDTejO/NMUas18=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrNshRrsgCan89G+IURlnlv2s/f+GgfT9K4ACW2
+ 1PIdy+5lRuJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazbIUQAKCRAzarMzb2Z/
+ l878D/9r85k1Y/hVbhVNHS4wjnn0qBWx/vsqGWGivxoXSEKSFbxX484dCVII/Spr+8SbW1eIm1G
+ Xh+k94OJjORHKGX4mnnbKNU/5Pd7Yl7Y8ohFoz3oDfDevHcVeeX2Rat/+GMxaEoyBKaZ9dIb3OW
+ 8/uEvyrYLbcLPiquj6e0RhCbkJGG+t6TQYttewNI0OQ0DsfFgEktoFgtBin40aRdRH9F0970M2H
+ A0Tw+cxaFPV5Xu0ySjRQ8pOjwM1gpKvgv3h2rexUUacp4hUsMyrPyHBpxVK6KGmZrqKTveQx5/n
+ YSaLXI3mCggMWn9sMRVhE5Ji/n32XtEzY4d7DK02M364Hjiyv91iIHjGAwnYGmzdN26WVH3ytTy
+ NM++8Fk/PJfLz3EulVSeZMNRNHWXaLTFxcmI3DUsVyu4jEpR8dyKhoIM98XTcFq0e4Oz+J7YMcQ
+ /YOmHsyAOAWVFRzsa8rvnXtkAg8b2R14o1wsCIocb5H3E91sKANakpBDP2gML8fMVrd7Au4XAYg
+ S5oI3/knqskVPqFWWoazXG5czmw5xJFS1wr/IpA6gOjqZEhYDZ/15mzd1/+BkQoNsprFJqSrU0X
+ +zQOV0xwIH+212Fw3mFaZR+XaRU5eWftkBpHLuUDNEp8Ln4nZB0R5Tr2hOTONvmZ29qBqbRfXft
+ 9dNGn+6QxJGSY9A==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-svc_age_temp_xprts() and svc_age_temp_xprts_now() unlink a transport
-from sv_tempsocks, set XPT_CLOSE, and leave the close to a service
-thread. svc_xprt_destroy_all() waits only for transports on
-sv_permsocks and sv_tempsocks, so svc_xprt_destroy_all() can return
-before the close.
+svc_sock_detach() restores the socket's original callbacks and
+clears sk_user_data under lock_sock(). Some callers invoke those
+callbacks without lock_sock(). For example,
+__udp_enqueue_schedule_skb() calls sk_data_ready() in softirq
+context, tcp_child_process() calls sk_data_ready() on a listener
+without locking the listener, and sock_wfree() calls
+sk_write_space(). svc_data_ready(), svc_tcp_listen_data_ready(), and
+svc_write_space() can therefore still be using the svc_sock when
+svc_sock_free() frees it.
 
-svc_age_temp_xprts_now() also unlinks an XPT_BUSY transport. When an
-IP address is removed during lockd shutdown, the lockd thread can
-still be receiving on the unlinked transport. svc_xprt_received()
-then queues the transport after svc_xprt_destroy_all() returns.
-svc_recv() checks for a stop request before dequeuing, so the thread
-can exit without closing the transport. The svc_sock, its socket,
-and its module and network namespace references then leak. The
-sequence was found by inspection and has not been reproduced.
+TCP invokes the callbacks of a connected socket with the socket lock
+held, so lock_sock() in svc_sock_detach() excludes those calls. A
+connected TCP socket is not affected.
 
-Leave the transport on sv_tempsocks for svc_delete_xprt() to unlink.
+Bin Luo reproduced the use-after-free in a KVM guest over loopback
+by adding and removing NFSD listeners through netlink:
 
-Fixes: c3d4879e01be ("sunrpc: Add a function to close temporary transports immediately")
+  BUG: KASAN: slab-use-after-free in svc_data_ready+0xe8/0x3c0
+  Call Trace:
+   <IRQ>
+   svc_data_ready+0xe8/0x3c0
+   __udp_enqueue_schedule_skb+0x9a7/0x12d0
+   udp_queue_rcv_one_skb+0x6cd/0xc50
+  Freed by task 108:
+   kfree+0x303/0x530
+   svc_xprt_free+0x216/0x420
+   svc_xprt_destroy_all+0x1c5/0x400
+   nfsd_nl_listener_set_doit+0x5c1/0x3680
+
+Read sk_user_data under rcu_read_lock() in the four socket
+callbacks, and publish the svc_sock with rcu_assign_sk_user_data().
+Call synchronize_rcu() after clearing sk_user_data when detaching a
+UDP socket or a TCP listener, so that no callback is still using the
+svc_sock, the svc_serv, or a svc_pool when svc_delete_xprt()
+continues. The RCU primitives replace the wmb()/rmb() pair.
+
+After the change, closing a UDP socket or a TCP listener waits for
+one grace period. Closing a TCP connection does not wait.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Co-developed-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- net/sunrpc/svc_xprt.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ net/sunrpc/svcsock.c | 96 +++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 54 insertions(+), 42 deletions(-)
 
-diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
-index 4e7e49e0392f..e99ebd2acab6 100644
---- a/net/sunrpc/svc_xprt.c
-+++ b/net/sunrpc/svc_xprt.c
-@@ -1136,7 +1136,6 @@ static void svc_age_temp_xprts(struct timer_list *t)
+diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+index 48c4c0ad720e..fd98f057fa63 100644
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -345,20 +345,20 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
+  */
+ static void svc_data_ready(struct sock *sk)
  {
- 	struct svc_serv *serv = timer_container_of(serv, t, sv_temptimer);
- 	struct svc_xprt *xprt;
--	struct list_head *le, *next;
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
  
- 	dprintk("svc_age_temp_xprts\n");
+ 	trace_sk_data_ready(sk);
  
-@@ -1147,9 +1146,7 @@ static void svc_age_temp_xprts(struct timer_list *t)
- 		return;
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_odata(sk);
+ 		trace_svcsock_data_ready(&svsk->sk_xprt, 0);
+-		if (test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags))
+-			return;
+-		if (!test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
++		if (!test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags) &&
++		    !test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
+ 			svc_xprt_enqueue(&svsk->sk_xprt);
  	}
++	rcu_read_unlock();
+ }
  
--	list_for_each_safe(le, next, &serv->sv_tempsocks) {
--		xprt = list_entry(le, struct svc_xprt, xpt_list);
--
-+	list_for_each_entry(xprt, &serv->sv_tempsocks, xpt_list) {
- 		/* First time through, just mark it OLD. Second time
- 		 * through, close it. */
- 		if (!test_and_set_bit(XPT_OLD, &xprt->xpt_flags))
-@@ -1157,7 +1154,6 @@ static void svc_age_temp_xprts(struct timer_list *t)
- 		if (kref_read(&xprt->xpt_ref) > 1 ||
- 		    test_bit(XPT_BUSY, &xprt->xpt_flags))
- 			continue;
--		list_del_init(le);
- 		set_bit(XPT_CLOSE, &xprt->xpt_flags);
- 		dprintk("queuing xprt %p for closing\n", xprt);
- 
-@@ -1178,15 +1174,12 @@ static void svc_age_temp_xprts(struct timer_list *t)
- void svc_age_temp_xprts_now(struct svc_serv *serv, struct sockaddr *server_addr)
+ /*
+@@ -366,15 +366,16 @@ static void svc_data_ready(struct sock *sk)
+  */
+ static void svc_write_space(struct sock *sk)
  {
- 	struct svc_xprt *xprt;
--	struct list_head *le, *next;
+-	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
++	struct svc_sock *svsk;
  
- 	spin_lock_bh(&serv->sv_lock);
--	list_for_each_safe(le, next, &serv->sv_tempsocks) {
--		xprt = list_entry(le, struct svc_xprt, xpt_list);
-+	list_for_each_entry(xprt, &serv->sv_tempsocks, xpt_list) {
- 		if (!rpc_cmp_addr(server_addr, (struct sockaddr *)
- 				&xprt->xpt_local))
- 			continue;
--		list_del_init(le);
- 		set_bit(XPT_CLOSE, &xprt->xpt_flags);
- 		set_bit(XPT_KILL_TEMP, &xprt->xpt_flags);
- 		dprintk("svc_age_temp_xprts_now: queuing xprt %p for closing\n",
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		trace_svcsock_write_space(&svsk->sk_xprt, 0);
+ 		svsk->sk_owspace(sk);
+ 		svc_xprt_enqueue(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ static int svc_tcp_has_wspace(struct svc_xprt *xprt)
+@@ -782,8 +783,8 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
+ 	svc_xprt_init(sock_net(svsk->sk_sock->sk), &svc_udp_class,
+ 		      &svsk->sk_xprt, serv);
+ 	clear_bit(XPT_CACHE_AUTH, &svsk->sk_xprt.xpt_flags);
+-	svsk->sk_sk->sk_data_ready = svc_data_ready;
+-	svsk->sk_sk->sk_write_space = svc_write_space;
++	WRITE_ONCE(svsk->sk_sk->sk_data_ready, svc_data_ready);
++	WRITE_ONCE(svsk->sk_sk->sk_write_space, svc_write_space);
+ 
+ 	/* initialise setting must have enough space to
+ 	 * receive and respond to one request.
+@@ -815,7 +816,7 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
+  */
+ static void svc_tcp_listen_data_ready(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
+ 
+ 	trace_sk_data_ready(sk);
+ 
+@@ -830,16 +831,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
+ 	 * In case of 2, we should ignore it silently and DO NOT
+ 	 * dereference svsk.
+ 	 */
+-	if (sk->sk_state != TCP_LISTEN)
++	if (READ_ONCE(sk->sk_state) != TCP_LISTEN)
+ 		return;
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_odata(sk);
+ 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
+ 		svc_xprt_enqueue(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ /*
+@@ -847,16 +849,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
+  */
+ static void svc_tcp_state_change(struct sock *sk)
+ {
+-	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
++	struct svc_sock *svsk;
+ 
++	rcu_read_lock();
++	svsk = rcu_dereference_sk_user_data(sk);
+ 	if (svsk) {
+-		/* Refer to svc_setup_socket() for details. */
+-		rmb();
+ 		svsk->sk_ostate(sk);
+ 		trace_svcsock_tcp_state(&svsk->sk_xprt, svsk->sk_sock);
+ 		if (sk->sk_state != TCP_ESTABLISHED)
+ 			svc_xprt_deferred_close(&svsk->sk_xprt);
+ 	}
++	rcu_read_unlock();
+ }
+ 
+ /*
+@@ -896,9 +899,9 @@ static struct svc_xprt *svc_tcp_accept(struct svc_xprt *xprt)
+ 	slen = err;
+ 
+ 	/* Reset the inherited callbacks before calling svc_setup_socket */
+-	newsock->sk->sk_state_change = svsk->sk_ostate;
+-	newsock->sk->sk_data_ready = svsk->sk_odata;
+-	newsock->sk->sk_write_space = svsk->sk_owspace;
++	WRITE_ONCE(newsock->sk->sk_state_change, svsk->sk_ostate);
++	WRITE_ONCE(newsock->sk->sk_data_ready, svsk->sk_odata);
++	WRITE_ONCE(newsock->sk->sk_write_space, svsk->sk_owspace);
+ 
+ 	/* make sure that a write doesn't block forever when
+ 	 * low on memory
+@@ -1492,12 +1495,12 @@ static void svc_tcp_init(struct svc_sock *svsk, struct svc_serv *serv)
+ 		strcpy(svsk->sk_xprt.xpt_remotebuf, "listener");
+ 		set_bit(XPT_LISTENER, &svsk->sk_xprt.xpt_flags);
+ 		set_bit(XPT_RPCB_UNREG, &svsk->sk_xprt.xpt_flags);
+-		sk->sk_data_ready = svc_tcp_listen_data_ready;
++		WRITE_ONCE(sk->sk_data_ready, svc_tcp_listen_data_ready);
+ 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
+ 	} else {
+-		sk->sk_state_change = svc_tcp_state_change;
+-		sk->sk_data_ready = svc_data_ready;
+-		sk->sk_write_space = svc_write_space;
++		WRITE_ONCE(sk->sk_state_change, svc_tcp_state_change);
++		WRITE_ONCE(sk->sk_data_ready, svc_data_ready);
++		WRITE_ONCE(sk->sk_write_space, svc_write_space);
+ 
+ 		svsk->sk_marker = xdr_zero;
+ 		svsk->sk_tcplen = 0;
+@@ -1598,13 +1601,7 @@ static struct svc_sock *svc_setup_socket(struct svc_serv *serv,
+ 	svsk->sk_ostate = inet->sk_state_change;
+ 	svsk->sk_odata = inet->sk_data_ready;
+ 	svsk->sk_owspace = inet->sk_write_space;
+-	/*
+-	 * This barrier is necessary in order to prevent race condition
+-	 * with svc_data_ready(), svc_tcp_listen_data_ready(), and others
+-	 * when calling callbacks above.
+-	 */
+-	wmb();
+-	inet->sk_user_data = svsk;
++	rcu_assign_sk_user_data(inet, svsk);
+ 
+ 	/* Initialize the socket */
+ 	if (sock->type == SOCK_DGRAM)
+@@ -1761,6 +1758,19 @@ static struct svc_xprt *svc_create_socket(struct svc_serv *serv,
+ 	return ERR_PTR(error);
+ }
+ 
++static void svc_sock_reset_callbacks(struct svc_sock *svsk)
++{
++	struct sock *sk = svsk->sk_sk;
++
++	/* put back the old socket callbacks */
++	lock_sock(sk);
++	WRITE_ONCE(sk->sk_state_change, svsk->sk_ostate);
++	WRITE_ONCE(sk->sk_data_ready, svsk->sk_odata);
++	WRITE_ONCE(sk->sk_write_space, svsk->sk_owspace);
++	rcu_assign_sk_user_data(sk, NULL);
++	release_sock(sk);
++}
++
+ /*
+  * Detach the svc_sock from the socket so that no
+  * more callbacks occur.
+@@ -1768,15 +1778,10 @@ static struct svc_xprt *svc_create_socket(struct svc_serv *serv,
+ static void svc_sock_detach(struct svc_xprt *xprt)
+ {
+ 	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
+-	struct sock *sk = svsk->sk_sk;
+ 
+-	/* put back the old socket callbacks */
+-	lock_sock(sk);
+-	sk->sk_state_change = svsk->sk_ostate;
+-	sk->sk_data_ready = svsk->sk_odata;
+-	sk->sk_write_space = svsk->sk_owspace;
+-	sk->sk_user_data = NULL;
+-	release_sock(sk);
++	svc_sock_reset_callbacks(svsk);
++	/* Wait for callbacks that have already loaded sk_user_data. */
++	synchronize_rcu();
+ }
+ 
+ /*
+@@ -1788,9 +1793,16 @@ static void svc_tcp_sock_detach(struct svc_xprt *xprt)
+ 
+ 	tls_handshake_close(svsk->sk_sock);
+ 
+-	svc_sock_detach(xprt);
++	svc_sock_reset_callbacks(svsk);
+ 
+-	if (!test_bit(XPT_LISTENER, &xprt->xpt_flags)) {
++	if (test_bit(XPT_LISTENER, &xprt->xpt_flags)) {
++		/*
++		 * tcp_child_process() invokes a listener's sk_data_ready
++		 * without the listener's socket lock, so lock_sock() does
++		 * not exclude that call.
++		 */
++		synchronize_rcu();
++	} else {
+ 		svc_tcp_clear_pages(svsk);
+ 		kernel_sock_shutdown(svsk->sk_sock, SHUT_RDWR);
+ 	}
 
 -- 
 2.56.1
