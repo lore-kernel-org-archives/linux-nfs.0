@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790577;
-	b=NVPylLg66oLmP7sba+8v8FYf5Gvut98OR55usv0Ah3r1155fEoZyuvYtO248OCQYolju
-	 wAM6Et/MjVzlKAV6bBrH9yGl7dWNBThT2CDZtziXcQRPz7mJXMgQU+kbis+Hc63bo88N4
-	 H6ISoBvkOtyzXVghbHXz+teSVq7pAlRGMxDa2jWgMdUhLgtAKpy+cAlGXVgmLu2yiGtBT
-	 sHZ4Ix9hKMJDWoUbdlgSLxymLR7Cux/ntfmLVXACRIXostESeY+D2CYORAMagKlG2suxQ
-	 oC9g63fXiGhQ8F7qAoLTo7qq/pueiqBuJXK+4UQ2z+0BlTf0qzv0TiBECUxiovqypCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=V/jSME3hmipcGjoUm7W35FBU9TQr4/tP+7LdThjCpnE=;
-	b=nIR0rvMLfdYC9Q7nexun2MUgTLGwVs3Pj2KzGgow6eM65WUv/WgGBSqTpVu/Z1vs+QeM
-	 aJ4779KuEwkNO8bqSnO/N67OutBqiW7VlWJORQFYugbYiPgGTRdn+QoHLZka2HSCRAK6q
-	 BHqgPamltVXCnJbhfPIcFaUx3aRo3LbliJvRO3/v3fSSPJnWBzoZo+HpPXZwtVRzI7BUp
-	 Mn1FowcmSP5NayTWAYeWfWnE00r0LWMSUPUgOcaly/1wjwpY2/dlzQHW/BkOH1vZTFWU7
-	 EmSdLmmNU02pbnpMMIbdBjoExY1AetnpHFIOf3KguKS06viEXRd9Aed+9TegqDoja3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuUAcOfd;
-	arc=none smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798812339;
+	b=efKD4eE9EsG+3+XqV46PXGDGT0vBRDKfVrSFrpAyJ3RZX1+hQCIiw98gDax/vJ0/BRG2
+	 arQDq3b8wTVCLbzRgV1EOJZ/EzLrZTC9CQE1QvwSSs7LTTguWvPmU1WDnRz81yAzpfxgL
+	 QqQkV/QrGZZGo0YTxxusDCOeIQMNNkxZe5NoXRfKwrLgyX+hdDqkNCKWbxHOQGejkZO/E
+	 QqyULnn3jhI+tMVGxQjWyuKyDoNp5waT232YaGmFsu0OmDvkyTSoNceZGQJBfT9UwjC9U
+	 89zA7I/nnX8qzOAdonM2U2/V7tnQPZtADb8lffzgS7sEDDu9Q2FOkAEAN/YPtuqif0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812339;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
+	b=P29GG8V5nzPHDbo4oyUUJZngEMoBBaVdT7hH3n4oMpk3iCA6XeFaf2dR61iOByHzCHLU
+	 OD9uLzMDHdxrCmQyDfaPkJ9OSg6OPawd0BFU2FidPjXmx2noZEJ4d6YA1ClckPHiauq3m
+	 jCqpHJZ09ORQTnu6ZFaOooQgDq91wjqUdWFEFm2up7TDbICqfiUjcxBb3Ug+O0MvUdcl4
+	 OOuv9VK4gvtTI3M68nJSWMwKu8zDNyoVvc853VCRXXQbH8fvh8C+J+QaoDZpHkseeTf6+
+	 rjt+c3/jIu6P5p4eg5vSWYt4wHD5QczuRLll98za7HcfLdr6+pSvuiC8GdfkXHxQSgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9gLKeHX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3161606A68A;
+	Fri,  1 Jan 2027 14:05:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9gLKeHX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798812338;
+	b=tYSADYR6skS9bGCyQiA1vCTMPUalcFkDYAjyZzOC1KiItSrzm1ReUvl8A+h/WpWKTVgM
+	 Gr4BK/wcNthcrAIu3EjXmhZkl3nCd3JJtASUlRJ2bg969GlFc0aXcGcBX3dY7aFodg3Yp
+	 /YZHM5QoHNgAToMcLf+d4PhEN9LxAknniILWmmcOB2trH6mzNUYhb/vC2MEZKuoND7KTc
+	 tMbID56x3ScXqbC21BiXs/bVXLNjGVjwcSVfBuj1kHZ42GWh99HEkAFhIATd8EM9gX75H
+	 UkqZ+8CM6VC6xJLjmFVM7SBwPu5XdPydt/Z1bjwe1pkWmZtCfWwrTEh7pQGiX3p5VOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798812338;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
+	b=w4Pzp/IYRL6yy/hEyd5akSgWacAazOvsGM3+jNyMbb84JCwaRKKvP/uflC1AxP53are5
+	 6hx+zAepmAyxmKFgLNJsseg4NQl9xuBiAmS5HGDvuMkyYtQQxsXFARl0Hcijaa6MwvVaU
+	 Kgsjbpo0BYd++oECsfGF4LcjTRuXBPgyvGcTte2d2qYPuGl+rmTB1yikNowxfNtOTpdM0
+	 6wHz+FQf9bFCadLuWoV8dJMnazKrU3n+MjpdhXkd5axYWZglXckGYQVR+METF4AOf59Ps
+	 VR+oMJlOV1r/ONU8FwpOb9Q7PbpuU1CfBFbxgsnWzFsdgGuynhQwiLHnYP0gPZStb6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037B5606A31F
-	for <linux-nfs@vger.kernel.org>; Fri,  1 Jan 2027 08:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuUAcOfd
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c5c37147b6so6099335e87.2
-        for <linux-nfs@vger.kernel.org>; Fri, 01 Jan 2027 00:02:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790575; x=1799395375; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V/jSME3hmipcGjoUm7W35FBU9TQr4/tP+7LdThjCpnE=;
-        b=AuUAcOfdSkYAMUdWsG2DwQS8irZg7R5xtAROmCdVjQf5jMtmHbGrLpMNcmkGe1fB1d
-         DtMDyNINuEUsdR2osKLwWyCZHIgIXDCFhgXKMBJOHSUCwKMkueIHJIQgGl3jZb4pzMOk
-         Lay8NXB2kPuiTkLTozRxSDM+xmzYbRZRXKFL2StnXtQQT0IhP3JJEiClZDWXOzrBRVAC
-         MFja5dvvKIw5Y0AojynsU+3+ARCiXeZ2bx5Mq1b6xX/qLldHzfkwco5tSBclU4QR18Xx
-         H70ULx+TsDO8J24VP7jJSlr8CZVIxrtec/h+7JnMcsZFYEtxM+AQ4hJSzRRmJwpzL3LV
-         GWsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790575; x=1799395375;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V/jSME3hmipcGjoUm7W35FBU9TQr4/tP+7LdThjCpnE=;
-        b=D4gpQZh7yTUNQec8SB0F7VYxWR0R6/bBCw/wWGwv0EK3RtARp2XIdbBXX3g9Fd7Re2
-         Biqi6w8h6F+QIj6Xfd0BZnWSCWYQdKCBOhhx3juhvkRFMivQ1UMRPXuCa3IOhybQYbRs
-         9P68sd2addQZaWOi4v2QBLt2TecNMHstcQR4FKOjbeXNtmaHLLw/KyUtSkPpUw1DenSg
-         AF0aqzCi33wV2UmVQcr3KNd7+AfvltxyhHtyOVYF6X3jN4VOJ86eXkShh9fKrji1BpOF
-         NOL1zkuoMvkBfMmn7vpCSubouJOwxlnD6xKOpawtG0r+EstS1A+LlBVQ9tcfeLxhXYkX
-         t5fQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXjBRnyEi3ePZEKF/ak1FxcNqW9Vwg4dHa6IIr6DrVaHVLi2ftVChzo0Cx5RAS6ZQHUhF7CugGabc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1QQGwKgi4tyEBTqtbPiuOOtabO+XxjhbYDv1CcVmLc00WOrdH
-	G/6LoDXMBKphlsoadTw+McCfZqq/usTH+3gDWkOkBrwAsRD3LzB7JeRn
-X-Gm-Gg: AZFdTZechoUK0GPE8o2ohrPiQXfaMxMHiUit8uuOyudT2Xt/VLURevZ1eDKEx11GmV4
-	W5cEkLn/9msdgmbuvjVE/ZKRxYk/UUaOcxM78+AtxV70AZLyv0SqLwMSXun03/SEm9hifn0nSjh
-	qHmKlGgpXTlhJghKXLZyXffCVXQLwjQInutKlIUW67EeIpbyaRNbgcELauV7BH+tsc01DJp8L5X
-	N7XzvkXwadlhtfQRxt3sFow231IEE85EhVEfOFJVi3kGu240CFInhQ1cIoPn1r6MzrTII5uwftt
-	C+IYyQ4UNAXw7kDA38dJWpC4gLhlGgP01aMcW+CYpj2nZpts5TLkC90yz3BnR4W/Rmkm2Mduyh7
-	pIaCI4p7yacMqek4Z3bkNUuEl+FyuMKEwPtY0sRfw+Q0KL5wrYWc6YCJZ9x3F+6bRuVyKV+Nmke
-	i5vLTZ05OczBiDU0bpFtqsztByKQz3y3J28pHTHNvwLliSslYHMYdhQ0CrWpYUaOQiO91hkKVmi
-	ouch7uAqH7MWdYENPkML+F0QZnCaEQDueqhay1dO/wZNqZTsfAb6lFp0kT36xrnXhkzilQcd0u7
-	3wCcjdWMDlb/ftU6oohAklr6CksFpV9QCARR8/8Wq0sjVq9Cfgs=
-X-Received: by 2002:a05:6512:2513:b0:5c5:c52c:de32 with SMTP id 2adb3069b0e04-5c5c52cdf95mr6778954e87.7.1798790575062;
-        Fri, 01 Jan 2027 00:02:55 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.02.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:02:54 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: stable@vger.kernel.org
-Cc: cel@kernel.org,
-	jlayton@kernel.org,
-	amir73il@gmail.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-nfs@vger.kernel.org
-Subject: [PATCH 6.1.y v2] exportfs: Release the get_name() directory file synchronously
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.564-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 470031F000D0;
+	Fri,  1 Jan 2027 14:05:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798812338;
+	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=K9gLKeHXBfDOGv+csrecPMVG2PZRzpmT/2BskQxKWfCSkoVCG0MSP6hLOqO1WPOMg
+	 S7FbE9/lbOWvQJqDsdYi0QGVJgcLKypUYAZr1oHsnvVfSr9gP2qzXCC3kuz8VAXYwv
+	 3SNYQALGIChILVmtfVWPXvDucD0AQfkH1A+mhX76rM8ndS2eOPzwYwIMbYs0y7qusw
+	 oghJRlLykAWSAm3jJb0EKwaTUk62RKHEm/vDQ59V6/6N/3eZAnQBo1rUND4hW461to
+	 s0EB91IrJE/rTHP3030hhEevp7GfIA8n/L3HZTNABnGcBQxCCW2D5QIPIf42mGlySl
+	 UTqSmMnnOADDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C749B550A1;
+	Fri,  1 Jan 2027 14:05:37 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Fri, 01 Jan 2027 23:05:36 +0900
+Subject: [PATCH v4 1/2] xfs: wait for direct I/O in the pNFS layout
+ operations
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -98,85 +83,87 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-xfs-pnfs-delalloc-eof-v4-1-60e8e2cb3dcf@samsung.com>
+References: <20270101-xfs-pnfs-delalloc-eof-v4-0-60e8e2cb3dcf@samsung.com>
+In-Reply-To: <20270101-xfs-pnfs-delalloc-eof-v4-0-60e8e2cb3dcf@samsung.com>
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Josef Bacik <josef@bacik.io>, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
+ stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798812335; l=2248;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=P68DOigDAC4sdzgFD3iwAv0vqnA4qmEFHX90Y6KAMSc=;
+ b=fr5mEmF+WVkm2HbO1qIoLh5gsXzn7Nui466PeKvV7uQK73fH7pZYS1/KKBtDcOs8kq2JEwNW5
+ oC1tmDmHs4UBSRxyxFQsMNF3kddiLRo6COegRIwfcx8CWDJZIbQ5Pfq
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-From: Chuck Lever <cel@kernel.org>
+From: Daejun Park <daejun7.park@samsung.com>
 
-[ Upstream commit 49184daab01674ca400cbef58ee101dba6dbbb9d ]
+Async direct I/O completion converts unwritten extents and moves i_size
+without the iolock. A READ layout can then describe finished data as a
+hole, and a LAYOUTCOMMIT can move i_size back over a finished append.
 
-get_name() opens the parent directory with dentry_open() and
-releases it with fput(). From a kernel thread, fput() defers the
-final __fput() to the delayed_fput work item. NFSD threads are
-kernel threads, and NFSD reaches get_name() through
-exportfs_decode_fh() whenever a file handle's dentry is not
-connected to the root.
+Wait for direct I/O after taking the iolock, as fallocate does.
 
-On a filesystem with more directories than the dcache retains,
-nearly every READDIRPLUS needs a reconnect. The deferred releases
-arrive faster than the work item retires them, and each pending
-file pins the directory's readdir state. On ext4 that state is the
-htree fname cache for the last leaf block read. A 64-thread NFSv3
-server under a parallel tree walk showed unreclaimable slab growing
-by about 90 MB per second, and the same workload on a 5.15 kernel
-ended in a global OOM.
-
-Commit 5ff318f645eb ("nfsd: use __fput_sync() to avoid delayed
-closing of files.") stopped NFSD's own closes from feeding the
-delayed_fput queue but did not cover the exportfs reconnect path.
-
-Release the file with __fput_sync(). get_name() opened the file
-itself, read-only, on a directory, so __fput() involves nothing
-that could wait on the caller.
-
-Note for LTS backports: Kernels before v6.6 need the __fput_sync()
-call guarded by current->flags & PF_KTHREAD, with a plain fput()
-otherwise.
-
-Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
-Cc: stable@vger.kernel.org # see above, needs adjustments for < v6.2
-Reported-by: Danny Pidutti <danny_pidutti@hotmail.com>
-Closes: https://lore.kernel.org/linux-fsdevel/DS4PR04MB9846BA3C16BC5ACED8B589228D952@DS4PR04MB9846.namprd04.prod.outlook.com/
-Tested-by: Danny Pidutti <danny@lightningiq.io>
-Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
-Signed-off-by: Chuck Lever <cel@kernel.org>
-Link: https://patch.msgid.link/20261008140903.2784-1-cel@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ jiawen: Guard __fput_sync() with PF_KTHREAD as required in 6.1. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Suggested-by: Christoph Hellwig <hch@lst.de>
+Fixes: 527851124d10 ("xfs: implement pNFS export operations")
+Cc: <stable@vger.kernel.org> # 23ba20ef280c: xfs: take the invalidate lock while mapping a pNFS layout
+Cc: <stable@vger.kernel.org> # 855abf2cf8cd: xfs: test for realtime and reflink under the pNFS locks
+Cc: <stable@vger.kernel.org> # e735d7fcc69b: xfs: take the MMAPLOCK in xfs_fs_commit_blocks()
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-v2:
-  Resend through git send-email after v1 arrived with wrapped
-  patch lines. The diff and commit-message body are unchanged.
-  Restore the exact upstream title in the subject.
-v1: https://lore.kernel.org/r/nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com
+Tested with a new pynfs test. I/O was delayed and a cached read was kept
+in flight to widen the race. The client ignores a recall, then commits
+blocks past its layout. Without the series, 614 of 981 finished direct
+appends by a server program lost data past the new size. With it, none
+of 681 did.
 
-Backport validation: A 6.1.196 QEMU probe called get_name() from a kthread
-and observed the final __fput() before return after the fix. It did not
-measure NFSD slab growth under sustained load.
+A READ LAYOUTGET during a direct write returned a hole without the
+series. With it, it waited and returned the data extent.
 
- fs/exportfs/expfs.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+nfsd samples i_size before it calls ->commit_blocks, so the LAYOUTCOMMIT
+reply can still name the smaller size. That needs a separate nfsd patch.
+---
+ fs/xfs/xfs_pnfs.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
-index 3204bd33e4e8..2ebdf2cc26ca 100644
---- a/fs/exportfs/expfs.c
-+++ b/fs/exportfs/expfs.c
-@@ -337,7 +337,14 @@ static int get_name(const struct path *path, char *name, struct dentry *child)
- 	}
+diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+index de7b8ac884..f278969caa 100644
+--- a/fs/xfs/xfs_pnfs.c
++++ b/fs/xfs/xfs_pnfs.c
+@@ -159,6 +159,9 @@ xfs_fs_map_blocks(
+ 	 */
+ 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
  
- out_close:
--	fput(file);
-+	/*
-+	 * @file is the read-only directory opened above, so __fput()
-+	 * cannot block on anything the caller holds.
-+	 */
-+	if (current->flags & PF_KTHREAD)
-+		__fput_sync(file);
-+	else
-+		fput(file);
- out:
- 	return error;
- }
++	/* Wait on dio to ensure i_size and the extent states have settled. */
++	inode_dio_wait(inode);
++
+ 	/*
+ 	 * We can't export inodes residing on the realtime device.  The realtime
+ 	 * device doesn't have a UUID to identify it, so the client has no way
+@@ -327,6 +330,9 @@ xfs_fs_commit_blocks(
+ 	 */
+ 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
+ 
++	/* Wait on dio to ensure i_size and the extent states have settled. */
++	inode_dio_wait(inode);
++
+ 	size = i_size_read(inode);
+ 	if (new_size > size) {
+ 		update_isize = true;
+
+-- 
+2.43.0
+
 
