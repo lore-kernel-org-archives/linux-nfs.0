@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798832390;
-	b=JJ4zYHYyh3Ua+bBtUOO+xuLlS872KJZqAynQR3Uu1eNHK19Rf37VrjyfZLHe0Vbzp2LQ
-	 cj7VSJDE0L7Z7k9kMbxoIDXEFrDfUcBR4Ahe2tCtDJZCUpIzF+ivCpbgjDFDhdKcY6x6t
-	 xl1Ixsa5uZ4QqSuoRAxFiY4UsulfDVNwbctjpx29rbN4mrM/XGj0UxxRyDoqpAkuenT+E
-	 +zWAfWJ3HgegmvMCx33heNkQr0pViMFiXaJb9NthHbHgdSxK80D01oCa7IwaPn6MyXZp2
-	 aKaIqSvapOaLF9FvsKvO8dHzjlmX0ub8HYB/DMXVAEpDn73DJVIcfJfni71qNj+miUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832390;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
-	b=KhnnvZmDvA2mwcWvXcO7S+d3tCHoUGpCYj2NBN0GGhSM9mH2ZojRCqQBOv0lg14gFTkh
-	 EiCy/UE2+KW5YH4B5Xf24cAdGpSR3xbKEg++saF7G4bDq7BG+aCBH7+1lUwd5+IWzbizQ
-	 juugprwUpGl3oG3UQqKJPZ8sYNPdiS8/BOKGF3H7lNwSAwtKjjG47k8i4FkK+JP9RJdJ7
-	 2Jyirs+0wyhmf4c3CidLXm6Xc5hKKGezWOg+4VWjFDFNYHa/se00mW9klIMMvHFKIf7j7
-	 6/LuT25VnF7WAu4Xo2V1o9Gq5MojWPXlzmk0XRfqJsLoloDj6EdU7vZB5sx6kGokG3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh1LlXYB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798842013;
+	b=1XIj18E1goxQ4nA4pf0TbY8xvVOcjsm0g+bSryaonIvl+deNpdMLMWQq+tSTMgfyKhiq
+	 p7UXBhzDb9pTshb59zhhO/YSBO8pElVxKBD/2MdC6vB49FHwOD7BQCH80QUEK1HKiz8TB
+	 46HiJ1m+0EaNNgc2uWVAk4IVosR19ZJTXyv7A/KhCq2Dn+jzVZMVZEAh1sZyH2VlysBN5
+	 pmAJ0hzoD9XH9/vU5lbJO97HWtBwk7ECFtUS+jaHac+zWn6DgvLEEKpFEoqdCk5IibSRp
+	 rXJDYVhIUdfIcZRV7I1eAISQngxBT3+VcfZl7YSNJgXvoWPfM9zHaruqwI77Lrd8fjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842013;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=rQVRNcDeTN1s//GX0sYrPlfgZthtONlelvcSGHi/gC4=;
+	b=GqPqLQjFCIjpuZYpFa8d7/HLBmaZc8mnPYi7JPEDZoRWDQXffE8lP0L0cn+Dcd7udZfZ
+	 0bpQxgnEn+euR1QUWtHrk8cIBgmhWYqvIDPGyT85MmMapsWmlOhcfifCld55hm8MfvOf+
+	 Qq6HrZGk0M/xr8UJ2jiHb6LczvQZ3KiAKBD2qFKgDtxwyOXqmaVKXJCep6JMs0AL79yYr
+	 HTnZUPmSskvUMY2cOvXeJlNtNAz2wUL/QHlLD8hGaJpxd6gDdxZ/uV0G1IKmWpXieXMKx
+	 LxNc+X2BbH0gbXhE5/oIURXUDmB0zcAVmicqav1zL17JeSgVnsdOvMeQXxO+WYKrT5w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVVDH4oa;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BD5606A689;
-	Fri,  1 Jan 2027 19:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D012E606A31F;
+	Fri,  1 Jan 2027 22:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh1LlXYB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798832390;
-	b=YTHKZe8Nh/1fb/3dxlvU3NA0X2dtbeMz+G8NHx8PI4wM3IM+pUK/sBtSW/XHBS1OtK+N
-	 Fe3qu0ndlXaLAnHZQUP4N+u7vXp+xavcxe/ttEk4LdtSQGS47/NvsbEnVKhJUFUrHr9hD
-	 hpdBPrzYhcIORXZUcjDbwSv/5Ot8oOliR8NlwuOzAznqmyAaC/Sx8Z/jp5aKYjWOkLHMI
-	 3oyULa8azTD4EsHNHcjnTlA1luJrZnWN36yg4kMNttDzTZ4iZxvS1Siu8k1P7PYt+Ppl4
-	 gFnYF71keQlBY6ioXrKApiGvrCTrFXMUChnaD71VcntvH3D0eRxK4SyiEqNIGrYEgeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798832390;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
-	b=IKFqp2+2qSXej2j8WTW1jn3PA7O45h3pPgQHfX8OapkPc5vzUGpkQEnmjD3M+tpCRisV
-	 zeujNPqjgGF6ohXhWaXVDj23YEH3wqZXI+2DbwEjKX3SNwTqHGSquTikVeQlAmwGEg1N+
-	 76iPMacaVxZq3TqzPP2V18QUtjdmBaU+JEhB+mOCudVvHJeSUeoWveKEJWgFEYP966ivy
-	 c+Uk0IjcLwEskGVH6hpPr/mo8lNfaFw3k7prLWsPhgU3XWAOCnYo0FZ07wdG9yt/XEPUH
-	 FXRCNEyE5RgHQd1J/kG1fxyoK6hEdvcAJoLeMGwrJvIKDHnGRs3MjLSZZjBOCqXE03Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9C731F000D0;
-	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVVDH4oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9681F000CA;
+	Fri,  1 Jan 2027 22:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832390;
-	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lh1LlXYBxkK6WZb1uaBaARkBSN3VFRQ7NfF8yxBQhKHkLDsX29Jwc8CB8GFoWqbMP
-	 hybiv12Qp9a2DnWDzXod7TCVcuYY6Ev4VtK6UigrB51BTQTy84aTv8z1qICM7ZQjop
-	 /DHztoQlsBDOtTTluJKpVqTLrfyZRtT2cNYP6M6MROaDOSCbg4nLrak9ON2fCpR1B/
-	 Ha6UDb3wpHq24LMP8Za5jDrQxW+7RldcCdthNUjlzG3YuDo7HzJuCXDW4ED5bHaAjO
-	 nwPqiTMuUbQxqSt1EAaF5urBh4apzN16RDdW06mC45tRf74cxxGsfqZslKY6c7VB2N
-	 a9QqBTKwBypiQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55AFE551B4;
-	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 19:39:38 +0000
-Subject: [PATCH 2/2] NFSv4: Do not merge clients with different transport
- security
+	s=k20260515; t=1798842013;
+	bh=rQVRNcDeTN1s//GX0sYrPlfgZthtONlelvcSGHi/gC4=;
+	h=Date:From:To:In-Reply-To:References:Subject;
+	b=oVVDH4oadYlFpJNxMdKVwrS2xsXhuiOqZr+210igecrktB7fot8vCCFeAkgNYuzF8
+	 2R7lZ+X/AZ8VAMlJ76nUT4b8RcCYjuHN8+hxRE2927LcQ62zOB778x9E9iDnKbtCC/
+	 G5o8/1Me+ixX5Ye2KSsVsMGJymJPjcDqh5mpUqqav76thj4OQg8yB9OJtjOZA6d9Qq
+	 YXuTCBEvimbgN3zpqBSvS1BeIiD94wfMWPnYGRATRYemS1MXF0KDSrClCzt5dqyttI
+	 mlV3UdvnA2YP65BC+hRan70NSNbt5mTjv2e2BnWafzDeDMS5YEI/1Zi0FhwPSv6TTV
+	 YeKx/hjeI5YlQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 81198F40066;
+	Fri,  1 Jan 2027 17:20:12 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 01 Jan 2027 17:20:12 -0500
+X-ME-Sender: <xms:nCY4ayQMV785Nlh7Aesni15o2KY43QXLXLBkksUNZ09zgrcqaHm9KA>
+    <xme:nCY4aylXt_GZ-Ibs6V7VrL5lW1fdxClEnkTmBRZhRLgh9enhNvdrypGf7HNdZlSE0
+    MDXIVtB4Ra2EWEmAoQ3Vs7rRgQuzWj1MQoDmoHDRj63XAwuAi17VA>
+X-ME-Proxy-Cause: dmFkZTE7tqqBl6BX5ViLhr17QKK1IVA3XpCJeuLh4iCdt2oY/9gCsmKNyU+eFp5V7osxG5
+    hbqJbF1Ns5cRgDDyg69MuLfTvx7mpQu+XayESvpXhEyurdRtLZznMoKyOagBF2WuD5m+58
+    FK4vujFCEnuss01VNW098gcSbGhRe5svfGB5C2NTDP1wWpRnjO8YiXOHjFCDpz0ZGUNs3V
+    Fafo+1fZ6i0qOZQMMv78mnh83QBuuY572vL1whb4/nNBm2SiEKriZowwwKNSV0qYSB1S1u
+    AHXXwdOTsrNA9GtCMJ21HkPIVTFG44eRr/8HJekl5EusSbI//MUIWNj2G9vggURYaAd8lP
+    2xcCgqyP+0CbrRCnkTCwkDyP/jm8ztStQIazwV8NdbpaAGe8nh4VFkM6s8O0kcTEWAFAQ+
+    yiKyrf1KRRJ3uZrZW9vkXvoAWPWsXOriZx2olqaJCe/UVPJm1bbHbINFzZfMnYqQPQbPJf
+    30UZOhHmBGI05fXazwCUpayKP3k5hado9vVPVmPxVC+DgSb/OB2zUPp3McGOM8GUfShhvV
+    PN57LXHDDGDDnSGnl1cbRLdcwmIEkKnS7c8HnbowYQbbsQbEDoRJV9lsq4d2cuJleTRyQP
+    bLf0xjUxutJR/GKA30h2NItuZySueOKPrt9neY0uuw7C7sQ9asj4o0q6xF2g
+X-ME-Proxy: <xmx:nCY4axl6D0-fVJRR9Cc6vgiLKy8QT-Ycp4I4nYZ4C-ovlP4ZFgvZIQ>
+    <xmx:nCY4axJe7WtuEQvBKFzW8r_RYFwM-fYAxr50svAmPp_GyiW9Z5M8EA>
+    <xmx:nCY4a2zswWanHQXKzgnrIb1FyxuLyiXuz8ntpA9SV1m163Fw5ev3iQ>
+    <xmx:nCY4a5upXEiMKLNBNPY0Jpq4HbcbBFQjxPSl3P6rTLE2Qf5vpHeNQg>
+    <xmx:nCY4a1uBNwkbI9NoNLZRMa5gZdqwPsINQgdNxPOedRJniOYgCjaCu8Xb>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 631C57839AC; Fri,  1 Jan 2027 17:20:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -83,153 +77,140 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-nfs-xprtsec-merge-v1-2-fbbeaa262370@jamessawyer.co.uk>
-References: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
-In-Reply-To: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
- Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=4259;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=Hi338OzOWvgFhP4CtZQCthKnZ0H7P/6IY26mn5OF5PM=;
- b=aeWrPLDW+knnM0XDiEIfSkQJv2MuPWFb4hdHDLnfw91D+pUJOug9+5CKMIZnUkDASokcyeady
- ehD7+58Oa7XCupSyGt1B39mf+NpTEYRrZGOylyEjmNPG2Z1WYUXDalf
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
-
-From: James Sawyer <james@jamessawyer.co.uk>
-
-nfs_match_client() compares the xprtsec policy and the certificates, but
-trunking discovery runs later and does not. Two xprtsec=mtls mounts of one
-server with different cert_serial= values end up on one nfs_client, and
-the second mount silently uses the certificate of the first.
-
-Move the comparison to a helper and use it in the trunking walk as well.
-On a mismatch fail the mount with -EPERM. Keep the client ID in that case,
-because the older nfs_client is using it.
-
-Two such mounts of one server now fail instead of sharing an identity.
-Making them work together would need an owner string for each certificate.
-
-Fixes: fb2cba0854a7 ("NFS: Check the TLS certificate fields in nfs_match_client()")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
- fs/nfs/client.c      | 10 +---------
- fs/nfs/internal.h    | 11 +++++++++++
- fs/nfs/nfs40client.c |  8 ++++++++
- fs/nfs/nfs4client.c  | 11 +++++++++++
- fs/nfs/nfs4state.c   |  1 +
- 5 files changed, 32 insertions(+), 9 deletions(-)
-
-diff --git a/fs/nfs/client.c b/fs/nfs/client.c
-index 400539cdb0ecb..33315339a238f 100644
---- a/fs/nfs/client.c
-+++ b/fs/nfs/client.c
-@@ -355,16 +355,8 @@ static struct nfs_client *nfs_match_client(const struct nfs_client_initdata *dat
- 				continue;
- 
- 		/* Match the xprt security policy */
--		if (clp->cl_xprtsec.policy != data->xprtsec.policy)
-+		if (!nfs_match_xprtsec(&clp->cl_xprtsec, &data->xprtsec))
- 			continue;
--		if (clp->cl_xprtsec.policy == RPC_XPRTSEC_TLS_X509) {
--			if (clp->cl_xprtsec.cert_serial !=
--			    data->xprtsec.cert_serial)
--				continue;
--			if (clp->cl_xprtsec.privkey_serial !=
--			    data->xprtsec.privkey_serial)
--				continue;
--		}
- 
- 		refcount_inc(&clp->cl_count);
- 		return clp;
-diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
-index b1f7ed6730732..e9351d02f6c79 100644
---- a/fs/nfs/internal.h
-+++ b/fs/nfs/internal.h
-@@ -92,6 +92,17 @@ struct nfs_client_initdata {
- 	rpc_authflavor_t authflavor;		/* Auth flavor to use for DS connection */
- };
- 
-+static inline bool nfs_match_xprtsec(const struct xprtsec_parms *a,
-+				     const struct xprtsec_parms *b)
-+{
-+	if (a->policy != b->policy)
-+		return false;
-+	if (a->policy != RPC_XPRTSEC_TLS_X509)
-+		return true;
-+	return a->cert_serial == b->cert_serial &&
-+	       a->privkey_serial == b->privkey_serial;
-+}
-+
- /*
-  * In-kernel mount arguments
-  */
-diff --git a/fs/nfs/nfs40client.c b/fs/nfs/nfs40client.c
-index f44d68faea937..0a249642242e6 100644
---- a/fs/nfs/nfs40client.c
-+++ b/fs/nfs/nfs40client.c
-@@ -149,6 +149,14 @@ static int nfs40_walk_client_list(struct nfs_client *new,
- 		if ((new != pos) && nfs4_same_verifier(&pos->cl_confirm,
- 						       &new->cl_confirm))
- 			continue;
-+		/*
-+		 * "pos" does not have the transport security that "new"
-+		 * asked for. Fail the mount instead of using it.
-+		 */
-+		if (!nfs_match_xprtsec(&pos->cl_xprtsec, &new->cl_xprtsec)) {
-+			status = -EPERM;
-+			goto out_unlock;
-+		}
- 		/*
- 		 * But if the cl_confirm's are different, then the only
- 		 * way that a SETCLIENTID_CONFIRM to pos can succeed is
-diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
-index 440f8496b7176..0cfbe0c2783b3 100644
---- a/fs/nfs/nfs4client.c
-+++ b/fs/nfs/nfs4client.c
-@@ -623,6 +623,17 @@ int nfs41_walk_client_list(struct nfs_client *new,
- 						     new->cl_serverowner))
- 			continue;
- 
-+		/*
-+		 * The server takes both for the same client, but "pos" does
-+		 * not have the transport security that "new" asked for. Fail
-+		 * the mount, and leave the client ID alone: "pos" is using it.
-+		 */
-+		if (!nfs_match_xprtsec(&pos->cl_xprtsec, &new->cl_xprtsec)) {
-+			new->cl_preserve_clid = true;
-+			status = -EPERM;
-+			goto out;
-+		}
-+
- found:
- 		refcount_inc(&pos->cl_count);
- 		*result = pos;
-diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index 8cd178f1da4c0..a3ea9fbee33ee 100644
---- a/fs/nfs/nfs4state.c
-+++ b/fs/nfs/nfs4state.c
-@@ -2299,6 +2299,7 @@ int nfs4_discover_server_trunking(struct nfs_client *clp,
- 	case 0:
- 	case -EINTR:
- 	case -ERESTARTSYS:
-+	case -EPERM:
- 		break;
- 	case -ETIMEDOUT:
- 		if (clnt->cl_softrtry)
-
--- 
-2.98.0
+X-ThreadId: AOz4iAFdOcjo
+Date: Fri, 01 Jan 2027 17:19:52 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: sashiko-reviews@lists.linux.dev, linux-nfs@vger.kernel.org
+Message-Id: <9f7b70c4-c8ec-4a3d-a311-517830ee85d9@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-295035@kernel.org>
+References: <20261231-intake-v3-0-c2bdf11f6013@kernel.org>
+ <20261231-intake-v3-2-c2bdf11f6013@kernel.org>
+ <sashiko-outbox-295035@kernel.org>
+Subject: Re: [PATCH v3 2/2] SUNRPC: Protect svcsock socket callbacks with RCU
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
 
+
+On Fri, Jan 1, 2027, at 4:25 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] sunrpc: O(N) sequential synchronize_rcu() calls during
+>   multi-listener teardown
+> --
+>
+> commit 0f9251b2ce6a82a99f65c1b1055d6c7e5b27043e
+> Author: Chuck Lever <cel@kernel.org>
+>
+> SUNRPC: Protect svcsock socket callbacks with RCU
+>
+> This commit protects sk_user_data accesses in the svcsock socket callb=
+acks
+> with RCU and waits for an RCU grace period in svc_sock_detach() and wh=
+en
+> detaching TCP listeners in svc_tcp_sock_detach().
+>
+>> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+>> index 48c4c0ad720e8..fd98f057fa63c 100644
+>> --- a/net/sunrpc/svcsock.c
+>> +++ b/net/sunrpc/svcsock.c
+>
+> [ ... ]
+>
+>> @@ -1768,15 +1778,10 @@ static struct svc_xprt *svc_create_socket(str=
+uct svc_serv *serv,
+>>  static void svc_sock_detach(struct svc_xprt *xprt)
+>>  {
+>>  	struct svc_sock *svsk =3D container_of(xprt, struct svc_sock, sk_xp=
+rt);
+>> -	struct sock *sk =3D svsk->sk_sk;
+>> =20
+>> -	/* put back the old socket callbacks */
+>> -	lock_sock(sk);
+>> -	sk->sk_state_change =3D svsk->sk_ostate;
+>> -	sk->sk_data_ready =3D svsk->sk_odata;
+>> -	sk->sk_write_space =3D svsk->sk_owspace;
+>> -	sk->sk_user_data =3D NULL;
+>> -	release_sock(sk);
+>> +	svc_sock_reset_callbacks(svsk);
+>> +	/* Wait for callbacks that have already loaded sk_user_data. */
+>> +	synchronize_rcu();
+>>  }
+>> =20
+>>  /*
+>> @@ -1788,9 +1793,16 @@ static void svc_tcp_sock_detach(struct svc_xpr=
+t *xprt)
+>> =20
+>>  	tls_handshake_close(svsk->sk_sock);
+>> =20
+>> -	svc_sock_detach(xprt);
+>> +	svc_sock_reset_callbacks(svsk);
+>> =20
+>> -	if (!test_bit(XPT_LISTENER, &xprt->xpt_flags)) {
+>> +	if (test_bit(XPT_LISTENER, &xprt->xpt_flags)) {
+>> +		/*
+>> +		 * tcp_child_process() invokes a listener's sk_data_ready
+>> +		 * without the listener's socket lock, so lock_sock() does
+>> +		 * not exclude that call.
+>> +		 */
+>> +		synchronize_rcu();
+>> +	} else {
+>>  		svc_tcp_clear_pages(svsk);
+>>  		kernel_sock_shutdown(svsk->sk_sock, SHUT_RDWR);
+>>  	}
+>
+> [Severity: Medium]
+> Can calling synchronize_rcu() per transport turn multi-listener teardo=
+wn into
+> N sequential RCU grace periods?
+>
+> svc_xprt_destroy_all() -> svc_clean_up_xprts() calls svc_delete_xprt()=
+ ->
+> xpo_detach() sequentially for each transport.  In nfsd_nl_listener_set=
+_doit(),
+> removing a listener tears down all configured listeners (up to
+> NFSD_NL_LISTENER_MAX, 1024) under nn->nfsd_mutex, waiting a full grace=
+ period
+> for each UDP socket and TCP listener.
+>
+> The same per-transport wait happens under the global nlmsvc_mutex in
+> lockd_down(), and when the single shared lockd kthread closes listener=
+s via
+> svc_handle_xprt() -> svc_delete_xprt(), stalling NLM servicing for oth=
+er
+> active network namespaces.
+>
+> Could teardown instead defer freeing via call_rcu(), or detach callbac=
+ks
+> across all closing transports first and share a single synchronize_rcu=
+()?
+>
+> --=20
+> Sashiko AI review =C2=B7=20
+> https://sashiko.dev/#/patchset/20261231-intake-v3-0-c2bdf11f6013@kerne=
+l.org?part=3D2
+
+This finding has come up several times from other reviewers. It's a
+legitimate and interesting question, so I'd like to respond "on the
+record."
+
+The answer to "Can calling synchronize_rcu() per transport turn tear-
+down into N sequential grace periods" is "Yes, it can". That's why the
+series cover letter mentions the (slight) increase in NFSD shutdown
+time.
+
+While developing this series I prototyped a mechanism for handling
+transport tear down in parallel, but ran into a number of corner cases
+that began to make the mechanism complicated and unwieldy.
+
+The only transports that are subject to the grace period are TCP
+listeners and UDP sockets. Accepted TCP connections are not subject to
+the new grace period, and neither are RDMA endpoints. Thus the number
+of transports to tear down is not likely to be a significant number.
+
+I decided to defer tear-down parallelism until there is evidence that
+longer mean NFSD shutdown time is a real problem.
+
+
+--=20
+Chuck Lever
