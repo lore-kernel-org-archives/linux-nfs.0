@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798832390;
-	b=Y8e91CZxJLvOeF2z4sI0XWsm+LlmB3PDQMHeDU9fUJ6I7axxB3cRgze+qcLMdUojTImL
-	 oHDmljajJUme+Q3aDePlrJPkBVuHtkYqJgbuuNRqP1mKoPjD+x0gApyCaK0Cno+IkP0He
-	 pzzDoTvL8CPiFQIIFBeSyrWZlxCUlscJdtto936z6IguXGQqn9nFIJQpZ5Yg2JsFiyKkL
-	 158Ruq4xPmrdTkk5QT+mZkq2mFjj5gP4+YU6q9epg+6gHVrzM9EevShHpFkEzvnQffLlN
-	 HIVVK8xGwUJ+m8h1oMt5MqGD+R6qx1iyRZzS0iYfqlanxKFbLO2XeT7GXmAlYRy1uog==
+	b=JJ4zYHYyh3Ua+bBtUOO+xuLlS872KJZqAynQR3Uu1eNHK19Rf37VrjyfZLHe0Vbzp2LQ
+	 cj7VSJDE0L7Z7k9kMbxoIDXEFrDfUcBR4Ahe2tCtDJZCUpIzF+ivCpbgjDFDhdKcY6x6t
+	 xl1Ixsa5uZ4QqSuoRAxFiY4UsulfDVNwbctjpx29rbN4mrM/XGj0UxxRyDoqpAkuenT+E
+	 +zWAfWJ3HgegmvMCx33heNkQr0pViMFiXaJb9NthHbHgdSxK80D01oCa7IwaPn6MyXZp2
+	 aKaIqSvapOaLF9FvsKvO8dHzjlmX0ub8HYB/DMXVAEpDn73DJVIcfJfni71qNj+miUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798832390;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
-	b=2PkThUQX8x++WSQ6xogm1Mj0pLBGk3ESeGU2BfR0yHw6ZyH78i8zOCC/hg0Y7ULkBNMN
-	 m/eXCtcX5KntMu8hhYmk6pfgQ1EChlxUMh8jm+1nmlkdZrwNtHa0Hm+SYDnmOI7nZSoiJ
-	 Lrks/4j9KBxi8yws54htevCwfBab3NSmGGulunzqFZxGnw1N2EfVqJcrdgbDm82azUsrC
-	 vagDF7GVPtrbsueiPJY9XLnwTJZIvQ9vsRDSrYizsLo2BX7paQ1mitmFZK6/zpyCb2uq1
-	 iISUxCleFXilGi60SPIZc5pY85fysXui9sQsxt0RLgfOfxnDavRsY2pLmwrWqn6uROA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
+	b=KhnnvZmDvA2mwcWvXcO7S+d3tCHoUGpCYj2NBN0GGhSM9mH2ZojRCqQBOv0lg14gFTkh
+	 EiCy/UE2+KW5YH4B5Xf24cAdGpSR3xbKEg++saF7G4bDq7BG+aCBH7+1lUwd5+IWzbizQ
+	 juugprwUpGl3oG3UQqKJPZ8sYNPdiS8/BOKGF3H7lNwSAwtKjjG47k8i4FkK+JP9RJdJ7
+	 2Jyirs+0wyhmf4c3CidLXm6Xc5hKKGezWOg+4VWjFDFNYHa/se00mW9klIMMvHFKIf7j7
+	 6/LuT25VnF7WAu4Xo2V1o9Gq5MojWPXlzmk0XRfqJsLoloDj6EdU7vZB5sx6kGokG3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58RtCqx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh1LlXYB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42203606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BD5606A689;
 	Fri,  1 Jan 2027 19:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58RtCqx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh1LlXYB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798832389;
-	b=LHLjJnp/K/2lsUgnskxeuL51WJ4Nih6ILO+g7hu+Deift4EDjMfikIkJS9de2qz1H+lJ
-	 fuElJ+60Omf8g6//z79Y6e5fHGEVokZ2JsgNFBW61ddi6Ty91ru0W2pPCamhxrOLU2Iqk
-	 LOnNH+S9i+U3ZceM8HDh97wD41cyd24n3a2Qte7bjtx6WdnBajwJy3ZHl8TSiqJOCycbY
-	 9rFgZXo+4ngdnOZQNbe8dG9UBhdQ1SNepSNSKaBjj4G60YJpdbLdbE7k9Azbo4+OqjxXG
-	 De2uMuHWKHQT7y0ImxzQx5XjGh2E8MKUQSvyag6PdQMC1CjM2eaZELl2xr+MfVId+Yw==
+	t=1798832390;
+	b=YTHKZe8Nh/1fb/3dxlvU3NA0X2dtbeMz+G8NHx8PI4wM3IM+pUK/sBtSW/XHBS1OtK+N
+	 Fe3qu0ndlXaLAnHZQUP4N+u7vXp+xavcxe/ttEk4LdtSQGS47/NvsbEnVKhJUFUrHr9hD
+	 hpdBPrzYhcIORXZUcjDbwSv/5Ot8oOliR8NlwuOzAznqmyAaC/Sx8Z/jp5aKYjWOkLHMI
+	 3oyULa8azTD4EsHNHcjnTlA1luJrZnWN36yg4kMNttDzTZ4iZxvS1Siu8k1P7PYt+Ppl4
+	 gFnYF71keQlBY6ioXrKApiGvrCTrFXMUChnaD71VcntvH3D0eRxK4SyiEqNIGrYEgeQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798832389;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
-	b=YL13zTgmj7sR/l/301AlOlrK42OvcoXlysx3G/dt8m5p9karXt7jZNL/2laGr6Ev6GMV
-	 vbOq4lXRj9z0EwizfK6Ia6+AyNnzI09XSeMN1YdSV/eBozDIw13IRWm5omgNVhKzXdtQE
-	 8MoxlPcaAYUgE24B67wVW1pv10T9jD9PQL2DXWNNXWqParrSeeSLcTdhQbMSoBJs/Abs8
-	 /6WvVF2zxYVV+j24tRRkdIAhOj95VzAb5NAmQ8Fd72sVO26X6pd05GaFmyKDVY24B8v+o
-	 yilzfXYpFeUHoBOSfyS56dLPku9Trv4Nkj0w6zjVZ8iVaicgfDc9JO5Jy0YDyRQJM/w==
+	c=relaxed/relaxed; t=1798832390;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
+	b=IKFqp2+2qSXej2j8WTW1jn3PA7O45h3pPgQHfX8OapkPc5vzUGpkQEnmjD3M+tpCRisV
+	 zeujNPqjgGF6ohXhWaXVDj23YEH3wqZXI+2DbwEjKX3SNwTqHGSquTikVeQlAmwGEg1N+
+	 76iPMacaVxZq3TqzPP2V18QUtjdmBaU+JEhB+mOCudVvHJeSUeoWveKEJWgFEYP966ivy
+	 c+Uk0IjcLwEskGVH6hpPr/mo8lNfaFw3k7prLWsPhgU3XWAOCnYo0FZ07wdG9yt/XEPUH
+	 FXRCNEyE5RgHQd1J/kG1fxyoK6hEdvcAJoLeMGwrJvIKDHnGRs3MjLSZZjBOCqXE03Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 615E51F000CA;
+	by smtp.kernel.org (Postfix) with ESMTPS id C9C731F000D0;
 	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832389;
-	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=l58RtCqxHMfC6IQabRnKmtTALh7o0UkKAeWLuacS0bMmRuHyvWmGJyd01F7nAfr3D
-	 J+E7hy4sBenobGT8Ofp/wqwQ88e/y4O9Q96K88QSYpsCjfGMwfeYomCsO7XUlE+UmX
-	 bSeKlZaoN4vfZ3EshVMMlBcWbO4J6jo+hzCz3EHGQ6U3zgO2qNmC7cBM2M1xlWioF1
-	 j+UWGA+tJYbdL5xpRrERCeD27BRPGcjisqQ0JFdtMJLEC/q021z38YkRQTKUBDQH0/
-	 k6H7jX1s9hU1iPN7oeENR9u36xLg1DklP1Eg640Ygc3u4ku0seoPBcsv/DmF0PSXhR
-	 4IJUWdj+BByGg==
+	s=k20260515; t=1798832390;
+	bh=3e7lYp7vejBcg18NtmqsQOXhx6uwavV70BbLiHBuM1U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lh1LlXYBxkK6WZb1uaBaARkBSN3VFRQ7NfF8yxBQhKHkLDsX29Jwc8CB8GFoWqbMP
+	 hybiv12Qp9a2DnWDzXod7TCVcuYY6Ev4VtK6UigrB51BTQTy84aTv8z1qICM7ZQjop
+	 /DHztoQlsBDOtTTluJKpVqTLrfyZRtT2cNYP6M6MROaDOSCbg4nLrak9ON2fCpR1B/
+	 Ha6UDb3wpHq24LMP8Za5jDrQxW+7RldcCdthNUjlzG3YuDo7HzJuCXDW4ED5bHaAjO
+	 nwPqiTMuUbQxqSt1EAaF5urBh4apzN16RDdW06mC45tRf74cxxGsfqZslKY6c7VB2N
+	 a9QqBTKwBypiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B30C7551AA;
-	Fri,  1 Jan 2027 19:39:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 55AFE551B4;
+	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH 0/2] NFSv4: keep TLS mounts separate from other mounts
-Date: Fri, 01 Jan 2027 19:39:36 +0000
-Message-Id: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
+Date: Fri, 01 Jan 2027 19:39:38 +0000
+Subject: [PATCH 2/2] NFSv4: Do not merge clients with different transport
+ security
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -84,89 +84,152 @@ List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPhtIgkX0KsUHjaOuYJRdWwTx7
- qb18YOZ/ySFMJTq7CTBl5XXmODyjMLUxhGG+2Ty1pfWWWfioObYZFcEs0DS4NW7YFG2VdF5Sr9
- NMPDxb76bx/rpZoT9F6LrugHW5klBdQAAAA==
-X-Change-ID: 20270101-nfs-xprtsec-merge-5d1c0e7a94b2
+Message-Id: <20270101-nfs-xprtsec-merge-v1-2-fbbeaa262370@jamessawyer.co.uk>
+References: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
+In-Reply-To: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
 Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
  Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
  stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=2612;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=4259;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=sSG0j5IOM67HQqNJ13fTzQAF3ORJvkoAqA0uR3J2ruU=;
- b=0RJjCaEvOrp8J+n+KrntS+PtPl6BYMfJNGJQ0k9Vmerc2h6s1+45GZo0ULFUNOtoSohf3xEsB
- 16YQJyO4eNQCxNSYfaQVb5vQWxrdyD+nIE9K3CY11dzhfg8NNsk8g3N
+ bh=Hi338OzOWvgFhP4CtZQCthKnZ0H7P/6IY26mn5OF5PM=;
+ b=aeWrPLDW+knnM0XDiEIfSkQJv2MuPWFb4hdHDLnfw91D+pUJOug9+5CKMIZnUkDASokcyeady
+ ehD7+58Oa7XCupSyGt1B39mf+NpTEYRrZGOylyEjmNPG2Z1WYUXDalf
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Trunking discovery ignores transport security. If a server already has a
-plain NFSv4 mount, a later mount of it with xprtsec=tls or xprtsec=mtls
-succeeds, but runs over the plain connection without encryption.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-- Patch 1 gives TLS mounts their own client owner string, so the server
-  gives them their own lease.
-- Patch 2 makes the trunking code compare the transport security too.
-  Without it, two xprtsec=mtls mounts with different certificates share
-  the identity of the first.
+nfs_match_client() compares the xprtsec policy and the certificates, but
+trunking discovery runs later and does not. Two xprtsec=mtls mounts of one
+server with different cert_serial= values end up on one nfs_client, and
+the second mount silently uses the certificate of the first.
 
-Tested with a Linux server on mainline (arm64) and on the Ubuntu 7.0
-kernel (x86_64), by capturing the traffic:
+Move the comparison to a helper and use it in the trunking walk as well.
+On a mismatch fail the mount with -EPERM. Keep the client ID in that case,
+because the older nfs_client is using it.
 
-- Before: file data is readable on the wire in every run.
-- After: it is not, for tls and mtls, NFSv4.2 and NFSv4.0. Patch 1 alone
-  is enough for this.
-- Locks on a plain and a TLS mount survive a server restart.
-- With 60 mounts of one server, every second one with xprtsec=tls, all 30
-  TLS mounts now use TLS. Before, none did. There is one more connection,
-  and mounting takes the same time.
+Two such mounts of one server now fail instead of sharing an identity.
+Making them work together would need an owner string for each certificate.
 
-Two things change for users:
-
-- A plain and a TLS mount of the same export no longer share a superblock.
-  Each has its own cache, as with nosharecache, so a file created or
-  removed through one may take a few seconds to show in the other.
-- If a client crashes while holding locks on a TLS mount, and then goes from
-  a kernel without this change to one with it, or back, the old locks stay
-  until the lease expires. This took 73 s with a 90 s lease. A clean
-  unmount avoids it.
-
-NFSv4.0 and the case with two certificates were tested on mainline only.
-
-Not tested: servers other than Linux, pNFS, migration, and Kerberos.
-
-Patch 2 makes the second of two mounts with different certificates fail
-with -EPERM. Please say if you would prefer a separate owner string for
-each certificate, so that both work.
-
-I found these bugs and wrote the patches and this text with an AI
-assistant (Claude). I have a reproducer and can send it to you
-privately.
-
+Fixes: fb2cba0854a7 ("NFS: Check the TLS certificate fields in nfs_match_client()")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-James Sawyer (2):
-      NFSv4: Give TLS mounts their own lease
-      NFSv4: Do not merge clients with different transport security
-
  fs/nfs/client.c      | 10 +---------
  fs/nfs/internal.h    | 11 +++++++++++
  fs/nfs/nfs40client.c |  8 ++++++++
  fs/nfs/nfs4client.c  | 11 +++++++++++
- fs/nfs/nfs4proc.c    | 37 ++++++++++++++++++++++++++++---------
  fs/nfs/nfs4state.c   |  1 +
- 6 files changed, 60 insertions(+), 18 deletions(-)
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270101-nfs-xprtsec-merge-5d1c0e7a94b2
+ 5 files changed, 32 insertions(+), 9 deletions(-)
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+diff --git a/fs/nfs/client.c b/fs/nfs/client.c
+index 400539cdb0ecb..33315339a238f 100644
+--- a/fs/nfs/client.c
++++ b/fs/nfs/client.c
+@@ -355,16 +355,8 @@ static struct nfs_client *nfs_match_client(const struct nfs_client_initdata *dat
+ 				continue;
+ 
+ 		/* Match the xprt security policy */
+-		if (clp->cl_xprtsec.policy != data->xprtsec.policy)
++		if (!nfs_match_xprtsec(&clp->cl_xprtsec, &data->xprtsec))
+ 			continue;
+-		if (clp->cl_xprtsec.policy == RPC_XPRTSEC_TLS_X509) {
+-			if (clp->cl_xprtsec.cert_serial !=
+-			    data->xprtsec.cert_serial)
+-				continue;
+-			if (clp->cl_xprtsec.privkey_serial !=
+-			    data->xprtsec.privkey_serial)
+-				continue;
+-		}
+ 
+ 		refcount_inc(&clp->cl_count);
+ 		return clp;
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index b1f7ed6730732..e9351d02f6c79 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -92,6 +92,17 @@ struct nfs_client_initdata {
+ 	rpc_authflavor_t authflavor;		/* Auth flavor to use for DS connection */
+ };
+ 
++static inline bool nfs_match_xprtsec(const struct xprtsec_parms *a,
++				     const struct xprtsec_parms *b)
++{
++	if (a->policy != b->policy)
++		return false;
++	if (a->policy != RPC_XPRTSEC_TLS_X509)
++		return true;
++	return a->cert_serial == b->cert_serial &&
++	       a->privkey_serial == b->privkey_serial;
++}
++
+ /*
+  * In-kernel mount arguments
+  */
+diff --git a/fs/nfs/nfs40client.c b/fs/nfs/nfs40client.c
+index f44d68faea937..0a249642242e6 100644
+--- a/fs/nfs/nfs40client.c
++++ b/fs/nfs/nfs40client.c
+@@ -149,6 +149,14 @@ static int nfs40_walk_client_list(struct nfs_client *new,
+ 		if ((new != pos) && nfs4_same_verifier(&pos->cl_confirm,
+ 						       &new->cl_confirm))
+ 			continue;
++		/*
++		 * "pos" does not have the transport security that "new"
++		 * asked for. Fail the mount instead of using it.
++		 */
++		if (!nfs_match_xprtsec(&pos->cl_xprtsec, &new->cl_xprtsec)) {
++			status = -EPERM;
++			goto out_unlock;
++		}
+ 		/*
+ 		 * But if the cl_confirm's are different, then the only
+ 		 * way that a SETCLIENTID_CONFIRM to pos can succeed is
+diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
+index 440f8496b7176..0cfbe0c2783b3 100644
+--- a/fs/nfs/nfs4client.c
++++ b/fs/nfs/nfs4client.c
+@@ -623,6 +623,17 @@ int nfs41_walk_client_list(struct nfs_client *new,
+ 						     new->cl_serverowner))
+ 			continue;
+ 
++		/*
++		 * The server takes both for the same client, but "pos" does
++		 * not have the transport security that "new" asked for. Fail
++		 * the mount, and leave the client ID alone: "pos" is using it.
++		 */
++		if (!nfs_match_xprtsec(&pos->cl_xprtsec, &new->cl_xprtsec)) {
++			new->cl_preserve_clid = true;
++			status = -EPERM;
++			goto out;
++		}
++
+ found:
+ 		refcount_inc(&pos->cl_count);
+ 		*result = pos;
+diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+index 8cd178f1da4c0..a3ea9fbee33ee 100644
+--- a/fs/nfs/nfs4state.c
++++ b/fs/nfs/nfs4state.c
+@@ -2299,6 +2299,7 @@ int nfs4_discover_server_trunking(struct nfs_client *clp,
+ 	case 0:
+ 	case -EINTR:
+ 	case -ERESTARTSYS:
++	case -EPERM:
+ 		break;
+ 	case -ETIMEDOUT:
+ 		if (clnt->cl_softrtry)
+
+-- 
+2.98.0
 
 
