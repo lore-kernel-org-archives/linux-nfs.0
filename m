@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825370;
-	b=NTLCJ+ljHguDzUbg4kKzVdBLojLVjBFGqM8kv763pgV3mYS/kQRjsPk0OalYVC7AsjXV
-	 VoF22Qh+batuB1lX+msN0cWcWyz96tiyURvaRSFWlqpfL76VBRFDqjs1kkH00V/FAgiVt
-	 TOvIpQKA8l0bY3CxVd1uzl+gLvo/aUzBfgWfOxc+RsUKesJh7VJsJ8H5bnXKA8KSBSWFp
-	 hVWj1b5H53IrJiY9BjdqsyKYq/uz2jSsQmIr8L+Egq2Rq3W9BianMDQP8P4Pv3Uz5D3hX
-	 DrwAY8TjR6xBGDN/n7lH/DY/OZipZSPQEBu36ld2EK9gDAPe5r03CqjCvW2vvoqAP6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=MTpFGYT5N1WpRFD2FBapzobyuXjLhOxIxu7hrmvjxF0=;
-	b=WMA87M9o24v+dyITULqwcHZDOM2Y5G9Kj3Ce9r99hT58oY8cl1XS9McagGHrX30NtCuB
-	 aVCeOqVdKzI1Feik98zmoYI25/YpMJeYEvna5Ey78CslcR7ZVTKLmCCC9YatuD6U7QhNG
-	 sg55ll/86gi2B0BnMk0j6uRWIGPgjuGoo4L0JxA/1KaIYEm1luTsNiYtpDtQ1RK640u5+
-	 qkfTKQxH2wHp02u28rSfClQNEdMrd4eMNIJzxLY6CGG7YXJDkeYTzj+qUwqWxYrbjNrqS
-	 f4qeXpQrvEvE2iZUPRk6jOx8UXqzCkaIsx7bX6xu/OdDrPdlnOFxzT8NFn1ICBeUJxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kL5qfC2n;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798832390;
+	b=lzDQwMEWVJ6fGVJkbmkvWCHmPmUn8gEr0Fkov3staln5lB3p7CNjiF0ublkM3d+y2RQP
+	 p2JmvYlGjaMj+kWEoW7xnCJgUUxW4+4sYFpska+3MvMqoFnHOa3i0sVvS0ojRmPlTQbun
+	 lsG70ZZheTSqWPFHIci86osJVTgfI4xVBoCDDfgnD+ni5VbYo3S2Z+wHd+Txvqb30hdJy
+	 fZ1JP8WtJU8V7z7wtexbzUYOj2W/D7+z8EG4063uK6e3rQ4DQsBXrxT6EbVPc5lTftILD
+	 qMFWx2ch+7vfO2sI55oZ8a1H532LAsWr0cKsJj/dUeCsPyBZppFrU1E/YUqdncr1g7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832390;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
+	b=bZoGyns84lHMwB6/7kmU3pQieL/S7ISz5k/gU/pFrSe1BPL58V/zC4uYDu0+zl7XaVMN
+	 Y4O5J8AlMw7so2CcwNFQlEU6gixcyU7tAtE8tHp8E/Fo77u4hnAXez0B4xfYGZI4X3Qgf
+	 a7jf8oCkGE/Di1vu2KNc9mRbT4657cbGL/cCX6fugJZXCuSBTgd7sPUhFTp3eL6zBbcMA
+	 iB4VJSDnH+gCFP6ZO4N/GcMCbnfx1vpURdtc8Dp9sSJHBYa9GLZtOhb99QEm3y1rzXUuD
+	 WWlaGLrgd0vCN7CSkCpoksIxaRVqduM7EoUZlDs74XSSjJcIZozIVx1LNsuvVmC+BxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VVE/SBjK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D87606A31F;
+	Fri,  1 Jan 2027 19:39:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVE/SBjK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798832390;
+	b=M2v+T1dYf8VlVeG+FBqOic0Bs9CGZIIT7rl4kMxyHSjH/nL80shVX2ij3SJVZ9BeoXjI
+	 hHkNbr1Iuavei0qYnwMPfVumcvxS+G2PjW73KWzWbf6QYLv+u2HYQjvs1u5a+UyY3mvOG
+	 e5qMEBhhwAyZ8BwhY0pHrzeQvAAv1Hr/vJ2vPcVik+pWJgLRiKVYvx5aW2ct4d5vf3yC7
+	 j9lIdXDTsswmrKyE/NuECV6r0WwJbPFZNo11oRDBMLv4seeiPHHDdMvTOzr8gE9ZdKI1L
+	 tLRcxlwNH5MucnsbpC7sMJyjnB7BykRAMWVd036+615seXX2xL7kpBP8C54oMv9ACUQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798832390;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
+	b=1G7nsQJdNcGcf05MLTWNBnGLg+oGemjEDLWk68wYDWX1cauWXyOASint6GTP1vQ8xQrm
+	 WEeEBQcNb6EuA8Jj30HA2AVuLK+Dd61pvq9uBOUtWB7yDR47wnhoG2g4xop9KDfALC5X5
+	 0uuQZn67iRBcpGIb/EfDoi7gZ0FS2Oor9z6u/f20wNn/dwI3dBT3oES8fiwLxpxn2ITsV
+	 rJpteEYgaJyhJvJ8tdtw31vrJXacnNHDkoNLp9YXPMhFZRy7oLsTQABnGfF/0G3YuxzuZ
+	 GPzMY4P7bNyXchspxIrQei4UNL/qzll7tabWHomo8IxXJLp011xdPSXJSPqQioWacFQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EFA606A31F
-	for <linux-nfs@vger.kernel.org>; Fri,  1 Jan 2027 17:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EFA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kL5qfC2n
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso34838355e9.0
-        for <linux-nfs@vger.kernel.org>; Fri, 01 Jan 2027 09:42:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798825368; x=1799430168; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MTpFGYT5N1WpRFD2FBapzobyuXjLhOxIxu7hrmvjxF0=;
-        b=kL5qfC2nQexyGm2O4kG+X5BfzqaLf/S+3Kp7lN/J+mIIaWXQex8axDUU/VvLYgXW1P
-         ZAEBpfo5m3DtDl594u7lZ72YZjsjIf8MI4baKogjNzTOgynBVC/g2VH1SYi+EB5SIlWs
-         3mH58geDJwE5Td3NgCJzTuBWN7lolT2e858AbU2BjqjSPO1vv8BHxVau2Yx8ivFogOgW
-         56iFdI/4BpHWr6EvvKBuZAe8R8kV53/7rccsyMc01Mjw9/MG8XCYYi6w2aOYkE7CGlZg
-         TthjbYADaRYxDVhgAC9kgN42f4xNgIN+6s1NP7l1ah8QOsUu3CcZbPClG6Z4ygpkDpZs
-         4qYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798825368; x=1799430168;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MTpFGYT5N1WpRFD2FBapzobyuXjLhOxIxu7hrmvjxF0=;
-        b=jSt1yMpSxoCW3mhOqhwe+jHleaCvoftli++NRtsTewTBT+hzOxKoiMPl9ZKEwZSo2j
-         Fs67cUkle5eF9gBUhgf28V26OXcd6kY4lYQhRazmToNc0LrFHkUW/0chNkKvs/7qtjG+
-         n/xCZTiVVsJhbu0raK4J0qxjDTSIas+If5NFPGgigF55XgU4WzzKLJaSBthdQ0+RMbQK
-         FQ8WRF1Q9qLFAsHClFOXRaQBefqAZzyXmGHDowM8JF3qeNsLr+93RCIRMV7Y+Hkyf5I+
-         UEnR/djMN7PxZEtBwQqZYRmjCMF4C2mdQT3bJCvD3v3FCwDOr8d6r+ulzJPzT5rUqZF4
-         Ormg==
-X-Forwarded-Encrypted: i=1; AL+hErHo3ODNBft85pBk/2nmgKKG6L8GIU+sSTzir+mLh2ojejI+Pl2QJFEFcsGZlnYCQs/ldVMjGEUs+TE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBnyjFPmVOLw6y2BFzvQhbQ+knrg1SolvvPmYq/WLGMJoR6cuf
-	xuW8H9QxtdqN1XhBsHlKTNaD4cQaBeNBq03zq4QUYVrkBe5y7Kum00B+
-X-Gm-Gg: AZFdTZe9gXyZSvLKemSAtKUqKVg8A6qCDz+uyJrHX+qXkOAzSC8pugTiIhyEAf6/jlu
-	nsuhAbqwLXktYf/VIqLHmxGJjWXiQ/AmhmdDTR2Crz70+4EWWJsJRZsLT2KYiEZ8vdkg4XbCgc9
-	dUx2cSNjL/LGj/NhdLRMvsvaOGxm8WjlAHu85f/KAmTKIhYlKzC/GvqPj/Hsx2/UvVXdgIifBbe
-	LAhc7qWnQs3/RKN2UZnCTRtJFV0C1QjVu2lsYmQf7I242/qz5mo5RC/prI48stR2egh4+MP+c1t
-	6P2MA9+GvcotzvC3YGoQk4DrX+10aPjg+9Ea/kcS2zxjwoBj2ytThjwXwoHXyS6+8mgHrA7JyXW
-	50DodRHkU/j2f+m5iMwVWyvXmDKhjq+mkD1yBoVefrU0+X6rIJSwYMcYF5tidEO+ppga3UMOOsQ
-	XPhzbTVbLo/tJ45NzL28e5hXYR0MKgCzpwpPvRTC9WtlzXclzGuXRn3CSFPfURhfBju1OJekewI
-	jyoRqGSBbYynCvCgxG0etXhEJTAvhqazx/Ee8ESSwEAkhXxIBSa5AZfyXE9fSA5ii9v50hmRR2+
-	S4D4VXav7BqkwwYwvHYL3CVvelDV6CA1h5ZRm59e6OkjCpmfGwwX/vQ+za8slcosshDwWcDQNKY
-	=
-X-Received: by 2002:a05:600c:37c3:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcf8d62f3mr564535975e9.22.1798825368298;
-        Fri, 01 Jan 2027 09:42:48 -0800 (PST)
-Received: from smtpclient.apple ([149.71.7.112])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1040933235e9.4.2027.01.01.09.42.47
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 01 Jan 2027 09:42:47 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.kernel.org (Postfix) with ESMTPS id 883FB1F000C4;
+	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798832390;
+	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VVE/SBjK8Xk405/N7X/ANGpBCPvXo1J6rDUwdVfxMAPAqreKrMzjEESfNtlBpB8bC
+	 SyrrcdLUA6fU1a/EDa+RWsh+GjFtz+xuUJ8U+qF7fvDlPDzwonWIRzENvoSz9LsJ/e
+	 FNcBlKDqSt7UpI0VhwCUcTb+BAsnb8k4s1VnS/EBHxhyA0FxzpvQolktUp4LFn3WTj
+	 ciatry0O07GvoiX5kRq2Z2nSiXujKmx/4n9pQjoCKgqUBZtgRI1HIq0bdvljzgO02W
+	 FpP3ZCM7tfgN1PnACGlY2mVJxT32C/hk4e+BauGwdEe57kZKMrDGIQzafQvVW2eI25
+	 mL7u26xwDKh0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 13008551B1;
+	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 01 Jan 2027 19:39:37 +0000
+Subject: [PATCH 1/2] NFSv4: Give TLS mounts their own lease
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -90,182 +81,163 @@ List-Subscribe: <mailto:linux-nfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: nfs: use i_size to decide EOF for direct reads
-From: Mark Klarzynski <mark.klarzynski@gmail.com>
-In-Reply-To: <KL1PR0302MB5202FCD4F8E5876259770EA88622A@KL1PR0302MB5202.apcprd03.prod.outlook.com>
-Date: Fri, 1 Jan 2027 17:42:37 +0000
-Cc: Trond Myklebust <trondmy@kernel.org>,
- Anna Schumaker <anna@kernel.org>,
- "linux-nfs@vger.kernel.org" <linux-nfs@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <EE92BADD-EB10-430B-BE9B-94A6A695CB2A@gmail.com>
-References: <KL1PR0302MB5202FCD4F8E5876259770EA88622A@KL1PR0302MB5202.apcprd03.prod.outlook.com>
-To: Quan Quan6 Wang <wangquan6@lenovo.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-nfs-xprtsec-merge-v1-1-fbbeaa262370@jamessawyer.co.uk>
+References: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
+In-Reply-To: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
+ Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=4713;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=gJlixieK8uJPdyyxrszevjHQh9c0TynuAuJfmtx6hHk=;
+ b=BBQKyfHEpBk99WvMR7CaR26a6fkfCtxgsZf1Ou0SXOVodqB6lN+5G/nZzw3RayLnLwh36PRwL
+ +5Tweun+NCXDqwi0MIBau7JqE9ga76ee51i0n4nyApEanWDcVOl6YjE
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Hi Quan,
+From: James Sawyer <james@jamessawyer.co.uk>
 
-I came across the same issue with O_DIRECT reads of sparse files using =
-striped pNFS Flex Files layouts with NFSv3 data servers and had also =
-been working on a patch.
+A plain mount and an xprtsec=tls or xprtsec=mtls mount of the same server
+send the same client owner string. The server then returns the same client
+ID for both, and trunking discovery takes the two for one client. It drops
+the new nfs_client with its TLS transport and uses the older, plain one.
+The mount succeeds, but its traffic is not encrypted:
 
-As a result, I already have a test rig set up to reproduce this, along =
-with a number of test cases covering reads within and across holes and =
-around EOF, using both pread() and native AIO.  I also have server-side =
-support for UNCACHEABLE_FILE_DATA (attribute 87), so I'd be interested =
-in testing this with that enabled too, given that the client can select =
-O_DIRECT without the application explicitly requesting it.
+  mount -o vers=4.2 server:/a /mnt/a
+  mount -o vers=4.2,xprtsec=tls server:/b /mnt/b
 
-I'd be happy to run these against your patch and share the results in =
-the NY if that would be helpful to the group.
+/mnt/b has no xprtsec= in /proc/mounts and file data is readable on the
+wire. NFSv4.0 does the same. nfs(5) says that such a mount must fail if it
+cannot have TLS.
 
+The server need not be the same one either. If the plain mount is of a
+server that forwards EXCHANGE_ID to the second one, the mount with
+xprtsec=tls is served by the first server, without TLS. An automounter
+with a wildcard map lets an unprivileged user cause that first mount.
 
+Add the transport security to the owner string, so that the server gives
+each kind of mount its own lease.
 
-During testing I also came across a separate issue involving a pending =
-LAYOUTCOMMIT following a truncate, which can cause the file to be =
-extended again. I have a reproducer and a draft patch for that too, =
-which I was planning to share separately.
+This does not stop one server from posing as another if both mounts have
+the same transport security. That needs the client to verify the claim.
 
+Plain mounts keep their string. A TLS client that boots into a kernel with
+this change looks new to the server, so state it held before is released
+when the old lease expires.
 
-Thanks,
+Fixes: c8407f2e560c ("NFS: Add an "xprtsec=" NFS mount option")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+ fs/nfs/nfs4proc.c | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index d09ca0a925526..58f21b1301395 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -6492,9 +6492,26 @@ nfs4_get_uniquifier(struct nfs_client *clp, char *buf, size_t buflen)
+ 	return strlen(buf);
+ }
+ 
++/*
++ * Mounts with different transport security must not share a lease, so they
++ * have to look like different clients to the server.
++ */
++static const char *nfs4_xprtsec_client_string(const struct nfs_client *clp)
++{
++	switch (clp->cl_xprtsec.policy) {
++	case RPC_XPRTSEC_TLS_ANON:
++		return " tls";
++	case RPC_XPRTSEC_TLS_X509:
++		return " mtls";
++	default:
++		return "";
++	}
++}
++
+ static int
+ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
+ {
++	const char *sec = nfs4_xprtsec_client_string(clp);
+ 	char buf[NFS4_CLIENT_ID_UNIQ_LEN];
+ 	size_t buflen;
+ 	size_t len;
+@@ -6508,6 +6525,7 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
+ 		strlen(clp->cl_rpcclient->cl_nodename) +
+ 		1 +
+ 		strlen(rpc_peeraddr2str(clp->cl_rpcclient, RPC_DISPLAY_ADDR)) +
++		strlen(sec) +
+ 		1;
+ 	rcu_read_unlock();
+ 
+@@ -6529,15 +6547,15 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
+ 
+ 	rcu_read_lock();
+ 	if (buflen)
+-		scnprintf(str, len, "Linux NFSv4.0 %s/%s/%s",
++		scnprintf(str, len, "Linux NFSv4.0 %s/%s/%s%s",
+ 			  clp->cl_rpcclient->cl_nodename, buf,
+ 			  rpc_peeraddr2str(clp->cl_rpcclient,
+-					   RPC_DISPLAY_ADDR));
++					   RPC_DISPLAY_ADDR), sec);
+ 	else
+-		scnprintf(str, len, "Linux NFSv4.0 %s/%s",
++		scnprintf(str, len, "Linux NFSv4.0 %s/%s%s",
+ 			  clp->cl_rpcclient->cl_nodename,
+ 			  rpc_peeraddr2str(clp->cl_rpcclient,
+-					   RPC_DISPLAY_ADDR));
++					   RPC_DISPLAY_ADDR), sec);
+ 	rcu_read_unlock();
+ 
+ 	clp->cl_owner_id = str;
+@@ -6547,6 +6565,7 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
+ static int
+ nfs4_init_uniform_client_string(struct nfs_client *clp)
+ {
++	const char *sec = nfs4_xprtsec_client_string(clp);
+ 	char buf[NFS4_CLIENT_ID_UNIQ_LEN];
+ 	size_t buflen;
+ 	size_t len;
+@@ -6556,7 +6575,7 @@ nfs4_init_uniform_client_string(struct nfs_client *clp)
+ 		return 0;
+ 
+ 	len = 10 + 10 + 1 + 10 + 1 +
+-		strlen(clp->cl_rpcclient->cl_nodename) + 1;
++		strlen(clp->cl_rpcclient->cl_nodename) + strlen(sec) + 1;
+ 
+ 	buflen = nfs4_get_uniquifier(clp, buf, sizeof(buf));
+ 	if (buflen)
+@@ -6575,13 +6594,13 @@ nfs4_init_uniform_client_string(struct nfs_client *clp)
+ 		return -ENOMEM;
+ 
+ 	if (buflen)
+-		scnprintf(str, len, "Linux NFSv%u.%u %s/%s",
++		scnprintf(str, len, "Linux NFSv%u.%u %s/%s%s",
+ 			  clp->rpc_ops->version, clp->cl_minorversion,
+-			  buf, clp->cl_rpcclient->cl_nodename);
++			  buf, clp->cl_rpcclient->cl_nodename, sec);
+ 	else
+-		scnprintf(str, len, "Linux NFSv%u.%u %s",
++		scnprintf(str, len, "Linux NFSv%u.%u %s%s",
+ 			  clp->rpc_ops->version, clp->cl_minorversion,
+-			  clp->cl_rpcclient->cl_nodename);
++			  clp->cl_rpcclient->cl_nodename, sec);
+ 	clp->cl_owner_id = str;
+ 	return 0;
+ }
 
-Mark
-NetApp
+-- 
+2.98.0
 
-> On 28 Dec 2026, at 07:39, Quan Quan6 Wang <wangquan6@lenovo.com> =
-wrote:
->=20
-> =46rom 9d796c463bafd456cb992c954c7ca2477035d8a3 Mon Sep 17 00:00:00 =
-2001
-> From: wangquan6 mailto:wangquan6@lenovo.com
-> Date: Mon, 28 Dec 2026 05:53:03 +0000
-> Subject: [PATCH] nfs: use i_size to decide EOF for direct reads
->=20
-> Buffered NFS reads determine EOF from i_size in filemap_read(): a =
-short
-> read or an EOF flagged by a data server is handled as a hole and
-> zero-filled as long as the offset is below the client's view of the
-> file size (RFC 8881 section 13.10).
->=20
-> O_DIRECT reads only trust the eof flag of the READ reply, so a pNFS =
-data
-> server whose backing file lags behind the metadata server's i_size =
-makes
-> the direct read return 0 (EOF) early, e.g. a 20K sparse file is =
-reported
-> as 4K when read with bs=3D4096 iflag=3Ddirect.
->=20
-> Make nfs_direct_read_completion() apply the same i_size based rule:
-> when a data server reply reports EOF below i_size, treat the missing
-> bytes as a hole, zero-fill the user buffer, count the bytes up to =
-i_size
-> as read and do not truncate the request.
->=20
-> Also make nfs_readpage_result() use hdr->mds_offset instead of
-> hdr->args.offset so that good_bytes is computed in file offset space:
-> pNFS layout drivers may have translated args.offset to a data server
-> offset (dense file layout).
-> ---
-> fs/nfs/direct.c | 46 ++++++++++++++++++++++++++++++++++++++++++++--
-> fs/nfs/read.c   |  7 ++++++-
-> 2 files changed, 50 insertions(+), 3 deletions(-)
->=20
-> diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
-> index 48d8971..1060147 100644
-> --- a/fs/nfs/direct.c
-> +++ b/fs/nfs/direct.c
-> @@ -277,6 +277,11 @@ static void nfs_direct_read_completion(struct =
-nfs_pgio_header *hdr)
-> {
-> unsigned long bytes =3D 0;
-> struct nfs_direct_req *dreq =3D hdr->dreq;
-> + struct inode *inode =3D dreq->inode;
-> + unsigned int data_end =3D hdr->good_bytes;
-> + loff_t isize =3D i_size_read(inode);
-> + bool hole =3D false;
-> + struct nfs_page *req;
->=20
-> spin_lock(&dreq->lock);
-> if (test_bit(NFS_IOHDR_REDO, &hdr->flags)) {
-> @@ -284,15 +289,52 @@ static void nfs_direct_read_completion(struct =
-nfs_pgio_header *hdr)
-> goto out_put;
-> }
->=20
-> + /*
-> + * A pNFS data server may report EOF for a range that is still inside
-> + * the client's view of the file size (RFC 8881 section 13.10).  Just
-> + * like the buffered read path, use i_size to decide where the file
-> + * really ends: treat the missing bytes as a hole, zero-fill them and
-> + * keep counting them as read instead of truncating the request.
-> + */
-> + if (hdr->ds_clp && test_bit(NFS_IOHDR_EOF, &hdr->flags) &&
-> +    hdr->io_start + data_end < isize) {
-> + loff_t end =3D 0;
-> +
-> + list_for_each_entry(req, &hdr->pages, wb_list)
-> + end +=3D req->wb_bytes;
-> + if (end > isize - hdr->io_start)
-> + end =3D isize - hdr->io_start;
-> + hdr->good_bytes =3D (unsigned int)end;
-> + clear_bit(NFS_IOHDR_EOF, &hdr->flags);
-> + if (dreq->max_count > isize - dreq->io_start)
-> + dreq->max_count =3D isize - dreq->io_start;
-> + hole =3D true;
-> + }
-> +
-> nfs_direct_count_bytes(dreq, hdr);
-> spin_unlock(&dreq->lock);
->=20
-> nfs_update_delegated_atime(dreq->inode);
->=20
-> while (!list_empty(&hdr->pages)) {
-> - struct nfs_page *req =3D nfs_list_entry(hdr->pages.next);
-> - struct page *page =3D req->wb_page;
-> + struct page *page;
->=20
-> + req =3D nfs_list_entry(hdr->pages.next);
-> + page =3D req->wb_page;
-> +
-> + if (hole) {
-> + unsigned int start =3D bytes;
-> + unsigned int end =3D bytes + req->wb_bytes;
-> +
-> + if (start < data_end)
-> + start =3D data_end;
-> + if (end > hdr->good_bytes)
-> + end =3D hdr->good_bytes;
-> + if (start < end)
-> + zero_user_segment(page,
-> + req->wb_pgbase + start - bytes,
-> + req->wb_pgbase + end - bytes);
-> + }
-> if (!PageCompound(page) && bytes < hdr->good_bytes &&
->    (dreq->flags =3D=3D NFS_ODIRECT_SHOULD_DIRTY))
-> set_page_dirty(page);
-> diff --git a/fs/nfs/read.c b/fs/nfs/read.c
-> index 2b70bd2..b298aa1 100644
-> --- a/fs/nfs/read.c
-> +++ b/fs/nfs/read.c
-> @@ -294,7 +294,12 @@ static void nfs_readpage_result(struct rpc_task =
-*task,
-> struct nfs_pgio_header *hdr)
-> {
-> if (hdr->res.eof) {
-> - loff_t pos =3D hdr->args.offset + hdr->res.count;
-> + /*
-> + * mds_offset is always a file offset, while args.offset may
-> + * have been translated to a data server offset by the pNFS
-> + * layout driver (e.g. dense file layout).
-> + */
-> + loff_t pos =3D hdr->mds_offset + hdr->res.count;
-> unsigned int new =3D pos - hdr->io_start;
->=20
-> if (hdr->good_bytes > new) {
-> --=20
-> 2.53.0
->=20
 
