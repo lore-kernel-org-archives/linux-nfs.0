@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863533;
-	b=nnaIYg804J3WfW/+U/EA7KrODWyylPZM23GTiYlPaLdjvU98pXJmn6KzADBF7RflD90C
-	 658qmh+mGwQXebdFPYMa105OEtzY2KmjxR9UrOL5RNRUV6qXSepBO2dqSskehjd6I+4zF
-	 DDSTFqa8zgYfeFvTC0QFdbVndahCLZMS2q9smKPAR6gDJKPNFHSpVWl9xOuls4OdRnGup
-	 F4rXh9JGd7GZDhY0X2LviSvWtMVxvfzckvcG0qe0J/R0a8N816Ex8POZCu9XQfrXGf7Jh
-	 HGqoH8FiXimgdkVwrzOATk+Tn7RAR/7HL5/2n/f1oetZEUKVNiiRXrE3DZWYhqVv6HA==
+	t=1798863526;
+	b=rcidT9A9mFoHdB2NQkeBu3Goobr0+Z29kYgOjPsbHYshrW1m/i7iNVOJCTbomjOz9QZI
+	 wdVtfcAb9JyOC03fprCPtIN4/lMVf2EszgcuSf2EZn+iQsopo++oUX9N9tQVg/Sxr6+kI
+	 agJsZLXZ5lA1vgyuWXgsfettFnUIHtXtXhK6wLMdF2AR6IW29BQ/Q1QRzzeuPsYXkP14f
+	 TYO0LGsBTJNO3T9TVGwniYj5UCLr5US3c4YXRNc+Rmyt0tfUmyXq2cvkfvsbq1akO9156
+	 39pef28FTlPMeW9Q4bV5N5m/p+G0df6OX4vMmBZZPZEPsQATFC/ybyM44EpIzVzUoog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ILlsvNvZ5604gBgYkc+q9jR3yNMd34oRKkqzs0faIBA=;
-	b=T2sygOP9bt21UBnatKHMxwNMZttPileAlpnUDeVVYRR1o4AeD1Bg1EEayotPixVX9HX/
-	 Ko1HTdttEtjd4YJs7yenrAmgZRH1zFSoAByo/CZmaxiMDaWxaEcWdBCoFQIIBDqkVy88n
-	 RX08DBodnBcTrT0iZ++92dkBWvFA8BLD9Ks4wUwvW/nZ0+6jPonLdlWfdLPnTg00m1ihn
-	 M/rBDHh8m1GxyTYwKqOUst+ubqmLXzeuIHc+qOhDtssYLec+yrwKNs61sRHsAiG7Qrggj
-	 CaFNnYSF/yJaDvxLOtu40dDNL+c1XVxor2bypLJ9rWVSFvoFEFlazx+s3DVz7kS+69A==
+	bh=3a2qmTiONZIubvNsZTFfFoQc5wbIafRl0TAL24tcw4E=;
+	b=iQ5M9HfihVfFjhPBphdpsTGHvFm79tBvZokgNn4uGra5l8DdOBw8NOMJ2gTqF/yaySfx
+	 BTp8BaSUs15o1vJZyperMzDRx+g2jaVissqTxzd7YjzFyL0buGgCZGcMxYJkdhVei6adx
+	 guFLow0/eMy41ZfeK3jXfCB0k/9e73cPa6i2MTFCmQVMWc+RDfrnpuRoNHESRRARyJIsf
+	 quLTOQQX5I36JmjBLUGA2VgnE9Vx8MELBbfT6kfajVS9bTb+gdvN906bGGSrBk+yiCIdF
+	 WyJIKHzpIQlFGjncI8izbn2vy1rTKm1Cwu9mggOm5m1d8a1GdYW7n7rX5tMX3frVE5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt2yYwyA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogOIawr4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 997C4606A6B8;
-	Sat,  2 Jan 2027 04:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 229C0606A691;
+	Sat,  2 Jan 2027 04:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt2yYwyA
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 828561F000C4;
-	Sat,  2 Jan 2027 04:18:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogOIawr4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EBA0C1F008AE;
+	Sat,  2 Jan 2027 04:18:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863533;
-	bh=ILlsvNvZ5604gBgYkc+q9jR3yNMd34oRKkqzs0faIBA=;
+	s=k20260515; t=1798863525;
+	bh=3a2qmTiONZIubvNsZTFfFoQc5wbIafRl0TAL24tcw4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mt2yYwyA/k88PgA/ct9YOLK+xUOG1x62XziluNPcBFr+hOcCOAt9aCITgpTl5arHr
-	 QR7mGYxLlOHnWaO3wwaVnNCm1Kdtl1alVEAFPeGjMpgNoEXUP8I6t+K+rf65yYU7mJ
-	 JNxqqNrthB0e6e4brV+XmLYhznRoW/8Eywcg3QzcD/pFM4EKUa3ErULPHBwMbxCSD7
-	 5TqYtIe3YNa5TRJvUP8AihlWxO8NdjkMPgZyMFIaHscDhHajy5SytwQH/FSJnGb2GI
-	 Izk0DDy9DVqS4ysW2LxnuWm4VBS7z8eVNiSQjsk4VQhOp/17ritLc7ai4Iy65oLner
-	 TpCNEqFUHhpUA==
+	b=ogOIawr4mkBbaCyta+fJwxPckKOTBBGFs9B4NiUCRCLr6HuMMxvlIXZg+ciQl6W4G
+	 KDvSeelZu8gVQhmWHnj8XZ1Bc/teQWskgLw+Kxw9iBU7wRE5yw8wW8pdiOkQ8QGLUS
+	 0Fys/kmFcoQcG/l6qeltwaW6a+KIbpjHwz8l+WEFUrjPP5zUOEK+/Tj3OJR+mhI27f
+	 CfssdRqIBe5hmIgkzJ9auhdz7V0cCNoWIF9vefEnQUiv85JyWy/NYNVtema1E+hHaN
+	 JmkAfVHD3IentVZtcEOxwrRl17oaEtpP77kebdKed2nlAxodoEm3pHPgCW5Bo0WcV3
+	 RSvNeBr4mxygQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -88,10 +88,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Tom Talpey <tom@talpey.com>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v11 06/15] dns_resolver: Move the key type into a separate module
-Date: Sat,  2 Jan 2027 06:18:14 +0200
-Message-ID: <20270102041823.1606873-7-jarkko@kernel.org>
+	Willem de Bruijn <willemb@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: [PATCH v11 04/15] KEYS: key_garbage_collector(): process in chunks
+Date: Sat,  2 Jan 2027 06:18:12 +0200
+Message-ID: <20270102041823.1606873-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102041823.1606873-1-jarkko@kernel.org>
 References: <20270102041823.1606873-1-jarkko@kernel.org>
@@ -106,321 +107,486 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The resolver caches DNS keys until module exit. If those keys pin the
-resolver itself, its exit routine can never release them.
+key_garbage_collector() scans the entire serial tree and destroys all
+unused keys in one work item. As the tree grows, a single invocation
+can occupy a worker for seconds and trigger workqueue lockup warnings.
 
-Move key_type_dns_resolver into dns_resolver_key.ko. On resolver exit,
-revoke the cache keyring and drop the credentials. Flush unreferenced
-DNS keys, including those held by failed request-key upcalls.
+Limit each scan and destruction batch to 64 keys. Save the cursor and
+the collection state in key_gc_work and requeue the work to continue.
+Resume destruction without waiting for another RCU grace period, and
+remember requests for a new pass that arrive during collection.
 
+Keep the scan state, work item and request flags on separate cache
+lines. Skip the flag update and queue_work() on the final key_put()
+if another pass is already pending.
+
+Record the next expiry with key_gc_delay applied only to types that
+require it. Adding the delay when arming the timer also delays keys
+marked KEY_TYPE_INSTANT_REAP. If the deadline passes during the scan,
+request a link reap rather than just waking the collector.
+
+A previous sweep of chunk sizes from 1 to 1024, with three runs per
+size, found that processing one key at a time reduced variance by 97%
+relative to 64 keys but increased total task time by 133%.
+
+keygcbench reports the following GC work item times in ms (variance
+in ms^2):
+
+                  min       avg       max        variance
+Before
+  unused      111.998   372.831   811.786       97481.035
+  expired       0.001  1374.340  2450.068     1045055.435
+  combined      0.001   873.585  2450.068      822023.313
+After
+  unused        0.007     0.023     6.187           0.019
+  expired       0.002     0.289   700.700          83.489
+  combined      0.002     0.101   700.700          24.504
+
+Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/tree/br2-external/package/keygcbench
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/networking/dns_resolver.rst |  8 +--
- net/Makefile                              |  2 +-
- net/dns_resolver/Kconfig                  | 15 ++++++
- net/dns_resolver/Makefile                 |  4 +-
- net/dns_resolver/dns_key.c                | 65 ++++-------------------
- net/dns_resolver/dns_query.c              | 64 ++++++++++++++++++++++
- net/dns_resolver/internal.h               |  7 ---
- 7 files changed, 98 insertions(+), 67 deletions(-)
+ security/keys/gc.c       | 194 ++++++++++++++++++++++++---------------
+ security/keys/internal.h |   3 +-
+ security/keys/key.c      |   4 +-
+ security/keys/keyring.c  |   2 +-
+ 4 files changed, 126 insertions(+), 77 deletions(-)
 
-diff --git a/Documentation/networking/dns_resolver.rst b/Documentation/networking/dns_resolver.rst
-index 52f298834db6..898f4d7e10da 100644
---- a/Documentation/networking/dns_resolver.rst
-+++ b/Documentation/networking/dns_resolver.rst
-@@ -39,6 +39,7 @@ Compilation
- 
- The module should be enabled by turning on the kernel configuration options::
- 
-+	CONFIG_DNS_KEY		- tristate "DNS Resolver key type"
- 	CONFIG_DNS_RESOLVER	- tristate "DNS Resolver support"
- 
- 
-@@ -116,8 +117,8 @@ Keys of dns_resolver type can be read from userspace using keyctl_read() or
- Mechanism
- =========
- 
--The dns_resolver module registers a key type called "dns_resolver".  Keys of
--this type are used to transport and cache DNS lookup results from userspace.
-+The dns_resolver_key module registers a key type called "dns_resolver".  Keys
-+of this type are used to transport and cache DNS lookup results from userspace.
- 
- When dns_query() is invoked, it calls request_key() to search the local
- keyrings for a cached DNS result.  If that fails to find one, it upcalls to
-@@ -148,6 +149,7 @@ Debugging
- =========
- 
- Debugging messages can be turned on dynamically by writing a 1 into the
--following file::
-+following files::
- 
- 	/sys/module/dns_resolver/parameters/debug
-+	/sys/module/dns_resolver_key/parameters/debug
-diff --git a/net/Makefile b/net/Makefile
-index e2b25ede017d..68efeae43029 100644
---- a/net/Makefile
-+++ b/net/Makefile
-@@ -56,7 +56,7 @@ obj-$(CONFIG_IEEE802154)	+= ieee802154/
- obj-$(CONFIG_MAC802154)		+= mac802154/
- 
- obj-$(CONFIG_SYSCTL)		+= sysctl_net.o
--obj-$(CONFIG_DNS_RESOLVER)	+= dns_resolver/
-+obj-$(CONFIG_DNS_KEY)		+= dns_resolver/
- obj-$(CONFIG_CEPH_LIB)		+= ceph/
- obj-$(CONFIG_BATMAN_ADV)	+= batman-adv/
- obj-$(CONFIG_NFC)		+= nfc/
-diff --git a/net/dns_resolver/Kconfig b/net/dns_resolver/Kconfig
-index 7c2dba273e35..2618bad2e771 100644
---- a/net/dns_resolver/Kconfig
-+++ b/net/dns_resolver/Kconfig
-@@ -1,10 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+
-+#
-+# Configuration for DNS Resolver key type
-+#
-+config DNS_KEY
-+	tristate "DNS Resolver key type"
-+	depends on KEYS
-+	help
-+	  Support the key type used to cache DNS lookups independently of
-+	  the in-kernel DNS query service.
-+
-+	  To compile this as a module, choose M here: the module is called
-+	  dns_resolver_key.
-+
- #
- # Configuration for DNS Resolver
- #
- config DNS_RESOLVER
- 	tristate "DNS Resolver support"
- 	depends on KEYS
-+	select DNS_KEY
- 	help
- 	  Saying Y here will include support for the DNS Resolver key type
- 	  which can be used to make upcalls to perform DNS lookups in
-diff --git a/net/dns_resolver/Makefile b/net/dns_resolver/Makefile
-index 877532d662d0..586e4c6514de 100644
---- a/net/dns_resolver/Makefile
-+++ b/net/dns_resolver/Makefile
-@@ -3,6 +3,8 @@
- # Makefile for the Linux DNS Resolver.
- #
- 
-+obj-$(CONFIG_DNS_KEY) += dns_resolver_key.o
- obj-$(CONFIG_DNS_RESOLVER) += dns_resolver.o
- 
--dns_resolver-y :=  dns_key.o dns_query.o
-+dns_resolver-y := dns_query.o
-+dns_resolver_key-y := dns_key.o
-diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
-index c12bf47d6363..e2ac2b109938 100644
---- a/net/dns_resolver/dns_key.c
-+++ b/net/dns_resolver/dns_key.c
-@@ -9,6 +9,7 @@
-  *              Wang Lei (wang840925@gmail.com)
-  *		David Howells (dhowells@redhat.com)
-  */
-+
- #include <linux/module.h>
- #include <linux/moduleparam.h>
- #include <linux/slab.h>
-@@ -22,15 +23,13 @@
- #include <keys/user-type.h>
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index c454f2719458..6def0eaaefc7 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -10,16 +10,28 @@
+ #include <keys/keyring-type.h>
  #include "internal.h"
- 
--MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_DESCRIPTION("DNS Resolver key type");
- MODULE_AUTHOR("Wang Lei");
- MODULE_LICENSE("GPL");
- 
--unsigned int dns_resolver_debug;
-+static unsigned int dns_resolver_debug;
- module_param_named(debug, dns_resolver_debug, uint, 0644);
--MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
--
--const struct cred *dns_resolver_cache;
-+MODULE_PARM_DESC(debug, "DNS Resolver key debugging mask");
- 
- #define	DNS_ERRORNO_OPTION	"dnserror"
- 
-@@ -318,61 +317,17 @@ struct key_type key_type_dns_resolver = {
- 	.describe	= dns_resolver_describe,
- 	.read		= dns_resolver_read,
- };
-+EXPORT_SYMBOL_GPL(key_type_dns_resolver);
- 
--static int __init init_dns_resolver(void)
-+static int __init init_dns_key(void)
- {
--	struct cred *cred;
--	struct key *keyring;
--	int ret;
--
--	/* create an override credential set with a special thread keyring in
--	 * which DNS requests are cached
--	 *
--	 * this is used to prevent malicious redirections from being installed
--	 * with add_key().
--	 */
--	cred = prepare_kernel_cred(&init_task);
--	if (!cred)
--		return -ENOMEM;
--
--	keyring = keyring_alloc(".dns_resolver",
--				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
--				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
--				KEY_USR_VIEW | KEY_USR_READ,
--				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
--	if (IS_ERR(keyring)) {
--		ret = PTR_ERR(keyring);
--		goto failed_put_cred;
--	}
--
--	ret = register_key_type(&key_type_dns_resolver);
--	if (ret < 0)
--		goto failed_put_key;
--
--	/* instruct request_key() to use this special keyring as a cache for
--	 * the results it looks up */
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	dns_resolver_cache = cred;
--
--	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
--	return 0;
--
--failed_put_key:
--	key_put(keyring);
--failed_put_cred:
--	put_cred(cred);
--	return ret;
-+	return register_key_type(&key_type_dns_resolver);
- }
- 
--static void __exit exit_dns_resolver(void)
-+static void __exit exit_dns_key(void)
- {
--	key_revoke(dns_resolver_cache->thread_keyring);
- 	unregister_key_type(&key_type_dns_resolver);
--	put_cred(dns_resolver_cache);
- }
- 
--module_init(init_dns_resolver)
--module_exit(exit_dns_resolver)
--MODULE_LICENSE("GPL");
-+module_init(init_dns_key);
-+module_exit(exit_dns_key);
-diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
-index b8fb9a1245bf..0919178df33a 100644
---- a/net/dns_resolver/dns_query.c
-+++ b/net/dns_resolver/dns_query.c
-@@ -24,8 +24,10 @@
-  */
- 
- #include <linux/module.h>
-+#include <linux/moduleparam.h>
- #include <linux/slab.h>
- #include <linux/cred.h>
-+#include <linux/keyctl.h>
- #include <linux/dns_resolver.h>
- #include <linux/err.h>
- #include <net/net_namespace.h>
-@@ -35,6 +37,9 @@
- 
- #include "internal.h"
- 
-+static unsigned int dns_resolver_debug;
-+static const struct cred *dns_resolver_cache;
-+
- /**
-  * dns_query - Query the DNS
-  * @net: The network namespace to operate in.
-@@ -137,3 +142,62 @@ int dns_query(struct net *net,
- 	return ret;
- }
- EXPORT_SYMBOL(dns_query);
-+
-+static int __init init_dns_resolver(void)
-+{
-+	struct cred *cred;
-+	struct key *keyring;
-+	int ret;
-+
-+	/*
-+	 * Create an override credential set with a special thread keyring in
-+	 * which DNS requests are cached.  This prevents malicious redirections
-+	 * from being installed with add_key().
-+	 */
-+	cred = prepare_kernel_cred(&init_task);
-+	if (!cred)
-+		return -ENOMEM;
-+
-+	keyring = keyring_alloc(".dns_resolver",
-+				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
-+				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
-+				KEY_USR_VIEW | KEY_USR_READ,
-+				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
-+	if (IS_ERR(keyring)) {
-+		ret = PTR_ERR(keyring);
-+		goto failed_put_cred;
-+	}
-+
-+	/*
-+	 * Instruct request_key() to use this special keyring as a cache for
-+	 * the results it looks up.
-+	 */
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	dns_resolver_cache = cred;
-+
-+	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
-+	return 0;
-+
-+failed_put_cred:
-+	put_cred(cred);
-+	return ret;
-+}
-+
-+static void __exit exit_dns_resolver(void)
-+{
-+	key_revoke(dns_resolver_cache->thread_keyring);
-+	put_cred(dns_resolver_cache);
-+	key_gc_flush(&key_type_dns_resolver);
-+}
-+
-+module_init(init_dns_resolver);
-+module_exit(exit_dns_resolver);
-+
-+MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_AUTHOR("Wang Lei");
-+MODULE_LICENSE("GPL");
-+
-+module_param_named(debug, dns_resolver_debug, uint, 0644);
-+MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
-diff --git a/net/dns_resolver/internal.h b/net/dns_resolver/internal.h
-index d0d8edcea092..855e0bbf2dd5 100644
---- a/net/dns_resolver/internal.h
-+++ b/net/dns_resolver/internal.h
-@@ -18,16 +18,9 @@ enum {
- 	dns_key_error,
- };
  
 -/*
-- * dns_key.c
+- * Delay between key revocation/expiry in seconds
 - */
--extern const struct cred *dns_resolver_cache;
+-unsigned key_gc_delay = 5 * 60;
++#define KEY_GC_CHUNK_SIZE 64
+ 
+ /*
+  * Reaper for unused keys.
+  */
+ static void key_garbage_collector(struct work_struct *work);
+-DECLARE_WORK(key_gc_work, key_garbage_collector);
++
++static struct {
++	time64_t start;			/* expiry range start */
++	time64_t end;			/* expiry range end */
++	struct rb_node *cursor;		/* serial tree position */
++	u8 state;			/* state flags */
++	struct work_struct work ____cacheline_aligned_in_smp;
++	unsigned long flags ____cacheline_aligned_in_smp;
++} key_gc_work = {
++	.work = __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
++};
++
++/*
++ * Delay between key revocation/expiry in seconds
++ */
++unsigned int key_gc_delay = 5 * 60;
+ 
+ /*
+  * Reaper for links from keyrings to dead keys.
+@@ -30,10 +42,10 @@ static DEFINE_TIMER(key_gc_timer, key_gc_timer_func);
+ static time64_t key_gc_next_run = TIME64_MAX;
+ static struct key_type *key_gc_dead_keytype;
+ 
+-static unsigned long key_gc_flags;
+ #define KEY_GC_KEY_EXPIRED	0	/* A key expired and needs unlinking */
+ #define KEY_GC_REAP_KEYTYPE	1	/* A keytype is being unregistered */
+ #define KEY_GC_REAPING_KEYTYPE	2	/* Cleared when keytype reaped */
++#define KEY_GC_REAP_REQUESTED	3	/* Another complete pass was requested */
+ 
+ DEFINE_SRCU(key_type_srcu);
+ 
+@@ -46,6 +58,24 @@ struct key_type key_type_dead = {
+ 	.name = ".dead",
+ };
+ 
++/*
++ * Schedule a new GC pass or re-schedule an ongoing GC pass.
++ */
++void key_schedule_gc_work(bool expired)
++{
++	unsigned long flags = BIT(KEY_GC_REAP_REQUESTED);
++
++	if (expired)
++		flags |= BIT(KEY_GC_KEY_EXPIRED);
++
++	smp_mb(); /* Publish the final put before testing for a pending pass. */
++	if ((READ_ONCE(key_gc_work.flags) & flags) == flags)
++		return;
++	flags = set_mask_bits(&key_gc_work.flags, 0, flags);
++	if (!(flags & BIT(KEY_GC_REAP_REQUESTED)))
++		queue_work(system_dfl_long_wq, &key_gc_work.work);
++}
++
+ /*
+  * Schedule a garbage collection run.
+  * - time precision isn't particularly important
+@@ -57,9 +87,10 @@ void key_schedule_gc(time64_t gc_at)
+ 
+ 	kenter("%lld", gc_at - now);
+ 
+-	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
++	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_work.flags)) {
+ 		kdebug("IMMEDIATE");
+-		queue_work(system_dfl_long_wq, &key_gc_work);
++		/* Catch expirations that became due during the scan. */
++		key_schedule_gc_work(true);
+ 	} else if (gc_at < key_gc_next_run) {
+ 		kdebug("DEFERRED");
+ 		key_gc_next_run = gc_at;
+@@ -81,15 +112,6 @@ void key_set_expiry(struct key *key, time64_t expiry)
+ 	}
+ }
+ 
+-/*
+- * Schedule a dead links collection run.
+- */
+-void key_schedule_gc_links(void)
+-{
+-	set_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags);
+-	queue_work(system_dfl_long_wq, &key_gc_work);
+-}
 -
  /*
-  * debug tracing
+  * Some key's cleanup time was met after it expired, so we need to get the
+  * reaper to go through a cycle finding expired keys.
+@@ -98,7 +120,7 @@ static void key_gc_timer_func(struct timer_list *unused)
+ {
+ 	kenter("");
+ 	key_gc_next_run = TIME64_MAX;
+-	key_schedule_gc_links();
++	key_schedule_gc_work(true);
+ }
+ 
+ /*
+@@ -116,15 +138,16 @@ void key_gc_keytype(struct key_type *ktype)
+ 	kenter("%s", ktype->name);
+ 
+ 	key_gc_dead_keytype = ktype;
+-	set_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
++	set_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_work.flags);
+ 	smp_mb();
+-	set_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags);
++	set_mask_bits(&key_gc_work.flags, 0,
++		      BIT(KEY_GC_REAP_KEYTYPE) | BIT(KEY_GC_REAP_REQUESTED));
+ 
+ 	kdebug("schedule");
+-	queue_work(system_dfl_long_wq, &key_gc_work);
++	queue_work(system_dfl_long_wq, &key_gc_work.work);
+ 
+ 	kdebug("sleep");
+-	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
++	wait_on_bit(&key_gc_work.flags, KEY_GC_REAPING_KEYTYPE,
+ 		    TASK_UNINTERRUPTIBLE);
+ 
+ 	key_gc_dead_keytype = NULL;
+@@ -136,7 +159,9 @@ void key_gc_keytype(struct key_type *ktype)
   */
--extern unsigned int dns_resolver_debug;
--
- #define	kdebug(FMT, ...)				\
- do {							\
- 	if (unlikely(dns_resolver_debug))		\
+ static noinline void key_gc_unused_keys(struct list_head *keys)
+ {
+-	while (!list_empty(keys)) {
++	unsigned int chunk = KEY_GC_CHUNK_SIZE;
++
++	while (!list_empty(keys) && chunk--) {
+ 		struct key *key =
+ 			list_entry(keys->next, struct key, graveyard_link);
+ 		short state = key->state;
+@@ -180,54 +205,67 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ static void key_garbage_collector(struct work_struct *work)
+ {
+ 	static LIST_HEAD(graveyard);
+-	static u8 gc_state;		/* Internal persistent state */
++	typeof(key_gc_work) *gc = &key_gc_work;
+ #define KEY_GC_REAP_AGAIN	0x01	/* - Need another cycle */
+ #define KEY_GC_REAPING_LINKS	0x02	/* - We need to reap links */
++#define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
+ #define KEY_GC_REAPING_DEAD_1	0x10	/* - We need to mark dead keys */
+ #define KEY_GC_REAPING_DEAD_2	0x20	/* - We need to reap dead key links */
+ #define KEY_GC_REAPING_DEAD_3	0x40	/* - We need to reap dead keys */
+ #define KEY_GC_FOUND_DEAD_KEY	0x80	/* - We found at least one dead key */
+ 
+-	struct rb_node *cursor;
++	unsigned int chunk = KEY_GC_CHUNK_SIZE;
++	unsigned long flags;
+ 	struct key *key;
+-	time64_t new_timer, limit, expiry;
++	time64_t expiry;
+ 
+-	kenter("[%lx,%x]", key_gc_flags, gc_state);
++	kenter("[%lx,%x]", gc->flags, gc->state);
+ 
+-	limit = ktime_get_real_seconds();
++	if (gc->state & KEY_GC_DESTROYING)
++		goto destroy_keys;
++	if (gc->cursor) {
++		spin_lock(&key_serial_lock);
++		goto continue_scanning;
++	}
+ 
+-	/* Work out what we're going to be doing in this pass */
+-	gc_state &= KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2;
+-	gc_state <<= 1;
+-	if (test_and_clear_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags))
+-		gc_state |= KEY_GC_REAPING_LINKS;
++	flags = set_mask_bits(&gc->flags,
++			      BIT(KEY_GC_KEY_EXPIRED) |
++			      BIT(KEY_GC_REAP_KEYTYPE) |
++			      BIT(KEY_GC_REAP_REQUESTED), 0);
++	gc->start = ktime_get_real_seconds();
+ 
+-	if (test_and_clear_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags))
+-		gc_state |= KEY_GC_REAPING_DEAD_1;
+-	kdebug("new pass %x", gc_state);
++	/* Work out what we're going to be doing in this pass */
++	gc->state &= KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2;
++	gc->state <<= 1;
++	if (flags & BIT(KEY_GC_KEY_EXPIRED))
++		gc->state |= KEY_GC_REAPING_LINKS;
++	if (flags & BIT(KEY_GC_REAP_KEYTYPE))
++		gc->state |= KEY_GC_REAPING_DEAD_1;
++	kdebug("new pass %x", gc->state);
+ 
+-	new_timer = TIME64_MAX;
++	gc->end = TIME64_MAX;
+ 
+ 	/* As only this function is permitted to remove things from the key
+ 	 * serial tree, if cursor is non-NULL then it will always point to a
+ 	 * valid node in the tree - even if lock got dropped.
+ 	 */
+ 	spin_lock(&key_serial_lock);
+-	cursor = rb_first(&key_serial_tree);
++	gc->cursor = rb_first(&key_serial_tree);
+ 
+ continue_scanning:
+-	while (cursor) {
+-		key = rb_entry(cursor, struct key, serial_node);
+-		cursor = rb_next(cursor);
++	while (gc->cursor && chunk) {
++		key = rb_entry(gc->cursor, struct key, serial_node);
++		gc->cursor = rb_next(gc->cursor);
++		chunk--;
+ 
+ 		if (!test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
+ 			/* Clobber key->user after final put seen. */
+ 			goto found_unreferenced_key;
+ 		}
+ 
+-		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_1)) {
++		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_1)) {
+ 			if (key->type == key_gc_dead_keytype) {
+-				gc_state |= KEY_GC_FOUND_DEAD_KEY;
++				gc->state |= KEY_GC_FOUND_DEAD_KEY;
+ 				set_bit(KEY_FLAG_DEAD, &key->flags);
+ 				key->perm = 0;
+ 				goto skip_dead_key;
+@@ -241,24 +279,24 @@ static void key_garbage_collector(struct work_struct *work)
+ 		if (expiry != TIME64_MAX) {
+ 			if (!(key->type->flags & KEY_TYPE_INSTANT_REAP))
+ 				expiry += key_gc_delay;
+-			if (expiry > limit && expiry < new_timer) {
++			if (expiry > gc->start && expiry < gc->end) {
+ 				kdebug("will expire %x in %lld",
+-				       key_serial(key), key->expiry - limit);
+-				new_timer = key->expiry;
++				       key_serial(key), expiry - gc->start);
++				gc->end = expiry;
+ 			}
+ 		}
+ 
+-		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2))
++		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2))
+ 			if (key->type == key_gc_dead_keytype)
+-				gc_state |= KEY_GC_FOUND_DEAD_KEY;
++				gc->state |= KEY_GC_FOUND_DEAD_KEY;
+ 
+-		if ((gc_state & KEY_GC_REAPING_LINKS) ||
+-		    unlikely(gc_state & KEY_GC_REAPING_DEAD_2)) {
++		if ((gc->state & KEY_GC_REAPING_LINKS) ||
++		    unlikely(gc->state & KEY_GC_REAPING_DEAD_2)) {
+ 			if (key->type == &key_type_keyring)
+ 				goto found_keyring;
+ 		}
+ 
+-		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_3))
++		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3))
+ 			if (key->type == key_gc_dead_keytype)
+ 				goto destroy_dead_key;
+ 
+@@ -271,7 +309,11 @@ static void key_garbage_collector(struct work_struct *work)
+ 	spin_unlock(&key_serial_lock);
+ 
+ maybe_resched:
+-	if (cursor) {
++	if (gc->cursor) {
++		if (!chunk) {
++			queue_work(system_dfl_long_wq, &key_gc_work.work);
++			goto out;
++		}
+ 		cond_resched();
+ 		spin_lock(&key_serial_lock);
+ 		goto continue_scanning;
+@@ -283,13 +325,11 @@ static void key_garbage_collector(struct work_struct *work)
+ 	 */
+ 	kdebug("pass complete");
+ 
+-	if (new_timer != TIME64_MAX) {
+-		new_timer += key_gc_delay;
+-		key_schedule_gc(new_timer);
+-	}
++	if (gc->end != TIME64_MAX)
++		key_schedule_gc(gc->end);
+ 
+-	if (unlikely((gc_state & KEY_GC_REAPING_DEAD_1) &&
+-		     (gc_state & KEY_GC_FOUND_DEAD_KEY))) {
++	if (unlikely((gc->state & KEY_GC_REAPING_DEAD_1) &&
++		     (gc->state & KEY_GC_FOUND_DEAD_KEY))) {
+ 		/* Wait for any in-flight key_instantiate_and_link() or
+ 		 * key_reject_and_link() calls that did not observe
+ 		 * KEY_FLAG_DEAD before pass 2 unlinks dead keys from keyrings
+@@ -299,7 +339,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 		synchronize_srcu(&key_type_srcu);
+ 	}
+ 
+-	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2) ||
++	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
+ 	    !list_empty(&graveyard)) {
+ 		/* Make sure that all pending keyring payload destructions are
+ 		 * fulfilled and that people aren't now looking at dead or
+@@ -310,33 +350,43 @@ static void key_garbage_collector(struct work_struct *work)
+ 		synchronize_rcu();
+ 	}
+ 
++	gc->state |= KEY_GC_DESTROYING;
++
++destroy_keys:
+ 	if (!list_empty(&graveyard)) {
+ 		kdebug("gc keys");
+ 		key_gc_unused_keys(&graveyard);
++		if (!list_empty(&graveyard)) {
++			queue_work(system_dfl_long_wq, &key_gc_work.work);
++			goto out;
++		}
+ 	}
++	gc->state &= ~KEY_GC_DESTROYING;
+ 
+-	if (unlikely(gc_state & (KEY_GC_REAPING_DEAD_1 |
+-				 KEY_GC_REAPING_DEAD_2))) {
+-		if (!(gc_state & KEY_GC_FOUND_DEAD_KEY)) {
++	if (unlikely(gc->state & (KEY_GC_REAPING_DEAD_1 |
++				  KEY_GC_REAPING_DEAD_2))) {
++		if (!(gc->state & KEY_GC_FOUND_DEAD_KEY)) {
+ 			/* No remaining dead keys: short circuit the remaining
+ 			 * keytype reap cycles.
+ 			 */
+ 			kdebug("dead short");
+-			gc_state &= ~(KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2);
+-			gc_state |= KEY_GC_REAPING_DEAD_3;
++			gc->state &= ~(KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2);
++			gc->state |= KEY_GC_REAPING_DEAD_3;
+ 		} else {
+-			gc_state |= KEY_GC_REAP_AGAIN;
++			gc->state |= KEY_GC_REAP_AGAIN;
+ 		}
+ 	}
+ 
+-	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_3)) {
++	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
+ 		kdebug("dead wake");
+-		clear_and_wake_up_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
++		clear_and_wake_up_bit(KEY_GC_REAPING_KEYTYPE, &gc->flags);
+ 	}
+ 
+-	if (gc_state & KEY_GC_REAP_AGAIN)
+-		queue_work(system_dfl_long_wq, &key_gc_work);
+-	kleave(" [end %x]", gc_state);
++	if ((gc->state & KEY_GC_REAP_AGAIN) ||
++	    test_bit(KEY_GC_REAP_REQUESTED, &gc->flags))
++		queue_work(system_dfl_long_wq, &key_gc_work.work);
++out:
++	kleave(" [end %x]", gc->state);
+ 	return;
+ 
+ 	/* We found an unreferenced key - once we've removed it from the tree,
+@@ -348,7 +398,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	spin_unlock(&key_serial_lock);
+ 
+ 	list_add_tail(&key->graveyard_link, &graveyard);
+-	gc_state |= KEY_GC_REAP_AGAIN;
++	gc->state |= KEY_GC_REAP_AGAIN;
+ 	goto maybe_resched;
+ 
+ 	/* We found a restricted keyring and need to update the restriction if
+@@ -366,7 +416,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	 */
+ found_keyring:
+ 	spin_unlock(&key_serial_lock);
+-	keyring_gc(key, limit);
++	keyring_gc(key, gc->start);
+ 	goto maybe_resched;
+ 
+ 	/* We found a dead key that is still referenced.  Reset its type and
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..8abb0980930e 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -170,14 +170,13 @@ extern bool lookup_user_key_possessed(const struct key *key,
+ extern long join_session_keyring(const char *name);
+ extern void key_change_session_keyring(struct callback_head *twork);
+ 
+-extern struct work_struct key_gc_work;
+ extern unsigned key_gc_delay;
+ extern void keyring_gc(struct key *keyring, time64_t limit);
+ extern void keyring_restriction_gc(struct key *keyring,
+ 				   struct key_type *dead_type);
+ void key_set_expiry(struct key *key, time64_t expiry);
+ extern void key_schedule_gc(time64_t gc_at);
+-extern void key_schedule_gc_links(void);
++void key_schedule_gc_work(bool expired);
+ extern void key_gc_keytype(struct key_type *ktype);
+ 
+ extern int key_task_permission(const key_ref_t key_ref,
+diff --git a/security/keys/key.c b/security/keys/key.c
+index 5ffafe049c1e..3d69845f1787 100644
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -742,7 +742,7 @@ void key_put(struct key *key)
+ 			}
+ 			/* Mark key as safe for GC after key->user done. */
+ 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
+-			queue_work(system_dfl_long_wq, &key_gc_work);
++			key_schedule_gc_work(false);
+ 		}
+ 	}
+ }
+@@ -1263,7 +1263,7 @@ void key_invalidate(struct key *key)
+ 		down_write_nested(&key->sem, 1);
+ 		if (!test_and_set_bit(KEY_FLAG_INVALIDATED, &key->flags)) {
+ 			notify_key(key, NOTIFY_KEY_INVALIDATED, 0);
+-			key_schedule_gc_links();
++			key_schedule_gc_work(true);
+ 		}
+ 		up_write(&key->sem);
+ 	}
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index ee83038d6ed4..e286ef301db5 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -350,7 +350,7 @@ void key_remove_domain(struct key_tag *domain_tag)
+ {
+ 	domain_tag->removed = true;
+ 	if (!key_put_tag(domain_tag))
+-		key_schedule_gc_links();
++		key_schedule_gc_work(true);
+ }
+ 
+ /*
 -- 
 2.47.3
 
