@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874740;
-	b=XSzx1u6mrle6NhQEEhODY8if47W1SU2Jh7noPHOW/hNZH8UcIiF6iJkDCNMEAJb34jci
-	 Z/y675jP0cxwFeDr2geltN9ppTDrfBxgfKdonsy2t/O3RsTPT16xxJGKlVN8eFmB9MZrC
-	 93H5mjrIINlghp3n8Q/pwRb8WUPlyGy1YjvAGuwh5tFCJhtWq9oosyjsCsEsTOn87Yy3e
-	 ikt8nw3AyvJUIrgq63PwnUhVVeErLOFtEpZgK/qU/q1V9b5IcAgpRPMhGtMgYjMMw8eps
-	 fPubcQOazYs8YV2/p7z55FlXKhtd1aigzuy6wOBVgZHaWCJBJcpKVAmnRZwugSbnNiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874740;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qaEXLmE9E910fdPUMrxMkUXhUmz7618dN60VLZAvdKI=;
-	b=wWs/cRba8DwTMmDBA3Jt3aAwCcoEpq9reeC62n1JOvik19PZoE23E4vwAgb6SyVOYe16
-	 98zExRuj4SlB9PMBo8OxPzZZ0jm3IvWegx7f7rMdb0gf6zgh4WfJCGLDq+BisIP1yn9yo
-	 VZuHlDIqcuKRhzIMcpPIJwdnz7f6kTjRHgyjjMuLTs3CK/i/bBfc/LotTYgmLKbo6VHgd
-	 ofjUmjyJxLntLJdovN8HxEXn4o3vkbcHN7Wjbh3Rk0oTF0HpH4EN2GhWQwDedtbZ1dTeN
-	 0QK7xs7V8TKgdz3XUJu34U20oPNniabM6ToBtt5ATVGHSrEN1Nf61gYNAPqO6vTMYVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6bvSLum;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798878239;
+	b=ZL6mwIawviSnw/ssdYa9I/pp769Y6zY+ZPrNG2FRWqS9e3EQT0u4huDzYCDgZH+YXH/O
+	 pNHDtNOTLv2ECI4rYR++PxB/fddASUmQjQOBHAzfpYBo7/Tbsb1ljb2QLQr/4AWmc5vPf
+	 uUMN9QqH7oQX+hYlIlWw2nK+4TNhMh0U0Y4RN6FEsS6St+rWLIDM7iuX+jBAnoubwrhAc
+	 oK+ebpY9P9+b+EoAwKsqcUNf66W7XFd83u9mksQxSNdYpG5Be3VWmJo82/1hJhyLq7uzY
+	 XOs7BPdCUo4IVUYiMmXCfBQfTJi9a46bg2+qmW6Kila3wtT1Sqcj6wXQrUwiJSBGzYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EEqZRu4Xg1p4xaDfqWqOcP8xgjX5EP9IgpNWO1qBtLA=;
+	b=rllbU1tul211QXZqGoTuQS5TIBCbUaOE3W455HTPotY1pFcrl3P3AOdAVVQL6S6rEzOS
+	 x0tgZsd5bDomOQJGrx+znZDnA0VXR92zZ4UINrmHiINlUNRyWYGBTMfKahwGlewQ4P+W/
+	 Vhb1Yoj4aoZTva3UOkjRT7Em+LQ0ZmtzzL3zVNgWES0U2n2SgnPm9dy6TtjWPcyRITqUI
+	 g/Hw91glqXVZeYfXdNiugtiuEQevhF2msq7E4uyv8S666PHQsmH+kJieZdwpMT1xRfhM/
+	 M6KvQPqktZna35eN9Wsiksg3YSPZBQzRTbsRt9tFt8Pd82e69wd0+VfYU9Pq0iwP0aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRg29dlc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC8C606A683;
-	Sat,  2 Jan 2027 07:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC8C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BB9606A31F
+	for <linux-nfs@vger.kernel.org>; Sat,  2 Jan 2027 08:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BB9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6bvSLum
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qa
-	EXLmE9E910fdPUMrxMkUXhUmz7618dN60VLZAvdKI=; b=F6bvSLumlRHnevceje
-	vpR5I02E0QFc6SUBAuzj7rQurdbCvcKomNJk/DRvBanR/43rs2sBCh8R0knMITEt
-	xzU+Ynvabz1PoJjfIHrrWdQ1LfxybP1/61olsh/iVCXMUTaqlzxdHEmM3WE4ATmK
-	bn8Z2tv3S+RHbK9rOCxwaxyiU=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDHzXlApjhrcr_xNg--.6307S2;
-	Sat, 02 Jan 2027 15:24:49 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: cel@kernel.org,
-	jlayton@kernel.org,
-	neil@brown.name,
-	okorniev@redhat.com,
-	Dai.Ngo@oracle.com,
-	tom@talpey.com
-Cc: trondmy@kernel.org,
-	anna@kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] nfsacl: Release allocated posix_acl on decode failure
-Date: Sat,  2 Jan 2027 15:24:48 +0800
-Message-ID: <20270102072448.3208908-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRg29dlc
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5690bc00e9so1545188566b.3
+        for <linux-nfs@vger.kernel.org>; Sat, 02 Jan 2027 00:23:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798878237; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HDmVDXu1KgwHEl7viT+NcWWKtiQ/Hzb5ksaxioU3E+/fSjFuxZ/ReO4u875SkzGsSE
+         SxItuny8acYi+dJOnuKa4rQKCnP8scLbrSz/dWF7s9qFicjfkmPsKlYSAHJl4iEeaxGY
+         XKXIoRcRNkzlTNhzMBvmEXswweUkFw4R23lUfzEKGdTcbEcGiinlhBIwuc2z3ud+Svo1
+         FSG1+bN5la6omtIGw09FTZEY1e7Jis3HquLz4GndvmxOYwlWW0z6l8D/2GRTdZv/ULgE
+         zrM5mKWqF5ITZAunwREpy3vCw7pDqCgEYEM3SXknw7Jyeq/tpNkBBik+RjzoE75W29iJ
+         w1QA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EEqZRu4Xg1p4xaDfqWqOcP8xgjX5EP9IgpNWO1qBtLA=;
+        fh=4bf/nXQwBUFz7YKvDEkYM2hY7g7m7lWLUgBYqqx02t4=;
+        b=DyRGLikWAfpnI4d2/GKuVlFvrhjK73GK5uquT421B8jqzlpd7o5STZXHjP2V2rzAaQ
+         8RHwV0JLlUzxXs8Smf400Vw0VJ5evPAgQQLH4Y7dBhCDSbYNo6ngOYKfTC/K/0dZpwq2
+         z/1tlKJF5bNqavhBIuL8eNZa9CebWYtyRa1ir9qQQ5CR1u/caQuxjj3Ye6cxbxSrlk2R
+         D8uibSjdNx/Y+xE9GzVj2f1HPHcOo12HIeArMe1FAbOWkmACKASb8/0igBvdHIGK2j/3
+         v4JcIZpJ7LgfMuVwqbIokvhEFQpPpLZlPIE7JXwH7fDpRMvdCBMBV9HF8UbkG7nZmBgn
+         Awfg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798878237; x=1799483037; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EEqZRu4Xg1p4xaDfqWqOcP8xgjX5EP9IgpNWO1qBtLA=;
+        b=RRg29dlcS+3sTCeEYMWN7OeSOiZKvR20N0fdMaOlH1vzfBT6gIhXUKeP1nlPmUKUl4
+         tH+kxVLyaDc1Q7f5fLyghImeH6rHpqTFpOYAFK7PU1j0l/ERwfFtXnkSHRUbl1pmBrCq
+         RRvEoP1j+eZAvGDs9MG1ti847c0jo9aLGtUg4teO3D5KTgiIl19jxYQyKLd3FY9a4cLo
+         dmt5HYJqsELL0bpaNyAfFHmqAWVGSWCez8bRvyz1aH5nRJIBsgwTRJSZA2SGHIlBfI4I
+         05qLkJsngocQzJBrjNtf0OGSr/n6fE6YM0MPLhQW8oVaMXowjdzbs1AXPLSZGUrExhIU
+         Bg2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798878237; x=1799483037;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EEqZRu4Xg1p4xaDfqWqOcP8xgjX5EP9IgpNWO1qBtLA=;
+        b=NOgsyaJp6E87aRmN6MnaY7gudnCs2t1v1fChVYzuC9x6YPFTlAkhczTnTUVqYixjMj
+         aprXFERbiczugNcfpTWEwEaEJ1gX4d8zsqe++zt4FHFqki1AcohbFOtY6B1Jr1GrIOfh
+         0tQKrW+AKGgzsvkMXcLrbzeIPuwGjl4tUbsojORGgKh7hS1mqC0n5C46BFy7eYZo9q3a
+         8PT+kF1nuUBBIXnJ2XJeWwakZAOOv4dQ8EFasDeQFcKJxpmTJkKM2aCOoiwAq3ZE/zHc
+         VcN+4M7gtiKy67MJSNU1S5DlCq3saQg2A1yvIb378EYyWPp/WqYtbJCugwWoispYnNnJ
+         Y58Q==
+X-Forwarded-Encrypted: i=1; AL+hErGoIWZmf4AY04R5QFHk7daizKM9CVwCmjogLEzLBfKXTIef7pmLh22I++L0Rv65Q/QNlJ1AyFtdL7c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpynUH2+2ARcbhW5pJTeEOvGJz/CBBRuL4iGZpOu+sETkIZhoQ
+	FIdZis7mlBaWxWxv6KVLzm+FN/FZEFe4bhZo+kxs+hSUupR+2RJvNeIGSDAWOBcSnVNAQe8z3Sx
+	1hRwnS6f0AT0/XWZaE2LkgL96iVxuBcA=
+X-Gm-Gg: AZFdTZdvJTVFSXro3AICbFnIeLn29bSENqzMqxOCuPbq4gVGAzTbVOiz5Epe4U21pIr
+	C+34FDGy3Da0BwJQ/JcuizabEpXcz2iHmVVoRxQ7yC1i0h0F0IJu3xi+rT4BwvPVnQr11oEQzxz
+	RdnRsU2es0HJajeFtSZPmjMXczQ2dM0oDNKtUbJ+yZ07lxVfCK9tn/WkAP+OqTV2QfirEzE4eaR
+	YDqte0jJBEPARe5wEl/HjjhYG42EWOfZ4sVVbbrVR/um90da6JZXkvpPCRWXXnEhBsv1848X39t
+	QMxqT2dO0V1BxXTdAOjKoWh1dHxCQtlqCn4LgtvByOqyUQX4amyuPmJku7XxBsdL44qth+Il5X7
+	dT9svrsRZNRBGeKunYPB0CYos90M39GquKUa2Q4dGSXrQionPW5zQot78ar3XJoxQSv5RACT+YK
+	vHVkdb
+X-Received: by 2002:a17:906:7305:b0:c56:76f2:efe5 with SMTP id
+ a640c23a62f3a-c59ea7c064dmr2213081066b.8.1798878236732; Sat, 02 Jan 2027
+ 00:23:56 -0800 (PST)
 X-Mailing-List: linux-nfs@vger.kernel.org
 List-Id: <linux-nfs.vger.kernel.org>
 List-Post: <mailto:linux-nfs@vger.kernel.org>
@@ -67,59 +104,39 @@ List-Unsubscribe: <mailto:linux-nfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDHzXlApjhrcr_xNg--.6307S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWUtr1xKrW8XFWrGF47CFg_yoW8CF1rpF
-	97Gr4qyr15AF1I9rykZ3yrWFy8C3yvvFWrXr1jgF1xArWfGr1DAF4Utw4FgFsayFWkuF1j
-	kF4Ut34DZa1UCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXb15UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AGiNms4pkGjeQAA3n
+References: <20261223072109.3464636-1-oscarou@synology.com>
+In-Reply-To: <20261223072109.3464636-1-oscarou@synology.com>
+From: Lionel Cons <lionelcons1972@gmail.com>
+Date: Sat, 2 Jan 2027 09:23:00 +0100
+X-Gm-Features: Aa3M54pwEFFUFDayAcya0ii5TCz6AOe5W13kO68c9ifxr3C71W6VxjT9Mmeq5TI
+Message-ID: <CAPJSo4UbucGaL-NcTNwMy5tEF=iQ5Boj3LdPnedq7Zmwp+1rSg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] server41tests: add SEEK tests
+To: oscarou <oscarou@synology.com>, linux-nfs@vger.kernel.org
+Cc: calum.mackay@cdmnet.org, jlayton@kernel.org, cel@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-In nfsacl_decode(), xdr_nfsace_decode() allocates nfsacl_desc.acl via
-posix_acl_alloc() while decoding the first entry (up to
-NFS_ACL_MAX_ENTRIES entries). If entry validation fails (invalid e_tag,
-uid, gid, or e_perm), xdr_decode_array2() returns -EINVAL without
-releasing nfsacl_desc.acl.
+On Wed, 23 Dec 2026 at 08:22, oscarou <oscarou@synology.com> wrote:
+>
+> From: Oscar Ou <oscarou@synology.com>
+>
+> Add tests for the NFSv4.2 SEEK operation (RFC 7862 section 15.11):
+>
+> SEEK1  SEEK for data from the start of a hole returns the start of the
+>        data that follows it
+> SEEK2  SEEK for a hole from the start of data returns the start of the
+>        hole that follows it
+> SEEK3  SEEK for a hole in a file without holes returns the virtual hole
+>        at EOF, with eof set
+> SEEK4  SEEK from beyond EOF fails with NFS4ERR_NXIO
+> SEEK5  SEEK on a directory fails with NFS4ERR_ISDIR
+>
+> SEEK1 and SEEK2 report unsupported if the file system does not report
+> holes.
+>
+> SEEK4 expects NFS4ERR_NXIO, which section 15.11.3 requires for an
+> offset beyond EOF, although the section 11.2 table does not list it
+> for SEEK.
 
-nfsacl_decode() then returns directly and drops the stack-local
-pointer, leaking the allocated struct posix_acl. A malformed GETACL
-reply from a server can repeatedly leak memory on the NFSv3 client.
+Could you please also provide support for NFSv4.2 op READ_PLUS?
 
-Call posix_acl_release(nfsacl_desc.acl) before returning on error; it
-is a no-op when nfsacl_desc.acl is NULL.
-
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
-
-Fixes: a257cdd0e217 ("[PATCH] NFSD: Add server support for NFSv3 ACLs.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-Note for stable backports (<= 7.4): prior to commit c29cd2dd30ae
-("nfs_common: Remove the unused NFS ACL stream codecs"),
-nfs_stream_decode_acl() had the same leak on xdr_decode_array2() failure.
-
- fs/nfs_common/nfsacl.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/fs/nfs_common/nfsacl.c b/fs/nfs_common/nfsacl.c
-index cb43fa203a2c..a23b961c854c 100644
---- a/fs/nfs_common/nfsacl.c
-+++ b/fs/nfs_common/nfsacl.c
-@@ -291,8 +291,10 @@ int nfsacl_decode(struct xdr_buf *buf, unsigned int base, unsigned int *aclcnt,
- 		return -EINVAL;
- 	nfsacl_desc.desc.array_maxlen = entries;
- 	err = xdr_decode_array2(buf, base + 4, &nfsacl_desc.desc);
--	if (err)
-+	if (err) {
-+		posix_acl_release(nfsacl_desc.acl);
- 		return err;
-+	}
- 	if (pacl) {
- 		if (entries != nfsacl_desc.desc.array_len ||
- 		    posix_acl_from_nfsacl(nfsacl_desc.acl) != 0) {
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.43.0
-
+Lionel
